@@ -9,17 +9,23 @@ pub type EventLoopUtilization
 ///|
 /// View this `EventLoopUtilization` as an untyped `@JsRuntime.Any`.
 /// Docs: https://nodejs.org/api/perf_hooks.html#perf_hookseventlooputilizationutilization1-utilization2
-pub fn EventLoopUtilization::as_any(self : EventLoopUtilization) -> @JsRuntime.Any = "%identity"
+pub fn EventLoopUtilization::as_any(
+  self : EventLoopUtilization,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `EventLoopUtilization` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/perf_hooks.html#perf_hookseventlooputilizationutilization1-utilization2
-pub impl @JsRuntime.JsValue for EventLoopUtilization with as_any(self : EventLoopUtilization) {
+pub impl @JsRuntime.JsValue for EventLoopUtilization with fn as_any(
+  self : EventLoopUtilization,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn nodeperfhooks_eventlooputilization_get_idle(bag : EventLoopUtilization) -> Double =
+extern "js" fn nodeperfhooks_eventlooputilization_get_idle(
+  bag : EventLoopUtilization,
+) -> Double =
   #| (x) => (x == null ? 0 : typeof x.idle === "bigint" ? Number(x.idle) : x.idle)
 
 ///|
@@ -30,7 +36,9 @@ pub fn EventLoopUtilization::idle(self : EventLoopUtilization) -> Double {
 }
 
 ///|
-extern "js" fn nodeperfhooks_eventlooputilization_get_active(bag : EventLoopUtilization) -> Double =
+extern "js" fn nodeperfhooks_eventlooputilization_get_active(
+  bag : EventLoopUtilization,
+) -> Double =
   #| (x) => (x == null ? 0 : typeof x.active === "bigint" ? Number(x.active) : x.active)
 
 ///|
@@ -41,7 +49,9 @@ pub fn EventLoopUtilization::active(self : EventLoopUtilization) -> Double {
 }
 
 ///|
-extern "js" fn nodeperfhooks_eventlooputilization_get_utilization(bag : EventLoopUtilization) -> Double =
+extern "js" fn nodeperfhooks_eventlooputilization_get_utilization(
+  bag : EventLoopUtilization,
+) -> Double =
   #| (x) => (x == null ? 0 : typeof x.utilization === "bigint" ? Number(x.utilization) : x.utilization)
 
 ///|
@@ -52,7 +62,9 @@ pub fn EventLoopUtilization::utilization(self : EventLoopUtilization) -> Double 
 }
 
 ///|
-extern "js" fn nodeperfhooks_perf_hooks_get_performance(__m : @JsRuntime.Any) -> @Performance.Performance =
+extern "js" fn nodeperfhooks_perf_hooks_get_performance(
+  __m : @JsRuntime.Any,
+) -> @Performance.Performance =
   #| (__m) => __m.performance
 
 ///|
@@ -65,20 +77,40 @@ pub fn performance() -> @Performance.Performance raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn nodeperfhooks_perf_hooks_event_loop_utilization(__m : @JsRuntime.Any, utilization1 : @JsRuntime.Any, utilization2 : @JsRuntime.Any) -> EventLoopUtilization =
+extern "js" fn nodeperfhooks_perf_hooks_event_loop_utilization(
+  __m : @JsRuntime.Any,
+  utilization1 : @JsRuntime.Any,
+  utilization2 : @JsRuntime.Any,
+) -> EventLoopUtilization =
   #| (__m, utilization1, utilization2) => (utilization2 === undefined ? (utilization1 === undefined ? __m.eventLoopUtilization() : __m.eventLoopUtilization(utilization1)) : __m.eventLoopUtilization(utilization1, utilization2))
 
 ///|
 /// Calls `perf_hooks.eventLoopUtilization()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/perf_hooks.html
-pub fn event_loop_utilization(utilization1? : EventLoopUtilization, utilization2? : EventLoopUtilization) -> EventLoopUtilization raise @JsRuntime.JsError {
+pub fn event_loop_utilization(
+  utilization1? : EventLoopUtilization,
+  utilization2? : EventLoopUtilization,
+) -> EventLoopUtilization raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeperfhooks_perf_hooks_event_loop_utilization(node_module(), @JsRuntime.from_option_undef(utilization1), @JsRuntime.from_option_undef(utilization2))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodeperfhooks_perf_hooks_event_loop_utilization(
+          node_module(),
+          @JsRuntime.from_option_undef(utilization1),
+          @JsRuntime.from_option_undef(utilization2),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodeperfhooks_perf_hooks_monitor_event_loop_delay(__m : @JsRuntime.Any, resolution : @JsRuntime.Any) -> IntervalHistogram =
+extern "js" fn nodeperfhooks_perf_hooks_monitor_event_loop_delay(
+  __m : @JsRuntime.Any,
+  resolution : @JsRuntime.Any,
+) -> IntervalHistogram =
   #| (__m, resolution) => {
   #|   let _i;
   #|   if (resolution !== undefined) (_i || (_i = {})).resolution = resolution;
@@ -89,13 +121,29 @@ extern "js" fn nodeperfhooks_perf_hooks_monitor_event_loop_delay(__m : @JsRuntim
 /// Calls `perf_hooks.monitorEventLoopDelay()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/perf_hooks.html
-pub fn monitor_event_loop_delay(resolution? : Int) -> IntervalHistogram raise @JsRuntime.JsError {
+pub fn monitor_event_loop_delay(
+  resolution? : Int32,
+) -> IntervalHistogram raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeperfhooks_perf_hooks_monitor_event_loop_delay(node_module(), @JsRuntime.from_option_undef(resolution))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodeperfhooks_perf_hooks_monitor_event_loop_delay(
+          node_module(),
+          @JsRuntime.from_option_undef(resolution),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodeperfhooks_perf_hooks_create_histogram(__m : @JsRuntime.Any, lowest : @JsRuntime.Any, highest : @JsRuntime.Any, figures : @JsRuntime.Any) -> IntervalHistogram =
+extern "js" fn nodeperfhooks_perf_hooks_create_histogram(
+  __m : @JsRuntime.Any,
+  lowest : @JsRuntime.Any,
+  highest : @JsRuntime.Any,
+  figures : @JsRuntime.Any,
+) -> IntervalHistogram =
   #| (__m, lowest, highest, figures) => {
   #|   let _i;
   #|   if (lowest !== undefined) (_i || (_i = {})).lowest = lowest;
@@ -108,9 +156,24 @@ extern "js" fn nodeperfhooks_perf_hooks_create_histogram(__m : @JsRuntime.Any, l
 /// Calls `perf_hooks.createHistogram()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/perf_hooks.html
-pub fn create_histogram(lowest? : Double, highest? : Double, figures? : Int) -> IntervalHistogram raise @JsRuntime.JsError {
+pub fn create_histogram(
+  lowest? : Double,
+  highest? : Double,
+  figures? : Int32,
+) -> IntervalHistogram raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeperfhooks_perf_hooks_create_histogram(node_module(), @JsRuntime.from_option_undef(lowest), @JsRuntime.from_option_undef(highest), @JsRuntime.from_option_undef(figures))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodeperfhooks_perf_hooks_create_histogram(
+          node_module(),
+          @JsRuntime.from_option_undef(lowest),
+          @JsRuntime.from_option_undef(highest),
+          @JsRuntime.from_option_undef(figures),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -127,12 +190,16 @@ pub fn IntervalHistogram::as_any(self : IntervalHistogram) -> @JsRuntime.Any = "
 ///|
 /// `IntervalHistogram` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/perf_hooks.html
-pub impl @JsRuntime.JsValue for IntervalHistogram with as_any(self : IntervalHistogram) {
+pub impl @JsRuntime.JsValue for IntervalHistogram with fn as_any(
+  self : IntervalHistogram,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn nodeperfhooks_intervalhistogram_get_min(intervalhistogram_self : IntervalHistogram) -> Double =
+extern "js" fn nodeperfhooks_intervalhistogram_get_min(
+  intervalhistogram_self : IntervalHistogram,
+) -> Double =
   #| (intervalhistogram_self) => intervalhistogram_self.min
 
 ///|
@@ -143,7 +210,9 @@ pub fn IntervalHistogram::min(self : IntervalHistogram) -> Double {
 }
 
 ///|
-extern "js" fn nodeperfhooks_intervalhistogram_get_max(intervalhistogram_self : IntervalHistogram) -> Double =
+extern "js" fn nodeperfhooks_intervalhistogram_get_max(
+  intervalhistogram_self : IntervalHistogram,
+) -> Double =
   #| (intervalhistogram_self) => intervalhistogram_self.max
 
 ///|
@@ -154,7 +223,9 @@ pub fn IntervalHistogram::max(self : IntervalHistogram) -> Double {
 }
 
 ///|
-extern "js" fn nodeperfhooks_intervalhistogram_get_mean(intervalhistogram_self : IntervalHistogram) -> Double =
+extern "js" fn nodeperfhooks_intervalhistogram_get_mean(
+  intervalhistogram_self : IntervalHistogram,
+) -> Double =
   #| (intervalhistogram_self) => intervalhistogram_self.mean
 
 ///|
@@ -165,7 +236,9 @@ pub fn IntervalHistogram::mean(self : IntervalHistogram) -> Double {
 }
 
 ///|
-extern "js" fn nodeperfhooks_intervalhistogram_get_stddev(intervalhistogram_self : IntervalHistogram) -> Double =
+extern "js" fn nodeperfhooks_intervalhistogram_get_stddev(
+  intervalhistogram_self : IntervalHistogram,
+) -> Double =
   #| (intervalhistogram_self) => intervalhistogram_self.stddev
 
 ///|
@@ -176,7 +249,9 @@ pub fn IntervalHistogram::stddev(self : IntervalHistogram) -> Double {
 }
 
 ///|
-extern "js" fn nodeperfhooks_intervalhistogram_get_count(intervalhistogram_self : IntervalHistogram) -> Double =
+extern "js" fn nodeperfhooks_intervalhistogram_get_count(
+  intervalhistogram_self : IntervalHistogram,
+) -> Double =
   #| (intervalhistogram_self) => intervalhistogram_self.count
 
 ///|
@@ -187,50 +262,84 @@ pub fn IntervalHistogram::count(self : IntervalHistogram) -> Double {
 }
 
 ///|
-extern "js" fn nodeperfhooks_intervalhistogram_enable(intervalhistogram_self : IntervalHistogram) -> Bool =
+extern "js" fn nodeperfhooks_intervalhistogram_enable(
+  intervalhistogram_self : IntervalHistogram,
+) -> Bool =
   #| (intervalhistogram_self) => intervalhistogram_self.enable()
 
 ///|
 /// Calls `perf_hooks.IntervalHistogram.prototype.enable()`.
 /// Docs: https://nodejs.org/api/perf_hooks.html
-pub fn IntervalHistogram::enable(self : IntervalHistogram) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeperfhooks_intervalhistogram_enable(self)) }))
+pub fn IntervalHistogram::enable(
+  self : IntervalHistogram,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodeperfhooks_intervalhistogram_enable(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodeperfhooks_intervalhistogram_disable(intervalhistogram_self : IntervalHistogram) -> Bool =
+extern "js" fn nodeperfhooks_intervalhistogram_disable(
+  intervalhistogram_self : IntervalHistogram,
+) -> Bool =
   #| (intervalhistogram_self) => intervalhistogram_self.disable()
 
 ///|
 /// Calls `perf_hooks.IntervalHistogram.prototype.disable()`.
 /// Docs: https://nodejs.org/api/perf_hooks.html
-pub fn IntervalHistogram::disable(self : IntervalHistogram) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeperfhooks_intervalhistogram_disable(self)) }))
+pub fn IntervalHistogram::disable(
+  self : IntervalHistogram,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodeperfhooks_intervalhistogram_disable(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodeperfhooks_intervalhistogram_reset(intervalhistogram_self : IntervalHistogram) -> Unit =
+extern "js" fn nodeperfhooks_intervalhistogram_reset(
+  intervalhistogram_self : IntervalHistogram,
+) -> Unit =
   #| (intervalhistogram_self) => intervalhistogram_self.reset()
 
 ///|
 /// Calls `perf_hooks.IntervalHistogram.prototype.reset()`.
 /// Docs: https://nodejs.org/api/perf_hooks.html
-pub fn IntervalHistogram::reset(self : IntervalHistogram) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodeperfhooks_intervalhistogram_reset(self)
-    @JsRuntime.undefined()
-  }))
+pub fn IntervalHistogram::reset(
+  self : IntervalHistogram,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodeperfhooks_intervalhistogram_reset(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodeperfhooks_intervalhistogram_percentile(intervalhistogram_self : IntervalHistogram, percentile : Double) -> Double =
+extern "js" fn nodeperfhooks_intervalhistogram_percentile(
+  intervalhistogram_self : IntervalHistogram,
+  percentile : Double,
+) -> Double =
   #| (intervalhistogram_self, percentile) => intervalhistogram_self.percentile(percentile)
 
 ///|
 /// Calls `perf_hooks.IntervalHistogram.prototype.percentile()`.
 /// Docs: https://nodejs.org/api/perf_hooks.html
-pub fn IntervalHistogram::percentile(self : IntervalHistogram, percentile : Double) -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeperfhooks_intervalhistogram_percentile(self, percentile)) }))
+pub fn IntervalHistogram::percentile(
+  self : IntervalHistogram,
+  percentile : Double,
+) -> Double raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodeperfhooks_intervalhistogram_percentile(self, percentile),
+      )
+    }),
+  )
 }
 
 ///|
@@ -238,7 +347,7 @@ extern "js" fn ffi_require_node_module() -> @JsRuntime.Any =
   #| () => (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule("node:perf_hooks") : (typeof require === "function" ? require("node:perf_hooks") : undefined))
 
 ///|
-let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined() }
+let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined(), }
 
 ///|
 fn node_module() -> @JsRuntime.Any {
@@ -272,9 +381,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "NodePerfHooks is not available on this JavaScript host",
+      "NotSupportedError", "NodePerfHooks is not available on this JavaScript host",
     )
   }
 }
-

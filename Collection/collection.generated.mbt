@@ -14,7 +14,7 @@ pub fn Map::as_any(self : Map) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Map` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map
-pub impl @JsRuntime.JsValue for Map with as_any(self : Map) {
+pub impl @JsRuntime.JsValue for Map with fn as_any(self : Map) {
   self.as_any()
 }
 
@@ -42,32 +42,56 @@ extern "js" fn collection_map_new() -> Map =
 /// Creates a `Map` (`new Map(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/Map
 pub fn Map::new() -> Map raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(collection_map_new()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(collection_map_new()) }),
+  )
 }
 
 ///|
-extern "js" fn collection_map_set(map_self : Map, key : @JsRuntime.Any, value : @JsRuntime.Any) -> Unit =
+extern "js" fn collection_map_set(
+  map_self : Map,
+  key : @JsRuntime.Any,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (map_self, key, value) => map_self.set(key, value)
 
 ///|
 /// Calls `Map.prototype.set()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set
-pub fn Map::set(self : Map, key : @JsRuntime.Any, value : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    collection_map_set(self, key, value)
-    @JsRuntime.undefined()
-  }))
+pub fn Map::set(
+  self : Map,
+  key : @JsRuntime.Any,
+  value : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      collection_map_set(self, key, value)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn collection_map_get(map_self : Map, key : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn collection_map_get(
+  map_self : Map,
+  key : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (map_self, key) => map_self.get(key)
 
 ///|
 /// Calls `Map.prototype.get()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/get
-pub fn Map::get(self : Map, key : @JsRuntime.Any) -> @JsRuntime.Any? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(collection_map_get(self, key)) })))
+pub fn Map::get(
+  self : Map,
+  key : @JsRuntime.Any,
+) -> @JsRuntime.Any? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(collection_map_get(self, key))
+      }),
+    ),
+  )
 }
 
 ///|
@@ -77,19 +101,36 @@ extern "js" fn collection_map_has(map_self : Map, key : @JsRuntime.Any) -> Bool 
 ///|
 /// Calls `Map.prototype.has()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/has
-pub fn Map::has(self : Map, key : @JsRuntime.Any) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(collection_map_has(self, key)) }))
+pub fn Map::has(
+  self : Map,
+  key : @JsRuntime.Any,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(collection_map_has(self, key))
+    }),
+  )
 }
 
 ///|
-extern "js" fn collection_map_delete_(map_self : Map, key : @JsRuntime.Any) -> Bool =
+extern "js" fn collection_map_delete_(
+  map_self : Map,
+  key : @JsRuntime.Any,
+) -> Bool =
   #| (map_self, key) => map_self.delete(key)
 
 ///|
 /// Calls `Map.prototype.delete()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/delete
-pub fn Map::delete_(self : Map, key : @JsRuntime.Any) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(collection_map_delete_(self, key)) }))
+pub fn Map::delete_(
+  self : Map,
+  key : @JsRuntime.Any,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(collection_map_delete_(self, key))
+    }),
+  )
 }
 
 ///|
@@ -100,10 +141,12 @@ extern "js" fn collection_map_clear(map_self : Map) -> Unit =
 /// Calls `Map.prototype.clear()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/clear
 pub fn Map::clear(self : Map) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    collection_map_clear(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      collection_map_clear(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -113,22 +156,30 @@ extern "js" fn collection_map_get_size(map_self : Map) -> @JsRuntime.Any =
 ///|
 /// Reads `Map.prototype.size`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/size
-pub fn Map::size(self : Map) -> Int {
+pub fn Map::size(self : Map) -> Int32 {
   @JsRuntime.to_int32(collection_map_get_size(self))
 }
 
 ///|
-extern "js" fn collection_map_for_each(map_self : Map, fn_ : @JsRuntime.Any) -> Unit =
+extern "js" fn collection_map_for_each(
+  map_self : Map,
+  fn_ : @JsRuntime.Any,
+) -> Unit =
   #| (map_self, fn_) => map_self.forEach(fn_)
 
 ///|
 /// Calls `Map.prototype.forEach()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/forEach
-pub fn Map::for_each(self : Map, fn_ : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    collection_map_for_each(self, fn_)
-    @JsRuntime.undefined()
-  }))
+pub fn Map::for_each(
+  self : Map,
+  fn_ : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      collection_map_for_each(self, fn_)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -152,7 +203,7 @@ pub fn Set::as_any(self : Set) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Set` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set
-pub impl @JsRuntime.JsValue for Set with as_any(self : Set) {
+pub impl @JsRuntime.JsValue for Set with fn as_any(self : Set) {
   self.as_any()
 }
 
@@ -180,43 +231,73 @@ extern "js" fn collection_set_new() -> Set =
 /// Creates a `Set` (`new Set(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/Set
 pub fn Set::new() -> Set raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(collection_set_new()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(collection_set_new()) }),
+  )
 }
 
 ///|
-extern "js" fn collection_set_add(set_self : Set, value : @JsRuntime.Any) -> Unit =
+extern "js" fn collection_set_add(
+  set_self : Set,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (set_self, value) => set_self.add(value)
 
 ///|
 /// Calls `Set.prototype.add()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/add
-pub fn Set::add(self : Set, value : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    collection_set_add(self, value)
-    @JsRuntime.undefined()
-  }))
+pub fn Set::add(
+  self : Set,
+  value : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      collection_set_add(self, value)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn collection_set_has(set_self : Set, value : @JsRuntime.Any) -> Bool =
+extern "js" fn collection_set_has(
+  set_self : Set,
+  value : @JsRuntime.Any,
+) -> Bool =
   #| (set_self, value) => set_self.has(value)
 
 ///|
 /// Calls `Set.prototype.has()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/has
-pub fn Set::has(self : Set, value : @JsRuntime.Any) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(collection_set_has(self, value)) }))
+pub fn Set::has(
+  self : Set,
+  value : @JsRuntime.Any,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(collection_set_has(self, value))
+    }),
+  )
 }
 
 ///|
-extern "js" fn collection_set_delete_(set_self : Set, value : @JsRuntime.Any) -> Bool =
+extern "js" fn collection_set_delete_(
+  set_self : Set,
+  value : @JsRuntime.Any,
+) -> Bool =
   #| (set_self, value) => set_self.delete(value)
 
 ///|
 /// Calls `Set.prototype.delete()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/delete
-pub fn Set::delete_(self : Set, value : @JsRuntime.Any) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(collection_set_delete_(self, value)) }))
+pub fn Set::delete_(
+  self : Set,
+  value : @JsRuntime.Any,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(collection_set_delete_(self, value))
+    }),
+  )
 }
 
 ///|
@@ -227,10 +308,12 @@ extern "js" fn collection_set_clear(set_self : Set) -> Unit =
 /// Calls `Set.prototype.clear()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/clear
 pub fn Set::clear(self : Set) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    collection_set_clear(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      collection_set_clear(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -240,22 +323,30 @@ extern "js" fn collection_set_get_size(set_self : Set) -> @JsRuntime.Any =
 ///|
 /// Reads `Set.prototype.size`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/size
-pub fn Set::size(self : Set) -> Int {
+pub fn Set::size(self : Set) -> Int32 {
   @JsRuntime.to_int32(collection_set_get_size(self))
 }
 
 ///|
-extern "js" fn collection_set_for_each(set_self : Set, fn_ : @JsRuntime.Any) -> Unit =
+extern "js" fn collection_set_for_each(
+  set_self : Set,
+  fn_ : @JsRuntime.Any,
+) -> Unit =
   #| (set_self, fn_) => set_self.forEach(fn_)
 
 ///|
 /// Calls `Set.prototype.forEach()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/forEach
-pub fn Set::for_each(self : Set, fn_ : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    collection_set_for_each(self, fn_)
-    @JsRuntime.undefined()
-  }))
+pub fn Set::for_each(
+  self : Set,
+  fn_ : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      collection_set_for_each(self, fn_)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -264,4 +355,3 @@ pub fn Set::for_each(self : Set, fn_ : @JsRuntime.Any) -> Unit raise @JsRuntime.
 pub fn Set::iter(self : Set) -> Iter[@JsRuntime.Any] {
   @JsRuntime.iter_of(self.as_any())
 }
-

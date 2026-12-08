@@ -14,7 +14,7 @@ pub fn Performance::as_any(self : Performance) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Performance` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Performance
-pub impl @JsRuntime.JsValue for Performance with as_any(self : Performance) {
+pub impl @JsRuntime.JsValue for Performance with fn as_any(self : Performance) {
   self.as_any()
 }
 
@@ -26,8 +26,17 @@ pub fn Performance::as_event_target(self : Performance) -> @Event.EventTarget = 
 ///|
 /// Subscribe to `type_` events on this `Performance` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Performance
-pub fn Performance::on(self : Performance, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn Performance::on(
+  self : Performance,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -53,18 +62,26 @@ pub fn[S : @JsRuntime.JsValue] Performance::cast(value : S) -> Performance? {
 }
 
 ///|
-extern "js" fn performance_performance_now(performance_self : Performance) -> Double =
+extern "js" fn performance_performance_now(
+  performance_self : Performance,
+) -> Double =
   #| (performance_self) => performance_self.now()
 
 ///|
 /// Calls `Performance.prototype.now()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Performance/now
 pub fn Performance::now(self : Performance) -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(performance_performance_now(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(performance_performance_now(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn performance_performance_get_time_origin(performance_self : Performance) -> Double =
+extern "js" fn performance_performance_get_time_origin(
+  performance_self : Performance,
+) -> Double =
   #| (performance_self) => performance_self.timeOrigin
 
 ///|
@@ -75,101 +92,205 @@ pub fn Performance::time_origin(self : Performance) -> Double {
 }
 
 ///|
-extern "js" fn performance_performance_to_json(performance_self : Performance) -> @JsRuntime.Any =
+extern "js" fn performance_performance_to_json(
+  performance_self : Performance,
+) -> @JsRuntime.Any =
   #| (performance_self) => performance_self.toJSON()
 
 ///|
 /// Calls `Performance.prototype.toJSON()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Performance/toJSON
-pub fn Performance::to_json(self : Performance) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(performance_performance_to_json(self)) }))
+pub fn Performance::to_json(
+  self : Performance,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(performance_performance_to_json(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn performance_performance_mark(performance_self : Performance, mark_name : String) -> @JsRuntime.Any =
+extern "js" fn performance_performance_mark(
+  performance_self : Performance,
+  mark_name : String,
+) -> @JsRuntime.Any =
   #| (performance_self, mark_name) => performance_self.mark(mark_name)
 
 ///|
 /// Calls `Performance.prototype.mark()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Performance/mark
-pub fn Performance::mark(self : Performance, mark_name : String) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(performance_performance_mark(self, mark_name)) }))
+pub fn Performance::mark(
+  self : Performance,
+  mark_name : String,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(performance_performance_mark(self, mark_name))
+    }),
+  )
 }
 
 ///|
-extern "js" fn performance_performance_measure(performance_self : Performance, measure_name : String, start_or_measure_options : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn performance_performance_measure(
+  performance_self : Performance,
+  measure_name : String,
+  start_or_measure_options : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (performance_self, measure_name, start_or_measure_options) => performance_self.measure(measure_name, start_or_measure_options)
 
 ///|
 /// Calls `Performance.prototype.measure()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Performance/measure
-pub fn Performance::measure(self : Performance, measure_name : String, start_or_measure_options? : String) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(performance_performance_measure(self, measure_name, @JsRuntime.from_option_undef(start_or_measure_options))) }))
+pub fn Performance::measure(
+  self : Performance,
+  measure_name : String,
+  start_or_measure_options? : String,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        performance_performance_measure(
+          self,
+          measure_name,
+          @JsRuntime.from_option_undef(start_or_measure_options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn performance_performance_get_entries_by_name(performance_self : Performance, name : String) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn performance_performance_get_entries_by_name(
+  performance_self : Performance,
+  name : String,
+) -> FixedArray[@JsRuntime.Any] =
   #| (performance_self, name) => performance_self.getEntriesByName(name)
 
 ///|
 /// Calls `Performance.prototype.getEntriesByName()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Performance/getEntriesByName
-pub fn Performance::get_entries_by_name(self : Performance, name : String) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(performance_performance_get_entries_by_name(self, name)) })))
+pub fn Performance::get_entries_by_name(
+  self : Performance,
+  name : String,
+) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          performance_performance_get_entries_by_name(self, name),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn performance_performance_get_entries_by_type(performance_self : Performance, type_ : String) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn performance_performance_get_entries_by_type(
+  performance_self : Performance,
+  type_ : String,
+) -> FixedArray[@JsRuntime.Any] =
   #| (performance_self, type_) => performance_self.getEntriesByType(type_)
 
 ///|
 /// Calls `Performance.prototype.getEntriesByType()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Performance/getEntriesByType
-pub fn Performance::get_entries_by_type(self : Performance, type_ : String) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(performance_performance_get_entries_by_type(self, type_)) })))
+pub fn Performance::get_entries_by_type(
+  self : Performance,
+  type_ : String,
+) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          performance_performance_get_entries_by_type(self, type_),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn performance_performance_get_entries(performance_self : Performance) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn performance_performance_get_entries(
+  performance_self : Performance,
+) -> FixedArray[@JsRuntime.Any] =
   #| (performance_self) => performance_self.getEntries()
 
 ///|
 /// Calls `Performance.prototype.getEntries()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Performance/getEntries
-pub fn Performance::get_entries(self : Performance) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(performance_performance_get_entries(self)) })))
+pub fn Performance::get_entries(
+  self : Performance,
+) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(performance_performance_get_entries(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn performance_performance_clear_marks(performance_self : Performance, mark_name : @JsRuntime.Any) -> Unit =
+extern "js" fn performance_performance_clear_marks(
+  performance_self : Performance,
+  mark_name : @JsRuntime.Any,
+) -> Unit =
   #| (performance_self, mark_name) => performance_self.clearMarks(mark_name)
 
 ///|
 /// Calls `Performance.prototype.clearMarks()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Performance/clearMarks
-pub fn Performance::clear_marks(self : Performance, mark_name? : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    performance_performance_clear_marks(self, @JsRuntime.from_option_undef(mark_name))
-    @JsRuntime.undefined()
-  }))
+pub fn Performance::clear_marks(
+  self : Performance,
+  mark_name? : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      performance_performance_clear_marks(
+        self,
+        @JsRuntime.from_option_undef(mark_name),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn performance_performance_clear_measures(performance_self : Performance, measure_name : @JsRuntime.Any) -> Unit =
+extern "js" fn performance_performance_clear_measures(
+  performance_self : Performance,
+  measure_name : @JsRuntime.Any,
+) -> Unit =
   #| (performance_self, measure_name) => performance_self.clearMeasures(measure_name)
 
 ///|
 /// Calls `Performance.prototype.clearMeasures()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Performance/clearMeasures
-pub fn Performance::clear_measures(self : Performance, measure_name? : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    performance_performance_clear_measures(self, @JsRuntime.from_option_undef(measure_name))
-    @JsRuntime.undefined()
-  }))
+pub fn Performance::clear_measures(
+  self : Performance,
+  measure_name? : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      performance_performance_clear_measures(
+        self,
+        @JsRuntime.from_option_undef(measure_name),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn performance_performance_add_event_listener(performance_self : Performance, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn performance_performance_add_event_listener(
+  performance_self : Performance,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (performance_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -182,15 +303,38 @@ extern "js" fn performance_performance_add_event_listener(performance_self : Per
 ///|
 /// Calls `Performance.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Performance/addEventListener
-pub fn Performance::add_event_listener(self : Performance, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    performance_performance_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn Performance::add_event_listener(
+  self : Performance,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      performance_performance_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn performance_performance_remove_event_listener(performance_self : Performance, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn performance_performance_remove_event_listener(
+  performance_self : Performance,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (performance_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -200,22 +344,44 @@ extern "js" fn performance_performance_remove_event_listener(performance_self : 
 ///|
 /// Calls `Performance.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Performance/removeEventListener
-pub fn Performance::remove_event_listener(self : Performance, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    performance_performance_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn Performance::remove_event_listener(
+  self : Performance,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      performance_performance_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn performance_performance_dispatch_event(performance_self : Performance, event : @Event.Event) -> Bool =
+extern "js" fn performance_performance_dispatch_event(
+  performance_self : Performance,
+  event : @Event.Event,
+) -> Bool =
   #| (performance_self, event) => performance_self.dispatchEvent(event)
 
 ///|
 /// Calls `Performance.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Performance/dispatchEvent
-pub fn Performance::dispatch_event(self : Performance, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(performance_performance_dispatch_event(self, event)) }))
+pub fn Performance::dispatch_event(
+  self : Performance,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(performance_performance_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -228,4 +394,3 @@ extern "js" fn performance_performance_global() -> Performance =
 pub fn performance() -> Performance {
   performance_performance_global()
 }
-

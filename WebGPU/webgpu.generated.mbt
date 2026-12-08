@@ -22,7 +22,7 @@ pub extend GPULoadOp with @debug.Debug::{to_repr}
 ///|
 /// Format `GPULoadOp` as its WebIDL string.
 /// Docs: https://gpuweb.github.io/gpuweb/
-pub impl Show for GPULoadOp with output(self, logger) {
+pub impl Show for GPULoadOp with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -74,7 +74,7 @@ pub extend GPUStoreOp with @debug.Debug::{to_repr}
 ///|
 /// Format `GPUStoreOp` as its WebIDL string.
 /// Docs: https://gpuweb.github.io/gpuweb/
-pub impl Show for GPUStoreOp with output(self, logger) {
+pub impl Show for GPUStoreOp with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -127,7 +127,7 @@ pub extend GPUCullMode with @debug.Debug::{to_repr}
 ///|
 /// Format `GPUCullMode` as its WebIDL string.
 /// Docs: https://gpuweb.github.io/gpuweb/
-pub impl Show for GPUCullMode with output(self, logger) {
+pub impl Show for GPUCullMode with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -181,7 +181,7 @@ pub extend GPUFrontFace with @debug.Debug::{to_repr}
 ///|
 /// Format `GPUFrontFace` as its WebIDL string.
 /// Docs: https://gpuweb.github.io/gpuweb/
-pub impl Show for GPUFrontFace with output(self, logger) {
+pub impl Show for GPUFrontFace with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -233,7 +233,7 @@ pub extend GPUQueryType with @debug.Debug::{to_repr}
 ///|
 /// Format `GPUQueryType` as its WebIDL string.
 /// Docs: https://gpuweb.github.io/gpuweb/
-pub impl Show for GPUQueryType with output(self, logger) {
+pub impl Show for GPUQueryType with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -285,7 +285,7 @@ pub extend GPUFilterMode with @debug.Debug::{to_repr}
 ///|
 /// Format `GPUFilterMode` as its WebIDL string.
 /// Docs: https://gpuweb.github.io/gpuweb/
-pub impl Show for GPUFilterMode with output(self, logger) {
+pub impl Show for GPUFilterMode with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -338,7 +338,7 @@ pub extend GPUAddressMode with @debug.Debug::{to_repr}
 ///|
 /// Format `GPUAddressMode` as its WebIDL string.
 /// Docs: https://gpuweb.github.io/gpuweb/
-pub impl Show for GPUAddressMode with output(self, logger) {
+pub impl Show for GPUAddressMode with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -393,7 +393,7 @@ pub extend GPUErrorFilter with @debug.Debug::{to_repr}
 ///|
 /// Format `GPUErrorFilter` as its WebIDL string.
 /// Docs: https://gpuweb.github.io/gpuweb/
-pub impl Show for GPUErrorFilter with output(self, logger) {
+pub impl Show for GPUErrorFilter with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -470,7 +470,7 @@ pub extend GPUFeatureName with @debug.Debug::{to_repr}
 ///|
 /// Format `GPUFeatureName` as its WebIDL string.
 /// Docs: https://gpuweb.github.io/gpuweb/
-pub impl Show for GPUFeatureName with output(self, logger) {
+pub impl Show for GPUFeatureName with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -568,7 +568,7 @@ pub extend GPUIndexFormat with @debug.Debug::{to_repr}
 ///|
 /// Format `GPUIndexFormat` as its WebIDL string.
 /// Docs: https://gpuweb.github.io/gpuweb/
-pub impl Show for GPUIndexFormat with output(self, logger) {
+pub impl Show for GPUIndexFormat with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -621,7 +621,7 @@ pub extend GPUTextureAspect with @debug.Debug::{to_repr}
 ///|
 /// Format `GPUTextureAspect` as its WebIDL string.
 /// Docs: https://gpuweb.github.io/gpuweb/
-pub impl Show for GPUTextureAspect with output(self, logger) {
+pub impl Show for GPUTextureAspect with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -774,7 +774,7 @@ pub extend GPUTextureFormat with @debug.Debug::{to_repr}
 ///|
 /// Format `GPUTextureFormat` as its WebIDL string.
 /// Docs: https://gpuweb.github.io/gpuweb/
-pub impl Show for GPUTextureFormat with output(self, logger) {
+pub impl Show for GPUTextureFormat with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -1023,7 +1023,7 @@ pub extend GPUAutoLayoutMode with @debug.Debug::{to_repr}
 ///|
 /// Format `GPUAutoLayoutMode` as its WebIDL string.
 /// Docs: https://gpuweb.github.io/gpuweb/
-pub impl Show for GPUAutoLayoutMode with output(self, logger) {
+pub impl Show for GPUAutoLayoutMode with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -1074,7 +1074,7 @@ pub extend GPUBufferMapState with @debug.Debug::{to_repr}
 ///|
 /// Format `GPUBufferMapState` as its WebIDL string.
 /// Docs: https://gpuweb.github.io/gpuweb/
-pub impl Show for GPUBufferMapState with output(self, logger) {
+pub impl Show for GPUBufferMapState with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -1128,7 +1128,7 @@ pub extend GPUCanvasAlphaMode with @debug.Debug::{to_repr}
 ///|
 /// Format `GPUCanvasAlphaMode` as its WebIDL string.
 /// Docs: https://gpuweb.github.io/gpuweb/
-pub impl Show for GPUCanvasAlphaMode with output(self, logger) {
+pub impl Show for GPUCanvasAlphaMode with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -1186,7 +1186,7 @@ pub extend GPUCompareFunction with @debug.Debug::{to_repr}
 ///|
 /// Format `GPUCompareFunction` as its WebIDL string.
 /// Docs: https://gpuweb.github.io/gpuweb/
-pub impl Show for GPUCompareFunction with output(self, logger) {
+pub impl Show for GPUCompareFunction with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -1250,7 +1250,7 @@ pub extend GPUPowerPreference with @debug.Debug::{to_repr}
 ///|
 /// Format `GPUPowerPreference` as its WebIDL string.
 /// Docs: https://gpuweb.github.io/gpuweb/
-pub impl Show for GPUPowerPreference with output(self, logger) {
+pub impl Show for GPUPowerPreference with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -1302,7 +1302,7 @@ pub extend GPUDeviceLostReason with @debug.Debug::{to_repr}
 ///|
 /// Format `GPUDeviceLostReason` as its WebIDL string.
 /// Docs: https://gpuweb.github.io/gpuweb/
-pub impl Show for GPUDeviceLostReason with output(self, logger) {
+pub impl Show for GPUDeviceLostReason with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -1354,7 +1354,7 @@ pub extend GPUMipmapFilterMode with @debug.Debug::{to_repr}
 ///|
 /// Format `GPUMipmapFilterMode` as its WebIDL string.
 /// Docs: https://gpuweb.github.io/gpuweb/
-pub impl Show for GPUMipmapFilterMode with output(self, logger) {
+pub impl Show for GPUMipmapFilterMode with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -1407,7 +1407,7 @@ pub extend GPUTextureDimension with @debug.Debug::{to_repr}
 ///|
 /// Format `GPUTextureDimension` as its WebIDL string.
 /// Docs: https://gpuweb.github.io/gpuweb/
-pub impl Show for GPUTextureDimension with output(self, logger) {
+pub impl Show for GPUTextureDimension with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -1464,7 +1464,7 @@ pub extend GPUPrimitiveTopology with @debug.Debug::{to_repr}
 ///|
 /// Format `GPUPrimitiveTopology` as its WebIDL string.
 /// Docs: https://gpuweb.github.io/gpuweb/
-pub impl Show for GPUPrimitiveTopology with output(self, logger) {
+pub impl Show for GPUPrimitiveTopology with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -1526,7 +1526,7 @@ pub extend GPUTextureViewDimension with @debug.Debug::{to_repr}
 ///|
 /// Format `GPUTextureViewDimension` as its WebIDL string.
 /// Docs: https://gpuweb.github.io/gpuweb/
-pub impl Show for GPUTextureViewDimension with output(self, logger) {
+pub impl Show for GPUTextureViewDimension with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -1538,7 +1538,9 @@ pub extend GPUTextureViewDimension with Show::{output}
 ///|
 /// Convert `GPUTextureViewDimension` to its JavaScript string value.
 /// Docs: https://gpuweb.github.io/gpuweb/
-pub fn GPUTextureViewDimension::to_string(self : GPUTextureViewDimension) -> String {
+pub fn GPUTextureViewDimension::to_string(
+  self : GPUTextureViewDimension,
+) -> String {
   match self {
     V1d => "1d"
     V2d => "2d"
@@ -1552,7 +1554,9 @@ pub fn GPUTextureViewDimension::to_string(self : GPUTextureViewDimension) -> Str
 ///|
 /// Parse `GPUTextureViewDimension` from its JavaScript string value.
 /// Docs: https://gpuweb.github.io/gpuweb/
-pub fn GPUTextureViewDimension::from_string(s : String) -> GPUTextureViewDimension? {
+pub fn GPUTextureViewDimension::from_string(
+  s : String,
+) -> GPUTextureViewDimension? {
   match s {
     "1d" => Some(V1d)
     "2d" => Some(V2d)
@@ -1587,7 +1591,7 @@ pub extend GPUCompilationMessageType with @debug.Debug::{to_repr}
 ///|
 /// Format `GPUCompilationMessageType` as its WebIDL string.
 /// Docs: https://gpuweb.github.io/gpuweb/
-pub impl Show for GPUCompilationMessageType with output(self, logger) {
+pub impl Show for GPUCompilationMessageType with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -1599,7 +1603,9 @@ pub extend GPUCompilationMessageType with Show::{output}
 ///|
 /// Convert `GPUCompilationMessageType` to its JavaScript string value.
 /// Docs: https://gpuweb.github.io/gpuweb/
-pub fn GPUCompilationMessageType::to_string(self : GPUCompilationMessageType) -> String {
+pub fn GPUCompilationMessageType::to_string(
+  self : GPUCompilationMessageType,
+) -> String {
   match self {
     Error => "error"
     Warning => "warning"
@@ -1610,7 +1616,9 @@ pub fn GPUCompilationMessageType::to_string(self : GPUCompilationMessageType) ->
 ///|
 /// Parse `GPUCompilationMessageType` from its JavaScript string value.
 /// Docs: https://gpuweb.github.io/gpuweb/
-pub fn GPUCompilationMessageType::from_string(s : String) -> GPUCompilationMessageType? {
+pub fn GPUCompilationMessageType::from_string(
+  s : String,
+) -> GPUCompilationMessageType? {
   match s {
     "error" => Some(Error)
     "warning" => Some(Warning)
@@ -1623,7 +1631,7 @@ pub fn GPUCompilationMessageType::from_string(s : String) -> GPUCompilationMessa
 /// Implemented by `GPUError` and every interface inheriting from it.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUError
 pub(open) trait IsGPUError {
-  as_gpu_error(Self) -> GPUError
+  fn as_gpu_error(Self) -> GPUError
 }
 
 ///|
@@ -1636,7 +1644,7 @@ pub fn GPUError::as_gpu_error(self : GPUError) -> GPUError {
 ///|
 /// `GPUError` is its own `IsGPUError`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUError
-pub impl IsGPUError for GPUError with as_gpu_error(self : GPUError) {
+pub impl IsGPUError for GPUError with fn as_gpu_error(self : GPUError) {
   self
 }
 
@@ -1654,7 +1662,7 @@ pub fn GPU::as_any(self : GPU) -> @JsRuntime.Any = "%identity"
 ///|
 /// `GPU` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPU
-pub impl @JsRuntime.JsValue for GPU with as_any(self : GPU) {
+pub impl @JsRuntime.JsValue for GPU with fn as_any(self : GPU) {
   self.as_any()
 }
 
@@ -1675,7 +1683,13 @@ pub fn[S : @JsRuntime.JsValue] GPU::cast(value : S) -> GPU? {
 }
 
 ///|
-extern "js" fn webgpu_gpu_request_adapter(gpu_self : GPU, feature_level : @JsRuntime.Any, power_preference : @JsRuntime.Any, force_fallback_adapter : @JsRuntime.Any, xr_compatible : @JsRuntime.Any) -> @JsRuntime.Promise[GPUAdapter] =
+extern "js" fn webgpu_gpu_request_adapter(
+  gpu_self : GPU,
+  feature_level : @JsRuntime.Any,
+  power_preference : @JsRuntime.Any,
+  force_fallback_adapter : @JsRuntime.Any,
+  xr_compatible : @JsRuntime.Any,
+) -> @JsRuntime.Promise[GPUAdapter] =
   #| (gpu_self, feature_level, power_preference, force_fallback_adapter, xr_compatible) => {
   #|   let _i;
   #|   if (feature_level !== undefined) (_i || (_i = {})).featureLevel = feature_level;
@@ -1688,8 +1702,24 @@ extern "js" fn webgpu_gpu_request_adapter(gpu_self : GPU, feature_level : @JsRun
 ///|
 /// Calls `GPU.prototype.requestAdapter()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPU/requestAdapter
-pub async fn GPU::request_adapter(self : GPU, feature_level? : String, power_preference? : GPUPowerPreference, force_fallback_adapter? : Bool, xr_compatible? : Bool) -> GPUAdapter raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { webgpu_gpu_request_adapter(self, @JsRuntime.from_option_undef(feature_level), @JsRuntime.from_option_undef(power_preference.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(force_fallback_adapter), @JsRuntime.from_option_undef(xr_compatible)) }).wait()
+pub async fn GPU::request_adapter(
+  self : GPU,
+  feature_level? : String,
+  power_preference? : GPUPowerPreference,
+  force_fallback_adapter? : Bool,
+  xr_compatible? : Bool,
+) -> GPUAdapter raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    webgpu_gpu_request_adapter(
+      self,
+      @JsRuntime.from_option_undef(feature_level),
+      @JsRuntime.from_option_undef(
+        power_preference.map(fn(v) { v.to_string() }),
+      ),
+      @JsRuntime.from_option_undef(force_fallback_adapter),
+      @JsRuntime.from_option_undef(xr_compatible),
+    )
+  }).wait()
 }
 
 ///|
@@ -1699,11 +1729,24 @@ extern "js" fn webgpu_gpu_get_preferred_canvas_format(gpu_self : GPU) -> String 
 ///|
 /// Calls `GPU.prototype.getPreferredCanvasFormat()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPU/getPreferredCanvasFormat
-pub fn GPU::get_preferred_canvas_format(self : GPU) -> GPUTextureFormat raise @JsRuntime.JsError {
-  (match GPUTextureFormat::from_string(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpu_get_preferred_canvas_format(self)) }))) { Some(v) => v; None => abort("unexpected GPUTextureFormat") })
+pub fn GPU::get_preferred_canvas_format(
+  self : GPU,
+) -> GPUTextureFormat raise @JsRuntime.JsError {
+  match
+    GPUTextureFormat::from_string(
+      @JsRuntime.from_any(
+        @JsRuntime.try_sync(fn() {
+          @JsRuntime.as_any(webgpu_gpu_get_preferred_canvas_format(self))
+        }),
+      ),
+    ) {
+    Some(v) => v
+    None => abort("unexpected GPUTextureFormat")
+  }
 }
 
 // skip GPU.wgslLanguageFeatures: unknown interface WGSLLanguageFeatures
+
 ///|
 /// Opaque handle to a JavaScript `GPUError`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUError
@@ -1718,7 +1761,7 @@ pub fn GPUError::as_any(self : GPUError) -> @JsRuntime.Any = "%identity"
 ///|
 /// `GPUError` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUError
-pub impl @JsRuntime.JsValue for GPUError with as_any(self : GPUError) {
+pub impl @JsRuntime.JsValue for GPUError with fn as_any(self : GPUError) {
   self.as_any()
 }
 
@@ -1763,7 +1806,7 @@ pub fn GPUQueue::as_any(self : GPUQueue) -> @JsRuntime.Any = "%identity"
 ///|
 /// `GPUQueue` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUQueue
-pub impl @JsRuntime.JsValue for GPUQueue with as_any(self : GPUQueue) {
+pub impl @JsRuntime.JsValue for GPUQueue with fn as_any(self : GPUQueue) {
   self.as_any()
 }
 
@@ -1784,46 +1827,92 @@ pub fn[S : @JsRuntime.JsValue] GPUQueue::cast(value : S) -> GPUQueue? {
 }
 
 ///|
-extern "js" fn webgpu_gpuqueue_submit(gpuqueue_self : GPUQueue, command_buffers : FixedArray[GPUCommandBuffer]) -> Unit =
+extern "js" fn webgpu_gpuqueue_submit(
+  gpuqueue_self : GPUQueue,
+  command_buffers : FixedArray[GPUCommandBuffer],
+) -> Unit =
   #| (gpuqueue_self, command_buffers) => gpuqueue_self.submit(command_buffers)
 
 ///|
 /// Calls `GPUQueue.prototype.submit()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUQueue/submit
-pub fn GPUQueue::submit(self : GPUQueue, command_buffers : ArrayView[GPUCommandBuffer]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpuqueue_submit(self, FixedArray::from_array(command_buffers))
-    @JsRuntime.undefined()
-  }))
+pub fn GPUQueue::submit(
+  self : GPUQueue,
+  command_buffers : ArrayView[GPUCommandBuffer],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpuqueue_submit(self, FixedArray::from_array(command_buffers))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpuqueue_on_submitted_work_done(gpuqueue_self : GPUQueue) -> @JsRuntime.Promise[Unit] =
+extern "js" fn webgpu_gpuqueue_on_submitted_work_done(
+  gpuqueue_self : GPUQueue,
+) -> @JsRuntime.Promise[Unit] =
   #| (gpuqueue_self) => gpuqueue_self.onSubmittedWorkDone()
 
 ///|
 /// Calls `GPUQueue.prototype.onSubmittedWorkDone()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUQueue/onSubmittedWorkDone
-pub async fn GPUQueue::on_submitted_work_done(self : GPUQueue) -> Unit raise @JsRuntime.JsError {
+pub async fn GPUQueue::on_submitted_work_done(
+  self : GPUQueue,
+) -> Unit raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { webgpu_gpuqueue_on_submitted_work_done(self) }).wait()
 }
 
 ///|
-extern "js" fn webgpu_gpuqueue_write_buffer(gpuqueue_self : GPUQueue, buffer : GPUBuffer, buffer_offset : Double, data : Bytes, data_offset : @JsRuntime.Any, size : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpuqueue_write_buffer(
+  gpuqueue_self : GPUQueue,
+  buffer : GPUBuffer,
+  buffer_offset : Double,
+  data : Bytes,
+  data_offset : @JsRuntime.Any,
+  size : @JsRuntime.Any,
+) -> Unit =
   #| (gpuqueue_self, buffer, buffer_offset, data, data_offset, size) => gpuqueue_self.writeBuffer(buffer, buffer_offset, data, data_offset, size)
 
 ///|
 /// Calls `GPUQueue.prototype.writeBuffer()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUQueue/writeBuffer
-pub fn GPUQueue::write_buffer(self : GPUQueue, buffer : GPUBuffer, buffer_offset : Double, data : Bytes, data_offset? : Double, size? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpuqueue_write_buffer(self, buffer, buffer_offset, data, @JsRuntime.from_option_undef(data_offset), @JsRuntime.from_option_undef(size))
-    @JsRuntime.undefined()
-  }))
+pub fn GPUQueue::write_buffer(
+  self : GPUQueue,
+  buffer : GPUBuffer,
+  buffer_offset : Double,
+  data : Bytes,
+  data_offset? : Double,
+  size? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpuqueue_write_buffer(
+        self,
+        buffer,
+        buffer_offset,
+        data,
+        @JsRuntime.from_option_undef(data_offset),
+        @JsRuntime.from_option_undef(size),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpuqueue_write_texture(gpuqueue_self : GPUQueue, texture : @JsRuntime.Any, mip_level : @JsRuntime.Any, origin : @JsRuntime.Any, aspect : @JsRuntime.Any, data : Bytes, offset : @JsRuntime.Any, bytes_per_row : @JsRuntime.Any, rows_per_image : @JsRuntime.Any, size : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpuqueue_write_texture(
+  gpuqueue_self : GPUQueue,
+  texture : @JsRuntime.Any,
+  mip_level : @JsRuntime.Any,
+  origin : @JsRuntime.Any,
+  aspect : @JsRuntime.Any,
+  data : Bytes,
+  offset : @JsRuntime.Any,
+  bytes_per_row : @JsRuntime.Any,
+  rows_per_image : @JsRuntime.Any,
+  size : @JsRuntime.Any,
+) -> Unit =
   #| (gpuqueue_self, texture, mip_level, origin, aspect, data, offset, bytes_per_row, rows_per_image, size) => {
   #|   const _i = {};
   #|   _i.texture = texture;
@@ -1840,15 +1929,51 @@ extern "js" fn webgpu_gpuqueue_write_texture(gpuqueue_self : GPUQueue, texture :
 ///|
 /// Calls `GPUQueue.prototype.writeTexture()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUQueue/writeTexture
-pub fn GPUQueue::write_texture(self : GPUQueue, texture~ : GPUTexture, mip_level? : Int, origin? : @JsRuntime.Any, aspect? : GPUTextureAspect, data : Bytes, offset? : Double, bytes_per_row? : Int, rows_per_image? : Int, size : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpuqueue_write_texture(self, @JsRuntime.any(texture), @JsRuntime.from_option_undef(mip_level), @JsRuntime.from_option_undef(origin), @JsRuntime.from_option_undef(aspect.map(fn(v) { v.to_string() })), data, @JsRuntime.from_option_undef(offset), @JsRuntime.from_option_undef(bytes_per_row), @JsRuntime.from_option_undef(rows_per_image), size)
-    @JsRuntime.undefined()
-  }))
+pub fn GPUQueue::write_texture(
+  self : GPUQueue,
+  texture~ : GPUTexture,
+  mip_level? : Int32,
+  origin? : @JsRuntime.Any,
+  aspect? : GPUTextureAspect,
+  data : Bytes,
+  offset? : Double,
+  bytes_per_row? : Int32,
+  rows_per_image? : Int32,
+  size : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpuqueue_write_texture(
+        self,
+        @JsRuntime.any(texture),
+        @JsRuntime.from_option_undef(mip_level),
+        @JsRuntime.from_option_undef(origin),
+        @JsRuntime.from_option_undef(aspect.map(fn(v) { v.to_string() })),
+        data,
+        @JsRuntime.from_option_undef(offset),
+        @JsRuntime.from_option_undef(bytes_per_row),
+        @JsRuntime.from_option_undef(rows_per_image),
+        size,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpuqueue_copy_external_image_to_texture(gpuqueue_self : GPUQueue, source : @JsRuntime.Any, origin : @JsRuntime.Any, flip_y : @JsRuntime.Any, texture : @JsRuntime.Any, mip_level : @JsRuntime.Any, destination_origin : @JsRuntime.Any, aspect : @JsRuntime.Any, color_space : @JsRuntime.Any, premultiplied_alpha : @JsRuntime.Any, copy_size : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpuqueue_copy_external_image_to_texture(
+  gpuqueue_self : GPUQueue,
+  source : @JsRuntime.Any,
+  origin : @JsRuntime.Any,
+  flip_y : @JsRuntime.Any,
+  texture : @JsRuntime.Any,
+  mip_level : @JsRuntime.Any,
+  destination_origin : @JsRuntime.Any,
+  aspect : @JsRuntime.Any,
+  color_space : @JsRuntime.Any,
+  premultiplied_alpha : @JsRuntime.Any,
+  copy_size : @JsRuntime.Any,
+) -> Unit =
   #| (gpuqueue_self, source, origin, flip_y, texture, mip_level, destination_origin, aspect, color_space, premultiplied_alpha, copy_size) => {
   #|   const _i = {};
   #|   _i.source = source;
@@ -1867,11 +1992,37 @@ extern "js" fn webgpu_gpuqueue_copy_external_image_to_texture(gpuqueue_self : GP
 ///|
 /// Calls `GPUQueue.prototype.copyExternalImageToTexture()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUQueue/copyExternalImageToTexture
-pub fn GPUQueue::copy_external_image_to_texture(self : GPUQueue, source~ : @JsRuntime.Any, origin? : @JsRuntime.Any, flip_y? : Bool, texture~ : GPUTexture, mip_level? : Int, destination_origin? : @JsRuntime.Any, aspect? : GPUTextureAspect, color_space? : @Canvas.PredefinedColorSpace, premultiplied_alpha? : Bool, copy_size : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpuqueue_copy_external_image_to_texture(self, source, @JsRuntime.from_option_undef(origin), @JsRuntime.from_option_undef(flip_y), @JsRuntime.any(texture), @JsRuntime.from_option_undef(mip_level), @JsRuntime.from_option_undef(destination_origin), @JsRuntime.from_option_undef(aspect.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(color_space.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(premultiplied_alpha), copy_size)
-    @JsRuntime.undefined()
-  }))
+pub fn GPUQueue::copy_external_image_to_texture(
+  self : GPUQueue,
+  source~ : @JsRuntime.Any,
+  origin? : @JsRuntime.Any,
+  flip_y? : Bool,
+  texture~ : GPUTexture,
+  mip_level? : Int32,
+  destination_origin? : @JsRuntime.Any,
+  aspect? : GPUTextureAspect,
+  color_space? : @Canvas.PredefinedColorSpace,
+  premultiplied_alpha? : Bool,
+  copy_size : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpuqueue_copy_external_image_to_texture(
+        self,
+        source,
+        @JsRuntime.from_option_undef(origin),
+        @JsRuntime.from_option_undef(flip_y),
+        @JsRuntime.any(texture),
+        @JsRuntime.from_option_undef(mip_level),
+        @JsRuntime.from_option_undef(destination_origin),
+        @JsRuntime.from_option_undef(aspect.map(fn(v) { v.to_string() })),
+        @JsRuntime.from_option_undef(color_space.map(fn(v) { v.to_string() })),
+        @JsRuntime.from_option_undef(premultiplied_alpha),
+        copy_size,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1886,7 +2037,10 @@ pub fn GPUQueue::label(self : GPUQueue) -> String {
 }
 
 ///|
-extern "js" fn webgpu_gpuqueue_set_label(gpuqueue_self : GPUQueue, value : String) -> Unit =
+extern "js" fn webgpu_gpuqueue_set_label(
+  gpuqueue_self : GPUQueue,
+  value : String,
+) -> Unit =
   #| (gpuqueue_self, value) => { gpuqueue_self.label = value; }
 
 ///|
@@ -1910,7 +2064,7 @@ pub fn GPUBuffer::as_any(self : GPUBuffer) -> @JsRuntime.Any = "%identity"
 ///|
 /// `GPUBuffer` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUBuffer
-pub impl @JsRuntime.JsValue for GPUBuffer with as_any(self : GPUBuffer) {
+pub impl @JsRuntime.JsValue for GPUBuffer with fn as_any(self : GPUBuffer) {
   self.as_any()
 }
 
@@ -1942,47 +2096,89 @@ pub fn GPUBuffer::size(self : GPUBuffer) -> Double {
 }
 
 ///|
-extern "js" fn webgpu_gpubuffer_get_usage(gpubuffer_self : GPUBuffer) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpubuffer_get_usage(
+  gpubuffer_self : GPUBuffer,
+) -> @JsRuntime.Any =
   #| (gpubuffer_self) => ((gpubuffer_self.usage) | 0)
 
 ///|
 /// Reads `GPUBuffer.prototype.usage`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUBuffer/usage
-pub fn GPUBuffer::usage(self : GPUBuffer) -> Int {
+pub fn GPUBuffer::usage(self : GPUBuffer) -> Int32 {
   @JsRuntime.to_int32(webgpu_gpubuffer_get_usage(self))
 }
 
 ///|
-extern "js" fn webgpu_gpubuffer_get_map_state(gpubuffer_self : GPUBuffer) -> String =
+extern "js" fn webgpu_gpubuffer_get_map_state(
+  gpubuffer_self : GPUBuffer,
+) -> String =
   #| (gpubuffer_self) => gpubuffer_self.mapState
 
 ///|
 /// Reads `GPUBuffer.prototype.mapState`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUBuffer/mapState
 pub fn GPUBuffer::map_state(self : GPUBuffer) -> GPUBufferMapState {
-  (match GPUBufferMapState::from_string(webgpu_gpubuffer_get_map_state(self)) { Some(v) => v; None => abort("unexpected GPUBufferMapState") })
+  match GPUBufferMapState::from_string(webgpu_gpubuffer_get_map_state(self)) {
+    Some(v) => v
+    None => abort("unexpected GPUBufferMapState")
+  }
 }
 
 ///|
-extern "js" fn webgpu_gpubuffer_map_async(gpubuffer_self : GPUBuffer, mode : Int, offset : @JsRuntime.Any, size : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn webgpu_gpubuffer_map_async(
+  gpubuffer_self : GPUBuffer,
+  mode : Int32,
+  offset : @JsRuntime.Any,
+  size : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (gpubuffer_self, mode, offset, size) => gpubuffer_self.mapAsync(mode, offset, size)
 
 ///|
 /// Calls `GPUBuffer.prototype.mapAsync()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUBuffer/mapAsync
-pub async fn GPUBuffer::map_async(self : GPUBuffer, mode : Int, offset? : Double, size? : Double) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { webgpu_gpubuffer_map_async(self, mode, @JsRuntime.from_option_undef(offset), @JsRuntime.from_option_undef(size)) }).wait()
+pub async fn GPUBuffer::map_async(
+  self : GPUBuffer,
+  mode : Int32,
+  offset? : Double,
+  size? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    webgpu_gpubuffer_map_async(
+      self,
+      mode,
+      @JsRuntime.from_option_undef(offset),
+      @JsRuntime.from_option_undef(size),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn webgpu_gpubuffer_get_mapped_range(gpubuffer_self : GPUBuffer, offset : @JsRuntime.Any, size : @JsRuntime.Any) -> FixedArray[Byte] =
+extern "js" fn webgpu_gpubuffer_get_mapped_range(
+  gpubuffer_self : GPUBuffer,
+  offset : @JsRuntime.Any,
+  size : @JsRuntime.Any,
+) -> FixedArray[Byte] =
   #| (gpubuffer_self, offset, size) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(gpubuffer_self.getMappedRange(offset, size))
 
 ///|
 /// Calls `GPUBuffer.prototype.getMappedRange()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUBuffer/getMappedRange
-pub fn GPUBuffer::get_mapped_range(self : GPUBuffer, offset? : Double, size? : Double) -> FixedArray[Byte] raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpubuffer_get_mapped_range(self, @JsRuntime.from_option_undef(offset), @JsRuntime.from_option_undef(size))) }))
+pub fn GPUBuffer::get_mapped_range(
+  self : GPUBuffer,
+  offset? : Double,
+  size? : Double,
+) -> FixedArray[Byte] raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webgpu_gpubuffer_get_mapped_range(
+          self,
+          @JsRuntime.from_option_undef(offset),
+          @JsRuntime.from_option_undef(size),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -1993,10 +2189,12 @@ extern "js" fn webgpu_gpubuffer_unmap(gpubuffer_self : GPUBuffer) -> Unit =
 /// Calls `GPUBuffer.prototype.unmap()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUBuffer/unmap
 pub fn GPUBuffer::unmap(self : GPUBuffer) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpubuffer_unmap(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpubuffer_unmap(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -2007,10 +2205,12 @@ extern "js" fn webgpu_gpubuffer_destroy(gpubuffer_self : GPUBuffer) -> Unit =
 /// Calls `GPUBuffer.prototype.destroy()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUBuffer/destroy
 pub fn GPUBuffer::destroy(self : GPUBuffer) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpubuffer_destroy(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpubuffer_destroy(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -2025,7 +2225,10 @@ pub fn GPUBuffer::label(self : GPUBuffer) -> String {
 }
 
 ///|
-extern "js" fn webgpu_gpubuffer_set_label(gpubuffer_self : GPUBuffer, value : String) -> Unit =
+extern "js" fn webgpu_gpubuffer_set_label(
+  gpubuffer_self : GPUBuffer,
+  value : String,
+) -> Unit =
   #| (gpubuffer_self, value) => { gpubuffer_self.label = value; }
 
 ///|
@@ -2049,7 +2252,7 @@ pub fn GPUDevice::as_any(self : GPUDevice) -> @JsRuntime.Any = "%identity"
 ///|
 /// `GPUDevice` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice
-pub impl @JsRuntime.JsValue for GPUDevice with as_any(self : GPUDevice) {
+pub impl @JsRuntime.JsValue for GPUDevice with fn as_any(self : GPUDevice) {
   self.as_any()
 }
 
@@ -2061,8 +2264,17 @@ pub fn GPUDevice::as_event_target(self : GPUDevice) -> @Event.EventTarget = "%id
 ///|
 /// Subscribe to `type_` events on this `GPUDevice` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice
-pub fn GPUDevice::on(self : GPUDevice, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn GPUDevice::on(
+  self : GPUDevice,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -2088,7 +2300,9 @@ pub fn[S : @JsRuntime.JsValue] GPUDevice::cast(value : S) -> GPUDevice? {
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_get_features(gpudevice_self : GPUDevice) -> GPUSupportedFeatures =
+extern "js" fn webgpu_gpudevice_get_features(
+  gpudevice_self : GPUDevice,
+) -> GPUSupportedFeatures =
   #| (gpudevice_self) => gpudevice_self.features
 
 ///|
@@ -2099,7 +2313,9 @@ pub fn GPUDevice::features(self : GPUDevice) -> GPUSupportedFeatures {
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_get_limits(gpudevice_self : GPUDevice) -> GPUSupportedLimits =
+extern "js" fn webgpu_gpudevice_get_limits(
+  gpudevice_self : GPUDevice,
+) -> GPUSupportedLimits =
   #| (gpudevice_self) => gpudevice_self.limits
 
 ///|
@@ -2110,7 +2326,9 @@ pub fn GPUDevice::limits(self : GPUDevice) -> GPUSupportedLimits {
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_get_adapter_info(gpudevice_self : GPUDevice) -> GPUAdapterInfo =
+extern "js" fn webgpu_gpudevice_get_adapter_info(
+  gpudevice_self : GPUDevice,
+) -> GPUAdapterInfo =
   #| (gpudevice_self) => gpudevice_self.adapterInfo
 
 ///|
@@ -2121,7 +2339,9 @@ pub fn GPUDevice::adapter_info(self : GPUDevice) -> GPUAdapterInfo {
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_get_queue(gpudevice_self : GPUDevice) -> GPUQueue =
+extern "js" fn webgpu_gpudevice_get_queue(
+  gpudevice_self : GPUDevice,
+) -> GPUQueue =
   #| (gpudevice_self) => gpudevice_self.queue
 
 ///|
@@ -2139,14 +2359,22 @@ extern "js" fn webgpu_gpudevice_destroy(gpudevice_self : GPUDevice) -> Unit =
 /// Calls `GPUDevice.prototype.destroy()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/destroy
 pub fn GPUDevice::destroy(self : GPUDevice) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpudevice_destroy(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpudevice_destroy(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_create_buffer(gpudevice_self : GPUDevice, label : @JsRuntime.Any, size : @JsRuntime.Any, usage : @JsRuntime.Any, mapped_at_creation : @JsRuntime.Any) -> GPUBuffer =
+extern "js" fn webgpu_gpudevice_create_buffer(
+  gpudevice_self : GPUDevice,
+  label : @JsRuntime.Any,
+  size : @JsRuntime.Any,
+  usage : @JsRuntime.Any,
+  mapped_at_creation : @JsRuntime.Any,
+) -> GPUBuffer =
   #| (gpudevice_self, label, size, usage, mapped_at_creation) => {
   #|   const _i = {};
   #|   if (label !== undefined) _i.label = label;
@@ -2159,12 +2387,41 @@ extern "js" fn webgpu_gpudevice_create_buffer(gpudevice_self : GPUDevice, label 
 ///|
 /// Calls `GPUDevice.prototype.createBuffer()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/createBuffer
-pub fn GPUDevice::create_buffer(self : GPUDevice, label? : String, size~ : Double, usage~ : Int, mapped_at_creation? : Bool) -> GPUBuffer raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpudevice_create_buffer(self, @JsRuntime.from_option_undef(label), @JsRuntime.any(size), @JsRuntime.any(usage), @JsRuntime.from_option_undef(mapped_at_creation))) }))
+pub fn GPUDevice::create_buffer(
+  self : GPUDevice,
+  label? : String,
+  size~ : Double,
+  usage~ : Int32,
+  mapped_at_creation? : Bool,
+) -> GPUBuffer raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webgpu_gpudevice_create_buffer(
+          self,
+          @JsRuntime.from_option_undef(label),
+          @JsRuntime.any(size),
+          @JsRuntime.any(usage),
+          @JsRuntime.from_option_undef(mapped_at_creation),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_create_texture(gpudevice_self : GPUDevice, label : @JsRuntime.Any, size : @JsRuntime.Any, mip_level_count : @JsRuntime.Any, sample_count : @JsRuntime.Any, dimension : @JsRuntime.Any, format : @JsRuntime.Any, usage : @JsRuntime.Any, view_formats : @JsRuntime.Any, texture_binding_view_dimension : @JsRuntime.Any) -> GPUTexture =
+extern "js" fn webgpu_gpudevice_create_texture(
+  gpudevice_self : GPUDevice,
+  label : @JsRuntime.Any,
+  size : @JsRuntime.Any,
+  mip_level_count : @JsRuntime.Any,
+  sample_count : @JsRuntime.Any,
+  dimension : @JsRuntime.Any,
+  format : @JsRuntime.Any,
+  usage : @JsRuntime.Any,
+  view_formats : @JsRuntime.Any,
+  texture_binding_view_dimension : @JsRuntime.Any,
+) -> GPUTexture =
   #| (gpudevice_self, label, size, mip_level_count, sample_count, dimension, format, usage, view_formats, texture_binding_view_dimension) => {
   #|   const _i = {};
   #|   if (label !== undefined) _i.label = label;
@@ -2182,12 +2439,61 @@ extern "js" fn webgpu_gpudevice_create_texture(gpudevice_self : GPUDevice, label
 ///|
 /// Calls `GPUDevice.prototype.createTexture()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/createTexture
-pub fn GPUDevice::create_texture(self : GPUDevice, label? : String, size~ : @JsRuntime.Any, mip_level_count? : Int, sample_count? : Int, dimension? : GPUTextureDimension, format~ : GPUTextureFormat, usage~ : Int, view_formats? : ArrayView[GPUTextureFormat], texture_binding_view_dimension? : GPUTextureViewDimension) -> GPUTexture raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpudevice_create_texture(self, @JsRuntime.from_option_undef(label), size, @JsRuntime.from_option_undef(mip_level_count), @JsRuntime.from_option_undef(sample_count), @JsRuntime.from_option_undef(dimension.map(fn(v) { v.to_string() })), @JsRuntime.any(format.to_string()), @JsRuntime.any(usage), @JsRuntime.from_option_undef((match view_formats { None => None; Some(a) => Some(FixedArray::makei(a.length(), fn(i) { a[i].to_string() })) })), @JsRuntime.from_option_undef(texture_binding_view_dimension.map(fn(v) { v.to_string() })))) }))
+pub fn GPUDevice::create_texture(
+  self : GPUDevice,
+  label? : String,
+  size~ : @JsRuntime.Any,
+  mip_level_count? : Int32,
+  sample_count? : Int32,
+  dimension? : GPUTextureDimension,
+  format~ : GPUTextureFormat,
+  usage~ : Int32,
+  view_formats? : ArrayView[GPUTextureFormat],
+  texture_binding_view_dimension? : GPUTextureViewDimension,
+) -> GPUTexture raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webgpu_gpudevice_create_texture(
+          self,
+          @JsRuntime.from_option_undef(label),
+          size,
+          @JsRuntime.from_option_undef(mip_level_count),
+          @JsRuntime.from_option_undef(sample_count),
+          @JsRuntime.from_option_undef(dimension.map(fn(v) { v.to_string() })),
+          @JsRuntime.any(format.to_string()),
+          @JsRuntime.any(usage),
+          @JsRuntime.from_option_undef(
+            match view_formats {
+              None => None
+              Some(a) =>
+                Some(FixedArray::makei(a.length(), fn(i) { a[i].to_string() }))
+            },
+          ),
+          @JsRuntime.from_option_undef(
+            texture_binding_view_dimension.map(fn(v) { v.to_string() }),
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_create_sampler(gpudevice_self : GPUDevice, label : @JsRuntime.Any, address_mode_u : @JsRuntime.Any, address_mode_v : @JsRuntime.Any, address_mode_w : @JsRuntime.Any, mag_filter : @JsRuntime.Any, min_filter : @JsRuntime.Any, mipmap_filter : @JsRuntime.Any, lod_min_clamp : @JsRuntime.Any, lod_max_clamp : @JsRuntime.Any, compare : @JsRuntime.Any, max_anisotropy : @JsRuntime.Any) -> GPUSampler =
+extern "js" fn webgpu_gpudevice_create_sampler(
+  gpudevice_self : GPUDevice,
+  label : @JsRuntime.Any,
+  address_mode_u : @JsRuntime.Any,
+  address_mode_v : @JsRuntime.Any,
+  address_mode_w : @JsRuntime.Any,
+  mag_filter : @JsRuntime.Any,
+  min_filter : @JsRuntime.Any,
+  mipmap_filter : @JsRuntime.Any,
+  lod_min_clamp : @JsRuntime.Any,
+  lod_max_clamp : @JsRuntime.Any,
+  compare : @JsRuntime.Any,
+  max_anisotropy : @JsRuntime.Any,
+) -> GPUSampler =
   #| (gpudevice_self, label, address_mode_u, address_mode_v, address_mode_w, mag_filter, min_filter, mipmap_filter, lod_min_clamp, lod_max_clamp, compare, max_anisotropy) => {
   #|   let _i;
   #|   if (label !== undefined) (_i || (_i = {})).label = label;
@@ -2207,12 +2513,57 @@ extern "js" fn webgpu_gpudevice_create_sampler(gpudevice_self : GPUDevice, label
 ///|
 /// Calls `GPUDevice.prototype.createSampler()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/createSampler
-pub fn GPUDevice::create_sampler(self : GPUDevice, label? : String, address_mode_u? : GPUAddressMode, address_mode_v? : GPUAddressMode, address_mode_w? : GPUAddressMode, mag_filter? : GPUFilterMode, min_filter? : GPUFilterMode, mipmap_filter? : GPUMipmapFilterMode, lod_min_clamp? : Double, lod_max_clamp? : Double, compare? : GPUCompareFunction, max_anisotropy? : Int) -> GPUSampler raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpudevice_create_sampler(self, @JsRuntime.from_option_undef(label), @JsRuntime.from_option_undef(address_mode_u.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(address_mode_v.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(address_mode_w.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(mag_filter.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(min_filter.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(mipmap_filter.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(lod_min_clamp), @JsRuntime.from_option_undef(lod_max_clamp), @JsRuntime.from_option_undef(compare.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(max_anisotropy))) }))
+pub fn GPUDevice::create_sampler(
+  self : GPUDevice,
+  label? : String,
+  address_mode_u? : GPUAddressMode,
+  address_mode_v? : GPUAddressMode,
+  address_mode_w? : GPUAddressMode,
+  mag_filter? : GPUFilterMode,
+  min_filter? : GPUFilterMode,
+  mipmap_filter? : GPUMipmapFilterMode,
+  lod_min_clamp? : Double,
+  lod_max_clamp? : Double,
+  compare? : GPUCompareFunction,
+  max_anisotropy? : Int32,
+) -> GPUSampler raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webgpu_gpudevice_create_sampler(
+          self,
+          @JsRuntime.from_option_undef(label),
+          @JsRuntime.from_option_undef(
+            address_mode_u.map(fn(v) { v.to_string() }),
+          ),
+          @JsRuntime.from_option_undef(
+            address_mode_v.map(fn(v) { v.to_string() }),
+          ),
+          @JsRuntime.from_option_undef(
+            address_mode_w.map(fn(v) { v.to_string() }),
+          ),
+          @JsRuntime.from_option_undef(mag_filter.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(min_filter.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(
+            mipmap_filter.map(fn(v) { v.to_string() }),
+          ),
+          @JsRuntime.from_option_undef(lod_min_clamp),
+          @JsRuntime.from_option_undef(lod_max_clamp),
+          @JsRuntime.from_option_undef(compare.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(max_anisotropy),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_import_external_texture(gpudevice_self : GPUDevice, label : @JsRuntime.Any, source : @JsRuntime.Any, color_space : @JsRuntime.Any) -> GPUExternalTexture =
+extern "js" fn webgpu_gpudevice_import_external_texture(
+  gpudevice_self : GPUDevice,
+  label : @JsRuntime.Any,
+  source : @JsRuntime.Any,
+  color_space : @JsRuntime.Any,
+) -> GPUExternalTexture =
   #| (gpudevice_self, label, source, color_space) => {
   #|   const _i = {};
   #|   if (label !== undefined) _i.label = label;
@@ -2224,12 +2575,32 @@ extern "js" fn webgpu_gpudevice_import_external_texture(gpudevice_self : GPUDevi
 ///|
 /// Calls `GPUDevice.prototype.importExternalTexture()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/importExternalTexture
-pub fn GPUDevice::import_external_texture(self : GPUDevice, label? : String, source~ : @JsRuntime.Any, color_space? : @Canvas.PredefinedColorSpace) -> GPUExternalTexture raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpudevice_import_external_texture(self, @JsRuntime.from_option_undef(label), source, @JsRuntime.from_option_undef(color_space.map(fn(v) { v.to_string() })))) }))
+pub fn GPUDevice::import_external_texture(
+  self : GPUDevice,
+  label? : String,
+  source~ : @JsRuntime.Any,
+  color_space? : @Canvas.PredefinedColorSpace,
+) -> GPUExternalTexture raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webgpu_gpudevice_import_external_texture(
+          self,
+          @JsRuntime.from_option_undef(label),
+          source,
+          @JsRuntime.from_option_undef(color_space.map(fn(v) { v.to_string() })),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_create_bind_group_layout(gpudevice_self : GPUDevice, label : @JsRuntime.Any, entries : @JsRuntime.Any) -> GPUBindGroupLayout =
+extern "js" fn webgpu_gpudevice_create_bind_group_layout(
+  gpudevice_self : GPUDevice,
+  label : @JsRuntime.Any,
+  entries : @JsRuntime.Any,
+) -> GPUBindGroupLayout =
   #| (gpudevice_self, label, entries) => {
   #|   const _i = {};
   #|   if (label !== undefined) _i.label = label;
@@ -2240,12 +2611,31 @@ extern "js" fn webgpu_gpudevice_create_bind_group_layout(gpudevice_self : GPUDev
 ///|
 /// Calls `GPUDevice.prototype.createBindGroupLayout()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/createBindGroupLayout
-pub fn GPUDevice::create_bind_group_layout(self : GPUDevice, label? : String, entries~ : ArrayView[@JsRuntime.Any]) -> GPUBindGroupLayout raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpudevice_create_bind_group_layout(self, @JsRuntime.from_option_undef(label), @JsRuntime.any(FixedArray::from_array(entries)))) }))
+pub fn GPUDevice::create_bind_group_layout(
+  self : GPUDevice,
+  label? : String,
+  entries~ : ArrayView[@JsRuntime.Any],
+) -> GPUBindGroupLayout raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webgpu_gpudevice_create_bind_group_layout(
+          self,
+          @JsRuntime.from_option_undef(label),
+          @JsRuntime.any(FixedArray::from_array(entries)),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_create_pipeline_layout(gpudevice_self : GPUDevice, label : @JsRuntime.Any, bind_group_layouts : @JsRuntime.Any, immediate_size : @JsRuntime.Any) -> GPUPipelineLayout =
+extern "js" fn webgpu_gpudevice_create_pipeline_layout(
+  gpudevice_self : GPUDevice,
+  label : @JsRuntime.Any,
+  bind_group_layouts : @JsRuntime.Any,
+  immediate_size : @JsRuntime.Any,
+) -> GPUPipelineLayout =
   #| (gpudevice_self, label, bind_group_layouts, immediate_size) => {
   #|   const _i = {};
   #|   if (label !== undefined) _i.label = label;
@@ -2257,12 +2647,33 @@ extern "js" fn webgpu_gpudevice_create_pipeline_layout(gpudevice_self : GPUDevic
 ///|
 /// Calls `GPUDevice.prototype.createPipelineLayout()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/createPipelineLayout
-pub fn GPUDevice::create_pipeline_layout(self : GPUDevice, label? : String, bind_group_layouts~ : ArrayView[GPUBindGroupLayout], immediate_size? : Int) -> GPUPipelineLayout raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpudevice_create_pipeline_layout(self, @JsRuntime.from_option_undef(label), @JsRuntime.any(FixedArray::from_array(bind_group_layouts)), @JsRuntime.from_option_undef(immediate_size))) }))
+pub fn GPUDevice::create_pipeline_layout(
+  self : GPUDevice,
+  label? : String,
+  bind_group_layouts~ : ArrayView[GPUBindGroupLayout],
+  immediate_size? : Int32,
+) -> GPUPipelineLayout raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webgpu_gpudevice_create_pipeline_layout(
+          self,
+          @JsRuntime.from_option_undef(label),
+          @JsRuntime.any(FixedArray::from_array(bind_group_layouts)),
+          @JsRuntime.from_option_undef(immediate_size),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_create_bind_group(gpudevice_self : GPUDevice, label : @JsRuntime.Any, layout : @JsRuntime.Any, entries : @JsRuntime.Any) -> GPUBindGroup =
+extern "js" fn webgpu_gpudevice_create_bind_group(
+  gpudevice_self : GPUDevice,
+  label : @JsRuntime.Any,
+  layout : @JsRuntime.Any,
+  entries : @JsRuntime.Any,
+) -> GPUBindGroup =
   #| (gpudevice_self, label, layout, entries) => {
   #|   const _i = {};
   #|   if (label !== undefined) _i.label = label;
@@ -2274,12 +2685,33 @@ extern "js" fn webgpu_gpudevice_create_bind_group(gpudevice_self : GPUDevice, la
 ///|
 /// Calls `GPUDevice.prototype.createBindGroup()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/createBindGroup
-pub fn GPUDevice::create_bind_group(self : GPUDevice, label? : String, layout~ : GPUBindGroupLayout, entries~ : ArrayView[@JsRuntime.Any]) -> GPUBindGroup raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpudevice_create_bind_group(self, @JsRuntime.from_option_undef(label), @JsRuntime.any(layout), @JsRuntime.any(FixedArray::from_array(entries)))) }))
+pub fn GPUDevice::create_bind_group(
+  self : GPUDevice,
+  label? : String,
+  layout~ : GPUBindGroupLayout,
+  entries~ : ArrayView[@JsRuntime.Any],
+) -> GPUBindGroup raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webgpu_gpudevice_create_bind_group(
+          self,
+          @JsRuntime.from_option_undef(label),
+          @JsRuntime.any(layout),
+          @JsRuntime.any(FixedArray::from_array(entries)),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_create_shader_module(gpudevice_self : GPUDevice, label : @JsRuntime.Any, code : @JsRuntime.Any, compilation_hints : @JsRuntime.Any) -> GPUShaderModule =
+extern "js" fn webgpu_gpudevice_create_shader_module(
+  gpudevice_self : GPUDevice,
+  label : @JsRuntime.Any,
+  code : @JsRuntime.Any,
+  compilation_hints : @JsRuntime.Any,
+) -> GPUShaderModule =
   #| (gpudevice_self, label, code, compilation_hints) => {
   #|   const _i = {};
   #|   if (label !== undefined) _i.label = label;
@@ -2291,12 +2723,38 @@ extern "js" fn webgpu_gpudevice_create_shader_module(gpudevice_self : GPUDevice,
 ///|
 /// Calls `GPUDevice.prototype.createShaderModule()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/createShaderModule
-pub fn GPUDevice::create_shader_module(self : GPUDevice, label? : String, code~ : String, compilation_hints? : ArrayView[@JsRuntime.Any]) -> GPUShaderModule raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpudevice_create_shader_module(self, @JsRuntime.from_option_undef(label), @JsRuntime.any(code), @JsRuntime.from_option_undef((match compilation_hints { None => None; Some(a) => Some(FixedArray::from_array(a)) })))) }))
+pub fn GPUDevice::create_shader_module(
+  self : GPUDevice,
+  label? : String,
+  code~ : String,
+  compilation_hints? : ArrayView[@JsRuntime.Any],
+) -> GPUShaderModule raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webgpu_gpudevice_create_shader_module(
+          self,
+          @JsRuntime.from_option_undef(label),
+          @JsRuntime.any(code),
+          @JsRuntime.from_option_undef(
+            match compilation_hints {
+              None => None
+              Some(a) => Some(FixedArray::from_array(a))
+            },
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_create_compute_pipeline(gpudevice_self : GPUDevice, label : @JsRuntime.Any, layout : @JsRuntime.Any, compute : @JsRuntime.Any) -> GPUComputePipeline =
+extern "js" fn webgpu_gpudevice_create_compute_pipeline(
+  gpudevice_self : GPUDevice,
+  label : @JsRuntime.Any,
+  layout : @JsRuntime.Any,
+  compute : @JsRuntime.Any,
+) -> GPUComputePipeline =
   #| (gpudevice_self, label, layout, compute) => {
   #|   const _i = {};
   #|   if (label !== undefined) _i.label = label;
@@ -2308,12 +2766,37 @@ extern "js" fn webgpu_gpudevice_create_compute_pipeline(gpudevice_self : GPUDevi
 ///|
 /// Calls `GPUDevice.prototype.createComputePipeline()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/createComputePipeline
-pub fn GPUDevice::create_compute_pipeline(self : GPUDevice, label? : String, layout~ : @JsRuntime.Any, compute~ : @JsRuntime.Any) -> GPUComputePipeline raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpudevice_create_compute_pipeline(self, @JsRuntime.from_option_undef(label), layout, compute)) }))
+pub fn GPUDevice::create_compute_pipeline(
+  self : GPUDevice,
+  label? : String,
+  layout~ : @JsRuntime.Any,
+  compute~ : @JsRuntime.Any,
+) -> GPUComputePipeline raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webgpu_gpudevice_create_compute_pipeline(
+          self,
+          @JsRuntime.from_option_undef(label),
+          layout,
+          compute,
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_create_render_pipeline(gpudevice_self : GPUDevice, label : @JsRuntime.Any, layout : @JsRuntime.Any, vertex : @JsRuntime.Any, primitive : @JsRuntime.Any, depth_stencil : @JsRuntime.Any, multisample : @JsRuntime.Any, fragment : @JsRuntime.Any) -> GPURenderPipeline =
+extern "js" fn webgpu_gpudevice_create_render_pipeline(
+  gpudevice_self : GPUDevice,
+  label : @JsRuntime.Any,
+  layout : @JsRuntime.Any,
+  vertex : @JsRuntime.Any,
+  primitive : @JsRuntime.Any,
+  depth_stencil : @JsRuntime.Any,
+  multisample : @JsRuntime.Any,
+  fragment : @JsRuntime.Any,
+) -> GPURenderPipeline =
   #| (gpudevice_self, label, layout, vertex, primitive, depth_stencil, multisample, fragment) => {
   #|   const _i = {};
   #|   if (label !== undefined) _i.label = label;
@@ -2329,12 +2812,41 @@ extern "js" fn webgpu_gpudevice_create_render_pipeline(gpudevice_self : GPUDevic
 ///|
 /// Calls `GPUDevice.prototype.createRenderPipeline()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/createRenderPipeline
-pub fn GPUDevice::create_render_pipeline(self : GPUDevice, label? : String, layout~ : @JsRuntime.Any, vertex~ : @JsRuntime.Any, primitive? : @JsRuntime.Any, depth_stencil? : @JsRuntime.Any, multisample? : @JsRuntime.Any, fragment? : @JsRuntime.Any) -> GPURenderPipeline raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpudevice_create_render_pipeline(self, @JsRuntime.from_option_undef(label), layout, vertex, @JsRuntime.from_option_undef(primitive), @JsRuntime.from_option_undef(depth_stencil), @JsRuntime.from_option_undef(multisample), @JsRuntime.from_option_undef(fragment))) }))
+pub fn GPUDevice::create_render_pipeline(
+  self : GPUDevice,
+  label? : String,
+  layout~ : @JsRuntime.Any,
+  vertex~ : @JsRuntime.Any,
+  primitive? : @JsRuntime.Any,
+  depth_stencil? : @JsRuntime.Any,
+  multisample? : @JsRuntime.Any,
+  fragment? : @JsRuntime.Any,
+) -> GPURenderPipeline raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webgpu_gpudevice_create_render_pipeline(
+          self,
+          @JsRuntime.from_option_undef(label),
+          layout,
+          vertex,
+          @JsRuntime.from_option_undef(primitive),
+          @JsRuntime.from_option_undef(depth_stencil),
+          @JsRuntime.from_option_undef(multisample),
+          @JsRuntime.from_option_undef(fragment),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_create_compute_pipeline_async(gpudevice_self : GPUDevice, label : @JsRuntime.Any, layout : @JsRuntime.Any, compute : @JsRuntime.Any) -> @JsRuntime.Promise[GPUComputePipeline] =
+extern "js" fn webgpu_gpudevice_create_compute_pipeline_async(
+  gpudevice_self : GPUDevice,
+  label : @JsRuntime.Any,
+  layout : @JsRuntime.Any,
+  compute : @JsRuntime.Any,
+) -> @JsRuntime.Promise[GPUComputePipeline] =
   #| (gpudevice_self, label, layout, compute) => {
   #|   const _i = {};
   #|   if (label !== undefined) _i.label = label;
@@ -2346,12 +2858,33 @@ extern "js" fn webgpu_gpudevice_create_compute_pipeline_async(gpudevice_self : G
 ///|
 /// Calls `GPUDevice.prototype.createComputePipelineAsync()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/createComputePipelineAsync
-pub async fn GPUDevice::create_compute_pipeline_async(self : GPUDevice, label? : String, layout~ : @JsRuntime.Any, compute~ : @JsRuntime.Any) -> GPUComputePipeline raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { webgpu_gpudevice_create_compute_pipeline_async(self, @JsRuntime.from_option_undef(label), layout, compute) }).wait()
+pub async fn GPUDevice::create_compute_pipeline_async(
+  self : GPUDevice,
+  label? : String,
+  layout~ : @JsRuntime.Any,
+  compute~ : @JsRuntime.Any,
+) -> GPUComputePipeline raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    webgpu_gpudevice_create_compute_pipeline_async(
+      self,
+      @JsRuntime.from_option_undef(label),
+      layout,
+      compute,
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_create_render_pipeline_async(gpudevice_self : GPUDevice, label : @JsRuntime.Any, layout : @JsRuntime.Any, vertex : @JsRuntime.Any, primitive : @JsRuntime.Any, depth_stencil : @JsRuntime.Any, multisample : @JsRuntime.Any, fragment : @JsRuntime.Any) -> @JsRuntime.Promise[GPURenderPipeline] =
+extern "js" fn webgpu_gpudevice_create_render_pipeline_async(
+  gpudevice_self : GPUDevice,
+  label : @JsRuntime.Any,
+  layout : @JsRuntime.Any,
+  vertex : @JsRuntime.Any,
+  primitive : @JsRuntime.Any,
+  depth_stencil : @JsRuntime.Any,
+  multisample : @JsRuntime.Any,
+  fragment : @JsRuntime.Any,
+) -> @JsRuntime.Promise[GPURenderPipeline] =
   #| (gpudevice_self, label, layout, vertex, primitive, depth_stencil, multisample, fragment) => {
   #|   const _i = {};
   #|   if (label !== undefined) _i.label = label;
@@ -2367,12 +2900,35 @@ extern "js" fn webgpu_gpudevice_create_render_pipeline_async(gpudevice_self : GP
 ///|
 /// Calls `GPUDevice.prototype.createRenderPipelineAsync()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/createRenderPipelineAsync
-pub async fn GPUDevice::create_render_pipeline_async(self : GPUDevice, label? : String, layout~ : @JsRuntime.Any, vertex~ : @JsRuntime.Any, primitive? : @JsRuntime.Any, depth_stencil? : @JsRuntime.Any, multisample? : @JsRuntime.Any, fragment? : @JsRuntime.Any) -> GPURenderPipeline raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { webgpu_gpudevice_create_render_pipeline_async(self, @JsRuntime.from_option_undef(label), layout, vertex, @JsRuntime.from_option_undef(primitive), @JsRuntime.from_option_undef(depth_stencil), @JsRuntime.from_option_undef(multisample), @JsRuntime.from_option_undef(fragment)) }).wait()
+pub async fn GPUDevice::create_render_pipeline_async(
+  self : GPUDevice,
+  label? : String,
+  layout~ : @JsRuntime.Any,
+  vertex~ : @JsRuntime.Any,
+  primitive? : @JsRuntime.Any,
+  depth_stencil? : @JsRuntime.Any,
+  multisample? : @JsRuntime.Any,
+  fragment? : @JsRuntime.Any,
+) -> GPURenderPipeline raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    webgpu_gpudevice_create_render_pipeline_async(
+      self,
+      @JsRuntime.from_option_undef(label),
+      layout,
+      vertex,
+      @JsRuntime.from_option_undef(primitive),
+      @JsRuntime.from_option_undef(depth_stencil),
+      @JsRuntime.from_option_undef(multisample),
+      @JsRuntime.from_option_undef(fragment),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_create_command_encoder(gpudevice_self : GPUDevice, label : @JsRuntime.Any) -> GPUCommandEncoder =
+extern "js" fn webgpu_gpudevice_create_command_encoder(
+  gpudevice_self : GPUDevice,
+  label : @JsRuntime.Any,
+) -> GPUCommandEncoder =
   #| (gpudevice_self, label) => {
   #|   let _i;
   #|   if (label !== undefined) (_i || (_i = {})).label = label;
@@ -2382,12 +2938,32 @@ extern "js" fn webgpu_gpudevice_create_command_encoder(gpudevice_self : GPUDevic
 ///|
 /// Calls `GPUDevice.prototype.createCommandEncoder()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/createCommandEncoder
-pub fn GPUDevice::create_command_encoder(self : GPUDevice, label? : String) -> GPUCommandEncoder raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpudevice_create_command_encoder(self, @JsRuntime.from_option_undef(label))) }))
+pub fn GPUDevice::create_command_encoder(
+  self : GPUDevice,
+  label? : String,
+) -> GPUCommandEncoder raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webgpu_gpudevice_create_command_encoder(
+          self,
+          @JsRuntime.from_option_undef(label),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_create_render_bundle_encoder(gpudevice_self : GPUDevice, label : @JsRuntime.Any, color_formats : @JsRuntime.Any, depth_stencil_format : @JsRuntime.Any, sample_count : @JsRuntime.Any, depth_read_only : @JsRuntime.Any, stencil_read_only : @JsRuntime.Any) -> GPURenderBundleEncoder =
+extern "js" fn webgpu_gpudevice_create_render_bundle_encoder(
+  gpudevice_self : GPUDevice,
+  label : @JsRuntime.Any,
+  color_formats : @JsRuntime.Any,
+  depth_stencil_format : @JsRuntime.Any,
+  sample_count : @JsRuntime.Any,
+  depth_read_only : @JsRuntime.Any,
+  stencil_read_only : @JsRuntime.Any,
+) -> GPURenderBundleEncoder =
   #| (gpudevice_self, label, color_formats, depth_stencil_format, sample_count, depth_read_only, stencil_read_only) => {
   #|   const _i = {};
   #|   if (label !== undefined) _i.label = label;
@@ -2402,12 +2978,47 @@ extern "js" fn webgpu_gpudevice_create_render_bundle_encoder(gpudevice_self : GP
 ///|
 /// Calls `GPUDevice.prototype.createRenderBundleEncoder()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/createRenderBundleEncoder
-pub fn GPUDevice::create_render_bundle_encoder(self : GPUDevice, label? : String, color_formats~ : ArrayView[GPUTextureFormat?], depth_stencil_format? : GPUTextureFormat, sample_count? : Int, depth_read_only? : Bool, stencil_read_only? : Bool) -> GPURenderBundleEncoder raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpudevice_create_render_bundle_encoder(self, @JsRuntime.from_option_undef(label), @JsRuntime.any(FixedArray::makei(color_formats.length(), fn(i) { @JsRuntime.from_option_undef(color_formats[i].map(fn(v) { v.to_string() })) })), @JsRuntime.from_option_undef(depth_stencil_format.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(sample_count), @JsRuntime.from_option_undef(depth_read_only), @JsRuntime.from_option_undef(stencil_read_only))) }))
+pub fn GPUDevice::create_render_bundle_encoder(
+  self : GPUDevice,
+  label? : String,
+  color_formats~ : ArrayView[GPUTextureFormat?],
+  depth_stencil_format? : GPUTextureFormat,
+  sample_count? : Int32,
+  depth_read_only? : Bool,
+  stencil_read_only? : Bool,
+) -> GPURenderBundleEncoder raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webgpu_gpudevice_create_render_bundle_encoder(
+          self,
+          @JsRuntime.from_option_undef(label),
+          @JsRuntime.any(
+            FixedArray::makei(color_formats.length(), fn(i) {
+              @JsRuntime.from_option_undef(
+                color_formats[i].map(fn(v) { v.to_string() }),
+              )
+            }),
+          ),
+          @JsRuntime.from_option_undef(
+            depth_stencil_format.map(fn(v) { v.to_string() }),
+          ),
+          @JsRuntime.from_option_undef(sample_count),
+          @JsRuntime.from_option_undef(depth_read_only),
+          @JsRuntime.from_option_undef(stencil_read_only),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_create_query_set(gpudevice_self : GPUDevice, label : @JsRuntime.Any, type_ : @JsRuntime.Any, count : @JsRuntime.Any) -> GPUQuerySet =
+extern "js" fn webgpu_gpudevice_create_query_set(
+  gpudevice_self : GPUDevice,
+  label : @JsRuntime.Any,
+  type_ : @JsRuntime.Any,
+  count : @JsRuntime.Any,
+) -> GPUQuerySet =
   #| (gpudevice_self, label, type_, count) => {
   #|   const _i = {};
   #|   if (label !== undefined) _i.label = label;
@@ -2419,54 +3030,92 @@ extern "js" fn webgpu_gpudevice_create_query_set(gpudevice_self : GPUDevice, lab
 ///|
 /// Calls `GPUDevice.prototype.createQuerySet()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/createQuerySet
-pub fn GPUDevice::create_query_set(self : GPUDevice, label? : String, type_~ : GPUQueryType, count~ : Int) -> GPUQuerySet raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpudevice_create_query_set(self, @JsRuntime.from_option_undef(label), @JsRuntime.any(type_.to_string()), @JsRuntime.any(count))) }))
+pub fn GPUDevice::create_query_set(
+  self : GPUDevice,
+  label? : String,
+  type_~ : GPUQueryType,
+  count~ : Int32,
+) -> GPUQuerySet raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webgpu_gpudevice_create_query_set(
+          self,
+          @JsRuntime.from_option_undef(label),
+          @JsRuntime.any(type_.to_string()),
+          @JsRuntime.any(count),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_get_lost(gpudevice_self : GPUDevice) -> @JsRuntime.Promise[GPUDeviceLostInfo] =
+extern "js" fn webgpu_gpudevice_get_lost(
+  gpudevice_self : GPUDevice,
+) -> @JsRuntime.Promise[GPUDeviceLostInfo] =
   #| (gpudevice_self) => gpudevice_self.lost
 
 ///|
 /// Reads `GPUDevice.prototype.lost`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/lost
-pub async fn GPUDevice::lost(self : GPUDevice) -> GPUDeviceLostInfo raise @JsRuntime.JsError {
+pub async fn GPUDevice::lost(
+  self : GPUDevice,
+) -> GPUDeviceLostInfo raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { webgpu_gpudevice_get_lost(self) }).wait()
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_push_error_scope(gpudevice_self : GPUDevice, filter : String) -> Unit =
+extern "js" fn webgpu_gpudevice_push_error_scope(
+  gpudevice_self : GPUDevice,
+  filter : String,
+) -> Unit =
   #| (gpudevice_self, filter) => gpudevice_self.pushErrorScope(filter)
 
 ///|
 /// Calls `GPUDevice.prototype.pushErrorScope()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/pushErrorScope
-pub fn GPUDevice::push_error_scope(self : GPUDevice, filter : GPUErrorFilter) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpudevice_push_error_scope(self, filter.to_string())
-    @JsRuntime.undefined()
-  }))
+pub fn GPUDevice::push_error_scope(
+  self : GPUDevice,
+  filter : GPUErrorFilter,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpudevice_push_error_scope(self, filter.to_string())
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_pop_error_scope(gpudevice_self : GPUDevice) -> @JsRuntime.Promise[GPUError] =
+extern "js" fn webgpu_gpudevice_pop_error_scope(
+  gpudevice_self : GPUDevice,
+) -> @JsRuntime.Promise[GPUError] =
   #| (gpudevice_self) => gpudevice_self.popErrorScope()
 
 ///|
 /// Calls `GPUDevice.prototype.popErrorScope()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/popErrorScope
-pub async fn GPUDevice::pop_error_scope(self : GPUDevice) -> GPUError raise @JsRuntime.JsError {
+pub async fn GPUDevice::pop_error_scope(
+  self : GPUDevice,
+) -> GPUError raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { webgpu_gpudevice_pop_error_scope(self) }).wait()
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_set_onuncapturederror(gpudevice_self : GPUDevice, value : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpudevice_set_onuncapturederror(
+  gpudevice_self : GPUDevice,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (gpudevice_self, value) => { gpudevice_self.onuncapturederror = value; }
 
 ///|
 /// Sets `GPUDevice.prototype.onuncapturederror`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/onuncapturederror
-pub fn GPUDevice::set_onuncapturederror(self : GPUDevice, value : (@Event.Event) -> Unit) -> Unit {
+pub fn GPUDevice::set_onuncapturederror(
+  self : GPUDevice,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   webgpu_gpudevice_set_onuncapturederror(self, @JsRuntime.from_fn1(value))
 }
 
@@ -2482,7 +3131,10 @@ pub fn GPUDevice::label(self : GPUDevice) -> String {
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_set_label(gpudevice_self : GPUDevice, value : String) -> Unit =
+extern "js" fn webgpu_gpudevice_set_label(
+  gpudevice_self : GPUDevice,
+  value : String,
+) -> Unit =
   #| (gpudevice_self, value) => { gpudevice_self.label = value; }
 
 ///|
@@ -2493,7 +3145,15 @@ pub fn GPUDevice::set_label(self : GPUDevice, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_add_event_listener(gpudevice_self : GPUDevice, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpudevice_add_event_listener(
+  gpudevice_self : GPUDevice,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (gpudevice_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2506,15 +3166,38 @@ extern "js" fn webgpu_gpudevice_add_event_listener(gpudevice_self : GPUDevice, t
 ///|
 /// Calls `GPUDevice.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/addEventListener
-pub fn GPUDevice::add_event_listener(self : GPUDevice, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpudevice_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn GPUDevice::add_event_listener(
+  self : GPUDevice,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpudevice_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_remove_event_listener(gpudevice_self : GPUDevice, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpudevice_remove_event_listener(
+  gpudevice_self : GPUDevice,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (gpudevice_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2524,22 +3207,44 @@ extern "js" fn webgpu_gpudevice_remove_event_listener(gpudevice_self : GPUDevice
 ///|
 /// Calls `GPUDevice.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/removeEventListener
-pub fn GPUDevice::remove_event_listener(self : GPUDevice, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpudevice_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn GPUDevice::remove_event_listener(
+  self : GPUDevice,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpudevice_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_dispatch_event(gpudevice_self : GPUDevice, event : @Event.Event) -> Bool =
+extern "js" fn webgpu_gpudevice_dispatch_event(
+  gpudevice_self : GPUDevice,
+  event : @Event.Event,
+) -> Bool =
   #| (gpudevice_self, event) => gpudevice_self.dispatchEvent(event)
 
 ///|
 /// Calls `GPUDevice.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/dispatchEvent
-pub fn GPUDevice::dispatch_event(self : GPUDevice, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpudevice_dispatch_event(self, event)) }))
+pub fn GPUDevice::dispatch_event(
+  self : GPUDevice,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webgpu_gpudevice_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -2556,7 +3261,7 @@ pub fn GPUAdapter::as_any(self : GPUAdapter) -> @JsRuntime.Any = "%identity"
 ///|
 /// `GPUAdapter` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUAdapter
-pub impl @JsRuntime.JsValue for GPUAdapter with as_any(self : GPUAdapter) {
+pub impl @JsRuntime.JsValue for GPUAdapter with fn as_any(self : GPUAdapter) {
   self.as_any()
 }
 
@@ -2577,7 +3282,9 @@ pub fn[S : @JsRuntime.JsValue] GPUAdapter::cast(value : S) -> GPUAdapter? {
 }
 
 ///|
-extern "js" fn webgpu_gpuadapter_get_features(gpuadapter_self : GPUAdapter) -> GPUSupportedFeatures =
+extern "js" fn webgpu_gpuadapter_get_features(
+  gpuadapter_self : GPUAdapter,
+) -> GPUSupportedFeatures =
   #| (gpuadapter_self) => gpuadapter_self.features
 
 ///|
@@ -2588,7 +3295,9 @@ pub fn GPUAdapter::features(self : GPUAdapter) -> GPUSupportedFeatures {
 }
 
 ///|
-extern "js" fn webgpu_gpuadapter_get_limits(gpuadapter_self : GPUAdapter) -> GPUSupportedLimits =
+extern "js" fn webgpu_gpuadapter_get_limits(
+  gpuadapter_self : GPUAdapter,
+) -> GPUSupportedLimits =
   #| (gpuadapter_self) => gpuadapter_self.limits
 
 ///|
@@ -2599,7 +3308,9 @@ pub fn GPUAdapter::limits(self : GPUAdapter) -> GPUSupportedLimits {
 }
 
 ///|
-extern "js" fn webgpu_gpuadapter_get_info(gpuadapter_self : GPUAdapter) -> GPUAdapterInfo =
+extern "js" fn webgpu_gpuadapter_get_info(
+  gpuadapter_self : GPUAdapter,
+) -> GPUAdapterInfo =
   #| (gpuadapter_self) => gpuadapter_self.info
 
 ///|
@@ -2610,7 +3321,13 @@ pub fn GPUAdapter::info(self : GPUAdapter) -> GPUAdapterInfo {
 }
 
 ///|
-extern "js" fn webgpu_gpuadapter_request_device(gpuadapter_self : GPUAdapter, label : @JsRuntime.Any, required_features : @JsRuntime.Any, required_limits : @JsRuntime.Any, default_queue : @JsRuntime.Any) -> @JsRuntime.Promise[GPUDevice] =
+extern "js" fn webgpu_gpuadapter_request_device(
+  gpuadapter_self : GPUAdapter,
+  label : @JsRuntime.Any,
+  required_features : @JsRuntime.Any,
+  required_limits : @JsRuntime.Any,
+  default_queue : @JsRuntime.Any,
+) -> @JsRuntime.Promise[GPUDevice] =
   #| (gpuadapter_self, label, required_features, required_limits, default_queue) => {
   #|   let _i;
   #|   if (label !== undefined) (_i || (_i = {})).label = label;
@@ -2623,8 +3340,28 @@ extern "js" fn webgpu_gpuadapter_request_device(gpuadapter_self : GPUAdapter, la
 ///|
 /// Calls `GPUAdapter.prototype.requestDevice()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUAdapter/requestDevice
-pub async fn GPUAdapter::request_device(self : GPUAdapter, label? : String, required_features? : ArrayView[GPUFeatureName], required_limits? : @JsRuntime.Any, default_queue? : @JsRuntime.Any) -> GPUDevice raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { webgpu_gpuadapter_request_device(self, @JsRuntime.from_option_undef(label), @JsRuntime.from_option_undef((match required_features { None => None; Some(a) => Some(FixedArray::makei(a.length(), fn(i) { a[i].to_string() })) })), @JsRuntime.from_option_undef(required_limits), @JsRuntime.from_option_undef(default_queue)) }).wait()
+pub async fn GPUAdapter::request_device(
+  self : GPUAdapter,
+  label? : String,
+  required_features? : ArrayView[GPUFeatureName],
+  required_limits? : @JsRuntime.Any,
+  default_queue? : @JsRuntime.Any,
+) -> GPUDevice raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    webgpu_gpuadapter_request_device(
+      self,
+      @JsRuntime.from_option_undef(label),
+      @JsRuntime.from_option_undef(
+        match required_features {
+          None => None
+          Some(a) =>
+            Some(FixedArray::makei(a.length(), fn(i) { a[i].to_string() }))
+        },
+      ),
+      @JsRuntime.from_option_undef(required_limits),
+      @JsRuntime.from_option_undef(default_queue),
+    )
+  }).wait()
 }
 
 ///|
@@ -2635,7 +3372,7 @@ extern "js" fn webgpu_gpumapmode_get_gpu_map_mode_read() -> @JsRuntime.Any =
 /// Reads `GPUMapMode.READ`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUMapMode/READ
-pub fn gpu_map_mode_read() -> Int raise @JsRuntime.JsError {
+pub fn gpu_map_mode_read() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(webgpu_gpumapmode_get_gpu_map_mode_read())
 }
@@ -2648,7 +3385,7 @@ extern "js" fn webgpu_gpumapmode_get_gpu_map_mode_write() -> @JsRuntime.Any =
 /// Reads `GPUMapMode.WRITE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUMapMode/WRITE
-pub fn gpu_map_mode_write() -> Int raise @JsRuntime.JsError {
+pub fn gpu_map_mode_write() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(webgpu_gpumapmode_get_gpu_map_mode_write())
 }
@@ -2667,7 +3404,7 @@ pub fn GPUSampler::as_any(self : GPUSampler) -> @JsRuntime.Any = "%identity"
 ///|
 /// `GPUSampler` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSampler
-pub impl @JsRuntime.JsValue for GPUSampler with as_any(self : GPUSampler) {
+pub impl @JsRuntime.JsValue for GPUSampler with fn as_any(self : GPUSampler) {
   self.as_any()
 }
 
@@ -2688,7 +3425,9 @@ pub fn[S : @JsRuntime.JsValue] GPUSampler::cast(value : S) -> GPUSampler? {
 }
 
 ///|
-extern "js" fn webgpu_gpusampler_get_label(gpusampler_self : GPUSampler) -> String =
+extern "js" fn webgpu_gpusampler_get_label(
+  gpusampler_self : GPUSampler,
+) -> String =
   #| (gpusampler_self) => gpusampler_self.label
 
 ///|
@@ -2699,7 +3438,10 @@ pub fn GPUSampler::label(self : GPUSampler) -> String {
 }
 
 ///|
-extern "js" fn webgpu_gpusampler_set_label(gpusampler_self : GPUSampler, value : String) -> Unit =
+extern "js" fn webgpu_gpusampler_set_label(
+  gpusampler_self : GPUSampler,
+  value : String,
+) -> Unit =
   #| (gpusampler_self, value) => { gpusampler_self.label = value; }
 
 ///|
@@ -2723,7 +3465,7 @@ pub fn GPUTexture::as_any(self : GPUTexture) -> @JsRuntime.Any = "%identity"
 ///|
 /// `GPUTexture` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUTexture
-pub impl @JsRuntime.JsValue for GPUTexture with as_any(self : GPUTexture) {
+pub impl @JsRuntime.JsValue for GPUTexture with fn as_any(self : GPUTexture) {
   self.as_any()
 }
 
@@ -2744,7 +3486,19 @@ pub fn[S : @JsRuntime.JsValue] GPUTexture::cast(value : S) -> GPUTexture? {
 }
 
 ///|
-extern "js" fn webgpu_gputexture_create_view(gputexture_self : GPUTexture, label : @JsRuntime.Any, format : @JsRuntime.Any, dimension : @JsRuntime.Any, usage : @JsRuntime.Any, aspect : @JsRuntime.Any, base_mip_level : @JsRuntime.Any, mip_level_count : @JsRuntime.Any, base_array_layer : @JsRuntime.Any, array_layer_count : @JsRuntime.Any, swizzle : @JsRuntime.Any) -> GPUTextureView =
+extern "js" fn webgpu_gputexture_create_view(
+  gputexture_self : GPUTexture,
+  label : @JsRuntime.Any,
+  format : @JsRuntime.Any,
+  dimension : @JsRuntime.Any,
+  usage : @JsRuntime.Any,
+  aspect : @JsRuntime.Any,
+  base_mip_level : @JsRuntime.Any,
+  mip_level_count : @JsRuntime.Any,
+  base_array_layer : @JsRuntime.Any,
+  array_layer_count : @JsRuntime.Any,
+  swizzle : @JsRuntime.Any,
+) -> GPUTextureView =
   #| (gputexture_self, label, format, dimension, usage, aspect, base_mip_level, mip_level_count, base_array_layer, array_layer_count, swizzle) => {
   #|   let _i;
   #|   if (label !== undefined) (_i || (_i = {})).label = label;
@@ -2763,8 +3517,38 @@ extern "js" fn webgpu_gputexture_create_view(gputexture_self : GPUTexture, label
 ///|
 /// Calls `GPUTexture.prototype.createView()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUTexture/createView
-pub fn GPUTexture::create_view(self : GPUTexture, label? : String, format? : GPUTextureFormat, dimension? : GPUTextureViewDimension, usage? : Int, aspect? : GPUTextureAspect, base_mip_level? : Int, mip_level_count? : Int, base_array_layer? : Int, array_layer_count? : Int, swizzle? : String) -> GPUTextureView raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gputexture_create_view(self, @JsRuntime.from_option_undef(label), @JsRuntime.from_option_undef(format.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(dimension.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(usage), @JsRuntime.from_option_undef(aspect.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(base_mip_level), @JsRuntime.from_option_undef(mip_level_count), @JsRuntime.from_option_undef(base_array_layer), @JsRuntime.from_option_undef(array_layer_count), @JsRuntime.from_option_undef(swizzle))) }))
+pub fn GPUTexture::create_view(
+  self : GPUTexture,
+  label? : String,
+  format? : GPUTextureFormat,
+  dimension? : GPUTextureViewDimension,
+  usage? : Int32,
+  aspect? : GPUTextureAspect,
+  base_mip_level? : Int32,
+  mip_level_count? : Int32,
+  base_array_layer? : Int32,
+  array_layer_count? : Int32,
+  swizzle? : String,
+) -> GPUTextureView raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webgpu_gputexture_create_view(
+          self,
+          @JsRuntime.from_option_undef(label),
+          @JsRuntime.from_option_undef(format.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(dimension.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(usage),
+          @JsRuntime.from_option_undef(aspect.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(base_mip_level),
+          @JsRuntime.from_option_undef(mip_level_count),
+          @JsRuntime.from_option_undef(base_array_layer),
+          @JsRuntime.from_option_undef(array_layer_count),
+          @JsRuntime.from_option_undef(swizzle),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -2775,113 +3559,151 @@ extern "js" fn webgpu_gputexture_destroy(gputexture_self : GPUTexture) -> Unit =
 /// Calls `GPUTexture.prototype.destroy()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUTexture/destroy
 pub fn GPUTexture::destroy(self : GPUTexture) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gputexture_destroy(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gputexture_destroy(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gputexture_get_width(gputexture_self : GPUTexture) -> @JsRuntime.Any =
+extern "js" fn webgpu_gputexture_get_width(
+  gputexture_self : GPUTexture,
+) -> @JsRuntime.Any =
   #| (gputexture_self) => ((gputexture_self.width) | 0)
 
 ///|
 /// Reads `GPUTexture.prototype.width`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUTexture/width
-pub fn GPUTexture::width(self : GPUTexture) -> Int {
+pub fn GPUTexture::width(self : GPUTexture) -> Int32 {
   @JsRuntime.to_int32(webgpu_gputexture_get_width(self))
 }
 
 ///|
-extern "js" fn webgpu_gputexture_get_height(gputexture_self : GPUTexture) -> @JsRuntime.Any =
+extern "js" fn webgpu_gputexture_get_height(
+  gputexture_self : GPUTexture,
+) -> @JsRuntime.Any =
   #| (gputexture_self) => ((gputexture_self.height) | 0)
 
 ///|
 /// Reads `GPUTexture.prototype.height`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUTexture/height
-pub fn GPUTexture::height(self : GPUTexture) -> Int {
+pub fn GPUTexture::height(self : GPUTexture) -> Int32 {
   @JsRuntime.to_int32(webgpu_gputexture_get_height(self))
 }
 
 ///|
-extern "js" fn webgpu_gputexture_get_depth_or_array_layers(gputexture_self : GPUTexture) -> @JsRuntime.Any =
+extern "js" fn webgpu_gputexture_get_depth_or_array_layers(
+  gputexture_self : GPUTexture,
+) -> @JsRuntime.Any =
   #| (gputexture_self) => ((gputexture_self.depthOrArrayLayers) | 0)
 
 ///|
 /// Reads `GPUTexture.prototype.depthOrArrayLayers`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUTexture/depthOrArrayLayers
-pub fn GPUTexture::depth_or_array_layers(self : GPUTexture) -> Int {
+pub fn GPUTexture::depth_or_array_layers(self : GPUTexture) -> Int32 {
   @JsRuntime.to_int32(webgpu_gputexture_get_depth_or_array_layers(self))
 }
 
 ///|
-extern "js" fn webgpu_gputexture_get_mip_level_count(gputexture_self : GPUTexture) -> @JsRuntime.Any =
+extern "js" fn webgpu_gputexture_get_mip_level_count(
+  gputexture_self : GPUTexture,
+) -> @JsRuntime.Any =
   #| (gputexture_self) => ((gputexture_self.mipLevelCount) | 0)
 
 ///|
 /// Reads `GPUTexture.prototype.mipLevelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUTexture/mipLevelCount
-pub fn GPUTexture::mip_level_count(self : GPUTexture) -> Int {
+pub fn GPUTexture::mip_level_count(self : GPUTexture) -> Int32 {
   @JsRuntime.to_int32(webgpu_gputexture_get_mip_level_count(self))
 }
 
 ///|
-extern "js" fn webgpu_gputexture_get_sample_count(gputexture_self : GPUTexture) -> @JsRuntime.Any =
+extern "js" fn webgpu_gputexture_get_sample_count(
+  gputexture_self : GPUTexture,
+) -> @JsRuntime.Any =
   #| (gputexture_self) => ((gputexture_self.sampleCount) | 0)
 
 ///|
 /// Reads `GPUTexture.prototype.sampleCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUTexture/sampleCount
-pub fn GPUTexture::sample_count(self : GPUTexture) -> Int {
+pub fn GPUTexture::sample_count(self : GPUTexture) -> Int32 {
   @JsRuntime.to_int32(webgpu_gputexture_get_sample_count(self))
 }
 
 ///|
-extern "js" fn webgpu_gputexture_get_dimension(gputexture_self : GPUTexture) -> String =
+extern "js" fn webgpu_gputexture_get_dimension(
+  gputexture_self : GPUTexture,
+) -> String =
   #| (gputexture_self) => gputexture_self.dimension
 
 ///|
 /// Reads `GPUTexture.prototype.dimension`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUTexture/dimension
 pub fn GPUTexture::dimension(self : GPUTexture) -> GPUTextureDimension {
-  (match GPUTextureDimension::from_string(webgpu_gputexture_get_dimension(self)) { Some(v) => v; None => abort("unexpected GPUTextureDimension") })
+  match
+    GPUTextureDimension::from_string(webgpu_gputexture_get_dimension(self)) {
+    Some(v) => v
+    None => abort("unexpected GPUTextureDimension")
+  }
 }
 
 ///|
-extern "js" fn webgpu_gputexture_get_format(gputexture_self : GPUTexture) -> String =
+extern "js" fn webgpu_gputexture_get_format(
+  gputexture_self : GPUTexture,
+) -> String =
   #| (gputexture_self) => gputexture_self.format
 
 ///|
 /// Reads `GPUTexture.prototype.format`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUTexture/format
 pub fn GPUTexture::format(self : GPUTexture) -> GPUTextureFormat {
-  (match GPUTextureFormat::from_string(webgpu_gputexture_get_format(self)) { Some(v) => v; None => abort("unexpected GPUTextureFormat") })
+  match GPUTextureFormat::from_string(webgpu_gputexture_get_format(self)) {
+    Some(v) => v
+    None => abort("unexpected GPUTextureFormat")
+  }
 }
 
 ///|
-extern "js" fn webgpu_gputexture_get_usage(gputexture_self : GPUTexture) -> @JsRuntime.Any =
+extern "js" fn webgpu_gputexture_get_usage(
+  gputexture_self : GPUTexture,
+) -> @JsRuntime.Any =
   #| (gputexture_self) => ((gputexture_self.usage) | 0)
 
 ///|
 /// Reads `GPUTexture.prototype.usage`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUTexture/usage
-pub fn GPUTexture::usage(self : GPUTexture) -> Int {
+pub fn GPUTexture::usage(self : GPUTexture) -> Int32 {
   @JsRuntime.to_int32(webgpu_gputexture_get_usage(self))
 }
 
 ///|
-extern "js" fn webgpu_gputexture_get_texture_binding_view_dimension(gputexture_self : GPUTexture) -> @JsRuntime.Any =
+extern "js" fn webgpu_gputexture_get_texture_binding_view_dimension(
+  gputexture_self : GPUTexture,
+) -> @JsRuntime.Any =
   #| (gputexture_self) => gputexture_self.textureBindingViewDimension
 
 ///|
 /// Reads `GPUTexture.prototype.textureBindingViewDimension`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUTexture/textureBindingViewDimension
-pub fn GPUTexture::texture_binding_view_dimension(self : GPUTexture) -> GPUTextureViewDimension? {
-  (match (@JsRuntime.identity_option(webgpu_gputexture_get_texture_binding_view_dimension(self)) : String?) { None => None; Some(s) => GPUTextureViewDimension::from_string(s) })
+pub fn GPUTexture::texture_binding_view_dimension(
+  self : GPUTexture,
+) -> GPUTextureViewDimension? {
+  match
+    (
+      @JsRuntime.identity_option(
+        webgpu_gputexture_get_texture_binding_view_dimension(self),
+      ) : String?) {
+    None => None
+    Some(s) => GPUTextureViewDimension::from_string(s)
+  }
 }
 
 ///|
-extern "js" fn webgpu_gputexture_get_label(gputexture_self : GPUTexture) -> String =
+extern "js" fn webgpu_gputexture_get_label(
+  gputexture_self : GPUTexture,
+) -> String =
   #| (gputexture_self) => gputexture_self.label
 
 ///|
@@ -2892,7 +3714,10 @@ pub fn GPUTexture::label(self : GPUTexture) -> String {
 }
 
 ///|
-extern "js" fn webgpu_gputexture_set_label(gputexture_self : GPUTexture, value : String) -> Unit =
+extern "js" fn webgpu_gputexture_set_label(
+  gputexture_self : GPUTexture,
+  value : String,
+) -> Unit =
   #| (gputexture_self, value) => { gputexture_self.label = value; }
 
 ///|
@@ -2916,7 +3741,7 @@ pub fn GPUQuerySet::as_any(self : GPUQuerySet) -> @JsRuntime.Any = "%identity"
 ///|
 /// `GPUQuerySet` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUQuerySet
-pub impl @JsRuntime.JsValue for GPUQuerySet with as_any(self : GPUQuerySet) {
+pub impl @JsRuntime.JsValue for GPUQuerySet with fn as_any(self : GPUQuerySet) {
   self.as_any()
 }
 
@@ -2937,43 +3762,58 @@ pub fn[S : @JsRuntime.JsValue] GPUQuerySet::cast(value : S) -> GPUQuerySet? {
 }
 
 ///|
-extern "js" fn webgpu_gpuqueryset_destroy(gpuqueryset_self : GPUQuerySet) -> Unit =
+extern "js" fn webgpu_gpuqueryset_destroy(
+  gpuqueryset_self : GPUQuerySet,
+) -> Unit =
   #| (gpuqueryset_self) => gpuqueryset_self.destroy()
 
 ///|
 /// Calls `GPUQuerySet.prototype.destroy()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUQuerySet/destroy
-pub fn GPUQuerySet::destroy(self : GPUQuerySet) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpuqueryset_destroy(self)
-    @JsRuntime.undefined()
-  }))
+pub fn GPUQuerySet::destroy(
+  self : GPUQuerySet,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpuqueryset_destroy(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpuqueryset_get_type_(gpuqueryset_self : GPUQuerySet) -> String =
+extern "js" fn webgpu_gpuqueryset_get_type_(
+  gpuqueryset_self : GPUQuerySet,
+) -> String =
   #| (gpuqueryset_self) => gpuqueryset_self.type
 
 ///|
 /// Reads `GPUQuerySet.prototype.type`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUQuerySet/type
 pub fn GPUQuerySet::type_(self : GPUQuerySet) -> GPUQueryType {
-  (match GPUQueryType::from_string(webgpu_gpuqueryset_get_type_(self)) { Some(v) => v; None => abort("unexpected GPUQueryType") })
+  match GPUQueryType::from_string(webgpu_gpuqueryset_get_type_(self)) {
+    Some(v) => v
+    None => abort("unexpected GPUQueryType")
+  }
 }
 
 ///|
-extern "js" fn webgpu_gpuqueryset_get_count(gpuqueryset_self : GPUQuerySet) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpuqueryset_get_count(
+  gpuqueryset_self : GPUQuerySet,
+) -> @JsRuntime.Any =
   #| (gpuqueryset_self) => ((gpuqueryset_self.count) | 0)
 
 ///|
 /// Reads `GPUQuerySet.prototype.count`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUQuerySet/count
-pub fn GPUQuerySet::count(self : GPUQuerySet) -> Int {
+pub fn GPUQuerySet::count(self : GPUQuerySet) -> Int32 {
   @JsRuntime.to_int32(webgpu_gpuqueryset_get_count(self))
 }
 
 ///|
-extern "js" fn webgpu_gpuqueryset_get_label(gpuqueryset_self : GPUQuerySet) -> String =
+extern "js" fn webgpu_gpuqueryset_get_label(
+  gpuqueryset_self : GPUQuerySet,
+) -> String =
   #| (gpuqueryset_self) => gpuqueryset_self.label
 
 ///|
@@ -2984,7 +3824,10 @@ pub fn GPUQuerySet::label(self : GPUQuerySet) -> String {
 }
 
 ///|
-extern "js" fn webgpu_gpuqueryset_set_label(gpuqueryset_self : GPUQuerySet, value : String) -> Unit =
+extern "js" fn webgpu_gpuqueryset_set_label(
+  gpuqueryset_self : GPUQuerySet,
+  value : String,
+) -> Unit =
   #| (gpuqueryset_self, value) => { gpuqueryset_self.label = value; }
 
 ///|
@@ -3008,7 +3851,7 @@ pub fn GPUBindGroup::as_any(self : GPUBindGroup) -> @JsRuntime.Any = "%identity"
 ///|
 /// `GPUBindGroup` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUBindGroup
-pub impl @JsRuntime.JsValue for GPUBindGroup with as_any(self : GPUBindGroup) {
+pub impl @JsRuntime.JsValue for GPUBindGroup with fn as_any(self : GPUBindGroup) {
   self.as_any()
 }
 
@@ -3029,7 +3872,9 @@ pub fn[S : @JsRuntime.JsValue] GPUBindGroup::cast(value : S) -> GPUBindGroup? {
 }
 
 ///|
-extern "js" fn webgpu_gpubindgroup_get_label(gpubindgroup_self : GPUBindGroup) -> String =
+extern "js" fn webgpu_gpubindgroup_get_label(
+  gpubindgroup_self : GPUBindGroup,
+) -> String =
   #| (gpubindgroup_self) => gpubindgroup_self.label
 
 ///|
@@ -3040,7 +3885,10 @@ pub fn GPUBindGroup::label(self : GPUBindGroup) -> String {
 }
 
 ///|
-extern "js" fn webgpu_gpubindgroup_set_label(gpubindgroup_self : GPUBindGroup, value : String) -> Unit =
+extern "js" fn webgpu_gpubindgroup_set_label(
+  gpubindgroup_self : GPUBindGroup,
+  value : String,
+) -> Unit =
   #| (gpubindgroup_self, value) => { gpubindgroup_self.label = value; }
 
 ///|
@@ -3058,7 +3906,7 @@ extern "js" fn webgpu_gpucolorwrite_get_gpu_color_write_red() -> @JsRuntime.Any 
 /// Reads `GPUColorWrite.RED`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUColorWrite/RED
-pub fn gpu_color_write_red() -> Int raise @JsRuntime.JsError {
+pub fn gpu_color_write_red() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(webgpu_gpucolorwrite_get_gpu_color_write_red())
 }
@@ -3071,7 +3919,7 @@ extern "js" fn webgpu_gpucolorwrite_get_gpu_color_write_green() -> @JsRuntime.An
 /// Reads `GPUColorWrite.GREEN`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUColorWrite/GREEN
-pub fn gpu_color_write_green() -> Int raise @JsRuntime.JsError {
+pub fn gpu_color_write_green() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(webgpu_gpucolorwrite_get_gpu_color_write_green())
 }
@@ -3084,7 +3932,7 @@ extern "js" fn webgpu_gpucolorwrite_get_gpu_color_write_blue() -> @JsRuntime.Any
 /// Reads `GPUColorWrite.BLUE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUColorWrite/BLUE
-pub fn gpu_color_write_blue() -> Int raise @JsRuntime.JsError {
+pub fn gpu_color_write_blue() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(webgpu_gpucolorwrite_get_gpu_color_write_blue())
 }
@@ -3097,7 +3945,7 @@ extern "js" fn webgpu_gpucolorwrite_get_gpu_color_write_alpha() -> @JsRuntime.An
 /// Reads `GPUColorWrite.ALPHA`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUColorWrite/ALPHA
-pub fn gpu_color_write_alpha() -> Int raise @JsRuntime.JsError {
+pub fn gpu_color_write_alpha() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(webgpu_gpucolorwrite_get_gpu_color_write_alpha())
 }
@@ -3110,7 +3958,7 @@ extern "js" fn webgpu_gpucolorwrite_get_gpu_color_write_all() -> @JsRuntime.Any 
 /// Reads `GPUColorWrite.ALL`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUColorWrite/ALL
-pub fn gpu_color_write_all() -> Int raise @JsRuntime.JsError {
+pub fn gpu_color_write_all() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(webgpu_gpucolorwrite_get_gpu_color_write_all())
 }
@@ -3129,7 +3977,9 @@ pub fn GPUAdapterInfo::as_any(self : GPUAdapterInfo) -> @JsRuntime.Any = "%ident
 ///|
 /// `GPUAdapterInfo` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUAdapterInfo
-pub impl @JsRuntime.JsValue for GPUAdapterInfo with as_any(self : GPUAdapterInfo) {
+pub impl @JsRuntime.JsValue for GPUAdapterInfo with fn as_any(
+  self : GPUAdapterInfo,
+) {
   self.as_any()
 }
 
@@ -3140,7 +3990,9 @@ extern "js" fn webgpu_gpuadapterinfo_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof GPUAdapterInfo` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUAdapterInfo
-pub fn[S : @JsRuntime.JsValue] GPUAdapterInfo::cast(value : S) -> GPUAdapterInfo? {
+pub fn[S : @JsRuntime.JsValue] GPUAdapterInfo::cast(
+  value : S,
+) -> GPUAdapterInfo? {
   let raw = value.as_any()
   if webgpu_gpuadapterinfo_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -3150,7 +4002,9 @@ pub fn[S : @JsRuntime.JsValue] GPUAdapterInfo::cast(value : S) -> GPUAdapterInfo
 }
 
 ///|
-extern "js" fn webgpu_gpuadapterinfo_get_vendor(gpuadapterinfo_self : GPUAdapterInfo) -> String =
+extern "js" fn webgpu_gpuadapterinfo_get_vendor(
+  gpuadapterinfo_self : GPUAdapterInfo,
+) -> String =
   #| (gpuadapterinfo_self) => gpuadapterinfo_self.vendor
 
 ///|
@@ -3161,7 +4015,9 @@ pub fn GPUAdapterInfo::vendor(self : GPUAdapterInfo) -> String {
 }
 
 ///|
-extern "js" fn webgpu_gpuadapterinfo_get_architecture(gpuadapterinfo_self : GPUAdapterInfo) -> String =
+extern "js" fn webgpu_gpuadapterinfo_get_architecture(
+  gpuadapterinfo_self : GPUAdapterInfo,
+) -> String =
   #| (gpuadapterinfo_self) => gpuadapterinfo_self.architecture
 
 ///|
@@ -3172,7 +4028,9 @@ pub fn GPUAdapterInfo::architecture(self : GPUAdapterInfo) -> String {
 }
 
 ///|
-extern "js" fn webgpu_gpuadapterinfo_get_device(gpuadapterinfo_self : GPUAdapterInfo) -> String =
+extern "js" fn webgpu_gpuadapterinfo_get_device(
+  gpuadapterinfo_self : GPUAdapterInfo,
+) -> String =
   #| (gpuadapterinfo_self) => gpuadapterinfo_self.device
 
 ///|
@@ -3183,7 +4041,9 @@ pub fn GPUAdapterInfo::device(self : GPUAdapterInfo) -> String {
 }
 
 ///|
-extern "js" fn webgpu_gpuadapterinfo_get_description(gpuadapterinfo_self : GPUAdapterInfo) -> String =
+extern "js" fn webgpu_gpuadapterinfo_get_description(
+  gpuadapterinfo_self : GPUAdapterInfo,
+) -> String =
   #| (gpuadapterinfo_self) => gpuadapterinfo_self.description
 
 ///|
@@ -3194,29 +4054,35 @@ pub fn GPUAdapterInfo::description(self : GPUAdapterInfo) -> String {
 }
 
 ///|
-extern "js" fn webgpu_gpuadapterinfo_get_subgroup_min_size(gpuadapterinfo_self : GPUAdapterInfo) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpuadapterinfo_get_subgroup_min_size(
+  gpuadapterinfo_self : GPUAdapterInfo,
+) -> @JsRuntime.Any =
   #| (gpuadapterinfo_self) => ((gpuadapterinfo_self.subgroupMinSize) | 0)
 
 ///|
 /// Reads `GPUAdapterInfo.prototype.subgroupMinSize`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUAdapterInfo/subgroupMinSize
-pub fn GPUAdapterInfo::subgroup_min_size(self : GPUAdapterInfo) -> Int {
+pub fn GPUAdapterInfo::subgroup_min_size(self : GPUAdapterInfo) -> Int32 {
   @JsRuntime.to_int32(webgpu_gpuadapterinfo_get_subgroup_min_size(self))
 }
 
 ///|
-extern "js" fn webgpu_gpuadapterinfo_get_subgroup_max_size(gpuadapterinfo_self : GPUAdapterInfo) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpuadapterinfo_get_subgroup_max_size(
+  gpuadapterinfo_self : GPUAdapterInfo,
+) -> @JsRuntime.Any =
   #| (gpuadapterinfo_self) => ((gpuadapterinfo_self.subgroupMaxSize) | 0)
 
 ///|
 /// Reads `GPUAdapterInfo.prototype.subgroupMaxSize`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUAdapterInfo/subgroupMaxSize
-pub fn GPUAdapterInfo::subgroup_max_size(self : GPUAdapterInfo) -> Int {
+pub fn GPUAdapterInfo::subgroup_max_size(self : GPUAdapterInfo) -> Int32 {
   @JsRuntime.to_int32(webgpu_gpuadapterinfo_get_subgroup_max_size(self))
 }
 
 ///|
-extern "js" fn webgpu_gpuadapterinfo_get_is_fallback_adapter(gpuadapterinfo_self : GPUAdapterInfo) -> Bool =
+extern "js" fn webgpu_gpuadapterinfo_get_is_fallback_adapter(
+  gpuadapterinfo_self : GPUAdapterInfo,
+) -> Bool =
   #| (gpuadapterinfo_self) => gpuadapterinfo_self.isFallbackAdapter
 
 ///|
@@ -3234,7 +4100,7 @@ extern "js" fn webgpu_gpubufferusage_get_gpu_buffer_usage_map_read() -> @JsRunti
 /// Reads `GPUBufferUsage.MAP_READ`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUBufferUsage/MAP_READ
-pub fn gpu_buffer_usage_map_read() -> Int raise @JsRuntime.JsError {
+pub fn gpu_buffer_usage_map_read() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(webgpu_gpubufferusage_get_gpu_buffer_usage_map_read())
 }
@@ -3247,7 +4113,7 @@ extern "js" fn webgpu_gpubufferusage_get_gpu_buffer_usage_map_write() -> @JsRunt
 /// Reads `GPUBufferUsage.MAP_WRITE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUBufferUsage/MAP_WRITE
-pub fn gpu_buffer_usage_map_write() -> Int raise @JsRuntime.JsError {
+pub fn gpu_buffer_usage_map_write() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(webgpu_gpubufferusage_get_gpu_buffer_usage_map_write())
 }
@@ -3260,7 +4126,7 @@ extern "js" fn webgpu_gpubufferusage_get_gpu_buffer_usage_copy_src() -> @JsRunti
 /// Reads `GPUBufferUsage.COPY_SRC`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUBufferUsage/COPY_SRC
-pub fn gpu_buffer_usage_copy_src() -> Int raise @JsRuntime.JsError {
+pub fn gpu_buffer_usage_copy_src() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(webgpu_gpubufferusage_get_gpu_buffer_usage_copy_src())
 }
@@ -3273,7 +4139,7 @@ extern "js" fn webgpu_gpubufferusage_get_gpu_buffer_usage_copy_dst() -> @JsRunti
 /// Reads `GPUBufferUsage.COPY_DST`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUBufferUsage/COPY_DST
-pub fn gpu_buffer_usage_copy_dst() -> Int raise @JsRuntime.JsError {
+pub fn gpu_buffer_usage_copy_dst() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(webgpu_gpubufferusage_get_gpu_buffer_usage_copy_dst())
 }
@@ -3286,7 +4152,7 @@ extern "js" fn webgpu_gpubufferusage_get_gpu_buffer_usage_index() -> @JsRuntime.
 /// Reads `GPUBufferUsage.INDEX`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUBufferUsage/INDEX
-pub fn gpu_buffer_usage_index() -> Int raise @JsRuntime.JsError {
+pub fn gpu_buffer_usage_index() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(webgpu_gpubufferusage_get_gpu_buffer_usage_index())
 }
@@ -3299,7 +4165,7 @@ extern "js" fn webgpu_gpubufferusage_get_gpu_buffer_usage_vertex() -> @JsRuntime
 /// Reads `GPUBufferUsage.VERTEX`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUBufferUsage/VERTEX
-pub fn gpu_buffer_usage_vertex() -> Int raise @JsRuntime.JsError {
+pub fn gpu_buffer_usage_vertex() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(webgpu_gpubufferusage_get_gpu_buffer_usage_vertex())
 }
@@ -3312,7 +4178,7 @@ extern "js" fn webgpu_gpubufferusage_get_gpu_buffer_usage_uniform() -> @JsRuntim
 /// Reads `GPUBufferUsage.UNIFORM`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUBufferUsage/UNIFORM
-pub fn gpu_buffer_usage_uniform() -> Int raise @JsRuntime.JsError {
+pub fn gpu_buffer_usage_uniform() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(webgpu_gpubufferusage_get_gpu_buffer_usage_uniform())
 }
@@ -3325,7 +4191,7 @@ extern "js" fn webgpu_gpubufferusage_get_gpu_buffer_usage_storage() -> @JsRuntim
 /// Reads `GPUBufferUsage.STORAGE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUBufferUsage/STORAGE
-pub fn gpu_buffer_usage_storage() -> Int raise @JsRuntime.JsError {
+pub fn gpu_buffer_usage_storage() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(webgpu_gpubufferusage_get_gpu_buffer_usage_storage())
 }
@@ -3338,7 +4204,7 @@ extern "js" fn webgpu_gpubufferusage_get_gpu_buffer_usage_indirect() -> @JsRunti
 /// Reads `GPUBufferUsage.INDIRECT`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUBufferUsage/INDIRECT
-pub fn gpu_buffer_usage_indirect() -> Int raise @JsRuntime.JsError {
+pub fn gpu_buffer_usage_indirect() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(webgpu_gpubufferusage_get_gpu_buffer_usage_indirect())
 }
@@ -3351,9 +4217,11 @@ extern "js" fn webgpu_gpubufferusage_get_gpu_buffer_usage_query_resolve() -> @Js
 /// Reads `GPUBufferUsage.QUERY_RESOLVE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUBufferUsage/QUERY_RESOLVE
-pub fn gpu_buffer_usage_query_resolve() -> Int raise @JsRuntime.JsError {
+pub fn gpu_buffer_usage_query_resolve() -> Int32 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.to_int32(webgpu_gpubufferusage_get_gpu_buffer_usage_query_resolve())
+  @JsRuntime.to_int32(
+    webgpu_gpubufferusage_get_gpu_buffer_usage_query_resolve(),
+  )
 }
 
 ///|
@@ -3364,7 +4232,7 @@ extern "js" fn webgpu_gpushaderstage_get_gpu_shader_stage_vertex() -> @JsRuntime
 /// Reads `GPUShaderStage.VERTEX`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUShaderStage/VERTEX
-pub fn gpu_shader_stage_vertex() -> Int raise @JsRuntime.JsError {
+pub fn gpu_shader_stage_vertex() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(webgpu_gpushaderstage_get_gpu_shader_stage_vertex())
 }
@@ -3377,7 +4245,7 @@ extern "js" fn webgpu_gpushaderstage_get_gpu_shader_stage_fragment() -> @JsRunti
 /// Reads `GPUShaderStage.FRAGMENT`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUShaderStage/FRAGMENT
-pub fn gpu_shader_stage_fragment() -> Int raise @JsRuntime.JsError {
+pub fn gpu_shader_stage_fragment() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(webgpu_gpushaderstage_get_gpu_shader_stage_fragment())
 }
@@ -3390,7 +4258,7 @@ extern "js" fn webgpu_gpushaderstage_get_gpu_shader_stage_compute() -> @JsRuntim
 /// Reads `GPUShaderStage.COMPUTE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUShaderStage/COMPUTE
-pub fn gpu_shader_stage_compute() -> Int raise @JsRuntime.JsError {
+pub fn gpu_shader_stage_compute() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(webgpu_gpushaderstage_get_gpu_shader_stage_compute())
 }
@@ -3409,7 +4277,9 @@ pub fn GPUTextureView::as_any(self : GPUTextureView) -> @JsRuntime.Any = "%ident
 ///|
 /// `GPUTextureView` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUTextureView
-pub impl @JsRuntime.JsValue for GPUTextureView with as_any(self : GPUTextureView) {
+pub impl @JsRuntime.JsValue for GPUTextureView with fn as_any(
+  self : GPUTextureView,
+) {
   self.as_any()
 }
 
@@ -3420,7 +4290,9 @@ extern "js" fn webgpu_gputextureview_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof GPUTextureView` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUTextureView
-pub fn[S : @JsRuntime.JsValue] GPUTextureView::cast(value : S) -> GPUTextureView? {
+pub fn[S : @JsRuntime.JsValue] GPUTextureView::cast(
+  value : S,
+) -> GPUTextureView? {
   let raw = value.as_any()
   if webgpu_gputextureview_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -3430,7 +4302,9 @@ pub fn[S : @JsRuntime.JsValue] GPUTextureView::cast(value : S) -> GPUTextureView
 }
 
 ///|
-extern "js" fn webgpu_gputextureview_get_label(gputextureview_self : GPUTextureView) -> String =
+extern "js" fn webgpu_gputextureview_get_label(
+  gputextureview_self : GPUTextureView,
+) -> String =
   #| (gputextureview_self) => gputextureview_self.label
 
 ///|
@@ -3441,7 +4315,10 @@ pub fn GPUTextureView::label(self : GPUTextureView) -> String {
 }
 
 ///|
-extern "js" fn webgpu_gputextureview_set_label(gputextureview_self : GPUTextureView, value : String) -> Unit =
+extern "js" fn webgpu_gputextureview_set_label(
+  gputextureview_self : GPUTextureView,
+  value : String,
+) -> Unit =
   #| (gputextureview_self, value) => { gputextureview_self.label = value; }
 
 ///|
@@ -3465,7 +4342,9 @@ pub fn GPUShaderModule::as_any(self : GPUShaderModule) -> @JsRuntime.Any = "%ide
 ///|
 /// `GPUShaderModule` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUShaderModule
-pub impl @JsRuntime.JsValue for GPUShaderModule with as_any(self : GPUShaderModule) {
+pub impl @JsRuntime.JsValue for GPUShaderModule with fn as_any(
+  self : GPUShaderModule,
+) {
   self.as_any()
 }
 
@@ -3476,7 +4355,9 @@ extern "js" fn webgpu_gpushadermodule_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof GPUShaderModule` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUShaderModule
-pub fn[S : @JsRuntime.JsValue] GPUShaderModule::cast(value : S) -> GPUShaderModule? {
+pub fn[S : @JsRuntime.JsValue] GPUShaderModule::cast(
+  value : S,
+) -> GPUShaderModule? {
   let raw = value.as_any()
   if webgpu_gpushadermodule_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -3486,18 +4367,26 @@ pub fn[S : @JsRuntime.JsValue] GPUShaderModule::cast(value : S) -> GPUShaderModu
 }
 
 ///|
-extern "js" fn webgpu_gpushadermodule_get_compilation_info(gpushadermodule_self : GPUShaderModule) -> @JsRuntime.Promise[GPUCompilationInfo] =
+extern "js" fn webgpu_gpushadermodule_get_compilation_info(
+  gpushadermodule_self : GPUShaderModule,
+) -> @JsRuntime.Promise[GPUCompilationInfo] =
   #| (gpushadermodule_self) => gpushadermodule_self.getCompilationInfo()
 
 ///|
 /// Calls `GPUShaderModule.prototype.getCompilationInfo()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUShaderModule/getCompilationInfo
-pub async fn GPUShaderModule::get_compilation_info(self : GPUShaderModule) -> GPUCompilationInfo raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { webgpu_gpushadermodule_get_compilation_info(self) }).wait()
+pub async fn GPUShaderModule::get_compilation_info(
+  self : GPUShaderModule,
+) -> GPUCompilationInfo raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    webgpu_gpushadermodule_get_compilation_info(self)
+  }).wait()
 }
 
 ///|
-extern "js" fn webgpu_gpushadermodule_get_label(gpushadermodule_self : GPUShaderModule) -> String =
+extern "js" fn webgpu_gpushadermodule_get_label(
+  gpushadermodule_self : GPUShaderModule,
+) -> String =
   #| (gpushadermodule_self) => gpushadermodule_self.label
 
 ///|
@@ -3508,13 +4397,19 @@ pub fn GPUShaderModule::label(self : GPUShaderModule) -> String {
 }
 
 ///|
-extern "js" fn webgpu_gpushadermodule_set_label(gpushadermodule_self : GPUShaderModule, value : String) -> Unit =
+extern "js" fn webgpu_gpushadermodule_set_label(
+  gpushadermodule_self : GPUShaderModule,
+  value : String,
+) -> Unit =
   #| (gpushadermodule_self, value) => { gpushadermodule_self.label = value; }
 
 ///|
 /// Sets `GPUShaderModule.prototype.label`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUShaderModule/label
-pub fn GPUShaderModule::set_label(self : GPUShaderModule, value : String) -> Unit {
+pub fn GPUShaderModule::set_label(
+  self : GPUShaderModule,
+  value : String,
+) -> Unit {
   webgpu_gpushadermodule_set_label(self, value)
 }
 
@@ -3526,7 +4421,7 @@ extern "js" fn webgpu_gputextureusage_get_gpu_texture_usage_copy_src() -> @JsRun
 /// Reads `GPUTextureUsage.COPY_SRC`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUTextureUsage/COPY_SRC
-pub fn gpu_texture_usage_copy_src() -> Int raise @JsRuntime.JsError {
+pub fn gpu_texture_usage_copy_src() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(webgpu_gputextureusage_get_gpu_texture_usage_copy_src())
 }
@@ -3539,7 +4434,7 @@ extern "js" fn webgpu_gputextureusage_get_gpu_texture_usage_copy_dst() -> @JsRun
 /// Reads `GPUTextureUsage.COPY_DST`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUTextureUsage/COPY_DST
-pub fn gpu_texture_usage_copy_dst() -> Int raise @JsRuntime.JsError {
+pub fn gpu_texture_usage_copy_dst() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(webgpu_gputextureusage_get_gpu_texture_usage_copy_dst())
 }
@@ -3552,9 +4447,11 @@ extern "js" fn webgpu_gputextureusage_get_gpu_texture_usage_texture_binding() ->
 /// Reads `GPUTextureUsage.TEXTURE_BINDING`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUTextureUsage/TEXTURE_BINDING
-pub fn gpu_texture_usage_texture_binding() -> Int raise @JsRuntime.JsError {
+pub fn gpu_texture_usage_texture_binding() -> Int32 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.to_int32(webgpu_gputextureusage_get_gpu_texture_usage_texture_binding())
+  @JsRuntime.to_int32(
+    webgpu_gputextureusage_get_gpu_texture_usage_texture_binding(),
+  )
 }
 
 ///|
@@ -3565,9 +4462,11 @@ extern "js" fn webgpu_gputextureusage_get_gpu_texture_usage_storage_binding() ->
 /// Reads `GPUTextureUsage.STORAGE_BINDING`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUTextureUsage/STORAGE_BINDING
-pub fn gpu_texture_usage_storage_binding() -> Int raise @JsRuntime.JsError {
+pub fn gpu_texture_usage_storage_binding() -> Int32 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.to_int32(webgpu_gputextureusage_get_gpu_texture_usage_storage_binding())
+  @JsRuntime.to_int32(
+    webgpu_gputextureusage_get_gpu_texture_usage_storage_binding(),
+  )
 }
 
 ///|
@@ -3578,9 +4477,11 @@ extern "js" fn webgpu_gputextureusage_get_gpu_texture_usage_render_attachment() 
 /// Reads `GPUTextureUsage.RENDER_ATTACHMENT`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUTextureUsage/RENDER_ATTACHMENT
-pub fn gpu_texture_usage_render_attachment() -> Int raise @JsRuntime.JsError {
+pub fn gpu_texture_usage_render_attachment() -> Int32 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.to_int32(webgpu_gputextureusage_get_gpu_texture_usage_render_attachment())
+  @JsRuntime.to_int32(
+    webgpu_gputextureusage_get_gpu_texture_usage_render_attachment(),
+  )
 }
 
 ///|
@@ -3591,9 +4492,11 @@ extern "js" fn webgpu_gputextureusage_get_gpu_texture_usage_transient_attachment
 /// Reads `GPUTextureUsage.TRANSIENT_ATTACHMENT`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUTextureUsage/TRANSIENT_ATTACHMENT
-pub fn gpu_texture_usage_transient_attachment() -> Int raise @JsRuntime.JsError {
+pub fn gpu_texture_usage_transient_attachment() -> Int32 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.to_int32(webgpu_gputextureusage_get_gpu_texture_usage_transient_attachment())
+  @JsRuntime.to_int32(
+    webgpu_gputextureusage_get_gpu_texture_usage_transient_attachment(),
+  )
 }
 
 ///|
@@ -3610,7 +4513,9 @@ pub fn GPUCanvasContext::as_any(self : GPUCanvasContext) -> @JsRuntime.Any = "%i
 ///|
 /// `GPUCanvasContext` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCanvasContext
-pub impl @JsRuntime.JsValue for GPUCanvasContext with as_any(self : GPUCanvasContext) {
+pub impl @JsRuntime.JsValue for GPUCanvasContext with fn as_any(
+  self : GPUCanvasContext,
+) {
   self.as_any()
 }
 
@@ -3621,7 +4526,9 @@ extern "js" fn webgpu_gpucanvascontext_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof GPUCanvasContext` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCanvasContext
-pub fn[S : @JsRuntime.JsValue] GPUCanvasContext::cast(value : S) -> GPUCanvasContext? {
+pub fn[S : @JsRuntime.JsValue] GPUCanvasContext::cast(
+  value : S,
+) -> GPUCanvasContext? {
   let raw = value.as_any()
   if webgpu_gpucanvascontext_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -3631,7 +4538,9 @@ pub fn[S : @JsRuntime.JsValue] GPUCanvasContext::cast(value : S) -> GPUCanvasCon
 }
 
 ///|
-extern "js" fn webgpu_gpucanvascontext_get_canvas(gpucanvascontext_self : GPUCanvasContext) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpucanvascontext_get_canvas(
+  gpucanvascontext_self : GPUCanvasContext,
+) -> @JsRuntime.Any =
   #| (gpucanvascontext_self) => gpucanvascontext_self.canvas
 
 ///|
@@ -3642,7 +4551,16 @@ pub fn GPUCanvasContext::canvas(self : GPUCanvasContext) -> @JsRuntime.Any {
 }
 
 ///|
-extern "js" fn webgpu_gpucanvascontext_configure(gpucanvascontext_self : GPUCanvasContext, device : @JsRuntime.Any, format : @JsRuntime.Any, usage : @JsRuntime.Any, view_formats : @JsRuntime.Any, color_space : @JsRuntime.Any, tone_mapping : @JsRuntime.Any, alpha_mode : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpucanvascontext_configure(
+  gpucanvascontext_self : GPUCanvasContext,
+  device : @JsRuntime.Any,
+  format : @JsRuntime.Any,
+  usage : @JsRuntime.Any,
+  view_formats : @JsRuntime.Any,
+  color_space : @JsRuntime.Any,
+  tone_mapping : @JsRuntime.Any,
+  alpha_mode : @JsRuntime.Any,
+) -> Unit =
   #| (gpucanvascontext_self, device, format, usage, view_formats, color_space, tone_mapping, alpha_mode) => {
   #|   const _i = {};
   #|   _i.device = device;
@@ -3658,47 +4576,97 @@ extern "js" fn webgpu_gpucanvascontext_configure(gpucanvascontext_self : GPUCanv
 ///|
 /// Calls `GPUCanvasContext.prototype.configure()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCanvasContext/configure
-pub fn GPUCanvasContext::configure(self : GPUCanvasContext, device~ : GPUDevice, format~ : GPUTextureFormat, usage? : Int, view_formats? : ArrayView[GPUTextureFormat], color_space? : @Canvas.PredefinedColorSpace, tone_mapping? : @JsRuntime.Any, alpha_mode? : GPUCanvasAlphaMode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpucanvascontext_configure(self, @JsRuntime.any(device), @JsRuntime.any(format.to_string()), @JsRuntime.from_option_undef(usage), @JsRuntime.from_option_undef((match view_formats { None => None; Some(a) => Some(FixedArray::makei(a.length(), fn(i) { a[i].to_string() })) })), @JsRuntime.from_option_undef(color_space.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(tone_mapping), @JsRuntime.from_option_undef(alpha_mode.map(fn(v) { v.to_string() })))
-    @JsRuntime.undefined()
-  }))
+pub fn GPUCanvasContext::configure(
+  self : GPUCanvasContext,
+  device~ : GPUDevice,
+  format~ : GPUTextureFormat,
+  usage? : Int32,
+  view_formats? : ArrayView[GPUTextureFormat],
+  color_space? : @Canvas.PredefinedColorSpace,
+  tone_mapping? : @JsRuntime.Any,
+  alpha_mode? : GPUCanvasAlphaMode,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpucanvascontext_configure(
+        self,
+        @JsRuntime.any(device),
+        @JsRuntime.any(format.to_string()),
+        @JsRuntime.from_option_undef(usage),
+        @JsRuntime.from_option_undef(
+          match view_formats {
+            None => None
+            Some(a) =>
+              Some(FixedArray::makei(a.length(), fn(i) { a[i].to_string() }))
+          },
+        ),
+        @JsRuntime.from_option_undef(color_space.map(fn(v) { v.to_string() })),
+        @JsRuntime.from_option_undef(tone_mapping),
+        @JsRuntime.from_option_undef(alpha_mode.map(fn(v) { v.to_string() })),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpucanvascontext_unconfigure(gpucanvascontext_self : GPUCanvasContext) -> Unit =
+extern "js" fn webgpu_gpucanvascontext_unconfigure(
+  gpucanvascontext_self : GPUCanvasContext,
+) -> Unit =
   #| (gpucanvascontext_self) => gpucanvascontext_self.unconfigure()
 
 ///|
 /// Calls `GPUCanvasContext.prototype.unconfigure()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCanvasContext/unconfigure
-pub fn GPUCanvasContext::unconfigure(self : GPUCanvasContext) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpucanvascontext_unconfigure(self)
-    @JsRuntime.undefined()
-  }))
+pub fn GPUCanvasContext::unconfigure(
+  self : GPUCanvasContext,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpucanvascontext_unconfigure(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpucanvascontext_get_configuration(gpucanvascontext_self : GPUCanvasContext) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpucanvascontext_get_configuration(
+  gpucanvascontext_self : GPUCanvasContext,
+) -> @JsRuntime.Any =
   #| (gpucanvascontext_self) => gpucanvascontext_self.getConfiguration()
 
 ///|
 /// Calls `GPUCanvasContext.prototype.getConfiguration()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCanvasContext/getConfiguration
-pub fn GPUCanvasContext::get_configuration(self : GPUCanvasContext) -> @JsRuntime.Any? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpucanvascontext_get_configuration(self)) })))
+pub fn GPUCanvasContext::get_configuration(
+  self : GPUCanvasContext,
+) -> @JsRuntime.Any? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(webgpu_gpucanvascontext_get_configuration(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpucanvascontext_get_current_texture(gpucanvascontext_self : GPUCanvasContext) -> GPUTexture =
+extern "js" fn webgpu_gpucanvascontext_get_current_texture(
+  gpucanvascontext_self : GPUCanvasContext,
+) -> GPUTexture =
   #| (gpucanvascontext_self) => gpucanvascontext_self.getCurrentTexture()
 
 ///|
 /// Calls `GPUCanvasContext.prototype.getCurrentTexture()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCanvasContext/getCurrentTexture
-pub fn GPUCanvasContext::get_current_texture(self : GPUCanvasContext) -> GPUTexture raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpucanvascontext_get_current_texture(self)) }))
+pub fn GPUCanvasContext::get_current_texture(
+  self : GPUCanvasContext,
+) -> GPUTexture raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webgpu_gpucanvascontext_get_current_texture(self))
+    }),
+  )
 }
 
 ///|
@@ -3715,7 +4683,9 @@ pub fn GPUCommandBuffer::as_any(self : GPUCommandBuffer) -> @JsRuntime.Any = "%i
 ///|
 /// `GPUCommandBuffer` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCommandBuffer
-pub impl @JsRuntime.JsValue for GPUCommandBuffer with as_any(self : GPUCommandBuffer) {
+pub impl @JsRuntime.JsValue for GPUCommandBuffer with fn as_any(
+  self : GPUCommandBuffer,
+) {
   self.as_any()
 }
 
@@ -3726,7 +4696,9 @@ extern "js" fn webgpu_gpucommandbuffer_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof GPUCommandBuffer` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCommandBuffer
-pub fn[S : @JsRuntime.JsValue] GPUCommandBuffer::cast(value : S) -> GPUCommandBuffer? {
+pub fn[S : @JsRuntime.JsValue] GPUCommandBuffer::cast(
+  value : S,
+) -> GPUCommandBuffer? {
   let raw = value.as_any()
   if webgpu_gpucommandbuffer_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -3736,7 +4708,9 @@ pub fn[S : @JsRuntime.JsValue] GPUCommandBuffer::cast(value : S) -> GPUCommandBu
 }
 
 ///|
-extern "js" fn webgpu_gpucommandbuffer_get_label(gpucommandbuffer_self : GPUCommandBuffer) -> String =
+extern "js" fn webgpu_gpucommandbuffer_get_label(
+  gpucommandbuffer_self : GPUCommandBuffer,
+) -> String =
   #| (gpucommandbuffer_self) => gpucommandbuffer_self.label
 
 ///|
@@ -3747,13 +4721,19 @@ pub fn GPUCommandBuffer::label(self : GPUCommandBuffer) -> String {
 }
 
 ///|
-extern "js" fn webgpu_gpucommandbuffer_set_label(gpucommandbuffer_self : GPUCommandBuffer, value : String) -> Unit =
+extern "js" fn webgpu_gpucommandbuffer_set_label(
+  gpucommandbuffer_self : GPUCommandBuffer,
+  value : String,
+) -> Unit =
   #| (gpucommandbuffer_self, value) => { gpucommandbuffer_self.label = value; }
 
 ///|
 /// Sets `GPUCommandBuffer.prototype.label`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCommandBuffer/label
-pub fn GPUCommandBuffer::set_label(self : GPUCommandBuffer, value : String) -> Unit {
+pub fn GPUCommandBuffer::set_label(
+  self : GPUCommandBuffer,
+  value : String,
+) -> Unit {
   webgpu_gpucommandbuffer_set_label(self, value)
 }
 
@@ -3771,7 +4751,9 @@ pub fn GPUInternalError::as_any(self : GPUInternalError) -> @JsRuntime.Any = "%i
 ///|
 /// `GPUInternalError` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUInternalError
-pub impl @JsRuntime.JsValue for GPUInternalError with as_any(self : GPUInternalError) {
+pub impl @JsRuntime.JsValue for GPUInternalError with fn as_any(
+  self : GPUInternalError,
+) {
   self.as_any()
 }
 
@@ -3783,7 +4765,9 @@ pub fn GPUInternalError::as_gpu_error(self : GPUInternalError) -> GPUError = "%i
 ///|
 /// `GPUInternalError` inherits from `GPUError`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUInternalError
-pub impl IsGPUError for GPUInternalError with as_gpu_error(self : GPUInternalError) {
+pub impl IsGPUError for GPUInternalError with fn as_gpu_error(
+  self : GPUInternalError,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -3794,7 +4778,9 @@ extern "js" fn webgpu_gpuinternalerror_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof GPUInternalError` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUInternalError
-pub fn[S : @JsRuntime.JsValue] GPUInternalError::cast(value : S) -> GPUInternalError? {
+pub fn[S : @JsRuntime.JsValue] GPUInternalError::cast(
+  value : S,
+) -> GPUInternalError? {
   let raw = value.as_any()
   if webgpu_gpuinternalerror_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -3804,20 +4790,30 @@ pub fn[S : @JsRuntime.JsValue] GPUInternalError::cast(value : S) -> GPUInternalE
 }
 
 ///|
-extern "js" fn webgpu_gpuinternalerror_new(message : String) -> GPUInternalError =
+extern "js" fn webgpu_gpuinternalerror_new(
+  message : String,
+) -> GPUInternalError =
   #| (message) => new GPUInternalError(message)
 
 ///|
 /// Creates a `GPUInternalError` (`new GPUInternalError(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUInternalError/GPUInternalError
-pub fn GPUInternalError::new(message : String) -> GPUInternalError raise @JsRuntime.JsError {
+pub fn GPUInternalError::new(
+  message : String,
+) -> GPUInternalError raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpuinternalerror_new(message)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webgpu_gpuinternalerror_new(message))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpuinternalerror_get_message(gpuinternalerror_self : GPUInternalError) -> String =
+extern "js" fn webgpu_gpuinternalerror_get_message(
+  gpuinternalerror_self : GPUInternalError,
+) -> String =
   #| (gpuinternalerror_self) => gpuinternalerror_self.message
 
 ///|
@@ -3841,7 +4837,9 @@ pub fn GPUCommandEncoder::as_any(self : GPUCommandEncoder) -> @JsRuntime.Any = "
 ///|
 /// `GPUCommandEncoder` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCommandEncoder
-pub impl @JsRuntime.JsValue for GPUCommandEncoder with as_any(self : GPUCommandEncoder) {
+pub impl @JsRuntime.JsValue for GPUCommandEncoder with fn as_any(
+  self : GPUCommandEncoder,
+) {
   self.as_any()
 }
 
@@ -3852,7 +4850,9 @@ extern "js" fn webgpu_gpucommandencoder_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof GPUCommandEncoder` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCommandEncoder
-pub fn[S : @JsRuntime.JsValue] GPUCommandEncoder::cast(value : S) -> GPUCommandEncoder? {
+pub fn[S : @JsRuntime.JsValue] GPUCommandEncoder::cast(
+  value : S,
+) -> GPUCommandEncoder? {
   let raw = value.as_any()
   if webgpu_gpucommandencoder_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -3862,7 +4862,15 @@ pub fn[S : @JsRuntime.JsValue] GPUCommandEncoder::cast(value : S) -> GPUCommandE
 }
 
 ///|
-extern "js" fn webgpu_gpucommandencoder_begin_render_pass(gpucommandencoder_self : GPUCommandEncoder, label : @JsRuntime.Any, color_attachments : @JsRuntime.Any, depth_stencil_attachment : @JsRuntime.Any, occlusion_query_set : @JsRuntime.Any, timestamp_writes : @JsRuntime.Any, max_draw_count : @JsRuntime.Any) -> GPURenderPassEncoder =
+extern "js" fn webgpu_gpucommandencoder_begin_render_pass(
+  gpucommandencoder_self : GPUCommandEncoder,
+  label : @JsRuntime.Any,
+  color_attachments : @JsRuntime.Any,
+  depth_stencil_attachment : @JsRuntime.Any,
+  occlusion_query_set : @JsRuntime.Any,
+  timestamp_writes : @JsRuntime.Any,
+  max_draw_count : @JsRuntime.Any,
+) -> GPURenderPassEncoder =
   #| (gpucommandencoder_self, label, color_attachments, depth_stencil_attachment, occlusion_query_set, timestamp_writes, max_draw_count) => {
   #|   const _i = {};
   #|   if (label !== undefined) _i.label = label;
@@ -3877,12 +4885,38 @@ extern "js" fn webgpu_gpucommandencoder_begin_render_pass(gpucommandencoder_self
 ///|
 /// Calls `GPUCommandEncoder.prototype.beginRenderPass()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCommandEncoder/beginRenderPass
-pub fn GPUCommandEncoder::begin_render_pass(self : GPUCommandEncoder, label? : String, color_attachments~ : ArrayView[@JsRuntime.Any?], depth_stencil_attachment? : @JsRuntime.Any, occlusion_query_set? : GPUQuerySet, timestamp_writes? : @JsRuntime.Any, max_draw_count? : Double) -> GPURenderPassEncoder raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpucommandencoder_begin_render_pass(self, @JsRuntime.from_option_undef(label), @JsRuntime.any(FixedArray::from_array(color_attachments)), @JsRuntime.from_option_undef(depth_stencil_attachment), @JsRuntime.from_option_undef(occlusion_query_set), @JsRuntime.from_option_undef(timestamp_writes), @JsRuntime.from_option_undef(max_draw_count))) }))
+pub fn GPUCommandEncoder::begin_render_pass(
+  self : GPUCommandEncoder,
+  label? : String,
+  color_attachments~ : ArrayView[@JsRuntime.Any?],
+  depth_stencil_attachment? : @JsRuntime.Any,
+  occlusion_query_set? : GPUQuerySet,
+  timestamp_writes? : @JsRuntime.Any,
+  max_draw_count? : Double,
+) -> GPURenderPassEncoder raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webgpu_gpucommandencoder_begin_render_pass(
+          self,
+          @JsRuntime.from_option_undef(label),
+          @JsRuntime.any(FixedArray::from_array(color_attachments)),
+          @JsRuntime.from_option_undef(depth_stencil_attachment),
+          @JsRuntime.from_option_undef(occlusion_query_set),
+          @JsRuntime.from_option_undef(timestamp_writes),
+          @JsRuntime.from_option_undef(max_draw_count),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpucommandencoder_begin_compute_pass(gpucommandencoder_self : GPUCommandEncoder, label : @JsRuntime.Any, timestamp_writes : @JsRuntime.Any) -> GPUComputePassEncoder =
+extern "js" fn webgpu_gpucommandencoder_begin_compute_pass(
+  gpucommandencoder_self : GPUCommandEncoder,
+  label : @JsRuntime.Any,
+  timestamp_writes : @JsRuntime.Any,
+) -> GPUComputePassEncoder =
   #| (gpucommandencoder_self, label, timestamp_writes) => {
   #|   let _i;
   #|   if (label !== undefined) (_i || (_i = {})).label = label;
@@ -3893,40 +4927,105 @@ extern "js" fn webgpu_gpucommandencoder_begin_compute_pass(gpucommandencoder_sel
 ///|
 /// Calls `GPUCommandEncoder.prototype.beginComputePass()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCommandEncoder/beginComputePass
-pub fn GPUCommandEncoder::begin_compute_pass(self : GPUCommandEncoder, label? : String, timestamp_writes? : @JsRuntime.Any) -> GPUComputePassEncoder raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpucommandencoder_begin_compute_pass(self, @JsRuntime.from_option_undef(label), @JsRuntime.from_option_undef(timestamp_writes))) }))
+pub fn GPUCommandEncoder::begin_compute_pass(
+  self : GPUCommandEncoder,
+  label? : String,
+  timestamp_writes? : @JsRuntime.Any,
+) -> GPUComputePassEncoder raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webgpu_gpucommandencoder_begin_compute_pass(
+          self,
+          @JsRuntime.from_option_undef(label),
+          @JsRuntime.from_option_undef(timestamp_writes),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpucommandencoder_copy_buffer_to_buffer(gpucommandencoder_self : GPUCommandEncoder, source : GPUBuffer, destination : GPUBuffer, size : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpucommandencoder_copy_buffer_to_buffer(
+  gpucommandencoder_self : GPUCommandEncoder,
+  source : GPUBuffer,
+  destination : GPUBuffer,
+  size : @JsRuntime.Any,
+) -> Unit =
   #| (gpucommandencoder_self, source, destination, size) => gpucommandencoder_self.copyBufferToBuffer(source, destination, size)
 
 ///|
 /// Calls `GPUCommandEncoder.prototype.copyBufferToBuffer()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCommandEncoder/copyBufferToBuffer
-pub fn GPUCommandEncoder::copy_buffer_to_buffer(self : GPUCommandEncoder, source : GPUBuffer, destination : GPUBuffer, size? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpucommandencoder_copy_buffer_to_buffer(self, source, destination, @JsRuntime.from_option_undef(size))
-    @JsRuntime.undefined()
-  }))
+pub fn GPUCommandEncoder::copy_buffer_to_buffer(
+  self : GPUCommandEncoder,
+  source : GPUBuffer,
+  destination : GPUBuffer,
+  size? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpucommandencoder_copy_buffer_to_buffer(
+        self,
+        source,
+        destination,
+        @JsRuntime.from_option_undef(size),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpucommandencoder_copy_buffer_to_buffer_double(gpucommandencoder_self : GPUCommandEncoder, source : GPUBuffer, source_offset : Double, destination : GPUBuffer, destination_offset : Double, size : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpucommandencoder_copy_buffer_to_buffer_double(
+  gpucommandencoder_self : GPUCommandEncoder,
+  source : GPUBuffer,
+  source_offset : Double,
+  destination : GPUBuffer,
+  destination_offset : Double,
+  size : @JsRuntime.Any,
+) -> Unit =
   #| (gpucommandencoder_self, source, source_offset, destination, destination_offset, size) => gpucommandencoder_self.copyBufferToBuffer(source, source_offset, destination, destination_offset, size)
 
 ///|
 /// Calls `GPUCommandEncoder.prototype.copyBufferToBuffer()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCommandEncoder/copyBufferToBuffer
-pub fn GPUCommandEncoder::copy_buffer_to_buffer_double(self : GPUCommandEncoder, source : GPUBuffer, source_offset : Double, destination : GPUBuffer, destination_offset : Double, size? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpucommandencoder_copy_buffer_to_buffer_double(self, source, source_offset, destination, destination_offset, @JsRuntime.from_option_undef(size))
-    @JsRuntime.undefined()
-  }))
+pub fn GPUCommandEncoder::copy_buffer_to_buffer_double(
+  self : GPUCommandEncoder,
+  source : GPUBuffer,
+  source_offset : Double,
+  destination : GPUBuffer,
+  destination_offset : Double,
+  size? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpucommandencoder_copy_buffer_to_buffer_double(
+        self,
+        source,
+        source_offset,
+        destination,
+        destination_offset,
+        @JsRuntime.from_option_undef(size),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpucommandencoder_copy_buffer_to_texture(gpucommandencoder_self : GPUCommandEncoder, offset : @JsRuntime.Any, bytes_per_row : @JsRuntime.Any, rows_per_image : @JsRuntime.Any, buffer : @JsRuntime.Any, texture : @JsRuntime.Any, mip_level : @JsRuntime.Any, origin : @JsRuntime.Any, aspect : @JsRuntime.Any, copy_size : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpucommandencoder_copy_buffer_to_texture(
+  gpucommandencoder_self : GPUCommandEncoder,
+  offset : @JsRuntime.Any,
+  bytes_per_row : @JsRuntime.Any,
+  rows_per_image : @JsRuntime.Any,
+  buffer : @JsRuntime.Any,
+  texture : @JsRuntime.Any,
+  mip_level : @JsRuntime.Any,
+  origin : @JsRuntime.Any,
+  aspect : @JsRuntime.Any,
+  copy_size : @JsRuntime.Any,
+) -> Unit =
   #| (gpucommandencoder_self, offset, bytes_per_row, rows_per_image, buffer, texture, mip_level, origin, aspect, copy_size) => {
   #|   const _i = {};
   #|   if (offset !== undefined) _i.offset = offset;
@@ -3944,15 +5043,50 @@ extern "js" fn webgpu_gpucommandencoder_copy_buffer_to_texture(gpucommandencoder
 ///|
 /// Calls `GPUCommandEncoder.prototype.copyBufferToTexture()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCommandEncoder/copyBufferToTexture
-pub fn GPUCommandEncoder::copy_buffer_to_texture(self : GPUCommandEncoder, offset? : Double, bytes_per_row? : Int, rows_per_image? : Int, buffer~ : GPUBuffer, texture~ : GPUTexture, mip_level? : Int, origin? : @JsRuntime.Any, aspect? : GPUTextureAspect, copy_size : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpucommandencoder_copy_buffer_to_texture(self, @JsRuntime.from_option_undef(offset), @JsRuntime.from_option_undef(bytes_per_row), @JsRuntime.from_option_undef(rows_per_image), @JsRuntime.any(buffer), @JsRuntime.any(texture), @JsRuntime.from_option_undef(mip_level), @JsRuntime.from_option_undef(origin), @JsRuntime.from_option_undef(aspect.map(fn(v) { v.to_string() })), copy_size)
-    @JsRuntime.undefined()
-  }))
+pub fn GPUCommandEncoder::copy_buffer_to_texture(
+  self : GPUCommandEncoder,
+  offset? : Double,
+  bytes_per_row? : Int32,
+  rows_per_image? : Int32,
+  buffer~ : GPUBuffer,
+  texture~ : GPUTexture,
+  mip_level? : Int32,
+  origin? : @JsRuntime.Any,
+  aspect? : GPUTextureAspect,
+  copy_size : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpucommandencoder_copy_buffer_to_texture(
+        self,
+        @JsRuntime.from_option_undef(offset),
+        @JsRuntime.from_option_undef(bytes_per_row),
+        @JsRuntime.from_option_undef(rows_per_image),
+        @JsRuntime.any(buffer),
+        @JsRuntime.any(texture),
+        @JsRuntime.from_option_undef(mip_level),
+        @JsRuntime.from_option_undef(origin),
+        @JsRuntime.from_option_undef(aspect.map(fn(v) { v.to_string() })),
+        copy_size,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpucommandencoder_copy_texture_to_buffer(gpucommandencoder_self : GPUCommandEncoder, texture : @JsRuntime.Any, mip_level : @JsRuntime.Any, origin : @JsRuntime.Any, aspect : @JsRuntime.Any, offset : @JsRuntime.Any, bytes_per_row : @JsRuntime.Any, rows_per_image : @JsRuntime.Any, buffer : @JsRuntime.Any, copy_size : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpucommandencoder_copy_texture_to_buffer(
+  gpucommandencoder_self : GPUCommandEncoder,
+  texture : @JsRuntime.Any,
+  mip_level : @JsRuntime.Any,
+  origin : @JsRuntime.Any,
+  aspect : @JsRuntime.Any,
+  offset : @JsRuntime.Any,
+  bytes_per_row : @JsRuntime.Any,
+  rows_per_image : @JsRuntime.Any,
+  buffer : @JsRuntime.Any,
+  copy_size : @JsRuntime.Any,
+) -> Unit =
   #| (gpucommandencoder_self, texture, mip_level, origin, aspect, offset, bytes_per_row, rows_per_image, buffer, copy_size) => {
   #|   const _i = {};
   #|   _i.texture = texture;
@@ -3970,15 +5104,50 @@ extern "js" fn webgpu_gpucommandencoder_copy_texture_to_buffer(gpucommandencoder
 ///|
 /// Calls `GPUCommandEncoder.prototype.copyTextureToBuffer()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCommandEncoder/copyTextureToBuffer
-pub fn GPUCommandEncoder::copy_texture_to_buffer(self : GPUCommandEncoder, texture~ : GPUTexture, mip_level? : Int, origin? : @JsRuntime.Any, aspect? : GPUTextureAspect, offset? : Double, bytes_per_row? : Int, rows_per_image? : Int, buffer~ : GPUBuffer, copy_size : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpucommandencoder_copy_texture_to_buffer(self, @JsRuntime.any(texture), @JsRuntime.from_option_undef(mip_level), @JsRuntime.from_option_undef(origin), @JsRuntime.from_option_undef(aspect.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(offset), @JsRuntime.from_option_undef(bytes_per_row), @JsRuntime.from_option_undef(rows_per_image), @JsRuntime.any(buffer), copy_size)
-    @JsRuntime.undefined()
-  }))
+pub fn GPUCommandEncoder::copy_texture_to_buffer(
+  self : GPUCommandEncoder,
+  texture~ : GPUTexture,
+  mip_level? : Int32,
+  origin? : @JsRuntime.Any,
+  aspect? : GPUTextureAspect,
+  offset? : Double,
+  bytes_per_row? : Int32,
+  rows_per_image? : Int32,
+  buffer~ : GPUBuffer,
+  copy_size : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpucommandencoder_copy_texture_to_buffer(
+        self,
+        @JsRuntime.any(texture),
+        @JsRuntime.from_option_undef(mip_level),
+        @JsRuntime.from_option_undef(origin),
+        @JsRuntime.from_option_undef(aspect.map(fn(v) { v.to_string() })),
+        @JsRuntime.from_option_undef(offset),
+        @JsRuntime.from_option_undef(bytes_per_row),
+        @JsRuntime.from_option_undef(rows_per_image),
+        @JsRuntime.any(buffer),
+        copy_size,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpucommandencoder_copy_texture_to_texture(gpucommandencoder_self : GPUCommandEncoder, texture : @JsRuntime.Any, mip_level : @JsRuntime.Any, origin : @JsRuntime.Any, aspect : @JsRuntime.Any, destination_texture : @JsRuntime.Any, destination_mip_level : @JsRuntime.Any, destination_origin : @JsRuntime.Any, destination_aspect : @JsRuntime.Any, copy_size : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpucommandencoder_copy_texture_to_texture(
+  gpucommandencoder_self : GPUCommandEncoder,
+  texture : @JsRuntime.Any,
+  mip_level : @JsRuntime.Any,
+  origin : @JsRuntime.Any,
+  aspect : @JsRuntime.Any,
+  destination_texture : @JsRuntime.Any,
+  destination_mip_level : @JsRuntime.Any,
+  destination_origin : @JsRuntime.Any,
+  destination_aspect : @JsRuntime.Any,
+  copy_size : @JsRuntime.Any,
+) -> Unit =
   #| (gpucommandencoder_self, texture, mip_level, origin, aspect, destination_texture, destination_mip_level, destination_origin, destination_aspect, copy_size) => {
   #|   const _i = {};
   #|   _i.texture = texture;
@@ -3996,43 +5165,107 @@ extern "js" fn webgpu_gpucommandencoder_copy_texture_to_texture(gpucommandencode
 ///|
 /// Calls `GPUCommandEncoder.prototype.copyTextureToTexture()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCommandEncoder/copyTextureToTexture
-pub fn GPUCommandEncoder::copy_texture_to_texture(self : GPUCommandEncoder, texture~ : GPUTexture, mip_level? : Int, origin? : @JsRuntime.Any, aspect? : GPUTextureAspect, destination_texture~ : GPUTexture, destination_mip_level? : Int, destination_origin? : @JsRuntime.Any, destination_aspect? : GPUTextureAspect, copy_size : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpucommandencoder_copy_texture_to_texture(self, @JsRuntime.any(texture), @JsRuntime.from_option_undef(mip_level), @JsRuntime.from_option_undef(origin), @JsRuntime.from_option_undef(aspect.map(fn(v) { v.to_string() })), @JsRuntime.any(destination_texture), @JsRuntime.from_option_undef(destination_mip_level), @JsRuntime.from_option_undef(destination_origin), @JsRuntime.from_option_undef(destination_aspect.map(fn(v) { v.to_string() })), copy_size)
-    @JsRuntime.undefined()
-  }))
+pub fn GPUCommandEncoder::copy_texture_to_texture(
+  self : GPUCommandEncoder,
+  texture~ : GPUTexture,
+  mip_level? : Int32,
+  origin? : @JsRuntime.Any,
+  aspect? : GPUTextureAspect,
+  destination_texture~ : GPUTexture,
+  destination_mip_level? : Int32,
+  destination_origin? : @JsRuntime.Any,
+  destination_aspect? : GPUTextureAspect,
+  copy_size : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpucommandencoder_copy_texture_to_texture(
+        self,
+        @JsRuntime.any(texture),
+        @JsRuntime.from_option_undef(mip_level),
+        @JsRuntime.from_option_undef(origin),
+        @JsRuntime.from_option_undef(aspect.map(fn(v) { v.to_string() })),
+        @JsRuntime.any(destination_texture),
+        @JsRuntime.from_option_undef(destination_mip_level),
+        @JsRuntime.from_option_undef(destination_origin),
+        @JsRuntime.from_option_undef(
+          destination_aspect.map(fn(v) { v.to_string() }),
+        ),
+        copy_size,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpucommandencoder_clear_buffer(gpucommandencoder_self : GPUCommandEncoder, buffer : GPUBuffer, offset : @JsRuntime.Any, size : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpucommandencoder_clear_buffer(
+  gpucommandencoder_self : GPUCommandEncoder,
+  buffer : GPUBuffer,
+  offset : @JsRuntime.Any,
+  size : @JsRuntime.Any,
+) -> Unit =
   #| (gpucommandencoder_self, buffer, offset, size) => gpucommandencoder_self.clearBuffer(buffer, offset, size)
 
 ///|
 /// Calls `GPUCommandEncoder.prototype.clearBuffer()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCommandEncoder/clearBuffer
-pub fn GPUCommandEncoder::clear_buffer(self : GPUCommandEncoder, buffer : GPUBuffer, offset? : Double, size? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpucommandencoder_clear_buffer(self, buffer, @JsRuntime.from_option_undef(offset), @JsRuntime.from_option_undef(size))
-    @JsRuntime.undefined()
-  }))
+pub fn GPUCommandEncoder::clear_buffer(
+  self : GPUCommandEncoder,
+  buffer : GPUBuffer,
+  offset? : Double,
+  size? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpucommandencoder_clear_buffer(
+        self,
+        buffer,
+        @JsRuntime.from_option_undef(offset),
+        @JsRuntime.from_option_undef(size),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpucommandencoder_resolve_query_set(gpucommandencoder_self : GPUCommandEncoder, query_set : GPUQuerySet, first_query : Int, query_count : Int, destination : GPUBuffer, destination_offset : Double) -> Unit =
+extern "js" fn webgpu_gpucommandencoder_resolve_query_set(
+  gpucommandencoder_self : GPUCommandEncoder,
+  query_set : GPUQuerySet,
+  first_query : Int32,
+  query_count : Int32,
+  destination : GPUBuffer,
+  destination_offset : Double,
+) -> Unit =
   #| (gpucommandencoder_self, query_set, first_query, query_count, destination, destination_offset) => gpucommandencoder_self.resolveQuerySet(query_set, first_query, query_count, destination, destination_offset)
 
 ///|
 /// Calls `GPUCommandEncoder.prototype.resolveQuerySet()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCommandEncoder/resolveQuerySet
-pub fn GPUCommandEncoder::resolve_query_set(self : GPUCommandEncoder, query_set : GPUQuerySet, first_query : Int, query_count : Int, destination : GPUBuffer, destination_offset : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpucommandencoder_resolve_query_set(self, query_set, first_query, query_count, destination, destination_offset)
-    @JsRuntime.undefined()
-  }))
+pub fn GPUCommandEncoder::resolve_query_set(
+  self : GPUCommandEncoder,
+  query_set : GPUQuerySet,
+  first_query : Int32,
+  query_count : Int32,
+  destination : GPUBuffer,
+  destination_offset : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpucommandencoder_resolve_query_set(
+        self, query_set, first_query, query_count, destination, destination_offset,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpucommandencoder_finish(gpucommandencoder_self : GPUCommandEncoder, label : @JsRuntime.Any) -> GPUCommandBuffer =
+extern "js" fn webgpu_gpucommandencoder_finish(
+  gpucommandencoder_self : GPUCommandEncoder,
+  label : @JsRuntime.Any,
+) -> GPUCommandBuffer =
   #| (gpucommandencoder_self, label) => {
   #|   let _i;
   #|   if (label !== undefined) (_i || (_i = {})).label = label;
@@ -4042,12 +5275,26 @@ extern "js" fn webgpu_gpucommandencoder_finish(gpucommandencoder_self : GPUComma
 ///|
 /// Calls `GPUCommandEncoder.prototype.finish()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCommandEncoder/finish
-pub fn GPUCommandEncoder::finish(self : GPUCommandEncoder, label? : String) -> GPUCommandBuffer raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpucommandencoder_finish(self, @JsRuntime.from_option_undef(label))) }))
+pub fn GPUCommandEncoder::finish(
+  self : GPUCommandEncoder,
+  label? : String,
+) -> GPUCommandBuffer raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webgpu_gpucommandencoder_finish(
+          self,
+          @JsRuntime.from_option_undef(label),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpucommandencoder_get_label(gpucommandencoder_self : GPUCommandEncoder) -> String =
+extern "js" fn webgpu_gpucommandencoder_get_label(
+  gpucommandencoder_self : GPUCommandEncoder,
+) -> String =
   #| (gpucommandencoder_self) => gpucommandencoder_self.label
 
 ///|
@@ -4058,56 +5305,84 @@ pub fn GPUCommandEncoder::label(self : GPUCommandEncoder) -> String {
 }
 
 ///|
-extern "js" fn webgpu_gpucommandencoder_set_label(gpucommandencoder_self : GPUCommandEncoder, value : String) -> Unit =
+extern "js" fn webgpu_gpucommandencoder_set_label(
+  gpucommandencoder_self : GPUCommandEncoder,
+  value : String,
+) -> Unit =
   #| (gpucommandencoder_self, value) => { gpucommandencoder_self.label = value; }
 
 ///|
 /// Sets `GPUCommandEncoder.prototype.label`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCommandEncoder/label
-pub fn GPUCommandEncoder::set_label(self : GPUCommandEncoder, value : String) -> Unit {
+pub fn GPUCommandEncoder::set_label(
+  self : GPUCommandEncoder,
+  value : String,
+) -> Unit {
   webgpu_gpucommandencoder_set_label(self, value)
 }
 
 ///|
-extern "js" fn webgpu_gpucommandencoder_push_debug_group(gpucommandencoder_self : GPUCommandEncoder, group_label : String) -> Unit =
+extern "js" fn webgpu_gpucommandencoder_push_debug_group(
+  gpucommandencoder_self : GPUCommandEncoder,
+  group_label : String,
+) -> Unit =
   #| (gpucommandencoder_self, group_label) => gpucommandencoder_self.pushDebugGroup(group_label)
 
 ///|
 /// Calls `GPUCommandEncoder.prototype.pushDebugGroup()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCommandEncoder/pushDebugGroup
-pub fn GPUCommandEncoder::push_debug_group(self : GPUCommandEncoder, group_label : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpucommandencoder_push_debug_group(self, group_label)
-    @JsRuntime.undefined()
-  }))
+pub fn GPUCommandEncoder::push_debug_group(
+  self : GPUCommandEncoder,
+  group_label : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpucommandencoder_push_debug_group(self, group_label)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpucommandencoder_pop_debug_group(gpucommandencoder_self : GPUCommandEncoder) -> Unit =
+extern "js" fn webgpu_gpucommandencoder_pop_debug_group(
+  gpucommandencoder_self : GPUCommandEncoder,
+) -> Unit =
   #| (gpucommandencoder_self) => gpucommandencoder_self.popDebugGroup()
 
 ///|
 /// Calls `GPUCommandEncoder.prototype.popDebugGroup()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCommandEncoder/popDebugGroup
-pub fn GPUCommandEncoder::pop_debug_group(self : GPUCommandEncoder) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpucommandencoder_pop_debug_group(self)
-    @JsRuntime.undefined()
-  }))
+pub fn GPUCommandEncoder::pop_debug_group(
+  self : GPUCommandEncoder,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpucommandencoder_pop_debug_group(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpucommandencoder_insert_debug_marker(gpucommandencoder_self : GPUCommandEncoder, marker_label : String) -> Unit =
+extern "js" fn webgpu_gpucommandencoder_insert_debug_marker(
+  gpucommandencoder_self : GPUCommandEncoder,
+  marker_label : String,
+) -> Unit =
   #| (gpucommandencoder_self, marker_label) => gpucommandencoder_self.insertDebugMarker(marker_label)
 
 ///|
 /// Calls `GPUCommandEncoder.prototype.insertDebugMarker()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCommandEncoder/insertDebugMarker
-pub fn GPUCommandEncoder::insert_debug_marker(self : GPUCommandEncoder, marker_label : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpucommandencoder_insert_debug_marker(self, marker_label)
-    @JsRuntime.undefined()
-  }))
+pub fn GPUCommandEncoder::insert_debug_marker(
+  self : GPUCommandEncoder,
+  marker_label : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpucommandencoder_insert_debug_marker(self, marker_label)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -4124,7 +5399,9 @@ pub fn GPUDeviceLostInfo::as_any(self : GPUDeviceLostInfo) -> @JsRuntime.Any = "
 ///|
 /// `GPUDeviceLostInfo` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDeviceLostInfo
-pub impl @JsRuntime.JsValue for GPUDeviceLostInfo with as_any(self : GPUDeviceLostInfo) {
+pub impl @JsRuntime.JsValue for GPUDeviceLostInfo with fn as_any(
+  self : GPUDeviceLostInfo,
+) {
   self.as_any()
 }
 
@@ -4135,7 +5412,9 @@ extern "js" fn webgpu_gpudevicelostinfo_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof GPUDeviceLostInfo` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDeviceLostInfo
-pub fn[S : @JsRuntime.JsValue] GPUDeviceLostInfo::cast(value : S) -> GPUDeviceLostInfo? {
+pub fn[S : @JsRuntime.JsValue] GPUDeviceLostInfo::cast(
+  value : S,
+) -> GPUDeviceLostInfo? {
   let raw = value.as_any()
   if webgpu_gpudevicelostinfo_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -4145,18 +5424,28 @@ pub fn[S : @JsRuntime.JsValue] GPUDeviceLostInfo::cast(value : S) -> GPUDeviceLo
 }
 
 ///|
-extern "js" fn webgpu_gpudevicelostinfo_get_reason(gpudevicelostinfo_self : GPUDeviceLostInfo) -> String =
+extern "js" fn webgpu_gpudevicelostinfo_get_reason(
+  gpudevicelostinfo_self : GPUDeviceLostInfo,
+) -> String =
   #| (gpudevicelostinfo_self) => gpudevicelostinfo_self.reason
 
 ///|
 /// Reads `GPUDeviceLostInfo.prototype.reason`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDeviceLostInfo/reason
-pub fn GPUDeviceLostInfo::reason(self : GPUDeviceLostInfo) -> GPUDeviceLostReason {
-  (match GPUDeviceLostReason::from_string(webgpu_gpudevicelostinfo_get_reason(self)) { Some(v) => v; None => abort("unexpected GPUDeviceLostReason") })
+pub fn GPUDeviceLostInfo::reason(
+  self : GPUDeviceLostInfo,
+) -> GPUDeviceLostReason {
+  match
+    GPUDeviceLostReason::from_string(webgpu_gpudevicelostinfo_get_reason(self)) {
+    Some(v) => v
+    None => abort("unexpected GPUDeviceLostReason")
+  }
 }
 
 ///|
-extern "js" fn webgpu_gpudevicelostinfo_get_message(gpudevicelostinfo_self : GPUDeviceLostInfo) -> String =
+extern "js" fn webgpu_gpudevicelostinfo_get_message(
+  gpudevicelostinfo_self : GPUDeviceLostInfo,
+) -> String =
   #| (gpudevicelostinfo_self) => gpudevicelostinfo_self.message
 
 ///|
@@ -4180,7 +5469,9 @@ pub fn GPUPipelineLayout::as_any(self : GPUPipelineLayout) -> @JsRuntime.Any = "
 ///|
 /// `GPUPipelineLayout` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUPipelineLayout
-pub impl @JsRuntime.JsValue for GPUPipelineLayout with as_any(self : GPUPipelineLayout) {
+pub impl @JsRuntime.JsValue for GPUPipelineLayout with fn as_any(
+  self : GPUPipelineLayout,
+) {
   self.as_any()
 }
 
@@ -4191,7 +5482,9 @@ extern "js" fn webgpu_gpupipelinelayout_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof GPUPipelineLayout` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUPipelineLayout
-pub fn[S : @JsRuntime.JsValue] GPUPipelineLayout::cast(value : S) -> GPUPipelineLayout? {
+pub fn[S : @JsRuntime.JsValue] GPUPipelineLayout::cast(
+  value : S,
+) -> GPUPipelineLayout? {
   let raw = value.as_any()
   if webgpu_gpupipelinelayout_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -4201,7 +5494,9 @@ pub fn[S : @JsRuntime.JsValue] GPUPipelineLayout::cast(value : S) -> GPUPipeline
 }
 
 ///|
-extern "js" fn webgpu_gpupipelinelayout_get_label(gpupipelinelayout_self : GPUPipelineLayout) -> String =
+extern "js" fn webgpu_gpupipelinelayout_get_label(
+  gpupipelinelayout_self : GPUPipelineLayout,
+) -> String =
   #| (gpupipelinelayout_self) => gpupipelinelayout_self.label
 
 ///|
@@ -4212,13 +5507,19 @@ pub fn GPUPipelineLayout::label(self : GPUPipelineLayout) -> String {
 }
 
 ///|
-extern "js" fn webgpu_gpupipelinelayout_set_label(gpupipelinelayout_self : GPUPipelineLayout, value : String) -> Unit =
+extern "js" fn webgpu_gpupipelinelayout_set_label(
+  gpupipelinelayout_self : GPUPipelineLayout,
+  value : String,
+) -> Unit =
   #| (gpupipelinelayout_self, value) => { gpupipelinelayout_self.label = value; }
 
 ///|
 /// Sets `GPUPipelineLayout.prototype.label`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUPipelineLayout/label
-pub fn GPUPipelineLayout::set_label(self : GPUPipelineLayout, value : String) -> Unit {
+pub fn GPUPipelineLayout::set_label(
+  self : GPUPipelineLayout,
+  value : String,
+) -> Unit {
   webgpu_gpupipelinelayout_set_label(self, value)
 }
 
@@ -4236,7 +5537,9 @@ pub fn GPURenderPipeline::as_any(self : GPURenderPipeline) -> @JsRuntime.Any = "
 ///|
 /// `GPURenderPipeline` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPipeline
-pub impl @JsRuntime.JsValue for GPURenderPipeline with as_any(self : GPURenderPipeline) {
+pub impl @JsRuntime.JsValue for GPURenderPipeline with fn as_any(
+  self : GPURenderPipeline,
+) {
   self.as_any()
 }
 
@@ -4247,7 +5550,9 @@ extern "js" fn webgpu_gpurenderpipeline_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof GPURenderPipeline` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPipeline
-pub fn[S : @JsRuntime.JsValue] GPURenderPipeline::cast(value : S) -> GPURenderPipeline? {
+pub fn[S : @JsRuntime.JsValue] GPURenderPipeline::cast(
+  value : S,
+) -> GPURenderPipeline? {
   let raw = value.as_any()
   if webgpu_gpurenderpipeline_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -4257,7 +5562,9 @@ pub fn[S : @JsRuntime.JsValue] GPURenderPipeline::cast(value : S) -> GPURenderPi
 }
 
 ///|
-extern "js" fn webgpu_gpurenderpipeline_get_label(gpurenderpipeline_self : GPURenderPipeline) -> String =
+extern "js" fn webgpu_gpurenderpipeline_get_label(
+  gpurenderpipeline_self : GPURenderPipeline,
+) -> String =
   #| (gpurenderpipeline_self) => gpurenderpipeline_self.label
 
 ///|
@@ -4268,25 +5575,43 @@ pub fn GPURenderPipeline::label(self : GPURenderPipeline) -> String {
 }
 
 ///|
-extern "js" fn webgpu_gpurenderpipeline_set_label(gpurenderpipeline_self : GPURenderPipeline, value : String) -> Unit =
+extern "js" fn webgpu_gpurenderpipeline_set_label(
+  gpurenderpipeline_self : GPURenderPipeline,
+  value : String,
+) -> Unit =
   #| (gpurenderpipeline_self, value) => { gpurenderpipeline_self.label = value; }
 
 ///|
 /// Sets `GPURenderPipeline.prototype.label`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPipeline/label
-pub fn GPURenderPipeline::set_label(self : GPURenderPipeline, value : String) -> Unit {
+pub fn GPURenderPipeline::set_label(
+  self : GPURenderPipeline,
+  value : String,
+) -> Unit {
   webgpu_gpurenderpipeline_set_label(self, value)
 }
 
 ///|
-extern "js" fn webgpu_gpurenderpipeline_get_bind_group_layout(gpurenderpipeline_self : GPURenderPipeline, index : Int) -> GPUBindGroupLayout =
+extern "js" fn webgpu_gpurenderpipeline_get_bind_group_layout(
+  gpurenderpipeline_self : GPURenderPipeline,
+  index : Int32,
+) -> GPUBindGroupLayout =
   #| (gpurenderpipeline_self, index) => gpurenderpipeline_self.getBindGroupLayout(index)
 
 ///|
 /// Calls `GPURenderPipeline.prototype.getBindGroupLayout()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPipeline/getBindGroupLayout
-pub fn GPURenderPipeline::get_bind_group_layout(self : GPURenderPipeline, index : Int) -> GPUBindGroupLayout raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpurenderpipeline_get_bind_group_layout(self, index)) }))
+pub fn GPURenderPipeline::get_bind_group_layout(
+  self : GPURenderPipeline,
+  index : Int32,
+) -> GPUBindGroupLayout raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webgpu_gpurenderpipeline_get_bind_group_layout(self, index),
+      )
+    }),
+  )
 }
 
 ///|
@@ -4303,7 +5628,9 @@ pub fn GPUBindGroupLayout::as_any(self : GPUBindGroupLayout) -> @JsRuntime.Any =
 ///|
 /// `GPUBindGroupLayout` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUBindGroupLayout
-pub impl @JsRuntime.JsValue for GPUBindGroupLayout with as_any(self : GPUBindGroupLayout) {
+pub impl @JsRuntime.JsValue for GPUBindGroupLayout with fn as_any(
+  self : GPUBindGroupLayout,
+) {
   self.as_any()
 }
 
@@ -4314,7 +5641,9 @@ extern "js" fn webgpu_gpubindgrouplayout_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof GPUBindGroupLayout` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUBindGroupLayout
-pub fn[S : @JsRuntime.JsValue] GPUBindGroupLayout::cast(value : S) -> GPUBindGroupLayout? {
+pub fn[S : @JsRuntime.JsValue] GPUBindGroupLayout::cast(
+  value : S,
+) -> GPUBindGroupLayout? {
   let raw = value.as_any()
   if webgpu_gpubindgrouplayout_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -4324,7 +5653,9 @@ pub fn[S : @JsRuntime.JsValue] GPUBindGroupLayout::cast(value : S) -> GPUBindGro
 }
 
 ///|
-extern "js" fn webgpu_gpubindgrouplayout_get_label(gpubindgrouplayout_self : GPUBindGroupLayout) -> String =
+extern "js" fn webgpu_gpubindgrouplayout_get_label(
+  gpubindgrouplayout_self : GPUBindGroupLayout,
+) -> String =
   #| (gpubindgrouplayout_self) => gpubindgrouplayout_self.label
 
 ///|
@@ -4335,13 +5666,19 @@ pub fn GPUBindGroupLayout::label(self : GPUBindGroupLayout) -> String {
 }
 
 ///|
-extern "js" fn webgpu_gpubindgrouplayout_set_label(gpubindgrouplayout_self : GPUBindGroupLayout, value : String) -> Unit =
+extern "js" fn webgpu_gpubindgrouplayout_set_label(
+  gpubindgrouplayout_self : GPUBindGroupLayout,
+  value : String,
+) -> Unit =
   #| (gpubindgrouplayout_self, value) => { gpubindgrouplayout_self.label = value; }
 
 ///|
 /// Sets `GPUBindGroupLayout.prototype.label`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUBindGroupLayout/label
-pub fn GPUBindGroupLayout::set_label(self : GPUBindGroupLayout, value : String) -> Unit {
+pub fn GPUBindGroupLayout::set_label(
+  self : GPUBindGroupLayout,
+  value : String,
+) -> Unit {
   webgpu_gpubindgrouplayout_set_label(self, value)
 }
 
@@ -4359,7 +5696,9 @@ pub fn GPUCompilationInfo::as_any(self : GPUCompilationInfo) -> @JsRuntime.Any =
 ///|
 /// `GPUCompilationInfo` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCompilationInfo
-pub impl @JsRuntime.JsValue for GPUCompilationInfo with as_any(self : GPUCompilationInfo) {
+pub impl @JsRuntime.JsValue for GPUCompilationInfo with fn as_any(
+  self : GPUCompilationInfo,
+) {
   self.as_any()
 }
 
@@ -4370,7 +5709,9 @@ extern "js" fn webgpu_gpucompilationinfo_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof GPUCompilationInfo` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCompilationInfo
-pub fn[S : @JsRuntime.JsValue] GPUCompilationInfo::cast(value : S) -> GPUCompilationInfo? {
+pub fn[S : @JsRuntime.JsValue] GPUCompilationInfo::cast(
+  value : S,
+) -> GPUCompilationInfo? {
   let raw = value.as_any()
   if webgpu_gpucompilationinfo_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -4380,13 +5721,17 @@ pub fn[S : @JsRuntime.JsValue] GPUCompilationInfo::cast(value : S) -> GPUCompila
 }
 
 ///|
-extern "js" fn webgpu_gpucompilationinfo_get_messages(gpucompilationinfo_self : GPUCompilationInfo) -> FixedArray[GPUCompilationMessage] =
+extern "js" fn webgpu_gpucompilationinfo_get_messages(
+  gpucompilationinfo_self : GPUCompilationInfo,
+) -> FixedArray[GPUCompilationMessage] =
   #| (gpucompilationinfo_self) => gpucompilationinfo_self.messages
 
 ///|
 /// Reads `GPUCompilationInfo.prototype.messages`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCompilationInfo/messages
-pub fn GPUCompilationInfo::messages(self : GPUCompilationInfo) -> Array[GPUCompilationMessage] {
+pub fn GPUCompilationInfo::messages(
+  self : GPUCompilationInfo,
+) -> Array[GPUCompilationMessage] {
   Array::from_fixed_array(webgpu_gpucompilationinfo_get_messages(self))
 }
 
@@ -4404,7 +5749,9 @@ pub fn GPUComputePipeline::as_any(self : GPUComputePipeline) -> @JsRuntime.Any =
 ///|
 /// `GPUComputePipeline` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUComputePipeline
-pub impl @JsRuntime.JsValue for GPUComputePipeline with as_any(self : GPUComputePipeline) {
+pub impl @JsRuntime.JsValue for GPUComputePipeline with fn as_any(
+  self : GPUComputePipeline,
+) {
   self.as_any()
 }
 
@@ -4415,7 +5762,9 @@ extern "js" fn webgpu_gpucomputepipeline_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof GPUComputePipeline` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUComputePipeline
-pub fn[S : @JsRuntime.JsValue] GPUComputePipeline::cast(value : S) -> GPUComputePipeline? {
+pub fn[S : @JsRuntime.JsValue] GPUComputePipeline::cast(
+  value : S,
+) -> GPUComputePipeline? {
   let raw = value.as_any()
   if webgpu_gpucomputepipeline_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -4425,7 +5774,9 @@ pub fn[S : @JsRuntime.JsValue] GPUComputePipeline::cast(value : S) -> GPUCompute
 }
 
 ///|
-extern "js" fn webgpu_gpucomputepipeline_get_label(gpucomputepipeline_self : GPUComputePipeline) -> String =
+extern "js" fn webgpu_gpucomputepipeline_get_label(
+  gpucomputepipeline_self : GPUComputePipeline,
+) -> String =
   #| (gpucomputepipeline_self) => gpucomputepipeline_self.label
 
 ///|
@@ -4436,25 +5787,43 @@ pub fn GPUComputePipeline::label(self : GPUComputePipeline) -> String {
 }
 
 ///|
-extern "js" fn webgpu_gpucomputepipeline_set_label(gpucomputepipeline_self : GPUComputePipeline, value : String) -> Unit =
+extern "js" fn webgpu_gpucomputepipeline_set_label(
+  gpucomputepipeline_self : GPUComputePipeline,
+  value : String,
+) -> Unit =
   #| (gpucomputepipeline_self, value) => { gpucomputepipeline_self.label = value; }
 
 ///|
 /// Sets `GPUComputePipeline.prototype.label`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUComputePipeline/label
-pub fn GPUComputePipeline::set_label(self : GPUComputePipeline, value : String) -> Unit {
+pub fn GPUComputePipeline::set_label(
+  self : GPUComputePipeline,
+  value : String,
+) -> Unit {
   webgpu_gpucomputepipeline_set_label(self, value)
 }
 
 ///|
-extern "js" fn webgpu_gpucomputepipeline_get_bind_group_layout(gpucomputepipeline_self : GPUComputePipeline, index : Int) -> GPUBindGroupLayout =
+extern "js" fn webgpu_gpucomputepipeline_get_bind_group_layout(
+  gpucomputepipeline_self : GPUComputePipeline,
+  index : Int32,
+) -> GPUBindGroupLayout =
   #| (gpucomputepipeline_self, index) => gpucomputepipeline_self.getBindGroupLayout(index)
 
 ///|
 /// Calls `GPUComputePipeline.prototype.getBindGroupLayout()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUComputePipeline/getBindGroupLayout
-pub fn GPUComputePipeline::get_bind_group_layout(self : GPUComputePipeline, index : Int) -> GPUBindGroupLayout raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpucomputepipeline_get_bind_group_layout(self, index)) }))
+pub fn GPUComputePipeline::get_bind_group_layout(
+  self : GPUComputePipeline,
+  index : Int32,
+) -> GPUBindGroupLayout raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webgpu_gpucomputepipeline_get_bind_group_layout(self, index),
+      )
+    }),
+  )
 }
 
 ///|
@@ -4471,7 +5840,9 @@ pub fn GPUExternalTexture::as_any(self : GPUExternalTexture) -> @JsRuntime.Any =
 ///|
 /// `GPUExternalTexture` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUExternalTexture
-pub impl @JsRuntime.JsValue for GPUExternalTexture with as_any(self : GPUExternalTexture) {
+pub impl @JsRuntime.JsValue for GPUExternalTexture with fn as_any(
+  self : GPUExternalTexture,
+) {
   self.as_any()
 }
 
@@ -4482,7 +5853,9 @@ extern "js" fn webgpu_gpuexternaltexture_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof GPUExternalTexture` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUExternalTexture
-pub fn[S : @JsRuntime.JsValue] GPUExternalTexture::cast(value : S) -> GPUExternalTexture? {
+pub fn[S : @JsRuntime.JsValue] GPUExternalTexture::cast(
+  value : S,
+) -> GPUExternalTexture? {
   let raw = value.as_any()
   if webgpu_gpuexternaltexture_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -4492,7 +5865,9 @@ pub fn[S : @JsRuntime.JsValue] GPUExternalTexture::cast(value : S) -> GPUExterna
 }
 
 ///|
-extern "js" fn webgpu_gpuexternaltexture_get_label(gpuexternaltexture_self : GPUExternalTexture) -> String =
+extern "js" fn webgpu_gpuexternaltexture_get_label(
+  gpuexternaltexture_self : GPUExternalTexture,
+) -> String =
   #| (gpuexternaltexture_self) => gpuexternaltexture_self.label
 
 ///|
@@ -4503,13 +5878,19 @@ pub fn GPUExternalTexture::label(self : GPUExternalTexture) -> String {
 }
 
 ///|
-extern "js" fn webgpu_gpuexternaltexture_set_label(gpuexternaltexture_self : GPUExternalTexture, value : String) -> Unit =
+extern "js" fn webgpu_gpuexternaltexture_set_label(
+  gpuexternaltexture_self : GPUExternalTexture,
+  value : String,
+) -> Unit =
   #| (gpuexternaltexture_self, value) => { gpuexternaltexture_self.label = value; }
 
 ///|
 /// Sets `GPUExternalTexture.prototype.label`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUExternalTexture/label
-pub fn GPUExternalTexture::set_label(self : GPUExternalTexture, value : String) -> Unit {
+pub fn GPUExternalTexture::set_label(
+  self : GPUExternalTexture,
+  value : String,
+) -> Unit {
   webgpu_gpuexternaltexture_set_label(self, value)
 }
 
@@ -4527,7 +5908,9 @@ pub fn GPUSupportedLimits::as_any(self : GPUSupportedLimits) -> @JsRuntime.Any =
 ///|
 /// `GPUSupportedLimits` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits
-pub impl @JsRuntime.JsValue for GPUSupportedLimits with as_any(self : GPUSupportedLimits) {
+pub impl @JsRuntime.JsValue for GPUSupportedLimits with fn as_any(
+  self : GPUSupportedLimits,
+) {
   self.as_any()
 }
 
@@ -4538,7 +5921,9 @@ extern "js" fn webgpu_gpusupportedlimits_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof GPUSupportedLimits` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits
-pub fn[S : @JsRuntime.JsValue] GPUSupportedLimits::cast(value : S) -> GPUSupportedLimits? {
+pub fn[S : @JsRuntime.JsValue] GPUSupportedLimits::cast(
+  value : S,
+) -> GPUSupportedLimits? {
   let raw = value.as_any()
   if webgpu_gpusupportedlimits_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -4548,271 +5933,409 @@ pub fn[S : @JsRuntime.JsValue] GPUSupportedLimits::cast(value : S) -> GPUSupport
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_texture_dimension1d(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_texture_dimension1d(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxTextureDimension1D) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxTextureDimension1D`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxTextureDimension1D
-pub fn GPUSupportedLimits::max_texture_dimension1d(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_texture_dimension1d(self))
+pub fn GPUSupportedLimits::max_texture_dimension1d(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_max_texture_dimension1d(self),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_texture_dimension2d(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_texture_dimension2d(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxTextureDimension2D) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxTextureDimension2D`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxTextureDimension2D
-pub fn GPUSupportedLimits::max_texture_dimension2d(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_texture_dimension2d(self))
+pub fn GPUSupportedLimits::max_texture_dimension2d(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_max_texture_dimension2d(self),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_texture_dimension3d(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_texture_dimension3d(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxTextureDimension3D) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxTextureDimension3D`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxTextureDimension3D
-pub fn GPUSupportedLimits::max_texture_dimension3d(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_texture_dimension3d(self))
+pub fn GPUSupportedLimits::max_texture_dimension3d(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_max_texture_dimension3d(self),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_texture_array_layers(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_texture_array_layers(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxTextureArrayLayers) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxTextureArrayLayers`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxTextureArrayLayers
-pub fn GPUSupportedLimits::max_texture_array_layers(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_texture_array_layers(self))
+pub fn GPUSupportedLimits::max_texture_array_layers(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_max_texture_array_layers(self),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_bind_groups(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_bind_groups(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxBindGroups) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxBindGroups`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxBindGroups
-pub fn GPUSupportedLimits::max_bind_groups(self : GPUSupportedLimits) -> Int {
+pub fn GPUSupportedLimits::max_bind_groups(self : GPUSupportedLimits) -> Int32 {
   @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_bind_groups(self))
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_bind_groups_plus_vertex_buffers(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_bind_groups_plus_vertex_buffers(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxBindGroupsPlusVertexBuffers) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxBindGroupsPlusVertexBuffers`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxBindGroupsPlusVertexBuffers
-pub fn GPUSupportedLimits::max_bind_groups_plus_vertex_buffers(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_bind_groups_plus_vertex_buffers(self))
+pub fn GPUSupportedLimits::max_bind_groups_plus_vertex_buffers(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_max_bind_groups_plus_vertex_buffers(self),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_immediate_size(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_immediate_size(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxImmediateSize) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxImmediateSize`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxImmediateSize
-pub fn GPUSupportedLimits::max_immediate_size(self : GPUSupportedLimits) -> Int {
+pub fn GPUSupportedLimits::max_immediate_size(
+  self : GPUSupportedLimits,
+) -> Int32 {
   @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_immediate_size(self))
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_bindings_per_bind_group(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_bindings_per_bind_group(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxBindingsPerBindGroup) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxBindingsPerBindGroup`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxBindingsPerBindGroup
-pub fn GPUSupportedLimits::max_bindings_per_bind_group(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_bindings_per_bind_group(self))
+pub fn GPUSupportedLimits::max_bindings_per_bind_group(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_max_bindings_per_bind_group(self),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_dynamic_uniform_buffers_per_pipeline_layout(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_dynamic_uniform_buffers_per_pipeline_layout(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxDynamicUniformBuffersPerPipelineLayout) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxDynamicUniformBuffersPerPipelineLayout`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxDynamicUniformBuffersPerPipelineLayout
-pub fn GPUSupportedLimits::max_dynamic_uniform_buffers_per_pipeline_layout(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_dynamic_uniform_buffers_per_pipeline_layout(self))
+pub fn GPUSupportedLimits::max_dynamic_uniform_buffers_per_pipeline_layout(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_max_dynamic_uniform_buffers_per_pipeline_layout(
+      self,
+    ),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_dynamic_storage_buffers_per_pipeline_layout(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_dynamic_storage_buffers_per_pipeline_layout(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxDynamicStorageBuffersPerPipelineLayout) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxDynamicStorageBuffersPerPipelineLayout`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxDynamicStorageBuffersPerPipelineLayout
-pub fn GPUSupportedLimits::max_dynamic_storage_buffers_per_pipeline_layout(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_dynamic_storage_buffers_per_pipeline_layout(self))
+pub fn GPUSupportedLimits::max_dynamic_storage_buffers_per_pipeline_layout(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_max_dynamic_storage_buffers_per_pipeline_layout(
+      self,
+    ),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_sampled_textures_per_shader_stage(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_sampled_textures_per_shader_stage(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxSampledTexturesPerShaderStage) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxSampledTexturesPerShaderStage`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxSampledTexturesPerShaderStage
-pub fn GPUSupportedLimits::max_sampled_textures_per_shader_stage(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_sampled_textures_per_shader_stage(self))
+pub fn GPUSupportedLimits::max_sampled_textures_per_shader_stage(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_max_sampled_textures_per_shader_stage(self),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_samplers_per_shader_stage(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_samplers_per_shader_stage(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxSamplersPerShaderStage) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxSamplersPerShaderStage`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxSamplersPerShaderStage
-pub fn GPUSupportedLimits::max_samplers_per_shader_stage(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_samplers_per_shader_stage(self))
+pub fn GPUSupportedLimits::max_samplers_per_shader_stage(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_max_samplers_per_shader_stage(self),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_storage_buffers_per_shader_stage(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_storage_buffers_per_shader_stage(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxStorageBuffersPerShaderStage) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxStorageBuffersPerShaderStage`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxStorageBuffersPerShaderStage
-pub fn GPUSupportedLimits::max_storage_buffers_per_shader_stage(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_storage_buffers_per_shader_stage(self))
+pub fn GPUSupportedLimits::max_storage_buffers_per_shader_stage(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_max_storage_buffers_per_shader_stage(self),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_storage_buffers_in_vertex_stage(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_storage_buffers_in_vertex_stage(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxStorageBuffersInVertexStage) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxStorageBuffersInVertexStage`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxStorageBuffersInVertexStage
-pub fn GPUSupportedLimits::max_storage_buffers_in_vertex_stage(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_storage_buffers_in_vertex_stage(self))
+pub fn GPUSupportedLimits::max_storage_buffers_in_vertex_stage(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_max_storage_buffers_in_vertex_stage(self),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_storage_buffers_in_fragment_stage(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_storage_buffers_in_fragment_stage(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxStorageBuffersInFragmentStage) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxStorageBuffersInFragmentStage`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxStorageBuffersInFragmentStage
-pub fn GPUSupportedLimits::max_storage_buffers_in_fragment_stage(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_storage_buffers_in_fragment_stage(self))
+pub fn GPUSupportedLimits::max_storage_buffers_in_fragment_stage(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_max_storage_buffers_in_fragment_stage(self),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_storage_textures_per_shader_stage(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_storage_textures_per_shader_stage(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxStorageTexturesPerShaderStage) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxStorageTexturesPerShaderStage`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxStorageTexturesPerShaderStage
-pub fn GPUSupportedLimits::max_storage_textures_per_shader_stage(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_storage_textures_per_shader_stage(self))
+pub fn GPUSupportedLimits::max_storage_textures_per_shader_stage(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_max_storage_textures_per_shader_stage(self),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_storage_textures_in_vertex_stage(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_storage_textures_in_vertex_stage(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxStorageTexturesInVertexStage) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxStorageTexturesInVertexStage`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxStorageTexturesInVertexStage
-pub fn GPUSupportedLimits::max_storage_textures_in_vertex_stage(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_storage_textures_in_vertex_stage(self))
+pub fn GPUSupportedLimits::max_storage_textures_in_vertex_stage(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_max_storage_textures_in_vertex_stage(self),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_storage_textures_in_fragment_stage(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_storage_textures_in_fragment_stage(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxStorageTexturesInFragmentStage) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxStorageTexturesInFragmentStage`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxStorageTexturesInFragmentStage
-pub fn GPUSupportedLimits::max_storage_textures_in_fragment_stage(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_storage_textures_in_fragment_stage(self))
+pub fn GPUSupportedLimits::max_storage_textures_in_fragment_stage(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_max_storage_textures_in_fragment_stage(self),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_uniform_buffers_per_shader_stage(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_uniform_buffers_per_shader_stage(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxUniformBuffersPerShaderStage) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxUniformBuffersPerShaderStage`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxUniformBuffersPerShaderStage
-pub fn GPUSupportedLimits::max_uniform_buffers_per_shader_stage(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_uniform_buffers_per_shader_stage(self))
+pub fn GPUSupportedLimits::max_uniform_buffers_per_shader_stage(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_max_uniform_buffers_per_shader_stage(self),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_uniform_buffer_binding_size(gpusupportedlimits_self : GPUSupportedLimits) -> Double =
+extern "js" fn webgpu_gpusupportedlimits_get_max_uniform_buffer_binding_size(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> Double =
   #| (gpusupportedlimits_self) => gpusupportedlimits_self.maxUniformBufferBindingSize
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxUniformBufferBindingSize`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxUniformBufferBindingSize
-pub fn GPUSupportedLimits::max_uniform_buffer_binding_size(self : GPUSupportedLimits) -> Double {
+pub fn GPUSupportedLimits::max_uniform_buffer_binding_size(
+  self : GPUSupportedLimits,
+) -> Double {
   webgpu_gpusupportedlimits_get_max_uniform_buffer_binding_size(self)
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_storage_buffer_binding_size(gpusupportedlimits_self : GPUSupportedLimits) -> Double =
+extern "js" fn webgpu_gpusupportedlimits_get_max_storage_buffer_binding_size(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> Double =
   #| (gpusupportedlimits_self) => gpusupportedlimits_self.maxStorageBufferBindingSize
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxStorageBufferBindingSize`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxStorageBufferBindingSize
-pub fn GPUSupportedLimits::max_storage_buffer_binding_size(self : GPUSupportedLimits) -> Double {
+pub fn GPUSupportedLimits::max_storage_buffer_binding_size(
+  self : GPUSupportedLimits,
+) -> Double {
   webgpu_gpusupportedlimits_get_max_storage_buffer_binding_size(self)
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_min_uniform_buffer_offset_alignment(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_min_uniform_buffer_offset_alignment(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.minUniformBufferOffsetAlignment) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.minUniformBufferOffsetAlignment`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/minUniformBufferOffsetAlignment
-pub fn GPUSupportedLimits::min_uniform_buffer_offset_alignment(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_min_uniform_buffer_offset_alignment(self))
+pub fn GPUSupportedLimits::min_uniform_buffer_offset_alignment(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_min_uniform_buffer_offset_alignment(self),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_min_storage_buffer_offset_alignment(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_min_storage_buffer_offset_alignment(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.minStorageBufferOffsetAlignment) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.minStorageBufferOffsetAlignment`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/minStorageBufferOffsetAlignment
-pub fn GPUSupportedLimits::min_storage_buffer_offset_alignment(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_min_storage_buffer_offset_alignment(self))
+pub fn GPUSupportedLimits::min_storage_buffer_offset_alignment(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_min_storage_buffer_offset_alignment(self),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_vertex_buffers(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_vertex_buffers(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxVertexBuffers) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxVertexBuffers`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxVertexBuffers
-pub fn GPUSupportedLimits::max_vertex_buffers(self : GPUSupportedLimits) -> Int {
+pub fn GPUSupportedLimits::max_vertex_buffers(
+  self : GPUSupportedLimits,
+) -> Int32 {
   @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_vertex_buffers(self))
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_buffer_size(gpusupportedlimits_self : GPUSupportedLimits) -> Double =
+extern "js" fn webgpu_gpusupportedlimits_get_max_buffer_size(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> Double =
   #| (gpusupportedlimits_self) => gpusupportedlimits_self.maxBufferSize
 
 ///|
@@ -4823,124 +6346,186 @@ pub fn GPUSupportedLimits::max_buffer_size(self : GPUSupportedLimits) -> Double 
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_vertex_attributes(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_vertex_attributes(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxVertexAttributes) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxVertexAttributes`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxVertexAttributes
-pub fn GPUSupportedLimits::max_vertex_attributes(self : GPUSupportedLimits) -> Int {
+pub fn GPUSupportedLimits::max_vertex_attributes(
+  self : GPUSupportedLimits,
+) -> Int32 {
   @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_vertex_attributes(self))
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_vertex_buffer_array_stride(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_vertex_buffer_array_stride(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxVertexBufferArrayStride) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxVertexBufferArrayStride`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxVertexBufferArrayStride
-pub fn GPUSupportedLimits::max_vertex_buffer_array_stride(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_vertex_buffer_array_stride(self))
+pub fn GPUSupportedLimits::max_vertex_buffer_array_stride(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_max_vertex_buffer_array_stride(self),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_inter_stage_shader_variables(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_inter_stage_shader_variables(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxInterStageShaderVariables) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxInterStageShaderVariables`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxInterStageShaderVariables
-pub fn GPUSupportedLimits::max_inter_stage_shader_variables(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_inter_stage_shader_variables(self))
+pub fn GPUSupportedLimits::max_inter_stage_shader_variables(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_max_inter_stage_shader_variables(self),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_color_attachments(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_color_attachments(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxColorAttachments) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxColorAttachments`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxColorAttachments
-pub fn GPUSupportedLimits::max_color_attachments(self : GPUSupportedLimits) -> Int {
+pub fn GPUSupportedLimits::max_color_attachments(
+  self : GPUSupportedLimits,
+) -> Int32 {
   @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_color_attachments(self))
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_color_attachment_bytes_per_sample(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_color_attachment_bytes_per_sample(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxColorAttachmentBytesPerSample) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxColorAttachmentBytesPerSample`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxColorAttachmentBytesPerSample
-pub fn GPUSupportedLimits::max_color_attachment_bytes_per_sample(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_color_attachment_bytes_per_sample(self))
+pub fn GPUSupportedLimits::max_color_attachment_bytes_per_sample(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_max_color_attachment_bytes_per_sample(self),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_compute_workgroup_storage_size(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_compute_workgroup_storage_size(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxComputeWorkgroupStorageSize) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxComputeWorkgroupStorageSize`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxComputeWorkgroupStorageSize
-pub fn GPUSupportedLimits::max_compute_workgroup_storage_size(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_compute_workgroup_storage_size(self))
+pub fn GPUSupportedLimits::max_compute_workgroup_storage_size(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_max_compute_workgroup_storage_size(self),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_compute_invocations_per_workgroup(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_compute_invocations_per_workgroup(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxComputeInvocationsPerWorkgroup) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxComputeInvocationsPerWorkgroup`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxComputeInvocationsPerWorkgroup
-pub fn GPUSupportedLimits::max_compute_invocations_per_workgroup(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_compute_invocations_per_workgroup(self))
+pub fn GPUSupportedLimits::max_compute_invocations_per_workgroup(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_max_compute_invocations_per_workgroup(self),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_compute_workgroup_size_x(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_compute_workgroup_size_x(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxComputeWorkgroupSizeX) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxComputeWorkgroupSizeX`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxComputeWorkgroupSizeX
-pub fn GPUSupportedLimits::max_compute_workgroup_size_x(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_compute_workgroup_size_x(self))
+pub fn GPUSupportedLimits::max_compute_workgroup_size_x(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_max_compute_workgroup_size_x(self),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_compute_workgroup_size_y(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_compute_workgroup_size_y(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxComputeWorkgroupSizeY) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxComputeWorkgroupSizeY`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxComputeWorkgroupSizeY
-pub fn GPUSupportedLimits::max_compute_workgroup_size_y(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_compute_workgroup_size_y(self))
+pub fn GPUSupportedLimits::max_compute_workgroup_size_y(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_max_compute_workgroup_size_y(self),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_compute_workgroup_size_z(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_compute_workgroup_size_z(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxComputeWorkgroupSizeZ) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxComputeWorkgroupSizeZ`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxComputeWorkgroupSizeZ
-pub fn GPUSupportedLimits::max_compute_workgroup_size_z(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_compute_workgroup_size_z(self))
+pub fn GPUSupportedLimits::max_compute_workgroup_size_z(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_max_compute_workgroup_size_z(self),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpusupportedlimits_get_max_compute_workgroups_per_dimension(gpusupportedlimits_self : GPUSupportedLimits) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpusupportedlimits_get_max_compute_workgroups_per_dimension(
+  gpusupportedlimits_self : GPUSupportedLimits,
+) -> @JsRuntime.Any =
   #| (gpusupportedlimits_self) => ((gpusupportedlimits_self.maxComputeWorkgroupsPerDimension) | 0)
 
 ///|
 /// Reads `GPUSupportedLimits.prototype.maxComputeWorkgroupsPerDimension`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedLimits/maxComputeWorkgroupsPerDimension
-pub fn GPUSupportedLimits::max_compute_workgroups_per_dimension(self : GPUSupportedLimits) -> Int {
-  @JsRuntime.to_int32(webgpu_gpusupportedlimits_get_max_compute_workgroups_per_dimension(self))
+pub fn GPUSupportedLimits::max_compute_workgroups_per_dimension(
+  self : GPUSupportedLimits,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webgpu_gpusupportedlimits_get_max_compute_workgroups_per_dimension(self),
+  )
 }
 
 ///|
@@ -4957,7 +6542,9 @@ pub fn GPUValidationError::as_any(self : GPUValidationError) -> @JsRuntime.Any =
 ///|
 /// `GPUValidationError` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUValidationError
-pub impl @JsRuntime.JsValue for GPUValidationError with as_any(self : GPUValidationError) {
+pub impl @JsRuntime.JsValue for GPUValidationError with fn as_any(
+  self : GPUValidationError,
+) {
   self.as_any()
 }
 
@@ -4969,7 +6556,9 @@ pub fn GPUValidationError::as_gpu_error(self : GPUValidationError) -> GPUError =
 ///|
 /// `GPUValidationError` inherits from `GPUError`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUValidationError
-pub impl IsGPUError for GPUValidationError with as_gpu_error(self : GPUValidationError) {
+pub impl IsGPUError for GPUValidationError with fn as_gpu_error(
+  self : GPUValidationError,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -4980,7 +6569,9 @@ extern "js" fn webgpu_gpuvalidationerror_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof GPUValidationError` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUValidationError
-pub fn[S : @JsRuntime.JsValue] GPUValidationError::cast(value : S) -> GPUValidationError? {
+pub fn[S : @JsRuntime.JsValue] GPUValidationError::cast(
+  value : S,
+) -> GPUValidationError? {
   let raw = value.as_any()
   if webgpu_gpuvalidationerror_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -4990,20 +6581,30 @@ pub fn[S : @JsRuntime.JsValue] GPUValidationError::cast(value : S) -> GPUValidat
 }
 
 ///|
-extern "js" fn webgpu_gpuvalidationerror_new(message : String) -> GPUValidationError =
+extern "js" fn webgpu_gpuvalidationerror_new(
+  message : String,
+) -> GPUValidationError =
   #| (message) => new GPUValidationError(message)
 
 ///|
 /// Creates a `GPUValidationError` (`new GPUValidationError(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUValidationError/GPUValidationError
-pub fn GPUValidationError::new(message : String) -> GPUValidationError raise @JsRuntime.JsError {
+pub fn GPUValidationError::new(
+  message : String,
+) -> GPUValidationError raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpuvalidationerror_new(message)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webgpu_gpuvalidationerror_new(message))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpuvalidationerror_get_message(gpuvalidationerror_self : GPUValidationError) -> String =
+extern "js" fn webgpu_gpuvalidationerror_get_message(
+  gpuvalidationerror_self : GPUValidationError,
+) -> String =
   #| (gpuvalidationerror_self) => gpuvalidationerror_self.message
 
 ///|
@@ -5022,24 +6623,32 @@ pub type GPUOutOfMemoryError
 ///|
 /// View this `GPUOutOfMemoryError` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUOutOfMemoryError
-pub fn GPUOutOfMemoryError::as_any(self : GPUOutOfMemoryError) -> @JsRuntime.Any = "%identity"
+pub fn GPUOutOfMemoryError::as_any(
+  self : GPUOutOfMemoryError,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `GPUOutOfMemoryError` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUOutOfMemoryError
-pub impl @JsRuntime.JsValue for GPUOutOfMemoryError with as_any(self : GPUOutOfMemoryError) {
+pub impl @JsRuntime.JsValue for GPUOutOfMemoryError with fn as_any(
+  self : GPUOutOfMemoryError,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `GPUError` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUOutOfMemoryError
-pub fn GPUOutOfMemoryError::as_gpu_error(self : GPUOutOfMemoryError) -> GPUError = "%identity"
+pub fn GPUOutOfMemoryError::as_gpu_error(
+  self : GPUOutOfMemoryError,
+) -> GPUError = "%identity"
 
 ///|
 /// `GPUOutOfMemoryError` inherits from `GPUError`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUOutOfMemoryError
-pub impl IsGPUError for GPUOutOfMemoryError with as_gpu_error(self : GPUOutOfMemoryError) {
+pub impl IsGPUError for GPUOutOfMemoryError with fn as_gpu_error(
+  self : GPUOutOfMemoryError,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -5050,7 +6659,9 @@ extern "js" fn webgpu_gpuoutofmemoryerror_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof GPUOutOfMemoryError` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUOutOfMemoryError
-pub fn[S : @JsRuntime.JsValue] GPUOutOfMemoryError::cast(value : S) -> GPUOutOfMemoryError? {
+pub fn[S : @JsRuntime.JsValue] GPUOutOfMemoryError::cast(
+  value : S,
+) -> GPUOutOfMemoryError? {
   let raw = value.as_any()
   if webgpu_gpuoutofmemoryerror_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -5060,20 +6671,30 @@ pub fn[S : @JsRuntime.JsValue] GPUOutOfMemoryError::cast(value : S) -> GPUOutOfM
 }
 
 ///|
-extern "js" fn webgpu_gpuoutofmemoryerror_new(message : String) -> GPUOutOfMemoryError =
+extern "js" fn webgpu_gpuoutofmemoryerror_new(
+  message : String,
+) -> GPUOutOfMemoryError =
   #| (message) => new GPUOutOfMemoryError(message)
 
 ///|
 /// Creates a `GPUOutOfMemoryError` (`new GPUOutOfMemoryError(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUOutOfMemoryError/GPUOutOfMemoryError
-pub fn GPUOutOfMemoryError::new(message : String) -> GPUOutOfMemoryError raise @JsRuntime.JsError {
+pub fn GPUOutOfMemoryError::new(
+  message : String,
+) -> GPUOutOfMemoryError raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpuoutofmemoryerror_new(message)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webgpu_gpuoutofmemoryerror_new(message))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpuoutofmemoryerror_get_message(gpuoutofmemoryerror_self : GPUOutOfMemoryError) -> String =
+extern "js" fn webgpu_gpuoutofmemoryerror_get_message(
+  gpuoutofmemoryerror_self : GPUOutOfMemoryError,
+) -> String =
   #| (gpuoutofmemoryerror_self) => gpuoutofmemoryerror_self.message
 
 ///|
@@ -5092,12 +6713,16 @@ pub type GPURenderPassEncoder
 ///|
 /// View this `GPURenderPassEncoder` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder
-pub fn GPURenderPassEncoder::as_any(self : GPURenderPassEncoder) -> @JsRuntime.Any = "%identity"
+pub fn GPURenderPassEncoder::as_any(
+  self : GPURenderPassEncoder,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `GPURenderPassEncoder` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder
-pub impl @JsRuntime.JsValue for GPURenderPassEncoder with as_any(self : GPURenderPassEncoder) {
+pub impl @JsRuntime.JsValue for GPURenderPassEncoder with fn as_any(
+  self : GPURenderPassEncoder,
+) {
   self.as_any()
 }
 
@@ -5108,7 +6733,9 @@ extern "js" fn webgpu_gpurenderpassencoder_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof GPURenderPassEncoder` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder
-pub fn[S : @JsRuntime.JsValue] GPURenderPassEncoder::cast(value : S) -> GPURenderPassEncoder? {
+pub fn[S : @JsRuntime.JsValue] GPURenderPassEncoder::cast(
+  value : S,
+) -> GPURenderPassEncoder? {
   let raw = value.as_any()
   if webgpu_gpurenderpassencoder_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -5118,106 +6745,179 @@ pub fn[S : @JsRuntime.JsValue] GPURenderPassEncoder::cast(value : S) -> GPURende
 }
 
 ///|
-extern "js" fn webgpu_gpurenderpassencoder_set_viewport(gpurenderpassencoder_self : GPURenderPassEncoder, x : Double, y : Double, width : Double, height : Double, min_depth : Double, max_depth : Double) -> Unit =
+extern "js" fn webgpu_gpurenderpassencoder_set_viewport(
+  gpurenderpassencoder_self : GPURenderPassEncoder,
+  x : Double,
+  y : Double,
+  width : Double,
+  height : Double,
+  min_depth : Double,
+  max_depth : Double,
+) -> Unit =
   #| (gpurenderpassencoder_self, x, y, width, height, min_depth, max_depth) => gpurenderpassencoder_self.setViewport(x, y, width, height, min_depth, max_depth)
 
 ///|
 /// Calls `GPURenderPassEncoder.prototype.setViewport()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder/setViewport
-pub fn GPURenderPassEncoder::set_viewport(self : GPURenderPassEncoder, x : Double, y : Double, width : Double, height : Double, min_depth : Double, max_depth : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderpassencoder_set_viewport(self, x, y, width, height, min_depth, max_depth)
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderPassEncoder::set_viewport(
+  self : GPURenderPassEncoder,
+  x : Double,
+  y : Double,
+  width : Double,
+  height : Double,
+  min_depth : Double,
+  max_depth : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderpassencoder_set_viewport(
+        self, x, y, width, height, min_depth, max_depth,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderpassencoder_set_scissor_rect(gpurenderpassencoder_self : GPURenderPassEncoder, x : Int, y : Int, width : Int, height : Int) -> Unit =
+extern "js" fn webgpu_gpurenderpassencoder_set_scissor_rect(
+  gpurenderpassencoder_self : GPURenderPassEncoder,
+  x : Int32,
+  y : Int32,
+  width : Int32,
+  height : Int32,
+) -> Unit =
   #| (gpurenderpassencoder_self, x, y, width, height) => gpurenderpassencoder_self.setScissorRect(x, y, width, height)
 
 ///|
 /// Calls `GPURenderPassEncoder.prototype.setScissorRect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder/setScissorRect
-pub fn GPURenderPassEncoder::set_scissor_rect(self : GPURenderPassEncoder, x : Int, y : Int, width : Int, height : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderpassencoder_set_scissor_rect(self, x, y, width, height)
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderPassEncoder::set_scissor_rect(
+  self : GPURenderPassEncoder,
+  x : Int32,
+  y : Int32,
+  width : Int32,
+  height : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderpassencoder_set_scissor_rect(self, x, y, width, height)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderpassencoder_set_blend_constant(gpurenderpassencoder_self : GPURenderPassEncoder, color : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpurenderpassencoder_set_blend_constant(
+  gpurenderpassencoder_self : GPURenderPassEncoder,
+  color : @JsRuntime.Any,
+) -> Unit =
   #| (gpurenderpassencoder_self, color) => gpurenderpassencoder_self.setBlendConstant(color)
 
 ///|
 /// Calls `GPURenderPassEncoder.prototype.setBlendConstant()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder/setBlendConstant
-pub fn GPURenderPassEncoder::set_blend_constant(self : GPURenderPassEncoder, color : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderpassencoder_set_blend_constant(self, color)
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderPassEncoder::set_blend_constant(
+  self : GPURenderPassEncoder,
+  color : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderpassencoder_set_blend_constant(self, color)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderpassencoder_set_stencil_reference(gpurenderpassencoder_self : GPURenderPassEncoder, reference : Int) -> Unit =
+extern "js" fn webgpu_gpurenderpassencoder_set_stencil_reference(
+  gpurenderpassencoder_self : GPURenderPassEncoder,
+  reference : Int32,
+) -> Unit =
   #| (gpurenderpassencoder_self, reference) => gpurenderpassencoder_self.setStencilReference(reference)
 
 ///|
 /// Calls `GPURenderPassEncoder.prototype.setStencilReference()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder/setStencilReference
-pub fn GPURenderPassEncoder::set_stencil_reference(self : GPURenderPassEncoder, reference : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderpassencoder_set_stencil_reference(self, reference)
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderPassEncoder::set_stencil_reference(
+  self : GPURenderPassEncoder,
+  reference : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderpassencoder_set_stencil_reference(self, reference)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderpassencoder_begin_occlusion_query(gpurenderpassencoder_self : GPURenderPassEncoder, query_index : Int) -> Unit =
+extern "js" fn webgpu_gpurenderpassencoder_begin_occlusion_query(
+  gpurenderpassencoder_self : GPURenderPassEncoder,
+  query_index : Int32,
+) -> Unit =
   #| (gpurenderpassencoder_self, query_index) => gpurenderpassencoder_self.beginOcclusionQuery(query_index)
 
 ///|
 /// Calls `GPURenderPassEncoder.prototype.beginOcclusionQuery()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder/beginOcclusionQuery
-pub fn GPURenderPassEncoder::begin_occlusion_query(self : GPURenderPassEncoder, query_index : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderpassencoder_begin_occlusion_query(self, query_index)
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderPassEncoder::begin_occlusion_query(
+  self : GPURenderPassEncoder,
+  query_index : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderpassencoder_begin_occlusion_query(self, query_index)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderpassencoder_end_occlusion_query(gpurenderpassencoder_self : GPURenderPassEncoder) -> Unit =
+extern "js" fn webgpu_gpurenderpassencoder_end_occlusion_query(
+  gpurenderpassencoder_self : GPURenderPassEncoder,
+) -> Unit =
   #| (gpurenderpassencoder_self) => gpurenderpassencoder_self.endOcclusionQuery()
 
 ///|
 /// Calls `GPURenderPassEncoder.prototype.endOcclusionQuery()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder/endOcclusionQuery
-pub fn GPURenderPassEncoder::end_occlusion_query(self : GPURenderPassEncoder) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderpassencoder_end_occlusion_query(self)
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderPassEncoder::end_occlusion_query(
+  self : GPURenderPassEncoder,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderpassencoder_end_occlusion_query(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 // skip GPURenderPassEncoder.executeBundles: unmapped required param
+
 ///|
-extern "js" fn webgpu_gpurenderpassencoder_end(gpurenderpassencoder_self : GPURenderPassEncoder) -> Unit =
+extern "js" fn webgpu_gpurenderpassencoder_end(
+  gpurenderpassencoder_self : GPURenderPassEncoder,
+) -> Unit =
   #| (gpurenderpassencoder_self) => gpurenderpassencoder_self.end()
 
 ///|
 /// Calls `GPURenderPassEncoder.prototype.end()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder/end
-pub fn GPURenderPassEncoder::end(self : GPURenderPassEncoder) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderpassencoder_end(self)
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderPassEncoder::end(
+  self : GPURenderPassEncoder,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderpassencoder_end(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderpassencoder_get_label(gpurenderpassencoder_self : GPURenderPassEncoder) -> String =
+extern "js" fn webgpu_gpurenderpassencoder_get_label(
+  gpurenderpassencoder_self : GPURenderPassEncoder,
+) -> String =
   #| (gpurenderpassencoder_self) => gpurenderpassencoder_self.label
 
 ///|
@@ -5228,196 +6928,400 @@ pub fn GPURenderPassEncoder::label(self : GPURenderPassEncoder) -> String {
 }
 
 ///|
-extern "js" fn webgpu_gpurenderpassencoder_set_label(gpurenderpassencoder_self : GPURenderPassEncoder, value : String) -> Unit =
+extern "js" fn webgpu_gpurenderpassencoder_set_label(
+  gpurenderpassencoder_self : GPURenderPassEncoder,
+  value : String,
+) -> Unit =
   #| (gpurenderpassencoder_self, value) => { gpurenderpassencoder_self.label = value; }
 
 ///|
 /// Sets `GPURenderPassEncoder.prototype.label`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder/label
-pub fn GPURenderPassEncoder::set_label(self : GPURenderPassEncoder, value : String) -> Unit {
+pub fn GPURenderPassEncoder::set_label(
+  self : GPURenderPassEncoder,
+  value : String,
+) -> Unit {
   webgpu_gpurenderpassencoder_set_label(self, value)
 }
 
 ///|
-extern "js" fn webgpu_gpurenderpassencoder_push_debug_group(gpurenderpassencoder_self : GPURenderPassEncoder, group_label : String) -> Unit =
+extern "js" fn webgpu_gpurenderpassencoder_push_debug_group(
+  gpurenderpassencoder_self : GPURenderPassEncoder,
+  group_label : String,
+) -> Unit =
   #| (gpurenderpassencoder_self, group_label) => gpurenderpassencoder_self.pushDebugGroup(group_label)
 
 ///|
 /// Calls `GPURenderPassEncoder.prototype.pushDebugGroup()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder/pushDebugGroup
-pub fn GPURenderPassEncoder::push_debug_group(self : GPURenderPassEncoder, group_label : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderpassencoder_push_debug_group(self, group_label)
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderPassEncoder::push_debug_group(
+  self : GPURenderPassEncoder,
+  group_label : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderpassencoder_push_debug_group(self, group_label)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderpassencoder_pop_debug_group(gpurenderpassencoder_self : GPURenderPassEncoder) -> Unit =
+extern "js" fn webgpu_gpurenderpassencoder_pop_debug_group(
+  gpurenderpassencoder_self : GPURenderPassEncoder,
+) -> Unit =
   #| (gpurenderpassencoder_self) => gpurenderpassencoder_self.popDebugGroup()
 
 ///|
 /// Calls `GPURenderPassEncoder.prototype.popDebugGroup()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder/popDebugGroup
-pub fn GPURenderPassEncoder::pop_debug_group(self : GPURenderPassEncoder) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderpassencoder_pop_debug_group(self)
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderPassEncoder::pop_debug_group(
+  self : GPURenderPassEncoder,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderpassencoder_pop_debug_group(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderpassencoder_insert_debug_marker(gpurenderpassencoder_self : GPURenderPassEncoder, marker_label : String) -> Unit =
+extern "js" fn webgpu_gpurenderpassencoder_insert_debug_marker(
+  gpurenderpassencoder_self : GPURenderPassEncoder,
+  marker_label : String,
+) -> Unit =
   #| (gpurenderpassencoder_self, marker_label) => gpurenderpassencoder_self.insertDebugMarker(marker_label)
 
 ///|
 /// Calls `GPURenderPassEncoder.prototype.insertDebugMarker()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder/insertDebugMarker
-pub fn GPURenderPassEncoder::insert_debug_marker(self : GPURenderPassEncoder, marker_label : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderpassencoder_insert_debug_marker(self, marker_label)
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderPassEncoder::insert_debug_marker(
+  self : GPURenderPassEncoder,
+  marker_label : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderpassencoder_insert_debug_marker(self, marker_label)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderpassencoder_set_bind_group(gpurenderpassencoder_self : GPURenderPassEncoder, index : Int, bind_group : GPUBindGroup, dynamic_offsets : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpurenderpassencoder_set_bind_group(
+  gpurenderpassencoder_self : GPURenderPassEncoder,
+  index : Int32,
+  bind_group : GPUBindGroup,
+  dynamic_offsets : @JsRuntime.Any,
+) -> Unit =
   #| (gpurenderpassencoder_self, index, bind_group, dynamic_offsets) => gpurenderpassencoder_self.setBindGroup(index, bind_group, dynamic_offsets)
 
 ///|
 /// Calls `GPURenderPassEncoder.prototype.setBindGroup()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder/setBindGroup
-pub fn GPURenderPassEncoder::set_bind_group(self : GPURenderPassEncoder, index : Int, bind_group : GPUBindGroup, dynamic_offsets? : ArrayView[Int]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderpassencoder_set_bind_group(self, index, bind_group, @JsRuntime.from_option_undef((match dynamic_offsets { None => None; Some(a) => Some(FixedArray::from_array(a)) })))
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderPassEncoder::set_bind_group(
+  self : GPURenderPassEncoder,
+  index : Int32,
+  bind_group : GPUBindGroup,
+  dynamic_offsets? : ArrayView[Int32],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderpassencoder_set_bind_group(
+        self,
+        index,
+        bind_group,
+        @JsRuntime.from_option_undef(
+          match dynamic_offsets {
+            None => None
+            Some(a) => Some(FixedArray::from_array(a))
+          },
+        ),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderpassencoder_set_bind_group_uint32_array(gpurenderpassencoder_self : GPURenderPassEncoder, index : Int, bind_group : GPUBindGroup, dynamic_offsets_data : @ArrayBuffer.Uint32Array, dynamic_offsets_data_start : Double, dynamic_offsets_data_length : Int) -> Unit =
+extern "js" fn webgpu_gpurenderpassencoder_set_bind_group_uint32_array(
+  gpurenderpassencoder_self : GPURenderPassEncoder,
+  index : Int32,
+  bind_group : GPUBindGroup,
+  dynamic_offsets_data : @ArrayBuffer.Uint32Array,
+  dynamic_offsets_data_start : Double,
+  dynamic_offsets_data_length : Int32,
+) -> Unit =
   #| (gpurenderpassencoder_self, index, bind_group, dynamic_offsets_data, dynamic_offsets_data_start, dynamic_offsets_data_length) => gpurenderpassencoder_self.setBindGroup(index, bind_group, dynamic_offsets_data, dynamic_offsets_data_start, dynamic_offsets_data_length)
 
 ///|
 /// Calls `GPURenderPassEncoder.prototype.setBindGroup()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder/setBindGroup
-pub fn GPURenderPassEncoder::set_bind_group_uint32_array(self : GPURenderPassEncoder, index : Int, bind_group : GPUBindGroup, dynamic_offsets_data : @ArrayBuffer.Uint32Array, dynamic_offsets_data_start : Double, dynamic_offsets_data_length : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderpassencoder_set_bind_group_uint32_array(self, index, bind_group, dynamic_offsets_data, dynamic_offsets_data_start, dynamic_offsets_data_length)
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderPassEncoder::set_bind_group_uint32_array(
+  self : GPURenderPassEncoder,
+  index : Int32,
+  bind_group : GPUBindGroup,
+  dynamic_offsets_data : @ArrayBuffer.Uint32Array,
+  dynamic_offsets_data_start : Double,
+  dynamic_offsets_data_length : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderpassencoder_set_bind_group_uint32_array(
+        self, index, bind_group, dynamic_offsets_data, dynamic_offsets_data_start,
+        dynamic_offsets_data_length,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderpassencoder_set_immediates(gpurenderpassencoder_self : GPURenderPassEncoder, range_offset : Int, data : Bytes, data_offset : @JsRuntime.Any, data_size : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpurenderpassencoder_set_immediates(
+  gpurenderpassencoder_self : GPURenderPassEncoder,
+  range_offset : Int32,
+  data : Bytes,
+  data_offset : @JsRuntime.Any,
+  data_size : @JsRuntime.Any,
+) -> Unit =
   #| (gpurenderpassencoder_self, range_offset, data, data_offset, data_size) => gpurenderpassencoder_self.setImmediates(range_offset, data, data_offset, data_size)
 
 ///|
 /// Calls `GPURenderPassEncoder.prototype.setImmediates()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder/setImmediates
-pub fn GPURenderPassEncoder::set_immediates(self : GPURenderPassEncoder, range_offset : Int, data : Bytes, data_offset? : Double, data_size? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderpassencoder_set_immediates(self, range_offset, data, @JsRuntime.from_option_undef(data_offset), @JsRuntime.from_option_undef(data_size))
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderPassEncoder::set_immediates(
+  self : GPURenderPassEncoder,
+  range_offset : Int32,
+  data : Bytes,
+  data_offset? : Double,
+  data_size? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderpassencoder_set_immediates(
+        self,
+        range_offset,
+        data,
+        @JsRuntime.from_option_undef(data_offset),
+        @JsRuntime.from_option_undef(data_size),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderpassencoder_set_pipeline(gpurenderpassencoder_self : GPURenderPassEncoder, pipeline : GPURenderPipeline) -> Unit =
+extern "js" fn webgpu_gpurenderpassencoder_set_pipeline(
+  gpurenderpassencoder_self : GPURenderPassEncoder,
+  pipeline : GPURenderPipeline,
+) -> Unit =
   #| (gpurenderpassencoder_self, pipeline) => gpurenderpassencoder_self.setPipeline(pipeline)
 
 ///|
 /// Calls `GPURenderPassEncoder.prototype.setPipeline()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder/setPipeline
-pub fn GPURenderPassEncoder::set_pipeline(self : GPURenderPassEncoder, pipeline : GPURenderPipeline) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderpassencoder_set_pipeline(self, pipeline)
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderPassEncoder::set_pipeline(
+  self : GPURenderPassEncoder,
+  pipeline : GPURenderPipeline,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderpassencoder_set_pipeline(self, pipeline)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderpassencoder_set_index_buffer(gpurenderpassencoder_self : GPURenderPassEncoder, buffer : GPUBuffer, index_format : String, offset : @JsRuntime.Any, size : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpurenderpassencoder_set_index_buffer(
+  gpurenderpassencoder_self : GPURenderPassEncoder,
+  buffer : GPUBuffer,
+  index_format : String,
+  offset : @JsRuntime.Any,
+  size : @JsRuntime.Any,
+) -> Unit =
   #| (gpurenderpassencoder_self, buffer, index_format, offset, size) => gpurenderpassencoder_self.setIndexBuffer(buffer, index_format, offset, size)
 
 ///|
 /// Calls `GPURenderPassEncoder.prototype.setIndexBuffer()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder/setIndexBuffer
-pub fn GPURenderPassEncoder::set_index_buffer(self : GPURenderPassEncoder, buffer : GPUBuffer, index_format : GPUIndexFormat, offset? : Double, size? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderpassencoder_set_index_buffer(self, buffer, index_format.to_string(), @JsRuntime.from_option_undef(offset), @JsRuntime.from_option_undef(size))
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderPassEncoder::set_index_buffer(
+  self : GPURenderPassEncoder,
+  buffer : GPUBuffer,
+  index_format : GPUIndexFormat,
+  offset? : Double,
+  size? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderpassencoder_set_index_buffer(
+        self,
+        buffer,
+        index_format.to_string(),
+        @JsRuntime.from_option_undef(offset),
+        @JsRuntime.from_option_undef(size),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderpassencoder_set_vertex_buffer(gpurenderpassencoder_self : GPURenderPassEncoder, slot : Int, buffer : GPUBuffer, offset : @JsRuntime.Any, size : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpurenderpassencoder_set_vertex_buffer(
+  gpurenderpassencoder_self : GPURenderPassEncoder,
+  slot : Int32,
+  buffer : GPUBuffer,
+  offset : @JsRuntime.Any,
+  size : @JsRuntime.Any,
+) -> Unit =
   #| (gpurenderpassencoder_self, slot, buffer, offset, size) => gpurenderpassencoder_self.setVertexBuffer(slot, buffer, offset, size)
 
 ///|
 /// Calls `GPURenderPassEncoder.prototype.setVertexBuffer()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder/setVertexBuffer
-pub fn GPURenderPassEncoder::set_vertex_buffer(self : GPURenderPassEncoder, slot : Int, buffer : GPUBuffer, offset? : Double, size? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderpassencoder_set_vertex_buffer(self, slot, buffer, @JsRuntime.from_option_undef(offset), @JsRuntime.from_option_undef(size))
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderPassEncoder::set_vertex_buffer(
+  self : GPURenderPassEncoder,
+  slot : Int32,
+  buffer : GPUBuffer,
+  offset? : Double,
+  size? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderpassencoder_set_vertex_buffer(
+        self,
+        slot,
+        buffer,
+        @JsRuntime.from_option_undef(offset),
+        @JsRuntime.from_option_undef(size),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderpassencoder_draw(gpurenderpassencoder_self : GPURenderPassEncoder, vertex_count : Int, instance_count : @JsRuntime.Any, first_vertex : @JsRuntime.Any, first_instance : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpurenderpassencoder_draw(
+  gpurenderpassencoder_self : GPURenderPassEncoder,
+  vertex_count : Int32,
+  instance_count : @JsRuntime.Any,
+  first_vertex : @JsRuntime.Any,
+  first_instance : @JsRuntime.Any,
+) -> Unit =
   #| (gpurenderpassencoder_self, vertex_count, instance_count, first_vertex, first_instance) => gpurenderpassencoder_self.draw(vertex_count, instance_count, first_vertex, first_instance)
 
 ///|
 /// Calls `GPURenderPassEncoder.prototype.draw()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder/draw
-pub fn GPURenderPassEncoder::draw(self : GPURenderPassEncoder, vertex_count : Int, instance_count? : Int, first_vertex? : Int, first_instance? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderpassencoder_draw(self, vertex_count, @JsRuntime.from_option_undef(instance_count), @JsRuntime.from_option_undef(first_vertex), @JsRuntime.from_option_undef(first_instance))
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderPassEncoder::draw(
+  self : GPURenderPassEncoder,
+  vertex_count : Int32,
+  instance_count? : Int32,
+  first_vertex? : Int32,
+  first_instance? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderpassencoder_draw(
+        self,
+        vertex_count,
+        @JsRuntime.from_option_undef(instance_count),
+        @JsRuntime.from_option_undef(first_vertex),
+        @JsRuntime.from_option_undef(first_instance),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderpassencoder_draw_indexed(gpurenderpassencoder_self : GPURenderPassEncoder, index_count : Int, instance_count : @JsRuntime.Any, first_index : @JsRuntime.Any, base_vertex : @JsRuntime.Any, first_instance : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpurenderpassencoder_draw_indexed(
+  gpurenderpassencoder_self : GPURenderPassEncoder,
+  index_count : Int32,
+  instance_count : @JsRuntime.Any,
+  first_index : @JsRuntime.Any,
+  base_vertex : @JsRuntime.Any,
+  first_instance : @JsRuntime.Any,
+) -> Unit =
   #| (gpurenderpassencoder_self, index_count, instance_count, first_index, base_vertex, first_instance) => gpurenderpassencoder_self.drawIndexed(index_count, instance_count, first_index, base_vertex, first_instance)
 
 ///|
 /// Calls `GPURenderPassEncoder.prototype.drawIndexed()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder/drawIndexed
-pub fn GPURenderPassEncoder::draw_indexed(self : GPURenderPassEncoder, index_count : Int, instance_count? : Int, first_index? : Int, base_vertex? : Int, first_instance? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderpassencoder_draw_indexed(self, index_count, @JsRuntime.from_option_undef(instance_count), @JsRuntime.from_option_undef(first_index), @JsRuntime.from_option_undef(base_vertex), @JsRuntime.from_option_undef(first_instance))
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderPassEncoder::draw_indexed(
+  self : GPURenderPassEncoder,
+  index_count : Int32,
+  instance_count? : Int32,
+  first_index? : Int32,
+  base_vertex? : Int32,
+  first_instance? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderpassencoder_draw_indexed(
+        self,
+        index_count,
+        @JsRuntime.from_option_undef(instance_count),
+        @JsRuntime.from_option_undef(first_index),
+        @JsRuntime.from_option_undef(base_vertex),
+        @JsRuntime.from_option_undef(first_instance),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderpassencoder_draw_indirect(gpurenderpassencoder_self : GPURenderPassEncoder, indirect_buffer : GPUBuffer, indirect_offset : Double) -> Unit =
+extern "js" fn webgpu_gpurenderpassencoder_draw_indirect(
+  gpurenderpassencoder_self : GPURenderPassEncoder,
+  indirect_buffer : GPUBuffer,
+  indirect_offset : Double,
+) -> Unit =
   #| (gpurenderpassencoder_self, indirect_buffer, indirect_offset) => gpurenderpassencoder_self.drawIndirect(indirect_buffer, indirect_offset)
 
 ///|
 /// Calls `GPURenderPassEncoder.prototype.drawIndirect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder/drawIndirect
-pub fn GPURenderPassEncoder::draw_indirect(self : GPURenderPassEncoder, indirect_buffer : GPUBuffer, indirect_offset : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderpassencoder_draw_indirect(self, indirect_buffer, indirect_offset)
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderPassEncoder::draw_indirect(
+  self : GPURenderPassEncoder,
+  indirect_buffer : GPUBuffer,
+  indirect_offset : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderpassencoder_draw_indirect(
+        self, indirect_buffer, indirect_offset,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderpassencoder_draw_indexed_indirect(gpurenderpassencoder_self : GPURenderPassEncoder, indirect_buffer : GPUBuffer, indirect_offset : Double) -> Unit =
+extern "js" fn webgpu_gpurenderpassencoder_draw_indexed_indirect(
+  gpurenderpassencoder_self : GPURenderPassEncoder,
+  indirect_buffer : GPUBuffer,
+  indirect_offset : Double,
+) -> Unit =
   #| (gpurenderpassencoder_self, indirect_buffer, indirect_offset) => gpurenderpassencoder_self.drawIndexedIndirect(indirect_buffer, indirect_offset)
 
 ///|
 /// Calls `GPURenderPassEncoder.prototype.drawIndexedIndirect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder/drawIndexedIndirect
-pub fn GPURenderPassEncoder::draw_indexed_indirect(self : GPURenderPassEncoder, indirect_buffer : GPUBuffer, indirect_offset : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderpassencoder_draw_indexed_indirect(self, indirect_buffer, indirect_offset)
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderPassEncoder::draw_indexed_indirect(
+  self : GPURenderPassEncoder,
+  indirect_buffer : GPUBuffer,
+  indirect_offset : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderpassencoder_draw_indexed_indirect(
+        self, indirect_buffer, indirect_offset,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -5429,12 +7333,16 @@ pub type GPUSupportedFeatures
 ///|
 /// View this `GPUSupportedFeatures` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedFeatures
-pub fn GPUSupportedFeatures::as_any(self : GPUSupportedFeatures) -> @JsRuntime.Any = "%identity"
+pub fn GPUSupportedFeatures::as_any(
+  self : GPUSupportedFeatures,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `GPUSupportedFeatures` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedFeatures
-pub impl @JsRuntime.JsValue for GPUSupportedFeatures with as_any(self : GPUSupportedFeatures) {
+pub impl @JsRuntime.JsValue for GPUSupportedFeatures with fn as_any(
+  self : GPUSupportedFeatures,
+) {
   self.as_any()
 }
 
@@ -5445,7 +7353,9 @@ extern "js" fn webgpu_gpusupportedfeatures_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof GPUSupportedFeatures` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUSupportedFeatures
-pub fn[S : @JsRuntime.JsValue] GPUSupportedFeatures::cast(value : S) -> GPUSupportedFeatures? {
+pub fn[S : @JsRuntime.JsValue] GPUSupportedFeatures::cast(
+  value : S,
+) -> GPUSupportedFeatures? {
   let raw = value.as_any()
   if webgpu_gpusupportedfeatures_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -5470,12 +7380,16 @@ pub type GPUCompilationMessage
 ///|
 /// View this `GPUCompilationMessage` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCompilationMessage
-pub fn GPUCompilationMessage::as_any(self : GPUCompilationMessage) -> @JsRuntime.Any = "%identity"
+pub fn GPUCompilationMessage::as_any(
+  self : GPUCompilationMessage,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `GPUCompilationMessage` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCompilationMessage
-pub impl @JsRuntime.JsValue for GPUCompilationMessage with as_any(self : GPUCompilationMessage) {
+pub impl @JsRuntime.JsValue for GPUCompilationMessage with fn as_any(
+  self : GPUCompilationMessage,
+) {
   self.as_any()
 }
 
@@ -5486,7 +7400,9 @@ extern "js" fn webgpu_gpucompilationmessage_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof GPUCompilationMessage` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCompilationMessage
-pub fn[S : @JsRuntime.JsValue] GPUCompilationMessage::cast(value : S) -> GPUCompilationMessage? {
+pub fn[S : @JsRuntime.JsValue] GPUCompilationMessage::cast(
+  value : S,
+) -> GPUCompilationMessage? {
   let raw = value.as_any()
   if webgpu_gpucompilationmessage_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -5496,7 +7412,9 @@ pub fn[S : @JsRuntime.JsValue] GPUCompilationMessage::cast(value : S) -> GPUComp
 }
 
 ///|
-extern "js" fn webgpu_gpucompilationmessage_get_message(gpucompilationmessage_self : GPUCompilationMessage) -> String =
+extern "js" fn webgpu_gpucompilationmessage_get_message(
+  gpucompilationmessage_self : GPUCompilationMessage,
+) -> String =
   #| (gpucompilationmessage_self) => gpucompilationmessage_self.message
 
 ///|
@@ -5507,18 +7425,30 @@ pub fn GPUCompilationMessage::message(self : GPUCompilationMessage) -> String {
 }
 
 ///|
-extern "js" fn webgpu_gpucompilationmessage_get_type_(gpucompilationmessage_self : GPUCompilationMessage) -> String =
+extern "js" fn webgpu_gpucompilationmessage_get_type_(
+  gpucompilationmessage_self : GPUCompilationMessage,
+) -> String =
   #| (gpucompilationmessage_self) => gpucompilationmessage_self.type
 
 ///|
 /// Reads `GPUCompilationMessage.prototype.type`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUCompilationMessage/type
-pub fn GPUCompilationMessage::type_(self : GPUCompilationMessage) -> GPUCompilationMessageType {
-  (match GPUCompilationMessageType::from_string(webgpu_gpucompilationmessage_get_type_(self)) { Some(v) => v; None => abort("unexpected GPUCompilationMessageType") })
+pub fn GPUCompilationMessage::type_(
+  self : GPUCompilationMessage,
+) -> GPUCompilationMessageType {
+  match
+    GPUCompilationMessageType::from_string(
+      webgpu_gpucompilationmessage_get_type_(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected GPUCompilationMessageType")
+  }
 }
 
 ///|
-extern "js" fn webgpu_gpucompilationmessage_get_line_num(gpucompilationmessage_self : GPUCompilationMessage) -> Double =
+extern "js" fn webgpu_gpucompilationmessage_get_line_num(
+  gpucompilationmessage_self : GPUCompilationMessage,
+) -> Double =
   #| (gpucompilationmessage_self) => gpucompilationmessage_self.lineNum
 
 ///|
@@ -5529,7 +7459,9 @@ pub fn GPUCompilationMessage::line_num(self : GPUCompilationMessage) -> Double {
 }
 
 ///|
-extern "js" fn webgpu_gpucompilationmessage_get_line_pos(gpucompilationmessage_self : GPUCompilationMessage) -> Double =
+extern "js" fn webgpu_gpucompilationmessage_get_line_pos(
+  gpucompilationmessage_self : GPUCompilationMessage,
+) -> Double =
   #| (gpucompilationmessage_self) => gpucompilationmessage_self.linePos
 
 ///|
@@ -5540,7 +7472,9 @@ pub fn GPUCompilationMessage::line_pos(self : GPUCompilationMessage) -> Double {
 }
 
 ///|
-extern "js" fn webgpu_gpucompilationmessage_get_offset(gpucompilationmessage_self : GPUCompilationMessage) -> Double =
+extern "js" fn webgpu_gpucompilationmessage_get_offset(
+  gpucompilationmessage_self : GPUCompilationMessage,
+) -> Double =
   #| (gpucompilationmessage_self) => gpucompilationmessage_self.offset
 
 ///|
@@ -5551,7 +7485,9 @@ pub fn GPUCompilationMessage::offset(self : GPUCompilationMessage) -> Double {
 }
 
 ///|
-extern "js" fn webgpu_gpucompilationmessage_get_length(gpucompilationmessage_self : GPUCompilationMessage) -> Double =
+extern "js" fn webgpu_gpucompilationmessage_get_length(
+  gpucompilationmessage_self : GPUCompilationMessage,
+) -> Double =
   #| (gpucompilationmessage_self) => gpucompilationmessage_self.length
 
 ///|
@@ -5570,12 +7506,16 @@ pub type GPUComputePassEncoder
 ///|
 /// View this `GPUComputePassEncoder` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUComputePassEncoder
-pub fn GPUComputePassEncoder::as_any(self : GPUComputePassEncoder) -> @JsRuntime.Any = "%identity"
+pub fn GPUComputePassEncoder::as_any(
+  self : GPUComputePassEncoder,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `GPUComputePassEncoder` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUComputePassEncoder
-pub impl @JsRuntime.JsValue for GPUComputePassEncoder with as_any(self : GPUComputePassEncoder) {
+pub impl @JsRuntime.JsValue for GPUComputePassEncoder with fn as_any(
+  self : GPUComputePassEncoder,
+) {
   self.as_any()
 }
 
@@ -5586,7 +7526,9 @@ extern "js" fn webgpu_gpucomputepassencoder_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof GPUComputePassEncoder` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUComputePassEncoder
-pub fn[S : @JsRuntime.JsValue] GPUComputePassEncoder::cast(value : S) -> GPUComputePassEncoder? {
+pub fn[S : @JsRuntime.JsValue] GPUComputePassEncoder::cast(
+  value : S,
+) -> GPUComputePassEncoder? {
   let raw = value.as_any()
   if webgpu_gpucomputepassencoder_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -5596,63 +7538,108 @@ pub fn[S : @JsRuntime.JsValue] GPUComputePassEncoder::cast(value : S) -> GPUComp
 }
 
 ///|
-extern "js" fn webgpu_gpucomputepassencoder_set_pipeline(gpucomputepassencoder_self : GPUComputePassEncoder, pipeline : GPUComputePipeline) -> Unit =
+extern "js" fn webgpu_gpucomputepassencoder_set_pipeline(
+  gpucomputepassencoder_self : GPUComputePassEncoder,
+  pipeline : GPUComputePipeline,
+) -> Unit =
   #| (gpucomputepassencoder_self, pipeline) => gpucomputepassencoder_self.setPipeline(pipeline)
 
 ///|
 /// Calls `GPUComputePassEncoder.prototype.setPipeline()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUComputePassEncoder/setPipeline
-pub fn GPUComputePassEncoder::set_pipeline(self : GPUComputePassEncoder, pipeline : GPUComputePipeline) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpucomputepassencoder_set_pipeline(self, pipeline)
-    @JsRuntime.undefined()
-  }))
+pub fn GPUComputePassEncoder::set_pipeline(
+  self : GPUComputePassEncoder,
+  pipeline : GPUComputePipeline,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpucomputepassencoder_set_pipeline(self, pipeline)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpucomputepassencoder_dispatch_workgroups(gpucomputepassencoder_self : GPUComputePassEncoder, workgroup_count_x : Int, workgroup_count_y : @JsRuntime.Any, workgroup_count_z : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpucomputepassencoder_dispatch_workgroups(
+  gpucomputepassencoder_self : GPUComputePassEncoder,
+  workgroup_count_x : Int32,
+  workgroup_count_y : @JsRuntime.Any,
+  workgroup_count_z : @JsRuntime.Any,
+) -> Unit =
   #| (gpucomputepassencoder_self, workgroup_count_x, workgroup_count_y, workgroup_count_z) => gpucomputepassencoder_self.dispatchWorkgroups(workgroup_count_x, workgroup_count_y, workgroup_count_z)
 
 ///|
 /// Calls `GPUComputePassEncoder.prototype.dispatchWorkgroups()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUComputePassEncoder/dispatchWorkgroups
-pub fn GPUComputePassEncoder::dispatch_workgroups(self : GPUComputePassEncoder, workgroup_count_x : Int, workgroup_count_y? : Int, workgroup_count_z? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpucomputepassencoder_dispatch_workgroups(self, workgroup_count_x, @JsRuntime.from_option_undef(workgroup_count_y), @JsRuntime.from_option_undef(workgroup_count_z))
-    @JsRuntime.undefined()
-  }))
+pub fn GPUComputePassEncoder::dispatch_workgroups(
+  self : GPUComputePassEncoder,
+  workgroup_count_x : Int32,
+  workgroup_count_y? : Int32,
+  workgroup_count_z? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpucomputepassencoder_dispatch_workgroups(
+        self,
+        workgroup_count_x,
+        @JsRuntime.from_option_undef(workgroup_count_y),
+        @JsRuntime.from_option_undef(workgroup_count_z),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpucomputepassencoder_dispatch_workgroups_indirect(gpucomputepassencoder_self : GPUComputePassEncoder, indirect_buffer : GPUBuffer, indirect_offset : Double) -> Unit =
+extern "js" fn webgpu_gpucomputepassencoder_dispatch_workgroups_indirect(
+  gpucomputepassencoder_self : GPUComputePassEncoder,
+  indirect_buffer : GPUBuffer,
+  indirect_offset : Double,
+) -> Unit =
   #| (gpucomputepassencoder_self, indirect_buffer, indirect_offset) => gpucomputepassencoder_self.dispatchWorkgroupsIndirect(indirect_buffer, indirect_offset)
 
 ///|
 /// Calls `GPUComputePassEncoder.prototype.dispatchWorkgroupsIndirect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUComputePassEncoder/dispatchWorkgroupsIndirect
-pub fn GPUComputePassEncoder::dispatch_workgroups_indirect(self : GPUComputePassEncoder, indirect_buffer : GPUBuffer, indirect_offset : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpucomputepassencoder_dispatch_workgroups_indirect(self, indirect_buffer, indirect_offset)
-    @JsRuntime.undefined()
-  }))
+pub fn GPUComputePassEncoder::dispatch_workgroups_indirect(
+  self : GPUComputePassEncoder,
+  indirect_buffer : GPUBuffer,
+  indirect_offset : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpucomputepassencoder_dispatch_workgroups_indirect(
+        self, indirect_buffer, indirect_offset,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpucomputepassencoder_end(gpucomputepassencoder_self : GPUComputePassEncoder) -> Unit =
+extern "js" fn webgpu_gpucomputepassencoder_end(
+  gpucomputepassencoder_self : GPUComputePassEncoder,
+) -> Unit =
   #| (gpucomputepassencoder_self) => gpucomputepassencoder_self.end()
 
 ///|
 /// Calls `GPUComputePassEncoder.prototype.end()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUComputePassEncoder/end
-pub fn GPUComputePassEncoder::end(self : GPUComputePassEncoder) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpucomputepassencoder_end(self)
-    @JsRuntime.undefined()
-  }))
+pub fn GPUComputePassEncoder::end(
+  self : GPUComputePassEncoder,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpucomputepassencoder_end(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpucomputepassencoder_get_label(gpucomputepassencoder_self : GPUComputePassEncoder) -> String =
+extern "js" fn webgpu_gpucomputepassencoder_get_label(
+  gpucomputepassencoder_self : GPUComputePassEncoder,
+) -> String =
   #| (gpucomputepassencoder_self) => gpucomputepassencoder_self.label
 
 ///|
@@ -5663,98 +7650,187 @@ pub fn GPUComputePassEncoder::label(self : GPUComputePassEncoder) -> String {
 }
 
 ///|
-extern "js" fn webgpu_gpucomputepassencoder_set_label(gpucomputepassencoder_self : GPUComputePassEncoder, value : String) -> Unit =
+extern "js" fn webgpu_gpucomputepassencoder_set_label(
+  gpucomputepassencoder_self : GPUComputePassEncoder,
+  value : String,
+) -> Unit =
   #| (gpucomputepassencoder_self, value) => { gpucomputepassencoder_self.label = value; }
 
 ///|
 /// Sets `GPUComputePassEncoder.prototype.label`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUComputePassEncoder/label
-pub fn GPUComputePassEncoder::set_label(self : GPUComputePassEncoder, value : String) -> Unit {
+pub fn GPUComputePassEncoder::set_label(
+  self : GPUComputePassEncoder,
+  value : String,
+) -> Unit {
   webgpu_gpucomputepassencoder_set_label(self, value)
 }
 
 ///|
-extern "js" fn webgpu_gpucomputepassencoder_push_debug_group(gpucomputepassencoder_self : GPUComputePassEncoder, group_label : String) -> Unit =
+extern "js" fn webgpu_gpucomputepassencoder_push_debug_group(
+  gpucomputepassencoder_self : GPUComputePassEncoder,
+  group_label : String,
+) -> Unit =
   #| (gpucomputepassencoder_self, group_label) => gpucomputepassencoder_self.pushDebugGroup(group_label)
 
 ///|
 /// Calls `GPUComputePassEncoder.prototype.pushDebugGroup()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUComputePassEncoder/pushDebugGroup
-pub fn GPUComputePassEncoder::push_debug_group(self : GPUComputePassEncoder, group_label : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpucomputepassencoder_push_debug_group(self, group_label)
-    @JsRuntime.undefined()
-  }))
+pub fn GPUComputePassEncoder::push_debug_group(
+  self : GPUComputePassEncoder,
+  group_label : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpucomputepassencoder_push_debug_group(self, group_label)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpucomputepassencoder_pop_debug_group(gpucomputepassencoder_self : GPUComputePassEncoder) -> Unit =
+extern "js" fn webgpu_gpucomputepassencoder_pop_debug_group(
+  gpucomputepassencoder_self : GPUComputePassEncoder,
+) -> Unit =
   #| (gpucomputepassencoder_self) => gpucomputepassencoder_self.popDebugGroup()
 
 ///|
 /// Calls `GPUComputePassEncoder.prototype.popDebugGroup()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUComputePassEncoder/popDebugGroup
-pub fn GPUComputePassEncoder::pop_debug_group(self : GPUComputePassEncoder) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpucomputepassencoder_pop_debug_group(self)
-    @JsRuntime.undefined()
-  }))
+pub fn GPUComputePassEncoder::pop_debug_group(
+  self : GPUComputePassEncoder,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpucomputepassencoder_pop_debug_group(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpucomputepassencoder_insert_debug_marker(gpucomputepassencoder_self : GPUComputePassEncoder, marker_label : String) -> Unit =
+extern "js" fn webgpu_gpucomputepassencoder_insert_debug_marker(
+  gpucomputepassencoder_self : GPUComputePassEncoder,
+  marker_label : String,
+) -> Unit =
   #| (gpucomputepassencoder_self, marker_label) => gpucomputepassencoder_self.insertDebugMarker(marker_label)
 
 ///|
 /// Calls `GPUComputePassEncoder.prototype.insertDebugMarker()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUComputePassEncoder/insertDebugMarker
-pub fn GPUComputePassEncoder::insert_debug_marker(self : GPUComputePassEncoder, marker_label : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpucomputepassencoder_insert_debug_marker(self, marker_label)
-    @JsRuntime.undefined()
-  }))
+pub fn GPUComputePassEncoder::insert_debug_marker(
+  self : GPUComputePassEncoder,
+  marker_label : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpucomputepassencoder_insert_debug_marker(self, marker_label)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpucomputepassencoder_set_bind_group(gpucomputepassencoder_self : GPUComputePassEncoder, index : Int, bind_group : GPUBindGroup, dynamic_offsets : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpucomputepassencoder_set_bind_group(
+  gpucomputepassencoder_self : GPUComputePassEncoder,
+  index : Int32,
+  bind_group : GPUBindGroup,
+  dynamic_offsets : @JsRuntime.Any,
+) -> Unit =
   #| (gpucomputepassencoder_self, index, bind_group, dynamic_offsets) => gpucomputepassencoder_self.setBindGroup(index, bind_group, dynamic_offsets)
 
 ///|
 /// Calls `GPUComputePassEncoder.prototype.setBindGroup()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUComputePassEncoder/setBindGroup
-pub fn GPUComputePassEncoder::set_bind_group(self : GPUComputePassEncoder, index : Int, bind_group : GPUBindGroup, dynamic_offsets? : ArrayView[Int]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpucomputepassencoder_set_bind_group(self, index, bind_group, @JsRuntime.from_option_undef((match dynamic_offsets { None => None; Some(a) => Some(FixedArray::from_array(a)) })))
-    @JsRuntime.undefined()
-  }))
+pub fn GPUComputePassEncoder::set_bind_group(
+  self : GPUComputePassEncoder,
+  index : Int32,
+  bind_group : GPUBindGroup,
+  dynamic_offsets? : ArrayView[Int32],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpucomputepassencoder_set_bind_group(
+        self,
+        index,
+        bind_group,
+        @JsRuntime.from_option_undef(
+          match dynamic_offsets {
+            None => None
+            Some(a) => Some(FixedArray::from_array(a))
+          },
+        ),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpucomputepassencoder_set_bind_group_uint32_array(gpucomputepassencoder_self : GPUComputePassEncoder, index : Int, bind_group : GPUBindGroup, dynamic_offsets_data : @ArrayBuffer.Uint32Array, dynamic_offsets_data_start : Double, dynamic_offsets_data_length : Int) -> Unit =
+extern "js" fn webgpu_gpucomputepassencoder_set_bind_group_uint32_array(
+  gpucomputepassencoder_self : GPUComputePassEncoder,
+  index : Int32,
+  bind_group : GPUBindGroup,
+  dynamic_offsets_data : @ArrayBuffer.Uint32Array,
+  dynamic_offsets_data_start : Double,
+  dynamic_offsets_data_length : Int32,
+) -> Unit =
   #| (gpucomputepassencoder_self, index, bind_group, dynamic_offsets_data, dynamic_offsets_data_start, dynamic_offsets_data_length) => gpucomputepassencoder_self.setBindGroup(index, bind_group, dynamic_offsets_data, dynamic_offsets_data_start, dynamic_offsets_data_length)
 
 ///|
 /// Calls `GPUComputePassEncoder.prototype.setBindGroup()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUComputePassEncoder/setBindGroup
-pub fn GPUComputePassEncoder::set_bind_group_uint32_array(self : GPUComputePassEncoder, index : Int, bind_group : GPUBindGroup, dynamic_offsets_data : @ArrayBuffer.Uint32Array, dynamic_offsets_data_start : Double, dynamic_offsets_data_length : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpucomputepassencoder_set_bind_group_uint32_array(self, index, bind_group, dynamic_offsets_data, dynamic_offsets_data_start, dynamic_offsets_data_length)
-    @JsRuntime.undefined()
-  }))
+pub fn GPUComputePassEncoder::set_bind_group_uint32_array(
+  self : GPUComputePassEncoder,
+  index : Int32,
+  bind_group : GPUBindGroup,
+  dynamic_offsets_data : @ArrayBuffer.Uint32Array,
+  dynamic_offsets_data_start : Double,
+  dynamic_offsets_data_length : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpucomputepassencoder_set_bind_group_uint32_array(
+        self, index, bind_group, dynamic_offsets_data, dynamic_offsets_data_start,
+        dynamic_offsets_data_length,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpucomputepassencoder_set_immediates(gpucomputepassencoder_self : GPUComputePassEncoder, range_offset : Int, data : Bytes, data_offset : @JsRuntime.Any, data_size : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpucomputepassencoder_set_immediates(
+  gpucomputepassencoder_self : GPUComputePassEncoder,
+  range_offset : Int32,
+  data : Bytes,
+  data_offset : @JsRuntime.Any,
+  data_size : @JsRuntime.Any,
+) -> Unit =
   #| (gpucomputepassencoder_self, range_offset, data, data_offset, data_size) => gpucomputepassencoder_self.setImmediates(range_offset, data, data_offset, data_size)
 
 ///|
 /// Calls `GPUComputePassEncoder.prototype.setImmediates()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUComputePassEncoder/setImmediates
-pub fn GPUComputePassEncoder::set_immediates(self : GPUComputePassEncoder, range_offset : Int, data : Bytes, data_offset? : Double, data_size? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpucomputepassencoder_set_immediates(self, range_offset, data, @JsRuntime.from_option_undef(data_offset), @JsRuntime.from_option_undef(data_size))
-    @JsRuntime.undefined()
-  }))
+pub fn GPUComputePassEncoder::set_immediates(
+  self : GPUComputePassEncoder,
+  range_offset : Int32,
+  data : Bytes,
+  data_offset? : Double,
+  data_size? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpucomputepassencoder_set_immediates(
+        self,
+        range_offset,
+        data,
+        @JsRuntime.from_option_undef(data_offset),
+        @JsRuntime.from_option_undef(data_size),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -5766,12 +7842,16 @@ pub type GPURenderBundleEncoder
 ///|
 /// View this `GPURenderBundleEncoder` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderBundleEncoder
-pub fn GPURenderBundleEncoder::as_any(self : GPURenderBundleEncoder) -> @JsRuntime.Any = "%identity"
+pub fn GPURenderBundleEncoder::as_any(
+  self : GPURenderBundleEncoder,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `GPURenderBundleEncoder` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderBundleEncoder
-pub impl @JsRuntime.JsValue for GPURenderBundleEncoder with as_any(self : GPURenderBundleEncoder) {
+pub impl @JsRuntime.JsValue for GPURenderBundleEncoder with fn as_any(
+  self : GPURenderBundleEncoder,
+) {
   self.as_any()
 }
 
@@ -5782,7 +7862,9 @@ extern "js" fn webgpu_gpurenderbundleencoder_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof GPURenderBundleEncoder` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderBundleEncoder
-pub fn[S : @JsRuntime.JsValue] GPURenderBundleEncoder::cast(value : S) -> GPURenderBundleEncoder? {
+pub fn[S : @JsRuntime.JsValue] GPURenderBundleEncoder::cast(
+  value : S,
+) -> GPURenderBundleEncoder? {
   let raw = value.as_any()
   if webgpu_gpurenderbundleencoder_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -5792,8 +7874,11 @@ pub fn[S : @JsRuntime.JsValue] GPURenderBundleEncoder::cast(value : S) -> GPURen
 }
 
 // skip GPURenderBundleEncoder.finish: unknown interface GPURenderBundle
+
 ///|
-extern "js" fn webgpu_gpurenderbundleencoder_get_label(gpurenderbundleencoder_self : GPURenderBundleEncoder) -> String =
+extern "js" fn webgpu_gpurenderbundleencoder_get_label(
+  gpurenderbundleencoder_self : GPURenderBundleEncoder,
+) -> String =
   #| (gpurenderbundleencoder_self) => gpurenderbundleencoder_self.label
 
 ///|
@@ -5804,196 +7889,400 @@ pub fn GPURenderBundleEncoder::label(self : GPURenderBundleEncoder) -> String {
 }
 
 ///|
-extern "js" fn webgpu_gpurenderbundleencoder_set_label(gpurenderbundleencoder_self : GPURenderBundleEncoder, value : String) -> Unit =
+extern "js" fn webgpu_gpurenderbundleencoder_set_label(
+  gpurenderbundleencoder_self : GPURenderBundleEncoder,
+  value : String,
+) -> Unit =
   #| (gpurenderbundleencoder_self, value) => { gpurenderbundleencoder_self.label = value; }
 
 ///|
 /// Sets `GPURenderBundleEncoder.prototype.label`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderBundleEncoder/label
-pub fn GPURenderBundleEncoder::set_label(self : GPURenderBundleEncoder, value : String) -> Unit {
+pub fn GPURenderBundleEncoder::set_label(
+  self : GPURenderBundleEncoder,
+  value : String,
+) -> Unit {
   webgpu_gpurenderbundleencoder_set_label(self, value)
 }
 
 ///|
-extern "js" fn webgpu_gpurenderbundleencoder_push_debug_group(gpurenderbundleencoder_self : GPURenderBundleEncoder, group_label : String) -> Unit =
+extern "js" fn webgpu_gpurenderbundleencoder_push_debug_group(
+  gpurenderbundleencoder_self : GPURenderBundleEncoder,
+  group_label : String,
+) -> Unit =
   #| (gpurenderbundleencoder_self, group_label) => gpurenderbundleencoder_self.pushDebugGroup(group_label)
 
 ///|
 /// Calls `GPURenderBundleEncoder.prototype.pushDebugGroup()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderBundleEncoder/pushDebugGroup
-pub fn GPURenderBundleEncoder::push_debug_group(self : GPURenderBundleEncoder, group_label : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderbundleencoder_push_debug_group(self, group_label)
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderBundleEncoder::push_debug_group(
+  self : GPURenderBundleEncoder,
+  group_label : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderbundleencoder_push_debug_group(self, group_label)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderbundleencoder_pop_debug_group(gpurenderbundleencoder_self : GPURenderBundleEncoder) -> Unit =
+extern "js" fn webgpu_gpurenderbundleencoder_pop_debug_group(
+  gpurenderbundleencoder_self : GPURenderBundleEncoder,
+) -> Unit =
   #| (gpurenderbundleencoder_self) => gpurenderbundleencoder_self.popDebugGroup()
 
 ///|
 /// Calls `GPURenderBundleEncoder.prototype.popDebugGroup()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderBundleEncoder/popDebugGroup
-pub fn GPURenderBundleEncoder::pop_debug_group(self : GPURenderBundleEncoder) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderbundleencoder_pop_debug_group(self)
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderBundleEncoder::pop_debug_group(
+  self : GPURenderBundleEncoder,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderbundleencoder_pop_debug_group(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderbundleencoder_insert_debug_marker(gpurenderbundleencoder_self : GPURenderBundleEncoder, marker_label : String) -> Unit =
+extern "js" fn webgpu_gpurenderbundleencoder_insert_debug_marker(
+  gpurenderbundleencoder_self : GPURenderBundleEncoder,
+  marker_label : String,
+) -> Unit =
   #| (gpurenderbundleencoder_self, marker_label) => gpurenderbundleencoder_self.insertDebugMarker(marker_label)
 
 ///|
 /// Calls `GPURenderBundleEncoder.prototype.insertDebugMarker()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderBundleEncoder/insertDebugMarker
-pub fn GPURenderBundleEncoder::insert_debug_marker(self : GPURenderBundleEncoder, marker_label : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderbundleencoder_insert_debug_marker(self, marker_label)
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderBundleEncoder::insert_debug_marker(
+  self : GPURenderBundleEncoder,
+  marker_label : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderbundleencoder_insert_debug_marker(self, marker_label)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderbundleencoder_set_bind_group(gpurenderbundleencoder_self : GPURenderBundleEncoder, index : Int, bind_group : GPUBindGroup, dynamic_offsets : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpurenderbundleencoder_set_bind_group(
+  gpurenderbundleencoder_self : GPURenderBundleEncoder,
+  index : Int32,
+  bind_group : GPUBindGroup,
+  dynamic_offsets : @JsRuntime.Any,
+) -> Unit =
   #| (gpurenderbundleencoder_self, index, bind_group, dynamic_offsets) => gpurenderbundleencoder_self.setBindGroup(index, bind_group, dynamic_offsets)
 
 ///|
 /// Calls `GPURenderBundleEncoder.prototype.setBindGroup()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderBundleEncoder/setBindGroup
-pub fn GPURenderBundleEncoder::set_bind_group(self : GPURenderBundleEncoder, index : Int, bind_group : GPUBindGroup, dynamic_offsets? : ArrayView[Int]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderbundleencoder_set_bind_group(self, index, bind_group, @JsRuntime.from_option_undef((match dynamic_offsets { None => None; Some(a) => Some(FixedArray::from_array(a)) })))
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderBundleEncoder::set_bind_group(
+  self : GPURenderBundleEncoder,
+  index : Int32,
+  bind_group : GPUBindGroup,
+  dynamic_offsets? : ArrayView[Int32],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderbundleencoder_set_bind_group(
+        self,
+        index,
+        bind_group,
+        @JsRuntime.from_option_undef(
+          match dynamic_offsets {
+            None => None
+            Some(a) => Some(FixedArray::from_array(a))
+          },
+        ),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderbundleencoder_set_bind_group_uint32_array(gpurenderbundleencoder_self : GPURenderBundleEncoder, index : Int, bind_group : GPUBindGroup, dynamic_offsets_data : @ArrayBuffer.Uint32Array, dynamic_offsets_data_start : Double, dynamic_offsets_data_length : Int) -> Unit =
+extern "js" fn webgpu_gpurenderbundleencoder_set_bind_group_uint32_array(
+  gpurenderbundleencoder_self : GPURenderBundleEncoder,
+  index : Int32,
+  bind_group : GPUBindGroup,
+  dynamic_offsets_data : @ArrayBuffer.Uint32Array,
+  dynamic_offsets_data_start : Double,
+  dynamic_offsets_data_length : Int32,
+) -> Unit =
   #| (gpurenderbundleencoder_self, index, bind_group, dynamic_offsets_data, dynamic_offsets_data_start, dynamic_offsets_data_length) => gpurenderbundleencoder_self.setBindGroup(index, bind_group, dynamic_offsets_data, dynamic_offsets_data_start, dynamic_offsets_data_length)
 
 ///|
 /// Calls `GPURenderBundleEncoder.prototype.setBindGroup()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderBundleEncoder/setBindGroup
-pub fn GPURenderBundleEncoder::set_bind_group_uint32_array(self : GPURenderBundleEncoder, index : Int, bind_group : GPUBindGroup, dynamic_offsets_data : @ArrayBuffer.Uint32Array, dynamic_offsets_data_start : Double, dynamic_offsets_data_length : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderbundleencoder_set_bind_group_uint32_array(self, index, bind_group, dynamic_offsets_data, dynamic_offsets_data_start, dynamic_offsets_data_length)
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderBundleEncoder::set_bind_group_uint32_array(
+  self : GPURenderBundleEncoder,
+  index : Int32,
+  bind_group : GPUBindGroup,
+  dynamic_offsets_data : @ArrayBuffer.Uint32Array,
+  dynamic_offsets_data_start : Double,
+  dynamic_offsets_data_length : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderbundleencoder_set_bind_group_uint32_array(
+        self, index, bind_group, dynamic_offsets_data, dynamic_offsets_data_start,
+        dynamic_offsets_data_length,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderbundleencoder_set_immediates(gpurenderbundleencoder_self : GPURenderBundleEncoder, range_offset : Int, data : Bytes, data_offset : @JsRuntime.Any, data_size : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpurenderbundleencoder_set_immediates(
+  gpurenderbundleencoder_self : GPURenderBundleEncoder,
+  range_offset : Int32,
+  data : Bytes,
+  data_offset : @JsRuntime.Any,
+  data_size : @JsRuntime.Any,
+) -> Unit =
   #| (gpurenderbundleencoder_self, range_offset, data, data_offset, data_size) => gpurenderbundleencoder_self.setImmediates(range_offset, data, data_offset, data_size)
 
 ///|
 /// Calls `GPURenderBundleEncoder.prototype.setImmediates()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderBundleEncoder/setImmediates
-pub fn GPURenderBundleEncoder::set_immediates(self : GPURenderBundleEncoder, range_offset : Int, data : Bytes, data_offset? : Double, data_size? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderbundleencoder_set_immediates(self, range_offset, data, @JsRuntime.from_option_undef(data_offset), @JsRuntime.from_option_undef(data_size))
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderBundleEncoder::set_immediates(
+  self : GPURenderBundleEncoder,
+  range_offset : Int32,
+  data : Bytes,
+  data_offset? : Double,
+  data_size? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderbundleencoder_set_immediates(
+        self,
+        range_offset,
+        data,
+        @JsRuntime.from_option_undef(data_offset),
+        @JsRuntime.from_option_undef(data_size),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderbundleencoder_set_pipeline(gpurenderbundleencoder_self : GPURenderBundleEncoder, pipeline : GPURenderPipeline) -> Unit =
+extern "js" fn webgpu_gpurenderbundleencoder_set_pipeline(
+  gpurenderbundleencoder_self : GPURenderBundleEncoder,
+  pipeline : GPURenderPipeline,
+) -> Unit =
   #| (gpurenderbundleencoder_self, pipeline) => gpurenderbundleencoder_self.setPipeline(pipeline)
 
 ///|
 /// Calls `GPURenderBundleEncoder.prototype.setPipeline()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderBundleEncoder/setPipeline
-pub fn GPURenderBundleEncoder::set_pipeline(self : GPURenderBundleEncoder, pipeline : GPURenderPipeline) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderbundleencoder_set_pipeline(self, pipeline)
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderBundleEncoder::set_pipeline(
+  self : GPURenderBundleEncoder,
+  pipeline : GPURenderPipeline,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderbundleencoder_set_pipeline(self, pipeline)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderbundleencoder_set_index_buffer(gpurenderbundleencoder_self : GPURenderBundleEncoder, buffer : GPUBuffer, index_format : String, offset : @JsRuntime.Any, size : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpurenderbundleencoder_set_index_buffer(
+  gpurenderbundleencoder_self : GPURenderBundleEncoder,
+  buffer : GPUBuffer,
+  index_format : String,
+  offset : @JsRuntime.Any,
+  size : @JsRuntime.Any,
+) -> Unit =
   #| (gpurenderbundleencoder_self, buffer, index_format, offset, size) => gpurenderbundleencoder_self.setIndexBuffer(buffer, index_format, offset, size)
 
 ///|
 /// Calls `GPURenderBundleEncoder.prototype.setIndexBuffer()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderBundleEncoder/setIndexBuffer
-pub fn GPURenderBundleEncoder::set_index_buffer(self : GPURenderBundleEncoder, buffer : GPUBuffer, index_format : GPUIndexFormat, offset? : Double, size? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderbundleencoder_set_index_buffer(self, buffer, index_format.to_string(), @JsRuntime.from_option_undef(offset), @JsRuntime.from_option_undef(size))
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderBundleEncoder::set_index_buffer(
+  self : GPURenderBundleEncoder,
+  buffer : GPUBuffer,
+  index_format : GPUIndexFormat,
+  offset? : Double,
+  size? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderbundleencoder_set_index_buffer(
+        self,
+        buffer,
+        index_format.to_string(),
+        @JsRuntime.from_option_undef(offset),
+        @JsRuntime.from_option_undef(size),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderbundleencoder_set_vertex_buffer(gpurenderbundleencoder_self : GPURenderBundleEncoder, slot : Int, buffer : GPUBuffer, offset : @JsRuntime.Any, size : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpurenderbundleencoder_set_vertex_buffer(
+  gpurenderbundleencoder_self : GPURenderBundleEncoder,
+  slot : Int32,
+  buffer : GPUBuffer,
+  offset : @JsRuntime.Any,
+  size : @JsRuntime.Any,
+) -> Unit =
   #| (gpurenderbundleencoder_self, slot, buffer, offset, size) => gpurenderbundleencoder_self.setVertexBuffer(slot, buffer, offset, size)
 
 ///|
 /// Calls `GPURenderBundleEncoder.prototype.setVertexBuffer()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderBundleEncoder/setVertexBuffer
-pub fn GPURenderBundleEncoder::set_vertex_buffer(self : GPURenderBundleEncoder, slot : Int, buffer : GPUBuffer, offset? : Double, size? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderbundleencoder_set_vertex_buffer(self, slot, buffer, @JsRuntime.from_option_undef(offset), @JsRuntime.from_option_undef(size))
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderBundleEncoder::set_vertex_buffer(
+  self : GPURenderBundleEncoder,
+  slot : Int32,
+  buffer : GPUBuffer,
+  offset? : Double,
+  size? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderbundleencoder_set_vertex_buffer(
+        self,
+        slot,
+        buffer,
+        @JsRuntime.from_option_undef(offset),
+        @JsRuntime.from_option_undef(size),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderbundleencoder_draw(gpurenderbundleencoder_self : GPURenderBundleEncoder, vertex_count : Int, instance_count : @JsRuntime.Any, first_vertex : @JsRuntime.Any, first_instance : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpurenderbundleencoder_draw(
+  gpurenderbundleencoder_self : GPURenderBundleEncoder,
+  vertex_count : Int32,
+  instance_count : @JsRuntime.Any,
+  first_vertex : @JsRuntime.Any,
+  first_instance : @JsRuntime.Any,
+) -> Unit =
   #| (gpurenderbundleencoder_self, vertex_count, instance_count, first_vertex, first_instance) => gpurenderbundleencoder_self.draw(vertex_count, instance_count, first_vertex, first_instance)
 
 ///|
 /// Calls `GPURenderBundleEncoder.prototype.draw()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderBundleEncoder/draw
-pub fn GPURenderBundleEncoder::draw(self : GPURenderBundleEncoder, vertex_count : Int, instance_count? : Int, first_vertex? : Int, first_instance? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderbundleencoder_draw(self, vertex_count, @JsRuntime.from_option_undef(instance_count), @JsRuntime.from_option_undef(first_vertex), @JsRuntime.from_option_undef(first_instance))
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderBundleEncoder::draw(
+  self : GPURenderBundleEncoder,
+  vertex_count : Int32,
+  instance_count? : Int32,
+  first_vertex? : Int32,
+  first_instance? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderbundleencoder_draw(
+        self,
+        vertex_count,
+        @JsRuntime.from_option_undef(instance_count),
+        @JsRuntime.from_option_undef(first_vertex),
+        @JsRuntime.from_option_undef(first_instance),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderbundleencoder_draw_indexed(gpurenderbundleencoder_self : GPURenderBundleEncoder, index_count : Int, instance_count : @JsRuntime.Any, first_index : @JsRuntime.Any, base_vertex : @JsRuntime.Any, first_instance : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpurenderbundleencoder_draw_indexed(
+  gpurenderbundleencoder_self : GPURenderBundleEncoder,
+  index_count : Int32,
+  instance_count : @JsRuntime.Any,
+  first_index : @JsRuntime.Any,
+  base_vertex : @JsRuntime.Any,
+  first_instance : @JsRuntime.Any,
+) -> Unit =
   #| (gpurenderbundleencoder_self, index_count, instance_count, first_index, base_vertex, first_instance) => gpurenderbundleencoder_self.drawIndexed(index_count, instance_count, first_index, base_vertex, first_instance)
 
 ///|
 /// Calls `GPURenderBundleEncoder.prototype.drawIndexed()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderBundleEncoder/drawIndexed
-pub fn GPURenderBundleEncoder::draw_indexed(self : GPURenderBundleEncoder, index_count : Int, instance_count? : Int, first_index? : Int, base_vertex? : Int, first_instance? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderbundleencoder_draw_indexed(self, index_count, @JsRuntime.from_option_undef(instance_count), @JsRuntime.from_option_undef(first_index), @JsRuntime.from_option_undef(base_vertex), @JsRuntime.from_option_undef(first_instance))
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderBundleEncoder::draw_indexed(
+  self : GPURenderBundleEncoder,
+  index_count : Int32,
+  instance_count? : Int32,
+  first_index? : Int32,
+  base_vertex? : Int32,
+  first_instance? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderbundleencoder_draw_indexed(
+        self,
+        index_count,
+        @JsRuntime.from_option_undef(instance_count),
+        @JsRuntime.from_option_undef(first_index),
+        @JsRuntime.from_option_undef(base_vertex),
+        @JsRuntime.from_option_undef(first_instance),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderbundleencoder_draw_indirect(gpurenderbundleencoder_self : GPURenderBundleEncoder, indirect_buffer : GPUBuffer, indirect_offset : Double) -> Unit =
+extern "js" fn webgpu_gpurenderbundleencoder_draw_indirect(
+  gpurenderbundleencoder_self : GPURenderBundleEncoder,
+  indirect_buffer : GPUBuffer,
+  indirect_offset : Double,
+) -> Unit =
   #| (gpurenderbundleencoder_self, indirect_buffer, indirect_offset) => gpurenderbundleencoder_self.drawIndirect(indirect_buffer, indirect_offset)
 
 ///|
 /// Calls `GPURenderBundleEncoder.prototype.drawIndirect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderBundleEncoder/drawIndirect
-pub fn GPURenderBundleEncoder::draw_indirect(self : GPURenderBundleEncoder, indirect_buffer : GPUBuffer, indirect_offset : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderbundleencoder_draw_indirect(self, indirect_buffer, indirect_offset)
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderBundleEncoder::draw_indirect(
+  self : GPURenderBundleEncoder,
+  indirect_buffer : GPUBuffer,
+  indirect_offset : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderbundleencoder_draw_indirect(
+        self, indirect_buffer, indirect_offset,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpurenderbundleencoder_draw_indexed_indirect(gpurenderbundleencoder_self : GPURenderBundleEncoder, indirect_buffer : GPUBuffer, indirect_offset : Double) -> Unit =
+extern "js" fn webgpu_gpurenderbundleencoder_draw_indexed_indirect(
+  gpurenderbundleencoder_self : GPURenderBundleEncoder,
+  indirect_buffer : GPUBuffer,
+  indirect_offset : Double,
+) -> Unit =
   #| (gpurenderbundleencoder_self, indirect_buffer, indirect_offset) => gpurenderbundleencoder_self.drawIndexedIndirect(indirect_buffer, indirect_offset)
 
 ///|
 /// Calls `GPURenderBundleEncoder.prototype.drawIndexedIndirect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderBundleEncoder/drawIndexedIndirect
-pub fn GPURenderBundleEncoder::draw_indexed_indirect(self : GPURenderBundleEncoder, indirect_buffer : GPUBuffer, indirect_offset : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpurenderbundleencoder_draw_indexed_indirect(self, indirect_buffer, indirect_offset)
-    @JsRuntime.undefined()
-  }))
+pub fn GPURenderBundleEncoder::draw_indexed_indirect(
+  self : GPURenderBundleEncoder,
+  indirect_buffer : GPUBuffer,
+  indirect_offset : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpurenderbundleencoder_draw_indexed_indirect(
+        self, indirect_buffer, indirect_offset,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -6005,19 +8294,25 @@ pub type GPUUncapturedErrorEvent
 ///|
 /// View this `GPUUncapturedErrorEvent` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUUncapturedErrorEvent
-pub fn GPUUncapturedErrorEvent::as_any(self : GPUUncapturedErrorEvent) -> @JsRuntime.Any = "%identity"
+pub fn GPUUncapturedErrorEvent::as_any(
+  self : GPUUncapturedErrorEvent,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `GPUUncapturedErrorEvent` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUUncapturedErrorEvent
-pub impl @JsRuntime.JsValue for GPUUncapturedErrorEvent with as_any(self : GPUUncapturedErrorEvent) {
+pub impl @JsRuntime.JsValue for GPUUncapturedErrorEvent with fn as_any(
+  self : GPUUncapturedErrorEvent,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `Event` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUUncapturedErrorEvent
-pub fn GPUUncapturedErrorEvent::as_event(self : GPUUncapturedErrorEvent) -> @Event.Event = "%identity"
+pub fn GPUUncapturedErrorEvent::as_event(
+  self : GPUUncapturedErrorEvent,
+) -> @Event.Event = "%identity"
 
 ///|
 extern "js" fn webgpu_gpuuncapturederrorevent_cast(v : @JsRuntime.Any) -> Bool =
@@ -6026,7 +8321,9 @@ extern "js" fn webgpu_gpuuncapturederrorevent_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof GPUUncapturedErrorEvent` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUUncapturedErrorEvent
-pub fn[S : @JsRuntime.JsValue] GPUUncapturedErrorEvent::cast(value : S) -> GPUUncapturedErrorEvent? {
+pub fn[S : @JsRuntime.JsValue] GPUUncapturedErrorEvent::cast(
+  value : S,
+) -> GPUUncapturedErrorEvent? {
   let raw = value.as_any()
   if webgpu_gpuuncapturederrorevent_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -6036,7 +8333,13 @@ pub fn[S : @JsRuntime.JsValue] GPUUncapturedErrorEvent::cast(value : S) -> GPUUn
 }
 
 ///|
-extern "js" fn webgpu_gpuuncapturederrorevent_new(type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, composed : @JsRuntime.Any, error : @JsRuntime.Any) -> GPUUncapturedErrorEvent =
+extern "js" fn webgpu_gpuuncapturederrorevent_new(
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  composed : @JsRuntime.Any,
+  error : @JsRuntime.Any,
+) -> GPUUncapturedErrorEvent =
   #| (type_, bubbles, cancelable, composed, error) => {
   #|   const _i = {};
   #|   if (bubbles !== undefined) _i.bubbles = bubbles;
@@ -6050,24 +8353,48 @@ extern "js" fn webgpu_gpuuncapturederrorevent_new(type_ : String, bubbles : @JsR
 /// Creates a `GPUUncapturedErrorEvent` (`new GPUUncapturedErrorEvent(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUUncapturedErrorEvent/GPUUncapturedErrorEvent
-pub fn GPUUncapturedErrorEvent::new(type_ : String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, error~ : GPUError) -> GPUUncapturedErrorEvent raise @JsRuntime.JsError {
+pub fn GPUUncapturedErrorEvent::new(
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  composed? : Bool,
+  error~ : GPUError,
+) -> GPUUncapturedErrorEvent raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpuuncapturederrorevent_new(type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(composed), @JsRuntime.any(error))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webgpu_gpuuncapturederrorevent_new(
+          type_,
+          @JsRuntime.from_option_undef(bubbles),
+          @JsRuntime.from_option_undef(cancelable),
+          @JsRuntime.from_option_undef(composed),
+          @JsRuntime.any(error),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpuuncapturederrorevent_get_error(gpuuncapturederrorevent_self : GPUUncapturedErrorEvent) -> GPUError =
+extern "js" fn webgpu_gpuuncapturederrorevent_get_error(
+  gpuuncapturederrorevent_self : GPUUncapturedErrorEvent,
+) -> GPUError =
   #| (gpuuncapturederrorevent_self) => gpuuncapturederrorevent_self.error
 
 ///|
 /// Reads `GPUUncapturedErrorEvent.prototype.error`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUUncapturedErrorEvent/error
-pub fn GPUUncapturedErrorEvent::error(self : GPUUncapturedErrorEvent) -> GPUError {
+pub fn GPUUncapturedErrorEvent::error(
+  self : GPUUncapturedErrorEvent,
+) -> GPUError {
   webgpu_gpuuncapturederrorevent_get_error(self)
 }
 
 ///|
-extern "js" fn webgpu_gpuuncapturederrorevent_get_type_(gpuuncapturederrorevent_self : GPUUncapturedErrorEvent) -> String =
+extern "js" fn webgpu_gpuuncapturederrorevent_get_type_(
+  gpuuncapturederrorevent_self : GPUUncapturedErrorEvent,
+) -> String =
   #| (gpuuncapturederrorevent_self) => gpuuncapturederrorevent_self.type
 
 ///|
@@ -6078,112 +8405,166 @@ pub fn GPUUncapturedErrorEvent::type_(self : GPUUncapturedErrorEvent) -> String 
 }
 
 ///|
-extern "js" fn webgpu_gpuuncapturederrorevent_get_target(gpuuncapturederrorevent_self : GPUUncapturedErrorEvent) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpuuncapturederrorevent_get_target(
+  gpuuncapturederrorevent_self : GPUUncapturedErrorEvent,
+) -> @JsRuntime.Any =
   #| (gpuuncapturederrorevent_self) => gpuuncapturederrorevent_self.target
 
 ///|
 /// Reads `GPUUncapturedErrorEvent.prototype.target`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUUncapturedErrorEvent/target
-pub fn GPUUncapturedErrorEvent::target(self : GPUUncapturedErrorEvent) -> @Event.EventTarget? {
+pub fn GPUUncapturedErrorEvent::target(
+  self : GPUUncapturedErrorEvent,
+) -> @Event.EventTarget? {
   @JsRuntime.identity_option(webgpu_gpuuncapturederrorevent_get_target(self))
 }
 
 ///|
-extern "js" fn webgpu_gpuuncapturederrorevent_get_src_element(gpuuncapturederrorevent_self : GPUUncapturedErrorEvent) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpuuncapturederrorevent_get_src_element(
+  gpuuncapturederrorevent_self : GPUUncapturedErrorEvent,
+) -> @JsRuntime.Any =
   #| (gpuuncapturederrorevent_self) => gpuuncapturederrorevent_self.srcElement
 
 ///|
 /// Reads `GPUUncapturedErrorEvent.prototype.srcElement`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUUncapturedErrorEvent/srcElement
-pub fn GPUUncapturedErrorEvent::src_element(self : GPUUncapturedErrorEvent) -> @Event.EventTarget? {
-  @JsRuntime.identity_option(webgpu_gpuuncapturederrorevent_get_src_element(self))
+pub fn GPUUncapturedErrorEvent::src_element(
+  self : GPUUncapturedErrorEvent,
+) -> @Event.EventTarget? {
+  @JsRuntime.identity_option(
+    webgpu_gpuuncapturederrorevent_get_src_element(self),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpuuncapturederrorevent_get_current_target(gpuuncapturederrorevent_self : GPUUncapturedErrorEvent) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpuuncapturederrorevent_get_current_target(
+  gpuuncapturederrorevent_self : GPUUncapturedErrorEvent,
+) -> @JsRuntime.Any =
   #| (gpuuncapturederrorevent_self) => gpuuncapturederrorevent_self.currentTarget
 
 ///|
 /// Reads `GPUUncapturedErrorEvent.prototype.currentTarget`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUUncapturedErrorEvent/currentTarget
-pub fn GPUUncapturedErrorEvent::current_target(self : GPUUncapturedErrorEvent) -> @Event.EventTarget? {
-  @JsRuntime.identity_option(webgpu_gpuuncapturederrorevent_get_current_target(self))
+pub fn GPUUncapturedErrorEvent::current_target(
+  self : GPUUncapturedErrorEvent,
+) -> @Event.EventTarget? {
+  @JsRuntime.identity_option(
+    webgpu_gpuuncapturederrorevent_get_current_target(self),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpuuncapturederrorevent_composed_path(gpuuncapturederrorevent_self : GPUUncapturedErrorEvent) -> FixedArray[@Event.EventTarget] =
+extern "js" fn webgpu_gpuuncapturederrorevent_composed_path(
+  gpuuncapturederrorevent_self : GPUUncapturedErrorEvent,
+) -> FixedArray[@Event.EventTarget] =
   #| (gpuuncapturederrorevent_self) => gpuuncapturederrorevent_self.composedPath()
 
 ///|
 /// Calls `GPUUncapturedErrorEvent.prototype.composedPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUUncapturedErrorEvent/composedPath
-pub fn GPUUncapturedErrorEvent::composed_path(self : GPUUncapturedErrorEvent) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webgpu_gpuuncapturederrorevent_composed_path(self)) })))
+pub fn GPUUncapturedErrorEvent::composed_path(
+  self : GPUUncapturedErrorEvent,
+) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(webgpu_gpuuncapturederrorevent_composed_path(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpuuncapturederrorevent_get_event_phase(gpuuncapturederrorevent_self : GPUUncapturedErrorEvent) -> @JsRuntime.Any =
+extern "js" fn webgpu_gpuuncapturederrorevent_get_event_phase(
+  gpuuncapturederrorevent_self : GPUUncapturedErrorEvent,
+) -> @JsRuntime.Any =
   #| (gpuuncapturederrorevent_self) => ((gpuuncapturederrorevent_self.eventPhase) | 0)
 
 ///|
 /// Reads `GPUUncapturedErrorEvent.prototype.eventPhase`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUUncapturedErrorEvent/eventPhase
-pub fn GPUUncapturedErrorEvent::event_phase(self : GPUUncapturedErrorEvent) -> Int {
+pub fn GPUUncapturedErrorEvent::event_phase(
+  self : GPUUncapturedErrorEvent,
+) -> Int32 {
   @JsRuntime.to_int32(webgpu_gpuuncapturederrorevent_get_event_phase(self))
 }
 
 ///|
-extern "js" fn webgpu_gpuuncapturederrorevent_stop_propagation(gpuuncapturederrorevent_self : GPUUncapturedErrorEvent) -> Unit =
+extern "js" fn webgpu_gpuuncapturederrorevent_stop_propagation(
+  gpuuncapturederrorevent_self : GPUUncapturedErrorEvent,
+) -> Unit =
   #| (gpuuncapturederrorevent_self) => gpuuncapturederrorevent_self.stopPropagation()
 
 ///|
 /// Calls `GPUUncapturedErrorEvent.prototype.stopPropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUUncapturedErrorEvent/stopPropagation
-pub fn GPUUncapturedErrorEvent::stop_propagation(self : GPUUncapturedErrorEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpuuncapturederrorevent_stop_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn GPUUncapturedErrorEvent::stop_propagation(
+  self : GPUUncapturedErrorEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpuuncapturederrorevent_stop_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpuuncapturederrorevent_get_cancel_bubble(gpuuncapturederrorevent_self : GPUUncapturedErrorEvent) -> Bool =
+extern "js" fn webgpu_gpuuncapturederrorevent_get_cancel_bubble(
+  gpuuncapturederrorevent_self : GPUUncapturedErrorEvent,
+) -> Bool =
   #| (gpuuncapturederrorevent_self) => gpuuncapturederrorevent_self.cancelBubble
 
 ///|
 /// Reads `GPUUncapturedErrorEvent.prototype.cancelBubble`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUUncapturedErrorEvent/cancelBubble
-pub fn GPUUncapturedErrorEvent::cancel_bubble(self : GPUUncapturedErrorEvent) -> Bool {
+pub fn GPUUncapturedErrorEvent::cancel_bubble(
+  self : GPUUncapturedErrorEvent,
+) -> Bool {
   webgpu_gpuuncapturederrorevent_get_cancel_bubble(self)
 }
 
 ///|
-extern "js" fn webgpu_gpuuncapturederrorevent_set_cancel_bubble(gpuuncapturederrorevent_self : GPUUncapturedErrorEvent, value : Bool) -> Unit =
+extern "js" fn webgpu_gpuuncapturederrorevent_set_cancel_bubble(
+  gpuuncapturederrorevent_self : GPUUncapturedErrorEvent,
+  value : Bool,
+) -> Unit =
   #| (gpuuncapturederrorevent_self, value) => { gpuuncapturederrorevent_self.cancelBubble = value; }
 
 ///|
 /// Sets `GPUUncapturedErrorEvent.prototype.cancelBubble`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUUncapturedErrorEvent/cancelBubble
-pub fn GPUUncapturedErrorEvent::set_cancel_bubble(self : GPUUncapturedErrorEvent, value : Bool) -> Unit {
+pub fn GPUUncapturedErrorEvent::set_cancel_bubble(
+  self : GPUUncapturedErrorEvent,
+  value : Bool,
+) -> Unit {
   webgpu_gpuuncapturederrorevent_set_cancel_bubble(self, value)
 }
 
 ///|
-extern "js" fn webgpu_gpuuncapturederrorevent_stop_immediate_propagation(gpuuncapturederrorevent_self : GPUUncapturedErrorEvent) -> Unit =
+extern "js" fn webgpu_gpuuncapturederrorevent_stop_immediate_propagation(
+  gpuuncapturederrorevent_self : GPUUncapturedErrorEvent,
+) -> Unit =
   #| (gpuuncapturederrorevent_self) => gpuuncapturederrorevent_self.stopImmediatePropagation()
 
 ///|
 /// Calls `GPUUncapturedErrorEvent.prototype.stopImmediatePropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUUncapturedErrorEvent/stopImmediatePropagation
-pub fn GPUUncapturedErrorEvent::stop_immediate_propagation(self : GPUUncapturedErrorEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpuuncapturederrorevent_stop_immediate_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn GPUUncapturedErrorEvent::stop_immediate_propagation(
+  self : GPUUncapturedErrorEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpuuncapturederrorevent_stop_immediate_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpuuncapturederrorevent_get_bubbles(gpuuncapturederrorevent_self : GPUUncapturedErrorEvent) -> Bool =
+extern "js" fn webgpu_gpuuncapturederrorevent_get_bubbles(
+  gpuuncapturederrorevent_self : GPUUncapturedErrorEvent,
+) -> Bool =
   #| (gpuuncapturederrorevent_self) => gpuuncapturederrorevent_self.bubbles
 
 ///|
@@ -6194,108 +8575,161 @@ pub fn GPUUncapturedErrorEvent::bubbles(self : GPUUncapturedErrorEvent) -> Bool 
 }
 
 ///|
-extern "js" fn webgpu_gpuuncapturederrorevent_get_cancelable(gpuuncapturederrorevent_self : GPUUncapturedErrorEvent) -> Bool =
+extern "js" fn webgpu_gpuuncapturederrorevent_get_cancelable(
+  gpuuncapturederrorevent_self : GPUUncapturedErrorEvent,
+) -> Bool =
   #| (gpuuncapturederrorevent_self) => gpuuncapturederrorevent_self.cancelable
 
 ///|
 /// Reads `GPUUncapturedErrorEvent.prototype.cancelable`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUUncapturedErrorEvent/cancelable
-pub fn GPUUncapturedErrorEvent::cancelable(self : GPUUncapturedErrorEvent) -> Bool {
+pub fn GPUUncapturedErrorEvent::cancelable(
+  self : GPUUncapturedErrorEvent,
+) -> Bool {
   webgpu_gpuuncapturederrorevent_get_cancelable(self)
 }
 
 ///|
-extern "js" fn webgpu_gpuuncapturederrorevent_get_return_value(gpuuncapturederrorevent_self : GPUUncapturedErrorEvent) -> Bool =
+extern "js" fn webgpu_gpuuncapturederrorevent_get_return_value(
+  gpuuncapturederrorevent_self : GPUUncapturedErrorEvent,
+) -> Bool =
   #| (gpuuncapturederrorevent_self) => gpuuncapturederrorevent_self.returnValue
 
 ///|
 /// Reads `GPUUncapturedErrorEvent.prototype.returnValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUUncapturedErrorEvent/returnValue
-pub fn GPUUncapturedErrorEvent::return_value(self : GPUUncapturedErrorEvent) -> Bool {
+pub fn GPUUncapturedErrorEvent::return_value(
+  self : GPUUncapturedErrorEvent,
+) -> Bool {
   webgpu_gpuuncapturederrorevent_get_return_value(self)
 }
 
 ///|
-extern "js" fn webgpu_gpuuncapturederrorevent_set_return_value(gpuuncapturederrorevent_self : GPUUncapturedErrorEvent, value : Bool) -> Unit =
+extern "js" fn webgpu_gpuuncapturederrorevent_set_return_value(
+  gpuuncapturederrorevent_self : GPUUncapturedErrorEvent,
+  value : Bool,
+) -> Unit =
   #| (gpuuncapturederrorevent_self, value) => { gpuuncapturederrorevent_self.returnValue = value; }
 
 ///|
 /// Sets `GPUUncapturedErrorEvent.prototype.returnValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUUncapturedErrorEvent/returnValue
-pub fn GPUUncapturedErrorEvent::set_return_value(self : GPUUncapturedErrorEvent, value : Bool) -> Unit {
+pub fn GPUUncapturedErrorEvent::set_return_value(
+  self : GPUUncapturedErrorEvent,
+  value : Bool,
+) -> Unit {
   webgpu_gpuuncapturederrorevent_set_return_value(self, value)
 }
 
 ///|
-extern "js" fn webgpu_gpuuncapturederrorevent_prevent_default(gpuuncapturederrorevent_self : GPUUncapturedErrorEvent) -> Unit =
+extern "js" fn webgpu_gpuuncapturederrorevent_prevent_default(
+  gpuuncapturederrorevent_self : GPUUncapturedErrorEvent,
+) -> Unit =
   #| (gpuuncapturederrorevent_self) => gpuuncapturederrorevent_self.preventDefault()
 
 ///|
 /// Calls `GPUUncapturedErrorEvent.prototype.preventDefault()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUUncapturedErrorEvent/preventDefault
-pub fn GPUUncapturedErrorEvent::prevent_default(self : GPUUncapturedErrorEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpuuncapturederrorevent_prevent_default(self)
-    @JsRuntime.undefined()
-  }))
+pub fn GPUUncapturedErrorEvent::prevent_default(
+  self : GPUUncapturedErrorEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpuuncapturederrorevent_prevent_default(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webgpu_gpuuncapturederrorevent_get_default_prevented(gpuuncapturederrorevent_self : GPUUncapturedErrorEvent) -> Bool =
+extern "js" fn webgpu_gpuuncapturederrorevent_get_default_prevented(
+  gpuuncapturederrorevent_self : GPUUncapturedErrorEvent,
+) -> Bool =
   #| (gpuuncapturederrorevent_self) => gpuuncapturederrorevent_self.defaultPrevented
 
 ///|
 /// Reads `GPUUncapturedErrorEvent.prototype.defaultPrevented`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUUncapturedErrorEvent/defaultPrevented
-pub fn GPUUncapturedErrorEvent::default_prevented(self : GPUUncapturedErrorEvent) -> Bool {
+pub fn GPUUncapturedErrorEvent::default_prevented(
+  self : GPUUncapturedErrorEvent,
+) -> Bool {
   webgpu_gpuuncapturederrorevent_get_default_prevented(self)
 }
 
 ///|
-extern "js" fn webgpu_gpuuncapturederrorevent_get_composed(gpuuncapturederrorevent_self : GPUUncapturedErrorEvent) -> Bool =
+extern "js" fn webgpu_gpuuncapturederrorevent_get_composed(
+  gpuuncapturederrorevent_self : GPUUncapturedErrorEvent,
+) -> Bool =
   #| (gpuuncapturederrorevent_self) => gpuuncapturederrorevent_self.composed
 
 ///|
 /// Reads `GPUUncapturedErrorEvent.prototype.composed`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUUncapturedErrorEvent/composed
-pub fn GPUUncapturedErrorEvent::composed(self : GPUUncapturedErrorEvent) -> Bool {
+pub fn GPUUncapturedErrorEvent::composed(
+  self : GPUUncapturedErrorEvent,
+) -> Bool {
   webgpu_gpuuncapturederrorevent_get_composed(self)
 }
 
 ///|
-extern "js" fn webgpu_gpuuncapturederrorevent_get_is_trusted(gpuuncapturederrorevent_self : GPUUncapturedErrorEvent) -> Bool =
+extern "js" fn webgpu_gpuuncapturederrorevent_get_is_trusted(
+  gpuuncapturederrorevent_self : GPUUncapturedErrorEvent,
+) -> Bool =
   #| (gpuuncapturederrorevent_self) => gpuuncapturederrorevent_self.isTrusted
 
 ///|
 /// Reads `GPUUncapturedErrorEvent.prototype.isTrusted`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUUncapturedErrorEvent/isTrusted
-pub fn GPUUncapturedErrorEvent::is_trusted(self : GPUUncapturedErrorEvent) -> Bool {
+pub fn GPUUncapturedErrorEvent::is_trusted(
+  self : GPUUncapturedErrorEvent,
+) -> Bool {
   webgpu_gpuuncapturederrorevent_get_is_trusted(self)
 }
 
 ///|
-extern "js" fn webgpu_gpuuncapturederrorevent_get_time_stamp(gpuuncapturederrorevent_self : GPUUncapturedErrorEvent) -> Double =
+extern "js" fn webgpu_gpuuncapturederrorevent_get_time_stamp(
+  gpuuncapturederrorevent_self : GPUUncapturedErrorEvent,
+) -> Double =
   #| (gpuuncapturederrorevent_self) => gpuuncapturederrorevent_self.timeStamp
 
 ///|
 /// Reads `GPUUncapturedErrorEvent.prototype.timeStamp`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUUncapturedErrorEvent/timeStamp
-pub fn GPUUncapturedErrorEvent::time_stamp(self : GPUUncapturedErrorEvent) -> Double {
+pub fn GPUUncapturedErrorEvent::time_stamp(
+  self : GPUUncapturedErrorEvent,
+) -> Double {
   webgpu_gpuuncapturederrorevent_get_time_stamp(self)
 }
 
 ///|
-extern "js" fn webgpu_gpuuncapturederrorevent_init_event(gpuuncapturederrorevent_self : GPUUncapturedErrorEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpuuncapturederrorevent_init_event(
+  gpuuncapturederrorevent_self : GPUUncapturedErrorEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+) -> Unit =
   #| (gpuuncapturederrorevent_self, type_, bubbles, cancelable) => gpuuncapturederrorevent_self.initEvent(type_, bubbles, cancelable)
 
 ///|
 /// Calls `GPUUncapturedErrorEvent.prototype.initEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUUncapturedErrorEvent/initEvent
-pub fn GPUUncapturedErrorEvent::init_event(self : GPUUncapturedErrorEvent, type_ : String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webgpu_gpuuncapturederrorevent_init_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable))
-    @JsRuntime.undefined()
-  }))
+pub fn GPUUncapturedErrorEvent::init_event(
+  self : GPUUncapturedErrorEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webgpu_gpuuncapturederrorevent_init_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -6315,9 +8749,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_probe() {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "WebGPU is not available on this JavaScript host",
+      "NotSupportedError", "WebGPU is not available on this JavaScript host",
     )
   }
 }
-

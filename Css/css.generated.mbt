@@ -24,7 +24,7 @@ pub extend FontFaceLoadStatus with @debug.Debug::{to_repr}
 ///|
 /// Format `FontFaceLoadStatus` as its WebIDL string.
 /// Docs: https://drafts.csswg.org/cssom/
-pub impl Show for FontFaceLoadStatus with output(self, logger) {
+pub impl Show for FontFaceLoadStatus with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -80,7 +80,7 @@ pub extend FontFaceSetLoadStatus with @debug.Debug::{to_repr}
 ///|
 /// Format `FontFaceSetLoadStatus` as its WebIDL string.
 /// Docs: https://drafts.csswg.org/cssom/
-pub impl Show for FontFaceSetLoadStatus with output(self, logger) {
+pub impl Show for FontFaceSetLoadStatus with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -114,7 +114,7 @@ pub fn FontFaceSetLoadStatus::from_string(s : String) -> FontFaceSetLoadStatus? 
 /// Implemented by `CSSRule` and every interface inheriting from it.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSRule
 pub(open) trait IsCSSRule {
-  as_css_rule(Self) -> CSSRule
+  fn as_css_rule(Self) -> CSSRule
 }
 
 ///|
@@ -127,7 +127,7 @@ pub fn CSSRule::as_css_rule(self : CSSRule) -> CSSRule {
 ///|
 /// `CSSRule` is its own `IsCSSRule`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSRule
-pub impl IsCSSRule for CSSRule with as_css_rule(self : CSSRule) {
+pub impl IsCSSRule for CSSRule with fn as_css_rule(self : CSSRule) {
   self
 }
 
@@ -135,7 +135,7 @@ pub impl IsCSSRule for CSSRule with as_css_rule(self : CSSRule) {
 /// Implemented by `StyleSheet` and every interface inheriting from it.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StyleSheet
 pub(open) trait IsStyleSheet {
-  as_style_sheet(Self) -> StyleSheet
+  fn as_style_sheet(Self) -> StyleSheet
 }
 
 ///|
@@ -148,7 +148,7 @@ pub fn StyleSheet::as_style_sheet(self : StyleSheet) -> StyleSheet {
 ///|
 /// `StyleSheet` is its own `IsStyleSheet`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StyleSheet
-pub impl IsStyleSheet for StyleSheet with as_style_sheet(self : StyleSheet) {
+pub impl IsStyleSheet for StyleSheet with fn as_style_sheet(self : StyleSheet) {
   self
 }
 
@@ -162,7 +162,9 @@ extern "js" fn css_css_escape(ident : String) -> String =
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSS/escape
 pub fn escape(ident : String) -> String raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(css_css_escape(ident)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(css_css_escape(ident)) }),
+  )
 }
 
 ///|
@@ -173,9 +175,16 @@ extern "js" fn css_css_supports(property : String, value : String) -> Bool =
 /// Calls `CSS.supports()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSS/supports
-pub fn supports(property : String, value : String) -> Bool raise @JsRuntime.JsError {
+pub fn supports(
+  property : String,
+  value : String,
+) -> Bool raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(css_css_supports(property, value)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(css_css_supports(property, value))
+    }),
+  )
 }
 
 ///|
@@ -186,9 +195,15 @@ extern "js" fn css_css_supports_string(condition_text : String) -> Bool =
 /// Calls `CSS.supports()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSS/supports
-pub fn supports_string(condition_text : String) -> Bool raise @JsRuntime.JsError {
+pub fn supports_string(
+  condition_text : String,
+) -> Bool raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(css_css_supports_string(condition_text)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(css_css_supports_string(condition_text))
+    }),
+  )
 }
 
 ///|
@@ -205,7 +220,7 @@ pub fn CSSRule::as_any(self : CSSRule) -> @JsRuntime.Any = "%identity"
 ///|
 /// `CSSRule` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSRule
-pub impl @JsRuntime.JsValue for CSSRule with as_any(self : CSSRule) {
+pub impl @JsRuntime.JsValue for CSSRule with fn as_any(self : CSSRule) {
   self.as_any()
 }
 
@@ -237,7 +252,10 @@ pub fn CSSRule::css_text(self : CSSRule) -> String {
 }
 
 ///|
-extern "js" fn css_cssrule_set_css_text(cssrule_self : CSSRule, value : String) -> Unit =
+extern "js" fn css_cssrule_set_css_text(
+  cssrule_self : CSSRule,
+  value : String,
+) -> Unit =
   #| (cssrule_self, value) => { cssrule_self.cssText = value; }
 
 ///|
@@ -248,7 +266,9 @@ pub fn CSSRule::set_css_text(self : CSSRule, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn css_cssrule_get_parent_rule(cssrule_self : CSSRule) -> @JsRuntime.Any =
+extern "js" fn css_cssrule_get_parent_rule(
+  cssrule_self : CSSRule,
+) -> @JsRuntime.Any =
   #| (cssrule_self) => cssrule_self.parentRule
 
 ///|
@@ -259,7 +279,9 @@ pub fn CSSRule::parent_rule(self : CSSRule) -> CSSRule? {
 }
 
 ///|
-extern "js" fn css_cssrule_get_parent_style_sheet(cssrule_self : CSSRule) -> @JsRuntime.Any =
+extern "js" fn css_cssrule_get_parent_style_sheet(
+  cssrule_self : CSSRule,
+) -> @JsRuntime.Any =
   #| (cssrule_self) => cssrule_self.parentStyleSheet
 
 ///|
@@ -276,7 +298,7 @@ extern "js" fn css_cssrule_get_type_(cssrule_self : CSSRule) -> @JsRuntime.Any =
 ///|
 /// Reads `CSSRule.prototype.type`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSRule/type
-pub fn CSSRule::type_(self : CSSRule) -> Int {
+pub fn CSSRule::type_(self : CSSRule) -> Int32 {
   @JsRuntime.to_int32(css_cssrule_get_type_(self))
 }
 
@@ -288,7 +310,7 @@ extern "js" fn css_cssrule_const_style_rule() -> @JsRuntime.Any =
 /// The constant `CSSRule.STYLE_RULE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSRule
-pub fn CSSRule::style_rule() -> Int raise @JsRuntime.JsError {
+pub fn CSSRule::style_rule() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(css_cssrule_const_style_rule())
 }
@@ -301,7 +323,7 @@ extern "js" fn css_cssrule_const_charset_rule() -> @JsRuntime.Any =
 /// The constant `CSSRule.CHARSET_RULE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSRule
-pub fn CSSRule::charset_rule() -> Int raise @JsRuntime.JsError {
+pub fn CSSRule::charset_rule() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(css_cssrule_const_charset_rule())
 }
@@ -314,7 +336,7 @@ extern "js" fn css_cssrule_const_import_rule() -> @JsRuntime.Any =
 /// The constant `CSSRule.IMPORT_RULE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSRule
-pub fn CSSRule::import_rule() -> Int raise @JsRuntime.JsError {
+pub fn CSSRule::import_rule() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(css_cssrule_const_import_rule())
 }
@@ -327,7 +349,7 @@ extern "js" fn css_cssrule_const_media_rule() -> @JsRuntime.Any =
 /// The constant `CSSRule.MEDIA_RULE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSRule
-pub fn CSSRule::media_rule() -> Int raise @JsRuntime.JsError {
+pub fn CSSRule::media_rule() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(css_cssrule_const_media_rule())
 }
@@ -340,7 +362,7 @@ extern "js" fn css_cssrule_const_font_face_rule() -> @JsRuntime.Any =
 /// The constant `CSSRule.FONT_FACE_RULE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSRule
-pub fn CSSRule::font_face_rule() -> Int raise @JsRuntime.JsError {
+pub fn CSSRule::font_face_rule() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(css_cssrule_const_font_face_rule())
 }
@@ -353,7 +375,7 @@ extern "js" fn css_cssrule_const_page_rule() -> @JsRuntime.Any =
 /// The constant `CSSRule.PAGE_RULE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSRule
-pub fn CSSRule::page_rule() -> Int raise @JsRuntime.JsError {
+pub fn CSSRule::page_rule() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(css_cssrule_const_page_rule())
 }
@@ -366,7 +388,7 @@ extern "js" fn css_cssrule_const_margin_rule() -> @JsRuntime.Any =
 /// The constant `CSSRule.MARGIN_RULE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSRule
-pub fn CSSRule::margin_rule() -> Int raise @JsRuntime.JsError {
+pub fn CSSRule::margin_rule() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(css_cssrule_const_margin_rule())
 }
@@ -379,7 +401,7 @@ extern "js" fn css_cssrule_const_namespace_rule() -> @JsRuntime.Any =
 /// The constant `CSSRule.NAMESPACE_RULE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSRule
-pub fn CSSRule::namespace_rule() -> Int raise @JsRuntime.JsError {
+pub fn CSSRule::namespace_rule() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(css_cssrule_const_namespace_rule())
 }
@@ -392,7 +414,7 @@ extern "js" fn css_cssrule_const_supports_rule() -> @JsRuntime.Any =
 /// The constant `CSSRule.SUPPORTS_RULE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSRule
-pub fn CSSRule::supports_rule() -> Int raise @JsRuntime.JsError {
+pub fn CSSRule::supports_rule() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(css_cssrule_const_supports_rule())
 }
@@ -405,7 +427,7 @@ extern "js" fn css_cssrule_const_keyframes_rule() -> @JsRuntime.Any =
 /// The constant `CSSRule.KEYFRAMES_RULE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSRule
-pub fn CSSRule::keyframes_rule() -> Int raise @JsRuntime.JsError {
+pub fn CSSRule::keyframes_rule() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(css_cssrule_const_keyframes_rule())
 }
@@ -418,7 +440,7 @@ extern "js" fn css_cssrule_const_keyframe_rule() -> @JsRuntime.Any =
 /// The constant `CSSRule.KEYFRAME_RULE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSRule
-pub fn CSSRule::keyframe_rule() -> Int raise @JsRuntime.JsError {
+pub fn CSSRule::keyframe_rule() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(css_cssrule_const_keyframe_rule())
 }
@@ -437,7 +459,7 @@ pub fn FontFace::as_any(self : FontFace) -> @JsRuntime.Any = "%identity"
 ///|
 /// `FontFace` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFace
-pub impl @JsRuntime.JsValue for FontFace with as_any(self : FontFace) {
+pub impl @JsRuntime.JsValue for FontFace with fn as_any(self : FontFace) {
   self.as_any()
 }
 
@@ -458,7 +480,21 @@ pub fn[S : @JsRuntime.JsValue] FontFace::cast(value : S) -> FontFace? {
 }
 
 ///|
-extern "js" fn css_fontface_new(family : String, source : @JsRuntime.Any, style : @JsRuntime.Any, weight : @JsRuntime.Any, width : @JsRuntime.Any, stretch : @JsRuntime.Any, unicode_range : @JsRuntime.Any, feature_settings : @JsRuntime.Any, variation_settings : @JsRuntime.Any, display : @JsRuntime.Any, ascent_override : @JsRuntime.Any, descent_override : @JsRuntime.Any, line_gap_override : @JsRuntime.Any) -> FontFace =
+extern "js" fn css_fontface_new(
+  family : String,
+  source : @JsRuntime.Any,
+  style : @JsRuntime.Any,
+  weight : @JsRuntime.Any,
+  width : @JsRuntime.Any,
+  stretch : @JsRuntime.Any,
+  unicode_range : @JsRuntime.Any,
+  feature_settings : @JsRuntime.Any,
+  variation_settings : @JsRuntime.Any,
+  display : @JsRuntime.Any,
+  ascent_override : @JsRuntime.Any,
+  descent_override : @JsRuntime.Any,
+  line_gap_override : @JsRuntime.Any,
+) -> FontFace =
   #| (family, source, style, weight, width, stretch, unicode_range, feature_settings, variation_settings, display, ascent_override, descent_override, line_gap_override) => {
   #|   let _i;
   #|   if (style !== undefined) (_i || (_i = {})).style = style;
@@ -479,9 +515,43 @@ extern "js" fn css_fontface_new(family : String, source : @JsRuntime.Any, style 
 /// Creates a `FontFace` (`new FontFace(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFace/FontFace
-pub fn FontFace::new(family : String, source : @JsRuntime.Any, style? : String, weight? : String, width? : String, stretch? : String, unicode_range? : String, feature_settings? : String, variation_settings? : String, display? : String, ascent_override? : String, descent_override? : String, line_gap_override? : String) -> FontFace raise @JsRuntime.JsError {
+pub fn FontFace::new(
+  family : String,
+  source : @JsRuntime.Any,
+  style? : String,
+  weight? : String,
+  width? : String,
+  stretch? : String,
+  unicode_range? : String,
+  feature_settings? : String,
+  variation_settings? : String,
+  display? : String,
+  ascent_override? : String,
+  descent_override? : String,
+  line_gap_override? : String,
+) -> FontFace raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(css_fontface_new(family, source, @JsRuntime.from_option_undef(style), @JsRuntime.from_option_undef(weight), @JsRuntime.from_option_undef(width), @JsRuntime.from_option_undef(stretch), @JsRuntime.from_option_undef(unicode_range), @JsRuntime.from_option_undef(feature_settings), @JsRuntime.from_option_undef(variation_settings), @JsRuntime.from_option_undef(display), @JsRuntime.from_option_undef(ascent_override), @JsRuntime.from_option_undef(descent_override), @JsRuntime.from_option_undef(line_gap_override))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        css_fontface_new(
+          family,
+          source,
+          @JsRuntime.from_option_undef(style),
+          @JsRuntime.from_option_undef(weight),
+          @JsRuntime.from_option_undef(width),
+          @JsRuntime.from_option_undef(stretch),
+          @JsRuntime.from_option_undef(unicode_range),
+          @JsRuntime.from_option_undef(feature_settings),
+          @JsRuntime.from_option_undef(variation_settings),
+          @JsRuntime.from_option_undef(display),
+          @JsRuntime.from_option_undef(ascent_override),
+          @JsRuntime.from_option_undef(descent_override),
+          @JsRuntime.from_option_undef(line_gap_override),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -496,7 +566,10 @@ pub fn FontFace::family(self : FontFace) -> String {
 }
 
 ///|
-extern "js" fn css_fontface_set_family(fontface_self : FontFace, value : String) -> Unit =
+extern "js" fn css_fontface_set_family(
+  fontface_self : FontFace,
+  value : String,
+) -> Unit =
   #| (fontface_self, value) => { fontface_self.family = value; }
 
 ///|
@@ -518,7 +591,10 @@ pub fn FontFace::style(self : FontFace) -> String {
 }
 
 ///|
-extern "js" fn css_fontface_set_style(fontface_self : FontFace, value : String) -> Unit =
+extern "js" fn css_fontface_set_style(
+  fontface_self : FontFace,
+  value : String,
+) -> Unit =
   #| (fontface_self, value) => { fontface_self.style = value; }
 
 ///|
@@ -540,7 +616,10 @@ pub fn FontFace::weight(self : FontFace) -> String {
 }
 
 ///|
-extern "js" fn css_fontface_set_weight(fontface_self : FontFace, value : String) -> Unit =
+extern "js" fn css_fontface_set_weight(
+  fontface_self : FontFace,
+  value : String,
+) -> Unit =
   #| (fontface_self, value) => { fontface_self.weight = value; }
 
 ///|
@@ -562,7 +641,10 @@ pub fn FontFace::width(self : FontFace) -> String {
 }
 
 ///|
-extern "js" fn css_fontface_set_width(fontface_self : FontFace, value : String) -> Unit =
+extern "js" fn css_fontface_set_width(
+  fontface_self : FontFace,
+  value : String,
+) -> Unit =
   #| (fontface_self, value) => { fontface_self.width = value; }
 
 ///|
@@ -573,7 +655,9 @@ pub fn FontFace::set_width(self : FontFace, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn css_fontface_get_unicode_range(fontface_self : FontFace) -> String =
+extern "js" fn css_fontface_get_unicode_range(
+  fontface_self : FontFace,
+) -> String =
   #| (fontface_self) => fontface_self.unicodeRange
 
 ///|
@@ -584,7 +668,10 @@ pub fn FontFace::unicode_range(self : FontFace) -> String {
 }
 
 ///|
-extern "js" fn css_fontface_set_unicode_range(fontface_self : FontFace, value : String) -> Unit =
+extern "js" fn css_fontface_set_unicode_range(
+  fontface_self : FontFace,
+  value : String,
+) -> Unit =
   #| (fontface_self, value) => { fontface_self.unicodeRange = value; }
 
 ///|
@@ -606,7 +693,10 @@ pub fn FontFace::variant(self : FontFace) -> String {
 }
 
 ///|
-extern "js" fn css_fontface_set_variant(fontface_self : FontFace, value : String) -> Unit =
+extern "js" fn css_fontface_set_variant(
+  fontface_self : FontFace,
+  value : String,
+) -> Unit =
   #| (fontface_self, value) => { fontface_self.variant = value; }
 
 ///|
@@ -617,7 +707,9 @@ pub fn FontFace::set_variant(self : FontFace, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn css_fontface_get_feature_settings(fontface_self : FontFace) -> String =
+extern "js" fn css_fontface_get_feature_settings(
+  fontface_self : FontFace,
+) -> String =
   #| (fontface_self) => fontface_self.featureSettings
 
 ///|
@@ -628,7 +720,10 @@ pub fn FontFace::feature_settings(self : FontFace) -> String {
 }
 
 ///|
-extern "js" fn css_fontface_set_feature_settings(fontface_self : FontFace, value : String) -> Unit =
+extern "js" fn css_fontface_set_feature_settings(
+  fontface_self : FontFace,
+  value : String,
+) -> Unit =
   #| (fontface_self, value) => { fontface_self.featureSettings = value; }
 
 ///|
@@ -639,7 +734,9 @@ pub fn FontFace::set_feature_settings(self : FontFace, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn css_fontface_get_variation_settings(fontface_self : FontFace) -> String =
+extern "js" fn css_fontface_get_variation_settings(
+  fontface_self : FontFace,
+) -> String =
   #| (fontface_self) => fontface_self.variationSettings
 
 ///|
@@ -650,13 +747,19 @@ pub fn FontFace::variation_settings(self : FontFace) -> String {
 }
 
 ///|
-extern "js" fn css_fontface_set_variation_settings(fontface_self : FontFace, value : String) -> Unit =
+extern "js" fn css_fontface_set_variation_settings(
+  fontface_self : FontFace,
+  value : String,
+) -> Unit =
   #| (fontface_self, value) => { fontface_self.variationSettings = value; }
 
 ///|
 /// Sets `FontFace.prototype.variationSettings`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFace/variationSettings
-pub fn FontFace::set_variation_settings(self : FontFace, value : String) -> Unit {
+pub fn FontFace::set_variation_settings(
+  self : FontFace,
+  value : String,
+) -> Unit {
   css_fontface_set_variation_settings(self, value)
 }
 
@@ -672,7 +775,10 @@ pub fn FontFace::display(self : FontFace) -> String {
 }
 
 ///|
-extern "js" fn css_fontface_set_display(fontface_self : FontFace, value : String) -> Unit =
+extern "js" fn css_fontface_set_display(
+  fontface_self : FontFace,
+  value : String,
+) -> Unit =
   #| (fontface_self, value) => { fontface_self.display = value; }
 
 ///|
@@ -683,7 +789,9 @@ pub fn FontFace::set_display(self : FontFace, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn css_fontface_get_ascent_override(fontface_self : FontFace) -> String =
+extern "js" fn css_fontface_get_ascent_override(
+  fontface_self : FontFace,
+) -> String =
   #| (fontface_self) => fontface_self.ascentOverride
 
 ///|
@@ -694,7 +802,10 @@ pub fn FontFace::ascent_override(self : FontFace) -> String {
 }
 
 ///|
-extern "js" fn css_fontface_set_ascent_override(fontface_self : FontFace, value : String) -> Unit =
+extern "js" fn css_fontface_set_ascent_override(
+  fontface_self : FontFace,
+  value : String,
+) -> Unit =
   #| (fontface_self, value) => { fontface_self.ascentOverride = value; }
 
 ///|
@@ -705,7 +816,9 @@ pub fn FontFace::set_ascent_override(self : FontFace, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn css_fontface_get_descent_override(fontface_self : FontFace) -> String =
+extern "js" fn css_fontface_get_descent_override(
+  fontface_self : FontFace,
+) -> String =
   #| (fontface_self) => fontface_self.descentOverride
 
 ///|
@@ -716,7 +829,10 @@ pub fn FontFace::descent_override(self : FontFace) -> String {
 }
 
 ///|
-extern "js" fn css_fontface_set_descent_override(fontface_self : FontFace, value : String) -> Unit =
+extern "js" fn css_fontface_set_descent_override(
+  fontface_self : FontFace,
+  value : String,
+) -> Unit =
   #| (fontface_self, value) => { fontface_self.descentOverride = value; }
 
 ///|
@@ -727,7 +843,9 @@ pub fn FontFace::set_descent_override(self : FontFace, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn css_fontface_get_line_gap_override(fontface_self : FontFace) -> String =
+extern "js" fn css_fontface_get_line_gap_override(
+  fontface_self : FontFace,
+) -> String =
   #| (fontface_self) => fontface_self.lineGapOverride
 
 ///|
@@ -738,7 +856,10 @@ pub fn FontFace::line_gap_override(self : FontFace) -> String {
 }
 
 ///|
-extern "js" fn css_fontface_set_line_gap_override(fontface_self : FontFace, value : String) -> Unit =
+extern "js" fn css_fontface_set_line_gap_override(
+  fontface_self : FontFace,
+  value : String,
+) -> Unit =
   #| (fontface_self, value) => { fontface_self.lineGapOverride = value; }
 
 ///|
@@ -760,7 +881,10 @@ pub fn FontFace::size_adjust(self : FontFace) -> String {
 }
 
 ///|
-extern "js" fn css_fontface_set_size_adjust(fontface_self : FontFace, value : String) -> Unit =
+extern "js" fn css_fontface_set_size_adjust(
+  fontface_self : FontFace,
+  value : String,
+) -> Unit =
   #| (fontface_self, value) => { fontface_self.sizeAdjust = value; }
 
 ///|
@@ -778,34 +902,46 @@ extern "js" fn css_fontface_get_status(fontface_self : FontFace) -> String =
 /// Reads `FontFace.prototype.status`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFace/status
 pub fn FontFace::status(self : FontFace) -> FontFaceLoadStatus {
-  (match FontFaceLoadStatus::from_string(css_fontface_get_status(self)) { Some(v) => v; None => abort("unexpected FontFaceLoadStatus") })
+  match FontFaceLoadStatus::from_string(css_fontface_get_status(self)) {
+    Some(v) => v
+    None => abort("unexpected FontFaceLoadStatus")
+  }
 }
 
 ///|
-extern "js" fn css_fontface_load(fontface_self : FontFace) -> @JsRuntime.Promise[FontFace] =
+extern "js" fn css_fontface_load(
+  fontface_self : FontFace,
+) -> @JsRuntime.Promise[FontFace] =
   #| (fontface_self) => fontface_self.load()
 
 ///|
 /// Calls `FontFace.prototype.load()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFace/load
-pub async fn FontFace::load(self : FontFace) -> FontFace raise @JsRuntime.JsError {
+pub async fn FontFace::load(
+  self : FontFace,
+) -> FontFace raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { css_fontface_load(self) }).wait()
 }
 
 ///|
-extern "js" fn css_fontface_get_loaded(fontface_self : FontFace) -> @JsRuntime.Promise[FontFace] =
+extern "js" fn css_fontface_get_loaded(
+  fontface_self : FontFace,
+) -> @JsRuntime.Promise[FontFace] =
   #| (fontface_self) => fontface_self.loaded
 
 ///|
 /// Reads `FontFace.prototype.loaded`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFace/loaded
-pub async fn FontFace::loaded(self : FontFace) -> FontFace raise @JsRuntime.JsError {
+pub async fn FontFace::loaded(
+  self : FontFace,
+) -> FontFace raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { css_fontface_get_loaded(self) }).wait()
 }
 
 // skip FontFace.features: unknown interface FontFaceFeatures
 // skip FontFace.variations: unknown interface FontFaceVariations
 // skip FontFace.palettes: unknown interface FontFacePalettes
+
 ///|
 /// Opaque handle to a JavaScript `MediaList`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaList
@@ -820,7 +956,7 @@ pub fn MediaList::as_any(self : MediaList) -> @JsRuntime.Any = "%identity"
 ///|
 /// `MediaList` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaList
-pub impl @JsRuntime.JsValue for MediaList with as_any(self : MediaList) {
+pub impl @JsRuntime.JsValue for MediaList with fn as_any(self : MediaList) {
   self.as_any()
 }
 
@@ -841,7 +977,9 @@ pub fn[S : @JsRuntime.JsValue] MediaList::cast(value : S) -> MediaList? {
 }
 
 ///|
-extern "js" fn css_medialist_get_media_text(medialist_self : MediaList) -> String =
+extern "js" fn css_medialist_get_media_text(
+  medialist_self : MediaList,
+) -> String =
   #| (medialist_self) => medialist_self.mediaText
 
 ///|
@@ -852,7 +990,10 @@ pub fn MediaList::media_text(self : MediaList) -> String {
 }
 
 ///|
-extern "js" fn css_medialist_set_media_text(medialist_self : MediaList, value : String) -> Unit =
+extern "js" fn css_medialist_set_media_text(
+  medialist_self : MediaList,
+  value : String,
+) -> Unit =
   #| (medialist_self, value) => { medialist_self.mediaText = value; }
 
 ///|
@@ -863,54 +1004,75 @@ pub fn MediaList::set_media_text(self : MediaList, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn css_medialist_get_length(medialist_self : MediaList) -> @JsRuntime.Any =
+extern "js" fn css_medialist_get_length(
+  medialist_self : MediaList,
+) -> @JsRuntime.Any =
   #| (medialist_self) => ((medialist_self.length) | 0)
 
 ///|
 /// Reads `MediaList.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaList/length
-pub fn MediaList::length(self : MediaList) -> Int {
+pub fn MediaList::length(self : MediaList) -> Int32 {
   @JsRuntime.to_int32(css_medialist_get_length(self))
 }
 
 ///|
-extern "js" fn css_medialist_idx_item(medialist_self : MediaList, index : Int) -> @JsRuntime.Any =
+extern "js" fn css_medialist_idx_item(
+  medialist_self : MediaList,
+  index : Int32,
+) -> @JsRuntime.Any =
   #| (medialist_self, index) => medialist_self.item(index)
 
 ///|
 /// Calls `MediaList.prototype.item()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaList/item
 #alias("_[_]")
-pub fn MediaList::item(self : MediaList, index : Int) -> String? {
+pub fn MediaList::item(self : MediaList, index : Int32) -> String? {
   @JsRuntime.identity_option(css_medialist_idx_item(self, index))
 }
 
 ///|
-extern "js" fn css_medialist_append_medium(medialist_self : MediaList, medium : String) -> Unit =
+extern "js" fn css_medialist_append_medium(
+  medialist_self : MediaList,
+  medium : String,
+) -> Unit =
   #| (medialist_self, medium) => medialist_self.appendMedium(medium)
 
 ///|
 /// Calls `MediaList.prototype.appendMedium()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaList/appendMedium
-pub fn MediaList::append_medium(self : MediaList, medium : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    css_medialist_append_medium(self, medium)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaList::append_medium(
+  self : MediaList,
+  medium : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      css_medialist_append_medium(self, medium)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_medialist_delete_medium(medialist_self : MediaList, medium : String) -> Unit =
+extern "js" fn css_medialist_delete_medium(
+  medialist_self : MediaList,
+  medium : String,
+) -> Unit =
   #| (medialist_self, medium) => medialist_self.deleteMedium(medium)
 
 ///|
 /// Calls `MediaList.prototype.deleteMedium()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaList/deleteMedium
-pub fn MediaList::delete_medium(self : MediaList, medium : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    css_medialist_delete_medium(self, medium)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaList::delete_medium(
+  self : MediaList,
+  medium : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      css_medialist_delete_medium(self, medium)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -927,7 +1089,7 @@ pub fn StyleSheet::as_any(self : StyleSheet) -> @JsRuntime.Any = "%identity"
 ///|
 /// `StyleSheet` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StyleSheet
-pub impl @JsRuntime.JsValue for StyleSheet with as_any(self : StyleSheet) {
+pub impl @JsRuntime.JsValue for StyleSheet with fn as_any(self : StyleSheet) {
   self.as_any()
 }
 
@@ -959,7 +1121,9 @@ pub fn StyleSheet::type_(self : StyleSheet) -> String {
 }
 
 ///|
-extern "js" fn css_stylesheet_get_href(stylesheet_self : StyleSheet) -> @JsRuntime.Any =
+extern "js" fn css_stylesheet_get_href(
+  stylesheet_self : StyleSheet,
+) -> @JsRuntime.Any =
   #| (stylesheet_self) => stylesheet_self.href
 
 ///|
@@ -970,7 +1134,9 @@ pub fn StyleSheet::href(self : StyleSheet) -> String? {
 }
 
 ///|
-extern "js" fn css_stylesheet_get_owner_node(stylesheet_self : StyleSheet) -> @JsRuntime.Any =
+extern "js" fn css_stylesheet_get_owner_node(
+  stylesheet_self : StyleSheet,
+) -> @JsRuntime.Any =
   #| (stylesheet_self) => stylesheet_self.ownerNode
 
 ///|
@@ -981,7 +1147,9 @@ pub fn StyleSheet::owner_node(self : StyleSheet) -> @JsRuntime.Any? {
 }
 
 ///|
-extern "js" fn css_stylesheet_get_parent_style_sheet(stylesheet_self : StyleSheet) -> @JsRuntime.Any =
+extern "js" fn css_stylesheet_get_parent_style_sheet(
+  stylesheet_self : StyleSheet,
+) -> @JsRuntime.Any =
   #| (stylesheet_self) => stylesheet_self.parentStyleSheet
 
 ///|
@@ -992,7 +1160,9 @@ pub fn StyleSheet::parent_style_sheet(self : StyleSheet) -> CSSStyleSheet? {
 }
 
 ///|
-extern "js" fn css_stylesheet_get_title(stylesheet_self : StyleSheet) -> @JsRuntime.Any =
+extern "js" fn css_stylesheet_get_title(
+  stylesheet_self : StyleSheet,
+) -> @JsRuntime.Any =
   #| (stylesheet_self) => stylesheet_self.title
 
 ///|
@@ -1003,7 +1173,9 @@ pub fn StyleSheet::title(self : StyleSheet) -> String? {
 }
 
 ///|
-extern "js" fn css_stylesheet_get_media(stylesheet_self : StyleSheet) -> MediaList =
+extern "js" fn css_stylesheet_get_media(
+  stylesheet_self : StyleSheet,
+) -> MediaList =
   #| (stylesheet_self) => stylesheet_self.media
 
 ///|
@@ -1014,7 +1186,9 @@ pub fn StyleSheet::media(self : StyleSheet) -> MediaList {
 }
 
 ///|
-extern "js" fn css_stylesheet_get_disabled(stylesheet_self : StyleSheet) -> Bool =
+extern "js" fn css_stylesheet_get_disabled(
+  stylesheet_self : StyleSheet,
+) -> Bool =
   #| (stylesheet_self) => stylesheet_self.disabled
 
 ///|
@@ -1025,7 +1199,10 @@ pub fn StyleSheet::disabled(self : StyleSheet) -> Bool {
 }
 
 ///|
-extern "js" fn css_stylesheet_set_disabled(stylesheet_self : StyleSheet, value : Bool) -> Unit =
+extern "js" fn css_stylesheet_set_disabled(
+  stylesheet_self : StyleSheet,
+  value : Bool,
+) -> Unit =
   #| (stylesheet_self, value) => { stylesheet_self.disabled = value; }
 
 ///|
@@ -1049,7 +1226,7 @@ pub fn CSSRuleList::as_any(self : CSSRuleList) -> @JsRuntime.Any = "%identity"
 ///|
 /// `CSSRuleList` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSRuleList
-pub impl @JsRuntime.JsValue for CSSRuleList with as_any(self : CSSRuleList) {
+pub impl @JsRuntime.JsValue for CSSRuleList with fn as_any(self : CSSRuleList) {
   self.as_any()
 }
 
@@ -1070,25 +1247,30 @@ pub fn[S : @JsRuntime.JsValue] CSSRuleList::cast(value : S) -> CSSRuleList? {
 }
 
 ///|
-extern "js" fn css_cssrulelist_idx_item(cssrulelist_self : CSSRuleList, index : Int) -> @JsRuntime.Any =
+extern "js" fn css_cssrulelist_idx_item(
+  cssrulelist_self : CSSRuleList,
+  index : Int32,
+) -> @JsRuntime.Any =
   #| (cssrulelist_self, index) => cssrulelist_self.item(index)
 
 ///|
 /// Calls `CSSRuleList.prototype.item()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSRuleList/item
 #alias("_[_]")
-pub fn CSSRuleList::item(self : CSSRuleList, index : Int) -> CSSRule? {
+pub fn CSSRuleList::item(self : CSSRuleList, index : Int32) -> CSSRule? {
   @JsRuntime.identity_option(css_cssrulelist_idx_item(self, index))
 }
 
 ///|
-extern "js" fn css_cssrulelist_get_length(cssrulelist_self : CSSRuleList) -> @JsRuntime.Any =
+extern "js" fn css_cssrulelist_get_length(
+  cssrulelist_self : CSSRuleList,
+) -> @JsRuntime.Any =
   #| (cssrulelist_self) => ((cssrulelist_self.length) | 0)
 
 ///|
 /// Reads `CSSRuleList.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSRuleList/length
-pub fn CSSRuleList::length(self : CSSRuleList) -> Int {
+pub fn CSSRuleList::length(self : CSSRuleList) -> Int32 {
   @JsRuntime.to_int32(css_cssrulelist_get_length(self))
 }
 
@@ -1106,7 +1288,7 @@ pub fn FontFaceSet::as_any(self : FontFaceSet) -> @JsRuntime.Any = "%identity"
 ///|
 /// `FontFaceSet` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSet
-pub impl @JsRuntime.JsValue for FontFaceSet with as_any(self : FontFaceSet) {
+pub impl @JsRuntime.JsValue for FontFaceSet with fn as_any(self : FontFaceSet) {
   self.as_any()
 }
 
@@ -1118,8 +1300,17 @@ pub fn FontFaceSet::as_event_target(self : FontFaceSet) -> @Event.EventTarget = 
 ///|
 /// Subscribe to `type_` events on this `FontFaceSet` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSet
-pub fn FontFaceSet::on(self : FontFaceSet, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn FontFaceSet::on(
+  self : FontFaceSet,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -1152,25 +1343,45 @@ pub fn FontFaceSet::iter(self : FontFaceSet) -> Iter[FontFace] {
 }
 
 ///|
-extern "js" fn css_fontfaceset_add(fontfaceset_self : FontFaceSet, font : FontFace) -> FontFaceSet =
+extern "js" fn css_fontfaceset_add(
+  fontfaceset_self : FontFaceSet,
+  font : FontFace,
+) -> FontFaceSet =
   #| (fontfaceset_self, font) => fontfaceset_self.add(font)
 
 ///|
 /// Calls `FontFaceSet.prototype.add()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSet/add
-pub fn FontFaceSet::add(self : FontFaceSet, font : FontFace) -> FontFaceSet raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(css_fontfaceset_add(self, font)) }))
+pub fn FontFaceSet::add(
+  self : FontFaceSet,
+  font : FontFace,
+) -> FontFaceSet raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(css_fontfaceset_add(self, font))
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_fontfaceset_delete_(fontfaceset_self : FontFaceSet, font : FontFace) -> Bool =
+extern "js" fn css_fontfaceset_delete_(
+  fontfaceset_self : FontFaceSet,
+  font : FontFace,
+) -> Bool =
   #| (fontfaceset_self, font) => fontfaceset_self.delete(font)
 
 ///|
 /// Calls `FontFaceSet.prototype.delete()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSet/delete
-pub fn FontFaceSet::delete_(self : FontFaceSet, font : FontFace) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(css_fontfaceset_delete_(self, font)) }))
+pub fn FontFaceSet::delete_(
+  self : FontFaceSet,
+  font : FontFace,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(css_fontfaceset_delete_(self, font))
+    }),
+  )
 }
 
 ///|
@@ -1181,91 +1392,154 @@ extern "js" fn css_fontfaceset_clear(fontfaceset_self : FontFaceSet) -> Unit =
 /// Calls `FontFaceSet.prototype.clear()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSet/clear
 pub fn FontFaceSet::clear(self : FontFaceSet) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    css_fontfaceset_clear(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      css_fontfaceset_clear(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_fontfaceset_set_onloading(fontfaceset_self : FontFaceSet, value : @JsRuntime.Any) -> Unit =
+extern "js" fn css_fontfaceset_set_onloading(
+  fontfaceset_self : FontFaceSet,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (fontfaceset_self, value) => { fontfaceset_self.onloading = value; }
 
 ///|
 /// Sets `FontFaceSet.prototype.onloading`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSet/onloading
-pub fn FontFaceSet::set_onloading(self : FontFaceSet, value : (@Event.Event) -> Unit) -> Unit {
+pub fn FontFaceSet::set_onloading(
+  self : FontFaceSet,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   css_fontfaceset_set_onloading(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn css_fontfaceset_set_onloadingdone(fontfaceset_self : FontFaceSet, value : @JsRuntime.Any) -> Unit =
+extern "js" fn css_fontfaceset_set_onloadingdone(
+  fontfaceset_self : FontFaceSet,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (fontfaceset_self, value) => { fontfaceset_self.onloadingdone = value; }
 
 ///|
 /// Sets `FontFaceSet.prototype.onloadingdone`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSet/onloadingdone
-pub fn FontFaceSet::set_onloadingdone(self : FontFaceSet, value : (@Event.Event) -> Unit) -> Unit {
+pub fn FontFaceSet::set_onloadingdone(
+  self : FontFaceSet,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   css_fontfaceset_set_onloadingdone(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn css_fontfaceset_set_onloadingerror(fontfaceset_self : FontFaceSet, value : @JsRuntime.Any) -> Unit =
+extern "js" fn css_fontfaceset_set_onloadingerror(
+  fontfaceset_self : FontFaceSet,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (fontfaceset_self, value) => { fontfaceset_self.onloadingerror = value; }
 
 ///|
 /// Sets `FontFaceSet.prototype.onloadingerror`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSet/onloadingerror
-pub fn FontFaceSet::set_onloadingerror(self : FontFaceSet, value : (@Event.Event) -> Unit) -> Unit {
+pub fn FontFaceSet::set_onloadingerror(
+  self : FontFaceSet,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   css_fontfaceset_set_onloadingerror(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn css_fontfaceset_load(fontfaceset_self : FontFaceSet, font : String, text : @JsRuntime.Any) -> @JsRuntime.Promise[FixedArray[FontFace]] =
+extern "js" fn css_fontfaceset_load(
+  fontfaceset_self : FontFaceSet,
+  font : String,
+  text : @JsRuntime.Any,
+) -> @JsRuntime.Promise[FixedArray[FontFace]] =
   #| (fontfaceset_self, font, text) => fontfaceset_self.load(font, text)
 
 ///|
 /// Calls `FontFaceSet.prototype.load()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSet/load
-pub async fn FontFaceSet::load(self : FontFaceSet, font : String, text? : String) -> Array[FontFace] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.try_promise(fn() { css_fontfaceset_load(self, font, @JsRuntime.from_option_undef(text)) }).wait())
+pub async fn FontFaceSet::load(
+  self : FontFaceSet,
+  font : String,
+  text? : String,
+) -> Array[FontFace] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.try_promise(fn() {
+      css_fontfaceset_load(self, font, @JsRuntime.from_option_undef(text))
+    }).wait(),
+  )
 }
 
 ///|
-extern "js" fn css_fontfaceset_check(fontfaceset_self : FontFaceSet, font : String, text : @JsRuntime.Any) -> Bool =
+extern "js" fn css_fontfaceset_check(
+  fontfaceset_self : FontFaceSet,
+  font : String,
+  text : @JsRuntime.Any,
+) -> Bool =
   #| (fontfaceset_self, font, text) => fontfaceset_self.check(font, text)
 
 ///|
 /// Calls `FontFaceSet.prototype.check()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSet/check
-pub fn FontFaceSet::check(self : FontFaceSet, font : String, text? : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(css_fontfaceset_check(self, font, @JsRuntime.from_option_undef(text))) }))
+pub fn FontFaceSet::check(
+  self : FontFaceSet,
+  font : String,
+  text? : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        css_fontfaceset_check(self, font, @JsRuntime.from_option_undef(text)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_fontfaceset_get_ready(fontfaceset_self : FontFaceSet) -> @JsRuntime.Promise[FontFaceSet] =
+extern "js" fn css_fontfaceset_get_ready(
+  fontfaceset_self : FontFaceSet,
+) -> @JsRuntime.Promise[FontFaceSet] =
   #| (fontfaceset_self) => fontfaceset_self.ready
 
 ///|
 /// Reads `FontFaceSet.prototype.ready`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSet/ready
-pub async fn FontFaceSet::ready(self : FontFaceSet) -> FontFaceSet raise @JsRuntime.JsError {
+pub async fn FontFaceSet::ready(
+  self : FontFaceSet,
+) -> FontFaceSet raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { css_fontfaceset_get_ready(self) }).wait()
 }
 
 ///|
-extern "js" fn css_fontfaceset_get_status(fontfaceset_self : FontFaceSet) -> String =
+extern "js" fn css_fontfaceset_get_status(
+  fontfaceset_self : FontFaceSet,
+) -> String =
   #| (fontfaceset_self) => fontfaceset_self.status
 
 ///|
 /// Reads `FontFaceSet.prototype.status`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSet/status
 pub fn FontFaceSet::status(self : FontFaceSet) -> FontFaceSetLoadStatus {
-  (match FontFaceSetLoadStatus::from_string(css_fontfaceset_get_status(self)) { Some(v) => v; None => abort("unexpected FontFaceSetLoadStatus") })
+  match FontFaceSetLoadStatus::from_string(css_fontfaceset_get_status(self)) {
+    Some(v) => v
+    None => abort("unexpected FontFaceSetLoadStatus")
+  }
 }
 
 ///|
-extern "js" fn css_fontfaceset_add_event_listener(fontfaceset_self : FontFaceSet, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn css_fontfaceset_add_event_listener(
+  fontfaceset_self : FontFaceSet,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (fontfaceset_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1278,15 +1552,38 @@ extern "js" fn css_fontfaceset_add_event_listener(fontfaceset_self : FontFaceSet
 ///|
 /// Calls `FontFaceSet.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSet/addEventListener
-pub fn FontFaceSet::add_event_listener(self : FontFaceSet, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    css_fontfaceset_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn FontFaceSet::add_event_listener(
+  self : FontFaceSet,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      css_fontfaceset_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_fontfaceset_remove_event_listener(fontfaceset_self : FontFaceSet, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn css_fontfaceset_remove_event_listener(
+  fontfaceset_self : FontFaceSet,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (fontfaceset_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1296,22 +1593,44 @@ extern "js" fn css_fontfaceset_remove_event_listener(fontfaceset_self : FontFace
 ///|
 /// Calls `FontFaceSet.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSet/removeEventListener
-pub fn FontFaceSet::remove_event_listener(self : FontFaceSet, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    css_fontfaceset_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn FontFaceSet::remove_event_listener(
+  self : FontFaceSet,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      css_fontfaceset_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_fontfaceset_dispatch_event(fontfaceset_self : FontFaceSet, event : @Event.Event) -> Bool =
+extern "js" fn css_fontfaceset_dispatch_event(
+  fontfaceset_self : FontFaceSet,
+  event : @Event.Event,
+) -> Bool =
   #| (fontfaceset_self, event) => fontfaceset_self.dispatchEvent(event)
 
 ///|
 /// Calls `FontFaceSet.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSet/dispatchEvent
-pub fn FontFaceSet::dispatch_event(self : FontFaceSet, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(css_fontfaceset_dispatch_event(self, event)) }))
+pub fn FontFaceSet::dispatch_event(
+  self : FontFaceSet,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(css_fontfaceset_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -1328,7 +1647,7 @@ pub fn CSSMediaRule::as_any(self : CSSMediaRule) -> @JsRuntime.Any = "%identity"
 ///|
 /// `CSSMediaRule` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSMediaRule
-pub impl @JsRuntime.JsValue for CSSMediaRule with as_any(self : CSSMediaRule) {
+pub impl @JsRuntime.JsValue for CSSMediaRule with fn as_any(self : CSSMediaRule) {
   self.as_any()
 }
 
@@ -1349,7 +1668,9 @@ pub fn[S : @JsRuntime.JsValue] CSSMediaRule::cast(value : S) -> CSSMediaRule? {
 }
 
 ///|
-extern "js" fn css_cssmediarule_get_media(cssmediarule_self : CSSMediaRule) -> MediaList =
+extern "js" fn css_cssmediarule_get_media(
+  cssmediarule_self : CSSMediaRule,
+) -> MediaList =
   #| (cssmediarule_self) => cssmediarule_self.media
 
 ///|
@@ -1360,7 +1681,9 @@ pub fn CSSMediaRule::media(self : CSSMediaRule) -> MediaList {
 }
 
 ///|
-extern "js" fn css_cssmediarule_get_matches(cssmediarule_self : CSSMediaRule) -> Bool =
+extern "js" fn css_cssmediarule_get_matches(
+  cssmediarule_self : CSSMediaRule,
+) -> Bool =
   #| (cssmediarule_self) => cssmediarule_self.matches
 
 ///|
@@ -1384,7 +1707,7 @@ pub fn CSSStyleRule::as_any(self : CSSStyleRule) -> @JsRuntime.Any = "%identity"
 ///|
 /// `CSSStyleRule` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleRule
-pub impl @JsRuntime.JsValue for CSSStyleRule with as_any(self : CSSStyleRule) {
+pub impl @JsRuntime.JsValue for CSSStyleRule with fn as_any(self : CSSStyleRule) {
   self.as_any()
 }
 
@@ -1405,7 +1728,9 @@ pub fn[S : @JsRuntime.JsValue] CSSStyleRule::cast(value : S) -> CSSStyleRule? {
 }
 
 ///|
-extern "js" fn css_cssstylerule_get_selector_text(cssstylerule_self : CSSStyleRule) -> String =
+extern "js" fn css_cssstylerule_get_selector_text(
+  cssstylerule_self : CSSStyleRule,
+) -> String =
   #| (cssstylerule_self) => cssstylerule_self.selectorText
 
 ///|
@@ -1416,18 +1741,26 @@ pub fn CSSStyleRule::selector_text(self : CSSStyleRule) -> String {
 }
 
 ///|
-extern "js" fn css_cssstylerule_set_selector_text(cssstylerule_self : CSSStyleRule, value : String) -> Unit =
+extern "js" fn css_cssstylerule_set_selector_text(
+  cssstylerule_self : CSSStyleRule,
+  value : String,
+) -> Unit =
   #| (cssstylerule_self, value) => { cssstylerule_self.selectorText = value; }
 
 ///|
 /// Sets `CSSStyleRule.prototype.selectorText`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleRule/selectorText
-pub fn CSSStyleRule::set_selector_text(self : CSSStyleRule, value : String) -> Unit {
+pub fn CSSStyleRule::set_selector_text(
+  self : CSSStyleRule,
+  value : String,
+) -> Unit {
   css_cssstylerule_set_selector_text(self, value)
 }
 
 ///|
-extern "js" fn css_cssstylerule_get_style(cssstylerule_self : CSSStyleRule) -> CSSStyleDeclaration =
+extern "js" fn css_cssstylerule_get_style(
+  cssstylerule_self : CSSStyleRule,
+) -> CSSStyleDeclaration =
   #| (cssstylerule_self) => cssstylerule_self.style
 
 ///|
@@ -1451,7 +1784,9 @@ pub fn CSSStyleSheet::as_any(self : CSSStyleSheet) -> @JsRuntime.Any = "%identit
 ///|
 /// `CSSStyleSheet` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleSheet
-pub impl @JsRuntime.JsValue for CSSStyleSheet with as_any(self : CSSStyleSheet) {
+pub impl @JsRuntime.JsValue for CSSStyleSheet with fn as_any(
+  self : CSSStyleSheet,
+) {
   self.as_any()
 }
 
@@ -1463,7 +1798,9 @@ pub fn CSSStyleSheet::as_style_sheet(self : CSSStyleSheet) -> StyleSheet = "%ide
 ///|
 /// `CSSStyleSheet` inherits from `StyleSheet`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleSheet
-pub impl IsStyleSheet for CSSStyleSheet with as_style_sheet(self : CSSStyleSheet) {
+pub impl IsStyleSheet for CSSStyleSheet with fn as_style_sheet(
+  self : CSSStyleSheet,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -1484,7 +1821,11 @@ pub fn[S : @JsRuntime.JsValue] CSSStyleSheet::cast(value : S) -> CSSStyleSheet? 
 }
 
 ///|
-extern "js" fn css_cssstylesheet_new(base_url : @JsRuntime.Any, media : @JsRuntime.Any, disabled : @JsRuntime.Any) -> CSSStyleSheet =
+extern "js" fn css_cssstylesheet_new(
+  base_url : @JsRuntime.Any,
+  media : @JsRuntime.Any,
+  disabled : @JsRuntime.Any,
+) -> CSSStyleSheet =
   #| (base_url, media, disabled) => {
   #|   let _i;
   #|   if (base_url !== undefined) (_i || (_i = {})).baseURL = base_url;
@@ -1497,13 +1838,29 @@ extern "js" fn css_cssstylesheet_new(base_url : @JsRuntime.Any, media : @JsRunti
 /// Creates a `CSSStyleSheet` (`new CSSStyleSheet(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleSheet/CSSStyleSheet
-pub fn CSSStyleSheet::new(base_url? : String, media? : @JsRuntime.Any, disabled? : Bool) -> CSSStyleSheet raise @JsRuntime.JsError {
+pub fn CSSStyleSheet::new(
+  base_url? : String,
+  media? : @JsRuntime.Any,
+  disabled? : Bool,
+) -> CSSStyleSheet raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(css_cssstylesheet_new(@JsRuntime.from_option_undef(base_url), @JsRuntime.from_option_undef(media), @JsRuntime.from_option_undef(disabled))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        css_cssstylesheet_new(
+          @JsRuntime.from_option_undef(base_url),
+          @JsRuntime.from_option_undef(media),
+          @JsRuntime.from_option_undef(disabled),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_cssstylesheet_get_owner_rule(cssstylesheet_self : CSSStyleSheet) -> @JsRuntime.Any =
+extern "js" fn css_cssstylesheet_get_owner_rule(
+  cssstylesheet_self : CSSStyleSheet,
+) -> @JsRuntime.Any =
   #| (cssstylesheet_self) => cssstylesheet_self.ownerRule
 
 ///|
@@ -1514,7 +1871,9 @@ pub fn CSSStyleSheet::owner_rule(self : CSSStyleSheet) -> CSSRule? {
 }
 
 ///|
-extern "js" fn css_cssstylesheet_get_css_rules(cssstylesheet_self : CSSStyleSheet) -> CSSRuleList =
+extern "js" fn css_cssstylesheet_get_css_rules(
+  cssstylesheet_self : CSSStyleSheet,
+) -> CSSRuleList =
   #| (cssstylesheet_self) => cssstylesheet_self.cssRules
 
 ///|
@@ -1525,57 +1884,101 @@ pub fn CSSStyleSheet::css_rules(self : CSSStyleSheet) -> CSSRuleList {
 }
 
 ///|
-extern "js" fn css_cssstylesheet_insert_rule(cssstylesheet_self : CSSStyleSheet, rule : String, index : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn css_cssstylesheet_insert_rule(
+  cssstylesheet_self : CSSStyleSheet,
+  rule : String,
+  index : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (cssstylesheet_self, rule, index) => ((cssstylesheet_self.insertRule(rule, index)) | 0)
 
 ///|
 /// Calls `CSSStyleSheet.prototype.insertRule()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleSheet/insertRule
-pub fn CSSStyleSheet::insert_rule(self : CSSStyleSheet, rule : String, index? : Int) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(css_cssstylesheet_insert_rule(self, rule, @JsRuntime.from_option_undef(index))) })))
+pub fn CSSStyleSheet::insert_rule(
+  self : CSSStyleSheet,
+  rule : String,
+  index? : Int32,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          css_cssstylesheet_insert_rule(
+            self,
+            rule,
+            @JsRuntime.from_option_undef(index),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn css_cssstylesheet_delete_rule(cssstylesheet_self : CSSStyleSheet, index : Int) -> Unit =
+extern "js" fn css_cssstylesheet_delete_rule(
+  cssstylesheet_self : CSSStyleSheet,
+  index : Int32,
+) -> Unit =
   #| (cssstylesheet_self, index) => cssstylesheet_self.deleteRule(index)
 
 ///|
 /// Calls `CSSStyleSheet.prototype.deleteRule()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleSheet/deleteRule
-pub fn CSSStyleSheet::delete_rule(self : CSSStyleSheet, index : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    css_cssstylesheet_delete_rule(self, index)
-    @JsRuntime.undefined()
-  }))
+pub fn CSSStyleSheet::delete_rule(
+  self : CSSStyleSheet,
+  index : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      css_cssstylesheet_delete_rule(self, index)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_cssstylesheet_replace(cssstylesheet_self : CSSStyleSheet, text : String) -> @JsRuntime.Promise[CSSStyleSheet] =
+extern "js" fn css_cssstylesheet_replace(
+  cssstylesheet_self : CSSStyleSheet,
+  text : String,
+) -> @JsRuntime.Promise[CSSStyleSheet] =
   #| (cssstylesheet_self, text) => cssstylesheet_self.replace(text)
 
 ///|
 /// Calls `CSSStyleSheet.prototype.replace()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleSheet/replace
-pub async fn CSSStyleSheet::replace(self : CSSStyleSheet, text : String) -> CSSStyleSheet raise @JsRuntime.JsError {
+pub async fn CSSStyleSheet::replace(
+  self : CSSStyleSheet,
+  text : String,
+) -> CSSStyleSheet raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { css_cssstylesheet_replace(self, text) }).wait()
 }
 
 ///|
-extern "js" fn css_cssstylesheet_replace_sync(cssstylesheet_self : CSSStyleSheet, text : String) -> Unit =
+extern "js" fn css_cssstylesheet_replace_sync(
+  cssstylesheet_self : CSSStyleSheet,
+  text : String,
+) -> Unit =
   #| (cssstylesheet_self, text) => cssstylesheet_self.replaceSync(text)
 
 ///|
 /// Calls `CSSStyleSheet.prototype.replaceSync()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleSheet/replaceSync
-pub fn CSSStyleSheet::replace_sync(self : CSSStyleSheet, text : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    css_cssstylesheet_replace_sync(self, text)
-    @JsRuntime.undefined()
-  }))
+pub fn CSSStyleSheet::replace_sync(
+  self : CSSStyleSheet,
+  text : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      css_cssstylesheet_replace_sync(self, text)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_cssstylesheet_get_rules(cssstylesheet_self : CSSStyleSheet) -> CSSRuleList =
+extern "js" fn css_cssstylesheet_get_rules(
+  cssstylesheet_self : CSSStyleSheet,
+) -> CSSRuleList =
   #| (cssstylesheet_self) => cssstylesheet_self.rules
 
 ///|
@@ -1586,32 +1989,65 @@ pub fn CSSStyleSheet::rules(self : CSSStyleSheet) -> CSSRuleList {
 }
 
 ///|
-extern "js" fn css_cssstylesheet_add_rule(cssstylesheet_self : CSSStyleSheet, selector : @JsRuntime.Any, style : @JsRuntime.Any, index : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn css_cssstylesheet_add_rule(
+  cssstylesheet_self : CSSStyleSheet,
+  selector : @JsRuntime.Any,
+  style : @JsRuntime.Any,
+  index : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (cssstylesheet_self, selector, style, index) => ((cssstylesheet_self.addRule(selector, style, index)) | 0)
 
 ///|
 /// Calls `CSSStyleSheet.prototype.addRule()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleSheet/addRule
-pub fn CSSStyleSheet::add_rule(self : CSSStyleSheet, selector? : String, style? : String, index? : Int) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(css_cssstylesheet_add_rule(self, @JsRuntime.from_option_undef(selector), @JsRuntime.from_option_undef(style), @JsRuntime.from_option_undef(index))) })))
+pub fn CSSStyleSheet::add_rule(
+  self : CSSStyleSheet,
+  selector? : String,
+  style? : String,
+  index? : Int32,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          css_cssstylesheet_add_rule(
+            self,
+            @JsRuntime.from_option_undef(selector),
+            @JsRuntime.from_option_undef(style),
+            @JsRuntime.from_option_undef(index),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn css_cssstylesheet_remove_rule(cssstylesheet_self : CSSStyleSheet, index : @JsRuntime.Any) -> Unit =
+extern "js" fn css_cssstylesheet_remove_rule(
+  cssstylesheet_self : CSSStyleSheet,
+  index : @JsRuntime.Any,
+) -> Unit =
   #| (cssstylesheet_self, index) => cssstylesheet_self.removeRule(index)
 
 ///|
 /// Calls `CSSStyleSheet.prototype.removeRule()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleSheet/removeRule
-pub fn CSSStyleSheet::remove_rule(self : CSSStyleSheet, index? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    css_cssstylesheet_remove_rule(self, @JsRuntime.from_option_undef(index))
-    @JsRuntime.undefined()
-  }))
+pub fn CSSStyleSheet::remove_rule(
+  self : CSSStyleSheet,
+  index? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      css_cssstylesheet_remove_rule(self, @JsRuntime.from_option_undef(index))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_cssstylesheet_get_type_(cssstylesheet_self : CSSStyleSheet) -> String =
+extern "js" fn css_cssstylesheet_get_type_(
+  cssstylesheet_self : CSSStyleSheet,
+) -> String =
   #| (cssstylesheet_self) => cssstylesheet_self.type
 
 ///|
@@ -1622,7 +2058,9 @@ pub fn CSSStyleSheet::type_(self : CSSStyleSheet) -> String {
 }
 
 ///|
-extern "js" fn css_cssstylesheet_get_href(cssstylesheet_self : CSSStyleSheet) -> @JsRuntime.Any =
+extern "js" fn css_cssstylesheet_get_href(
+  cssstylesheet_self : CSSStyleSheet,
+) -> @JsRuntime.Any =
   #| (cssstylesheet_self) => cssstylesheet_self.href
 
 ///|
@@ -1633,7 +2071,9 @@ pub fn CSSStyleSheet::href(self : CSSStyleSheet) -> String? {
 }
 
 ///|
-extern "js" fn css_cssstylesheet_get_owner_node(cssstylesheet_self : CSSStyleSheet) -> @JsRuntime.Any =
+extern "js" fn css_cssstylesheet_get_owner_node(
+  cssstylesheet_self : CSSStyleSheet,
+) -> @JsRuntime.Any =
   #| (cssstylesheet_self) => cssstylesheet_self.ownerNode
 
 ///|
@@ -1644,18 +2084,24 @@ pub fn CSSStyleSheet::owner_node(self : CSSStyleSheet) -> @JsRuntime.Any? {
 }
 
 ///|
-extern "js" fn css_cssstylesheet_get_parent_style_sheet(cssstylesheet_self : CSSStyleSheet) -> @JsRuntime.Any =
+extern "js" fn css_cssstylesheet_get_parent_style_sheet(
+  cssstylesheet_self : CSSStyleSheet,
+) -> @JsRuntime.Any =
   #| (cssstylesheet_self) => cssstylesheet_self.parentStyleSheet
 
 ///|
 /// Reads `CSSStyleSheet.prototype.parentStyleSheet`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleSheet/parentStyleSheet
-pub fn CSSStyleSheet::parent_style_sheet(self : CSSStyleSheet) -> CSSStyleSheet? {
+pub fn CSSStyleSheet::parent_style_sheet(
+  self : CSSStyleSheet,
+) -> CSSStyleSheet? {
   @JsRuntime.identity_option(css_cssstylesheet_get_parent_style_sheet(self))
 }
 
 ///|
-extern "js" fn css_cssstylesheet_get_title(cssstylesheet_self : CSSStyleSheet) -> @JsRuntime.Any =
+extern "js" fn css_cssstylesheet_get_title(
+  cssstylesheet_self : CSSStyleSheet,
+) -> @JsRuntime.Any =
   #| (cssstylesheet_self) => cssstylesheet_self.title
 
 ///|
@@ -1666,7 +2112,9 @@ pub fn CSSStyleSheet::title(self : CSSStyleSheet) -> String? {
 }
 
 ///|
-extern "js" fn css_cssstylesheet_get_media(cssstylesheet_self : CSSStyleSheet) -> MediaList =
+extern "js" fn css_cssstylesheet_get_media(
+  cssstylesheet_self : CSSStyleSheet,
+) -> MediaList =
   #| (cssstylesheet_self) => cssstylesheet_self.media
 
 ///|
@@ -1677,7 +2125,9 @@ pub fn CSSStyleSheet::media(self : CSSStyleSheet) -> MediaList {
 }
 
 ///|
-extern "js" fn css_cssstylesheet_get_disabled(cssstylesheet_self : CSSStyleSheet) -> Bool =
+extern "js" fn css_cssstylesheet_get_disabled(
+  cssstylesheet_self : CSSStyleSheet,
+) -> Bool =
   #| (cssstylesheet_self) => cssstylesheet_self.disabled
 
 ///|
@@ -1688,7 +2138,10 @@ pub fn CSSStyleSheet::disabled(self : CSSStyleSheet) -> Bool {
 }
 
 ///|
-extern "js" fn css_cssstylesheet_set_disabled(cssstylesheet_self : CSSStyleSheet, value : Bool) -> Unit =
+extern "js" fn css_cssstylesheet_set_disabled(
+  cssstylesheet_self : CSSStyleSheet,
+  value : Bool,
+) -> Unit =
   #| (cssstylesheet_self, value) => { cssstylesheet_self.disabled = value; }
 
 ///|
@@ -1712,20 +2165,33 @@ pub fn MediaQueryList::as_any(self : MediaQueryList) -> @JsRuntime.Any = "%ident
 ///|
 /// `MediaQueryList` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList
-pub impl @JsRuntime.JsValue for MediaQueryList with as_any(self : MediaQueryList) {
+pub impl @JsRuntime.JsValue for MediaQueryList with fn as_any(
+  self : MediaQueryList,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `EventTarget` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList
-pub fn MediaQueryList::as_event_target(self : MediaQueryList) -> @Event.EventTarget = "%identity"
+pub fn MediaQueryList::as_event_target(
+  self : MediaQueryList,
+) -> @Event.EventTarget = "%identity"
 
 ///|
 /// Subscribe to `type_` events on this `MediaQueryList` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList
-pub fn MediaQueryList::on(self : MediaQueryList, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn MediaQueryList::on(
+  self : MediaQueryList,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -1741,7 +2207,9 @@ extern "js" fn css_mediaquerylist_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof MediaQueryList` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList
-pub fn[S : @JsRuntime.JsValue] MediaQueryList::cast(value : S) -> MediaQueryList? {
+pub fn[S : @JsRuntime.JsValue] MediaQueryList::cast(
+  value : S,
+) -> MediaQueryList? {
   let raw = value.as_any()
   if css_mediaquerylist_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -1751,7 +2219,9 @@ pub fn[S : @JsRuntime.JsValue] MediaQueryList::cast(value : S) -> MediaQueryList
 }
 
 ///|
-extern "js" fn css_mediaquerylist_get_media(mediaquerylist_self : MediaQueryList) -> String =
+extern "js" fn css_mediaquerylist_get_media(
+  mediaquerylist_self : MediaQueryList,
+) -> String =
   #| (mediaquerylist_self) => mediaquerylist_self.media
 
 ///|
@@ -1762,7 +2232,9 @@ pub fn MediaQueryList::media(self : MediaQueryList) -> String {
 }
 
 ///|
-extern "js" fn css_mediaquerylist_get_matches(mediaquerylist_self : MediaQueryList) -> Bool =
+extern "js" fn css_mediaquerylist_get_matches(
+  mediaquerylist_self : MediaQueryList,
+) -> Bool =
   #| (mediaquerylist_self) => mediaquerylist_self.matches
 
 ///|
@@ -1773,46 +2245,76 @@ pub fn MediaQueryList::matches(self : MediaQueryList) -> Bool {
 }
 
 ///|
-extern "js" fn css_mediaquerylist_add_listener(mediaquerylist_self : MediaQueryList, callback : @Event.EventListener) -> Unit =
+extern "js" fn css_mediaquerylist_add_listener(
+  mediaquerylist_self : MediaQueryList,
+  callback : @Event.EventListener,
+) -> Unit =
   #| (mediaquerylist_self, callback) => mediaquerylist_self.addListener(callback)
 
 ///|
 /// Calls `MediaQueryList.prototype.addListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList/addListener
-pub fn MediaQueryList::add_listener(self : MediaQueryList, callback : @Event.EventListener) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    css_mediaquerylist_add_listener(self, callback)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaQueryList::add_listener(
+  self : MediaQueryList,
+  callback : @Event.EventListener,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      css_mediaquerylist_add_listener(self, callback)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_mediaquerylist_remove_listener(mediaquerylist_self : MediaQueryList, callback : @Event.EventListener) -> Unit =
+extern "js" fn css_mediaquerylist_remove_listener(
+  mediaquerylist_self : MediaQueryList,
+  callback : @Event.EventListener,
+) -> Unit =
   #| (mediaquerylist_self, callback) => mediaquerylist_self.removeListener(callback)
 
 ///|
 /// Calls `MediaQueryList.prototype.removeListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList/removeListener
-pub fn MediaQueryList::remove_listener(self : MediaQueryList, callback : @Event.EventListener) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    css_mediaquerylist_remove_listener(self, callback)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaQueryList::remove_listener(
+  self : MediaQueryList,
+  callback : @Event.EventListener,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      css_mediaquerylist_remove_listener(self, callback)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_mediaquerylist_set_onchange(mediaquerylist_self : MediaQueryList, value : @JsRuntime.Any) -> Unit =
+extern "js" fn css_mediaquerylist_set_onchange(
+  mediaquerylist_self : MediaQueryList,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (mediaquerylist_self, value) => { mediaquerylist_self.onchange = value; }
 
 ///|
 /// Sets `MediaQueryList.prototype.onchange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList/onchange
-pub fn MediaQueryList::set_onchange(self : MediaQueryList, value : (@Event.Event) -> Unit) -> Unit {
+pub fn MediaQueryList::set_onchange(
+  self : MediaQueryList,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   css_mediaquerylist_set_onchange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn css_mediaquerylist_add_event_listener(mediaquerylist_self : MediaQueryList, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn css_mediaquerylist_add_event_listener(
+  mediaquerylist_self : MediaQueryList,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (mediaquerylist_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1825,15 +2327,38 @@ extern "js" fn css_mediaquerylist_add_event_listener(mediaquerylist_self : Media
 ///|
 /// Calls `MediaQueryList.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList/addEventListener
-pub fn MediaQueryList::add_event_listener(self : MediaQueryList, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    css_mediaquerylist_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn MediaQueryList::add_event_listener(
+  self : MediaQueryList,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      css_mediaquerylist_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_mediaquerylist_remove_event_listener(mediaquerylist_self : MediaQueryList, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn css_mediaquerylist_remove_event_listener(
+  mediaquerylist_self : MediaQueryList,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (mediaquerylist_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1843,22 +2368,44 @@ extern "js" fn css_mediaquerylist_remove_event_listener(mediaquerylist_self : Me
 ///|
 /// Calls `MediaQueryList.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList/removeEventListener
-pub fn MediaQueryList::remove_event_listener(self : MediaQueryList, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    css_mediaquerylist_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn MediaQueryList::remove_event_listener(
+  self : MediaQueryList,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      css_mediaquerylist_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_mediaquerylist_dispatch_event(mediaquerylist_self : MediaQueryList, event : @Event.Event) -> Bool =
+extern "js" fn css_mediaquerylist_dispatch_event(
+  mediaquerylist_self : MediaQueryList,
+  event : @Event.Event,
+) -> Bool =
   #| (mediaquerylist_self, event) => mediaquerylist_self.dispatchEvent(event)
 
 ///|
 /// Calls `MediaQueryList.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList/dispatchEvent
-pub fn MediaQueryList::dispatch_event(self : MediaQueryList, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(css_mediaquerylist_dispatch_event(self, event)) }))
+pub fn MediaQueryList::dispatch_event(
+  self : MediaQueryList,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(css_mediaquerylist_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -1875,7 +2422,9 @@ pub fn StyleSheetList::as_any(self : StyleSheetList) -> @JsRuntime.Any = "%ident
 ///|
 /// `StyleSheetList` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StyleSheetList
-pub impl @JsRuntime.JsValue for StyleSheetList with as_any(self : StyleSheetList) {
+pub impl @JsRuntime.JsValue for StyleSheetList with fn as_any(
+  self : StyleSheetList,
+) {
   self.as_any()
 }
 
@@ -1886,7 +2435,9 @@ extern "js" fn css_stylesheetlist_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof StyleSheetList` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StyleSheetList
-pub fn[S : @JsRuntime.JsValue] StyleSheetList::cast(value : S) -> StyleSheetList? {
+pub fn[S : @JsRuntime.JsValue] StyleSheetList::cast(
+  value : S,
+) -> StyleSheetList? {
   let raw = value.as_any()
   if css_stylesheetlist_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -1896,25 +2447,33 @@ pub fn[S : @JsRuntime.JsValue] StyleSheetList::cast(value : S) -> StyleSheetList
 }
 
 ///|
-extern "js" fn css_stylesheetlist_idx_item(stylesheetlist_self : StyleSheetList, index : Int) -> @JsRuntime.Any =
+extern "js" fn css_stylesheetlist_idx_item(
+  stylesheetlist_self : StyleSheetList,
+  index : Int32,
+) -> @JsRuntime.Any =
   #| (stylesheetlist_self, index) => stylesheetlist_self.item(index)
 
 ///|
 /// Calls `StyleSheetList.prototype.item()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StyleSheetList/item
 #alias("_[_]")
-pub fn StyleSheetList::item(self : StyleSheetList, index : Int) -> CSSStyleSheet? {
+pub fn StyleSheetList::item(
+  self : StyleSheetList,
+  index : Int32,
+) -> CSSStyleSheet? {
   @JsRuntime.identity_option(css_stylesheetlist_idx_item(self, index))
 }
 
 ///|
-extern "js" fn css_stylesheetlist_get_length(stylesheetlist_self : StyleSheetList) -> @JsRuntime.Any =
+extern "js" fn css_stylesheetlist_get_length(
+  stylesheetlist_self : StyleSheetList,
+) -> @JsRuntime.Any =
   #| (stylesheetlist_self) => ((stylesheetlist_self.length) | 0)
 
 ///|
 /// Reads `StyleSheetList.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StyleSheetList/length
-pub fn StyleSheetList::length(self : StyleSheetList) -> Int {
+pub fn StyleSheetList::length(self : StyleSheetList) -> Int32 {
   @JsRuntime.to_int32(css_stylesheetlist_get_length(self))
 }
 
@@ -1932,7 +2491,9 @@ pub fn CSSKeyframeRule::as_any(self : CSSKeyframeRule) -> @JsRuntime.Any = "%ide
 ///|
 /// `CSSKeyframeRule` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSKeyframeRule
-pub impl @JsRuntime.JsValue for CSSKeyframeRule with as_any(self : CSSKeyframeRule) {
+pub impl @JsRuntime.JsValue for CSSKeyframeRule with fn as_any(
+  self : CSSKeyframeRule,
+) {
   self.as_any()
 }
 
@@ -1944,7 +2505,9 @@ pub fn CSSKeyframeRule::as_css_rule(self : CSSKeyframeRule) -> CSSRule = "%ident
 ///|
 /// `CSSKeyframeRule` inherits from `CSSRule`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSKeyframeRule
-pub impl IsCSSRule for CSSKeyframeRule with as_css_rule(self : CSSKeyframeRule) {
+pub impl IsCSSRule for CSSKeyframeRule with fn as_css_rule(
+  self : CSSKeyframeRule,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -1955,7 +2518,9 @@ extern "js" fn css_csskeyframerule_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof CSSKeyframeRule` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSKeyframeRule
-pub fn[S : @JsRuntime.JsValue] CSSKeyframeRule::cast(value : S) -> CSSKeyframeRule? {
+pub fn[S : @JsRuntime.JsValue] CSSKeyframeRule::cast(
+  value : S,
+) -> CSSKeyframeRule? {
   let raw = value.as_any()
   if css_csskeyframerule_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -1965,7 +2530,9 @@ pub fn[S : @JsRuntime.JsValue] CSSKeyframeRule::cast(value : S) -> CSSKeyframeRu
 }
 
 ///|
-extern "js" fn css_csskeyframerule_get_key_text(csskeyframerule_self : CSSKeyframeRule) -> String =
+extern "js" fn css_csskeyframerule_get_key_text(
+  csskeyframerule_self : CSSKeyframeRule,
+) -> String =
   #| (csskeyframerule_self) => csskeyframerule_self.keyText
 
 ///|
@@ -1976,18 +2543,26 @@ pub fn CSSKeyframeRule::key_text(self : CSSKeyframeRule) -> String {
 }
 
 ///|
-extern "js" fn css_csskeyframerule_set_key_text(csskeyframerule_self : CSSKeyframeRule, value : String) -> Unit =
+extern "js" fn css_csskeyframerule_set_key_text(
+  csskeyframerule_self : CSSKeyframeRule,
+  value : String,
+) -> Unit =
   #| (csskeyframerule_self, value) => { csskeyframerule_self.keyText = value; }
 
 ///|
 /// Sets `CSSKeyframeRule.prototype.keyText`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSKeyframeRule/keyText
-pub fn CSSKeyframeRule::set_key_text(self : CSSKeyframeRule, value : String) -> Unit {
+pub fn CSSKeyframeRule::set_key_text(
+  self : CSSKeyframeRule,
+  value : String,
+) -> Unit {
   css_csskeyframerule_set_key_text(self, value)
 }
 
 ///|
-extern "js" fn css_csskeyframerule_get_style(csskeyframerule_self : CSSKeyframeRule) -> CSSStyleDeclaration =
+extern "js" fn css_csskeyframerule_get_style(
+  csskeyframerule_self : CSSKeyframeRule,
+) -> CSSStyleDeclaration =
   #| (csskeyframerule_self) => csskeyframerule_self.style
 
 ///|
@@ -1998,7 +2573,9 @@ pub fn CSSKeyframeRule::style(self : CSSKeyframeRule) -> CSSStyleDeclaration {
 }
 
 ///|
-extern "js" fn css_csskeyframerule_get_css_text(csskeyframerule_self : CSSKeyframeRule) -> String =
+extern "js" fn css_csskeyframerule_get_css_text(
+  csskeyframerule_self : CSSKeyframeRule,
+) -> String =
   #| (csskeyframerule_self) => csskeyframerule_self.cssText
 
 ///|
@@ -2009,18 +2586,26 @@ pub fn CSSKeyframeRule::css_text(self : CSSKeyframeRule) -> String {
 }
 
 ///|
-extern "js" fn css_csskeyframerule_set_css_text(csskeyframerule_self : CSSKeyframeRule, value : String) -> Unit =
+extern "js" fn css_csskeyframerule_set_css_text(
+  csskeyframerule_self : CSSKeyframeRule,
+  value : String,
+) -> Unit =
   #| (csskeyframerule_self, value) => { csskeyframerule_self.cssText = value; }
 
 ///|
 /// Sets `CSSKeyframeRule.prototype.cssText`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSKeyframeRule/cssText
-pub fn CSSKeyframeRule::set_css_text(self : CSSKeyframeRule, value : String) -> Unit {
+pub fn CSSKeyframeRule::set_css_text(
+  self : CSSKeyframeRule,
+  value : String,
+) -> Unit {
   css_csskeyframerule_set_css_text(self, value)
 }
 
 ///|
-extern "js" fn css_csskeyframerule_get_parent_rule(csskeyframerule_self : CSSKeyframeRule) -> @JsRuntime.Any =
+extern "js" fn css_csskeyframerule_get_parent_rule(
+  csskeyframerule_self : CSSKeyframeRule,
+) -> @JsRuntime.Any =
   #| (csskeyframerule_self) => csskeyframerule_self.parentRule
 
 ///|
@@ -2031,24 +2616,30 @@ pub fn CSSKeyframeRule::parent_rule(self : CSSKeyframeRule) -> CSSRule? {
 }
 
 ///|
-extern "js" fn css_csskeyframerule_get_parent_style_sheet(csskeyframerule_self : CSSKeyframeRule) -> @JsRuntime.Any =
+extern "js" fn css_csskeyframerule_get_parent_style_sheet(
+  csskeyframerule_self : CSSKeyframeRule,
+) -> @JsRuntime.Any =
   #| (csskeyframerule_self) => csskeyframerule_self.parentStyleSheet
 
 ///|
 /// Reads `CSSKeyframeRule.prototype.parentStyleSheet`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSKeyframeRule/parentStyleSheet
-pub fn CSSKeyframeRule::parent_style_sheet(self : CSSKeyframeRule) -> CSSStyleSheet? {
+pub fn CSSKeyframeRule::parent_style_sheet(
+  self : CSSKeyframeRule,
+) -> CSSStyleSheet? {
   @JsRuntime.identity_option(css_csskeyframerule_get_parent_style_sheet(self))
 }
 
 ///|
-extern "js" fn css_csskeyframerule_get_type_(csskeyframerule_self : CSSKeyframeRule) -> @JsRuntime.Any =
+extern "js" fn css_csskeyframerule_get_type_(
+  csskeyframerule_self : CSSKeyframeRule,
+) -> @JsRuntime.Any =
   #| (csskeyframerule_self) => ((csskeyframerule_self.type) | 0)
 
 ///|
 /// Reads `CSSKeyframeRule.prototype.type`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSKeyframeRule/type
-pub fn CSSKeyframeRule::type_(self : CSSKeyframeRule) -> Int {
+pub fn CSSKeyframeRule::type_(self : CSSKeyframeRule) -> Int32 {
   @JsRuntime.to_int32(css_csskeyframerule_get_type_(self))
 }
 
@@ -2066,7 +2657,9 @@ pub fn CSSKeyframesRule::as_any(self : CSSKeyframesRule) -> @JsRuntime.Any = "%i
 ///|
 /// `CSSKeyframesRule` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSKeyframesRule
-pub impl @JsRuntime.JsValue for CSSKeyframesRule with as_any(self : CSSKeyframesRule) {
+pub impl @JsRuntime.JsValue for CSSKeyframesRule with fn as_any(
+  self : CSSKeyframesRule,
+) {
   self.as_any()
 }
 
@@ -2078,7 +2671,9 @@ pub fn CSSKeyframesRule::as_css_rule(self : CSSKeyframesRule) -> CSSRule = "%ide
 ///|
 /// `CSSKeyframesRule` inherits from `CSSRule`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSKeyframesRule
-pub impl IsCSSRule for CSSKeyframesRule with as_css_rule(self : CSSKeyframesRule) {
+pub impl IsCSSRule for CSSKeyframesRule with fn as_css_rule(
+  self : CSSKeyframesRule,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -2089,7 +2684,9 @@ extern "js" fn css_csskeyframesrule_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof CSSKeyframesRule` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSKeyframesRule
-pub fn[S : @JsRuntime.JsValue] CSSKeyframesRule::cast(value : S) -> CSSKeyframesRule? {
+pub fn[S : @JsRuntime.JsValue] CSSKeyframesRule::cast(
+  value : S,
+) -> CSSKeyframesRule? {
   let raw = value.as_any()
   if css_csskeyframesrule_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -2099,7 +2696,9 @@ pub fn[S : @JsRuntime.JsValue] CSSKeyframesRule::cast(value : S) -> CSSKeyframes
 }
 
 ///|
-extern "js" fn css_csskeyframesrule_get_name(csskeyframesrule_self : CSSKeyframesRule) -> String =
+extern "js" fn css_csskeyframesrule_get_name(
+  csskeyframesrule_self : CSSKeyframesRule,
+) -> String =
   #| (csskeyframesrule_self) => csskeyframesrule_self.name
 
 ///|
@@ -2110,18 +2709,26 @@ pub fn CSSKeyframesRule::name(self : CSSKeyframesRule) -> String {
 }
 
 ///|
-extern "js" fn css_csskeyframesrule_set_name(csskeyframesrule_self : CSSKeyframesRule, value : String) -> Unit =
+extern "js" fn css_csskeyframesrule_set_name(
+  csskeyframesrule_self : CSSKeyframesRule,
+  value : String,
+) -> Unit =
   #| (csskeyframesrule_self, value) => { csskeyframesrule_self.name = value; }
 
 ///|
 /// Sets `CSSKeyframesRule.prototype.name`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSKeyframesRule/name
-pub fn CSSKeyframesRule::set_name(self : CSSKeyframesRule, value : String) -> Unit {
+pub fn CSSKeyframesRule::set_name(
+  self : CSSKeyframesRule,
+  value : String,
+) -> Unit {
   css_csskeyframesrule_set_name(self, value)
 }
 
 ///|
-extern "js" fn css_csskeyframesrule_get_css_rules(csskeyframesrule_self : CSSKeyframesRule) -> CSSRuleList =
+extern "js" fn css_csskeyframesrule_get_css_rules(
+  csskeyframesrule_self : CSSKeyframesRule,
+) -> CSSRuleList =
   #| (csskeyframesrule_self) => csskeyframesrule_self.cssRules
 
 ///|
@@ -2132,69 +2739,107 @@ pub fn CSSKeyframesRule::css_rules(self : CSSKeyframesRule) -> CSSRuleList {
 }
 
 ///|
-extern "js" fn css_csskeyframesrule_get_length(csskeyframesrule_self : CSSKeyframesRule) -> @JsRuntime.Any =
+extern "js" fn css_csskeyframesrule_get_length(
+  csskeyframesrule_self : CSSKeyframesRule,
+) -> @JsRuntime.Any =
   #| (csskeyframesrule_self) => ((csskeyframesrule_self.length) | 0)
 
 ///|
 /// Reads `CSSKeyframesRule.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSKeyframesRule/length
-pub fn CSSKeyframesRule::length(self : CSSKeyframesRule) -> Int {
+pub fn CSSKeyframesRule::length(self : CSSKeyframesRule) -> Int32 {
   @JsRuntime.to_int32(css_csskeyframesrule_get_length(self))
 }
 
 ///|
-extern "js" fn css_csskeyframesrule_idx_item(csskeyframesrule_self : CSSKeyframesRule, index : Int) -> CSSKeyframeRule =
+extern "js" fn css_csskeyframesrule_idx_item(
+  csskeyframesrule_self : CSSKeyframesRule,
+  index : Int32,
+) -> CSSKeyframeRule =
   #| (csskeyframesrule_self, index) => csskeyframesrule_self[index]
 
 ///|
 /// Indexed access on `CSSKeyframesRule`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSKeyframesRule
 #alias("_[_]")
-pub fn CSSKeyframesRule::item(self : CSSKeyframesRule, index : Int) -> CSSKeyframeRule {
+pub fn CSSKeyframesRule::item(
+  self : CSSKeyframesRule,
+  index : Int32,
+) -> CSSKeyframeRule {
   css_csskeyframesrule_idx_item(self, index)
 }
 
 ///|
-extern "js" fn css_csskeyframesrule_append_rule(csskeyframesrule_self : CSSKeyframesRule, rule : String) -> Unit =
+extern "js" fn css_csskeyframesrule_append_rule(
+  csskeyframesrule_self : CSSKeyframesRule,
+  rule : String,
+) -> Unit =
   #| (csskeyframesrule_self, rule) => csskeyframesrule_self.appendRule(rule)
 
 ///|
 /// Calls `CSSKeyframesRule.prototype.appendRule()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSKeyframesRule/appendRule
-pub fn CSSKeyframesRule::append_rule(self : CSSKeyframesRule, rule : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    css_csskeyframesrule_append_rule(self, rule)
-    @JsRuntime.undefined()
-  }))
+pub fn CSSKeyframesRule::append_rule(
+  self : CSSKeyframesRule,
+  rule : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      css_csskeyframesrule_append_rule(self, rule)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_csskeyframesrule_delete_rule(csskeyframesrule_self : CSSKeyframesRule, select : String) -> Unit =
+extern "js" fn css_csskeyframesrule_delete_rule(
+  csskeyframesrule_self : CSSKeyframesRule,
+  select : String,
+) -> Unit =
   #| (csskeyframesrule_self, select) => csskeyframesrule_self.deleteRule(select)
 
 ///|
 /// Calls `CSSKeyframesRule.prototype.deleteRule()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSKeyframesRule/deleteRule
-pub fn CSSKeyframesRule::delete_rule(self : CSSKeyframesRule, select : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    css_csskeyframesrule_delete_rule(self, select)
-    @JsRuntime.undefined()
-  }))
+pub fn CSSKeyframesRule::delete_rule(
+  self : CSSKeyframesRule,
+  select : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      css_csskeyframesrule_delete_rule(self, select)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_csskeyframesrule_find_rule(csskeyframesrule_self : CSSKeyframesRule, select : String) -> @JsRuntime.Any =
+extern "js" fn css_csskeyframesrule_find_rule(
+  csskeyframesrule_self : CSSKeyframesRule,
+  select : String,
+) -> @JsRuntime.Any =
   #| (csskeyframesrule_self, select) => csskeyframesrule_self.findRule(select)
 
 ///|
 /// Calls `CSSKeyframesRule.prototype.findRule()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSKeyframesRule/findRule
-pub fn CSSKeyframesRule::find_rule(self : CSSKeyframesRule, select : String) -> CSSKeyframeRule? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(css_csskeyframesrule_find_rule(self, select)) })))
+pub fn CSSKeyframesRule::find_rule(
+  self : CSSKeyframesRule,
+  select : String,
+) -> CSSKeyframeRule? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(css_csskeyframesrule_find_rule(self, select))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn css_csskeyframesrule_get_css_text(csskeyframesrule_self : CSSKeyframesRule) -> String =
+extern "js" fn css_csskeyframesrule_get_css_text(
+  csskeyframesrule_self : CSSKeyframesRule,
+) -> String =
   #| (csskeyframesrule_self) => csskeyframesrule_self.cssText
 
 ///|
@@ -2205,18 +2850,26 @@ pub fn CSSKeyframesRule::css_text(self : CSSKeyframesRule) -> String {
 }
 
 ///|
-extern "js" fn css_csskeyframesrule_set_css_text(csskeyframesrule_self : CSSKeyframesRule, value : String) -> Unit =
+extern "js" fn css_csskeyframesrule_set_css_text(
+  csskeyframesrule_self : CSSKeyframesRule,
+  value : String,
+) -> Unit =
   #| (csskeyframesrule_self, value) => { csskeyframesrule_self.cssText = value; }
 
 ///|
 /// Sets `CSSKeyframesRule.prototype.cssText`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSKeyframesRule/cssText
-pub fn CSSKeyframesRule::set_css_text(self : CSSKeyframesRule, value : String) -> Unit {
+pub fn CSSKeyframesRule::set_css_text(
+  self : CSSKeyframesRule,
+  value : String,
+) -> Unit {
   css_csskeyframesrule_set_css_text(self, value)
 }
 
 ///|
-extern "js" fn css_csskeyframesrule_get_parent_rule(csskeyframesrule_self : CSSKeyframesRule) -> @JsRuntime.Any =
+extern "js" fn css_csskeyframesrule_get_parent_rule(
+  csskeyframesrule_self : CSSKeyframesRule,
+) -> @JsRuntime.Any =
   #| (csskeyframesrule_self) => csskeyframesrule_self.parentRule
 
 ///|
@@ -2227,24 +2880,30 @@ pub fn CSSKeyframesRule::parent_rule(self : CSSKeyframesRule) -> CSSRule? {
 }
 
 ///|
-extern "js" fn css_csskeyframesrule_get_parent_style_sheet(csskeyframesrule_self : CSSKeyframesRule) -> @JsRuntime.Any =
+extern "js" fn css_csskeyframesrule_get_parent_style_sheet(
+  csskeyframesrule_self : CSSKeyframesRule,
+) -> @JsRuntime.Any =
   #| (csskeyframesrule_self) => csskeyframesrule_self.parentStyleSheet
 
 ///|
 /// Reads `CSSKeyframesRule.prototype.parentStyleSheet`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSKeyframesRule/parentStyleSheet
-pub fn CSSKeyframesRule::parent_style_sheet(self : CSSKeyframesRule) -> CSSStyleSheet? {
+pub fn CSSKeyframesRule::parent_style_sheet(
+  self : CSSKeyframesRule,
+) -> CSSStyleSheet? {
   @JsRuntime.identity_option(css_csskeyframesrule_get_parent_style_sheet(self))
 }
 
 ///|
-extern "js" fn css_csskeyframesrule_get_type_(csskeyframesrule_self : CSSKeyframesRule) -> @JsRuntime.Any =
+extern "js" fn css_csskeyframesrule_get_type_(
+  csskeyframesrule_self : CSSKeyframesRule,
+) -> @JsRuntime.Any =
   #| (csskeyframesrule_self) => ((csskeyframesrule_self.type) | 0)
 
 ///|
 /// Reads `CSSKeyframesRule.prototype.type`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSKeyframesRule/type
-pub fn CSSKeyframesRule::type_(self : CSSKeyframesRule) -> Int {
+pub fn CSSKeyframesRule::type_(self : CSSKeyframesRule) -> Int32 {
   @JsRuntime.to_int32(css_csskeyframesrule_get_type_(self))
 }
 
@@ -2257,12 +2916,16 @@ pub type CSSStyleDeclaration
 ///|
 /// View this `CSSStyleDeclaration` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration
-pub fn CSSStyleDeclaration::as_any(self : CSSStyleDeclaration) -> @JsRuntime.Any = "%identity"
+pub fn CSSStyleDeclaration::as_any(
+  self : CSSStyleDeclaration,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `CSSStyleDeclaration` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration
-pub impl @JsRuntime.JsValue for CSSStyleDeclaration with as_any(self : CSSStyleDeclaration) {
+pub impl @JsRuntime.JsValue for CSSStyleDeclaration with fn as_any(
+  self : CSSStyleDeclaration,
+) {
   self.as_any()
 }
 
@@ -2273,7 +2936,9 @@ extern "js" fn css_cssstyledeclaration_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof CSSStyleDeclaration` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration
-pub fn[S : @JsRuntime.JsValue] CSSStyleDeclaration::cast(value : S) -> CSSStyleDeclaration? {
+pub fn[S : @JsRuntime.JsValue] CSSStyleDeclaration::cast(
+  value : S,
+) -> CSSStyleDeclaration? {
   let raw = value.as_any()
   if css_cssstyledeclaration_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -2283,7 +2948,9 @@ pub fn[S : @JsRuntime.JsValue] CSSStyleDeclaration::cast(value : S) -> CSSStyleD
 }
 
 ///|
-extern "js" fn css_cssstyledeclaration_get_css_text(cssstyledeclaration_self : CSSStyleDeclaration) -> String =
+extern "js" fn css_cssstyledeclaration_get_css_text(
+  cssstyledeclaration_self : CSSStyleDeclaration,
+) -> String =
   #| (cssstyledeclaration_self) => cssstyledeclaration_self.cssText
 
 ///|
@@ -2294,88 +2961,155 @@ pub fn CSSStyleDeclaration::css_text(self : CSSStyleDeclaration) -> String {
 }
 
 ///|
-extern "js" fn css_cssstyledeclaration_set_css_text(cssstyledeclaration_self : CSSStyleDeclaration, value : String) -> Unit =
+extern "js" fn css_cssstyledeclaration_set_css_text(
+  cssstyledeclaration_self : CSSStyleDeclaration,
+  value : String,
+) -> Unit =
   #| (cssstyledeclaration_self, value) => { cssstyledeclaration_self.cssText = value; }
 
 ///|
 /// Sets `CSSStyleDeclaration.prototype.cssText`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration/cssText
-pub fn CSSStyleDeclaration::set_css_text(self : CSSStyleDeclaration, value : String) -> Unit {
+pub fn CSSStyleDeclaration::set_css_text(
+  self : CSSStyleDeclaration,
+  value : String,
+) -> Unit {
   css_cssstyledeclaration_set_css_text(self, value)
 }
 
 ///|
-extern "js" fn css_cssstyledeclaration_get_length(cssstyledeclaration_self : CSSStyleDeclaration) -> @JsRuntime.Any =
+extern "js" fn css_cssstyledeclaration_get_length(
+  cssstyledeclaration_self : CSSStyleDeclaration,
+) -> @JsRuntime.Any =
   #| (cssstyledeclaration_self) => ((cssstyledeclaration_self.length) | 0)
 
 ///|
 /// Reads `CSSStyleDeclaration.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration/length
-pub fn CSSStyleDeclaration::length(self : CSSStyleDeclaration) -> Int {
+pub fn CSSStyleDeclaration::length(self : CSSStyleDeclaration) -> Int32 {
   @JsRuntime.to_int32(css_cssstyledeclaration_get_length(self))
 }
 
 ///|
-extern "js" fn css_cssstyledeclaration_idx_item(cssstyledeclaration_self : CSSStyleDeclaration, index : Int) -> String =
+extern "js" fn css_cssstyledeclaration_idx_item(
+  cssstyledeclaration_self : CSSStyleDeclaration,
+  index : Int32,
+) -> String =
   #| (cssstyledeclaration_self, index) => cssstyledeclaration_self.item(index)
 
 ///|
 /// Calls `CSSStyleDeclaration.prototype.item()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration/item
 #alias("_[_]")
-pub fn CSSStyleDeclaration::item(self : CSSStyleDeclaration, index : Int) -> String {
+pub fn CSSStyleDeclaration::item(
+  self : CSSStyleDeclaration,
+  index : Int32,
+) -> String {
   css_cssstyledeclaration_idx_item(self, index)
 }
 
 ///|
-extern "js" fn css_cssstyledeclaration_get_property_value(cssstyledeclaration_self : CSSStyleDeclaration, property : String) -> String =
+extern "js" fn css_cssstyledeclaration_get_property_value(
+  cssstyledeclaration_self : CSSStyleDeclaration,
+  property : String,
+) -> String =
   #| (cssstyledeclaration_self, property) => cssstyledeclaration_self.getPropertyValue(property)
 
 ///|
 /// Calls `CSSStyleDeclaration.prototype.getPropertyValue()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration/getPropertyValue
-pub fn CSSStyleDeclaration::get_property_value(self : CSSStyleDeclaration, property : String) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(css_cssstyledeclaration_get_property_value(self, property)) }))
+pub fn CSSStyleDeclaration::get_property_value(
+  self : CSSStyleDeclaration,
+  property : String,
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        css_cssstyledeclaration_get_property_value(self, property),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_cssstyledeclaration_get_property_priority(cssstyledeclaration_self : CSSStyleDeclaration, property : String) -> String =
+extern "js" fn css_cssstyledeclaration_get_property_priority(
+  cssstyledeclaration_self : CSSStyleDeclaration,
+  property : String,
+) -> String =
   #| (cssstyledeclaration_self, property) => cssstyledeclaration_self.getPropertyPriority(property)
 
 ///|
 /// Calls `CSSStyleDeclaration.prototype.getPropertyPriority()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration/getPropertyPriority
-pub fn CSSStyleDeclaration::get_property_priority(self : CSSStyleDeclaration, property : String) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(css_cssstyledeclaration_get_property_priority(self, property)) }))
+pub fn CSSStyleDeclaration::get_property_priority(
+  self : CSSStyleDeclaration,
+  property : String,
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        css_cssstyledeclaration_get_property_priority(self, property),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_cssstyledeclaration_set_property(cssstyledeclaration_self : CSSStyleDeclaration, property : String, value : String, priority : @JsRuntime.Any) -> Unit =
+extern "js" fn css_cssstyledeclaration_set_property(
+  cssstyledeclaration_self : CSSStyleDeclaration,
+  property : String,
+  value : String,
+  priority : @JsRuntime.Any,
+) -> Unit =
   #| (cssstyledeclaration_self, property, value, priority) => cssstyledeclaration_self.setProperty(property, value, priority)
 
 ///|
 /// Calls `CSSStyleDeclaration.prototype.setProperty()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration/setProperty
-pub fn CSSStyleDeclaration::set_property(self : CSSStyleDeclaration, property : String, value : String, priority? : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    css_cssstyledeclaration_set_property(self, property, value, @JsRuntime.from_option_undef(priority))
-    @JsRuntime.undefined()
-  }))
+pub fn CSSStyleDeclaration::set_property(
+  self : CSSStyleDeclaration,
+  property : String,
+  value : String,
+  priority? : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      css_cssstyledeclaration_set_property(
+        self,
+        property,
+        value,
+        @JsRuntime.from_option_undef(priority),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_cssstyledeclaration_remove_property(cssstyledeclaration_self : CSSStyleDeclaration, property : String) -> String =
+extern "js" fn css_cssstyledeclaration_remove_property(
+  cssstyledeclaration_self : CSSStyleDeclaration,
+  property : String,
+) -> String =
   #| (cssstyledeclaration_self, property) => cssstyledeclaration_self.removeProperty(property)
 
 ///|
 /// Calls `CSSStyleDeclaration.prototype.removeProperty()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration/removeProperty
-pub fn CSSStyleDeclaration::remove_property(self : CSSStyleDeclaration, property : String) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(css_cssstyledeclaration_remove_property(self, property)) }))
+pub fn CSSStyleDeclaration::remove_property(
+  self : CSSStyleDeclaration,
+  property : String,
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(css_cssstyledeclaration_remove_property(self, property))
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_cssstyledeclaration_get_parent_rule(cssstyledeclaration_self : CSSStyleDeclaration) -> @JsRuntime.Any =
+extern "js" fn css_cssstyledeclaration_get_parent_rule(
+  cssstyledeclaration_self : CSSStyleDeclaration,
+) -> @JsRuntime.Any =
   #| (cssstyledeclaration_self) => cssstyledeclaration_self.parentRule
 
 ///|
@@ -2394,19 +3128,25 @@ pub type MediaQueryListEvent
 ///|
 /// View this `MediaQueryListEvent` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryListEvent
-pub fn MediaQueryListEvent::as_any(self : MediaQueryListEvent) -> @JsRuntime.Any = "%identity"
+pub fn MediaQueryListEvent::as_any(
+  self : MediaQueryListEvent,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `MediaQueryListEvent` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryListEvent
-pub impl @JsRuntime.JsValue for MediaQueryListEvent with as_any(self : MediaQueryListEvent) {
+pub impl @JsRuntime.JsValue for MediaQueryListEvent with fn as_any(
+  self : MediaQueryListEvent,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `Event` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryListEvent
-pub fn MediaQueryListEvent::as_event(self : MediaQueryListEvent) -> @Event.Event = "%identity"
+pub fn MediaQueryListEvent::as_event(
+  self : MediaQueryListEvent,
+) -> @Event.Event = "%identity"
 
 ///|
 extern "js" fn css_mediaquerylistevent_cast(v : @JsRuntime.Any) -> Bool =
@@ -2415,7 +3155,9 @@ extern "js" fn css_mediaquerylistevent_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof MediaQueryListEvent` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryListEvent
-pub fn[S : @JsRuntime.JsValue] MediaQueryListEvent::cast(value : S) -> MediaQueryListEvent? {
+pub fn[S : @JsRuntime.JsValue] MediaQueryListEvent::cast(
+  value : S,
+) -> MediaQueryListEvent? {
   let raw = value.as_any()
   if css_mediaquerylistevent_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -2425,7 +3167,14 @@ pub fn[S : @JsRuntime.JsValue] MediaQueryListEvent::cast(value : S) -> MediaQuer
 }
 
 ///|
-extern "js" fn css_mediaquerylistevent_new(type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, composed : @JsRuntime.Any, media : @JsRuntime.Any, matches : @JsRuntime.Any) -> MediaQueryListEvent =
+extern "js" fn css_mediaquerylistevent_new(
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  composed : @JsRuntime.Any,
+  media : @JsRuntime.Any,
+  matches : @JsRuntime.Any,
+) -> MediaQueryListEvent =
   #| (type_, bubbles, cancelable, composed, media, matches) => {
   #|   let _i;
   #|   if (bubbles !== undefined) (_i || (_i = {})).bubbles = bubbles;
@@ -2440,13 +3189,35 @@ extern "js" fn css_mediaquerylistevent_new(type_ : String, bubbles : @JsRuntime.
 /// Creates a `MediaQueryListEvent` (`new MediaQueryListEvent(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryListEvent/MediaQueryListEvent
-pub fn MediaQueryListEvent::new(type_ : String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, media? : String, matches? : Bool) -> MediaQueryListEvent raise @JsRuntime.JsError {
+pub fn MediaQueryListEvent::new(
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  composed? : Bool,
+  media? : String,
+  matches? : Bool,
+) -> MediaQueryListEvent raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(css_mediaquerylistevent_new(type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(composed), @JsRuntime.from_option_undef(media), @JsRuntime.from_option_undef(matches))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        css_mediaquerylistevent_new(
+          type_,
+          @JsRuntime.from_option_undef(bubbles),
+          @JsRuntime.from_option_undef(cancelable),
+          @JsRuntime.from_option_undef(composed),
+          @JsRuntime.from_option_undef(media),
+          @JsRuntime.from_option_undef(matches),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_mediaquerylistevent_get_media(mediaquerylistevent_self : MediaQueryListEvent) -> String =
+extern "js" fn css_mediaquerylistevent_get_media(
+  mediaquerylistevent_self : MediaQueryListEvent,
+) -> String =
   #| (mediaquerylistevent_self) => mediaquerylistevent_self.media
 
 ///|
@@ -2457,7 +3228,9 @@ pub fn MediaQueryListEvent::media(self : MediaQueryListEvent) -> String {
 }
 
 ///|
-extern "js" fn css_mediaquerylistevent_get_matches(mediaquerylistevent_self : MediaQueryListEvent) -> Bool =
+extern "js" fn css_mediaquerylistevent_get_matches(
+  mediaquerylistevent_self : MediaQueryListEvent,
+) -> Bool =
   #| (mediaquerylistevent_self) => mediaquerylistevent_self.matches
 
 ///|
@@ -2468,7 +3241,9 @@ pub fn MediaQueryListEvent::matches(self : MediaQueryListEvent) -> Bool {
 }
 
 ///|
-extern "js" fn css_mediaquerylistevent_get_type_(mediaquerylistevent_self : MediaQueryListEvent) -> String =
+extern "js" fn css_mediaquerylistevent_get_type_(
+  mediaquerylistevent_self : MediaQueryListEvent,
+) -> String =
   #| (mediaquerylistevent_self) => mediaquerylistevent_self.type
 
 ///|
@@ -2479,76 +3254,108 @@ pub fn MediaQueryListEvent::type_(self : MediaQueryListEvent) -> String {
 }
 
 ///|
-extern "js" fn css_mediaquerylistevent_get_target(mediaquerylistevent_self : MediaQueryListEvent) -> @JsRuntime.Any =
+extern "js" fn css_mediaquerylistevent_get_target(
+  mediaquerylistevent_self : MediaQueryListEvent,
+) -> @JsRuntime.Any =
   #| (mediaquerylistevent_self) => mediaquerylistevent_self.target
 
 ///|
 /// Reads `MediaQueryListEvent.prototype.target`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryListEvent/target
-pub fn MediaQueryListEvent::target(self : MediaQueryListEvent) -> @Event.EventTarget? {
+pub fn MediaQueryListEvent::target(
+  self : MediaQueryListEvent,
+) -> @Event.EventTarget? {
   @JsRuntime.identity_option(css_mediaquerylistevent_get_target(self))
 }
 
 ///|
-extern "js" fn css_mediaquerylistevent_get_src_element(mediaquerylistevent_self : MediaQueryListEvent) -> @JsRuntime.Any =
+extern "js" fn css_mediaquerylistevent_get_src_element(
+  mediaquerylistevent_self : MediaQueryListEvent,
+) -> @JsRuntime.Any =
   #| (mediaquerylistevent_self) => mediaquerylistevent_self.srcElement
 
 ///|
 /// Reads `MediaQueryListEvent.prototype.srcElement`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryListEvent/srcElement
-pub fn MediaQueryListEvent::src_element(self : MediaQueryListEvent) -> @Event.EventTarget? {
+pub fn MediaQueryListEvent::src_element(
+  self : MediaQueryListEvent,
+) -> @Event.EventTarget? {
   @JsRuntime.identity_option(css_mediaquerylistevent_get_src_element(self))
 }
 
 ///|
-extern "js" fn css_mediaquerylistevent_get_current_target(mediaquerylistevent_self : MediaQueryListEvent) -> @JsRuntime.Any =
+extern "js" fn css_mediaquerylistevent_get_current_target(
+  mediaquerylistevent_self : MediaQueryListEvent,
+) -> @JsRuntime.Any =
   #| (mediaquerylistevent_self) => mediaquerylistevent_self.currentTarget
 
 ///|
 /// Reads `MediaQueryListEvent.prototype.currentTarget`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryListEvent/currentTarget
-pub fn MediaQueryListEvent::current_target(self : MediaQueryListEvent) -> @Event.EventTarget? {
+pub fn MediaQueryListEvent::current_target(
+  self : MediaQueryListEvent,
+) -> @Event.EventTarget? {
   @JsRuntime.identity_option(css_mediaquerylistevent_get_current_target(self))
 }
 
 ///|
-extern "js" fn css_mediaquerylistevent_composed_path(mediaquerylistevent_self : MediaQueryListEvent) -> FixedArray[@Event.EventTarget] =
+extern "js" fn css_mediaquerylistevent_composed_path(
+  mediaquerylistevent_self : MediaQueryListEvent,
+) -> FixedArray[@Event.EventTarget] =
   #| (mediaquerylistevent_self) => mediaquerylistevent_self.composedPath()
 
 ///|
 /// Calls `MediaQueryListEvent.prototype.composedPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryListEvent/composedPath
-pub fn MediaQueryListEvent::composed_path(self : MediaQueryListEvent) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(css_mediaquerylistevent_composed_path(self)) })))
+pub fn MediaQueryListEvent::composed_path(
+  self : MediaQueryListEvent,
+) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(css_mediaquerylistevent_composed_path(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn css_mediaquerylistevent_get_event_phase(mediaquerylistevent_self : MediaQueryListEvent) -> @JsRuntime.Any =
+extern "js" fn css_mediaquerylistevent_get_event_phase(
+  mediaquerylistevent_self : MediaQueryListEvent,
+) -> @JsRuntime.Any =
   #| (mediaquerylistevent_self) => ((mediaquerylistevent_self.eventPhase) | 0)
 
 ///|
 /// Reads `MediaQueryListEvent.prototype.eventPhase`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryListEvent/eventPhase
-pub fn MediaQueryListEvent::event_phase(self : MediaQueryListEvent) -> Int {
+pub fn MediaQueryListEvent::event_phase(self : MediaQueryListEvent) -> Int32 {
   @JsRuntime.to_int32(css_mediaquerylistevent_get_event_phase(self))
 }
 
 ///|
-extern "js" fn css_mediaquerylistevent_stop_propagation(mediaquerylistevent_self : MediaQueryListEvent) -> Unit =
+extern "js" fn css_mediaquerylistevent_stop_propagation(
+  mediaquerylistevent_self : MediaQueryListEvent,
+) -> Unit =
   #| (mediaquerylistevent_self) => mediaquerylistevent_self.stopPropagation()
 
 ///|
 /// Calls `MediaQueryListEvent.prototype.stopPropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryListEvent/stopPropagation
-pub fn MediaQueryListEvent::stop_propagation(self : MediaQueryListEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    css_mediaquerylistevent_stop_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaQueryListEvent::stop_propagation(
+  self : MediaQueryListEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      css_mediaquerylistevent_stop_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_mediaquerylistevent_get_cancel_bubble(mediaquerylistevent_self : MediaQueryListEvent) -> Bool =
+extern "js" fn css_mediaquerylistevent_get_cancel_bubble(
+  mediaquerylistevent_self : MediaQueryListEvent,
+) -> Bool =
   #| (mediaquerylistevent_self) => mediaquerylistevent_self.cancelBubble
 
 ///|
@@ -2559,32 +3366,46 @@ pub fn MediaQueryListEvent::cancel_bubble(self : MediaQueryListEvent) -> Bool {
 }
 
 ///|
-extern "js" fn css_mediaquerylistevent_set_cancel_bubble(mediaquerylistevent_self : MediaQueryListEvent, value : Bool) -> Unit =
+extern "js" fn css_mediaquerylistevent_set_cancel_bubble(
+  mediaquerylistevent_self : MediaQueryListEvent,
+  value : Bool,
+) -> Unit =
   #| (mediaquerylistevent_self, value) => { mediaquerylistevent_self.cancelBubble = value; }
 
 ///|
 /// Sets `MediaQueryListEvent.prototype.cancelBubble`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryListEvent/cancelBubble
-pub fn MediaQueryListEvent::set_cancel_bubble(self : MediaQueryListEvent, value : Bool) -> Unit {
+pub fn MediaQueryListEvent::set_cancel_bubble(
+  self : MediaQueryListEvent,
+  value : Bool,
+) -> Unit {
   css_mediaquerylistevent_set_cancel_bubble(self, value)
 }
 
 ///|
-extern "js" fn css_mediaquerylistevent_stop_immediate_propagation(mediaquerylistevent_self : MediaQueryListEvent) -> Unit =
+extern "js" fn css_mediaquerylistevent_stop_immediate_propagation(
+  mediaquerylistevent_self : MediaQueryListEvent,
+) -> Unit =
   #| (mediaquerylistevent_self) => mediaquerylistevent_self.stopImmediatePropagation()
 
 ///|
 /// Calls `MediaQueryListEvent.prototype.stopImmediatePropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryListEvent/stopImmediatePropagation
-pub fn MediaQueryListEvent::stop_immediate_propagation(self : MediaQueryListEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    css_mediaquerylistevent_stop_immediate_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaQueryListEvent::stop_immediate_propagation(
+  self : MediaQueryListEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      css_mediaquerylistevent_stop_immediate_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_mediaquerylistevent_get_bubbles(mediaquerylistevent_self : MediaQueryListEvent) -> Bool =
+extern "js" fn css_mediaquerylistevent_get_bubbles(
+  mediaquerylistevent_self : MediaQueryListEvent,
+) -> Bool =
   #| (mediaquerylistevent_self) => mediaquerylistevent_self.bubbles
 
 ///|
@@ -2595,7 +3416,9 @@ pub fn MediaQueryListEvent::bubbles(self : MediaQueryListEvent) -> Bool {
 }
 
 ///|
-extern "js" fn css_mediaquerylistevent_get_cancelable(mediaquerylistevent_self : MediaQueryListEvent) -> Bool =
+extern "js" fn css_mediaquerylistevent_get_cancelable(
+  mediaquerylistevent_self : MediaQueryListEvent,
+) -> Bool =
   #| (mediaquerylistevent_self) => mediaquerylistevent_self.cancelable
 
 ///|
@@ -2606,7 +3429,9 @@ pub fn MediaQueryListEvent::cancelable(self : MediaQueryListEvent) -> Bool {
 }
 
 ///|
-extern "js" fn css_mediaquerylistevent_get_return_value(mediaquerylistevent_self : MediaQueryListEvent) -> Bool =
+extern "js" fn css_mediaquerylistevent_get_return_value(
+  mediaquerylistevent_self : MediaQueryListEvent,
+) -> Bool =
   #| (mediaquerylistevent_self) => mediaquerylistevent_self.returnValue
 
 ///|
@@ -2617,43 +3442,61 @@ pub fn MediaQueryListEvent::return_value(self : MediaQueryListEvent) -> Bool {
 }
 
 ///|
-extern "js" fn css_mediaquerylistevent_set_return_value(mediaquerylistevent_self : MediaQueryListEvent, value : Bool) -> Unit =
+extern "js" fn css_mediaquerylistevent_set_return_value(
+  mediaquerylistevent_self : MediaQueryListEvent,
+  value : Bool,
+) -> Unit =
   #| (mediaquerylistevent_self, value) => { mediaquerylistevent_self.returnValue = value; }
 
 ///|
 /// Sets `MediaQueryListEvent.prototype.returnValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryListEvent/returnValue
-pub fn MediaQueryListEvent::set_return_value(self : MediaQueryListEvent, value : Bool) -> Unit {
+pub fn MediaQueryListEvent::set_return_value(
+  self : MediaQueryListEvent,
+  value : Bool,
+) -> Unit {
   css_mediaquerylistevent_set_return_value(self, value)
 }
 
 ///|
-extern "js" fn css_mediaquerylistevent_prevent_default(mediaquerylistevent_self : MediaQueryListEvent) -> Unit =
+extern "js" fn css_mediaquerylistevent_prevent_default(
+  mediaquerylistevent_self : MediaQueryListEvent,
+) -> Unit =
   #| (mediaquerylistevent_self) => mediaquerylistevent_self.preventDefault()
 
 ///|
 /// Calls `MediaQueryListEvent.prototype.preventDefault()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryListEvent/preventDefault
-pub fn MediaQueryListEvent::prevent_default(self : MediaQueryListEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    css_mediaquerylistevent_prevent_default(self)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaQueryListEvent::prevent_default(
+  self : MediaQueryListEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      css_mediaquerylistevent_prevent_default(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_mediaquerylistevent_get_default_prevented(mediaquerylistevent_self : MediaQueryListEvent) -> Bool =
+extern "js" fn css_mediaquerylistevent_get_default_prevented(
+  mediaquerylistevent_self : MediaQueryListEvent,
+) -> Bool =
   #| (mediaquerylistevent_self) => mediaquerylistevent_self.defaultPrevented
 
 ///|
 /// Reads `MediaQueryListEvent.prototype.defaultPrevented`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryListEvent/defaultPrevented
-pub fn MediaQueryListEvent::default_prevented(self : MediaQueryListEvent) -> Bool {
+pub fn MediaQueryListEvent::default_prevented(
+  self : MediaQueryListEvent,
+) -> Bool {
   css_mediaquerylistevent_get_default_prevented(self)
 }
 
 ///|
-extern "js" fn css_mediaquerylistevent_get_composed(mediaquerylistevent_self : MediaQueryListEvent) -> Bool =
+extern "js" fn css_mediaquerylistevent_get_composed(
+  mediaquerylistevent_self : MediaQueryListEvent,
+) -> Bool =
   #| (mediaquerylistevent_self) => mediaquerylistevent_self.composed
 
 ///|
@@ -2664,7 +3507,9 @@ pub fn MediaQueryListEvent::composed(self : MediaQueryListEvent) -> Bool {
 }
 
 ///|
-extern "js" fn css_mediaquerylistevent_get_is_trusted(mediaquerylistevent_self : MediaQueryListEvent) -> Bool =
+extern "js" fn css_mediaquerylistevent_get_is_trusted(
+  mediaquerylistevent_self : MediaQueryListEvent,
+) -> Bool =
   #| (mediaquerylistevent_self) => mediaquerylistevent_self.isTrusted
 
 ///|
@@ -2675,7 +3520,9 @@ pub fn MediaQueryListEvent::is_trusted(self : MediaQueryListEvent) -> Bool {
 }
 
 ///|
-extern "js" fn css_mediaquerylistevent_get_time_stamp(mediaquerylistevent_self : MediaQueryListEvent) -> Double =
+extern "js" fn css_mediaquerylistevent_get_time_stamp(
+  mediaquerylistevent_self : MediaQueryListEvent,
+) -> Double =
   #| (mediaquerylistevent_self) => mediaquerylistevent_self.timeStamp
 
 ///|
@@ -2686,17 +3533,34 @@ pub fn MediaQueryListEvent::time_stamp(self : MediaQueryListEvent) -> Double {
 }
 
 ///|
-extern "js" fn css_mediaquerylistevent_init_event(mediaquerylistevent_self : MediaQueryListEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any) -> Unit =
+extern "js" fn css_mediaquerylistevent_init_event(
+  mediaquerylistevent_self : MediaQueryListEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+) -> Unit =
   #| (mediaquerylistevent_self, type_, bubbles, cancelable) => mediaquerylistevent_self.initEvent(type_, bubbles, cancelable)
 
 ///|
 /// Calls `MediaQueryListEvent.prototype.initEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryListEvent/initEvent
-pub fn MediaQueryListEvent::init_event(self : MediaQueryListEvent, type_ : String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    css_mediaquerylistevent_init_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable))
-    @JsRuntime.undefined()
-  }))
+pub fn MediaQueryListEvent::init_event(
+  self : MediaQueryListEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      css_mediaquerylistevent_init_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -2708,19 +3572,25 @@ pub type FontFaceSetLoadEvent
 ///|
 /// View this `FontFaceSetLoadEvent` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSetLoadEvent
-pub fn FontFaceSetLoadEvent::as_any(self : FontFaceSetLoadEvent) -> @JsRuntime.Any = "%identity"
+pub fn FontFaceSetLoadEvent::as_any(
+  self : FontFaceSetLoadEvent,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `FontFaceSetLoadEvent` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSetLoadEvent
-pub impl @JsRuntime.JsValue for FontFaceSetLoadEvent with as_any(self : FontFaceSetLoadEvent) {
+pub impl @JsRuntime.JsValue for FontFaceSetLoadEvent with fn as_any(
+  self : FontFaceSetLoadEvent,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `Event` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSetLoadEvent
-pub fn FontFaceSetLoadEvent::as_event(self : FontFaceSetLoadEvent) -> @Event.Event = "%identity"
+pub fn FontFaceSetLoadEvent::as_event(
+  self : FontFaceSetLoadEvent,
+) -> @Event.Event = "%identity"
 
 ///|
 extern "js" fn css_fontfacesetloadevent_cast(v : @JsRuntime.Any) -> Bool =
@@ -2729,7 +3599,9 @@ extern "js" fn css_fontfacesetloadevent_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof FontFaceSetLoadEvent` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSetLoadEvent
-pub fn[S : @JsRuntime.JsValue] FontFaceSetLoadEvent::cast(value : S) -> FontFaceSetLoadEvent? {
+pub fn[S : @JsRuntime.JsValue] FontFaceSetLoadEvent::cast(
+  value : S,
+) -> FontFaceSetLoadEvent? {
   let raw = value.as_any()
   if css_fontfacesetloadevent_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -2739,7 +3611,13 @@ pub fn[S : @JsRuntime.JsValue] FontFaceSetLoadEvent::cast(value : S) -> FontFace
 }
 
 ///|
-extern "js" fn css_fontfacesetloadevent_new(type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, composed : @JsRuntime.Any, fontfaces : @JsRuntime.Any) -> FontFaceSetLoadEvent =
+extern "js" fn css_fontfacesetloadevent_new(
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  composed : @JsRuntime.Any,
+  fontfaces : @JsRuntime.Any,
+) -> FontFaceSetLoadEvent =
   #| (type_, bubbles, cancelable, composed, fontfaces) => {
   #|   let _i;
   #|   if (bubbles !== undefined) (_i || (_i = {})).bubbles = bubbles;
@@ -2753,24 +3631,53 @@ extern "js" fn css_fontfacesetloadevent_new(type_ : String, bubbles : @JsRuntime
 /// Creates a `FontFaceSetLoadEvent` (`new FontFaceSetLoadEvent(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSetLoadEvent/FontFaceSetLoadEvent
-pub fn FontFaceSetLoadEvent::new(type_ : String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, fontfaces? : ArrayView[FontFace]) -> FontFaceSetLoadEvent raise @JsRuntime.JsError {
+pub fn FontFaceSetLoadEvent::new(
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  composed? : Bool,
+  fontfaces? : ArrayView[FontFace],
+) -> FontFaceSetLoadEvent raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(css_fontfacesetloadevent_new(type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(composed), @JsRuntime.from_option_undef((match fontfaces { None => None; Some(a) => Some(FixedArray::from_array(a)) })))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        css_fontfacesetloadevent_new(
+          type_,
+          @JsRuntime.from_option_undef(bubbles),
+          @JsRuntime.from_option_undef(cancelable),
+          @JsRuntime.from_option_undef(composed),
+          @JsRuntime.from_option_undef(
+            match fontfaces {
+              None => None
+              Some(a) => Some(FixedArray::from_array(a))
+            },
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_fontfacesetloadevent_get_fontfaces(fontfacesetloadevent_self : FontFaceSetLoadEvent) -> FixedArray[FontFace] =
+extern "js" fn css_fontfacesetloadevent_get_fontfaces(
+  fontfacesetloadevent_self : FontFaceSetLoadEvent,
+) -> FixedArray[FontFace] =
   #| (fontfacesetloadevent_self) => fontfacesetloadevent_self.fontfaces
 
 ///|
 /// Reads `FontFaceSetLoadEvent.prototype.fontfaces`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSetLoadEvent/fontfaces
-pub fn FontFaceSetLoadEvent::fontfaces(self : FontFaceSetLoadEvent) -> Array[FontFace] {
+pub fn FontFaceSetLoadEvent::fontfaces(
+  self : FontFaceSetLoadEvent,
+) -> Array[FontFace] {
   Array::from_fixed_array(css_fontfacesetloadevent_get_fontfaces(self))
 }
 
 ///|
-extern "js" fn css_fontfacesetloadevent_get_type_(fontfacesetloadevent_self : FontFaceSetLoadEvent) -> String =
+extern "js" fn css_fontfacesetloadevent_get_type_(
+  fontfacesetloadevent_self : FontFaceSetLoadEvent,
+) -> String =
   #| (fontfacesetloadevent_self) => fontfacesetloadevent_self.type
 
 ///|
@@ -2781,76 +3688,108 @@ pub fn FontFaceSetLoadEvent::type_(self : FontFaceSetLoadEvent) -> String {
 }
 
 ///|
-extern "js" fn css_fontfacesetloadevent_get_target(fontfacesetloadevent_self : FontFaceSetLoadEvent) -> @JsRuntime.Any =
+extern "js" fn css_fontfacesetloadevent_get_target(
+  fontfacesetloadevent_self : FontFaceSetLoadEvent,
+) -> @JsRuntime.Any =
   #| (fontfacesetloadevent_self) => fontfacesetloadevent_self.target
 
 ///|
 /// Reads `FontFaceSetLoadEvent.prototype.target`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSetLoadEvent/target
-pub fn FontFaceSetLoadEvent::target(self : FontFaceSetLoadEvent) -> @Event.EventTarget? {
+pub fn FontFaceSetLoadEvent::target(
+  self : FontFaceSetLoadEvent,
+) -> @Event.EventTarget? {
   @JsRuntime.identity_option(css_fontfacesetloadevent_get_target(self))
 }
 
 ///|
-extern "js" fn css_fontfacesetloadevent_get_src_element(fontfacesetloadevent_self : FontFaceSetLoadEvent) -> @JsRuntime.Any =
+extern "js" fn css_fontfacesetloadevent_get_src_element(
+  fontfacesetloadevent_self : FontFaceSetLoadEvent,
+) -> @JsRuntime.Any =
   #| (fontfacesetloadevent_self) => fontfacesetloadevent_self.srcElement
 
 ///|
 /// Reads `FontFaceSetLoadEvent.prototype.srcElement`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSetLoadEvent/srcElement
-pub fn FontFaceSetLoadEvent::src_element(self : FontFaceSetLoadEvent) -> @Event.EventTarget? {
+pub fn FontFaceSetLoadEvent::src_element(
+  self : FontFaceSetLoadEvent,
+) -> @Event.EventTarget? {
   @JsRuntime.identity_option(css_fontfacesetloadevent_get_src_element(self))
 }
 
 ///|
-extern "js" fn css_fontfacesetloadevent_get_current_target(fontfacesetloadevent_self : FontFaceSetLoadEvent) -> @JsRuntime.Any =
+extern "js" fn css_fontfacesetloadevent_get_current_target(
+  fontfacesetloadevent_self : FontFaceSetLoadEvent,
+) -> @JsRuntime.Any =
   #| (fontfacesetloadevent_self) => fontfacesetloadevent_self.currentTarget
 
 ///|
 /// Reads `FontFaceSetLoadEvent.prototype.currentTarget`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSetLoadEvent/currentTarget
-pub fn FontFaceSetLoadEvent::current_target(self : FontFaceSetLoadEvent) -> @Event.EventTarget? {
+pub fn FontFaceSetLoadEvent::current_target(
+  self : FontFaceSetLoadEvent,
+) -> @Event.EventTarget? {
   @JsRuntime.identity_option(css_fontfacesetloadevent_get_current_target(self))
 }
 
 ///|
-extern "js" fn css_fontfacesetloadevent_composed_path(fontfacesetloadevent_self : FontFaceSetLoadEvent) -> FixedArray[@Event.EventTarget] =
+extern "js" fn css_fontfacesetloadevent_composed_path(
+  fontfacesetloadevent_self : FontFaceSetLoadEvent,
+) -> FixedArray[@Event.EventTarget] =
   #| (fontfacesetloadevent_self) => fontfacesetloadevent_self.composedPath()
 
 ///|
 /// Calls `FontFaceSetLoadEvent.prototype.composedPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSetLoadEvent/composedPath
-pub fn FontFaceSetLoadEvent::composed_path(self : FontFaceSetLoadEvent) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(css_fontfacesetloadevent_composed_path(self)) })))
+pub fn FontFaceSetLoadEvent::composed_path(
+  self : FontFaceSetLoadEvent,
+) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(css_fontfacesetloadevent_composed_path(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn css_fontfacesetloadevent_get_event_phase(fontfacesetloadevent_self : FontFaceSetLoadEvent) -> @JsRuntime.Any =
+extern "js" fn css_fontfacesetloadevent_get_event_phase(
+  fontfacesetloadevent_self : FontFaceSetLoadEvent,
+) -> @JsRuntime.Any =
   #| (fontfacesetloadevent_self) => ((fontfacesetloadevent_self.eventPhase) | 0)
 
 ///|
 /// Reads `FontFaceSetLoadEvent.prototype.eventPhase`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSetLoadEvent/eventPhase
-pub fn FontFaceSetLoadEvent::event_phase(self : FontFaceSetLoadEvent) -> Int {
+pub fn FontFaceSetLoadEvent::event_phase(self : FontFaceSetLoadEvent) -> Int32 {
   @JsRuntime.to_int32(css_fontfacesetloadevent_get_event_phase(self))
 }
 
 ///|
-extern "js" fn css_fontfacesetloadevent_stop_propagation(fontfacesetloadevent_self : FontFaceSetLoadEvent) -> Unit =
+extern "js" fn css_fontfacesetloadevent_stop_propagation(
+  fontfacesetloadevent_self : FontFaceSetLoadEvent,
+) -> Unit =
   #| (fontfacesetloadevent_self) => fontfacesetloadevent_self.stopPropagation()
 
 ///|
 /// Calls `FontFaceSetLoadEvent.prototype.stopPropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSetLoadEvent/stopPropagation
-pub fn FontFaceSetLoadEvent::stop_propagation(self : FontFaceSetLoadEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    css_fontfacesetloadevent_stop_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn FontFaceSetLoadEvent::stop_propagation(
+  self : FontFaceSetLoadEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      css_fontfacesetloadevent_stop_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_fontfacesetloadevent_get_cancel_bubble(fontfacesetloadevent_self : FontFaceSetLoadEvent) -> Bool =
+extern "js" fn css_fontfacesetloadevent_get_cancel_bubble(
+  fontfacesetloadevent_self : FontFaceSetLoadEvent,
+) -> Bool =
   #| (fontfacesetloadevent_self) => fontfacesetloadevent_self.cancelBubble
 
 ///|
@@ -2861,32 +3800,46 @@ pub fn FontFaceSetLoadEvent::cancel_bubble(self : FontFaceSetLoadEvent) -> Bool 
 }
 
 ///|
-extern "js" fn css_fontfacesetloadevent_set_cancel_bubble(fontfacesetloadevent_self : FontFaceSetLoadEvent, value : Bool) -> Unit =
+extern "js" fn css_fontfacesetloadevent_set_cancel_bubble(
+  fontfacesetloadevent_self : FontFaceSetLoadEvent,
+  value : Bool,
+) -> Unit =
   #| (fontfacesetloadevent_self, value) => { fontfacesetloadevent_self.cancelBubble = value; }
 
 ///|
 /// Sets `FontFaceSetLoadEvent.prototype.cancelBubble`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSetLoadEvent/cancelBubble
-pub fn FontFaceSetLoadEvent::set_cancel_bubble(self : FontFaceSetLoadEvent, value : Bool) -> Unit {
+pub fn FontFaceSetLoadEvent::set_cancel_bubble(
+  self : FontFaceSetLoadEvent,
+  value : Bool,
+) -> Unit {
   css_fontfacesetloadevent_set_cancel_bubble(self, value)
 }
 
 ///|
-extern "js" fn css_fontfacesetloadevent_stop_immediate_propagation(fontfacesetloadevent_self : FontFaceSetLoadEvent) -> Unit =
+extern "js" fn css_fontfacesetloadevent_stop_immediate_propagation(
+  fontfacesetloadevent_self : FontFaceSetLoadEvent,
+) -> Unit =
   #| (fontfacesetloadevent_self) => fontfacesetloadevent_self.stopImmediatePropagation()
 
 ///|
 /// Calls `FontFaceSetLoadEvent.prototype.stopImmediatePropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSetLoadEvent/stopImmediatePropagation
-pub fn FontFaceSetLoadEvent::stop_immediate_propagation(self : FontFaceSetLoadEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    css_fontfacesetloadevent_stop_immediate_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn FontFaceSetLoadEvent::stop_immediate_propagation(
+  self : FontFaceSetLoadEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      css_fontfacesetloadevent_stop_immediate_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_fontfacesetloadevent_get_bubbles(fontfacesetloadevent_self : FontFaceSetLoadEvent) -> Bool =
+extern "js" fn css_fontfacesetloadevent_get_bubbles(
+  fontfacesetloadevent_self : FontFaceSetLoadEvent,
+) -> Bool =
   #| (fontfacesetloadevent_self) => fontfacesetloadevent_self.bubbles
 
 ///|
@@ -2897,7 +3850,9 @@ pub fn FontFaceSetLoadEvent::bubbles(self : FontFaceSetLoadEvent) -> Bool {
 }
 
 ///|
-extern "js" fn css_fontfacesetloadevent_get_cancelable(fontfacesetloadevent_self : FontFaceSetLoadEvent) -> Bool =
+extern "js" fn css_fontfacesetloadevent_get_cancelable(
+  fontfacesetloadevent_self : FontFaceSetLoadEvent,
+) -> Bool =
   #| (fontfacesetloadevent_self) => fontfacesetloadevent_self.cancelable
 
 ///|
@@ -2908,7 +3863,9 @@ pub fn FontFaceSetLoadEvent::cancelable(self : FontFaceSetLoadEvent) -> Bool {
 }
 
 ///|
-extern "js" fn css_fontfacesetloadevent_get_return_value(fontfacesetloadevent_self : FontFaceSetLoadEvent) -> Bool =
+extern "js" fn css_fontfacesetloadevent_get_return_value(
+  fontfacesetloadevent_self : FontFaceSetLoadEvent,
+) -> Bool =
   #| (fontfacesetloadevent_self) => fontfacesetloadevent_self.returnValue
 
 ///|
@@ -2919,43 +3876,61 @@ pub fn FontFaceSetLoadEvent::return_value(self : FontFaceSetLoadEvent) -> Bool {
 }
 
 ///|
-extern "js" fn css_fontfacesetloadevent_set_return_value(fontfacesetloadevent_self : FontFaceSetLoadEvent, value : Bool) -> Unit =
+extern "js" fn css_fontfacesetloadevent_set_return_value(
+  fontfacesetloadevent_self : FontFaceSetLoadEvent,
+  value : Bool,
+) -> Unit =
   #| (fontfacesetloadevent_self, value) => { fontfacesetloadevent_self.returnValue = value; }
 
 ///|
 /// Sets `FontFaceSetLoadEvent.prototype.returnValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSetLoadEvent/returnValue
-pub fn FontFaceSetLoadEvent::set_return_value(self : FontFaceSetLoadEvent, value : Bool) -> Unit {
+pub fn FontFaceSetLoadEvent::set_return_value(
+  self : FontFaceSetLoadEvent,
+  value : Bool,
+) -> Unit {
   css_fontfacesetloadevent_set_return_value(self, value)
 }
 
 ///|
-extern "js" fn css_fontfacesetloadevent_prevent_default(fontfacesetloadevent_self : FontFaceSetLoadEvent) -> Unit =
+extern "js" fn css_fontfacesetloadevent_prevent_default(
+  fontfacesetloadevent_self : FontFaceSetLoadEvent,
+) -> Unit =
   #| (fontfacesetloadevent_self) => fontfacesetloadevent_self.preventDefault()
 
 ///|
 /// Calls `FontFaceSetLoadEvent.prototype.preventDefault()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSetLoadEvent/preventDefault
-pub fn FontFaceSetLoadEvent::prevent_default(self : FontFaceSetLoadEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    css_fontfacesetloadevent_prevent_default(self)
-    @JsRuntime.undefined()
-  }))
+pub fn FontFaceSetLoadEvent::prevent_default(
+  self : FontFaceSetLoadEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      css_fontfacesetloadevent_prevent_default(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn css_fontfacesetloadevent_get_default_prevented(fontfacesetloadevent_self : FontFaceSetLoadEvent) -> Bool =
+extern "js" fn css_fontfacesetloadevent_get_default_prevented(
+  fontfacesetloadevent_self : FontFaceSetLoadEvent,
+) -> Bool =
   #| (fontfacesetloadevent_self) => fontfacesetloadevent_self.defaultPrevented
 
 ///|
 /// Reads `FontFaceSetLoadEvent.prototype.defaultPrevented`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSetLoadEvent/defaultPrevented
-pub fn FontFaceSetLoadEvent::default_prevented(self : FontFaceSetLoadEvent) -> Bool {
+pub fn FontFaceSetLoadEvent::default_prevented(
+  self : FontFaceSetLoadEvent,
+) -> Bool {
   css_fontfacesetloadevent_get_default_prevented(self)
 }
 
 ///|
-extern "js" fn css_fontfacesetloadevent_get_composed(fontfacesetloadevent_self : FontFaceSetLoadEvent) -> Bool =
+extern "js" fn css_fontfacesetloadevent_get_composed(
+  fontfacesetloadevent_self : FontFaceSetLoadEvent,
+) -> Bool =
   #| (fontfacesetloadevent_self) => fontfacesetloadevent_self.composed
 
 ///|
@@ -2966,7 +3941,9 @@ pub fn FontFaceSetLoadEvent::composed(self : FontFaceSetLoadEvent) -> Bool {
 }
 
 ///|
-extern "js" fn css_fontfacesetloadevent_get_is_trusted(fontfacesetloadevent_self : FontFaceSetLoadEvent) -> Bool =
+extern "js" fn css_fontfacesetloadevent_get_is_trusted(
+  fontfacesetloadevent_self : FontFaceSetLoadEvent,
+) -> Bool =
   #| (fontfacesetloadevent_self) => fontfacesetloadevent_self.isTrusted
 
 ///|
@@ -2977,7 +3954,9 @@ pub fn FontFaceSetLoadEvent::is_trusted(self : FontFaceSetLoadEvent) -> Bool {
 }
 
 ///|
-extern "js" fn css_fontfacesetloadevent_get_time_stamp(fontfacesetloadevent_self : FontFaceSetLoadEvent) -> Double =
+extern "js" fn css_fontfacesetloadevent_get_time_stamp(
+  fontfacesetloadevent_self : FontFaceSetLoadEvent,
+) -> Double =
   #| (fontfacesetloadevent_self) => fontfacesetloadevent_self.timeStamp
 
 ///|
@@ -2988,17 +3967,34 @@ pub fn FontFaceSetLoadEvent::time_stamp(self : FontFaceSetLoadEvent) -> Double {
 }
 
 ///|
-extern "js" fn css_fontfacesetloadevent_init_event(fontfacesetloadevent_self : FontFaceSetLoadEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any) -> Unit =
+extern "js" fn css_fontfacesetloadevent_init_event(
+  fontfacesetloadevent_self : FontFaceSetLoadEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+) -> Unit =
   #| (fontfacesetloadevent_self, type_, bubbles, cancelable) => fontfacesetloadevent_self.initEvent(type_, bubbles, cancelable)
 
 ///|
 /// Calls `FontFaceSetLoadEvent.prototype.initEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSetLoadEvent/initEvent
-pub fn FontFaceSetLoadEvent::init_event(self : FontFaceSetLoadEvent, type_ : String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    css_fontfacesetloadevent_init_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable))
-    @JsRuntime.undefined()
-  }))
+pub fn FontFaceSetLoadEvent::init_event(
+  self : FontFaceSetLoadEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      css_fontfacesetloadevent_init_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -3018,9 +4014,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_probe() {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "Css is not available on this JavaScript host",
+      "NotSupportedError", "Css is not available on this JavaScript host",
     )
   }
 }
-

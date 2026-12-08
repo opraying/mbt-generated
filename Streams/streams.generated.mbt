@@ -24,7 +24,7 @@ pub extend CompressionFormat with @debug.Debug::{to_repr}
 ///|
 /// Format `CompressionFormat` as its WebIDL string.
 /// Docs: https://streams.spec.whatwg.org/
-pub impl Show for CompressionFormat with output(self, logger) {
+pub impl Show for CompressionFormat with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -79,7 +79,7 @@ pub extend ReadableStreamType with @debug.Debug::{to_repr}
 ///|
 /// Format `ReadableStreamType` as its WebIDL string.
 /// Docs: https://streams.spec.whatwg.org/
-pub impl Show for ReadableStreamType with output(self, logger) {
+pub impl Show for ReadableStreamType with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -128,7 +128,7 @@ pub extend ReadableStreamReaderMode with @debug.Debug::{to_repr}
 ///|
 /// Format `ReadableStreamReaderMode` as its WebIDL string.
 /// Docs: https://streams.spec.whatwg.org/
-pub impl Show for ReadableStreamReaderMode with output(self, logger) {
+pub impl Show for ReadableStreamReaderMode with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -140,7 +140,9 @@ pub extend ReadableStreamReaderMode with Show::{output}
 ///|
 /// Convert `ReadableStreamReaderMode` to its JavaScript string value.
 /// Docs: https://streams.spec.whatwg.org/
-pub fn ReadableStreamReaderMode::to_string(self : ReadableStreamReaderMode) -> String {
+pub fn ReadableStreamReaderMode::to_string(
+  self : ReadableStreamReaderMode,
+) -> String {
   match self {
     Byob => "byob"
   }
@@ -149,7 +151,9 @@ pub fn ReadableStreamReaderMode::to_string(self : ReadableStreamReaderMode) -> S
 ///|
 /// Parse `ReadableStreamReaderMode` from its JavaScript string value.
 /// Docs: https://streams.spec.whatwg.org/
-pub fn ReadableStreamReaderMode::from_string(s : String) -> ReadableStreamReaderMode? {
+pub fn ReadableStreamReaderMode::from_string(
+  s : String,
+) -> ReadableStreamReaderMode? {
   match s {
     "byob" => Some(Byob)
     _ => None
@@ -165,17 +169,23 @@ pub type ReadableStreamReadResult
 ///|
 /// View this `ReadableStreamReadResult` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamDefaultReader/read
-pub fn ReadableStreamReadResult::as_any(self : ReadableStreamReadResult) -> @JsRuntime.Any = "%identity"
+pub fn ReadableStreamReadResult::as_any(
+  self : ReadableStreamReadResult,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `ReadableStreamReadResult` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamDefaultReader/read
-pub impl @JsRuntime.JsValue for ReadableStreamReadResult with as_any(self : ReadableStreamReadResult) {
+pub impl @JsRuntime.JsValue for ReadableStreamReadResult with fn as_any(
+  self : ReadableStreamReadResult,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn streams_readablestreamreadresult_get_done(bag : ReadableStreamReadResult) -> Bool =
+extern "js" fn streams_readablestreamreadresult_get_done(
+  bag : ReadableStreamReadResult,
+) -> Bool =
   #| (x) => Boolean(x && x.done)
 
 ///|
@@ -186,13 +196,17 @@ pub fn ReadableStreamReadResult::done(self : ReadableStreamReadResult) -> Bool {
 }
 
 ///|
-extern "js" fn streams_readablestreamreadresult_get_value(bag : ReadableStreamReadResult) -> @JsRuntime.Any =
+extern "js" fn streams_readablestreamreadresult_get_value(
+  bag : ReadableStreamReadResult,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.value)
 
 ///|
 /// Reads `ReadableStreamReadResult.value`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamDefaultReader/read
-pub fn ReadableStreamReadResult::value(self : ReadableStreamReadResult) -> @JsRuntime.Any? {
+pub fn ReadableStreamReadResult::value(
+  self : ReadableStreamReadResult,
+) -> @JsRuntime.Any? {
   @JsRuntime.identity_option(streams_readablestreamreadresult_get_value(self))
 }
 
@@ -210,7 +224,9 @@ pub fn ReadableStream::as_any(self : ReadableStream) -> @JsRuntime.Any = "%ident
 ///|
 /// `ReadableStream` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream
-pub impl @JsRuntime.JsValue for ReadableStream with as_any(self : ReadableStream) {
+pub impl @JsRuntime.JsValue for ReadableStream with fn as_any(
+  self : ReadableStream,
+) {
   self.as_any()
 }
 
@@ -221,7 +237,9 @@ extern "js" fn streams_readablestream_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof ReadableStream` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream
-pub fn[S : @JsRuntime.JsValue] ReadableStream::cast(value : S) -> ReadableStream? {
+pub fn[S : @JsRuntime.JsValue] ReadableStream::cast(
+  value : S,
+) -> ReadableStream? {
   let raw = value.as_any()
   if streams_readablestream_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -231,7 +249,11 @@ pub fn[S : @JsRuntime.JsValue] ReadableStream::cast(value : S) -> ReadableStream
 }
 
 ///|
-extern "js" fn streams_readablestream_new(underlying_source : @JsRuntime.Any, high_water_mark : @JsRuntime.Any, size : @JsRuntime.Any) -> ReadableStream =
+extern "js" fn streams_readablestream_new(
+  underlying_source : @JsRuntime.Any,
+  high_water_mark : @JsRuntime.Any,
+  size : @JsRuntime.Any,
+) -> ReadableStream =
   #| (underlying_source, high_water_mark, size) => {
   #|   let _i;
   #|   if (high_water_mark !== undefined) (_i || (_i = {})).highWaterMark = high_water_mark;
@@ -242,23 +264,47 @@ extern "js" fn streams_readablestream_new(underlying_source : @JsRuntime.Any, hi
 ///|
 /// Creates a `ReadableStream` (`new ReadableStream(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream/ReadableStream
-pub fn ReadableStream::new(underlying_source? : @JsRuntime.Any, high_water_mark? : Double, size? : @JsRuntime.Any) -> ReadableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(streams_readablestream_new(@JsRuntime.from_option_undef(underlying_source), @JsRuntime.from_option_undef(high_water_mark), @JsRuntime.from_option_undef(size))) }))
+pub fn ReadableStream::new(
+  underlying_source? : @JsRuntime.Any,
+  high_water_mark? : Double,
+  size? : @JsRuntime.Any,
+) -> ReadableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        streams_readablestream_new(
+          @JsRuntime.from_option_undef(underlying_source),
+          @JsRuntime.from_option_undef(high_water_mark),
+          @JsRuntime.from_option_undef(size),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn streams_readablestream_from(async_iterable : @JsRuntime.Any) -> ReadableStream =
+extern "js" fn streams_readablestream_from(
+  async_iterable : @JsRuntime.Any,
+) -> ReadableStream =
   #| (async_iterable) => ReadableStream.from(async_iterable)
 
 ///|
 /// Calls `ReadableStream.from()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream/from_static
-pub fn ReadableStream::from(async_iterable : @JsRuntime.Any) -> ReadableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(streams_readablestream_from(async_iterable)) }))
+pub fn ReadableStream::from(
+  async_iterable : @JsRuntime.Any,
+) -> ReadableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(streams_readablestream_from(async_iterable))
+    }),
+  )
 }
 
 ///|
-extern "js" fn streams_readablestream_get_locked(readablestream_self : ReadableStream) -> Bool =
+extern "js" fn streams_readablestream_get_locked(
+  readablestream_self : ReadableStream,
+) -> Bool =
   #| (readablestream_self) => readablestream_self.locked
 
 ///|
@@ -269,18 +315,29 @@ pub fn ReadableStream::locked(self : ReadableStream) -> Bool {
 }
 
 ///|
-extern "js" fn streams_readablestream_cancel(readablestream_self : ReadableStream, reason : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn streams_readablestream_cancel(
+  readablestream_self : ReadableStream,
+  reason : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (readablestream_self, reason) => readablestream_self.cancel(reason)
 
 ///|
 /// Calls `ReadableStream.prototype.cancel()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream/cancel
-pub async fn ReadableStream::cancel(self : ReadableStream, reason? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { streams_readablestream_cancel(self, @JsRuntime.from_option_undef(reason)) }).wait()
+pub async fn ReadableStream::cancel(
+  self : ReadableStream,
+  reason? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    streams_readablestream_cancel(self, @JsRuntime.from_option_undef(reason))
+  }).wait()
 }
 
 ///|
-extern "js" fn streams_readablestream_get_reader(readablestream_self : ReadableStream, mode : @JsRuntime.Any) -> ReadableStreamDefaultReader =
+extern "js" fn streams_readablestream_get_reader(
+  readablestream_self : ReadableStream,
+  mode : @JsRuntime.Any,
+) -> ReadableStreamDefaultReader =
   #| (readablestream_self, mode) => {
   #|   let _i;
   #|   if (mode !== undefined) (_i || (_i = {})).mode = mode;
@@ -290,12 +347,32 @@ extern "js" fn streams_readablestream_get_reader(readablestream_self : ReadableS
 ///|
 /// Calls `ReadableStream.prototype.getReader()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream/getReader
-pub fn ReadableStream::get_reader(self : ReadableStream, mode? : ReadableStreamReaderMode) -> ReadableStreamDefaultReader raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(streams_readablestream_get_reader(self, @JsRuntime.from_option_undef(mode.map(fn(v) { v.to_string() })))) }))
+pub fn ReadableStream::get_reader(
+  self : ReadableStream,
+  mode? : ReadableStreamReaderMode,
+) -> ReadableStreamDefaultReader raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        streams_readablestream_get_reader(
+          self,
+          @JsRuntime.from_option_undef(mode.map(fn(v) { v.to_string() })),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn streams_readablestream_pipe_through(readablestream_self : ReadableStream, readable : @JsRuntime.Any, writable : @JsRuntime.Any, prevent_close : @JsRuntime.Any, prevent_abort : @JsRuntime.Any, prevent_cancel : @JsRuntime.Any, signal : @JsRuntime.Any) -> ReadableStream =
+extern "js" fn streams_readablestream_pipe_through(
+  readablestream_self : ReadableStream,
+  readable : @JsRuntime.Any,
+  writable : @JsRuntime.Any,
+  prevent_close : @JsRuntime.Any,
+  prevent_abort : @JsRuntime.Any,
+  prevent_cancel : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> ReadableStream =
   #| (readablestream_self, readable, writable, prevent_close, prevent_abort, prevent_cancel, signal) => {
   #|   let _i;
   #|   if (readable !== undefined) (_i || (_i = {})).readable = readable;
@@ -311,12 +388,41 @@ extern "js" fn streams_readablestream_pipe_through(readablestream_self : Readabl
 ///|
 /// Calls `ReadableStream.prototype.pipeThrough()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream/pipeThrough
-pub fn ReadableStream::pipe_through(self : ReadableStream, readable? : ReadableStream, writable? : WritableStream, prevent_close? : Bool, prevent_abort? : Bool, prevent_cancel? : Bool, signal? : @Abort.AbortSignal) -> ReadableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(streams_readablestream_pipe_through(self, @JsRuntime.from_option_undef(readable), @JsRuntime.from_option_undef(writable), @JsRuntime.from_option_undef(prevent_close), @JsRuntime.from_option_undef(prevent_abort), @JsRuntime.from_option_undef(prevent_cancel), @JsRuntime.from_option_undef(signal))) }))
+pub fn ReadableStream::pipe_through(
+  self : ReadableStream,
+  readable? : ReadableStream,
+  writable? : WritableStream,
+  prevent_close? : Bool,
+  prevent_abort? : Bool,
+  prevent_cancel? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> ReadableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        streams_readablestream_pipe_through(
+          self,
+          @JsRuntime.from_option_undef(readable),
+          @JsRuntime.from_option_undef(writable),
+          @JsRuntime.from_option_undef(prevent_close),
+          @JsRuntime.from_option_undef(prevent_abort),
+          @JsRuntime.from_option_undef(prevent_cancel),
+          @JsRuntime.from_option_undef(signal),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn streams_readablestream_pipe_to(readablestream_self : ReadableStream, destination : WritableStream, prevent_close : @JsRuntime.Any, prevent_abort : @JsRuntime.Any, prevent_cancel : @JsRuntime.Any, signal : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn streams_readablestream_pipe_to(
+  readablestream_self : ReadableStream,
+  destination : WritableStream,
+  prevent_close : @JsRuntime.Any,
+  prevent_abort : @JsRuntime.Any,
+  prevent_cancel : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (readablestream_self, destination, prevent_close, prevent_abort, prevent_cancel, signal) => {
   #|   let _i;
   #|   if (prevent_close !== undefined) (_i || (_i = {})).preventClose = prevent_close;
@@ -329,22 +435,49 @@ extern "js" fn streams_readablestream_pipe_to(readablestream_self : ReadableStre
 ///|
 /// Calls `ReadableStream.prototype.pipeTo()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream/pipeTo
-pub async fn ReadableStream::pipe_to(self : ReadableStream, destination : WritableStream, prevent_close? : Bool, prevent_abort? : Bool, prevent_cancel? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { streams_readablestream_pipe_to(self, destination, @JsRuntime.from_option_undef(prevent_close), @JsRuntime.from_option_undef(prevent_abort), @JsRuntime.from_option_undef(prevent_cancel), @JsRuntime.from_option_undef(signal)) }).wait()
+pub async fn ReadableStream::pipe_to(
+  self : ReadableStream,
+  destination : WritableStream,
+  prevent_close? : Bool,
+  prevent_abort? : Bool,
+  prevent_cancel? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    streams_readablestream_pipe_to(
+      self,
+      destination,
+      @JsRuntime.from_option_undef(prevent_close),
+      @JsRuntime.from_option_undef(prevent_abort),
+      @JsRuntime.from_option_undef(prevent_cancel),
+      @JsRuntime.from_option_undef(signal),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn streams_readablestream_tee(readablestream_self : ReadableStream) -> FixedArray[ReadableStream] =
+extern "js" fn streams_readablestream_tee(
+  readablestream_self : ReadableStream,
+) -> FixedArray[ReadableStream] =
   #| (readablestream_self) => readablestream_self.tee()
 
 ///|
 /// Calls `ReadableStream.prototype.tee()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream/tee
-pub fn ReadableStream::tee(self : ReadableStream) -> Array[ReadableStream] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(streams_readablestream_tee(self)) })))
+pub fn ReadableStream::tee(
+  self : ReadableStream,
+) -> Array[ReadableStream] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(streams_readablestream_tee(self))
+      }),
+    ),
+  )
 }
 
 // skip ReadableStream.async_iterable: async iterable
+
 ///|
 /// Opaque handle to a JavaScript `WritableStream`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WritableStream
@@ -359,7 +492,9 @@ pub fn WritableStream::as_any(self : WritableStream) -> @JsRuntime.Any = "%ident
 ///|
 /// `WritableStream` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WritableStream
-pub impl @JsRuntime.JsValue for WritableStream with as_any(self : WritableStream) {
+pub impl @JsRuntime.JsValue for WritableStream with fn as_any(
+  self : WritableStream,
+) {
   self.as_any()
 }
 
@@ -370,7 +505,9 @@ extern "js" fn streams_writablestream_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof WritableStream` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WritableStream
-pub fn[S : @JsRuntime.JsValue] WritableStream::cast(value : S) -> WritableStream? {
+pub fn[S : @JsRuntime.JsValue] WritableStream::cast(
+  value : S,
+) -> WritableStream? {
   let raw = value.as_any()
   if streams_writablestream_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -380,7 +517,11 @@ pub fn[S : @JsRuntime.JsValue] WritableStream::cast(value : S) -> WritableStream
 }
 
 ///|
-extern "js" fn streams_writablestream_new(underlying_sink : @JsRuntime.Any, high_water_mark : @JsRuntime.Any, size : @JsRuntime.Any) -> WritableStream =
+extern "js" fn streams_writablestream_new(
+  underlying_sink : @JsRuntime.Any,
+  high_water_mark : @JsRuntime.Any,
+  size : @JsRuntime.Any,
+) -> WritableStream =
   #| (underlying_sink, high_water_mark, size) => {
   #|   let _i;
   #|   if (high_water_mark !== undefined) (_i || (_i = {})).highWaterMark = high_water_mark;
@@ -391,12 +532,28 @@ extern "js" fn streams_writablestream_new(underlying_sink : @JsRuntime.Any, high
 ///|
 /// Creates a `WritableStream` (`new WritableStream(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WritableStream/WritableStream
-pub fn WritableStream::new(underlying_sink? : @JsRuntime.Any, high_water_mark? : Double, size? : @JsRuntime.Any) -> WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(streams_writablestream_new(@JsRuntime.from_option_undef(underlying_sink), @JsRuntime.from_option_undef(high_water_mark), @JsRuntime.from_option_undef(size))) }))
+pub fn WritableStream::new(
+  underlying_sink? : @JsRuntime.Any,
+  high_water_mark? : Double,
+  size? : @JsRuntime.Any,
+) -> WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        streams_writablestream_new(
+          @JsRuntime.from_option_undef(underlying_sink),
+          @JsRuntime.from_option_undef(high_water_mark),
+          @JsRuntime.from_option_undef(size),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn streams_writablestream_get_locked(writablestream_self : WritableStream) -> Bool =
+extern "js" fn streams_writablestream_get_locked(
+  writablestream_self : WritableStream,
+) -> Bool =
   #| (writablestream_self) => writablestream_self.locked
 
 ///|
@@ -407,36 +564,56 @@ pub fn WritableStream::locked(self : WritableStream) -> Bool {
 }
 
 ///|
-extern "js" fn streams_writablestream_abort(writablestream_self : WritableStream, reason : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn streams_writablestream_abort(
+  writablestream_self : WritableStream,
+  reason : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (writablestream_self, reason) => writablestream_self.abort(reason)
 
 ///|
 /// Calls `WritableStream.prototype.abort()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WritableStream/abort
-pub async fn WritableStream::abort(self : WritableStream, reason? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { streams_writablestream_abort(self, @JsRuntime.from_option_undef(reason)) }).wait()
+pub async fn WritableStream::abort(
+  self : WritableStream,
+  reason? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    streams_writablestream_abort(self, @JsRuntime.from_option_undef(reason))
+  }).wait()
 }
 
 ///|
-extern "js" fn streams_writablestream_close(writablestream_self : WritableStream) -> @JsRuntime.Promise[Unit] =
+extern "js" fn streams_writablestream_close(
+  writablestream_self : WritableStream,
+) -> @JsRuntime.Promise[Unit] =
   #| (writablestream_self) => writablestream_self.close()
 
 ///|
 /// Calls `WritableStream.prototype.close()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WritableStream/close
-pub async fn WritableStream::close(self : WritableStream) -> Unit raise @JsRuntime.JsError {
+pub async fn WritableStream::close(
+  self : WritableStream,
+) -> Unit raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { streams_writablestream_close(self) }).wait()
 }
 
 ///|
-extern "js" fn streams_writablestream_get_writer(writablestream_self : WritableStream) -> WritableStreamDefaultWriter =
+extern "js" fn streams_writablestream_get_writer(
+  writablestream_self : WritableStream,
+) -> WritableStreamDefaultWriter =
   #| (writablestream_self) => writablestream_self.getWriter()
 
 ///|
 /// Calls `WritableStream.prototype.getWriter()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WritableStream/getWriter
-pub fn WritableStream::get_writer(self : WritableStream) -> WritableStreamDefaultWriter raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(streams_writablestream_get_writer(self)) }))
+pub fn WritableStream::get_writer(
+  self : WritableStream,
+) -> WritableStreamDefaultWriter raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(streams_writablestream_get_writer(self))
+    }),
+  )
 }
 
 ///|
@@ -453,7 +630,9 @@ pub fn TransformStream::as_any(self : TransformStream) -> @JsRuntime.Any = "%ide
 ///|
 /// `TransformStream` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TransformStream
-pub impl @JsRuntime.JsValue for TransformStream with as_any(self : TransformStream) {
+pub impl @JsRuntime.JsValue for TransformStream with fn as_any(
+  self : TransformStream,
+) {
   self.as_any()
 }
 
@@ -464,7 +643,9 @@ extern "js" fn streams_transformstream_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof TransformStream` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TransformStream
-pub fn[S : @JsRuntime.JsValue] TransformStream::cast(value : S) -> TransformStream? {
+pub fn[S : @JsRuntime.JsValue] TransformStream::cast(
+  value : S,
+) -> TransformStream? {
   let raw = value.as_any()
   if streams_transformstream_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -474,7 +655,13 @@ pub fn[S : @JsRuntime.JsValue] TransformStream::cast(value : S) -> TransformStre
 }
 
 ///|
-extern "js" fn streams_transformstream_new(transformer : @JsRuntime.Any, high_water_mark : @JsRuntime.Any, size : @JsRuntime.Any, readable_high_water_mark : @JsRuntime.Any, readable_size : @JsRuntime.Any) -> TransformStream =
+extern "js" fn streams_transformstream_new(
+  transformer : @JsRuntime.Any,
+  high_water_mark : @JsRuntime.Any,
+  size : @JsRuntime.Any,
+  readable_high_water_mark : @JsRuntime.Any,
+  readable_size : @JsRuntime.Any,
+) -> TransformStream =
   #| (transformer, high_water_mark, size, readable_high_water_mark, readable_size) => {
   #|   let _i;
   #|   if (high_water_mark !== undefined) (_i || (_i = {})).highWaterMark = high_water_mark;
@@ -488,12 +675,32 @@ extern "js" fn streams_transformstream_new(transformer : @JsRuntime.Any, high_wa
 ///|
 /// Creates a `TransformStream` (`new TransformStream(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TransformStream/TransformStream
-pub fn TransformStream::new(transformer? : @JsRuntime.Any, high_water_mark? : Double, size? : @JsRuntime.Any, readable_high_water_mark? : Double, readable_size? : @JsRuntime.Any) -> TransformStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(streams_transformstream_new(@JsRuntime.from_option_undef(transformer), @JsRuntime.from_option_undef(high_water_mark), @JsRuntime.from_option_undef(size), @JsRuntime.from_option_undef(readable_high_water_mark), @JsRuntime.from_option_undef(readable_size))) }))
+pub fn TransformStream::new(
+  transformer? : @JsRuntime.Any,
+  high_water_mark? : Double,
+  size? : @JsRuntime.Any,
+  readable_high_water_mark? : Double,
+  readable_size? : @JsRuntime.Any,
+) -> TransformStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        streams_transformstream_new(
+          @JsRuntime.from_option_undef(transformer),
+          @JsRuntime.from_option_undef(high_water_mark),
+          @JsRuntime.from_option_undef(size),
+          @JsRuntime.from_option_undef(readable_high_water_mark),
+          @JsRuntime.from_option_undef(readable_size),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn streams_transformstream_get_readable(transformstream_self : TransformStream) -> ReadableStream =
+extern "js" fn streams_transformstream_get_readable(
+  transformstream_self : TransformStream,
+) -> ReadableStream =
   #| (transformstream_self) => transformstream_self.readable
 
 ///|
@@ -504,7 +711,9 @@ pub fn TransformStream::readable(self : TransformStream) -> ReadableStream {
 }
 
 ///|
-extern "js" fn streams_transformstream_get_writable(transformstream_self : TransformStream) -> WritableStream =
+extern "js" fn streams_transformstream_get_writable(
+  transformstream_self : TransformStream,
+) -> WritableStream =
   #| (transformstream_self) => transformstream_self.writable
 
 ///|
@@ -528,7 +737,9 @@ pub fn CompressionStream::as_any(self : CompressionStream) -> @JsRuntime.Any = "
 ///|
 /// `CompressionStream` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CompressionStream
-pub impl @JsRuntime.JsValue for CompressionStream with as_any(self : CompressionStream) {
+pub impl @JsRuntime.JsValue for CompressionStream with fn as_any(
+  self : CompressionStream,
+) {
   self.as_any()
 }
 
@@ -539,7 +750,9 @@ extern "js" fn streams_compressionstream_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof CompressionStream` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CompressionStream
-pub fn[S : @JsRuntime.JsValue] CompressionStream::cast(value : S) -> CompressionStream? {
+pub fn[S : @JsRuntime.JsValue] CompressionStream::cast(
+  value : S,
+) -> CompressionStream? {
   let raw = value.as_any()
   if streams_compressionstream_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -549,18 +762,28 @@ pub fn[S : @JsRuntime.JsValue] CompressionStream::cast(value : S) -> Compression
 }
 
 ///|
-extern "js" fn streams_compressionstream_new(format : String) -> CompressionStream =
+extern "js" fn streams_compressionstream_new(
+  format : String,
+) -> CompressionStream =
   #| (format) => new CompressionStream(format)
 
 ///|
 /// Creates a `CompressionStream` (`new CompressionStream(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CompressionStream/CompressionStream
-pub fn CompressionStream::new(format : CompressionFormat) -> CompressionStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(streams_compressionstream_new(format.to_string())) }))
+pub fn CompressionStream::new(
+  format : CompressionFormat,
+) -> CompressionStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(streams_compressionstream_new(format.to_string()))
+    }),
+  )
 }
 
 ///|
-extern "js" fn streams_compressionstream_get_readable(compressionstream_self : CompressionStream) -> ReadableStream =
+extern "js" fn streams_compressionstream_get_readable(
+  compressionstream_self : CompressionStream,
+) -> ReadableStream =
   #| (compressionstream_self) => compressionstream_self.readable
 
 ///|
@@ -571,7 +794,9 @@ pub fn CompressionStream::readable(self : CompressionStream) -> ReadableStream {
 }
 
 ///|
-extern "js" fn streams_compressionstream_get_writable(compressionstream_self : CompressionStream) -> WritableStream =
+extern "js" fn streams_compressionstream_get_writable(
+  compressionstream_self : CompressionStream,
+) -> WritableStream =
   #| (compressionstream_self) => compressionstream_self.writable
 
 ///|
@@ -590,12 +815,16 @@ pub type DecompressionStream
 ///|
 /// View this `DecompressionStream` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DecompressionStream
-pub fn DecompressionStream::as_any(self : DecompressionStream) -> @JsRuntime.Any = "%identity"
+pub fn DecompressionStream::as_any(
+  self : DecompressionStream,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `DecompressionStream` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DecompressionStream
-pub impl @JsRuntime.JsValue for DecompressionStream with as_any(self : DecompressionStream) {
+pub impl @JsRuntime.JsValue for DecompressionStream with fn as_any(
+  self : DecompressionStream,
+) {
   self.as_any()
 }
 
@@ -606,7 +835,9 @@ extern "js" fn streams_decompressionstream_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof DecompressionStream` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DecompressionStream
-pub fn[S : @JsRuntime.JsValue] DecompressionStream::cast(value : S) -> DecompressionStream? {
+pub fn[S : @JsRuntime.JsValue] DecompressionStream::cast(
+  value : S,
+) -> DecompressionStream? {
   let raw = value.as_any()
   if streams_decompressionstream_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -616,35 +847,51 @@ pub fn[S : @JsRuntime.JsValue] DecompressionStream::cast(value : S) -> Decompres
 }
 
 ///|
-extern "js" fn streams_decompressionstream_new(format : String) -> DecompressionStream =
+extern "js" fn streams_decompressionstream_new(
+  format : String,
+) -> DecompressionStream =
   #| (format) => new DecompressionStream(format)
 
 ///|
 /// Creates a `DecompressionStream` (`new DecompressionStream(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DecompressionStream/DecompressionStream
-pub fn DecompressionStream::new(format : CompressionFormat) -> DecompressionStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(streams_decompressionstream_new(format.to_string())) }))
+pub fn DecompressionStream::new(
+  format : CompressionFormat,
+) -> DecompressionStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(streams_decompressionstream_new(format.to_string()))
+    }),
+  )
 }
 
 ///|
-extern "js" fn streams_decompressionstream_get_readable(decompressionstream_self : DecompressionStream) -> ReadableStream =
+extern "js" fn streams_decompressionstream_get_readable(
+  decompressionstream_self : DecompressionStream,
+) -> ReadableStream =
   #| (decompressionstream_self) => decompressionstream_self.readable
 
 ///|
 /// Reads `DecompressionStream.prototype.readable`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DecompressionStream/readable
-pub fn DecompressionStream::readable(self : DecompressionStream) -> ReadableStream {
+pub fn DecompressionStream::readable(
+  self : DecompressionStream,
+) -> ReadableStream {
   streams_decompressionstream_get_readable(self)
 }
 
 ///|
-extern "js" fn streams_decompressionstream_get_writable(decompressionstream_self : DecompressionStream) -> WritableStream =
+extern "js" fn streams_decompressionstream_get_writable(
+  decompressionstream_self : DecompressionStream,
+) -> WritableStream =
   #| (decompressionstream_self) => decompressionstream_self.writable
 
 ///|
 /// Reads `DecompressionStream.prototype.writable`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DecompressionStream/writable
-pub fn DecompressionStream::writable(self : DecompressionStream) -> WritableStream {
+pub fn DecompressionStream::writable(
+  self : DecompressionStream,
+) -> WritableStream {
   streams_decompressionstream_get_writable(self)
 }
 
@@ -657,12 +904,16 @@ pub type CountQueuingStrategy
 ///|
 /// View this `CountQueuingStrategy` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CountQueuingStrategy
-pub fn CountQueuingStrategy::as_any(self : CountQueuingStrategy) -> @JsRuntime.Any = "%identity"
+pub fn CountQueuingStrategy::as_any(
+  self : CountQueuingStrategy,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `CountQueuingStrategy` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CountQueuingStrategy
-pub impl @JsRuntime.JsValue for CountQueuingStrategy with as_any(self : CountQueuingStrategy) {
+pub impl @JsRuntime.JsValue for CountQueuingStrategy with fn as_any(
+  self : CountQueuingStrategy,
+) {
   self.as_any()
 }
 
@@ -673,7 +924,9 @@ extern "js" fn streams_countqueuingstrategy_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof CountQueuingStrategy` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CountQueuingStrategy
-pub fn[S : @JsRuntime.JsValue] CountQueuingStrategy::cast(value : S) -> CountQueuingStrategy? {
+pub fn[S : @JsRuntime.JsValue] CountQueuingStrategy::cast(
+  value : S,
+) -> CountQueuingStrategy? {
   let raw = value.as_any()
   if streams_countqueuingstrategy_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -683,7 +936,9 @@ pub fn[S : @JsRuntime.JsValue] CountQueuingStrategy::cast(value : S) -> CountQue
 }
 
 ///|
-extern "js" fn streams_countqueuingstrategy_new(high_water_mark : @JsRuntime.Any) -> CountQueuingStrategy =
+extern "js" fn streams_countqueuingstrategy_new(
+  high_water_mark : @JsRuntime.Any,
+) -> CountQueuingStrategy =
   #| (high_water_mark) => {
   #|   const _i = {};
   #|   _i.highWaterMark = high_water_mark;
@@ -693,29 +948,45 @@ extern "js" fn streams_countqueuingstrategy_new(high_water_mark : @JsRuntime.Any
 ///|
 /// Creates a `CountQueuingStrategy` (`new CountQueuingStrategy(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CountQueuingStrategy/CountQueuingStrategy
-pub fn CountQueuingStrategy::new(high_water_mark~ : Double) -> CountQueuingStrategy raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(streams_countqueuingstrategy_new(@JsRuntime.any(high_water_mark))) }))
+pub fn CountQueuingStrategy::new(
+  high_water_mark~ : Double,
+) -> CountQueuingStrategy raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        streams_countqueuingstrategy_new(@JsRuntime.any(high_water_mark)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn streams_countqueuingstrategy_get_high_water_mark(countqueuingstrategy_self : CountQueuingStrategy) -> Double =
+extern "js" fn streams_countqueuingstrategy_get_high_water_mark(
+  countqueuingstrategy_self : CountQueuingStrategy,
+) -> Double =
   #| (countqueuingstrategy_self) => countqueuingstrategy_self.highWaterMark
 
 ///|
 /// Reads `CountQueuingStrategy.prototype.highWaterMark`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CountQueuingStrategy/highWaterMark
-pub fn CountQueuingStrategy::high_water_mark(self : CountQueuingStrategy) -> Double {
+pub fn CountQueuingStrategy::high_water_mark(
+  self : CountQueuingStrategy,
+) -> Double {
   streams_countqueuingstrategy_get_high_water_mark(self)
 }
 
 ///|
-extern "js" fn streams_countqueuingstrategy_get_size(countqueuingstrategy_self : CountQueuingStrategy) -> @JsRuntime.Any =
+extern "js" fn streams_countqueuingstrategy_get_size(
+  countqueuingstrategy_self : CountQueuingStrategy,
+) -> @JsRuntime.Any =
   #| (countqueuingstrategy_self) => countqueuingstrategy_self.size
 
 ///|
 /// Reads `CountQueuingStrategy.prototype.size`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CountQueuingStrategy/size
-pub fn CountQueuingStrategy::size(self : CountQueuingStrategy) -> @JsRuntime.Any {
+pub fn CountQueuingStrategy::size(
+  self : CountQueuingStrategy,
+) -> @JsRuntime.Any {
   streams_countqueuingstrategy_get_size(self)
 }
 
@@ -728,23 +999,31 @@ pub type ReadableStreamBYOBReader
 ///|
 /// View this `ReadableStreamBYOBReader` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamBYOBReader
-pub fn ReadableStreamBYOBReader::as_any(self : ReadableStreamBYOBReader) -> @JsRuntime.Any = "%identity"
+pub fn ReadableStreamBYOBReader::as_any(
+  self : ReadableStreamBYOBReader,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `ReadableStreamBYOBReader` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamBYOBReader
-pub impl @JsRuntime.JsValue for ReadableStreamBYOBReader with as_any(self : ReadableStreamBYOBReader) {
+pub impl @JsRuntime.JsValue for ReadableStreamBYOBReader with fn as_any(
+  self : ReadableStreamBYOBReader,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn streams_readablestreambyobreader_cast(v : @JsRuntime.Any) -> Bool =
+extern "js" fn streams_readablestreambyobreader_cast(
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (v) => { try { const C = globalThis.ReadableStreamBYOBReader; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof ReadableStreamBYOBReader` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamBYOBReader
-pub fn[S : @JsRuntime.JsValue] ReadableStreamBYOBReader::cast(value : S) -> ReadableStreamBYOBReader? {
+pub fn[S : @JsRuntime.JsValue] ReadableStreamBYOBReader::cast(
+  value : S,
+) -> ReadableStreamBYOBReader? {
   let raw = value.as_any()
   if streams_readablestreambyobreader_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -754,18 +1033,30 @@ pub fn[S : @JsRuntime.JsValue] ReadableStreamBYOBReader::cast(value : S) -> Read
 }
 
 ///|
-extern "js" fn streams_readablestreambyobreader_new(stream : ReadableStream) -> ReadableStreamBYOBReader =
+extern "js" fn streams_readablestreambyobreader_new(
+  stream : ReadableStream,
+) -> ReadableStreamBYOBReader =
   #| (stream) => new ReadableStreamBYOBReader(stream)
 
 ///|
 /// Creates a `ReadableStreamBYOBReader` (`new ReadableStreamBYOBReader(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamBYOBReader/ReadableStreamBYOBReader
-pub fn ReadableStreamBYOBReader::new(stream : ReadableStream) -> ReadableStreamBYOBReader raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(streams_readablestreambyobreader_new(stream)) }))
+pub fn ReadableStreamBYOBReader::new(
+  stream : ReadableStream,
+) -> ReadableStreamBYOBReader raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(streams_readablestreambyobreader_new(stream))
+    }),
+  )
 }
 
 ///|
-extern "js" fn streams_readablestreambyobreader_read(readablestreambyobreader_self : ReadableStreamBYOBReader, view : FixedArray[Byte], min : @JsRuntime.Any) -> @JsRuntime.Promise[ReadableStreamReadResult] =
+extern "js" fn streams_readablestreambyobreader_read(
+  readablestreambyobreader_self : ReadableStreamBYOBReader,
+  view : FixedArray[Byte],
+  min : @JsRuntime.Any,
+) -> @JsRuntime.Promise[ReadableStreamReadResult] =
   #| (readablestreambyobreader_self, view, min) => {
   #|   let _i;
   #|   if (min !== undefined) (_i || (_i = {})).min = min;
@@ -775,44 +1066,77 @@ extern "js" fn streams_readablestreambyobreader_read(readablestreambyobreader_se
 ///|
 /// Calls `ReadableStreamBYOBReader.prototype.read()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamBYOBReader/read
-pub async fn ReadableStreamBYOBReader::read(self : ReadableStreamBYOBReader, view : FixedArray[Byte], min? : Double) -> ReadableStreamReadResult raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { streams_readablestreambyobreader_read(self, view, @JsRuntime.from_option_undef(min)) }).wait()
+pub async fn ReadableStreamBYOBReader::read(
+  self : ReadableStreamBYOBReader,
+  view : FixedArray[Byte],
+  min? : Double,
+) -> ReadableStreamReadResult raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    streams_readablestreambyobreader_read(
+      self,
+      view,
+      @JsRuntime.from_option_undef(min),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn streams_readablestreambyobreader_release_lock(readablestreambyobreader_self : ReadableStreamBYOBReader) -> Unit =
+extern "js" fn streams_readablestreambyobreader_release_lock(
+  readablestreambyobreader_self : ReadableStreamBYOBReader,
+) -> Unit =
   #| (readablestreambyobreader_self) => readablestreambyobreader_self.releaseLock()
 
 ///|
 /// Calls `ReadableStreamBYOBReader.prototype.releaseLock()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamBYOBReader/releaseLock
-pub fn ReadableStreamBYOBReader::release_lock(self : ReadableStreamBYOBReader) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    streams_readablestreambyobreader_release_lock(self)
-    @JsRuntime.undefined()
-  }))
+pub fn ReadableStreamBYOBReader::release_lock(
+  self : ReadableStreamBYOBReader,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      streams_readablestreambyobreader_release_lock(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn streams_readablestreambyobreader_get_closed(readablestreambyobreader_self : ReadableStreamBYOBReader) -> @JsRuntime.Promise[Unit] =
+extern "js" fn streams_readablestreambyobreader_get_closed(
+  readablestreambyobreader_self : ReadableStreamBYOBReader,
+) -> @JsRuntime.Promise[Unit] =
   #| (readablestreambyobreader_self) => readablestreambyobreader_self.closed
 
 ///|
 /// Reads `ReadableStreamBYOBReader.prototype.closed`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamBYOBReader/closed
-pub async fn ReadableStreamBYOBReader::closed(self : ReadableStreamBYOBReader) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { streams_readablestreambyobreader_get_closed(self) }).wait()
+pub async fn ReadableStreamBYOBReader::closed(
+  self : ReadableStreamBYOBReader,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    streams_readablestreambyobreader_get_closed(self)
+  }).wait()
 }
 
 ///|
-extern "js" fn streams_readablestreambyobreader_cancel(readablestreambyobreader_self : ReadableStreamBYOBReader, reason : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn streams_readablestreambyobreader_cancel(
+  readablestreambyobreader_self : ReadableStreamBYOBReader,
+  reason : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (readablestreambyobreader_self, reason) => readablestreambyobreader_self.cancel(reason)
 
 ///|
 /// Calls `ReadableStreamBYOBReader.prototype.cancel()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamBYOBReader/cancel
-pub async fn ReadableStreamBYOBReader::cancel(self : ReadableStreamBYOBReader, reason? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { streams_readablestreambyobreader_cancel(self, @JsRuntime.from_option_undef(reason)) }).wait()
+pub async fn ReadableStreamBYOBReader::cancel(
+  self : ReadableStreamBYOBReader,
+  reason? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    streams_readablestreambyobreader_cancel(
+      self,
+      @JsRuntime.from_option_undef(reason),
+    )
+  }).wait()
 }
 
 ///|
@@ -824,23 +1148,31 @@ pub type ByteLengthQueuingStrategy
 ///|
 /// View this `ByteLengthQueuingStrategy` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ByteLengthQueuingStrategy
-pub fn ByteLengthQueuingStrategy::as_any(self : ByteLengthQueuingStrategy) -> @JsRuntime.Any = "%identity"
+pub fn ByteLengthQueuingStrategy::as_any(
+  self : ByteLengthQueuingStrategy,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `ByteLengthQueuingStrategy` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ByteLengthQueuingStrategy
-pub impl @JsRuntime.JsValue for ByteLengthQueuingStrategy with as_any(self : ByteLengthQueuingStrategy) {
+pub impl @JsRuntime.JsValue for ByteLengthQueuingStrategy with fn as_any(
+  self : ByteLengthQueuingStrategy,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn streams_bytelengthqueuingstrategy_cast(v : @JsRuntime.Any) -> Bool =
+extern "js" fn streams_bytelengthqueuingstrategy_cast(
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (v) => { try { const C = globalThis.ByteLengthQueuingStrategy; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof ByteLengthQueuingStrategy` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ByteLengthQueuingStrategy
-pub fn[S : @JsRuntime.JsValue] ByteLengthQueuingStrategy::cast(value : S) -> ByteLengthQueuingStrategy? {
+pub fn[S : @JsRuntime.JsValue] ByteLengthQueuingStrategy::cast(
+  value : S,
+) -> ByteLengthQueuingStrategy? {
   let raw = value.as_any()
   if streams_bytelengthqueuingstrategy_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -850,7 +1182,9 @@ pub fn[S : @JsRuntime.JsValue] ByteLengthQueuingStrategy::cast(value : S) -> Byt
 }
 
 ///|
-extern "js" fn streams_bytelengthqueuingstrategy_new(high_water_mark : @JsRuntime.Any) -> ByteLengthQueuingStrategy =
+extern "js" fn streams_bytelengthqueuingstrategy_new(
+  high_water_mark : @JsRuntime.Any,
+) -> ByteLengthQueuingStrategy =
   #| (high_water_mark) => {
   #|   const _i = {};
   #|   _i.highWaterMark = high_water_mark;
@@ -860,29 +1194,45 @@ extern "js" fn streams_bytelengthqueuingstrategy_new(high_water_mark : @JsRuntim
 ///|
 /// Creates a `ByteLengthQueuingStrategy` (`new ByteLengthQueuingStrategy(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ByteLengthQueuingStrategy/ByteLengthQueuingStrategy
-pub fn ByteLengthQueuingStrategy::new(high_water_mark~ : Double) -> ByteLengthQueuingStrategy raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(streams_bytelengthqueuingstrategy_new(@JsRuntime.any(high_water_mark))) }))
+pub fn ByteLengthQueuingStrategy::new(
+  high_water_mark~ : Double,
+) -> ByteLengthQueuingStrategy raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        streams_bytelengthqueuingstrategy_new(@JsRuntime.any(high_water_mark)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn streams_bytelengthqueuingstrategy_get_high_water_mark(bytelengthqueuingstrategy_self : ByteLengthQueuingStrategy) -> Double =
+extern "js" fn streams_bytelengthqueuingstrategy_get_high_water_mark(
+  bytelengthqueuingstrategy_self : ByteLengthQueuingStrategy,
+) -> Double =
   #| (bytelengthqueuingstrategy_self) => bytelengthqueuingstrategy_self.highWaterMark
 
 ///|
 /// Reads `ByteLengthQueuingStrategy.prototype.highWaterMark`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ByteLengthQueuingStrategy/highWaterMark
-pub fn ByteLengthQueuingStrategy::high_water_mark(self : ByteLengthQueuingStrategy) -> Double {
+pub fn ByteLengthQueuingStrategy::high_water_mark(
+  self : ByteLengthQueuingStrategy,
+) -> Double {
   streams_bytelengthqueuingstrategy_get_high_water_mark(self)
 }
 
 ///|
-extern "js" fn streams_bytelengthqueuingstrategy_get_size(bytelengthqueuingstrategy_self : ByteLengthQueuingStrategy) -> @JsRuntime.Any =
+extern "js" fn streams_bytelengthqueuingstrategy_get_size(
+  bytelengthqueuingstrategy_self : ByteLengthQueuingStrategy,
+) -> @JsRuntime.Any =
   #| (bytelengthqueuingstrategy_self) => bytelengthqueuingstrategy_self.size
 
 ///|
 /// Reads `ByteLengthQueuingStrategy.prototype.size`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ByteLengthQueuingStrategy/size
-pub fn ByteLengthQueuingStrategy::size(self : ByteLengthQueuingStrategy) -> @JsRuntime.Any {
+pub fn ByteLengthQueuingStrategy::size(
+  self : ByteLengthQueuingStrategy,
+) -> @JsRuntime.Any {
   streams_bytelengthqueuingstrategy_get_size(self)
 }
 
@@ -895,23 +1245,31 @@ pub type ReadableStreamBYOBRequest
 ///|
 /// View this `ReadableStreamBYOBRequest` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamBYOBRequest
-pub fn ReadableStreamBYOBRequest::as_any(self : ReadableStreamBYOBRequest) -> @JsRuntime.Any = "%identity"
+pub fn ReadableStreamBYOBRequest::as_any(
+  self : ReadableStreamBYOBRequest,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `ReadableStreamBYOBRequest` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamBYOBRequest
-pub impl @JsRuntime.JsValue for ReadableStreamBYOBRequest with as_any(self : ReadableStreamBYOBRequest) {
+pub impl @JsRuntime.JsValue for ReadableStreamBYOBRequest with fn as_any(
+  self : ReadableStreamBYOBRequest,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn streams_readablestreambyobrequest_cast(v : @JsRuntime.Any) -> Bool =
+extern "js" fn streams_readablestreambyobrequest_cast(
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (v) => { try { const C = globalThis.ReadableStreamBYOBRequest; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof ReadableStreamBYOBRequest` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamBYOBRequest
-pub fn[S : @JsRuntime.JsValue] ReadableStreamBYOBRequest::cast(value : S) -> ReadableStreamBYOBRequest? {
+pub fn[S : @JsRuntime.JsValue] ReadableStreamBYOBRequest::cast(
+  value : S,
+) -> ReadableStreamBYOBRequest? {
   let raw = value.as_any()
   if streams_readablestreambyobrequest_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -921,42 +1279,62 @@ pub fn[S : @JsRuntime.JsValue] ReadableStreamBYOBRequest::cast(value : S) -> Rea
 }
 
 ///|
-extern "js" fn streams_readablestreambyobrequest_get_view(readablestreambyobrequest_self : ReadableStreamBYOBRequest) -> @JsRuntime.Any =
+extern "js" fn streams_readablestreambyobrequest_get_view(
+  readablestreambyobrequest_self : ReadableStreamBYOBRequest,
+) -> @JsRuntime.Any =
   #| (readablestreambyobrequest_self) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(readablestreambyobrequest_self.view)
 
 ///|
 /// Reads `ReadableStreamBYOBRequest.prototype.view`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamBYOBRequest/view
-pub fn ReadableStreamBYOBRequest::view(self : ReadableStreamBYOBRequest) -> Bytes? {
+pub fn ReadableStreamBYOBRequest::view(
+  self : ReadableStreamBYOBRequest,
+) -> Bytes? {
   @JsRuntime.identity_option(streams_readablestreambyobrequest_get_view(self))
 }
 
 ///|
-extern "js" fn streams_readablestreambyobrequest_respond(readablestreambyobrequest_self : ReadableStreamBYOBRequest, bytes_written : Double) -> Unit =
+extern "js" fn streams_readablestreambyobrequest_respond(
+  readablestreambyobrequest_self : ReadableStreamBYOBRequest,
+  bytes_written : Double,
+) -> Unit =
   #| (readablestreambyobrequest_self, bytes_written) => readablestreambyobrequest_self.respond(bytes_written)
 
 ///|
 /// Calls `ReadableStreamBYOBRequest.prototype.respond()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamBYOBRequest/respond
-pub fn ReadableStreamBYOBRequest::respond(self : ReadableStreamBYOBRequest, bytes_written : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    streams_readablestreambyobrequest_respond(self, bytes_written)
-    @JsRuntime.undefined()
-  }))
+pub fn ReadableStreamBYOBRequest::respond(
+  self : ReadableStreamBYOBRequest,
+  bytes_written : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      streams_readablestreambyobrequest_respond(self, bytes_written)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn streams_readablestreambyobrequest_respond_with_new_view(readablestreambyobrequest_self : ReadableStreamBYOBRequest, view : Bytes) -> Unit =
+extern "js" fn streams_readablestreambyobrequest_respond_with_new_view(
+  readablestreambyobrequest_self : ReadableStreamBYOBRequest,
+  view : Bytes,
+) -> Unit =
   #| (readablestreambyobrequest_self, view) => readablestreambyobrequest_self.respondWithNewView(view)
 
 ///|
 /// Calls `ReadableStreamBYOBRequest.prototype.respondWithNewView()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamBYOBRequest/respondWithNewView
-pub fn ReadableStreamBYOBRequest::respond_with_new_view(self : ReadableStreamBYOBRequest, view : Bytes) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    streams_readablestreambyobrequest_respond_with_new_view(self, view)
-    @JsRuntime.undefined()
-  }))
+pub fn ReadableStreamBYOBRequest::respond_with_new_view(
+  self : ReadableStreamBYOBRequest,
+  view : Bytes,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      streams_readablestreambyobrequest_respond_with_new_view(self, view)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -968,23 +1346,31 @@ pub type ReadableStreamDefaultReader
 ///|
 /// View this `ReadableStreamDefaultReader` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamDefaultReader
-pub fn ReadableStreamDefaultReader::as_any(self : ReadableStreamDefaultReader) -> @JsRuntime.Any = "%identity"
+pub fn ReadableStreamDefaultReader::as_any(
+  self : ReadableStreamDefaultReader,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `ReadableStreamDefaultReader` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamDefaultReader
-pub impl @JsRuntime.JsValue for ReadableStreamDefaultReader with as_any(self : ReadableStreamDefaultReader) {
+pub impl @JsRuntime.JsValue for ReadableStreamDefaultReader with fn as_any(
+  self : ReadableStreamDefaultReader,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn streams_readablestreamdefaultreader_cast(v : @JsRuntime.Any) -> Bool =
+extern "js" fn streams_readablestreamdefaultreader_cast(
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (v) => { try { const C = globalThis.ReadableStreamDefaultReader; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof ReadableStreamDefaultReader` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamDefaultReader
-pub fn[S : @JsRuntime.JsValue] ReadableStreamDefaultReader::cast(value : S) -> ReadableStreamDefaultReader? {
+pub fn[S : @JsRuntime.JsValue] ReadableStreamDefaultReader::cast(
+  value : S,
+) -> ReadableStreamDefaultReader? {
   let raw = value.as_any()
   if streams_readablestreamdefaultreader_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -994,61 +1380,96 @@ pub fn[S : @JsRuntime.JsValue] ReadableStreamDefaultReader::cast(value : S) -> R
 }
 
 ///|
-extern "js" fn streams_readablestreamdefaultreader_new(stream : ReadableStream) -> ReadableStreamDefaultReader =
+extern "js" fn streams_readablestreamdefaultreader_new(
+  stream : ReadableStream,
+) -> ReadableStreamDefaultReader =
   #| (stream) => new ReadableStreamDefaultReader(stream)
 
 ///|
 /// Creates a `ReadableStreamDefaultReader` (`new ReadableStreamDefaultReader(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamDefaultReader/ReadableStreamDefaultReader
-pub fn ReadableStreamDefaultReader::new(stream : ReadableStream) -> ReadableStreamDefaultReader raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(streams_readablestreamdefaultreader_new(stream)) }))
+pub fn ReadableStreamDefaultReader::new(
+  stream : ReadableStream,
+) -> ReadableStreamDefaultReader raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(streams_readablestreamdefaultreader_new(stream))
+    }),
+  )
 }
 
 ///|
-extern "js" fn streams_readablestreamdefaultreader_read(readablestreamdefaultreader_self : ReadableStreamDefaultReader) -> @JsRuntime.Promise[ReadableStreamReadResult] =
+extern "js" fn streams_readablestreamdefaultreader_read(
+  readablestreamdefaultreader_self : ReadableStreamDefaultReader,
+) -> @JsRuntime.Promise[ReadableStreamReadResult] =
   #| (readablestreamdefaultreader_self) => readablestreamdefaultreader_self.read()
 
 ///|
 /// Calls `ReadableStreamDefaultReader.prototype.read()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamDefaultReader/read
-pub async fn ReadableStreamDefaultReader::read(self : ReadableStreamDefaultReader) -> ReadableStreamReadResult raise @JsRuntime.JsError {
+pub async fn ReadableStreamDefaultReader::read(
+  self : ReadableStreamDefaultReader,
+) -> ReadableStreamReadResult raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { streams_readablestreamdefaultreader_read(self) }).wait()
 }
 
 ///|
-extern "js" fn streams_readablestreamdefaultreader_release_lock(readablestreamdefaultreader_self : ReadableStreamDefaultReader) -> Unit =
+extern "js" fn streams_readablestreamdefaultreader_release_lock(
+  readablestreamdefaultreader_self : ReadableStreamDefaultReader,
+) -> Unit =
   #| (readablestreamdefaultreader_self) => readablestreamdefaultreader_self.releaseLock()
 
 ///|
 /// Calls `ReadableStreamDefaultReader.prototype.releaseLock()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamDefaultReader/releaseLock
-pub fn ReadableStreamDefaultReader::release_lock(self : ReadableStreamDefaultReader) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    streams_readablestreamdefaultreader_release_lock(self)
-    @JsRuntime.undefined()
-  }))
+pub fn ReadableStreamDefaultReader::release_lock(
+  self : ReadableStreamDefaultReader,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      streams_readablestreamdefaultreader_release_lock(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn streams_readablestreamdefaultreader_get_closed(readablestreamdefaultreader_self : ReadableStreamDefaultReader) -> @JsRuntime.Promise[Unit] =
+extern "js" fn streams_readablestreamdefaultreader_get_closed(
+  readablestreamdefaultreader_self : ReadableStreamDefaultReader,
+) -> @JsRuntime.Promise[Unit] =
   #| (readablestreamdefaultreader_self) => readablestreamdefaultreader_self.closed
 
 ///|
 /// Reads `ReadableStreamDefaultReader.prototype.closed`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamDefaultReader/closed
-pub async fn ReadableStreamDefaultReader::closed(self : ReadableStreamDefaultReader) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { streams_readablestreamdefaultreader_get_closed(self) }).wait()
+pub async fn ReadableStreamDefaultReader::closed(
+  self : ReadableStreamDefaultReader,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    streams_readablestreamdefaultreader_get_closed(self)
+  }).wait()
 }
 
 ///|
-extern "js" fn streams_readablestreamdefaultreader_cancel(readablestreamdefaultreader_self : ReadableStreamDefaultReader, reason : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn streams_readablestreamdefaultreader_cancel(
+  readablestreamdefaultreader_self : ReadableStreamDefaultReader,
+  reason : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (readablestreamdefaultreader_self, reason) => readablestreamdefaultreader_self.cancel(reason)
 
 ///|
 /// Calls `ReadableStreamDefaultReader.prototype.cancel()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamDefaultReader/cancel
-pub async fn ReadableStreamDefaultReader::cancel(self : ReadableStreamDefaultReader, reason? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { streams_readablestreamdefaultreader_cancel(self, @JsRuntime.from_option_undef(reason)) }).wait()
+pub async fn ReadableStreamDefaultReader::cancel(
+  self : ReadableStreamDefaultReader,
+  reason? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    streams_readablestreamdefaultreader_cancel(
+      self,
+      @JsRuntime.from_option_undef(reason),
+    )
+  }).wait()
 }
 
 ///|
@@ -1060,23 +1481,31 @@ pub type WritableStreamDefaultWriter
 ///|
 /// View this `WritableStreamDefaultWriter` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WritableStreamDefaultWriter
-pub fn WritableStreamDefaultWriter::as_any(self : WritableStreamDefaultWriter) -> @JsRuntime.Any = "%identity"
+pub fn WritableStreamDefaultWriter::as_any(
+  self : WritableStreamDefaultWriter,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `WritableStreamDefaultWriter` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WritableStreamDefaultWriter
-pub impl @JsRuntime.JsValue for WritableStreamDefaultWriter with as_any(self : WritableStreamDefaultWriter) {
+pub impl @JsRuntime.JsValue for WritableStreamDefaultWriter with fn as_any(
+  self : WritableStreamDefaultWriter,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn streams_writablestreamdefaultwriter_cast(v : @JsRuntime.Any) -> Bool =
+extern "js" fn streams_writablestreamdefaultwriter_cast(
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (v) => { try { const C = globalThis.WritableStreamDefaultWriter; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof WritableStreamDefaultWriter` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WritableStreamDefaultWriter
-pub fn[S : @JsRuntime.JsValue] WritableStreamDefaultWriter::cast(value : S) -> WritableStreamDefaultWriter? {
+pub fn[S : @JsRuntime.JsValue] WritableStreamDefaultWriter::cast(
+  value : S,
+) -> WritableStreamDefaultWriter? {
   let raw = value.as_any()
   if streams_writablestreamdefaultwriter_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -1086,94 +1515,154 @@ pub fn[S : @JsRuntime.JsValue] WritableStreamDefaultWriter::cast(value : S) -> W
 }
 
 ///|
-extern "js" fn streams_writablestreamdefaultwriter_new(stream : WritableStream) -> WritableStreamDefaultWriter =
+extern "js" fn streams_writablestreamdefaultwriter_new(
+  stream : WritableStream,
+) -> WritableStreamDefaultWriter =
   #| (stream) => new WritableStreamDefaultWriter(stream)
 
 ///|
 /// Creates a `WritableStreamDefaultWriter` (`new WritableStreamDefaultWriter(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WritableStreamDefaultWriter/WritableStreamDefaultWriter
-pub fn WritableStreamDefaultWriter::new(stream : WritableStream) -> WritableStreamDefaultWriter raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(streams_writablestreamdefaultwriter_new(stream)) }))
+pub fn WritableStreamDefaultWriter::new(
+  stream : WritableStream,
+) -> WritableStreamDefaultWriter raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(streams_writablestreamdefaultwriter_new(stream))
+    }),
+  )
 }
 
 ///|
-extern "js" fn streams_writablestreamdefaultwriter_get_closed(writablestreamdefaultwriter_self : WritableStreamDefaultWriter) -> @JsRuntime.Promise[Unit] =
+extern "js" fn streams_writablestreamdefaultwriter_get_closed(
+  writablestreamdefaultwriter_self : WritableStreamDefaultWriter,
+) -> @JsRuntime.Promise[Unit] =
   #| (writablestreamdefaultwriter_self) => writablestreamdefaultwriter_self.closed
 
 ///|
 /// Reads `WritableStreamDefaultWriter.prototype.closed`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WritableStreamDefaultWriter/closed
-pub async fn WritableStreamDefaultWriter::closed(self : WritableStreamDefaultWriter) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { streams_writablestreamdefaultwriter_get_closed(self) }).wait()
+pub async fn WritableStreamDefaultWriter::closed(
+  self : WritableStreamDefaultWriter,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    streams_writablestreamdefaultwriter_get_closed(self)
+  }).wait()
 }
 
 ///|
-extern "js" fn streams_writablestreamdefaultwriter_get_desired_size(writablestreamdefaultwriter_self : WritableStreamDefaultWriter) -> @JsRuntime.Any =
+extern "js" fn streams_writablestreamdefaultwriter_get_desired_size(
+  writablestreamdefaultwriter_self : WritableStreamDefaultWriter,
+) -> @JsRuntime.Any =
   #| (writablestreamdefaultwriter_self) => writablestreamdefaultwriter_self.desiredSize
 
 ///|
 /// Reads `WritableStreamDefaultWriter.prototype.desiredSize`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WritableStreamDefaultWriter/desiredSize
-pub fn WritableStreamDefaultWriter::desired_size(self : WritableStreamDefaultWriter) -> Double? {
-  @JsRuntime.identity_option(streams_writablestreamdefaultwriter_get_desired_size(self))
+pub fn WritableStreamDefaultWriter::desired_size(
+  self : WritableStreamDefaultWriter,
+) -> Double? {
+  @JsRuntime.identity_option(
+    streams_writablestreamdefaultwriter_get_desired_size(self),
+  )
 }
 
 ///|
-extern "js" fn streams_writablestreamdefaultwriter_get_ready(writablestreamdefaultwriter_self : WritableStreamDefaultWriter) -> @JsRuntime.Promise[Unit] =
+extern "js" fn streams_writablestreamdefaultwriter_get_ready(
+  writablestreamdefaultwriter_self : WritableStreamDefaultWriter,
+) -> @JsRuntime.Promise[Unit] =
   #| (writablestreamdefaultwriter_self) => writablestreamdefaultwriter_self.ready
 
 ///|
 /// Reads `WritableStreamDefaultWriter.prototype.ready`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WritableStreamDefaultWriter/ready
-pub async fn WritableStreamDefaultWriter::ready(self : WritableStreamDefaultWriter) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { streams_writablestreamdefaultwriter_get_ready(self) }).wait()
+pub async fn WritableStreamDefaultWriter::ready(
+  self : WritableStreamDefaultWriter,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    streams_writablestreamdefaultwriter_get_ready(self)
+  }).wait()
 }
 
 ///|
-extern "js" fn streams_writablestreamdefaultwriter_abort(writablestreamdefaultwriter_self : WritableStreamDefaultWriter, reason : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn streams_writablestreamdefaultwriter_abort(
+  writablestreamdefaultwriter_self : WritableStreamDefaultWriter,
+  reason : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (writablestreamdefaultwriter_self, reason) => writablestreamdefaultwriter_self.abort(reason)
 
 ///|
 /// Calls `WritableStreamDefaultWriter.prototype.abort()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WritableStreamDefaultWriter/abort
-pub async fn WritableStreamDefaultWriter::abort(self : WritableStreamDefaultWriter, reason? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { streams_writablestreamdefaultwriter_abort(self, @JsRuntime.from_option_undef(reason)) }).wait()
+pub async fn WritableStreamDefaultWriter::abort(
+  self : WritableStreamDefaultWriter,
+  reason? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    streams_writablestreamdefaultwriter_abort(
+      self,
+      @JsRuntime.from_option_undef(reason),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn streams_writablestreamdefaultwriter_close(writablestreamdefaultwriter_self : WritableStreamDefaultWriter) -> @JsRuntime.Promise[Unit] =
+extern "js" fn streams_writablestreamdefaultwriter_close(
+  writablestreamdefaultwriter_self : WritableStreamDefaultWriter,
+) -> @JsRuntime.Promise[Unit] =
   #| (writablestreamdefaultwriter_self) => writablestreamdefaultwriter_self.close()
 
 ///|
 /// Calls `WritableStreamDefaultWriter.prototype.close()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WritableStreamDefaultWriter/close
-pub async fn WritableStreamDefaultWriter::close(self : WritableStreamDefaultWriter) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { streams_writablestreamdefaultwriter_close(self) }).wait()
+pub async fn WritableStreamDefaultWriter::close(
+  self : WritableStreamDefaultWriter,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    streams_writablestreamdefaultwriter_close(self)
+  }).wait()
 }
 
 ///|
-extern "js" fn streams_writablestreamdefaultwriter_release_lock(writablestreamdefaultwriter_self : WritableStreamDefaultWriter) -> Unit =
+extern "js" fn streams_writablestreamdefaultwriter_release_lock(
+  writablestreamdefaultwriter_self : WritableStreamDefaultWriter,
+) -> Unit =
   #| (writablestreamdefaultwriter_self) => writablestreamdefaultwriter_self.releaseLock()
 
 ///|
 /// Calls `WritableStreamDefaultWriter.prototype.releaseLock()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WritableStreamDefaultWriter/releaseLock
-pub fn WritableStreamDefaultWriter::release_lock(self : WritableStreamDefaultWriter) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    streams_writablestreamdefaultwriter_release_lock(self)
-    @JsRuntime.undefined()
-  }))
+pub fn WritableStreamDefaultWriter::release_lock(
+  self : WritableStreamDefaultWriter,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      streams_writablestreamdefaultwriter_release_lock(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn streams_writablestreamdefaultwriter_write(writablestreamdefaultwriter_self : WritableStreamDefaultWriter, chunk : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn streams_writablestreamdefaultwriter_write(
+  writablestreamdefaultwriter_self : WritableStreamDefaultWriter,
+  chunk : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (writablestreamdefaultwriter_self, chunk) => writablestreamdefaultwriter_self.write(chunk)
 
 ///|
 /// Calls `WritableStreamDefaultWriter.prototype.write()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WritableStreamDefaultWriter/write
-pub async fn WritableStreamDefaultWriter::write(self : WritableStreamDefaultWriter, chunk? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { streams_writablestreamdefaultwriter_write(self, @JsRuntime.from_option_undef(chunk)) }).wait()
+pub async fn WritableStreamDefaultWriter::write(
+  self : WritableStreamDefaultWriter,
+  chunk? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    streams_writablestreamdefaultwriter_write(
+      self,
+      @JsRuntime.from_option_undef(chunk),
+    )
+  }).wait()
 }
 
 ///|
@@ -1185,23 +1674,31 @@ pub type ReadableByteStreamController
 ///|
 /// View this `ReadableByteStreamController` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableByteStreamController
-pub fn ReadableByteStreamController::as_any(self : ReadableByteStreamController) -> @JsRuntime.Any = "%identity"
+pub fn ReadableByteStreamController::as_any(
+  self : ReadableByteStreamController,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `ReadableByteStreamController` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableByteStreamController
-pub impl @JsRuntime.JsValue for ReadableByteStreamController with as_any(self : ReadableByteStreamController) {
+pub impl @JsRuntime.JsValue for ReadableByteStreamController with fn as_any(
+  self : ReadableByteStreamController,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn streams_readablebytestreamcontroller_cast(v : @JsRuntime.Any) -> Bool =
+extern "js" fn streams_readablebytestreamcontroller_cast(
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (v) => { try { const C = globalThis.ReadableByteStreamController; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof ReadableByteStreamController` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableByteStreamController
-pub fn[S : @JsRuntime.JsValue] ReadableByteStreamController::cast(value : S) -> ReadableByteStreamController? {
+pub fn[S : @JsRuntime.JsValue] ReadableByteStreamController::cast(
+  value : S,
+) -> ReadableByteStreamController? {
   let raw = value.as_any()
   if streams_readablebytestreamcontroller_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -1211,67 +1708,104 @@ pub fn[S : @JsRuntime.JsValue] ReadableByteStreamController::cast(value : S) -> 
 }
 
 ///|
-extern "js" fn streams_readablebytestreamcontroller_get_byob_request(readablebytestreamcontroller_self : ReadableByteStreamController) -> @JsRuntime.Any =
+extern "js" fn streams_readablebytestreamcontroller_get_byob_request(
+  readablebytestreamcontroller_self : ReadableByteStreamController,
+) -> @JsRuntime.Any =
   #| (readablebytestreamcontroller_self) => readablebytestreamcontroller_self.byobRequest
 
 ///|
 /// Reads `ReadableByteStreamController.prototype.byobRequest`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableByteStreamController/byobRequest
-pub fn ReadableByteStreamController::byob_request(self : ReadableByteStreamController) -> ReadableStreamBYOBRequest? {
-  @JsRuntime.identity_option(streams_readablebytestreamcontroller_get_byob_request(self))
+pub fn ReadableByteStreamController::byob_request(
+  self : ReadableByteStreamController,
+) -> ReadableStreamBYOBRequest? {
+  @JsRuntime.identity_option(
+    streams_readablebytestreamcontroller_get_byob_request(self),
+  )
 }
 
 ///|
-extern "js" fn streams_readablebytestreamcontroller_get_desired_size(readablebytestreamcontroller_self : ReadableByteStreamController) -> @JsRuntime.Any =
+extern "js" fn streams_readablebytestreamcontroller_get_desired_size(
+  readablebytestreamcontroller_self : ReadableByteStreamController,
+) -> @JsRuntime.Any =
   #| (readablebytestreamcontroller_self) => readablebytestreamcontroller_self.desiredSize
 
 ///|
 /// Reads `ReadableByteStreamController.prototype.desiredSize`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableByteStreamController/desiredSize
-pub fn ReadableByteStreamController::desired_size(self : ReadableByteStreamController) -> Double? {
-  @JsRuntime.identity_option(streams_readablebytestreamcontroller_get_desired_size(self))
+pub fn ReadableByteStreamController::desired_size(
+  self : ReadableByteStreamController,
+) -> Double? {
+  @JsRuntime.identity_option(
+    streams_readablebytestreamcontroller_get_desired_size(self),
+  )
 }
 
 ///|
-extern "js" fn streams_readablebytestreamcontroller_close(readablebytestreamcontroller_self : ReadableByteStreamController) -> Unit =
+extern "js" fn streams_readablebytestreamcontroller_close(
+  readablebytestreamcontroller_self : ReadableByteStreamController,
+) -> Unit =
   #| (readablebytestreamcontroller_self) => readablebytestreamcontroller_self.close()
 
 ///|
 /// Calls `ReadableByteStreamController.prototype.close()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableByteStreamController/close
-pub fn ReadableByteStreamController::close(self : ReadableByteStreamController) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    streams_readablebytestreamcontroller_close(self)
-    @JsRuntime.undefined()
-  }))
+pub fn ReadableByteStreamController::close(
+  self : ReadableByteStreamController,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      streams_readablebytestreamcontroller_close(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn streams_readablebytestreamcontroller_enqueue(readablebytestreamcontroller_self : ReadableByteStreamController, chunk : Bytes) -> Unit =
+extern "js" fn streams_readablebytestreamcontroller_enqueue(
+  readablebytestreamcontroller_self : ReadableByteStreamController,
+  chunk : Bytes,
+) -> Unit =
   #| (readablebytestreamcontroller_self, chunk) => readablebytestreamcontroller_self.enqueue(chunk)
 
 ///|
 /// Calls `ReadableByteStreamController.prototype.enqueue()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableByteStreamController/enqueue
-pub fn ReadableByteStreamController::enqueue(self : ReadableByteStreamController, chunk : Bytes) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    streams_readablebytestreamcontroller_enqueue(self, chunk)
-    @JsRuntime.undefined()
-  }))
+pub fn ReadableByteStreamController::enqueue(
+  self : ReadableByteStreamController,
+  chunk : Bytes,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      streams_readablebytestreamcontroller_enqueue(self, chunk)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn streams_readablebytestreamcontroller_error(readablebytestreamcontroller_self : ReadableByteStreamController, e : @JsRuntime.Any) -> Unit =
+extern "js" fn streams_readablebytestreamcontroller_error(
+  readablebytestreamcontroller_self : ReadableByteStreamController,
+  e : @JsRuntime.Any,
+) -> Unit =
   #| (readablebytestreamcontroller_self, e) => readablebytestreamcontroller_self.error(e)
 
 ///|
 /// Calls `ReadableByteStreamController.prototype.error()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableByteStreamController/error
-pub fn ReadableByteStreamController::error(self : ReadableByteStreamController, e? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    streams_readablebytestreamcontroller_error(self, @JsRuntime.from_option_undef(e))
-    @JsRuntime.undefined()
-  }))
+pub fn ReadableByteStreamController::error(
+  self : ReadableByteStreamController,
+  e? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      streams_readablebytestreamcontroller_error(
+        self,
+        @JsRuntime.from_option_undef(e),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1283,23 +1817,31 @@ pub type ReadableStreamDefaultController
 ///|
 /// View this `ReadableStreamDefaultController` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamDefaultController
-pub fn ReadableStreamDefaultController::as_any(self : ReadableStreamDefaultController) -> @JsRuntime.Any = "%identity"
+pub fn ReadableStreamDefaultController::as_any(
+  self : ReadableStreamDefaultController,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `ReadableStreamDefaultController` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamDefaultController
-pub impl @JsRuntime.JsValue for ReadableStreamDefaultController with as_any(self : ReadableStreamDefaultController) {
+pub impl @JsRuntime.JsValue for ReadableStreamDefaultController with fn as_any(
+  self : ReadableStreamDefaultController,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn streams_readablestreamdefaultcontroller_cast(v : @JsRuntime.Any) -> Bool =
+extern "js" fn streams_readablestreamdefaultcontroller_cast(
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (v) => { try { const C = globalThis.ReadableStreamDefaultController; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof ReadableStreamDefaultController` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamDefaultController
-pub fn[S : @JsRuntime.JsValue] ReadableStreamDefaultController::cast(value : S) -> ReadableStreamDefaultController? {
+pub fn[S : @JsRuntime.JsValue] ReadableStreamDefaultController::cast(
+  value : S,
+) -> ReadableStreamDefaultController? {
   let raw = value.as_any()
   if streams_readablestreamdefaultcontroller_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -1309,56 +1851,90 @@ pub fn[S : @JsRuntime.JsValue] ReadableStreamDefaultController::cast(value : S) 
 }
 
 ///|
-extern "js" fn streams_readablestreamdefaultcontroller_get_desired_size(readablestreamdefaultcontroller_self : ReadableStreamDefaultController) -> @JsRuntime.Any =
+extern "js" fn streams_readablestreamdefaultcontroller_get_desired_size(
+  readablestreamdefaultcontroller_self : ReadableStreamDefaultController,
+) -> @JsRuntime.Any =
   #| (readablestreamdefaultcontroller_self) => readablestreamdefaultcontroller_self.desiredSize
 
 ///|
 /// Reads `ReadableStreamDefaultController.prototype.desiredSize`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamDefaultController/desiredSize
-pub fn ReadableStreamDefaultController::desired_size(self : ReadableStreamDefaultController) -> Double? {
-  @JsRuntime.identity_option(streams_readablestreamdefaultcontroller_get_desired_size(self))
+pub fn ReadableStreamDefaultController::desired_size(
+  self : ReadableStreamDefaultController,
+) -> Double? {
+  @JsRuntime.identity_option(
+    streams_readablestreamdefaultcontroller_get_desired_size(self),
+  )
 }
 
 ///|
-extern "js" fn streams_readablestreamdefaultcontroller_close(readablestreamdefaultcontroller_self : ReadableStreamDefaultController) -> Unit =
+extern "js" fn streams_readablestreamdefaultcontroller_close(
+  readablestreamdefaultcontroller_self : ReadableStreamDefaultController,
+) -> Unit =
   #| (readablestreamdefaultcontroller_self) => readablestreamdefaultcontroller_self.close()
 
 ///|
 /// Calls `ReadableStreamDefaultController.prototype.close()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamDefaultController/close
-pub fn ReadableStreamDefaultController::close(self : ReadableStreamDefaultController) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    streams_readablestreamdefaultcontroller_close(self)
-    @JsRuntime.undefined()
-  }))
+pub fn ReadableStreamDefaultController::close(
+  self : ReadableStreamDefaultController,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      streams_readablestreamdefaultcontroller_close(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn streams_readablestreamdefaultcontroller_enqueue(readablestreamdefaultcontroller_self : ReadableStreamDefaultController, chunk : @JsRuntime.Any) -> Unit =
+extern "js" fn streams_readablestreamdefaultcontroller_enqueue(
+  readablestreamdefaultcontroller_self : ReadableStreamDefaultController,
+  chunk : @JsRuntime.Any,
+) -> Unit =
   #| (readablestreamdefaultcontroller_self, chunk) => readablestreamdefaultcontroller_self.enqueue(chunk)
 
 ///|
 /// Calls `ReadableStreamDefaultController.prototype.enqueue()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamDefaultController/enqueue
-pub fn ReadableStreamDefaultController::enqueue(self : ReadableStreamDefaultController, chunk? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    streams_readablestreamdefaultcontroller_enqueue(self, @JsRuntime.from_option_undef(chunk))
-    @JsRuntime.undefined()
-  }))
+pub fn ReadableStreamDefaultController::enqueue(
+  self : ReadableStreamDefaultController,
+  chunk? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      streams_readablestreamdefaultcontroller_enqueue(
+        self,
+        @JsRuntime.from_option_undef(chunk),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn streams_readablestreamdefaultcontroller_error(readablestreamdefaultcontroller_self : ReadableStreamDefaultController, e : @JsRuntime.Any) -> Unit =
+extern "js" fn streams_readablestreamdefaultcontroller_error(
+  readablestreamdefaultcontroller_self : ReadableStreamDefaultController,
+  e : @JsRuntime.Any,
+) -> Unit =
   #| (readablestreamdefaultcontroller_self, e) => readablestreamdefaultcontroller_self.error(e)
 
 ///|
 /// Calls `ReadableStreamDefaultController.prototype.error()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamDefaultController/error
-pub fn ReadableStreamDefaultController::error(self : ReadableStreamDefaultController, e? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    streams_readablestreamdefaultcontroller_error(self, @JsRuntime.from_option_undef(e))
-    @JsRuntime.undefined()
-  }))
+pub fn ReadableStreamDefaultController::error(
+  self : ReadableStreamDefaultController,
+  e? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      streams_readablestreamdefaultcontroller_error(
+        self,
+        @JsRuntime.from_option_undef(e),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1370,23 +1946,31 @@ pub type WritableStreamDefaultController
 ///|
 /// View this `WritableStreamDefaultController` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WritableStreamDefaultController
-pub fn WritableStreamDefaultController::as_any(self : WritableStreamDefaultController) -> @JsRuntime.Any = "%identity"
+pub fn WritableStreamDefaultController::as_any(
+  self : WritableStreamDefaultController,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `WritableStreamDefaultController` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WritableStreamDefaultController
-pub impl @JsRuntime.JsValue for WritableStreamDefaultController with as_any(self : WritableStreamDefaultController) {
+pub impl @JsRuntime.JsValue for WritableStreamDefaultController with fn as_any(
+  self : WritableStreamDefaultController,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn streams_writablestreamdefaultcontroller_cast(v : @JsRuntime.Any) -> Bool =
+extern "js" fn streams_writablestreamdefaultcontroller_cast(
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (v) => { try { const C = globalThis.WritableStreamDefaultController; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof WritableStreamDefaultController` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WritableStreamDefaultController
-pub fn[S : @JsRuntime.JsValue] WritableStreamDefaultController::cast(value : S) -> WritableStreamDefaultController? {
+pub fn[S : @JsRuntime.JsValue] WritableStreamDefaultController::cast(
+  value : S,
+) -> WritableStreamDefaultController? {
   let raw = value.as_any()
   if streams_writablestreamdefaultcontroller_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -1396,28 +1980,43 @@ pub fn[S : @JsRuntime.JsValue] WritableStreamDefaultController::cast(value : S) 
 }
 
 ///|
-extern "js" fn streams_writablestreamdefaultcontroller_get_signal(writablestreamdefaultcontroller_self : WritableStreamDefaultController) -> @Abort.AbortSignal =
+extern "js" fn streams_writablestreamdefaultcontroller_get_signal(
+  writablestreamdefaultcontroller_self : WritableStreamDefaultController,
+) -> @Abort.AbortSignal =
   #| (writablestreamdefaultcontroller_self) => writablestreamdefaultcontroller_self.signal
 
 ///|
 /// Reads `WritableStreamDefaultController.prototype.signal`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WritableStreamDefaultController/signal
-pub fn WritableStreamDefaultController::signal(self : WritableStreamDefaultController) -> @Abort.AbortSignal {
+pub fn WritableStreamDefaultController::signal(
+  self : WritableStreamDefaultController,
+) -> @Abort.AbortSignal {
   streams_writablestreamdefaultcontroller_get_signal(self)
 }
 
 ///|
-extern "js" fn streams_writablestreamdefaultcontroller_error(writablestreamdefaultcontroller_self : WritableStreamDefaultController, e : @JsRuntime.Any) -> Unit =
+extern "js" fn streams_writablestreamdefaultcontroller_error(
+  writablestreamdefaultcontroller_self : WritableStreamDefaultController,
+  e : @JsRuntime.Any,
+) -> Unit =
   #| (writablestreamdefaultcontroller_self, e) => writablestreamdefaultcontroller_self.error(e)
 
 ///|
 /// Calls `WritableStreamDefaultController.prototype.error()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WritableStreamDefaultController/error
-pub fn WritableStreamDefaultController::error(self : WritableStreamDefaultController, e? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    streams_writablestreamdefaultcontroller_error(self, @JsRuntime.from_option_undef(e))
-    @JsRuntime.undefined()
-  }))
+pub fn WritableStreamDefaultController::error(
+  self : WritableStreamDefaultController,
+  e? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      streams_writablestreamdefaultcontroller_error(
+        self,
+        @JsRuntime.from_option_undef(e),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1429,23 +2028,31 @@ pub type TransformStreamDefaultController
 ///|
 /// View this `TransformStreamDefaultController` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TransformStreamDefaultController
-pub fn TransformStreamDefaultController::as_any(self : TransformStreamDefaultController) -> @JsRuntime.Any = "%identity"
+pub fn TransformStreamDefaultController::as_any(
+  self : TransformStreamDefaultController,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `TransformStreamDefaultController` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TransformStreamDefaultController
-pub impl @JsRuntime.JsValue for TransformStreamDefaultController with as_any(self : TransformStreamDefaultController) {
+pub impl @JsRuntime.JsValue for TransformStreamDefaultController with fn as_any(
+  self : TransformStreamDefaultController,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn streams_transformstreamdefaultcontroller_cast(v : @JsRuntime.Any) -> Bool =
+extern "js" fn streams_transformstreamdefaultcontroller_cast(
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (v) => { try { const C = globalThis.TransformStreamDefaultController; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof TransformStreamDefaultController` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TransformStreamDefaultController
-pub fn[S : @JsRuntime.JsValue] TransformStreamDefaultController::cast(value : S) -> TransformStreamDefaultController? {
+pub fn[S : @JsRuntime.JsValue] TransformStreamDefaultController::cast(
+  value : S,
+) -> TransformStreamDefaultController? {
   let raw = value.as_any()
   if streams_transformstreamdefaultcontroller_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -1455,55 +2062,88 @@ pub fn[S : @JsRuntime.JsValue] TransformStreamDefaultController::cast(value : S)
 }
 
 ///|
-extern "js" fn streams_transformstreamdefaultcontroller_get_desired_size(transformstreamdefaultcontroller_self : TransformStreamDefaultController) -> @JsRuntime.Any =
+extern "js" fn streams_transformstreamdefaultcontroller_get_desired_size(
+  transformstreamdefaultcontroller_self : TransformStreamDefaultController,
+) -> @JsRuntime.Any =
   #| (transformstreamdefaultcontroller_self) => transformstreamdefaultcontroller_self.desiredSize
 
 ///|
 /// Reads `TransformStreamDefaultController.prototype.desiredSize`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TransformStreamDefaultController/desiredSize
-pub fn TransformStreamDefaultController::desired_size(self : TransformStreamDefaultController) -> Double? {
-  @JsRuntime.identity_option(streams_transformstreamdefaultcontroller_get_desired_size(self))
+pub fn TransformStreamDefaultController::desired_size(
+  self : TransformStreamDefaultController,
+) -> Double? {
+  @JsRuntime.identity_option(
+    streams_transformstreamdefaultcontroller_get_desired_size(self),
+  )
 }
 
 ///|
-extern "js" fn streams_transformstreamdefaultcontroller_enqueue(transformstreamdefaultcontroller_self : TransformStreamDefaultController, chunk : @JsRuntime.Any) -> Unit =
+extern "js" fn streams_transformstreamdefaultcontroller_enqueue(
+  transformstreamdefaultcontroller_self : TransformStreamDefaultController,
+  chunk : @JsRuntime.Any,
+) -> Unit =
   #| (transformstreamdefaultcontroller_self, chunk) => transformstreamdefaultcontroller_self.enqueue(chunk)
 
 ///|
 /// Calls `TransformStreamDefaultController.prototype.enqueue()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TransformStreamDefaultController/enqueue
-pub fn TransformStreamDefaultController::enqueue(self : TransformStreamDefaultController, chunk? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    streams_transformstreamdefaultcontroller_enqueue(self, @JsRuntime.from_option_undef(chunk))
-    @JsRuntime.undefined()
-  }))
+pub fn TransformStreamDefaultController::enqueue(
+  self : TransformStreamDefaultController,
+  chunk? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      streams_transformstreamdefaultcontroller_enqueue(
+        self,
+        @JsRuntime.from_option_undef(chunk),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn streams_transformstreamdefaultcontroller_error(transformstreamdefaultcontroller_self : TransformStreamDefaultController, reason : @JsRuntime.Any) -> Unit =
+extern "js" fn streams_transformstreamdefaultcontroller_error(
+  transformstreamdefaultcontroller_self : TransformStreamDefaultController,
+  reason : @JsRuntime.Any,
+) -> Unit =
   #| (transformstreamdefaultcontroller_self, reason) => transformstreamdefaultcontroller_self.error(reason)
 
 ///|
 /// Calls `TransformStreamDefaultController.prototype.error()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TransformStreamDefaultController/error
-pub fn TransformStreamDefaultController::error(self : TransformStreamDefaultController, reason? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    streams_transformstreamdefaultcontroller_error(self, @JsRuntime.from_option_undef(reason))
-    @JsRuntime.undefined()
-  }))
+pub fn TransformStreamDefaultController::error(
+  self : TransformStreamDefaultController,
+  reason? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      streams_transformstreamdefaultcontroller_error(
+        self,
+        @JsRuntime.from_option_undef(reason),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn streams_transformstreamdefaultcontroller_terminate(transformstreamdefaultcontroller_self : TransformStreamDefaultController) -> Unit =
+extern "js" fn streams_transformstreamdefaultcontroller_terminate(
+  transformstreamdefaultcontroller_self : TransformStreamDefaultController,
+) -> Unit =
   #| (transformstreamdefaultcontroller_self) => transformstreamdefaultcontroller_self.terminate()
 
 ///|
 /// Calls `TransformStreamDefaultController.prototype.terminate()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TransformStreamDefaultController/terminate
-pub fn TransformStreamDefaultController::terminate(self : TransformStreamDefaultController) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    streams_transformstreamdefaultcontroller_terminate(self)
-    @JsRuntime.undefined()
-  }))
+pub fn TransformStreamDefaultController::terminate(
+  self : TransformStreamDefaultController,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      streams_transformstreamdefaultcontroller_terminate(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
-

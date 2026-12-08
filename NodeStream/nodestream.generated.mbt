@@ -16,7 +16,7 @@ fn RawStreamChunk::as_any(self : RawStreamChunk) -> @JsRuntime.Any = "%identity"
 /// Values accepted as a Node stream chunk (`String`, `Bytes`, `FixedArray[Byte]`, `StreamChunk`).
 /// Docs: https://nodejs.org/api/stream.html
 pub(open) trait ToStreamChunk {
-  to_stream_chunk(Self) -> RawStreamChunk
+  fn to_stream_chunk(Self) -> RawStreamChunk
 }
 
 ///|
@@ -33,7 +33,7 @@ pub fn StreamChunk::as_any(self : StreamChunk) -> @JsRuntime.Any = "%identity"
 ///|
 /// `StreamChunk` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/stream.html
-pub impl @JsRuntime.JsValue for StreamChunk with as_any(self : StreamChunk) {
+pub impl @JsRuntime.JsValue for StreamChunk with fn as_any(self : StreamChunk) {
   self.as_any()
 }
 
@@ -55,7 +55,10 @@ pub fn StreamChunk::is_text(self : StreamChunk) -> Bool {
 /// Return `true` when this chunk is a `Uint8Array` / Node `Buffer`.
 /// Docs: https://nodejs.org/api/stream.html
 pub fn StreamChunk::is_bytes(self : StreamChunk) -> Bool {
-  @JsRuntime.js_instanceof(self.as_any(), @JsRuntime.global_this()["Uint8Array"])
+  @JsRuntime.js_instanceof(
+    self.as_any(),
+    @JsRuntime.global_this()["Uint8Array"],
+  )
 }
 
 ///|
@@ -79,28 +82,32 @@ pub fn StreamChunk::as_bytes(self : StreamChunk) -> Bytes {
 ///|
 /// `String` implements `ToStreamChunk`.
 /// Docs: https://nodejs.org/api/stream.html
-pub impl ToStreamChunk for String with to_stream_chunk(self : String) {
+pub impl ToStreamChunk for String with fn to_stream_chunk(self : String) {
   raw_stream_chunk_from_any(@JsRuntime.any(self))
 }
 
 ///|
 /// `Bytes` implements `ToStreamChunk`.
 /// Docs: https://nodejs.org/api/stream.html
-pub impl ToStreamChunk for Bytes with to_stream_chunk(self : Bytes) {
+pub impl ToStreamChunk for Bytes with fn to_stream_chunk(self : Bytes) {
   raw_stream_chunk_from_any(@JsRuntime.bytes_to_uint8_array(self))
 }
 
 ///|
 /// `FixedArray[Byte]` implements `ToStreamChunk`.
 /// Docs: https://nodejs.org/api/stream.html
-pub impl ToStreamChunk for FixedArray[Byte] with to_stream_chunk(self : FixedArray[Byte]) {
+pub impl ToStreamChunk for FixedArray[Byte] with fn to_stream_chunk(
+  self : FixedArray[Byte],
+) {
   raw_stream_chunk_from_any(@JsRuntime.any(self))
 }
 
 ///|
 /// `StreamChunk` implements `ToStreamChunk`.
 /// Docs: https://nodejs.org/api/stream.html
-pub impl ToStreamChunk for StreamChunk with to_stream_chunk(self : StreamChunk) {
+pub impl ToStreamChunk for StreamChunk with fn to_stream_chunk(
+  self : StreamChunk,
+) {
   raw_stream_chunk_from_any(self.as_any())
 }
 
@@ -130,12 +137,16 @@ pub(all) enum StreamListener {
 ///|
 /// Convert this `StreamListener` into its JS callback witness.
 /// Docs: https://nodejs.org/api/stream.html
-pub fn StreamListener::to_stream_listener(self : StreamListener) -> RawStreamListener {
-  raw_stream_listener_from_any(match self {
-    Chunk(f) => @JsRuntime.from_fn1(f)
-    Unit(f) => @JsRuntime.from_fn0(f)
-    Raw(a) => a
-  })
+pub fn StreamListener::to_stream_listener(
+  self : StreamListener,
+) -> RawStreamListener {
+  raw_stream_listener_from_any(
+    match self {
+      Chunk(f) => @JsRuntime.from_fn1(f)
+      Unit(f) => @JsRuntime.from_fn0(f)
+      Raw(a) => a
+    },
+  )
 }
 
 ///|
@@ -152,7 +163,9 @@ pub fn StreamListener::as_any(self : StreamListener) -> @JsRuntime.Any {
 ///|
 /// `StreamListener` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/stream.html
-pub impl @JsRuntime.JsValue for StreamListener with as_any(self : StreamListener) {
+pub impl @JsRuntime.JsValue for StreamListener with fn as_any(
+  self : StreamListener,
+) {
   self.as_any()
 }
 
@@ -170,12 +183,15 @@ pub fn Duplex::as_any(self : Duplex) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Duplex` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/stream.html
-pub impl @JsRuntime.JsValue for Duplex with as_any(self : Duplex) {
+pub impl @JsRuntime.JsValue for Duplex with fn as_any(self : Duplex) {
   self.as_any()
 }
 
 ///|
-extern "js" fn nodestream_duplex_cast(__m : @JsRuntime.Any, v : @JsRuntime.Any) -> Bool =
+extern "js" fn nodestream_duplex_cast(
+  __m : @JsRuntime.Any,
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (__m, v) => { try { const C = __m.Duplex; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
@@ -194,7 +210,14 @@ pub fn[S : @JsRuntime.JsValue] Duplex::cast(value : S) -> Duplex? {
 }
 
 ///|
-extern "js" fn nodestream_duplex_new(__m : @JsRuntime.Any, high_water_mark : @JsRuntime.Any, encoding : @JsRuntime.Any, object_mode : @JsRuntime.Any, decode_strings : @JsRuntime.Any, allow_half_open : @JsRuntime.Any) -> Duplex =
+extern "js" fn nodestream_duplex_new(
+  __m : @JsRuntime.Any,
+  high_water_mark : @JsRuntime.Any,
+  encoding : @JsRuntime.Any,
+  object_mode : @JsRuntime.Any,
+  decode_strings : @JsRuntime.Any,
+  allow_half_open : @JsRuntime.Any,
+) -> Duplex =
   #| (__m, high_water_mark, encoding, object_mode, decode_strings, allow_half_open) => {
   #|   let _i;
   #|   if (high_water_mark !== undefined) (_i || (_i = {})).highWaterMark = high_water_mark;
@@ -209,9 +232,28 @@ extern "js" fn nodestream_duplex_new(__m : @JsRuntime.Any, high_water_mark : @Js
 /// Creates a `stream.Duplex` (`new stream.Duplex(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/stream.html
-pub fn Duplex::new(high_water_mark? : Int, encoding? : String, object_mode? : Bool, decode_strings? : Bool, allow_half_open? : Bool) -> Duplex raise @JsRuntime.JsError {
+pub fn Duplex::new(
+  high_water_mark? : Int32,
+  encoding? : String,
+  object_mode? : Bool,
+  decode_strings? : Bool,
+  allow_half_open? : Bool,
+) -> Duplex raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_duplex_new(node_module(), @JsRuntime.from_option_undef(high_water_mark), @JsRuntime.from_option_undef(encoding), @JsRuntime.from_option_undef(object_mode), @JsRuntime.from_option_undef(decode_strings), @JsRuntime.from_option_undef(allow_half_open))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodestream_duplex_new(
+          node_module(),
+          @JsRuntime.from_option_undef(high_water_mark),
+          @JsRuntime.from_option_undef(encoding),
+          @JsRuntime.from_option_undef(object_mode),
+          @JsRuntime.from_option_undef(decode_strings),
+          @JsRuntime.from_option_undef(allow_half_open),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -226,25 +268,49 @@ pub fn Duplex::readable(self : Duplex) -> Bool {
 }
 
 ///|
-extern "js" fn nodestream_duplex_pipe(duplex_self : Duplex, destination : Writable) -> Writable =
+extern "js" fn nodestream_duplex_pipe(
+  duplex_self : Duplex,
+  destination : Writable,
+) -> Writable =
   #| (duplex_self, destination) => duplex_self.pipe(destination)
 
 ///|
 /// Calls `stream.Duplex.prototype.pipe()`.
 /// Docs: https://nodejs.org/api/stream.html
-pub fn Duplex::pipe(self : Duplex, destination : Writable) -> Writable raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_duplex_pipe(self, destination)) }))
+pub fn Duplex::pipe(
+  self : Duplex,
+  destination : Writable,
+) -> Writable raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodestream_duplex_pipe(self, destination))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestream_duplex_on(duplex_self : Duplex, event : String, listener : RawStreamListener) -> Duplex =
+extern "js" fn nodestream_duplex_on(
+  duplex_self : Duplex,
+  event : String,
+  listener : RawStreamListener,
+) -> Duplex =
   #| (duplex_self, event, listener) => duplex_self.on(event, listener)
 
 ///|
 /// Calls `stream.Duplex.prototype.on()`.
 /// Docs: https://nodejs.org/api/stream.html
-pub fn Duplex::on(self : Duplex, event : String, listener : StreamListener) -> Duplex raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_duplex_on(self, event, listener.to_stream_listener())) }))
+pub fn Duplex::on(
+  self : Duplex,
+  event : String,
+  listener : StreamListener,
+) -> Duplex raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodestream_duplex_on(self, event, listener.to_stream_listener()),
+      )
+    }),
+  )
 }
 
 ///|
@@ -255,7 +321,11 @@ extern "js" fn nodestream_duplex_pause(duplex_self : Duplex) -> Duplex =
 /// Calls `stream.Duplex.prototype.pause()`.
 /// Docs: https://nodejs.org/api/stream.html
 pub fn Duplex::pause(self : Duplex) -> Duplex raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_duplex_pause(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodestream_duplex_pause(self))
+    }),
+  )
 }
 
 ///|
@@ -266,29 +336,57 @@ extern "js" fn nodestream_duplex_resume_(duplex_self : Duplex) -> Duplex =
 /// Calls `stream.Duplex.prototype.resume()`.
 /// Docs: https://nodejs.org/api/stream.html
 pub fn Duplex::resume_(self : Duplex) -> Duplex raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_duplex_resume_(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodestream_duplex_resume_(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestream_duplex_read(duplex_self : Duplex, size : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn nodestream_duplex_read(
+  duplex_self : Duplex,
+  size : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (duplex_self, size) => (size === undefined ? duplex_self.read() : duplex_self.read(size))
 
 ///|
 /// Calls `stream.Duplex.prototype.read()`.
 /// Docs: https://nodejs.org/api/stream.html
-pub fn Duplex::read(self : Duplex, size? : Int) -> StreamChunk? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_duplex_read(self, @JsRuntime.from_option_undef(size))) })))
+pub fn Duplex::read(
+  self : Duplex,
+  size? : Int32,
+) -> StreamChunk? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          nodestream_duplex_read(self, @JsRuntime.from_option_undef(size)),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn nodestream_duplex_write(duplex_self : Duplex, chunk : RawStreamChunk) -> Bool =
+extern "js" fn nodestream_duplex_write(
+  duplex_self : Duplex,
+  chunk : RawStreamChunk,
+) -> Bool =
   #| (duplex_self, chunk) => duplex_self.write(chunk)
 
 ///|
 /// Calls `stream.Duplex.prototype.write()`.
 /// Docs: https://nodejs.org/api/stream.html
-pub fn[C : ToStreamChunk] Duplex::write(self : Duplex, chunk : C) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_duplex_write(self, chunk.to_stream_chunk())) }))
+pub fn[C : ToStreamChunk] Duplex::write(
+  self : Duplex,
+  chunk : C,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodestream_duplex_write(self, chunk.to_stream_chunk()))
+    }),
+  )
 }
 
 ///|
@@ -299,10 +397,12 @@ extern "js" fn nodestream_duplex_end(duplex_self : Duplex) -> Unit =
 /// Calls `stream.Duplex.prototype.end()`.
 /// Docs: https://nodejs.org/api/stream.html
 pub fn Duplex::end(self : Duplex) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodestream_duplex_end(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodestream_duplex_end(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -313,7 +413,11 @@ extern "js" fn nodestream_duplex_destroy(duplex_self : Duplex) -> Duplex =
 /// Calls `stream.Duplex.prototype.destroy()`.
 /// Docs: https://nodejs.org/api/stream.html
 pub fn Duplex::destroy(self : Duplex) -> Duplex raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_duplex_destroy(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodestream_duplex_destroy(self))
+    }),
+  )
 }
 
 ///|
@@ -324,10 +428,12 @@ extern "js" fn nodestream_duplex_cork(duplex_self : Duplex) -> Unit =
 /// Calls `stream.Duplex.prototype.cork()`.
 /// Docs: https://nodejs.org/api/stream.html
 pub fn Duplex::cork(self : Duplex) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodestream_duplex_cork(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodestream_duplex_cork(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -338,10 +444,12 @@ extern "js" fn nodestream_duplex_uncork(duplex_self : Duplex) -> Unit =
 /// Calls `stream.Duplex.prototype.uncork()`.
 /// Docs: https://nodejs.org/api/stream.html
 pub fn Duplex::uncork(self : Duplex) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodestream_duplex_uncork(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodestream_duplex_uncork(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -358,12 +466,15 @@ pub fn Readable::as_any(self : Readable) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Readable` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/stream.html
-pub impl @JsRuntime.JsValue for Readable with as_any(self : Readable) {
+pub impl @JsRuntime.JsValue for Readable with fn as_any(self : Readable) {
   self.as_any()
 }
 
 ///|
-extern "js" fn nodestream_readable_cast(__m : @JsRuntime.Any, v : @JsRuntime.Any) -> Bool =
+extern "js" fn nodestream_readable_cast(
+  __m : @JsRuntime.Any,
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (__m, v) => { try { const C = __m.Readable; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
@@ -382,7 +493,9 @@ pub fn[S : @JsRuntime.JsValue] Readable::cast(value : S) -> Readable? {
 }
 
 ///|
-extern "js" fn nodestream_readable_get_readable(readable_self : Readable) -> Bool =
+extern "js" fn nodestream_readable_get_readable(
+  readable_self : Readable,
+) -> Bool =
   #| (readable_self) => readable_self.readable
 
 ///|
@@ -393,25 +506,49 @@ pub fn Readable::readable(self : Readable) -> Bool {
 }
 
 ///|
-extern "js" fn nodestream_readable_pipe(readable_self : Readable, destination : Writable) -> Writable =
+extern "js" fn nodestream_readable_pipe(
+  readable_self : Readable,
+  destination : Writable,
+) -> Writable =
   #| (readable_self, destination) => readable_self.pipe(destination)
 
 ///|
 /// Calls `stream.Readable.prototype.pipe()`.
 /// Docs: https://nodejs.org/api/stream.html
-pub fn Readable::pipe(self : Readable, destination : Writable) -> Writable raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_readable_pipe(self, destination)) }))
+pub fn Readable::pipe(
+  self : Readable,
+  destination : Writable,
+) -> Writable raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodestream_readable_pipe(self, destination))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestream_readable_on(readable_self : Readable, event : String, listener : RawStreamListener) -> Readable =
+extern "js" fn nodestream_readable_on(
+  readable_self : Readable,
+  event : String,
+  listener : RawStreamListener,
+) -> Readable =
   #| (readable_self, event, listener) => readable_self.on(event, listener)
 
 ///|
 /// Calls `stream.Readable.prototype.on()`.
 /// Docs: https://nodejs.org/api/stream.html
-pub fn Readable::on(self : Readable, event : String, listener : StreamListener) -> Readable raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_readable_on(self, event, listener.to_stream_listener())) }))
+pub fn Readable::on(
+  self : Readable,
+  event : String,
+  listener : StreamListener,
+) -> Readable raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodestream_readable_on(self, event, listener.to_stream_listener()),
+      )
+    }),
+  )
 }
 
 ///|
@@ -422,66 +559,118 @@ extern "js" fn nodestream_readable_pause(readable_self : Readable) -> Readable =
 /// Calls `stream.Readable.prototype.pause()`.
 /// Docs: https://nodejs.org/api/stream.html
 pub fn Readable::pause(self : Readable) -> Readable raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_readable_pause(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodestream_readable_pause(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestream_readable_resume_(readable_self : Readable) -> Readable =
+extern "js" fn nodestream_readable_resume_(
+  readable_self : Readable,
+) -> Readable =
   #| (readable_self) => readable_self.resume()
 
 ///|
 /// Calls `stream.Readable.prototype.resume()`.
 /// Docs: https://nodejs.org/api/stream.html
 pub fn Readable::resume_(self : Readable) -> Readable raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_readable_resume_(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodestream_readable_resume_(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestream_readable_read(readable_self : Readable, size : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn nodestream_readable_read(
+  readable_self : Readable,
+  size : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (readable_self, size) => (size === undefined ? readable_self.read() : readable_self.read(size))
 
 ///|
 /// Calls `stream.Readable.prototype.read()`.
 /// Docs: https://nodejs.org/api/stream.html
-pub fn Readable::read(self : Readable, size? : Int) -> StreamChunk? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_readable_read(self, @JsRuntime.from_option_undef(size))) })))
+pub fn Readable::read(
+  self : Readable,
+  size? : Int32,
+) -> StreamChunk? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          nodestream_readable_read(self, @JsRuntime.from_option_undef(size)),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn nodestream_readable_destroy(readable_self : Readable) -> Readable =
+extern "js" fn nodestream_readable_destroy(
+  readable_self : Readable,
+) -> Readable =
   #| (readable_self) => readable_self.destroy()
 
 ///|
 /// Calls `stream.Readable.prototype.destroy()`.
 /// Docs: https://nodejs.org/api/stream.html
 pub fn Readable::destroy(self : Readable) -> Readable raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_readable_destroy(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodestream_readable_destroy(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestream_readable_to_web(__m : @JsRuntime.Any, stream_readable : Readable) -> @Streams.ReadableStream =
+extern "js" fn nodestream_readable_to_web(
+  __m : @JsRuntime.Any,
+  stream_readable : Readable,
+) -> @Streams.ReadableStream =
   #| (__m, stream_readable) => __m.Readable.toWeb(stream_readable)
 
 ///|
 /// Calls `stream.Readable.toWeb()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/stream.html
-pub fn Readable::to_web(stream_readable : Readable) -> @Streams.ReadableStream raise @JsRuntime.JsError {
+pub fn Readable::to_web(
+  stream_readable : Readable,
+) -> @Streams.ReadableStream raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_readable_to_web(node_module(), stream_readable)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodestream_readable_to_web(node_module(), stream_readable),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestream_readable_from_web(__m : @JsRuntime.Any, readable_stream : @Streams.ReadableStream) -> Readable =
+extern "js" fn nodestream_readable_from_web(
+  __m : @JsRuntime.Any,
+  readable_stream : @Streams.ReadableStream,
+) -> Readable =
   #| (__m, readable_stream) => __m.Readable.fromWeb(readable_stream)
 
 ///|
 /// Calls `stream.Readable.fromWeb()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/stream.html
-pub fn Readable::from_web(readable_stream : @Streams.ReadableStream) -> Readable raise @JsRuntime.JsError {
+pub fn Readable::from_web(
+  readable_stream : @Streams.ReadableStream,
+) -> Readable raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_readable_from_web(node_module(), readable_stream)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodestream_readable_from_web(node_module(), readable_stream),
+      )
+    }),
+  )
 }
 
 ///|
@@ -498,12 +687,15 @@ pub fn Writable::as_any(self : Writable) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Writable` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/stream.html
-pub impl @JsRuntime.JsValue for Writable with as_any(self : Writable) {
+pub impl @JsRuntime.JsValue for Writable with fn as_any(self : Writable) {
   self.as_any()
 }
 
 ///|
-extern "js" fn nodestream_writable_cast(__m : @JsRuntime.Any, v : @JsRuntime.Any) -> Bool =
+extern "js" fn nodestream_writable_cast(
+  __m : @JsRuntime.Any,
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (__m, v) => { try { const C = __m.Writable; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
@@ -522,14 +714,26 @@ pub fn[S : @JsRuntime.JsValue] Writable::cast(value : S) -> Writable? {
 }
 
 ///|
-extern "js" fn nodestream_writable_write(writable_self : Writable, chunk : RawStreamChunk) -> Bool =
+extern "js" fn nodestream_writable_write(
+  writable_self : Writable,
+  chunk : RawStreamChunk,
+) -> Bool =
   #| (writable_self, chunk) => writable_self.write(chunk)
 
 ///|
 /// Calls `stream.Writable.prototype.write()`.
 /// Docs: https://nodejs.org/api/stream.html
-pub fn[C : ToStreamChunk] Writable::write(self : Writable, chunk : C) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_writable_write(self, chunk.to_stream_chunk())) }))
+pub fn[C : ToStreamChunk] Writable::write(
+  self : Writable,
+  chunk : C,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodestream_writable_write(self, chunk.to_stream_chunk()),
+      )
+    }),
+  )
 }
 
 ///|
@@ -540,32 +744,54 @@ extern "js" fn nodestream_writable_end(writable_self : Writable) -> Unit =
 /// Calls `stream.Writable.prototype.end()`.
 /// Docs: https://nodejs.org/api/stream.html
 pub fn Writable::end(self : Writable) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodestream_writable_end(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodestream_writable_end(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestream_writable_on(writable_self : Writable, event : String, listener : RawStreamListener) -> Writable =
+extern "js" fn nodestream_writable_on(
+  writable_self : Writable,
+  event : String,
+  listener : RawStreamListener,
+) -> Writable =
   #| (writable_self, event, listener) => writable_self.on(event, listener)
 
 ///|
 /// Calls `stream.Writable.prototype.on()`.
 /// Docs: https://nodejs.org/api/stream.html
-pub fn Writable::on(self : Writable, event : String, listener : StreamListener) -> Writable raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_writable_on(self, event, listener.to_stream_listener())) }))
+pub fn Writable::on(
+  self : Writable,
+  event : String,
+  listener : StreamListener,
+) -> Writable raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodestream_writable_on(self, event, listener.to_stream_listener()),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestream_writable_destroy(writable_self : Writable) -> Writable =
+extern "js" fn nodestream_writable_destroy(
+  writable_self : Writable,
+) -> Writable =
   #| (writable_self) => writable_self.destroy()
 
 ///|
 /// Calls `stream.Writable.prototype.destroy()`.
 /// Docs: https://nodejs.org/api/stream.html
 pub fn Writable::destroy(self : Writable) -> Writable raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_writable_destroy(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodestream_writable_destroy(self))
+    }),
+  )
 }
 
 ///|
@@ -576,10 +802,12 @@ extern "js" fn nodestream_writable_cork(writable_self : Writable) -> Unit =
 /// Calls `stream.Writable.prototype.cork()`.
 /// Docs: https://nodejs.org/api/stream.html
 pub fn Writable::cork(self : Writable) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodestream_writable_cork(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodestream_writable_cork(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -590,36 +818,60 @@ extern "js" fn nodestream_writable_uncork(writable_self : Writable) -> Unit =
 /// Calls `stream.Writable.prototype.uncork()`.
 /// Docs: https://nodejs.org/api/stream.html
 pub fn Writable::uncork(self : Writable) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodestream_writable_uncork(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodestream_writable_uncork(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestream_writable_to_web(__m : @JsRuntime.Any, stream_writable : Writable) -> @Streams.WritableStream =
+extern "js" fn nodestream_writable_to_web(
+  __m : @JsRuntime.Any,
+  stream_writable : Writable,
+) -> @Streams.WritableStream =
   #| (__m, stream_writable) => __m.Writable.toWeb(stream_writable)
 
 ///|
 /// Calls `stream.Writable.toWeb()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/stream.html
-pub fn Writable::to_web(stream_writable : Writable) -> @Streams.WritableStream raise @JsRuntime.JsError {
+pub fn Writable::to_web(
+  stream_writable : Writable,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_writable_to_web(node_module(), stream_writable)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodestream_writable_to_web(node_module(), stream_writable),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestream_writable_from_web(__m : @JsRuntime.Any, writable_stream : @Streams.WritableStream) -> Writable =
+extern "js" fn nodestream_writable_from_web(
+  __m : @JsRuntime.Any,
+  writable_stream : @Streams.WritableStream,
+) -> Writable =
   #| (__m, writable_stream) => __m.Writable.fromWeb(writable_stream)
 
 ///|
 /// Calls `stream.Writable.fromWeb()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/stream.html
-pub fn Writable::from_web(writable_stream : @Streams.WritableStream) -> Writable raise @JsRuntime.JsError {
+pub fn Writable::from_web(
+  writable_stream : @Streams.WritableStream,
+) -> Writable raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_writable_from_web(node_module(), writable_stream)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodestream_writable_from_web(node_module(), writable_stream),
+      )
+    }),
+  )
 }
 
 ///|
@@ -636,12 +888,15 @@ pub fn Transform::as_any(self : Transform) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Transform` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/stream.html
-pub impl @JsRuntime.JsValue for Transform with as_any(self : Transform) {
+pub impl @JsRuntime.JsValue for Transform with fn as_any(self : Transform) {
   self.as_any()
 }
 
 ///|
-extern "js" fn nodestream_transform_cast(__m : @JsRuntime.Any, v : @JsRuntime.Any) -> Bool =
+extern "js" fn nodestream_transform_cast(
+  __m : @JsRuntime.Any,
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (__m, v) => { try { const C = __m.Transform; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
@@ -660,7 +915,14 @@ pub fn[S : @JsRuntime.JsValue] Transform::cast(value : S) -> Transform? {
 }
 
 ///|
-extern "js" fn nodestream_transform_new(__m : @JsRuntime.Any, high_water_mark : @JsRuntime.Any, encoding : @JsRuntime.Any, object_mode : @JsRuntime.Any, decode_strings : @JsRuntime.Any, allow_half_open : @JsRuntime.Any) -> Transform =
+extern "js" fn nodestream_transform_new(
+  __m : @JsRuntime.Any,
+  high_water_mark : @JsRuntime.Any,
+  encoding : @JsRuntime.Any,
+  object_mode : @JsRuntime.Any,
+  decode_strings : @JsRuntime.Any,
+  allow_half_open : @JsRuntime.Any,
+) -> Transform =
   #| (__m, high_water_mark, encoding, object_mode, decode_strings, allow_half_open) => {
   #|   let _i;
   #|   if (high_water_mark !== undefined) (_i || (_i = {})).highWaterMark = high_water_mark;
@@ -675,13 +937,34 @@ extern "js" fn nodestream_transform_new(__m : @JsRuntime.Any, high_water_mark : 
 /// Creates a `stream.Transform` (`new stream.Transform(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/stream.html
-pub fn Transform::new(high_water_mark? : Int, encoding? : String, object_mode? : Bool, decode_strings? : Bool, allow_half_open? : Bool) -> Transform raise @JsRuntime.JsError {
+pub fn Transform::new(
+  high_water_mark? : Int32,
+  encoding? : String,
+  object_mode? : Bool,
+  decode_strings? : Bool,
+  allow_half_open? : Bool,
+) -> Transform raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_transform_new(node_module(), @JsRuntime.from_option_undef(high_water_mark), @JsRuntime.from_option_undef(encoding), @JsRuntime.from_option_undef(object_mode), @JsRuntime.from_option_undef(decode_strings), @JsRuntime.from_option_undef(allow_half_open))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodestream_transform_new(
+          node_module(),
+          @JsRuntime.from_option_undef(high_water_mark),
+          @JsRuntime.from_option_undef(encoding),
+          @JsRuntime.from_option_undef(object_mode),
+          @JsRuntime.from_option_undef(decode_strings),
+          @JsRuntime.from_option_undef(allow_half_open),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestream_transform_get_readable(transform_self : Transform) -> Bool =
+extern "js" fn nodestream_transform_get_readable(
+  transform_self : Transform,
+) -> Bool =
   #| (transform_self) => transform_self.readable
 
 ///|
@@ -692,69 +975,133 @@ pub fn Transform::readable(self : Transform) -> Bool {
 }
 
 ///|
-extern "js" fn nodestream_transform_pipe(transform_self : Transform, destination : Writable) -> Writable =
+extern "js" fn nodestream_transform_pipe(
+  transform_self : Transform,
+  destination : Writable,
+) -> Writable =
   #| (transform_self, destination) => transform_self.pipe(destination)
 
 ///|
 /// Calls `stream.Transform.prototype.pipe()`.
 /// Docs: https://nodejs.org/api/stream.html
-pub fn Transform::pipe(self : Transform, destination : Writable) -> Writable raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_transform_pipe(self, destination)) }))
+pub fn Transform::pipe(
+  self : Transform,
+  destination : Writable,
+) -> Writable raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodestream_transform_pipe(self, destination))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestream_transform_on(transform_self : Transform, event : String, listener : RawStreamListener) -> Transform =
+extern "js" fn nodestream_transform_on(
+  transform_self : Transform,
+  event : String,
+  listener : RawStreamListener,
+) -> Transform =
   #| (transform_self, event, listener) => transform_self.on(event, listener)
 
 ///|
 /// Calls `stream.Transform.prototype.on()`.
 /// Docs: https://nodejs.org/api/stream.html
-pub fn Transform::on(self : Transform, event : String, listener : StreamListener) -> Transform raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_transform_on(self, event, listener.to_stream_listener())) }))
+pub fn Transform::on(
+  self : Transform,
+  event : String,
+  listener : StreamListener,
+) -> Transform raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodestream_transform_on(self, event, listener.to_stream_listener()),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestream_transform_pause(transform_self : Transform) -> Transform =
+extern "js" fn nodestream_transform_pause(
+  transform_self : Transform,
+) -> Transform =
   #| (transform_self) => transform_self.pause()
 
 ///|
 /// Calls `stream.Transform.prototype.pause()`.
 /// Docs: https://nodejs.org/api/stream.html
 pub fn Transform::pause(self : Transform) -> Transform raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_transform_pause(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodestream_transform_pause(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestream_transform_resume_(transform_self : Transform) -> Transform =
+extern "js" fn nodestream_transform_resume_(
+  transform_self : Transform,
+) -> Transform =
   #| (transform_self) => transform_self.resume()
 
 ///|
 /// Calls `stream.Transform.prototype.resume()`.
 /// Docs: https://nodejs.org/api/stream.html
-pub fn Transform::resume_(self : Transform) -> Transform raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_transform_resume_(self)) }))
+pub fn Transform::resume_(
+  self : Transform,
+) -> Transform raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodestream_transform_resume_(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestream_transform_read(transform_self : Transform, size : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn nodestream_transform_read(
+  transform_self : Transform,
+  size : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (transform_self, size) => (size === undefined ? transform_self.read() : transform_self.read(size))
 
 ///|
 /// Calls `stream.Transform.prototype.read()`.
 /// Docs: https://nodejs.org/api/stream.html
-pub fn Transform::read(self : Transform, size? : Int) -> StreamChunk? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_transform_read(self, @JsRuntime.from_option_undef(size))) })))
+pub fn Transform::read(
+  self : Transform,
+  size? : Int32,
+) -> StreamChunk? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          nodestream_transform_read(self, @JsRuntime.from_option_undef(size)),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn nodestream_transform_write(transform_self : Transform, chunk : RawStreamChunk) -> Bool =
+extern "js" fn nodestream_transform_write(
+  transform_self : Transform,
+  chunk : RawStreamChunk,
+) -> Bool =
   #| (transform_self, chunk) => transform_self.write(chunk)
 
 ///|
 /// Calls `stream.Transform.prototype.write()`.
 /// Docs: https://nodejs.org/api/stream.html
-pub fn[C : ToStreamChunk] Transform::write(self : Transform, chunk : C) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_transform_write(self, chunk.to_stream_chunk())) }))
+pub fn[C : ToStreamChunk] Transform::write(
+  self : Transform,
+  chunk : C,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodestream_transform_write(self, chunk.to_stream_chunk()),
+      )
+    }),
+  )
 }
 
 ///|
@@ -765,21 +1112,31 @@ extern "js" fn nodestream_transform_end(transform_self : Transform) -> Unit =
 /// Calls `stream.Transform.prototype.end()`.
 /// Docs: https://nodejs.org/api/stream.html
 pub fn Transform::end(self : Transform) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodestream_transform_end(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodestream_transform_end(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestream_transform_destroy(transform_self : Transform) -> Transform =
+extern "js" fn nodestream_transform_destroy(
+  transform_self : Transform,
+) -> Transform =
   #| (transform_self) => transform_self.destroy()
 
 ///|
 /// Calls `stream.Transform.prototype.destroy()`.
 /// Docs: https://nodejs.org/api/stream.html
-pub fn Transform::destroy(self : Transform) -> Transform raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_transform_destroy(self)) }))
+pub fn Transform::destroy(
+  self : Transform,
+) -> Transform raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodestream_transform_destroy(self))
+    }),
+  )
 }
 
 ///|
@@ -790,10 +1147,12 @@ extern "js" fn nodestream_transform_cork(transform_self : Transform) -> Unit =
 /// Calls `stream.Transform.prototype.cork()`.
 /// Docs: https://nodejs.org/api/stream.html
 pub fn Transform::cork(self : Transform) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodestream_transform_cork(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodestream_transform_cork(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -804,10 +1163,12 @@ extern "js" fn nodestream_transform_uncork(transform_self : Transform) -> Unit =
 /// Calls `stream.Transform.prototype.uncork()`.
 /// Docs: https://nodejs.org/api/stream.html
 pub fn Transform::uncork(self : Transform) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodestream_transform_uncork(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodestream_transform_uncork(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -824,12 +1185,15 @@ pub fn PassThrough::as_any(self : PassThrough) -> @JsRuntime.Any = "%identity"
 ///|
 /// `PassThrough` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/stream.html
-pub impl @JsRuntime.JsValue for PassThrough with as_any(self : PassThrough) {
+pub impl @JsRuntime.JsValue for PassThrough with fn as_any(self : PassThrough) {
   self.as_any()
 }
 
 ///|
-extern "js" fn nodestream_passthrough_cast(__m : @JsRuntime.Any, v : @JsRuntime.Any) -> Bool =
+extern "js" fn nodestream_passthrough_cast(
+  __m : @JsRuntime.Any,
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (__m, v) => { try { const C = __m.PassThrough; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
@@ -848,7 +1212,14 @@ pub fn[S : @JsRuntime.JsValue] PassThrough::cast(value : S) -> PassThrough? {
 }
 
 ///|
-extern "js" fn nodestream_passthrough_new(__m : @JsRuntime.Any, high_water_mark : @JsRuntime.Any, encoding : @JsRuntime.Any, object_mode : @JsRuntime.Any, decode_strings : @JsRuntime.Any, allow_half_open : @JsRuntime.Any) -> PassThrough =
+extern "js" fn nodestream_passthrough_new(
+  __m : @JsRuntime.Any,
+  high_water_mark : @JsRuntime.Any,
+  encoding : @JsRuntime.Any,
+  object_mode : @JsRuntime.Any,
+  decode_strings : @JsRuntime.Any,
+  allow_half_open : @JsRuntime.Any,
+) -> PassThrough =
   #| (__m, high_water_mark, encoding, object_mode, decode_strings, allow_half_open) => {
   #|   let _i;
   #|   if (high_water_mark !== undefined) (_i || (_i = {})).highWaterMark = high_water_mark;
@@ -863,13 +1234,34 @@ extern "js" fn nodestream_passthrough_new(__m : @JsRuntime.Any, high_water_mark 
 /// Creates a `stream.PassThrough` (`new stream.PassThrough(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/stream.html
-pub fn PassThrough::new(high_water_mark? : Int, encoding? : String, object_mode? : Bool, decode_strings? : Bool, allow_half_open? : Bool) -> PassThrough raise @JsRuntime.JsError {
+pub fn PassThrough::new(
+  high_water_mark? : Int32,
+  encoding? : String,
+  object_mode? : Bool,
+  decode_strings? : Bool,
+  allow_half_open? : Bool,
+) -> PassThrough raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_passthrough_new(node_module(), @JsRuntime.from_option_undef(high_water_mark), @JsRuntime.from_option_undef(encoding), @JsRuntime.from_option_undef(object_mode), @JsRuntime.from_option_undef(decode_strings), @JsRuntime.from_option_undef(allow_half_open))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodestream_passthrough_new(
+          node_module(),
+          @JsRuntime.from_option_undef(high_water_mark),
+          @JsRuntime.from_option_undef(encoding),
+          @JsRuntime.from_option_undef(object_mode),
+          @JsRuntime.from_option_undef(decode_strings),
+          @JsRuntime.from_option_undef(allow_half_open),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestream_passthrough_get_readable(passthrough_self : PassThrough) -> Bool =
+extern "js" fn nodestream_passthrough_get_readable(
+  passthrough_self : PassThrough,
+) -> Bool =
   #| (passthrough_self) => passthrough_self.readable
 
 ///|
@@ -880,122 +1272,208 @@ pub fn PassThrough::readable(self : PassThrough) -> Bool {
 }
 
 ///|
-extern "js" fn nodestream_passthrough_pipe(passthrough_self : PassThrough, destination : Writable) -> Writable =
+extern "js" fn nodestream_passthrough_pipe(
+  passthrough_self : PassThrough,
+  destination : Writable,
+) -> Writable =
   #| (passthrough_self, destination) => passthrough_self.pipe(destination)
 
 ///|
 /// Calls `stream.PassThrough.prototype.pipe()`.
 /// Docs: https://nodejs.org/api/stream.html
-pub fn PassThrough::pipe(self : PassThrough, destination : Writable) -> Writable raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_passthrough_pipe(self, destination)) }))
+pub fn PassThrough::pipe(
+  self : PassThrough,
+  destination : Writable,
+) -> Writable raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodestream_passthrough_pipe(self, destination))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestream_passthrough_on(passthrough_self : PassThrough, event : String, listener : RawStreamListener) -> PassThrough =
+extern "js" fn nodestream_passthrough_on(
+  passthrough_self : PassThrough,
+  event : String,
+  listener : RawStreamListener,
+) -> PassThrough =
   #| (passthrough_self, event, listener) => passthrough_self.on(event, listener)
 
 ///|
 /// Calls `stream.PassThrough.prototype.on()`.
 /// Docs: https://nodejs.org/api/stream.html
-pub fn PassThrough::on(self : PassThrough, event : String, listener : StreamListener) -> PassThrough raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_passthrough_on(self, event, listener.to_stream_listener())) }))
+pub fn PassThrough::on(
+  self : PassThrough,
+  event : String,
+  listener : StreamListener,
+) -> PassThrough raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodestream_passthrough_on(self, event, listener.to_stream_listener()),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestream_passthrough_pause(passthrough_self : PassThrough) -> PassThrough =
+extern "js" fn nodestream_passthrough_pause(
+  passthrough_self : PassThrough,
+) -> PassThrough =
   #| (passthrough_self) => passthrough_self.pause()
 
 ///|
 /// Calls `stream.PassThrough.prototype.pause()`.
 /// Docs: https://nodejs.org/api/stream.html
-pub fn PassThrough::pause(self : PassThrough) -> PassThrough raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_passthrough_pause(self)) }))
+pub fn PassThrough::pause(
+  self : PassThrough,
+) -> PassThrough raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodestream_passthrough_pause(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestream_passthrough_resume_(passthrough_self : PassThrough) -> PassThrough =
+extern "js" fn nodestream_passthrough_resume_(
+  passthrough_self : PassThrough,
+) -> PassThrough =
   #| (passthrough_self) => passthrough_self.resume()
 
 ///|
 /// Calls `stream.PassThrough.prototype.resume()`.
 /// Docs: https://nodejs.org/api/stream.html
-pub fn PassThrough::resume_(self : PassThrough) -> PassThrough raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_passthrough_resume_(self)) }))
+pub fn PassThrough::resume_(
+  self : PassThrough,
+) -> PassThrough raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodestream_passthrough_resume_(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestream_passthrough_read(passthrough_self : PassThrough, size : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn nodestream_passthrough_read(
+  passthrough_self : PassThrough,
+  size : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (passthrough_self, size) => (size === undefined ? passthrough_self.read() : passthrough_self.read(size))
 
 ///|
 /// Calls `stream.PassThrough.prototype.read()`.
 /// Docs: https://nodejs.org/api/stream.html
-pub fn PassThrough::read(self : PassThrough, size? : Int) -> StreamChunk? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_passthrough_read(self, @JsRuntime.from_option_undef(size))) })))
+pub fn PassThrough::read(
+  self : PassThrough,
+  size? : Int32,
+) -> StreamChunk? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          nodestream_passthrough_read(self, @JsRuntime.from_option_undef(size)),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn nodestream_passthrough_write(passthrough_self : PassThrough, chunk : RawStreamChunk) -> Bool =
+extern "js" fn nodestream_passthrough_write(
+  passthrough_self : PassThrough,
+  chunk : RawStreamChunk,
+) -> Bool =
   #| (passthrough_self, chunk) => passthrough_self.write(chunk)
 
 ///|
 /// Calls `stream.PassThrough.prototype.write()`.
 /// Docs: https://nodejs.org/api/stream.html
-pub fn[C : ToStreamChunk] PassThrough::write(self : PassThrough, chunk : C) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_passthrough_write(self, chunk.to_stream_chunk())) }))
+pub fn[C : ToStreamChunk] PassThrough::write(
+  self : PassThrough,
+  chunk : C,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodestream_passthrough_write(self, chunk.to_stream_chunk()),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestream_passthrough_end(passthrough_self : PassThrough) -> Unit =
+extern "js" fn nodestream_passthrough_end(
+  passthrough_self : PassThrough,
+) -> Unit =
   #| (passthrough_self) => passthrough_self.end()
 
 ///|
 /// Calls `stream.PassThrough.prototype.end()`.
 /// Docs: https://nodejs.org/api/stream.html
 pub fn PassThrough::end(self : PassThrough) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodestream_passthrough_end(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodestream_passthrough_end(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestream_passthrough_destroy(passthrough_self : PassThrough) -> PassThrough =
+extern "js" fn nodestream_passthrough_destroy(
+  passthrough_self : PassThrough,
+) -> PassThrough =
   #| (passthrough_self) => passthrough_self.destroy()
 
 ///|
 /// Calls `stream.PassThrough.prototype.destroy()`.
 /// Docs: https://nodejs.org/api/stream.html
-pub fn PassThrough::destroy(self : PassThrough) -> PassThrough raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestream_passthrough_destroy(self)) }))
+pub fn PassThrough::destroy(
+  self : PassThrough,
+) -> PassThrough raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodestream_passthrough_destroy(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestream_passthrough_cork(passthrough_self : PassThrough) -> Unit =
+extern "js" fn nodestream_passthrough_cork(
+  passthrough_self : PassThrough,
+) -> Unit =
   #| (passthrough_self) => passthrough_self.cork()
 
 ///|
 /// Calls `stream.PassThrough.prototype.cork()`.
 /// Docs: https://nodejs.org/api/stream.html
 pub fn PassThrough::cork(self : PassThrough) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodestream_passthrough_cork(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodestream_passthrough_cork(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestream_passthrough_uncork(passthrough_self : PassThrough) -> Unit =
+extern "js" fn nodestream_passthrough_uncork(
+  passthrough_self : PassThrough,
+) -> Unit =
   #| (passthrough_self) => passthrough_self.uncork()
 
 ///|
 /// Calls `stream.PassThrough.prototype.uncork()`.
 /// Docs: https://nodejs.org/api/stream.html
 pub fn PassThrough::uncork(self : PassThrough) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodestream_passthrough_uncork(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodestream_passthrough_uncork(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1003,7 +1481,7 @@ extern "js" fn ffi_require_node_module() -> @JsRuntime.Any =
   #| () => (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule("node:stream") : (typeof require === "function" ? require("node:stream") : undefined))
 
 ///|
-let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined() }
+let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined(), }
 
 ///|
 fn node_module() -> @JsRuntime.Any {
@@ -1037,9 +1515,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "NodeStream is not available on this JavaScript host",
+      "NotSupportedError", "NodeStream is not available on this JavaScript host",
     )
   }
 }
-

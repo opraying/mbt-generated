@@ -9,34 +9,46 @@ pub type TextEncoderEncodeIntoResult
 ///|
 /// View this `TextEncoderEncodeIntoResult` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder/encodeInto
-pub fn TextEncoderEncodeIntoResult::as_any(self : TextEncoderEncodeIntoResult) -> @JsRuntime.Any = "%identity"
+pub fn TextEncoderEncodeIntoResult::as_any(
+  self : TextEncoderEncodeIntoResult,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `TextEncoderEncodeIntoResult` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder/encodeInto
-pub impl @JsRuntime.JsValue for TextEncoderEncodeIntoResult with as_any(self : TextEncoderEncodeIntoResult) {
+pub impl @JsRuntime.JsValue for TextEncoderEncodeIntoResult with fn as_any(
+  self : TextEncoderEncodeIntoResult,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn encoding_textencoderencodeintoresult_get_read(bag : TextEncoderEncodeIntoResult) -> Double =
+extern "js" fn encoding_textencoderencodeintoresult_get_read(
+  bag : TextEncoderEncodeIntoResult,
+) -> Double =
   #| (x) => (x == null ? 0 : typeof x.read === "bigint" ? Number(x.read) : x.read)
 
 ///|
 /// Reads `TextEncoderEncodeIntoResult.read`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder/encodeInto
-pub fn TextEncoderEncodeIntoResult::read(self : TextEncoderEncodeIntoResult) -> Double {
+pub fn TextEncoderEncodeIntoResult::read(
+  self : TextEncoderEncodeIntoResult,
+) -> Double {
   encoding_textencoderencodeintoresult_get_read(self)
 }
 
 ///|
-extern "js" fn encoding_textencoderencodeintoresult_get_written(bag : TextEncoderEncodeIntoResult) -> Double =
+extern "js" fn encoding_textencoderencodeintoresult_get_written(
+  bag : TextEncoderEncodeIntoResult,
+) -> Double =
   #| (x) => (x == null ? 0 : typeof x.written === "bigint" ? Number(x.written) : x.written)
 
 ///|
 /// Reads `TextEncoderEncodeIntoResult.written`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder/encodeInto
-pub fn TextEncoderEncodeIntoResult::written(self : TextEncoderEncodeIntoResult) -> Double {
+pub fn TextEncoderEncodeIntoResult::written(
+  self : TextEncoderEncodeIntoResult,
+) -> Double {
   encoding_textencoderencodeintoresult_get_written(self)
 }
 
@@ -54,7 +66,7 @@ pub fn TextDecoder::as_any(self : TextDecoder) -> @JsRuntime.Any = "%identity"
 ///|
 /// `TextDecoder` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TextDecoder
-pub impl @JsRuntime.JsValue for TextDecoder with as_any(self : TextDecoder) {
+pub impl @JsRuntime.JsValue for TextDecoder with fn as_any(self : TextDecoder) {
   self.as_any()
 }
 
@@ -75,7 +87,11 @@ pub fn[S : @JsRuntime.JsValue] TextDecoder::cast(value : S) -> TextDecoder? {
 }
 
 ///|
-extern "js" fn encoding_textdecoder_new(label : @JsRuntime.Any, fatal : @JsRuntime.Any, ignore_bom : @JsRuntime.Any) -> TextDecoder =
+extern "js" fn encoding_textdecoder_new(
+  label : @JsRuntime.Any,
+  fatal : @JsRuntime.Any,
+  ignore_bom : @JsRuntime.Any,
+) -> TextDecoder =
   #| (label, fatal, ignore_bom) => {
   #|   let _i;
   #|   if (fatal !== undefined) (_i || (_i = {})).fatal = fatal;
@@ -86,12 +102,30 @@ extern "js" fn encoding_textdecoder_new(label : @JsRuntime.Any, fatal : @JsRunti
 ///|
 /// Creates a `TextDecoder` (`new TextDecoder(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TextDecoder/TextDecoder
-pub fn TextDecoder::new(label? : String, fatal? : Bool, ignore_bom? : Bool) -> TextDecoder raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(encoding_textdecoder_new(@JsRuntime.from_option_undef(label), @JsRuntime.from_option_undef(fatal), @JsRuntime.from_option_undef(ignore_bom))) }))
+pub fn TextDecoder::new(
+  label? : String,
+  fatal? : Bool,
+  ignore_bom? : Bool,
+) -> TextDecoder raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        encoding_textdecoder_new(
+          @JsRuntime.from_option_undef(label),
+          @JsRuntime.from_option_undef(fatal),
+          @JsRuntime.from_option_undef(ignore_bom),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn encoding_textdecoder_decode(textdecoder_self : TextDecoder, input : @JsRuntime.Any, stream : @JsRuntime.Any) -> String =
+extern "js" fn encoding_textdecoder_decode(
+  textdecoder_self : TextDecoder,
+  input : @JsRuntime.Any,
+  stream : @JsRuntime.Any,
+) -> String =
   #| (textdecoder_self, input, stream) => {
   #|   let _i;
   #|   if (stream !== undefined) (_i || (_i = {})).stream = stream;
@@ -101,12 +135,28 @@ extern "js" fn encoding_textdecoder_decode(textdecoder_self : TextDecoder, input
 ///|
 /// Calls `TextDecoder.prototype.decode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TextDecoder/decode
-pub fn TextDecoder::decode(self : TextDecoder, input? : Bytes, stream? : Bool) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(encoding_textdecoder_decode(self, @JsRuntime.from_option_undef(input), @JsRuntime.from_option_undef(stream))) }))
+pub fn TextDecoder::decode(
+  self : TextDecoder,
+  input? : Bytes,
+  stream? : Bool,
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        encoding_textdecoder_decode(
+          self,
+          @JsRuntime.from_option_undef(input),
+          @JsRuntime.from_option_undef(stream),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn encoding_textdecoder_get_encoding(textdecoder_self : TextDecoder) -> String =
+extern "js" fn encoding_textdecoder_get_encoding(
+  textdecoder_self : TextDecoder,
+) -> String =
   #| (textdecoder_self) => textdecoder_self.encoding
 
 ///|
@@ -117,7 +167,9 @@ pub fn TextDecoder::encoding(self : TextDecoder) -> String {
 }
 
 ///|
-extern "js" fn encoding_textdecoder_get_fatal(textdecoder_self : TextDecoder) -> Bool =
+extern "js" fn encoding_textdecoder_get_fatal(
+  textdecoder_self : TextDecoder,
+) -> Bool =
   #| (textdecoder_self) => textdecoder_self.fatal
 
 ///|
@@ -128,7 +180,9 @@ pub fn TextDecoder::fatal(self : TextDecoder) -> Bool {
 }
 
 ///|
-extern "js" fn encoding_textdecoder_get_ignore_bom(textdecoder_self : TextDecoder) -> Bool =
+extern "js" fn encoding_textdecoder_get_ignore_bom(
+  textdecoder_self : TextDecoder,
+) -> Bool =
   #| (textdecoder_self) => textdecoder_self.ignoreBOM
 
 ///|
@@ -152,7 +206,7 @@ pub fn TextEncoder::as_any(self : TextEncoder) -> @JsRuntime.Any = "%identity"
 ///|
 /// `TextEncoder` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder
-pub impl @JsRuntime.JsValue for TextEncoder with as_any(self : TextEncoder) {
+pub impl @JsRuntime.JsValue for TextEncoder with fn as_any(self : TextEncoder) {
   self.as_any()
 }
 
@@ -180,33 +234,63 @@ extern "js" fn encoding_textencoder_new() -> TextEncoder =
 /// Creates a `TextEncoder` (`new TextEncoder(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder/TextEncoder
 pub fn TextEncoder::new() -> TextEncoder raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(encoding_textencoder_new()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(encoding_textencoder_new()) }),
+  )
 }
 
 ///|
-extern "js" fn encoding_textencoder_encode(textencoder_self : TextEncoder, input : @JsRuntime.Any) -> Bytes =
+extern "js" fn encoding_textencoder_encode(
+  textencoder_self : TextEncoder,
+  input : @JsRuntime.Any,
+) -> Bytes =
   #| (textencoder_self, input) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(textencoder_self.encode(input))
 
 ///|
 /// Calls `TextEncoder.prototype.encode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder/encode
-pub fn TextEncoder::encode(self : TextEncoder, input? : String) -> Bytes raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(encoding_textencoder_encode(self, @JsRuntime.from_option_undef(input))) }))
+pub fn TextEncoder::encode(
+  self : TextEncoder,
+  input? : String,
+) -> Bytes raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        encoding_textencoder_encode(self, @JsRuntime.from_option_undef(input)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn encoding_textencoder_encode_into(textencoder_self : TextEncoder, source : String, destination : FixedArray[Byte]) -> TextEncoderEncodeIntoResult =
+extern "js" fn encoding_textencoder_encode_into(
+  textencoder_self : TextEncoder,
+  source : String,
+  destination : FixedArray[Byte],
+) -> TextEncoderEncodeIntoResult =
   #| (textencoder_self, source, destination) => textencoder_self.encodeInto(source, destination)
 
 ///|
 /// Calls `TextEncoder.prototype.encodeInto()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder/encodeInto
-pub fn TextEncoder::encode_into(self : TextEncoder, source : String, destination : FixedArray[Byte]) -> TextEncoderEncodeIntoResult raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(encoding_textencoder_encode_into(self, source, destination)) }))
+pub fn TextEncoder::encode_into(
+  self : TextEncoder,
+  source : String,
+  destination : FixedArray[Byte],
+) -> TextEncoderEncodeIntoResult raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        encoding_textencoder_encode_into(self, source, destination),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn encoding_textencoder_get_encoding(textencoder_self : TextEncoder) -> String =
+extern "js" fn encoding_textencoder_get_encoding(
+  textencoder_self : TextEncoder,
+) -> String =
   #| (textencoder_self) => textencoder_self.encoding
 
 ///|
@@ -230,7 +314,9 @@ pub fn TextDecoderStream::as_any(self : TextDecoderStream) -> @JsRuntime.Any = "
 ///|
 /// `TextDecoderStream` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TextDecoderStream
-pub impl @JsRuntime.JsValue for TextDecoderStream with as_any(self : TextDecoderStream) {
+pub impl @JsRuntime.JsValue for TextDecoderStream with fn as_any(
+  self : TextDecoderStream,
+) {
   self.as_any()
 }
 
@@ -241,7 +327,9 @@ extern "js" fn encoding_textdecoderstream_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof TextDecoderStream` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TextDecoderStream
-pub fn[S : @JsRuntime.JsValue] TextDecoderStream::cast(value : S) -> TextDecoderStream? {
+pub fn[S : @JsRuntime.JsValue] TextDecoderStream::cast(
+  value : S,
+) -> TextDecoderStream? {
   let raw = value.as_any()
   if encoding_textdecoderstream_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -251,7 +339,11 @@ pub fn[S : @JsRuntime.JsValue] TextDecoderStream::cast(value : S) -> TextDecoder
 }
 
 ///|
-extern "js" fn encoding_textdecoderstream_new(label : @JsRuntime.Any, fatal : @JsRuntime.Any, ignore_bom : @JsRuntime.Any) -> TextDecoderStream =
+extern "js" fn encoding_textdecoderstream_new(
+  label : @JsRuntime.Any,
+  fatal : @JsRuntime.Any,
+  ignore_bom : @JsRuntime.Any,
+) -> TextDecoderStream =
   #| (label, fatal, ignore_bom) => {
   #|   let _i;
   #|   if (fatal !== undefined) (_i || (_i = {})).fatal = fatal;
@@ -262,12 +354,28 @@ extern "js" fn encoding_textdecoderstream_new(label : @JsRuntime.Any, fatal : @J
 ///|
 /// Creates a `TextDecoderStream` (`new TextDecoderStream(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TextDecoderStream/TextDecoderStream
-pub fn TextDecoderStream::new(label? : String, fatal? : Bool, ignore_bom? : Bool) -> TextDecoderStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(encoding_textdecoderstream_new(@JsRuntime.from_option_undef(label), @JsRuntime.from_option_undef(fatal), @JsRuntime.from_option_undef(ignore_bom))) }))
+pub fn TextDecoderStream::new(
+  label? : String,
+  fatal? : Bool,
+  ignore_bom? : Bool,
+) -> TextDecoderStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        encoding_textdecoderstream_new(
+          @JsRuntime.from_option_undef(label),
+          @JsRuntime.from_option_undef(fatal),
+          @JsRuntime.from_option_undef(ignore_bom),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn encoding_textdecoderstream_get_encoding(textdecoderstream_self : TextDecoderStream) -> String =
+extern "js" fn encoding_textdecoderstream_get_encoding(
+  textdecoderstream_self : TextDecoderStream,
+) -> String =
   #| (textdecoderstream_self) => textdecoderstream_self.encoding
 
 ///|
@@ -278,7 +386,9 @@ pub fn TextDecoderStream::encoding(self : TextDecoderStream) -> String {
 }
 
 ///|
-extern "js" fn encoding_textdecoderstream_get_fatal(textdecoderstream_self : TextDecoderStream) -> Bool =
+extern "js" fn encoding_textdecoderstream_get_fatal(
+  textdecoderstream_self : TextDecoderStream,
+) -> Bool =
   #| (textdecoderstream_self) => textdecoderstream_self.fatal
 
 ///|
@@ -289,7 +399,9 @@ pub fn TextDecoderStream::fatal(self : TextDecoderStream) -> Bool {
 }
 
 ///|
-extern "js" fn encoding_textdecoderstream_get_ignore_bom(textdecoderstream_self : TextDecoderStream) -> Bool =
+extern "js" fn encoding_textdecoderstream_get_ignore_bom(
+  textdecoderstream_self : TextDecoderStream,
+) -> Bool =
   #| (textdecoderstream_self) => textdecoderstream_self.ignoreBOM
 
 ///|
@@ -300,24 +412,32 @@ pub fn TextDecoderStream::ignore_bom(self : TextDecoderStream) -> Bool {
 }
 
 ///|
-extern "js" fn encoding_textdecoderstream_get_readable(textdecoderstream_self : TextDecoderStream) -> @Streams.ReadableStream =
+extern "js" fn encoding_textdecoderstream_get_readable(
+  textdecoderstream_self : TextDecoderStream,
+) -> @Streams.ReadableStream =
   #| (textdecoderstream_self) => textdecoderstream_self.readable
 
 ///|
 /// Reads `TextDecoderStream.prototype.readable`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TextDecoderStream/readable
-pub fn TextDecoderStream::readable(self : TextDecoderStream) -> @Streams.ReadableStream {
+pub fn TextDecoderStream::readable(
+  self : TextDecoderStream,
+) -> @Streams.ReadableStream {
   encoding_textdecoderstream_get_readable(self)
 }
 
 ///|
-extern "js" fn encoding_textdecoderstream_get_writable(textdecoderstream_self : TextDecoderStream) -> @Streams.WritableStream =
+extern "js" fn encoding_textdecoderstream_get_writable(
+  textdecoderstream_self : TextDecoderStream,
+) -> @Streams.WritableStream =
   #| (textdecoderstream_self) => textdecoderstream_self.writable
 
 ///|
 /// Reads `TextDecoderStream.prototype.writable`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TextDecoderStream/writable
-pub fn TextDecoderStream::writable(self : TextDecoderStream) -> @Streams.WritableStream {
+pub fn TextDecoderStream::writable(
+  self : TextDecoderStream,
+) -> @Streams.WritableStream {
   encoding_textdecoderstream_get_writable(self)
 }
 
@@ -335,7 +455,9 @@ pub fn TextEncoderStream::as_any(self : TextEncoderStream) -> @JsRuntime.Any = "
 ///|
 /// `TextEncoderStream` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TextEncoderStream
-pub impl @JsRuntime.JsValue for TextEncoderStream with as_any(self : TextEncoderStream) {
+pub impl @JsRuntime.JsValue for TextEncoderStream with fn as_any(
+  self : TextEncoderStream,
+) {
   self.as_any()
 }
 
@@ -346,7 +468,9 @@ extern "js" fn encoding_textencoderstream_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof TextEncoderStream` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TextEncoderStream
-pub fn[S : @JsRuntime.JsValue] TextEncoderStream::cast(value : S) -> TextEncoderStream? {
+pub fn[S : @JsRuntime.JsValue] TextEncoderStream::cast(
+  value : S,
+) -> TextEncoderStream? {
   let raw = value.as_any()
   if encoding_textencoderstream_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -363,11 +487,17 @@ extern "js" fn encoding_textencoderstream_new() -> TextEncoderStream =
 /// Creates a `TextEncoderStream` (`new TextEncoderStream(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TextEncoderStream/TextEncoderStream
 pub fn TextEncoderStream::new() -> TextEncoderStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(encoding_textencoderstream_new()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(encoding_textencoderstream_new())
+    }),
+  )
 }
 
 ///|
-extern "js" fn encoding_textencoderstream_get_encoding(textencoderstream_self : TextEncoderStream) -> String =
+extern "js" fn encoding_textencoderstream_get_encoding(
+  textencoderstream_self : TextEncoderStream,
+) -> String =
   #| (textencoderstream_self) => textencoderstream_self.encoding
 
 ///|
@@ -378,24 +508,31 @@ pub fn TextEncoderStream::encoding(self : TextEncoderStream) -> String {
 }
 
 ///|
-extern "js" fn encoding_textencoderstream_get_readable(textencoderstream_self : TextEncoderStream) -> @Streams.ReadableStream =
+extern "js" fn encoding_textencoderstream_get_readable(
+  textencoderstream_self : TextEncoderStream,
+) -> @Streams.ReadableStream =
   #| (textencoderstream_self) => textencoderstream_self.readable
 
 ///|
 /// Reads `TextEncoderStream.prototype.readable`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TextEncoderStream/readable
-pub fn TextEncoderStream::readable(self : TextEncoderStream) -> @Streams.ReadableStream {
+pub fn TextEncoderStream::readable(
+  self : TextEncoderStream,
+) -> @Streams.ReadableStream {
   encoding_textencoderstream_get_readable(self)
 }
 
 ///|
-extern "js" fn encoding_textencoderstream_get_writable(textencoderstream_self : TextEncoderStream) -> @Streams.WritableStream =
+extern "js" fn encoding_textencoderstream_get_writable(
+  textencoderstream_self : TextEncoderStream,
+) -> @Streams.WritableStream =
   #| (textencoderstream_self) => textencoderstream_self.writable
 
 ///|
 /// Reads `TextEncoderStream.prototype.writable`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TextEncoderStream/writable
-pub fn TextEncoderStream::writable(self : TextEncoderStream) -> @Streams.WritableStream {
+pub fn TextEncoderStream::writable(
+  self : TextEncoderStream,
+) -> @Streams.WritableStream {
   encoding_textencoderstream_get_writable(self)
 }
-

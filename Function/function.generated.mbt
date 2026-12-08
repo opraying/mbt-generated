@@ -14,7 +14,7 @@ pub fn Function::as_any(self : Function) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Function` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function
-pub impl @JsRuntime.JsValue for Function with as_any(self : Function) {
+pub impl @JsRuntime.JsValue for Function with fn as_any(self : Function) {
   self.as_any()
 }
 
@@ -35,35 +35,65 @@ pub fn[S : @JsRuntime.JsValue] Function::cast(value : S) -> Function? {
 }
 
 ///|
-extern "js" fn function_function_apply(function_self : Function, this_arg : @JsRuntime.Any, arg_array : FixedArray[@JsRuntime.Any]) -> @JsRuntime.Any =
+extern "js" fn function_function_apply(
+  function_self : Function,
+  this_arg : @JsRuntime.Any,
+  arg_array : FixedArray[@JsRuntime.Any],
+) -> @JsRuntime.Any =
   #| (function_self, this_arg, arg_array) => function_self.apply(this_arg, arg_array)
 
 ///|
 /// Calls `Function.prototype.apply()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/apply
-pub fn Function::apply(self : Function, this_arg : @JsRuntime.Any, arg_array : ArrayView[@JsRuntime.Any]) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(function_function_apply(self, this_arg, FixedArray::from_array(arg_array))) }))
+pub fn Function::apply(
+  self : Function,
+  this_arg : @JsRuntime.Any,
+  arg_array : ArrayView[@JsRuntime.Any],
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        function_function_apply(
+          self,
+          this_arg,
+          FixedArray::from_array(arg_array),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn function_function_call(function_self : Function, this_arg : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn function_function_call(
+  function_self : Function,
+  this_arg : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (function_self, this_arg) => function_self.call(this_arg)
 
 ///|
 /// Calls `Function.prototype.call()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/call
-pub fn Function::call(self : Function, this_arg : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(function_function_call(self, this_arg)) }))
+pub fn Function::call(
+  self : Function,
+  this_arg : @JsRuntime.Any,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(function_function_call(self, this_arg))
+    }),
+  )
 }
 
 ///|
-extern "js" fn function_function_get_length(function_self : Function) -> @JsRuntime.Any =
+extern "js" fn function_function_get_length(
+  function_self : Function,
+) -> @JsRuntime.Any =
   #| (function_self) => ((function_self.length) | 0)
 
 ///|
 /// Reads `Function.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/length
-pub fn Function::length(self : Function) -> Int {
+pub fn Function::length(self : Function) -> Int32 {
   @JsRuntime.to_int32(function_function_get_length(self))
 }
 
@@ -79,13 +109,22 @@ pub fn Function::name(self : Function) -> String {
 }
 
 ///|
-extern "js" fn function_function_bind(function_self : Function, this_arg : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn function_function_bind(
+  function_self : Function,
+  this_arg : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (function_self, this_arg) => function_self.bind(this_arg)
 
 ///|
 /// Calls `Function.prototype.bind()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/bind
-pub fn Function::bind(self : Function, this_arg : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(function_function_bind(self, this_arg)) }))
+pub fn Function::bind(
+  self : Function,
+  this_arg : @JsRuntime.Any,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(function_function_bind(self, this_arg))
+    }),
+  )
 }
-

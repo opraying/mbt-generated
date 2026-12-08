@@ -14,12 +14,15 @@ pub fn Hash::as_any(self : Hash) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Hash` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/crypto.html
-pub impl @JsRuntime.JsValue for Hash with as_any(self : Hash) {
+pub impl @JsRuntime.JsValue for Hash with fn as_any(self : Hash) {
   self.as_any()
 }
 
 ///|
-extern "js" fn nodecrypto_hash_cast(__m : @JsRuntime.Any, v : @JsRuntime.Any) -> Bool =
+extern "js" fn nodecrypto_hash_cast(
+  __m : @JsRuntime.Any,
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (__m, v) => { try { const C = __m.Hash; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
@@ -44,8 +47,15 @@ extern "js" fn nodecrypto_hash_update(hash_self : Hash, data : String) -> Hash =
 ///|
 /// Calls `crypto.Hash.prototype.update()`.
 /// Docs: https://nodejs.org/api/crypto.html
-pub fn Hash::update(self : Hash, data : String) -> Hash raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodecrypto_hash_update(self, data)) }))
+pub fn Hash::update(
+  self : Hash,
+  data : String,
+) -> Hash raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodecrypto_hash_update(self, data))
+    }),
+  )
 }
 
 ///|
@@ -56,7 +66,9 @@ extern "js" fn nodecrypto_hash_digest(hash_self : Hash) -> Bytes =
 /// Calls `crypto.Hash.prototype.digest()`.
 /// Docs: https://nodejs.org/api/crypto.html
 pub fn Hash::digest(self : Hash) -> Bytes raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodecrypto_hash_digest(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodecrypto_hash_digest(self)) }),
+  )
 }
 
 ///|
@@ -73,12 +85,15 @@ pub fn Cipheriv::as_any(self : Cipheriv) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Cipheriv` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/crypto.html
-pub impl @JsRuntime.JsValue for Cipheriv with as_any(self : Cipheriv) {
+pub impl @JsRuntime.JsValue for Cipheriv with fn as_any(self : Cipheriv) {
   self.as_any()
 }
 
 ///|
-extern "js" fn nodecrypto_cipheriv_cast(__m : @JsRuntime.Any, v : @JsRuntime.Any) -> Bool =
+extern "js" fn nodecrypto_cipheriv_cast(
+  __m : @JsRuntime.Any,
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (__m, v) => { try { const C = __m.Cipheriv; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
@@ -97,25 +112,43 @@ pub fn[S : @JsRuntime.JsValue] Cipheriv::cast(value : S) -> Cipheriv? {
 }
 
 ///|
-extern "js" fn nodecrypto_cipheriv_set_aad(cipheriv_self : Cipheriv, buffer : Bytes) -> Cipheriv =
+extern "js" fn nodecrypto_cipheriv_set_aad(
+  cipheriv_self : Cipheriv,
+  buffer : Bytes,
+) -> Cipheriv =
   #| (cipheriv_self, buffer) => cipheriv_self.setAAD(buffer)
 
 ///|
 /// Calls `crypto.Cipheriv.prototype.setAAD()`.
 /// Docs: https://nodejs.org/api/crypto.html
-pub fn Cipheriv::set_aad(self : Cipheriv, buffer : Bytes) -> Cipheriv raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodecrypto_cipheriv_set_aad(self, buffer)) }))
+pub fn Cipheriv::set_aad(
+  self : Cipheriv,
+  buffer : Bytes,
+) -> Cipheriv raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodecrypto_cipheriv_set_aad(self, buffer))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodecrypto_cipheriv_get_auth_tag(cipheriv_self : Cipheriv) -> Bytes =
+extern "js" fn nodecrypto_cipheriv_get_auth_tag(
+  cipheriv_self : Cipheriv,
+) -> Bytes =
   #| (cipheriv_self) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(cipheriv_self.getAuthTag())
 
 ///|
 /// Calls `crypto.Cipheriv.prototype.getAuthTag()`.
 /// Docs: https://nodejs.org/api/crypto.html
-pub fn Cipheriv::get_auth_tag(self : Cipheriv) -> Bytes raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodecrypto_cipheriv_get_auth_tag(self)) }))
+pub fn Cipheriv::get_auth_tag(
+  self : Cipheriv,
+) -> Bytes raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodecrypto_cipheriv_get_auth_tag(self))
+    }),
+  )
 }
 
 ///|
@@ -132,12 +165,15 @@ pub fn Decipheriv::as_any(self : Decipheriv) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Decipheriv` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/crypto.html
-pub impl @JsRuntime.JsValue for Decipheriv with as_any(self : Decipheriv) {
+pub impl @JsRuntime.JsValue for Decipheriv with fn as_any(self : Decipheriv) {
   self.as_any()
 }
 
 ///|
-extern "js" fn nodecrypto_decipheriv_cast(__m : @JsRuntime.Any, v : @JsRuntime.Any) -> Bool =
+extern "js" fn nodecrypto_decipheriv_cast(
+  __m : @JsRuntime.Any,
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (__m, v) => { try { const C = __m.Decipheriv; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
@@ -156,29 +192,51 @@ pub fn[S : @JsRuntime.JsValue] Decipheriv::cast(value : S) -> Decipheriv? {
 }
 
 ///|
-extern "js" fn nodecrypto_decipheriv_set_aad(decipheriv_self : Decipheriv, buffer : Bytes) -> Decipheriv =
+extern "js" fn nodecrypto_decipheriv_set_aad(
+  decipheriv_self : Decipheriv,
+  buffer : Bytes,
+) -> Decipheriv =
   #| (decipheriv_self, buffer) => decipheriv_self.setAAD(buffer)
 
 ///|
 /// Calls `crypto.Decipheriv.prototype.setAAD()`.
 /// Docs: https://nodejs.org/api/crypto.html
-pub fn Decipheriv::set_aad(self : Decipheriv, buffer : Bytes) -> Decipheriv raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodecrypto_decipheriv_set_aad(self, buffer)) }))
+pub fn Decipheriv::set_aad(
+  self : Decipheriv,
+  buffer : Bytes,
+) -> Decipheriv raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodecrypto_decipheriv_set_aad(self, buffer))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodecrypto_decipheriv_set_auth_tag(decipheriv_self : Decipheriv, buffer : Bytes) -> Decipheriv =
+extern "js" fn nodecrypto_decipheriv_set_auth_tag(
+  decipheriv_self : Decipheriv,
+  buffer : Bytes,
+) -> Decipheriv =
   #| (decipheriv_self, buffer) => decipheriv_self.setAuthTag(buffer)
 
 ///|
 /// Calls `crypto.Decipheriv.prototype.setAuthTag()`.
 /// Docs: https://nodejs.org/api/crypto.html
-pub fn Decipheriv::set_auth_tag(self : Decipheriv, buffer : Bytes) -> Decipheriv raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodecrypto_decipheriv_set_auth_tag(self, buffer)) }))
+pub fn Decipheriv::set_auth_tag(
+  self : Decipheriv,
+  buffer : Bytes,
+) -> Decipheriv raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodecrypto_decipheriv_set_auth_tag(self, buffer))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodecrypto_nodecrypto_random_uuid(__m : @JsRuntime.Any) -> String =
+extern "js" fn nodecrypto_nodecrypto_random_uuid(
+  __m : @JsRuntime.Any,
+) -> String =
   #| (__m) => __m.randomUUID()
 
 ///|
@@ -187,24 +245,38 @@ extern "js" fn nodecrypto_nodecrypto_random_uuid(__m : @JsRuntime.Any) -> String
 /// Docs: https://nodejs.org/api/crypto.html
 pub fn random_uuid() -> String raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodecrypto_nodecrypto_random_uuid(node_module())) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodecrypto_nodecrypto_random_uuid(node_module()))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodecrypto_nodecrypto_random_bytes(__m : @JsRuntime.Any, size : Int) -> Bytes =
+extern "js" fn nodecrypto_nodecrypto_random_bytes(
+  __m : @JsRuntime.Any,
+  size : Int32,
+) -> Bytes =
   #| (__m, size) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.randomBytes(size))
 
 ///|
 /// Calls `crypto.randomBytes()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/crypto.html
-pub fn random_bytes(size : Int) -> Bytes raise @JsRuntime.JsError {
+pub fn random_bytes(size : Int32) -> Bytes raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodecrypto_nodecrypto_random_bytes(node_module(), size)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodecrypto_nodecrypto_random_bytes(node_module(), size))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodecrypto_nodecrypto_create_hash(__m : @JsRuntime.Any, algorithm : String) -> Hash =
+extern "js" fn nodecrypto_nodecrypto_create_hash(
+  __m : @JsRuntime.Any,
+  algorithm : String,
+) -> Hash =
   #| (__m, algorithm) => __m.createHash(algorithm)
 
 ///|
@@ -213,24 +285,60 @@ extern "js" fn nodecrypto_nodecrypto_create_hash(__m : @JsRuntime.Any, algorithm
 /// Docs: https://nodejs.org/api/crypto.html
 pub fn create_hash(algorithm : String) -> Hash raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodecrypto_nodecrypto_create_hash(node_module(), algorithm)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodecrypto_nodecrypto_create_hash(node_module(), algorithm),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodecrypto_nodecrypto_pbkdf2_sync(__m : @JsRuntime.Any, password : String, salt : String, iterations : Int, keylen : Int, digest : String) -> Bytes =
+extern "js" fn nodecrypto_nodecrypto_pbkdf2_sync(
+  __m : @JsRuntime.Any,
+  password : String,
+  salt : String,
+  iterations : Int32,
+  keylen : Int32,
+  digest : String,
+) -> Bytes =
   #| (__m, password, salt, iterations, keylen, digest) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.pbkdf2Sync(password, salt, iterations, keylen, digest))
 
 ///|
 /// Calls `crypto.pbkdf2Sync()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/crypto.html
-pub fn pbkdf2_sync(password : String, salt : String, iterations : Int, keylen : Int, digest : String) -> Bytes raise @JsRuntime.JsError {
+pub fn pbkdf2_sync(
+  password : String,
+  salt : String,
+  iterations : Int32,
+  keylen : Int32,
+  digest : String,
+) -> Bytes raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodecrypto_nodecrypto_pbkdf2_sync(node_module(), password, salt, iterations, keylen, digest)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodecrypto_nodecrypto_pbkdf2_sync(
+          node_module(),
+          password,
+          salt,
+          iterations,
+          keylen,
+          digest,
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodecrypto_nodecrypto_timing_safe_equal(__m : @JsRuntime.Any, a : Bytes, b : Bytes) -> Bool =
+extern "js" fn nodecrypto_nodecrypto_timing_safe_equal(
+  __m : @JsRuntime.Any,
+  a : Bytes,
+  b : Bytes,
+) -> Bool =
   #| (__m, a, b) => __m.timingSafeEqual(a, b)
 
 ///|
@@ -239,37 +347,69 @@ extern "js" fn nodecrypto_nodecrypto_timing_safe_equal(__m : @JsRuntime.Any, a :
 /// Docs: https://nodejs.org/api/crypto.html
 pub fn timing_safe_equal(a : Bytes, b : Bytes) -> Bool raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodecrypto_nodecrypto_timing_safe_equal(node_module(), a, b)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodecrypto_nodecrypto_timing_safe_equal(node_module(), a, b),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodecrypto_nodecrypto_scrypt_sync(__m : @JsRuntime.Any, password : String, salt : String, keylen : Int) -> Bytes =
+extern "js" fn nodecrypto_nodecrypto_scrypt_sync(
+  __m : @JsRuntime.Any,
+  password : String,
+  salt : String,
+  keylen : Int32,
+) -> Bytes =
   #| (__m, password, salt, keylen) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.scryptSync(password, salt, keylen))
 
 ///|
 /// Calls `crypto.scryptSync()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/crypto.html
-pub fn scrypt_sync(password : String, salt : String, keylen : Int) -> Bytes raise @JsRuntime.JsError {
+pub fn scrypt_sync(
+  password : String,
+  salt : String,
+  keylen : Int32,
+) -> Bytes raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodecrypto_nodecrypto_scrypt_sync(node_module(), password, salt, keylen)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodecrypto_nodecrypto_scrypt_sync(node_module(), password, salt, keylen),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodecrypto_nodecrypto_random_int(__m : @JsRuntime.Any, max : Int) -> @JsRuntime.Any =
+extern "js" fn nodecrypto_nodecrypto_random_int(
+  __m : @JsRuntime.Any,
+  max : Int32,
+) -> @JsRuntime.Any =
   #| (__m, max) => ((__m.randomInt(max)) | 0)
 
 ///|
 /// Calls `crypto.randomInt()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/crypto.html
-pub fn random_int(max : Int) -> Int raise @JsRuntime.JsError {
+pub fn random_int(max : Int32) -> Int32 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodecrypto_nodecrypto_random_int(node_module(), max)) })))
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(nodecrypto_nodecrypto_random_int(node_module(), max))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn nodecrypto_nodecrypto_get_hashes(__m : @JsRuntime.Any) -> FixedArray[String] =
+extern "js" fn nodecrypto_nodecrypto_get_hashes(
+  __m : @JsRuntime.Any,
+) -> FixedArray[String] =
   #| (__m) => __m.getHashes()
 
 ///|
@@ -278,24 +418,45 @@ extern "js" fn nodecrypto_nodecrypto_get_hashes(__m : @JsRuntime.Any) -> FixedAr
 /// Docs: https://nodejs.org/api/crypto.html
 pub fn get_hashes() -> Array[String] raise @JsRuntime.JsError {
   require_available()
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodecrypto_nodecrypto_get_hashes(node_module())) })))
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(nodecrypto_nodecrypto_get_hashes(node_module()))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn nodecrypto_nodecrypto_create_hmac(__m : @JsRuntime.Any, algorithm : String, key : String) -> Hash =
+extern "js" fn nodecrypto_nodecrypto_create_hmac(
+  __m : @JsRuntime.Any,
+  algorithm : String,
+  key : String,
+) -> Hash =
   #| (__m, algorithm, key) => __m.createHmac(algorithm, key)
 
 ///|
 /// Calls `crypto.createHmac()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/crypto.html
-pub fn create_hmac(algorithm : String, key : String) -> Hash raise @JsRuntime.JsError {
+pub fn create_hmac(
+  algorithm : String,
+  key : String,
+) -> Hash raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodecrypto_nodecrypto_create_hmac(node_module(), algorithm, key)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodecrypto_nodecrypto_create_hmac(node_module(), algorithm, key),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodecrypto_nodecrypto_get_ciphers(__m : @JsRuntime.Any) -> FixedArray[String] =
+extern "js" fn nodecrypto_nodecrypto_get_ciphers(
+  __m : @JsRuntime.Any,
+) -> FixedArray[String] =
   #| (__m) => __m.getCiphers()
 
 ///|
@@ -304,98 +465,223 @@ extern "js" fn nodecrypto_nodecrypto_get_ciphers(__m : @JsRuntime.Any) -> FixedA
 /// Docs: https://nodejs.org/api/crypto.html
 pub fn get_ciphers() -> Array[String] raise @JsRuntime.JsError {
   require_available()
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodecrypto_nodecrypto_get_ciphers(node_module())) })))
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(nodecrypto_nodecrypto_get_ciphers(node_module()))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn nodecrypto_nodecrypto_random_fill_sync(__m : @JsRuntime.Any, buffer : FixedArray[Byte]) -> FixedArray[Byte] =
+extern "js" fn nodecrypto_nodecrypto_random_fill_sync(
+  __m : @JsRuntime.Any,
+  buffer : FixedArray[Byte],
+) -> FixedArray[Byte] =
   #| (__m, buffer) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.randomFillSync(buffer))
 
 ///|
 /// Calls `crypto.randomFillSync()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/crypto.html
-pub fn random_fill_sync(buffer : FixedArray[Byte]) -> FixedArray[Byte] raise @JsRuntime.JsError {
+pub fn random_fill_sync(
+  buffer : FixedArray[Byte],
+) -> FixedArray[Byte] raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodecrypto_nodecrypto_random_fill_sync(node_module(), buffer)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodecrypto_nodecrypto_random_fill_sync(node_module(), buffer),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodecrypto_nodecrypto_create_hmac_bytes(__m : @JsRuntime.Any, algorithm : String, key : Bytes) -> Hash =
+extern "js" fn nodecrypto_nodecrypto_create_hmac_bytes(
+  __m : @JsRuntime.Any,
+  algorithm : String,
+  key : Bytes,
+) -> Hash =
   #| (__m, algorithm, key) => __m.createHmac(algorithm, key)
 
 ///|
 /// Calls `crypto.createHmacBytes()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/crypto.html
-pub fn create_hmac_bytes(algorithm : String, key : Bytes) -> Hash raise @JsRuntime.JsError {
+pub fn create_hmac_bytes(
+  algorithm : String,
+  key : Bytes,
+) -> Hash raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodecrypto_nodecrypto_create_hmac_bytes(node_module(), algorithm, key)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodecrypto_nodecrypto_create_hmac_bytes(node_module(), algorithm, key),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodecrypto_nodecrypto_create_cipheriv(__m : @JsRuntime.Any, algorithm : String, key : Bytes, iv : Bytes) -> Cipheriv =
+extern "js" fn nodecrypto_nodecrypto_create_cipheriv(
+  __m : @JsRuntime.Any,
+  algorithm : String,
+  key : Bytes,
+  iv : Bytes,
+) -> Cipheriv =
   #| (__m, algorithm, key, iv) => __m.createCipheriv(algorithm, key, iv)
 
 ///|
 /// Calls `crypto.createCipheriv()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/crypto.html
-pub fn create_cipheriv(algorithm : String, key : Bytes, iv : Bytes) -> Cipheriv raise @JsRuntime.JsError {
+pub fn create_cipheriv(
+  algorithm : String,
+  key : Bytes,
+  iv : Bytes,
+) -> Cipheriv raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodecrypto_nodecrypto_create_cipheriv(node_module(), algorithm, key, iv)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodecrypto_nodecrypto_create_cipheriv(node_module(), algorithm, key, iv),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodecrypto_nodecrypto_create_decipheriv(__m : @JsRuntime.Any, algorithm : String, key : Bytes, iv : Bytes) -> Decipheriv =
+extern "js" fn nodecrypto_nodecrypto_create_decipheriv(
+  __m : @JsRuntime.Any,
+  algorithm : String,
+  key : Bytes,
+  iv : Bytes,
+) -> Decipheriv =
   #| (__m, algorithm, key, iv) => __m.createDecipheriv(algorithm, key, iv)
 
 ///|
 /// Calls `crypto.createDecipheriv()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/crypto.html
-pub fn create_decipheriv(algorithm : String, key : Bytes, iv : Bytes) -> Decipheriv raise @JsRuntime.JsError {
+pub fn create_decipheriv(
+  algorithm : String,
+  key : Bytes,
+  iv : Bytes,
+) -> Decipheriv raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodecrypto_nodecrypto_create_decipheriv(node_module(), algorithm, key, iv)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodecrypto_nodecrypto_create_decipheriv(
+          node_module(),
+          algorithm,
+          key,
+          iv,
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodecrypto_nodecrypto_generate_key_pair_sync(__m : @JsRuntime.Any, type_ : String, options : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn nodecrypto_nodecrypto_generate_key_pair_sync(
+  __m : @JsRuntime.Any,
+  type_ : String,
+  options : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m, type_, options) => (options === undefined ? __m.generateKeyPairSync(type_) : __m.generateKeyPairSync(type_, options))
 
 ///|
 /// Calls `crypto.generateKeyPairSync()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/crypto.html
-pub fn generate_key_pair_sync(type_ : String, options? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError {
+pub fn generate_key_pair_sync(
+  type_ : String,
+  options? : @JsRuntime.Any,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodecrypto_nodecrypto_generate_key_pair_sync(node_module(), type_, @JsRuntime.from_option_undef(options))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodecrypto_nodecrypto_generate_key_pair_sync(
+          node_module(),
+          type_,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodecrypto_nodecrypto_sign_one_shot(__m : @JsRuntime.Any, algorithm : @JsRuntime.Any, data : Bytes, key : @JsRuntime.Any) -> Bytes =
+extern "js" fn nodecrypto_nodecrypto_sign_one_shot(
+  __m : @JsRuntime.Any,
+  algorithm : @JsRuntime.Any,
+  data : Bytes,
+  key : @JsRuntime.Any,
+) -> Bytes =
   #| (__m, algorithm, data, key) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.sign(algorithm == null ? undefined : algorithm, data, key))
 
 ///|
 /// Calls `crypto.signOneShot()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/crypto.html
-pub fn sign_one_shot(algorithm? : String, data : Bytes, key : @JsRuntime.Any) -> Bytes raise @JsRuntime.JsError {
+pub fn sign_one_shot(
+  algorithm? : String,
+  data : Bytes,
+  key : @JsRuntime.Any,
+) -> Bytes raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodecrypto_nodecrypto_sign_one_shot(node_module(), @JsRuntime.from_option_undef(algorithm), data, key)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodecrypto_nodecrypto_sign_one_shot(
+          node_module(),
+          @JsRuntime.from_option_undef(algorithm),
+          data,
+          key,
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodecrypto_nodecrypto_verify_one_shot(__m : @JsRuntime.Any, algorithm : @JsRuntime.Any, data : Bytes, key : @JsRuntime.Any, signature : Bytes) -> Bool =
+extern "js" fn nodecrypto_nodecrypto_verify_one_shot(
+  __m : @JsRuntime.Any,
+  algorithm : @JsRuntime.Any,
+  data : Bytes,
+  key : @JsRuntime.Any,
+  signature : Bytes,
+) -> Bool =
   #| (__m, algorithm, data, key, signature) => __m.verify(algorithm == null ? undefined : algorithm, data, key, signature)
 
 ///|
 /// Calls `crypto.verifyOneShot()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/crypto.html
-pub fn verify_one_shot(algorithm? : String, data : Bytes, key : @JsRuntime.Any, signature : Bytes) -> Bool raise @JsRuntime.JsError {
+pub fn verify_one_shot(
+  algorithm? : String,
+  data : Bytes,
+  key : @JsRuntime.Any,
+  signature : Bytes,
+) -> Bool raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodecrypto_nodecrypto_verify_one_shot(node_module(), @JsRuntime.from_option_undef(algorithm), data, key, signature)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodecrypto_nodecrypto_verify_one_shot(
+          node_module(),
+          @JsRuntime.from_option_undef(algorithm),
+          data,
+          key,
+          signature,
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -403,7 +689,7 @@ extern "js" fn ffi_require_node_module() -> @JsRuntime.Any =
   #| () => (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule("node:crypto") : (typeof require === "function" ? require("node:crypto") : undefined))
 
 ///|
-let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined() }
+let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined(), }
 
 ///|
 fn node_module() -> @JsRuntime.Any {
@@ -437,9 +723,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "NodeCrypto is not available on this JavaScript host",
+      "NotSupportedError", "NodeCrypto is not available on this JavaScript host",
     )
   }
 }
-

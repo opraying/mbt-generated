@@ -14,12 +14,16 @@ pub fn TracingChannel::as_any(self : TracingChannel) -> @JsRuntime.Any = "%ident
 ///|
 /// `TracingChannel` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/diagnostics_channel.html
-pub impl @JsRuntime.JsValue for TracingChannel with as_any(self : TracingChannel) {
+pub impl @JsRuntime.JsValue for TracingChannel with fn as_any(
+  self : TracingChannel,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn nodediagnosticschannel_tracingchannel_get_has_subscribers(tracingchannel_self : TracingChannel) -> Bool =
+extern "js" fn nodediagnosticschannel_tracingchannel_get_has_subscribers(
+  tracingchannel_self : TracingChannel,
+) -> Bool =
   #| (tracingchannel_self) => tracingchannel_self.hasSubscribers
 
 ///|
@@ -30,50 +34,102 @@ pub fn TracingChannel::has_subscribers(self : TracingChannel) -> Bool {
 }
 
 ///|
-extern "js" fn nodediagnosticschannel_tracingchannel_subscribe(tracingchannel_self : TracingChannel, subscribers : @JsRuntime.Any) -> Unit =
+extern "js" fn nodediagnosticschannel_tracingchannel_subscribe(
+  tracingchannel_self : TracingChannel,
+  subscribers : @JsRuntime.Any,
+) -> Unit =
   #| (tracingchannel_self, subscribers) => tracingchannel_self.subscribe(subscribers)
 
 ///|
 /// Calls `diagnostics_channel.TracingChannel.prototype.subscribe()`.
 /// Docs: https://nodejs.org/api/diagnostics_channel.html
-pub fn TracingChannel::subscribe(self : TracingChannel, subscribers : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodediagnosticschannel_tracingchannel_subscribe(self, subscribers)
-    @JsRuntime.undefined()
-  }))
+pub fn TracingChannel::subscribe(
+  self : TracingChannel,
+  subscribers : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodediagnosticschannel_tracingchannel_subscribe(self, subscribers)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodediagnosticschannel_tracingchannel_unsubscribe(tracingchannel_self : TracingChannel, subscribers : @JsRuntime.Any) -> Bool =
+extern "js" fn nodediagnosticschannel_tracingchannel_unsubscribe(
+  tracingchannel_self : TracingChannel,
+  subscribers : @JsRuntime.Any,
+) -> Bool =
   #| (tracingchannel_self, subscribers) => tracingchannel_self.unsubscribe(subscribers)
 
 ///|
 /// Calls `diagnostics_channel.TracingChannel.prototype.unsubscribe()`.
 /// Docs: https://nodejs.org/api/diagnostics_channel.html
-pub fn TracingChannel::unsubscribe(self : TracingChannel, subscribers : @JsRuntime.Any) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodediagnosticschannel_tracingchannel_unsubscribe(self, subscribers)) }))
+pub fn TracingChannel::unsubscribe(
+  self : TracingChannel,
+  subscribers : @JsRuntime.Any,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodediagnosticschannel_tracingchannel_unsubscribe(self, subscribers),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodediagnosticschannel_tracingchannel_trace_sync(tracingchannel_self : TracingChannel, fn_ : @JsRuntime.Any, context : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn nodediagnosticschannel_tracingchannel_trace_sync(
+  tracingchannel_self : TracingChannel,
+  fn_ : @JsRuntime.Any,
+  context : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (tracingchannel_self, fn_, context) => (context === undefined ? tracingchannel_self.traceSync(fn_) : tracingchannel_self.traceSync(fn_, context))
 
 ///|
 /// Calls `diagnostics_channel.TracingChannel.prototype.traceSync()`.
 /// Docs: https://nodejs.org/api/diagnostics_channel.html
-pub fn TracingChannel::trace_sync(self : TracingChannel, fn_ : @JsRuntime.Any, context? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodediagnosticschannel_tracingchannel_trace_sync(self, fn_, @JsRuntime.from_option_undef(context))) }))
+pub fn TracingChannel::trace_sync(
+  self : TracingChannel,
+  fn_ : @JsRuntime.Any,
+  context? : @JsRuntime.Any,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodediagnosticschannel_tracingchannel_trace_sync(
+          self,
+          fn_,
+          @JsRuntime.from_option_undef(context),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodediagnosticschannel_tracingchannel_trace_promise(tracingchannel_self : TracingChannel, fn_ : @JsRuntime.Any, context : @JsRuntime.Any) -> @JsRuntime.Promise[@JsRuntime.Any] =
+extern "js" fn nodediagnosticschannel_tracingchannel_trace_promise(
+  tracingchannel_self : TracingChannel,
+  fn_ : @JsRuntime.Any,
+  context : @JsRuntime.Any,
+) -> @JsRuntime.Promise[@JsRuntime.Any] =
   #| (tracingchannel_self, fn_, context) => (context === undefined ? tracingchannel_self.tracePromise(fn_) : tracingchannel_self.tracePromise(fn_, context))
 
 ///|
 /// Calls `diagnostics_channel.TracingChannel.prototype.tracePromise()`.
 /// Docs: https://nodejs.org/api/diagnostics_channel.html
-pub async fn TracingChannel::trace_promise(self : TracingChannel, fn_ : @JsRuntime.Any, context? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { nodediagnosticschannel_tracingchannel_trace_promise(self, fn_, @JsRuntime.from_option_undef(context)) }).wait()
+pub async fn TracingChannel::trace_promise(
+  self : TracingChannel,
+  fn_ : @JsRuntime.Any,
+  context? : @JsRuntime.Any,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    nodediagnosticschannel_tracingchannel_trace_promise(
+      self,
+      fn_,
+      @JsRuntime.from_option_undef(context),
+    )
+  }).wait()
 }
 
 ///|
@@ -90,18 +146,25 @@ pub fn DiagnosticsChannel::as_any(self : DiagnosticsChannel) -> @JsRuntime.Any =
 ///|
 /// `DiagnosticsChannel` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/diagnostics_channel.html
-pub impl @JsRuntime.JsValue for DiagnosticsChannel with as_any(self : DiagnosticsChannel) {
+pub impl @JsRuntime.JsValue for DiagnosticsChannel with fn as_any(
+  self : DiagnosticsChannel,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn nodediagnosticschannel_diagnosticschannel_cast(__m : @JsRuntime.Any, v : @JsRuntime.Any) -> Bool =
+extern "js" fn nodediagnosticschannel_diagnosticschannel_cast(
+  __m : @JsRuntime.Any,
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (__m, v) => { try { const C = __m.Channel; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof diagnostics_channel.Channel` (`None` on hosts without it).
 /// Docs: https://nodejs.org/api/diagnostics_channel.html
-pub fn[S : @JsRuntime.JsValue] DiagnosticsChannel::cast(value : S) -> DiagnosticsChannel? {
+pub fn[S : @JsRuntime.JsValue] DiagnosticsChannel::cast(
+  value : S,
+) -> DiagnosticsChannel? {
   if !is_available() {
     return None
   }
@@ -114,7 +177,9 @@ pub fn[S : @JsRuntime.JsValue] DiagnosticsChannel::cast(value : S) -> Diagnostic
 }
 
 ///|
-extern "js" fn nodediagnosticschannel_diagnosticschannel_get_name(diagnosticschannel_self : DiagnosticsChannel) -> String =
+extern "js" fn nodediagnosticschannel_diagnosticschannel_get_name(
+  diagnosticschannel_self : DiagnosticsChannel,
+) -> String =
   #| (diagnosticschannel_self) => diagnosticschannel_self.name
 
 ///|
@@ -125,7 +190,9 @@ pub fn DiagnosticsChannel::name(self : DiagnosticsChannel) -> String {
 }
 
 ///|
-extern "js" fn nodediagnosticschannel_diagnosticschannel_get_has_subscribers(diagnosticschannel_self : DiagnosticsChannel) -> Bool =
+extern "js" fn nodediagnosticschannel_diagnosticschannel_get_has_subscribers(
+  diagnosticschannel_self : DiagnosticsChannel,
+) -> Bool =
   #| (diagnosticschannel_self) => diagnosticschannel_self.hasSubscribers
 
 ///|
@@ -136,46 +203,77 @@ pub fn DiagnosticsChannel::has_subscribers(self : DiagnosticsChannel) -> Bool {
 }
 
 ///|
-extern "js" fn nodediagnosticschannel_diagnosticschannel_publish(diagnosticschannel_self : DiagnosticsChannel, message : @JsRuntime.Any) -> Unit =
+extern "js" fn nodediagnosticschannel_diagnosticschannel_publish(
+  diagnosticschannel_self : DiagnosticsChannel,
+  message : @JsRuntime.Any,
+) -> Unit =
   #| (diagnosticschannel_self, message) => diagnosticschannel_self.publish(message)
 
 ///|
 /// Calls `diagnostics_channel.Channel.prototype.publish()`.
 /// Docs: https://nodejs.org/api/diagnostics_channel.html
-pub fn DiagnosticsChannel::publish(self : DiagnosticsChannel, message : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodediagnosticschannel_diagnosticschannel_publish(self, message)
-    @JsRuntime.undefined()
-  }))
+pub fn DiagnosticsChannel::publish(
+  self : DiagnosticsChannel,
+  message : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodediagnosticschannel_diagnosticschannel_publish(self, message)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodediagnosticschannel_diagnosticschannel_subscribe(diagnosticschannel_self : DiagnosticsChannel, on_message : @JsRuntime.Any) -> Unit =
+extern "js" fn nodediagnosticschannel_diagnosticschannel_subscribe(
+  diagnosticschannel_self : DiagnosticsChannel,
+  on_message : @JsRuntime.Any,
+) -> Unit =
   #| (diagnosticschannel_self, on_message) => diagnosticschannel_self.subscribe(on_message)
 
 ///|
 /// Calls `diagnostics_channel.Channel.prototype.subscribe()`.
 /// Docs: https://nodejs.org/api/diagnostics_channel.html
-pub fn DiagnosticsChannel::subscribe(self : DiagnosticsChannel, on_message : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodediagnosticschannel_diagnosticschannel_subscribe(self, on_message)
-    @JsRuntime.undefined()
-  }))
+pub fn DiagnosticsChannel::subscribe(
+  self : DiagnosticsChannel,
+  on_message : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodediagnosticschannel_diagnosticschannel_subscribe(self, on_message)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodediagnosticschannel_diagnosticschannel_unsubscribe(diagnosticschannel_self : DiagnosticsChannel, on_message : @JsRuntime.Any) -> Bool =
+extern "js" fn nodediagnosticschannel_diagnosticschannel_unsubscribe(
+  diagnosticschannel_self : DiagnosticsChannel,
+  on_message : @JsRuntime.Any,
+) -> Bool =
   #| (diagnosticschannel_self, on_message) => diagnosticschannel_self.unsubscribe(on_message)
 
 ///|
 /// Calls `diagnostics_channel.Channel.prototype.unsubscribe()`.
 /// Docs: https://nodejs.org/api/diagnostics_channel.html
-pub fn DiagnosticsChannel::unsubscribe(self : DiagnosticsChannel, on_message : @JsRuntime.Any) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodediagnosticschannel_diagnosticschannel_unsubscribe(self, on_message)) }))
+pub fn DiagnosticsChannel::unsubscribe(
+  self : DiagnosticsChannel,
+  on_message : @JsRuntime.Any,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodediagnosticschannel_diagnosticschannel_unsubscribe(self, on_message),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodediagnosticschannel_diagnostics_channel_channel(__m : @JsRuntime.Any, name : String) -> DiagnosticsChannel =
+extern "js" fn nodediagnosticschannel_diagnostics_channel_channel(
+  __m : @JsRuntime.Any,
+  name : String,
+) -> DiagnosticsChannel =
   #| (__m, name) => __m.channel(name)
 
 ///|
@@ -184,11 +282,20 @@ extern "js" fn nodediagnosticschannel_diagnostics_channel_channel(__m : @JsRunti
 /// Docs: https://nodejs.org/api/diagnostics_channel.html
 pub fn channel(name : String) -> DiagnosticsChannel raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodediagnosticschannel_diagnostics_channel_channel(node_module(), name)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodediagnosticschannel_diagnostics_channel_channel(node_module(), name),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodediagnosticschannel_diagnostics_channel_has_subscribers(__m : @JsRuntime.Any, name : String) -> Bool =
+extern "js" fn nodediagnosticschannel_diagnostics_channel_has_subscribers(
+  __m : @JsRuntime.Any,
+  name : String,
+) -> Bool =
   #| (__m, name) => __m.hasSubscribers(name)
 
 ///|
@@ -197,49 +304,102 @@ extern "js" fn nodediagnosticschannel_diagnostics_channel_has_subscribers(__m : 
 /// Docs: https://nodejs.org/api/diagnostics_channel.html
 pub fn has_subscribers(name : String) -> Bool raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodediagnosticschannel_diagnostics_channel_has_subscribers(node_module(), name)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodediagnosticschannel_diagnostics_channel_has_subscribers(
+          node_module(),
+          name,
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodediagnosticschannel_diagnostics_channel_subscribe(__m : @JsRuntime.Any, name : String, on_message : @JsRuntime.Any) -> Unit =
+extern "js" fn nodediagnosticschannel_diagnostics_channel_subscribe(
+  __m : @JsRuntime.Any,
+  name : String,
+  on_message : @JsRuntime.Any,
+) -> Unit =
   #| (__m, name, on_message) => __m.subscribe(name, on_message)
 
 ///|
 /// Calls `diagnostics_channel.subscribe()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/diagnostics_channel.html
-pub fn subscribe(name : String, on_message : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
+pub fn subscribe(
+  name : String,
+  on_message : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
   require_available()
-  ignore(@JsRuntime.try_sync(fn() {
-    nodediagnosticschannel_diagnostics_channel_subscribe(node_module(), name, on_message)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodediagnosticschannel_diagnostics_channel_subscribe(
+        node_module(),
+        name,
+        on_message,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodediagnosticschannel_diagnostics_channel_unsubscribe(__m : @JsRuntime.Any, name : String, on_message : @JsRuntime.Any) -> Bool =
+extern "js" fn nodediagnosticschannel_diagnostics_channel_unsubscribe(
+  __m : @JsRuntime.Any,
+  name : String,
+  on_message : @JsRuntime.Any,
+) -> Bool =
   #| (__m, name, on_message) => __m.unsubscribe(name, on_message)
 
 ///|
 /// Calls `diagnostics_channel.unsubscribe()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/diagnostics_channel.html
-pub fn unsubscribe(name : String, on_message : @JsRuntime.Any) -> Bool raise @JsRuntime.JsError {
+pub fn unsubscribe(
+  name : String,
+  on_message : @JsRuntime.Any,
+) -> Bool raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodediagnosticschannel_diagnostics_channel_unsubscribe(node_module(), name, on_message)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodediagnosticschannel_diagnostics_channel_unsubscribe(
+          node_module(),
+          name,
+          on_message,
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodediagnosticschannel_diagnostics_channel_tracing_channel(__m : @JsRuntime.Any, name_or_channels : String) -> TracingChannel =
+extern "js" fn nodediagnosticschannel_diagnostics_channel_tracing_channel(
+  __m : @JsRuntime.Any,
+  name_or_channels : String,
+) -> TracingChannel =
   #| (__m, name_or_channels) => __m.tracingChannel(name_or_channels)
 
 ///|
 /// Calls `diagnostics_channel.tracingChannel()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/diagnostics_channel.html
-pub fn tracing_channel(name_or_channels : String) -> TracingChannel raise @JsRuntime.JsError {
+pub fn tracing_channel(
+  name_or_channels : String,
+) -> TracingChannel raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodediagnosticschannel_diagnostics_channel_tracing_channel(node_module(), name_or_channels)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodediagnosticschannel_diagnostics_channel_tracing_channel(
+          node_module(),
+          name_or_channels,
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -247,7 +407,7 @@ extern "js" fn ffi_require_node_module() -> @JsRuntime.Any =
   #| () => (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule("node:diagnostics_channel") : (typeof require === "function" ? require("node:diagnostics_channel") : undefined))
 
 ///|
-let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined() }
+let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined(), }
 
 ///|
 fn node_module() -> @JsRuntime.Any {
@@ -281,9 +441,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "NodeDiagnosticsChannel is not available on this JavaScript host",
+      "NotSupportedError", "NodeDiagnosticsChannel is not available on this JavaScript host",
     )
   }
 }
-

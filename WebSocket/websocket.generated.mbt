@@ -14,7 +14,7 @@ pub fn WebSocket::as_any(self : WebSocket) -> @JsRuntime.Any = "%identity"
 ///|
 /// `WebSocket` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WebSocket
-pub impl @JsRuntime.JsValue for WebSocket with as_any(self : WebSocket) {
+pub impl @JsRuntime.JsValue for WebSocket with fn as_any(self : WebSocket) {
   self.as_any()
 }
 
@@ -26,8 +26,17 @@ pub fn WebSocket::as_event_target(self : WebSocket) -> @Event.EventTarget = "%id
 ///|
 /// Subscribe to `type_` events on this `WebSocket` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WebSocket
-pub fn WebSocket::on(self : WebSocket, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn WebSocket::on(
+  self : WebSocket,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -53,45 +62,77 @@ pub fn[S : @JsRuntime.JsValue] WebSocket::cast(value : S) -> WebSocket? {
 }
 
 ///|
-extern "js" fn websocket_websocket_new(url : String, protocols : @JsRuntime.Any) -> WebSocket =
+extern "js" fn websocket_websocket_new(
+  url : String,
+  protocols : @JsRuntime.Any,
+) -> WebSocket =
   #| (url, protocols) => new WebSocket(url, protocols)
 
 ///|
 /// Creates a `WebSocket` (`new WebSocket(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WebSocket/WebSocket
-pub fn WebSocket::new(url : String, protocols? : ArrayView[String]) -> WebSocket raise @JsRuntime.JsError {
+pub fn WebSocket::new(
+  url : String,
+  protocols? : ArrayView[String],
+) -> WebSocket raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(websocket_websocket_new(url, @JsRuntime.from_option_undef((match protocols { None => None; Some(a) => Some(FixedArray::from_array(a)) })))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        websocket_websocket_new(
+          url,
+          @JsRuntime.from_option_undef(
+            match protocols {
+              None => None
+              Some(a) => Some(FixedArray::from_array(a))
+            },
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn websocket_websocket_send(websocket_self : WebSocket, data : String) -> Unit =
+extern "js" fn websocket_websocket_send(
+  websocket_self : WebSocket,
+  data : String,
+) -> Unit =
   #| (websocket_self, data) => websocket_self.send(data)
 
 ///|
 /// Calls `WebSocket.prototype.send()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WebSocket/send
-pub fn WebSocket::send(self : WebSocket, data : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    websocket_websocket_send(self, data)
-    @JsRuntime.undefined()
-  }))
+pub fn WebSocket::send(
+  self : WebSocket,
+  data : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      websocket_websocket_send(self, data)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn websocket_websocket_get_ready_state(websocket_self : WebSocket) -> @JsRuntime.Any =
+extern "js" fn websocket_websocket_get_ready_state(
+  websocket_self : WebSocket,
+) -> @JsRuntime.Any =
   #| (websocket_self) => ((websocket_self.readyState) | 0)
 
 ///|
 /// Reads `WebSocket.prototype.readyState`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WebSocket/readyState
-pub fn WebSocket::ready_state(self : WebSocket) -> Int {
+pub fn WebSocket::ready_state(self : WebSocket) -> Int32 {
   @JsRuntime.to_int32(websocket_websocket_get_ready_state(self))
 }
 
 ///|
-extern "js" fn websocket_websocket_get_url(websocket_self : WebSocket) -> String =
+extern "js" fn websocket_websocket_get_url(
+  websocket_self : WebSocket,
+) -> String =
   #| (websocket_self) => websocket_self.url
 
 ///|
@@ -102,18 +143,22 @@ pub fn WebSocket::url(self : WebSocket) -> String {
 }
 
 ///|
-extern "js" fn websocket_websocket_get_buffered_amount(websocket_self : WebSocket) -> @JsRuntime.Any =
+extern "js" fn websocket_websocket_get_buffered_amount(
+  websocket_self : WebSocket,
+) -> @JsRuntime.Any =
   #| (websocket_self) => ((websocket_self.bufferedAmount) | 0)
 
 ///|
 /// Reads `WebSocket.prototype.bufferedAmount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WebSocket/bufferedAmount
-pub fn WebSocket::buffered_amount(self : WebSocket) -> Int {
+pub fn WebSocket::buffered_amount(self : WebSocket) -> Int32 {
   @JsRuntime.to_int32(websocket_websocket_get_buffered_amount(self))
 }
 
 ///|
-extern "js" fn websocket_websocket_get_protocol(websocket_self : WebSocket) -> String =
+extern "js" fn websocket_websocket_get_protocol(
+  websocket_self : WebSocket,
+) -> String =
   #| (websocket_self) => websocket_self.protocol
 
 ///|
@@ -124,7 +169,9 @@ pub fn WebSocket::protocol(self : WebSocket) -> String {
 }
 
 ///|
-extern "js" fn websocket_websocket_get_extensions(websocket_self : WebSocket) -> String =
+extern "js" fn websocket_websocket_get_extensions(
+  websocket_self : WebSocket,
+) -> String =
   #| (websocket_self) => websocket_self.extensions
 
 ///|
@@ -135,7 +182,9 @@ pub fn WebSocket::extensions(self : WebSocket) -> String {
 }
 
 ///|
-extern "js" fn websocket_websocket_get_binary_type(websocket_self : WebSocket) -> String =
+extern "js" fn websocket_websocket_get_binary_type(
+  websocket_self : WebSocket,
+) -> String =
   #| (websocket_self) => websocket_self.binaryType
 
 ///|
@@ -146,7 +195,10 @@ pub fn WebSocket::binary_type(self : WebSocket) -> String {
 }
 
 ///|
-extern "js" fn websocket_websocket_set_binary_type(websocket_self : WebSocket, value : String) -> Unit =
+extern "js" fn websocket_websocket_set_binary_type(
+  websocket_self : WebSocket,
+  value : String,
+) -> Unit =
   #| (websocket_self, value) => { websocket_self.binaryType = value; }
 
 ///|
@@ -164,7 +216,7 @@ extern "js" fn websocket_websocket_const_connecting() -> @JsRuntime.Any =
 /// The constant `WebSocket.CONNECTING`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WebSocket
-pub fn WebSocket::connecting() -> Int raise @JsRuntime.JsError {
+pub fn WebSocket::connecting() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(websocket_websocket_const_connecting())
 }
@@ -177,7 +229,7 @@ extern "js" fn websocket_websocket_const_open() -> @JsRuntime.Any =
 /// The constant `WebSocket.OPEN`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WebSocket
-pub fn WebSocket::open() -> Int raise @JsRuntime.JsError {
+pub fn WebSocket::open() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(websocket_websocket_const_open())
 }
@@ -190,7 +242,7 @@ extern "js" fn websocket_websocket_const_closing() -> @JsRuntime.Any =
 /// The constant `WebSocket.CLOSING`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WebSocket
-pub fn WebSocket::closing() -> Int raise @JsRuntime.JsError {
+pub fn WebSocket::closing() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(websocket_websocket_const_closing())
 }
@@ -203,27 +255,49 @@ extern "js" fn websocket_websocket_const_closed() -> @JsRuntime.Any =
 /// The constant `WebSocket.CLOSED`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WebSocket
-pub fn WebSocket::closed() -> Int raise @JsRuntime.JsError {
+pub fn WebSocket::closed() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(websocket_websocket_const_closed())
 }
 
 ///|
-extern "js" fn websocket_websocket_close(websocket_self : WebSocket, code : @JsRuntime.Any, reason : @JsRuntime.Any) -> Unit =
+extern "js" fn websocket_websocket_close(
+  websocket_self : WebSocket,
+  code : @JsRuntime.Any,
+  reason : @JsRuntime.Any,
+) -> Unit =
   #| (websocket_self, code, reason) => websocket_self.close(code, reason)
 
 ///|
 /// Calls `WebSocket.prototype.close()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WebSocket/close
-pub fn WebSocket::close(self : WebSocket, code? : Int, reason? : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    websocket_websocket_close(self, @JsRuntime.from_option_undef(code), @JsRuntime.from_option_undef(reason))
-    @JsRuntime.undefined()
-  }))
+pub fn WebSocket::close(
+  self : WebSocket,
+  code? : Int32,
+  reason? : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      websocket_websocket_close(
+        self,
+        @JsRuntime.from_option_undef(code),
+        @JsRuntime.from_option_undef(reason),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn websocket_websocket_add_event_listener(websocket_self : WebSocket, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn websocket_websocket_add_event_listener(
+  websocket_self : WebSocket,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (websocket_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -236,15 +310,38 @@ extern "js" fn websocket_websocket_add_event_listener(websocket_self : WebSocket
 ///|
 /// Calls `WebSocket.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WebSocket/addEventListener
-pub fn WebSocket::add_event_listener(self : WebSocket, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    websocket_websocket_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn WebSocket::add_event_listener(
+  self : WebSocket,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      websocket_websocket_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn websocket_websocket_remove_event_listener(websocket_self : WebSocket, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn websocket_websocket_remove_event_listener(
+  websocket_self : WebSocket,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (websocket_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -254,22 +351,44 @@ extern "js" fn websocket_websocket_remove_event_listener(websocket_self : WebSoc
 ///|
 /// Calls `WebSocket.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WebSocket/removeEventListener
-pub fn WebSocket::remove_event_listener(self : WebSocket, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    websocket_websocket_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn WebSocket::remove_event_listener(
+  self : WebSocket,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      websocket_websocket_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn websocket_websocket_dispatch_event(websocket_self : WebSocket, event : @Event.Event) -> Bool =
+extern "js" fn websocket_websocket_dispatch_event(
+  websocket_self : WebSocket,
+  event : @Event.Event,
+) -> Bool =
   #| (websocket_self, event) => websocket_self.dispatchEvent(event)
 
 ///|
 /// Calls `WebSocket.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WebSocket/dispatchEvent
-pub fn WebSocket::dispatch_event(self : WebSocket, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(websocket_websocket_dispatch_event(self, event)) }))
+pub fn WebSocket::dispatch_event(
+  self : WebSocket,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(websocket_websocket_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -292,9 +411,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "WebSocket is not available on this JavaScript host",
+      "NotSupportedError", "WebSocket is not available on this JavaScript host",
     )
   }
 }
-

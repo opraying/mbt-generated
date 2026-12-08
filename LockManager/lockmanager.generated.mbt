@@ -14,7 +14,7 @@ pub fn LockInfo::as_any(self : LockInfo) -> @JsRuntime.Any = "%identity"
 ///|
 /// `LockInfo` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/LockManager/query
-pub impl @JsRuntime.JsValue for LockInfo with as_any(self : LockInfo) {
+pub impl @JsRuntime.JsValue for LockInfo with fn as_any(self : LockInfo) {
   self.as_any()
 }
 
@@ -41,7 +41,9 @@ pub fn LockInfo::mode(self : LockInfo) -> String? {
 }
 
 ///|
-extern "js" fn lockmanager_lockinfo_get_client_id(bag : LockInfo) -> @JsRuntime.Any =
+extern "js" fn lockmanager_lockinfo_get_client_id(
+  bag : LockInfo,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.clientId)
 
 ///|
@@ -60,17 +62,23 @@ pub type LockManagerSnapshot
 ///|
 /// View this `LockManagerSnapshot` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/LockManager/query
-pub fn LockManagerSnapshot::as_any(self : LockManagerSnapshot) -> @JsRuntime.Any = "%identity"
+pub fn LockManagerSnapshot::as_any(
+  self : LockManagerSnapshot,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `LockManagerSnapshot` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/LockManager/query
-pub impl @JsRuntime.JsValue for LockManagerSnapshot with as_any(self : LockManagerSnapshot) {
+pub impl @JsRuntime.JsValue for LockManagerSnapshot with fn as_any(
+  self : LockManagerSnapshot,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn lockmanager_lockmanagersnapshot_get_held(bag : LockManagerSnapshot) -> FixedArray[LockInfo] =
+extern "js" fn lockmanager_lockmanagersnapshot_get_held(
+  bag : LockManagerSnapshot,
+) -> FixedArray[LockInfo] =
   #| (x) => (x && x.held) || []
 
 ///|
@@ -81,13 +89,17 @@ pub fn LockManagerSnapshot::held(self : LockManagerSnapshot) -> Array[LockInfo] 
 }
 
 ///|
-extern "js" fn lockmanager_lockmanagersnapshot_get_pending(bag : LockManagerSnapshot) -> FixedArray[LockInfo] =
+extern "js" fn lockmanager_lockmanagersnapshot_get_pending(
+  bag : LockManagerSnapshot,
+) -> FixedArray[LockInfo] =
   #| (x) => (x && x.pending) || []
 
 ///|
 /// Reads `LockManagerSnapshot.pending`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/LockManager/query
-pub fn LockManagerSnapshot::pending(self : LockManagerSnapshot) -> Array[LockInfo] {
+pub fn LockManagerSnapshot::pending(
+  self : LockManagerSnapshot,
+) -> Array[LockInfo] {
   Array::from_fixed_array(lockmanager_lockmanagersnapshot_get_pending(self))
 }
 
@@ -105,7 +117,7 @@ pub fn Lock::as_any(self : Lock) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Lock` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Lock
-pub impl @JsRuntime.JsValue for Lock with as_any(self : Lock) {
+pub impl @JsRuntime.JsValue for Lock with fn as_any(self : Lock) {
   self.as_any()
 }
 
@@ -148,33 +160,53 @@ pub fn Lock::mode(self : Lock) -> String {
 }
 
 ///|
-extern "js" fn lockmanager_lockmanager_request(name : String, callback : @JsRuntime.Any) -> @JsRuntime.Promise[Lock] =
+extern "js" fn lockmanager_lockmanager_request(
+  name : String,
+  callback : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Lock] =
   #| (name, callback) => navigator.locks.request(name, callback)
 
 ///|
 /// Calls `navigator.locks.request()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/LockManager/request
-pub async fn request(name : String, callback : @JsRuntime.Any) -> Lock raise @JsRuntime.JsError {
+pub async fn request(
+  name : String,
+  callback : @JsRuntime.Any,
+) -> Lock raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.try_promise(fn() { lockmanager_lockmanager_request(name, callback) }).wait()
+  @JsRuntime.try_promise(fn() {
+    lockmanager_lockmanager_request(name, callback)
+  }).wait()
 }
 
 ///|
-extern "js" fn lockmanager_lockmanager_request_with_options(name : String, options : @JsRuntime.Any, callback : @JsRuntime.Any) -> @JsRuntime.Promise[Lock] =
+extern "js" fn lockmanager_lockmanager_request_with_options(
+  name : String,
+  options : @JsRuntime.Any,
+  callback : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Lock] =
   #| (name, options, callback) => navigator.locks.request(name, options, callback)
 
 ///|
 /// Calls `navigator.locks.request()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/LockManager/request
-pub async fn request_with_options(name : String, options : @JsRuntime.Any, callback : @JsRuntime.Any) -> Lock raise @JsRuntime.JsError {
+pub async fn request_with_options(
+  name : String,
+  options : @JsRuntime.Any,
+  callback : @JsRuntime.Any,
+) -> Lock raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.try_promise(fn() { lockmanager_lockmanager_request_with_options(name, options, callback) }).wait()
+  @JsRuntime.try_promise(fn() {
+    lockmanager_lockmanager_request_with_options(name, options, callback)
+  }).wait()
 }
 
 ///|
-extern "js" fn lockmanager_lockmanager_query() -> @JsRuntime.Promise[LockManagerSnapshot] =
+extern "js" fn lockmanager_lockmanager_query() -> @JsRuntime.Promise[
+  LockManagerSnapshot,
+] =
   #| () => navigator.locks.query()
 
 ///|
@@ -206,9 +238,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "LockManager is not available on this JavaScript host",
+      "NotSupportedError", "LockManager is not available on this JavaScript host",
     )
   }
 }
-

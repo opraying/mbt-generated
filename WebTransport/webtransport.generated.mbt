@@ -14,7 +14,7 @@ pub fn WebTransport::as_any(self : WebTransport) -> @JsRuntime.Any = "%identity"
 ///|
 /// `WebTransport` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WebTransport
-pub impl @JsRuntime.JsValue for WebTransport with as_any(self : WebTransport) {
+pub impl @JsRuntime.JsValue for WebTransport with fn as_any(self : WebTransport) {
   self.as_any()
 }
 
@@ -44,47 +44,67 @@ extern "js" fn webtransport_webtransport_new(url : String) -> WebTransport =
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WebTransport/WebTransport
 pub fn WebTransport::new(url : String) -> WebTransport raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webtransport_webtransport_new(url)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webtransport_webtransport_new(url))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webtransport_webtransport_close(webtransport_self : WebTransport) -> Unit =
+extern "js" fn webtransport_webtransport_close(
+  webtransport_self : WebTransport,
+) -> Unit =
   #| (webtransport_self) => webtransport_self.close()
 
 ///|
 /// Calls `WebTransport.prototype.close()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WebTransport/close
-pub fn WebTransport::close(self : WebTransport) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webtransport_webtransport_close(self)
-    @JsRuntime.undefined()
-  }))
+pub fn WebTransport::close(
+  self : WebTransport,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webtransport_webtransport_close(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webtransport_webtransport_get_closed(webtransport_self : WebTransport) -> @JsRuntime.Promise[@JsRuntime.Any] =
+extern "js" fn webtransport_webtransport_get_closed(
+  webtransport_self : WebTransport,
+) -> @JsRuntime.Promise[@JsRuntime.Any] =
   #| (webtransport_self) => webtransport_self.closed
 
 ///|
 /// Reads `WebTransport.prototype.closed`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WebTransport/closed
-pub async fn WebTransport::closed(self : WebTransport) -> @JsRuntime.Any raise @JsRuntime.JsError {
+pub async fn WebTransport::closed(
+  self : WebTransport,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { webtransport_webtransport_get_closed(self) }).wait()
 }
 
 ///|
-extern "js" fn webtransport_webtransport_get_ready(webtransport_self : WebTransport) -> @JsRuntime.Promise[@JsRuntime.Any] =
+extern "js" fn webtransport_webtransport_get_ready(
+  webtransport_self : WebTransport,
+) -> @JsRuntime.Promise[@JsRuntime.Any] =
   #| (webtransport_self) => webtransport_self.ready
 
 ///|
 /// Reads `WebTransport.prototype.ready`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WebTransport/ready
-pub async fn WebTransport::ready(self : WebTransport) -> @JsRuntime.Any raise @JsRuntime.JsError {
+pub async fn WebTransport::ready(
+  self : WebTransport,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { webtransport_webtransport_get_ready(self) }).wait()
 }
 
 ///|
-extern "js" fn webtransport_webtransport_get_datagrams(webtransport_self : WebTransport) -> @JsRuntime.Any =
+extern "js" fn webtransport_webtransport_get_datagrams(
+  webtransport_self : WebTransport,
+) -> @JsRuntime.Any =
   #| (webtransport_self) => webtransport_self.datagrams
 
 ///|
@@ -114,9 +134,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "WebTransport is not available on this JavaScript host",
+      "NotSupportedError", "WebTransport is not available on this JavaScript host",
     )
   }
 }
-

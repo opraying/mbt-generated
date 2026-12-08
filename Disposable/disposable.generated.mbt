@@ -14,7 +14,9 @@ pub fn DisposableStack::as_any(self : DisposableStack) -> @JsRuntime.Any = "%ide
 ///|
 /// `DisposableStack` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DisposableStack
-pub impl @JsRuntime.JsValue for DisposableStack with as_any(self : DisposableStack) {
+pub impl @JsRuntime.JsValue for DisposableStack with fn as_any(
+  self : DisposableStack,
+) {
   self.as_any()
 }
 
@@ -25,7 +27,9 @@ extern "js" fn disposable_disposablestack_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof DisposableStack` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DisposableStack
-pub fn[S : @JsRuntime.JsValue] DisposableStack::cast(value : S) -> DisposableStack? {
+pub fn[S : @JsRuntime.JsValue] DisposableStack::cast(
+  value : S,
+) -> DisposableStack? {
   let raw = value.as_any()
   if disposable_disposablestack_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -42,11 +46,17 @@ extern "js" fn disposable_disposablestack_new() -> DisposableStack =
 /// Creates a `DisposableStack` (`new DisposableStack(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DisposableStack/DisposableStack
 pub fn DisposableStack::new() -> DisposableStack raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(disposable_disposablestack_new()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(disposable_disposablestack_new())
+    }),
+  )
 }
 
 ///|
-extern "js" fn disposable_disposablestack_get_disposed(disposablestack_self : DisposableStack) -> Bool =
+extern "js" fn disposable_disposablestack_get_disposed(
+  disposablestack_self : DisposableStack,
+) -> Bool =
   #| (disposablestack_self) => disposablestack_self.disposed
 
 ///|
@@ -57,53 +67,85 @@ pub fn DisposableStack::disposed(self : DisposableStack) -> Bool {
 }
 
 ///|
-extern "js" fn disposable_disposablestack_dispose(disposablestack_self : DisposableStack) -> Unit =
+extern "js" fn disposable_disposablestack_dispose(
+  disposablestack_self : DisposableStack,
+) -> Unit =
   #| (disposablestack_self) => disposablestack_self.dispose()
 
 ///|
 /// Calls `DisposableStack.prototype.dispose()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DisposableStack/dispose
-pub fn DisposableStack::dispose(self : DisposableStack) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    disposable_disposablestack_dispose(self)
-    @JsRuntime.undefined()
-  }))
+pub fn DisposableStack::dispose(
+  self : DisposableStack,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      disposable_disposablestack_dispose(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn disposable_disposablestack_defer_(disposablestack_self : DisposableStack, on_dispose : @JsRuntime.Any) -> Unit =
+extern "js" fn disposable_disposablestack_defer_(
+  disposablestack_self : DisposableStack,
+  on_dispose : @JsRuntime.Any,
+) -> Unit =
   #| (disposablestack_self, on_dispose) => disposablestack_self.defer(on_dispose)
 
 ///|
 /// Calls `DisposableStack.prototype.defer()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DisposableStack/defer
-pub fn DisposableStack::defer_(self : DisposableStack, on_dispose : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    disposable_disposablestack_defer_(self, on_dispose)
-    @JsRuntime.undefined()
-  }))
+pub fn DisposableStack::defer_(
+  self : DisposableStack,
+  on_dispose : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      disposable_disposablestack_defer_(self, on_dispose)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn disposable_disposablestack_use_(disposablestack_self : DisposableStack, value : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn disposable_disposablestack_use_(
+  disposablestack_self : DisposableStack,
+  value : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (disposablestack_self, value) => disposablestack_self.use(value)
 
 ///|
 /// Calls `DisposableStack.prototype.use()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DisposableStack/use
-pub fn DisposableStack::use_(self : DisposableStack, value : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(disposable_disposablestack_use_(self, value)) }))
+pub fn DisposableStack::use_(
+  self : DisposableStack,
+  value : @JsRuntime.Any,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(disposable_disposablestack_use_(self, value))
+    }),
+  )
 }
 
 ///|
-extern "js" fn disposable_disposablestack_move_(disposablestack_self : DisposableStack) -> DisposableStack =
+extern "js" fn disposable_disposablestack_move_(
+  disposablestack_self : DisposableStack,
+) -> DisposableStack =
   #| (disposablestack_self) => disposablestack_self.move()
 
 ///|
 /// Calls `DisposableStack.prototype.move()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DisposableStack/move
-pub fn DisposableStack::move_(self : DisposableStack) -> DisposableStack raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(disposable_disposablestack_move_(self)) }))
+pub fn DisposableStack::move_(
+  self : DisposableStack,
+) -> DisposableStack raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(disposable_disposablestack_move_(self))
+    }),
+  )
 }
 
 ///|
@@ -115,12 +157,16 @@ pub type AsyncDisposableStack
 ///|
 /// View this `AsyncDisposableStack` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/AsyncDisposableStack
-pub fn AsyncDisposableStack::as_any(self : AsyncDisposableStack) -> @JsRuntime.Any = "%identity"
+pub fn AsyncDisposableStack::as_any(
+  self : AsyncDisposableStack,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `AsyncDisposableStack` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/AsyncDisposableStack
-pub impl @JsRuntime.JsValue for AsyncDisposableStack with as_any(self : AsyncDisposableStack) {
+pub impl @JsRuntime.JsValue for AsyncDisposableStack with fn as_any(
+  self : AsyncDisposableStack,
+) {
   self.as_any()
 }
 
@@ -131,7 +177,9 @@ extern "js" fn disposable_asyncdisposablestack_cast(v : @JsRuntime.Any) -> Bool 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof AsyncDisposableStack` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/AsyncDisposableStack
-pub fn[S : @JsRuntime.JsValue] AsyncDisposableStack::cast(value : S) -> AsyncDisposableStack? {
+pub fn[S : @JsRuntime.JsValue] AsyncDisposableStack::cast(
+  value : S,
+) -> AsyncDisposableStack? {
   let raw = value.as_any()
   if disposable_asyncdisposablestack_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -148,11 +196,17 @@ extern "js" fn disposable_asyncdisposablestack_new() -> AsyncDisposableStack =
 /// Creates a `AsyncDisposableStack` (`new AsyncDisposableStack(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/AsyncDisposableStack/AsyncDisposableStack
 pub fn AsyncDisposableStack::new() -> AsyncDisposableStack raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(disposable_asyncdisposablestack_new()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(disposable_asyncdisposablestack_new())
+    }),
+  )
 }
 
 ///|
-extern "js" fn disposable_asyncdisposablestack_get_disposed(asyncdisposablestack_self : AsyncDisposableStack) -> Bool =
+extern "js" fn disposable_asyncdisposablestack_get_disposed(
+  asyncdisposablestack_self : AsyncDisposableStack,
+) -> Bool =
   #| (asyncdisposablestack_self) => asyncdisposablestack_self.disposed
 
 ///|
@@ -163,49 +217,80 @@ pub fn AsyncDisposableStack::disposed(self : AsyncDisposableStack) -> Bool {
 }
 
 ///|
-extern "js" fn disposable_asyncdisposablestack_dispose_async(asyncdisposablestack_self : AsyncDisposableStack) -> @JsRuntime.Promise[Unit] =
+extern "js" fn disposable_asyncdisposablestack_dispose_async(
+  asyncdisposablestack_self : AsyncDisposableStack,
+) -> @JsRuntime.Promise[Unit] =
   #| (asyncdisposablestack_self) => asyncdisposablestack_self.disposeAsync()
 
 ///|
 /// Calls `AsyncDisposableStack.prototype.disposeAsync()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/AsyncDisposableStack/disposeAsync
-pub async fn AsyncDisposableStack::dispose_async(self : AsyncDisposableStack) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { disposable_asyncdisposablestack_dispose_async(self) }).wait()
+pub async fn AsyncDisposableStack::dispose_async(
+  self : AsyncDisposableStack,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    disposable_asyncdisposablestack_dispose_async(self)
+  }).wait()
 }
 
 ///|
-extern "js" fn disposable_asyncdisposablestack_defer_(asyncdisposablestack_self : AsyncDisposableStack, on_dispose : @JsRuntime.Any) -> Unit =
+extern "js" fn disposable_asyncdisposablestack_defer_(
+  asyncdisposablestack_self : AsyncDisposableStack,
+  on_dispose : @JsRuntime.Any,
+) -> Unit =
   #| (asyncdisposablestack_self, on_dispose) => asyncdisposablestack_self.defer(on_dispose)
 
 ///|
 /// Calls `AsyncDisposableStack.prototype.defer()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/AsyncDisposableStack/defer
-pub fn AsyncDisposableStack::defer_(self : AsyncDisposableStack, on_dispose : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    disposable_asyncdisposablestack_defer_(self, on_dispose)
-    @JsRuntime.undefined()
-  }))
+pub fn AsyncDisposableStack::defer_(
+  self : AsyncDisposableStack,
+  on_dispose : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      disposable_asyncdisposablestack_defer_(self, on_dispose)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn disposable_asyncdisposablestack_use_(asyncdisposablestack_self : AsyncDisposableStack, value : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn disposable_asyncdisposablestack_use_(
+  asyncdisposablestack_self : AsyncDisposableStack,
+  value : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (asyncdisposablestack_self, value) => asyncdisposablestack_self.use(value)
 
 ///|
 /// Calls `AsyncDisposableStack.prototype.use()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/AsyncDisposableStack/use
-pub fn AsyncDisposableStack::use_(self : AsyncDisposableStack, value : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(disposable_asyncdisposablestack_use_(self, value)) }))
+pub fn AsyncDisposableStack::use_(
+  self : AsyncDisposableStack,
+  value : @JsRuntime.Any,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(disposable_asyncdisposablestack_use_(self, value))
+    }),
+  )
 }
 
 ///|
-extern "js" fn disposable_asyncdisposablestack_move_(asyncdisposablestack_self : AsyncDisposableStack) -> AsyncDisposableStack =
+extern "js" fn disposable_asyncdisposablestack_move_(
+  asyncdisposablestack_self : AsyncDisposableStack,
+) -> AsyncDisposableStack =
   #| (asyncdisposablestack_self) => asyncdisposablestack_self.move()
 
 ///|
 /// Calls `AsyncDisposableStack.prototype.move()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/AsyncDisposableStack/move
-pub fn AsyncDisposableStack::move_(self : AsyncDisposableStack) -> AsyncDisposableStack raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(disposable_asyncdisposablestack_move_(self)) }))
+pub fn AsyncDisposableStack::move_(
+  self : AsyncDisposableStack,
+) -> AsyncDisposableStack raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(disposable_asyncdisposablestack_move_(self))
+    }),
+  )
 }
-

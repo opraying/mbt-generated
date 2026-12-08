@@ -22,7 +22,7 @@ pub extend AutomationRate with @debug.Debug::{to_repr}
 ///|
 /// Format `AutomationRate` as its WebIDL string.
 /// Docs: https://webaudio.github.io/web-audio-api/
-pub impl Show for AutomationRate with output(self, logger) {
+pub impl Show for AutomationRate with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -77,7 +77,7 @@ pub extend OscillatorType with @debug.Debug::{to_repr}
 ///|
 /// Format `OscillatorType` as its WebIDL string.
 /// Docs: https://webaudio.github.io/web-audio-api/
-pub impl Show for OscillatorType with output(self, logger) {
+pub impl Show for OscillatorType with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -141,7 +141,7 @@ pub extend BiquadFilterType with @debug.Debug::{to_repr}
 ///|
 /// Format `BiquadFilterType` as its WebIDL string.
 /// Docs: https://webaudio.github.io/web-audio-api/
-pub impl Show for BiquadFilterType with output(self, logger) {
+pub impl Show for BiquadFilterType with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -206,7 +206,7 @@ pub extend ChannelCountMode with @debug.Debug::{to_repr}
 ///|
 /// Format `ChannelCountMode` as its WebIDL string.
 /// Docs: https://webaudio.github.io/web-audio-api/
-pub impl Show for ChannelCountMode with output(self, logger) {
+pub impl Show for ChannelCountMode with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -262,7 +262,7 @@ pub extend AudioContextState with @debug.Debug::{to_repr}
 ///|
 /// Format `AudioContextState` as its WebIDL string.
 /// Docs: https://webaudio.github.io/web-audio-api/
-pub impl Show for AudioContextState with output(self, logger) {
+pub impl Show for AudioContextState with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -317,7 +317,7 @@ pub extend MakeupGainOptions with @debug.Debug::{to_repr}
 ///|
 /// Format `MakeupGainOptions` as its WebIDL string.
 /// Docs: https://webaudio.github.io/web-audio-api/
-pub impl Show for MakeupGainOptions with output(self, logger) {
+pub impl Show for MakeupGainOptions with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -367,7 +367,7 @@ pub extend ChannelInterpretation with @debug.Debug::{to_repr}
 ///|
 /// Format `ChannelInterpretation` as its WebIDL string.
 /// Docs: https://webaudio.github.io/web-audio-api/
-pub impl Show for ChannelInterpretation with output(self, logger) {
+pub impl Show for ChannelInterpretation with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -420,7 +420,7 @@ pub extend AudioContextLatencyCategory with @debug.Debug::{to_repr}
 ///|
 /// Format `AudioContextLatencyCategory` as its WebIDL string.
 /// Docs: https://webaudio.github.io/web-audio-api/
-pub impl Show for AudioContextLatencyCategory with output(self, logger) {
+pub impl Show for AudioContextLatencyCategory with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -432,7 +432,9 @@ pub extend AudioContextLatencyCategory with Show::{output}
 ///|
 /// Convert `AudioContextLatencyCategory` to its JavaScript string value.
 /// Docs: https://webaudio.github.io/web-audio-api/
-pub fn AudioContextLatencyCategory::to_string(self : AudioContextLatencyCategory) -> String {
+pub fn AudioContextLatencyCategory::to_string(
+  self : AudioContextLatencyCategory,
+) -> String {
   match self {
     Balanced => "balanced"
     Interactive => "interactive"
@@ -443,7 +445,9 @@ pub fn AudioContextLatencyCategory::to_string(self : AudioContextLatencyCategory
 ///|
 /// Parse `AudioContextLatencyCategory` from its JavaScript string value.
 /// Docs: https://webaudio.github.io/web-audio-api/
-pub fn AudioContextLatencyCategory::from_string(s : String) -> AudioContextLatencyCategory? {
+pub fn AudioContextLatencyCategory::from_string(
+  s : String,
+) -> AudioContextLatencyCategory? {
   match s {
     "balanced" => Some(Balanced)
     "interactive" => Some(Interactive)
@@ -474,7 +478,7 @@ pub extend AudioContextRenderSizeCategory with @debug.Debug::{to_repr}
 ///|
 /// Format `AudioContextRenderSizeCategory` as its WebIDL string.
 /// Docs: https://webaudio.github.io/web-audio-api/
-pub impl Show for AudioContextRenderSizeCategory with output(self, logger) {
+pub impl Show for AudioContextRenderSizeCategory with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -486,7 +490,9 @@ pub extend AudioContextRenderSizeCategory with Show::{output}
 ///|
 /// Convert `AudioContextRenderSizeCategory` to its JavaScript string value.
 /// Docs: https://webaudio.github.io/web-audio-api/
-pub fn AudioContextRenderSizeCategory::to_string(self : AudioContextRenderSizeCategory) -> String {
+pub fn AudioContextRenderSizeCategory::to_string(
+  self : AudioContextRenderSizeCategory,
+) -> String {
   match self {
     Default => "default"
     Hardware => "hardware"
@@ -496,7 +502,9 @@ pub fn AudioContextRenderSizeCategory::to_string(self : AudioContextRenderSizeCa
 ///|
 /// Parse `AudioContextRenderSizeCategory` from its JavaScript string value.
 /// Docs: https://webaudio.github.io/web-audio-api/
-pub fn AudioContextRenderSizeCategory::from_string(s : String) -> AudioContextRenderSizeCategory? {
+pub fn AudioContextRenderSizeCategory::from_string(
+  s : String,
+) -> AudioContextRenderSizeCategory? {
   match s {
     "default" => Some(Default)
     "hardware" => Some(Hardware)
@@ -508,7 +516,7 @@ pub fn AudioContextRenderSizeCategory::from_string(s : String) -> AudioContextRe
 /// Implemented by `AudioNode` and every interface inheriting from it.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioNode
 pub(open) trait IsAudioNode {
-  as_audio_node(Self) -> AudioNode
+  fn as_audio_node(Self) -> AudioNode
 }
 
 ///|
@@ -521,7 +529,7 @@ pub fn AudioNode::as_audio_node(self : AudioNode) -> AudioNode {
 ///|
 /// `AudioNode` is its own `IsAudioNode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioNode
-pub impl IsAudioNode for AudioNode with as_audio_node(self : AudioNode) {
+pub impl IsAudioNode for AudioNode with fn as_audio_node(self : AudioNode) {
   self
 }
 
@@ -529,20 +537,24 @@ pub impl IsAudioNode for AudioNode with as_audio_node(self : AudioNode) {
 /// Implemented by `BaseAudioContext` and every interface inheriting from it.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext
 pub(open) trait IsBaseAudioContext {
-  as_base_audio_context(Self) -> BaseAudioContext
+  fn as_base_audio_context(Self) -> BaseAudioContext
 }
 
 ///|
 /// Identity upcast (see `IsBaseAudioContext`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext
-pub fn BaseAudioContext::as_base_audio_context(self : BaseAudioContext) -> BaseAudioContext {
+pub fn BaseAudioContext::as_base_audio_context(
+  self : BaseAudioContext,
+) -> BaseAudioContext {
   self
 }
 
 ///|
 /// `BaseAudioContext` is its own `IsBaseAudioContext`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext
-pub impl IsBaseAudioContext for BaseAudioContext with as_base_audio_context(self : BaseAudioContext) {
+pub impl IsBaseAudioContext for BaseAudioContext with fn as_base_audio_context(
+  self : BaseAudioContext,
+) {
   self
 }
 
@@ -550,20 +562,24 @@ pub impl IsBaseAudioContext for BaseAudioContext with as_base_audio_context(self
 /// Implemented by `AudioScheduledSourceNode` and every interface inheriting from it.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode
 pub(open) trait IsAudioScheduledSourceNode {
-  as_audio_scheduled_source_node(Self) -> AudioScheduledSourceNode
+  fn as_audio_scheduled_source_node(Self) -> AudioScheduledSourceNode
 }
 
 ///|
 /// Identity upcast (see `IsAudioScheduledSourceNode`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode
-pub fn AudioScheduledSourceNode::as_audio_scheduled_source_node(self : AudioScheduledSourceNode) -> AudioScheduledSourceNode {
+pub fn AudioScheduledSourceNode::as_audio_scheduled_source_node(
+  self : AudioScheduledSourceNode,
+) -> AudioScheduledSourceNode {
   self
 }
 
 ///|
 /// `AudioScheduledSourceNode` is its own `IsAudioScheduledSourceNode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode
-pub impl IsAudioScheduledSourceNode for AudioScheduledSourceNode with as_audio_scheduled_source_node(self : AudioScheduledSourceNode) {
+pub impl IsAudioScheduledSourceNode for AudioScheduledSourceNode with fn as_audio_scheduled_source_node(
+  self : AudioScheduledSourceNode,
+) {
   self
 }
 
@@ -581,7 +597,7 @@ pub fn GainNode::as_any(self : GainNode) -> @JsRuntime.Any = "%identity"
 ///|
 /// `GainNode` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GainNode
-pub impl @JsRuntime.JsValue for GainNode with as_any(self : GainNode) {
+pub impl @JsRuntime.JsValue for GainNode with fn as_any(self : GainNode) {
   self.as_any()
 }
 
@@ -593,7 +609,7 @@ pub fn GainNode::as_audio_node(self : GainNode) -> AudioNode = "%identity"
 ///|
 /// `GainNode` inherits from `AudioNode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GainNode
-pub impl IsAudioNode for GainNode with as_audio_node(self : GainNode) {
+pub impl IsAudioNode for GainNode with fn as_audio_node(self : GainNode) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -605,8 +621,17 @@ pub fn GainNode::as_event_target(self : GainNode) -> @Event.EventTarget = "%iden
 ///|
 /// Subscribe to `type_` events on this `GainNode` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GainNode
-pub fn GainNode::on(self : GainNode, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn GainNode::on(
+  self : GainNode,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -632,7 +657,13 @@ pub fn[S : @JsRuntime.JsValue] GainNode::cast(value : S) -> GainNode? {
 }
 
 ///|
-extern "js" fn webaudio_gainnode_new(context : BaseAudioContext, channel_count : @JsRuntime.Any, channel_count_mode : @JsRuntime.Any, channel_interpretation : @JsRuntime.Any, gain : @JsRuntime.Any) -> GainNode =
+extern "js" fn webaudio_gainnode_new(
+  context : BaseAudioContext,
+  channel_count : @JsRuntime.Any,
+  channel_count_mode : @JsRuntime.Any,
+  channel_interpretation : @JsRuntime.Any,
+  gain : @JsRuntime.Any,
+) -> GainNode =
   #| (context, channel_count, channel_count_mode, channel_interpretation, gain) => {
   #|   let _i;
   #|   if (channel_count !== undefined) (_i || (_i = {})).channelCount = channel_count;
@@ -646,13 +677,37 @@ extern "js" fn webaudio_gainnode_new(context : BaseAudioContext, channel_count :
 /// Creates a `GainNode` (`new GainNode(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GainNode/GainNode
-pub fn GainNode::new(context : BaseAudioContext, channel_count? : Int, channel_count_mode? : ChannelCountMode, channel_interpretation? : ChannelInterpretation, gain? : Double) -> GainNode raise @JsRuntime.JsError {
+pub fn GainNode::new(
+  context : BaseAudioContext,
+  channel_count? : Int32,
+  channel_count_mode? : ChannelCountMode,
+  channel_interpretation? : ChannelInterpretation,
+  gain? : Double,
+) -> GainNode raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_gainnode_new(context, @JsRuntime.from_option_undef(channel_count), @JsRuntime.from_option_undef(channel_count_mode.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(channel_interpretation.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(gain))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_gainnode_new(
+          context,
+          @JsRuntime.from_option_undef(channel_count),
+          @JsRuntime.from_option_undef(
+            channel_count_mode.map(fn(v) { v.to_string() }),
+          ),
+          @JsRuntime.from_option_undef(
+            channel_interpretation.map(fn(v) { v.to_string() }),
+          ),
+          @JsRuntime.from_option_undef(gain),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_gainnode_get_gain(gainnode_self : GainNode) -> AudioParam =
+extern "js" fn webaudio_gainnode_get_gain(
+  gainnode_self : GainNode,
+) -> AudioParam =
   #| (gainnode_self) => gainnode_self.gain
 
 ///|
@@ -663,28 +718,63 @@ pub fn GainNode::gain(self : GainNode) -> AudioParam {
 }
 
 ///|
-extern "js" fn webaudio_gainnode_connect(gainnode_self : GainNode, destination_node : AudioNode, output : @JsRuntime.Any, input : @JsRuntime.Any) -> AudioNode =
+extern "js" fn webaudio_gainnode_connect(
+  gainnode_self : GainNode,
+  destination_node : AudioNode,
+  output : @JsRuntime.Any,
+  input : @JsRuntime.Any,
+) -> AudioNode =
   #| (gainnode_self, destination_node, output, input) => gainnode_self.connect(destination_node, output, input)
 
 ///|
 /// Calls `GainNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GainNode/connect
-pub fn GainNode::connect(self : GainNode, destination_node : AudioNode, output? : Int, input? : Int) -> AudioNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_gainnode_connect(self, destination_node, @JsRuntime.from_option_undef(output), @JsRuntime.from_option_undef(input))) }))
+pub fn GainNode::connect(
+  self : GainNode,
+  destination_node : AudioNode,
+  output? : Int32,
+  input? : Int32,
+) -> AudioNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_gainnode_connect(
+          self,
+          destination_node,
+          @JsRuntime.from_option_undef(output),
+          @JsRuntime.from_option_undef(input),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_gainnode_connect_audio_param(gainnode_self : GainNode, destination_param : AudioParam, output : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_gainnode_connect_audio_param(
+  gainnode_self : GainNode,
+  destination_param : AudioParam,
+  output : @JsRuntime.Any,
+) -> Unit =
   #| (gainnode_self, destination_param, output) => gainnode_self.connect(destination_param, output)
 
 ///|
 /// Calls `GainNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GainNode/connect
-pub fn GainNode::connect_audio_param(self : GainNode, destination_param : AudioParam, output? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_gainnode_connect_audio_param(self, destination_param, @JsRuntime.from_option_undef(output))
-    @JsRuntime.undefined()
-  }))
+pub fn GainNode::connect_audio_param(
+  self : GainNode,
+  destination_param : AudioParam,
+  output? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_gainnode_connect_audio_param(
+        self,
+        destination_param,
+        @JsRuntime.from_option_undef(output),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -695,98 +785,164 @@ extern "js" fn webaudio_gainnode_disconnect(gainnode_self : GainNode) -> Unit =
 /// Calls `GainNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GainNode/disconnect
 pub fn GainNode::disconnect(self : GainNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_gainnode_disconnect(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_gainnode_disconnect(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_gainnode_disconnect_int(gainnode_self : GainNode, output : Int) -> Unit =
+extern "js" fn webaudio_gainnode_disconnect_int(
+  gainnode_self : GainNode,
+  output : Int32,
+) -> Unit =
   #| (gainnode_self, output) => gainnode_self.disconnect(output)
 
 ///|
 /// Calls `GainNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GainNode/disconnect
-pub fn GainNode::disconnect_int(self : GainNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_gainnode_disconnect_int(self, output)
-    @JsRuntime.undefined()
-  }))
+pub fn GainNode::disconnect_int(
+  self : GainNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_gainnode_disconnect_int(self, output)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_gainnode_disconnect_audio_node(gainnode_self : GainNode, destination_node : AudioNode) -> Unit =
+extern "js" fn webaudio_gainnode_disconnect_audio_node(
+  gainnode_self : GainNode,
+  destination_node : AudioNode,
+) -> Unit =
   #| (gainnode_self, destination_node) => gainnode_self.disconnect(destination_node)
 
 ///|
 /// Calls `GainNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GainNode/disconnect
-pub fn GainNode::disconnect_audio_node(self : GainNode, destination_node : AudioNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_gainnode_disconnect_audio_node(self, destination_node)
-    @JsRuntime.undefined()
-  }))
+pub fn GainNode::disconnect_audio_node(
+  self : GainNode,
+  destination_node : AudioNode,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_gainnode_disconnect_audio_node(self, destination_node)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_gainnode_disconnect_audio_node_destination_node(gainnode_self : GainNode, destination_node : AudioNode, output : Int) -> Unit =
+extern "js" fn webaudio_gainnode_disconnect_audio_node_destination_node(
+  gainnode_self : GainNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit =
   #| (gainnode_self, destination_node, output) => gainnode_self.disconnect(destination_node, output)
 
 ///|
 /// Calls `GainNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GainNode/disconnect
-pub fn GainNode::disconnect_audio_node_destination_node(self : GainNode, destination_node : AudioNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_gainnode_disconnect_audio_node_destination_node(self, destination_node, output)
-    @JsRuntime.undefined()
-  }))
+pub fn GainNode::disconnect_audio_node_destination_node(
+  self : GainNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_gainnode_disconnect_audio_node_destination_node(
+        self, destination_node, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_gainnode_disconnect_audio_node_destination_node_output(gainnode_self : GainNode, destination_node : AudioNode, output : Int, input : Int) -> Unit =
+extern "js" fn webaudio_gainnode_disconnect_audio_node_destination_node_output(
+  gainnode_self : GainNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit =
   #| (gainnode_self, destination_node, output, input) => gainnode_self.disconnect(destination_node, output, input)
 
 ///|
 /// Calls `GainNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GainNode/disconnect
-pub fn GainNode::disconnect_audio_node_destination_node_output(self : GainNode, destination_node : AudioNode, output : Int, input : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_gainnode_disconnect_audio_node_destination_node_output(self, destination_node, output, input)
-    @JsRuntime.undefined()
-  }))
+pub fn GainNode::disconnect_audio_node_destination_node_output(
+  self : GainNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_gainnode_disconnect_audio_node_destination_node_output(
+        self, destination_node, output, input,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_gainnode_disconnect_audio_param(gainnode_self : GainNode, destination_param : AudioParam) -> Unit =
+extern "js" fn webaudio_gainnode_disconnect_audio_param(
+  gainnode_self : GainNode,
+  destination_param : AudioParam,
+) -> Unit =
   #| (gainnode_self, destination_param) => gainnode_self.disconnect(destination_param)
 
 ///|
 /// Calls `GainNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GainNode/disconnect
-pub fn GainNode::disconnect_audio_param(self : GainNode, destination_param : AudioParam) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_gainnode_disconnect_audio_param(self, destination_param)
-    @JsRuntime.undefined()
-  }))
+pub fn GainNode::disconnect_audio_param(
+  self : GainNode,
+  destination_param : AudioParam,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_gainnode_disconnect_audio_param(self, destination_param)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_gainnode_disconnect_audio_param_destination_param(gainnode_self : GainNode, destination_param : AudioParam, output : Int) -> Unit =
+extern "js" fn webaudio_gainnode_disconnect_audio_param_destination_param(
+  gainnode_self : GainNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit =
   #| (gainnode_self, destination_param, output) => gainnode_self.disconnect(destination_param, output)
 
 ///|
 /// Calls `GainNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GainNode/disconnect
-pub fn GainNode::disconnect_audio_param_destination_param(self : GainNode, destination_param : AudioParam, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_gainnode_disconnect_audio_param_destination_param(self, destination_param, output)
-    @JsRuntime.undefined()
-  }))
+pub fn GainNode::disconnect_audio_param_destination_param(
+  self : GainNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_gainnode_disconnect_audio_param_destination_param(
+        self, destination_param, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_gainnode_get_context(gainnode_self : GainNode) -> BaseAudioContext =
+extern "js" fn webaudio_gainnode_get_context(
+  gainnode_self : GainNode,
+) -> BaseAudioContext =
   #| (gainnode_self) => gainnode_self.context
 
 ///|
@@ -797,95 +953,142 @@ pub fn GainNode::context(self : GainNode) -> BaseAudioContext {
 }
 
 ///|
-extern "js" fn webaudio_gainnode_get_number_of_inputs(gainnode_self : GainNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_gainnode_get_number_of_inputs(
+  gainnode_self : GainNode,
+) -> @JsRuntime.Any =
   #| (gainnode_self) => ((gainnode_self.numberOfInputs) | 0)
 
 ///|
 /// Reads `GainNode.prototype.numberOfInputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GainNode/numberOfInputs
-pub fn GainNode::number_of_inputs(self : GainNode) -> Int {
+pub fn GainNode::number_of_inputs(self : GainNode) -> Int32 {
   @JsRuntime.to_int32(webaudio_gainnode_get_number_of_inputs(self))
 }
 
 ///|
-extern "js" fn webaudio_gainnode_get_number_of_outputs(gainnode_self : GainNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_gainnode_get_number_of_outputs(
+  gainnode_self : GainNode,
+) -> @JsRuntime.Any =
   #| (gainnode_self) => ((gainnode_self.numberOfOutputs) | 0)
 
 ///|
 /// Reads `GainNode.prototype.numberOfOutputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GainNode/numberOfOutputs
-pub fn GainNode::number_of_outputs(self : GainNode) -> Int {
+pub fn GainNode::number_of_outputs(self : GainNode) -> Int32 {
   @JsRuntime.to_int32(webaudio_gainnode_get_number_of_outputs(self))
 }
 
 ///|
-extern "js" fn webaudio_gainnode_get_channel_count(gainnode_self : GainNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_gainnode_get_channel_count(
+  gainnode_self : GainNode,
+) -> @JsRuntime.Any =
   #| (gainnode_self) => ((gainnode_self.channelCount) | 0)
 
 ///|
 /// Reads `GainNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GainNode/channelCount
-pub fn GainNode::channel_count(self : GainNode) -> Int {
+pub fn GainNode::channel_count(self : GainNode) -> Int32 {
   @JsRuntime.to_int32(webaudio_gainnode_get_channel_count(self))
 }
 
 ///|
-extern "js" fn webaudio_gainnode_set_channel_count(gainnode_self : GainNode, value : Int) -> Unit =
+extern "js" fn webaudio_gainnode_set_channel_count(
+  gainnode_self : GainNode,
+  value : Int32,
+) -> Unit =
   #| (gainnode_self, value) => { gainnode_self.channelCount = value; }
 
 ///|
 /// Sets `GainNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GainNode/channelCount
-pub fn GainNode::set_channel_count(self : GainNode, value : Int) -> Unit {
+pub fn GainNode::set_channel_count(self : GainNode, value : Int32) -> Unit {
   webaudio_gainnode_set_channel_count(self, value)
 }
 
 ///|
-extern "js" fn webaudio_gainnode_get_channel_count_mode(gainnode_self : GainNode) -> String =
+extern "js" fn webaudio_gainnode_get_channel_count_mode(
+  gainnode_self : GainNode,
+) -> String =
   #| (gainnode_self) => gainnode_self.channelCountMode
 
 ///|
 /// Reads `GainNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GainNode/channelCountMode
 pub fn GainNode::channel_count_mode(self : GainNode) -> ChannelCountMode {
-  (match ChannelCountMode::from_string(webaudio_gainnode_get_channel_count_mode(self)) { Some(v) => v; None => abort("unexpected ChannelCountMode") })
+  match
+    ChannelCountMode::from_string(
+      webaudio_gainnode_get_channel_count_mode(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelCountMode")
+  }
 }
 
 ///|
-extern "js" fn webaudio_gainnode_set_channel_count_mode(gainnode_self : GainNode, value : String) -> Unit =
+extern "js" fn webaudio_gainnode_set_channel_count_mode(
+  gainnode_self : GainNode,
+  value : String,
+) -> Unit =
   #| (gainnode_self, value) => { gainnode_self.channelCountMode = value; }
 
 ///|
 /// Sets `GainNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GainNode/channelCountMode
-pub fn GainNode::set_channel_count_mode(self : GainNode, value : ChannelCountMode) -> Unit {
+pub fn GainNode::set_channel_count_mode(
+  self : GainNode,
+  value : ChannelCountMode,
+) -> Unit {
   webaudio_gainnode_set_channel_count_mode(self, value.to_string())
 }
 
 ///|
-extern "js" fn webaudio_gainnode_get_channel_interpretation(gainnode_self : GainNode) -> String =
+extern "js" fn webaudio_gainnode_get_channel_interpretation(
+  gainnode_self : GainNode,
+) -> String =
   #| (gainnode_self) => gainnode_self.channelInterpretation
 
 ///|
 /// Reads `GainNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GainNode/channelInterpretation
-pub fn GainNode::channel_interpretation(self : GainNode) -> ChannelInterpretation {
-  (match ChannelInterpretation::from_string(webaudio_gainnode_get_channel_interpretation(self)) { Some(v) => v; None => abort("unexpected ChannelInterpretation") })
+pub fn GainNode::channel_interpretation(
+  self : GainNode,
+) -> ChannelInterpretation {
+  match
+    ChannelInterpretation::from_string(
+      webaudio_gainnode_get_channel_interpretation(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelInterpretation")
+  }
 }
 
 ///|
-extern "js" fn webaudio_gainnode_set_channel_interpretation(gainnode_self : GainNode, value : String) -> Unit =
+extern "js" fn webaudio_gainnode_set_channel_interpretation(
+  gainnode_self : GainNode,
+  value : String,
+) -> Unit =
   #| (gainnode_self, value) => { gainnode_self.channelInterpretation = value; }
 
 ///|
 /// Sets `GainNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GainNode/channelInterpretation
-pub fn GainNode::set_channel_interpretation(self : GainNode, value : ChannelInterpretation) -> Unit {
+pub fn GainNode::set_channel_interpretation(
+  self : GainNode,
+  value : ChannelInterpretation,
+) -> Unit {
   webaudio_gainnode_set_channel_interpretation(self, value.to_string())
 }
 
 ///|
-extern "js" fn webaudio_gainnode_add_event_listener(gainnode_self : GainNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_gainnode_add_event_listener(
+  gainnode_self : GainNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (gainnode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -898,15 +1101,38 @@ extern "js" fn webaudio_gainnode_add_event_listener(gainnode_self : GainNode, ty
 ///|
 /// Calls `GainNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GainNode/addEventListener
-pub fn GainNode::add_event_listener(self : GainNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_gainnode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn GainNode::add_event_listener(
+  self : GainNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_gainnode_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_gainnode_remove_event_listener(gainnode_self : GainNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_gainnode_remove_event_listener(
+  gainnode_self : GainNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (gainnode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -916,22 +1142,44 @@ extern "js" fn webaudio_gainnode_remove_event_listener(gainnode_self : GainNode,
 ///|
 /// Calls `GainNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GainNode/removeEventListener
-pub fn GainNode::remove_event_listener(self : GainNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_gainnode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn GainNode::remove_event_listener(
+  self : GainNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_gainnode_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_gainnode_dispatch_event(gainnode_self : GainNode, event : @Event.Event) -> Bool =
+extern "js" fn webaudio_gainnode_dispatch_event(
+  gainnode_self : GainNode,
+  event : @Event.Event,
+) -> Bool =
   #| (gainnode_self, event) => gainnode_self.dispatchEvent(event)
 
 ///|
 /// Calls `GainNode.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GainNode/dispatchEvent
-pub fn GainNode::dispatch_event(self : GainNode, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_gainnode_dispatch_event(self, event)) }))
+pub fn GainNode::dispatch_event(
+  self : GainNode,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_gainnode_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -948,7 +1196,7 @@ pub fn AudioNode::as_any(self : AudioNode) -> @JsRuntime.Any = "%identity"
 ///|
 /// `AudioNode` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioNode
-pub impl @JsRuntime.JsValue for AudioNode with as_any(self : AudioNode) {
+pub impl @JsRuntime.JsValue for AudioNode with fn as_any(self : AudioNode) {
   self.as_any()
 }
 
@@ -960,8 +1208,17 @@ pub fn AudioNode::as_event_target(self : AudioNode) -> @Event.EventTarget = "%id
 ///|
 /// Subscribe to `type_` events on this `AudioNode` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioNode
-pub fn AudioNode::on(self : AudioNode, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn AudioNode::on(
+  self : AudioNode,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -987,130 +1244,233 @@ pub fn[S : @JsRuntime.JsValue] AudioNode::cast(value : S) -> AudioNode? {
 }
 
 ///|
-extern "js" fn webaudio_audionode_connect(audionode_self : AudioNode, destination_node : AudioNode, output : @JsRuntime.Any, input : @JsRuntime.Any) -> AudioNode =
+extern "js" fn webaudio_audionode_connect(
+  audionode_self : AudioNode,
+  destination_node : AudioNode,
+  output : @JsRuntime.Any,
+  input : @JsRuntime.Any,
+) -> AudioNode =
   #| (audionode_self, destination_node, output, input) => audionode_self.connect(destination_node, output, input)
 
 ///|
 /// Calls `AudioNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioNode/connect
-pub fn AudioNode::connect(self : AudioNode, destination_node : AudioNode, output? : Int, input? : Int) -> AudioNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audionode_connect(self, destination_node, @JsRuntime.from_option_undef(output), @JsRuntime.from_option_undef(input))) }))
+pub fn AudioNode::connect(
+  self : AudioNode,
+  destination_node : AudioNode,
+  output? : Int32,
+  input? : Int32,
+) -> AudioNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_audionode_connect(
+          self,
+          destination_node,
+          @JsRuntime.from_option_undef(output),
+          @JsRuntime.from_option_undef(input),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audionode_connect_audio_param(audionode_self : AudioNode, destination_param : AudioParam, output : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audionode_connect_audio_param(
+  audionode_self : AudioNode,
+  destination_param : AudioParam,
+  output : @JsRuntime.Any,
+) -> Unit =
   #| (audionode_self, destination_param, output) => audionode_self.connect(destination_param, output)
 
 ///|
 /// Calls `AudioNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioNode/connect
-pub fn AudioNode::connect_audio_param(self : AudioNode, destination_param : AudioParam, output? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audionode_connect_audio_param(self, destination_param, @JsRuntime.from_option_undef(output))
-    @JsRuntime.undefined()
-  }))
+pub fn AudioNode::connect_audio_param(
+  self : AudioNode,
+  destination_param : AudioParam,
+  output? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audionode_connect_audio_param(
+        self,
+        destination_param,
+        @JsRuntime.from_option_undef(output),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audionode_disconnect(audionode_self : AudioNode) -> Unit =
+extern "js" fn webaudio_audionode_disconnect(
+  audionode_self : AudioNode,
+) -> Unit =
   #| (audionode_self) => audionode_self.disconnect()
 
 ///|
 /// Calls `AudioNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioNode/disconnect
 pub fn AudioNode::disconnect(self : AudioNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audionode_disconnect(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audionode_disconnect(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audionode_disconnect_int(audionode_self : AudioNode, output : Int) -> Unit =
+extern "js" fn webaudio_audionode_disconnect_int(
+  audionode_self : AudioNode,
+  output : Int32,
+) -> Unit =
   #| (audionode_self, output) => audionode_self.disconnect(output)
 
 ///|
 /// Calls `AudioNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioNode/disconnect
-pub fn AudioNode::disconnect_int(self : AudioNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audionode_disconnect_int(self, output)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioNode::disconnect_int(
+  self : AudioNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audionode_disconnect_int(self, output)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audionode_disconnect_audio_node(audionode_self : AudioNode, destination_node : AudioNode) -> Unit =
+extern "js" fn webaudio_audionode_disconnect_audio_node(
+  audionode_self : AudioNode,
+  destination_node : AudioNode,
+) -> Unit =
   #| (audionode_self, destination_node) => audionode_self.disconnect(destination_node)
 
 ///|
 /// Calls `AudioNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioNode/disconnect
-pub fn AudioNode::disconnect_audio_node(self : AudioNode, destination_node : AudioNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audionode_disconnect_audio_node(self, destination_node)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioNode::disconnect_audio_node(
+  self : AudioNode,
+  destination_node : AudioNode,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audionode_disconnect_audio_node(self, destination_node)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audionode_disconnect_audio_node_destination_node(audionode_self : AudioNode, destination_node : AudioNode, output : Int) -> Unit =
+extern "js" fn webaudio_audionode_disconnect_audio_node_destination_node(
+  audionode_self : AudioNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit =
   #| (audionode_self, destination_node, output) => audionode_self.disconnect(destination_node, output)
 
 ///|
 /// Calls `AudioNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioNode/disconnect
-pub fn AudioNode::disconnect_audio_node_destination_node(self : AudioNode, destination_node : AudioNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audionode_disconnect_audio_node_destination_node(self, destination_node, output)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioNode::disconnect_audio_node_destination_node(
+  self : AudioNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audionode_disconnect_audio_node_destination_node(
+        self, destination_node, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audionode_disconnect_audio_node_destination_node_output(audionode_self : AudioNode, destination_node : AudioNode, output : Int, input : Int) -> Unit =
+extern "js" fn webaudio_audionode_disconnect_audio_node_destination_node_output(
+  audionode_self : AudioNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit =
   #| (audionode_self, destination_node, output, input) => audionode_self.disconnect(destination_node, output, input)
 
 ///|
 /// Calls `AudioNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioNode/disconnect
-pub fn AudioNode::disconnect_audio_node_destination_node_output(self : AudioNode, destination_node : AudioNode, output : Int, input : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audionode_disconnect_audio_node_destination_node_output(self, destination_node, output, input)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioNode::disconnect_audio_node_destination_node_output(
+  self : AudioNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audionode_disconnect_audio_node_destination_node_output(
+        self, destination_node, output, input,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audionode_disconnect_audio_param(audionode_self : AudioNode, destination_param : AudioParam) -> Unit =
+extern "js" fn webaudio_audionode_disconnect_audio_param(
+  audionode_self : AudioNode,
+  destination_param : AudioParam,
+) -> Unit =
   #| (audionode_self, destination_param) => audionode_self.disconnect(destination_param)
 
 ///|
 /// Calls `AudioNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioNode/disconnect
-pub fn AudioNode::disconnect_audio_param(self : AudioNode, destination_param : AudioParam) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audionode_disconnect_audio_param(self, destination_param)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioNode::disconnect_audio_param(
+  self : AudioNode,
+  destination_param : AudioParam,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audionode_disconnect_audio_param(self, destination_param)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audionode_disconnect_audio_param_destination_param(audionode_self : AudioNode, destination_param : AudioParam, output : Int) -> Unit =
+extern "js" fn webaudio_audionode_disconnect_audio_param_destination_param(
+  audionode_self : AudioNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit =
   #| (audionode_self, destination_param, output) => audionode_self.disconnect(destination_param, output)
 
 ///|
 /// Calls `AudioNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioNode/disconnect
-pub fn AudioNode::disconnect_audio_param_destination_param(self : AudioNode, destination_param : AudioParam, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audionode_disconnect_audio_param_destination_param(self, destination_param, output)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioNode::disconnect_audio_param_destination_param(
+  self : AudioNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audionode_disconnect_audio_param_destination_param(
+        self, destination_param, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audionode_get_context(audionode_self : AudioNode) -> BaseAudioContext =
+extern "js" fn webaudio_audionode_get_context(
+  audionode_self : AudioNode,
+) -> BaseAudioContext =
   #| (audionode_self) => audionode_self.context
 
 ///|
@@ -1121,95 +1481,142 @@ pub fn AudioNode::context(self : AudioNode) -> BaseAudioContext {
 }
 
 ///|
-extern "js" fn webaudio_audionode_get_number_of_inputs(audionode_self : AudioNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_audionode_get_number_of_inputs(
+  audionode_self : AudioNode,
+) -> @JsRuntime.Any =
   #| (audionode_self) => ((audionode_self.numberOfInputs) | 0)
 
 ///|
 /// Reads `AudioNode.prototype.numberOfInputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioNode/numberOfInputs
-pub fn AudioNode::number_of_inputs(self : AudioNode) -> Int {
+pub fn AudioNode::number_of_inputs(self : AudioNode) -> Int32 {
   @JsRuntime.to_int32(webaudio_audionode_get_number_of_inputs(self))
 }
 
 ///|
-extern "js" fn webaudio_audionode_get_number_of_outputs(audionode_self : AudioNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_audionode_get_number_of_outputs(
+  audionode_self : AudioNode,
+) -> @JsRuntime.Any =
   #| (audionode_self) => ((audionode_self.numberOfOutputs) | 0)
 
 ///|
 /// Reads `AudioNode.prototype.numberOfOutputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioNode/numberOfOutputs
-pub fn AudioNode::number_of_outputs(self : AudioNode) -> Int {
+pub fn AudioNode::number_of_outputs(self : AudioNode) -> Int32 {
   @JsRuntime.to_int32(webaudio_audionode_get_number_of_outputs(self))
 }
 
 ///|
-extern "js" fn webaudio_audionode_get_channel_count(audionode_self : AudioNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_audionode_get_channel_count(
+  audionode_self : AudioNode,
+) -> @JsRuntime.Any =
   #| (audionode_self) => ((audionode_self.channelCount) | 0)
 
 ///|
 /// Reads `AudioNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioNode/channelCount
-pub fn AudioNode::channel_count(self : AudioNode) -> Int {
+pub fn AudioNode::channel_count(self : AudioNode) -> Int32 {
   @JsRuntime.to_int32(webaudio_audionode_get_channel_count(self))
 }
 
 ///|
-extern "js" fn webaudio_audionode_set_channel_count(audionode_self : AudioNode, value : Int) -> Unit =
+extern "js" fn webaudio_audionode_set_channel_count(
+  audionode_self : AudioNode,
+  value : Int32,
+) -> Unit =
   #| (audionode_self, value) => { audionode_self.channelCount = value; }
 
 ///|
 /// Sets `AudioNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioNode/channelCount
-pub fn AudioNode::set_channel_count(self : AudioNode, value : Int) -> Unit {
+pub fn AudioNode::set_channel_count(self : AudioNode, value : Int32) -> Unit {
   webaudio_audionode_set_channel_count(self, value)
 }
 
 ///|
-extern "js" fn webaudio_audionode_get_channel_count_mode(audionode_self : AudioNode) -> String =
+extern "js" fn webaudio_audionode_get_channel_count_mode(
+  audionode_self : AudioNode,
+) -> String =
   #| (audionode_self) => audionode_self.channelCountMode
 
 ///|
 /// Reads `AudioNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioNode/channelCountMode
 pub fn AudioNode::channel_count_mode(self : AudioNode) -> ChannelCountMode {
-  (match ChannelCountMode::from_string(webaudio_audionode_get_channel_count_mode(self)) { Some(v) => v; None => abort("unexpected ChannelCountMode") })
+  match
+    ChannelCountMode::from_string(
+      webaudio_audionode_get_channel_count_mode(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelCountMode")
+  }
 }
 
 ///|
-extern "js" fn webaudio_audionode_set_channel_count_mode(audionode_self : AudioNode, value : String) -> Unit =
+extern "js" fn webaudio_audionode_set_channel_count_mode(
+  audionode_self : AudioNode,
+  value : String,
+) -> Unit =
   #| (audionode_self, value) => { audionode_self.channelCountMode = value; }
 
 ///|
 /// Sets `AudioNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioNode/channelCountMode
-pub fn AudioNode::set_channel_count_mode(self : AudioNode, value : ChannelCountMode) -> Unit {
+pub fn AudioNode::set_channel_count_mode(
+  self : AudioNode,
+  value : ChannelCountMode,
+) -> Unit {
   webaudio_audionode_set_channel_count_mode(self, value.to_string())
 }
 
 ///|
-extern "js" fn webaudio_audionode_get_channel_interpretation(audionode_self : AudioNode) -> String =
+extern "js" fn webaudio_audionode_get_channel_interpretation(
+  audionode_self : AudioNode,
+) -> String =
   #| (audionode_self) => audionode_self.channelInterpretation
 
 ///|
 /// Reads `AudioNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioNode/channelInterpretation
-pub fn AudioNode::channel_interpretation(self : AudioNode) -> ChannelInterpretation {
-  (match ChannelInterpretation::from_string(webaudio_audionode_get_channel_interpretation(self)) { Some(v) => v; None => abort("unexpected ChannelInterpretation") })
+pub fn AudioNode::channel_interpretation(
+  self : AudioNode,
+) -> ChannelInterpretation {
+  match
+    ChannelInterpretation::from_string(
+      webaudio_audionode_get_channel_interpretation(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelInterpretation")
+  }
 }
 
 ///|
-extern "js" fn webaudio_audionode_set_channel_interpretation(audionode_self : AudioNode, value : String) -> Unit =
+extern "js" fn webaudio_audionode_set_channel_interpretation(
+  audionode_self : AudioNode,
+  value : String,
+) -> Unit =
   #| (audionode_self, value) => { audionode_self.channelInterpretation = value; }
 
 ///|
 /// Sets `AudioNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioNode/channelInterpretation
-pub fn AudioNode::set_channel_interpretation(self : AudioNode, value : ChannelInterpretation) -> Unit {
+pub fn AudioNode::set_channel_interpretation(
+  self : AudioNode,
+  value : ChannelInterpretation,
+) -> Unit {
   webaudio_audionode_set_channel_interpretation(self, value.to_string())
 }
 
 ///|
-extern "js" fn webaudio_audionode_add_event_listener(audionode_self : AudioNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audionode_add_event_listener(
+  audionode_self : AudioNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (audionode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1222,15 +1629,38 @@ extern "js" fn webaudio_audionode_add_event_listener(audionode_self : AudioNode,
 ///|
 /// Calls `AudioNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioNode/addEventListener
-pub fn AudioNode::add_event_listener(self : AudioNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audionode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn AudioNode::add_event_listener(
+  self : AudioNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audionode_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audionode_remove_event_listener(audionode_self : AudioNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audionode_remove_event_listener(
+  audionode_self : AudioNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (audionode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1240,22 +1670,44 @@ extern "js" fn webaudio_audionode_remove_event_listener(audionode_self : AudioNo
 ///|
 /// Calls `AudioNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioNode/removeEventListener
-pub fn AudioNode::remove_event_listener(self : AudioNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audionode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn AudioNode::remove_event_listener(
+  self : AudioNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audionode_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audionode_dispatch_event(audionode_self : AudioNode, event : @Event.Event) -> Bool =
+extern "js" fn webaudio_audionode_dispatch_event(
+  audionode_self : AudioNode,
+  event : @Event.Event,
+) -> Bool =
   #| (audionode_self, event) => audionode_self.dispatchEvent(event)
 
 ///|
 /// Calls `AudioNode.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioNode/dispatchEvent
-pub fn AudioNode::dispatch_event(self : AudioNode, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audionode_dispatch_event(self, event)) }))
+pub fn AudioNode::dispatch_event(
+  self : AudioNode,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_audionode_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -1272,7 +1724,7 @@ pub fn DelayNode::as_any(self : DelayNode) -> @JsRuntime.Any = "%identity"
 ///|
 /// `DelayNode` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DelayNode
-pub impl @JsRuntime.JsValue for DelayNode with as_any(self : DelayNode) {
+pub impl @JsRuntime.JsValue for DelayNode with fn as_any(self : DelayNode) {
   self.as_any()
 }
 
@@ -1284,7 +1736,7 @@ pub fn DelayNode::as_audio_node(self : DelayNode) -> AudioNode = "%identity"
 ///|
 /// `DelayNode` inherits from `AudioNode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DelayNode
-pub impl IsAudioNode for DelayNode with as_audio_node(self : DelayNode) {
+pub impl IsAudioNode for DelayNode with fn as_audio_node(self : DelayNode) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -1296,8 +1748,17 @@ pub fn DelayNode::as_event_target(self : DelayNode) -> @Event.EventTarget = "%id
 ///|
 /// Subscribe to `type_` events on this `DelayNode` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DelayNode
-pub fn DelayNode::on(self : DelayNode, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn DelayNode::on(
+  self : DelayNode,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -1323,7 +1784,14 @@ pub fn[S : @JsRuntime.JsValue] DelayNode::cast(value : S) -> DelayNode? {
 }
 
 ///|
-extern "js" fn webaudio_delaynode_new(context : BaseAudioContext, channel_count : @JsRuntime.Any, channel_count_mode : @JsRuntime.Any, channel_interpretation : @JsRuntime.Any, max_delay_time : @JsRuntime.Any, delay_time : @JsRuntime.Any) -> DelayNode =
+extern "js" fn webaudio_delaynode_new(
+  context : BaseAudioContext,
+  channel_count : @JsRuntime.Any,
+  channel_count_mode : @JsRuntime.Any,
+  channel_interpretation : @JsRuntime.Any,
+  max_delay_time : @JsRuntime.Any,
+  delay_time : @JsRuntime.Any,
+) -> DelayNode =
   #| (context, channel_count, channel_count_mode, channel_interpretation, max_delay_time, delay_time) => {
   #|   let _i;
   #|   if (channel_count !== undefined) (_i || (_i = {})).channelCount = channel_count;
@@ -1338,13 +1806,39 @@ extern "js" fn webaudio_delaynode_new(context : BaseAudioContext, channel_count 
 /// Creates a `DelayNode` (`new DelayNode(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DelayNode/DelayNode
-pub fn DelayNode::new(context : BaseAudioContext, channel_count? : Int, channel_count_mode? : ChannelCountMode, channel_interpretation? : ChannelInterpretation, max_delay_time? : Double, delay_time? : Double) -> DelayNode raise @JsRuntime.JsError {
+pub fn DelayNode::new(
+  context : BaseAudioContext,
+  channel_count? : Int32,
+  channel_count_mode? : ChannelCountMode,
+  channel_interpretation? : ChannelInterpretation,
+  max_delay_time? : Double,
+  delay_time? : Double,
+) -> DelayNode raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_delaynode_new(context, @JsRuntime.from_option_undef(channel_count), @JsRuntime.from_option_undef(channel_count_mode.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(channel_interpretation.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(max_delay_time), @JsRuntime.from_option_undef(delay_time))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_delaynode_new(
+          context,
+          @JsRuntime.from_option_undef(channel_count),
+          @JsRuntime.from_option_undef(
+            channel_count_mode.map(fn(v) { v.to_string() }),
+          ),
+          @JsRuntime.from_option_undef(
+            channel_interpretation.map(fn(v) { v.to_string() }),
+          ),
+          @JsRuntime.from_option_undef(max_delay_time),
+          @JsRuntime.from_option_undef(delay_time),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_delaynode_get_delay_time(delaynode_self : DelayNode) -> AudioParam =
+extern "js" fn webaudio_delaynode_get_delay_time(
+  delaynode_self : DelayNode,
+) -> AudioParam =
   #| (delaynode_self) => delaynode_self.delayTime
 
 ///|
@@ -1355,130 +1849,233 @@ pub fn DelayNode::delay_time(self : DelayNode) -> AudioParam {
 }
 
 ///|
-extern "js" fn webaudio_delaynode_connect(delaynode_self : DelayNode, destination_node : AudioNode, output : @JsRuntime.Any, input : @JsRuntime.Any) -> AudioNode =
+extern "js" fn webaudio_delaynode_connect(
+  delaynode_self : DelayNode,
+  destination_node : AudioNode,
+  output : @JsRuntime.Any,
+  input : @JsRuntime.Any,
+) -> AudioNode =
   #| (delaynode_self, destination_node, output, input) => delaynode_self.connect(destination_node, output, input)
 
 ///|
 /// Calls `DelayNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DelayNode/connect
-pub fn DelayNode::connect(self : DelayNode, destination_node : AudioNode, output? : Int, input? : Int) -> AudioNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_delaynode_connect(self, destination_node, @JsRuntime.from_option_undef(output), @JsRuntime.from_option_undef(input))) }))
+pub fn DelayNode::connect(
+  self : DelayNode,
+  destination_node : AudioNode,
+  output? : Int32,
+  input? : Int32,
+) -> AudioNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_delaynode_connect(
+          self,
+          destination_node,
+          @JsRuntime.from_option_undef(output),
+          @JsRuntime.from_option_undef(input),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_delaynode_connect_audio_param(delaynode_self : DelayNode, destination_param : AudioParam, output : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_delaynode_connect_audio_param(
+  delaynode_self : DelayNode,
+  destination_param : AudioParam,
+  output : @JsRuntime.Any,
+) -> Unit =
   #| (delaynode_self, destination_param, output) => delaynode_self.connect(destination_param, output)
 
 ///|
 /// Calls `DelayNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DelayNode/connect
-pub fn DelayNode::connect_audio_param(self : DelayNode, destination_param : AudioParam, output? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_delaynode_connect_audio_param(self, destination_param, @JsRuntime.from_option_undef(output))
-    @JsRuntime.undefined()
-  }))
+pub fn DelayNode::connect_audio_param(
+  self : DelayNode,
+  destination_param : AudioParam,
+  output? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_delaynode_connect_audio_param(
+        self,
+        destination_param,
+        @JsRuntime.from_option_undef(output),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_delaynode_disconnect(delaynode_self : DelayNode) -> Unit =
+extern "js" fn webaudio_delaynode_disconnect(
+  delaynode_self : DelayNode,
+) -> Unit =
   #| (delaynode_self) => delaynode_self.disconnect()
 
 ///|
 /// Calls `DelayNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DelayNode/disconnect
 pub fn DelayNode::disconnect(self : DelayNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_delaynode_disconnect(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_delaynode_disconnect(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_delaynode_disconnect_int(delaynode_self : DelayNode, output : Int) -> Unit =
+extern "js" fn webaudio_delaynode_disconnect_int(
+  delaynode_self : DelayNode,
+  output : Int32,
+) -> Unit =
   #| (delaynode_self, output) => delaynode_self.disconnect(output)
 
 ///|
 /// Calls `DelayNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DelayNode/disconnect
-pub fn DelayNode::disconnect_int(self : DelayNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_delaynode_disconnect_int(self, output)
-    @JsRuntime.undefined()
-  }))
+pub fn DelayNode::disconnect_int(
+  self : DelayNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_delaynode_disconnect_int(self, output)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_delaynode_disconnect_audio_node(delaynode_self : DelayNode, destination_node : AudioNode) -> Unit =
+extern "js" fn webaudio_delaynode_disconnect_audio_node(
+  delaynode_self : DelayNode,
+  destination_node : AudioNode,
+) -> Unit =
   #| (delaynode_self, destination_node) => delaynode_self.disconnect(destination_node)
 
 ///|
 /// Calls `DelayNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DelayNode/disconnect
-pub fn DelayNode::disconnect_audio_node(self : DelayNode, destination_node : AudioNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_delaynode_disconnect_audio_node(self, destination_node)
-    @JsRuntime.undefined()
-  }))
+pub fn DelayNode::disconnect_audio_node(
+  self : DelayNode,
+  destination_node : AudioNode,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_delaynode_disconnect_audio_node(self, destination_node)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_delaynode_disconnect_audio_node_destination_node(delaynode_self : DelayNode, destination_node : AudioNode, output : Int) -> Unit =
+extern "js" fn webaudio_delaynode_disconnect_audio_node_destination_node(
+  delaynode_self : DelayNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit =
   #| (delaynode_self, destination_node, output) => delaynode_self.disconnect(destination_node, output)
 
 ///|
 /// Calls `DelayNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DelayNode/disconnect
-pub fn DelayNode::disconnect_audio_node_destination_node(self : DelayNode, destination_node : AudioNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_delaynode_disconnect_audio_node_destination_node(self, destination_node, output)
-    @JsRuntime.undefined()
-  }))
+pub fn DelayNode::disconnect_audio_node_destination_node(
+  self : DelayNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_delaynode_disconnect_audio_node_destination_node(
+        self, destination_node, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_delaynode_disconnect_audio_node_destination_node_output(delaynode_self : DelayNode, destination_node : AudioNode, output : Int, input : Int) -> Unit =
+extern "js" fn webaudio_delaynode_disconnect_audio_node_destination_node_output(
+  delaynode_self : DelayNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit =
   #| (delaynode_self, destination_node, output, input) => delaynode_self.disconnect(destination_node, output, input)
 
 ///|
 /// Calls `DelayNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DelayNode/disconnect
-pub fn DelayNode::disconnect_audio_node_destination_node_output(self : DelayNode, destination_node : AudioNode, output : Int, input : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_delaynode_disconnect_audio_node_destination_node_output(self, destination_node, output, input)
-    @JsRuntime.undefined()
-  }))
+pub fn DelayNode::disconnect_audio_node_destination_node_output(
+  self : DelayNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_delaynode_disconnect_audio_node_destination_node_output(
+        self, destination_node, output, input,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_delaynode_disconnect_audio_param(delaynode_self : DelayNode, destination_param : AudioParam) -> Unit =
+extern "js" fn webaudio_delaynode_disconnect_audio_param(
+  delaynode_self : DelayNode,
+  destination_param : AudioParam,
+) -> Unit =
   #| (delaynode_self, destination_param) => delaynode_self.disconnect(destination_param)
 
 ///|
 /// Calls `DelayNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DelayNode/disconnect
-pub fn DelayNode::disconnect_audio_param(self : DelayNode, destination_param : AudioParam) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_delaynode_disconnect_audio_param(self, destination_param)
-    @JsRuntime.undefined()
-  }))
+pub fn DelayNode::disconnect_audio_param(
+  self : DelayNode,
+  destination_param : AudioParam,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_delaynode_disconnect_audio_param(self, destination_param)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_delaynode_disconnect_audio_param_destination_param(delaynode_self : DelayNode, destination_param : AudioParam, output : Int) -> Unit =
+extern "js" fn webaudio_delaynode_disconnect_audio_param_destination_param(
+  delaynode_self : DelayNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit =
   #| (delaynode_self, destination_param, output) => delaynode_self.disconnect(destination_param, output)
 
 ///|
 /// Calls `DelayNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DelayNode/disconnect
-pub fn DelayNode::disconnect_audio_param_destination_param(self : DelayNode, destination_param : AudioParam, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_delaynode_disconnect_audio_param_destination_param(self, destination_param, output)
-    @JsRuntime.undefined()
-  }))
+pub fn DelayNode::disconnect_audio_param_destination_param(
+  self : DelayNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_delaynode_disconnect_audio_param_destination_param(
+        self, destination_param, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_delaynode_get_context(delaynode_self : DelayNode) -> BaseAudioContext =
+extern "js" fn webaudio_delaynode_get_context(
+  delaynode_self : DelayNode,
+) -> BaseAudioContext =
   #| (delaynode_self) => delaynode_self.context
 
 ///|
@@ -1489,95 +2086,142 @@ pub fn DelayNode::context(self : DelayNode) -> BaseAudioContext {
 }
 
 ///|
-extern "js" fn webaudio_delaynode_get_number_of_inputs(delaynode_self : DelayNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_delaynode_get_number_of_inputs(
+  delaynode_self : DelayNode,
+) -> @JsRuntime.Any =
   #| (delaynode_self) => ((delaynode_self.numberOfInputs) | 0)
 
 ///|
 /// Reads `DelayNode.prototype.numberOfInputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DelayNode/numberOfInputs
-pub fn DelayNode::number_of_inputs(self : DelayNode) -> Int {
+pub fn DelayNode::number_of_inputs(self : DelayNode) -> Int32 {
   @JsRuntime.to_int32(webaudio_delaynode_get_number_of_inputs(self))
 }
 
 ///|
-extern "js" fn webaudio_delaynode_get_number_of_outputs(delaynode_self : DelayNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_delaynode_get_number_of_outputs(
+  delaynode_self : DelayNode,
+) -> @JsRuntime.Any =
   #| (delaynode_self) => ((delaynode_self.numberOfOutputs) | 0)
 
 ///|
 /// Reads `DelayNode.prototype.numberOfOutputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DelayNode/numberOfOutputs
-pub fn DelayNode::number_of_outputs(self : DelayNode) -> Int {
+pub fn DelayNode::number_of_outputs(self : DelayNode) -> Int32 {
   @JsRuntime.to_int32(webaudio_delaynode_get_number_of_outputs(self))
 }
 
 ///|
-extern "js" fn webaudio_delaynode_get_channel_count(delaynode_self : DelayNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_delaynode_get_channel_count(
+  delaynode_self : DelayNode,
+) -> @JsRuntime.Any =
   #| (delaynode_self) => ((delaynode_self.channelCount) | 0)
 
 ///|
 /// Reads `DelayNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DelayNode/channelCount
-pub fn DelayNode::channel_count(self : DelayNode) -> Int {
+pub fn DelayNode::channel_count(self : DelayNode) -> Int32 {
   @JsRuntime.to_int32(webaudio_delaynode_get_channel_count(self))
 }
 
 ///|
-extern "js" fn webaudio_delaynode_set_channel_count(delaynode_self : DelayNode, value : Int) -> Unit =
+extern "js" fn webaudio_delaynode_set_channel_count(
+  delaynode_self : DelayNode,
+  value : Int32,
+) -> Unit =
   #| (delaynode_self, value) => { delaynode_self.channelCount = value; }
 
 ///|
 /// Sets `DelayNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DelayNode/channelCount
-pub fn DelayNode::set_channel_count(self : DelayNode, value : Int) -> Unit {
+pub fn DelayNode::set_channel_count(self : DelayNode, value : Int32) -> Unit {
   webaudio_delaynode_set_channel_count(self, value)
 }
 
 ///|
-extern "js" fn webaudio_delaynode_get_channel_count_mode(delaynode_self : DelayNode) -> String =
+extern "js" fn webaudio_delaynode_get_channel_count_mode(
+  delaynode_self : DelayNode,
+) -> String =
   #| (delaynode_self) => delaynode_self.channelCountMode
 
 ///|
 /// Reads `DelayNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DelayNode/channelCountMode
 pub fn DelayNode::channel_count_mode(self : DelayNode) -> ChannelCountMode {
-  (match ChannelCountMode::from_string(webaudio_delaynode_get_channel_count_mode(self)) { Some(v) => v; None => abort("unexpected ChannelCountMode") })
+  match
+    ChannelCountMode::from_string(
+      webaudio_delaynode_get_channel_count_mode(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelCountMode")
+  }
 }
 
 ///|
-extern "js" fn webaudio_delaynode_set_channel_count_mode(delaynode_self : DelayNode, value : String) -> Unit =
+extern "js" fn webaudio_delaynode_set_channel_count_mode(
+  delaynode_self : DelayNode,
+  value : String,
+) -> Unit =
   #| (delaynode_self, value) => { delaynode_self.channelCountMode = value; }
 
 ///|
 /// Sets `DelayNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DelayNode/channelCountMode
-pub fn DelayNode::set_channel_count_mode(self : DelayNode, value : ChannelCountMode) -> Unit {
+pub fn DelayNode::set_channel_count_mode(
+  self : DelayNode,
+  value : ChannelCountMode,
+) -> Unit {
   webaudio_delaynode_set_channel_count_mode(self, value.to_string())
 }
 
 ///|
-extern "js" fn webaudio_delaynode_get_channel_interpretation(delaynode_self : DelayNode) -> String =
+extern "js" fn webaudio_delaynode_get_channel_interpretation(
+  delaynode_self : DelayNode,
+) -> String =
   #| (delaynode_self) => delaynode_self.channelInterpretation
 
 ///|
 /// Reads `DelayNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DelayNode/channelInterpretation
-pub fn DelayNode::channel_interpretation(self : DelayNode) -> ChannelInterpretation {
-  (match ChannelInterpretation::from_string(webaudio_delaynode_get_channel_interpretation(self)) { Some(v) => v; None => abort("unexpected ChannelInterpretation") })
+pub fn DelayNode::channel_interpretation(
+  self : DelayNode,
+) -> ChannelInterpretation {
+  match
+    ChannelInterpretation::from_string(
+      webaudio_delaynode_get_channel_interpretation(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelInterpretation")
+  }
 }
 
 ///|
-extern "js" fn webaudio_delaynode_set_channel_interpretation(delaynode_self : DelayNode, value : String) -> Unit =
+extern "js" fn webaudio_delaynode_set_channel_interpretation(
+  delaynode_self : DelayNode,
+  value : String,
+) -> Unit =
   #| (delaynode_self, value) => { delaynode_self.channelInterpretation = value; }
 
 ///|
 /// Sets `DelayNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DelayNode/channelInterpretation
-pub fn DelayNode::set_channel_interpretation(self : DelayNode, value : ChannelInterpretation) -> Unit {
+pub fn DelayNode::set_channel_interpretation(
+  self : DelayNode,
+  value : ChannelInterpretation,
+) -> Unit {
   webaudio_delaynode_set_channel_interpretation(self, value.to_string())
 }
 
 ///|
-extern "js" fn webaudio_delaynode_add_event_listener(delaynode_self : DelayNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_delaynode_add_event_listener(
+  delaynode_self : DelayNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (delaynode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1590,15 +2234,38 @@ extern "js" fn webaudio_delaynode_add_event_listener(delaynode_self : DelayNode,
 ///|
 /// Calls `DelayNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DelayNode/addEventListener
-pub fn DelayNode::add_event_listener(self : DelayNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_delaynode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn DelayNode::add_event_listener(
+  self : DelayNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_delaynode_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_delaynode_remove_event_listener(delaynode_self : DelayNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_delaynode_remove_event_listener(
+  delaynode_self : DelayNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (delaynode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1608,22 +2275,44 @@ extern "js" fn webaudio_delaynode_remove_event_listener(delaynode_self : DelayNo
 ///|
 /// Calls `DelayNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DelayNode/removeEventListener
-pub fn DelayNode::remove_event_listener(self : DelayNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_delaynode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn DelayNode::remove_event_listener(
+  self : DelayNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_delaynode_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_delaynode_dispatch_event(delaynode_self : DelayNode, event : @Event.Event) -> Bool =
+extern "js" fn webaudio_delaynode_dispatch_event(
+  delaynode_self : DelayNode,
+  event : @Event.Event,
+) -> Bool =
   #| (delaynode_self, event) => delaynode_self.dispatchEvent(event)
 
 ///|
 /// Calls `DelayNode.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DelayNode/dispatchEvent
-pub fn DelayNode::dispatch_event(self : DelayNode, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_delaynode_dispatch_event(self, event)) }))
+pub fn DelayNode::dispatch_event(
+  self : DelayNode,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_delaynode_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -1640,7 +2329,7 @@ pub fn AudioParam::as_any(self : AudioParam) -> @JsRuntime.Any = "%identity"
 ///|
 /// `AudioParam` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioParam
-pub impl @JsRuntime.JsValue for AudioParam with as_any(self : AudioParam) {
+pub impl @JsRuntime.JsValue for AudioParam with fn as_any(self : AudioParam) {
   self.as_any()
 }
 
@@ -1661,7 +2350,9 @@ pub fn[S : @JsRuntime.JsValue] AudioParam::cast(value : S) -> AudioParam? {
 }
 
 ///|
-extern "js" fn webaudio_audioparam_get_value(audioparam_self : AudioParam) -> Double =
+extern "js" fn webaudio_audioparam_get_value(
+  audioparam_self : AudioParam,
+) -> Double =
   #| (audioparam_self) => audioparam_self.value
 
 ///|
@@ -1672,7 +2363,10 @@ pub fn AudioParam::value(self : AudioParam) -> Double {
 }
 
 ///|
-extern "js" fn webaudio_audioparam_set_value(audioparam_self : AudioParam, value : Double) -> Unit =
+extern "js" fn webaudio_audioparam_set_value(
+  audioparam_self : AudioParam,
+  value : Double,
+) -> Unit =
   #| (audioparam_self, value) => { audioparam_self.value = value; }
 
 ///|
@@ -1683,29 +2377,43 @@ pub fn AudioParam::set_value(self : AudioParam, value : Double) -> Unit {
 }
 
 ///|
-extern "js" fn webaudio_audioparam_get_automation_rate(audioparam_self : AudioParam) -> String =
+extern "js" fn webaudio_audioparam_get_automation_rate(
+  audioparam_self : AudioParam,
+) -> String =
   #| (audioparam_self) => audioparam_self.automationRate
 
 ///|
 /// Reads `AudioParam.prototype.automationRate`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioParam/automationRate
 pub fn AudioParam::automation_rate(self : AudioParam) -> AutomationRate {
-  (match AutomationRate::from_string(webaudio_audioparam_get_automation_rate(self)) { Some(v) => v; None => abort("unexpected AutomationRate") })
+  match
+    AutomationRate::from_string(webaudio_audioparam_get_automation_rate(self)) {
+    Some(v) => v
+    None => abort("unexpected AutomationRate")
+  }
 }
 
 ///|
-extern "js" fn webaudio_audioparam_set_automation_rate(audioparam_self : AudioParam, value : String) -> Unit =
+extern "js" fn webaudio_audioparam_set_automation_rate(
+  audioparam_self : AudioParam,
+  value : String,
+) -> Unit =
   #| (audioparam_self, value) => { audioparam_self.automationRate = value; }
 
 ///|
 /// Sets `AudioParam.prototype.automationRate`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioParam/automationRate
-pub fn AudioParam::set_automation_rate(self : AudioParam, value : AutomationRate) -> Unit {
+pub fn AudioParam::set_automation_rate(
+  self : AudioParam,
+  value : AutomationRate,
+) -> Unit {
   webaudio_audioparam_set_automation_rate(self, value.to_string())
 }
 
 ///|
-extern "js" fn webaudio_audioparam_get_default_value(audioparam_self : AudioParam) -> Double =
+extern "js" fn webaudio_audioparam_get_default_value(
+  audioparam_self : AudioParam,
+) -> Double =
   #| (audioparam_self) => audioparam_self.defaultValue
 
 ///|
@@ -1716,7 +2424,9 @@ pub fn AudioParam::default_value(self : AudioParam) -> Double {
 }
 
 ///|
-extern "js" fn webaudio_audioparam_get_min_value(audioparam_self : AudioParam) -> Double =
+extern "js" fn webaudio_audioparam_get_min_value(
+  audioparam_self : AudioParam,
+) -> Double =
   #| (audioparam_self) => audioparam_self.minValue
 
 ///|
@@ -1727,7 +2437,9 @@ pub fn AudioParam::min_value(self : AudioParam) -> Double {
 }
 
 ///|
-extern "js" fn webaudio_audioparam_get_max_value(audioparam_self : AudioParam) -> Double =
+extern "js" fn webaudio_audioparam_get_max_value(
+  audioparam_self : AudioParam,
+) -> Double =
   #| (audioparam_self) => audioparam_self.maxValue
 
 ///|
@@ -1738,80 +2450,187 @@ pub fn AudioParam::max_value(self : AudioParam) -> Double {
 }
 
 ///|
-extern "js" fn webaudio_audioparam_set_value_at_time(audioparam_self : AudioParam, value : Double, start_time : Double) -> AudioParam =
+extern "js" fn webaudio_audioparam_set_value_at_time(
+  audioparam_self : AudioParam,
+  value : Double,
+  start_time : Double,
+) -> AudioParam =
   #| (audioparam_self, value, start_time) => audioparam_self.setValueAtTime(value, start_time)
 
 ///|
 /// Calls `AudioParam.prototype.setValueAtTime()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioParam/setValueAtTime
-pub fn AudioParam::set_value_at_time(self : AudioParam, value : Double, start_time : Double) -> AudioParam raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audioparam_set_value_at_time(self, value, start_time)) }))
+pub fn AudioParam::set_value_at_time(
+  self : AudioParam,
+  value : Double,
+  start_time : Double,
+) -> AudioParam raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_audioparam_set_value_at_time(self, value, start_time),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audioparam_linear_ramp_to_value_at_time(audioparam_self : AudioParam, value : Double, end_time : Double) -> AudioParam =
+extern "js" fn webaudio_audioparam_linear_ramp_to_value_at_time(
+  audioparam_self : AudioParam,
+  value : Double,
+  end_time : Double,
+) -> AudioParam =
   #| (audioparam_self, value, end_time) => audioparam_self.linearRampToValueAtTime(value, end_time)
 
 ///|
 /// Calls `AudioParam.prototype.linearRampToValueAtTime()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioParam/linearRampToValueAtTime
-pub fn AudioParam::linear_ramp_to_value_at_time(self : AudioParam, value : Double, end_time : Double) -> AudioParam raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audioparam_linear_ramp_to_value_at_time(self, value, end_time)) }))
+pub fn AudioParam::linear_ramp_to_value_at_time(
+  self : AudioParam,
+  value : Double,
+  end_time : Double,
+) -> AudioParam raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_audioparam_linear_ramp_to_value_at_time(self, value, end_time),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audioparam_exponential_ramp_to_value_at_time(audioparam_self : AudioParam, value : Double, end_time : Double) -> AudioParam =
+extern "js" fn webaudio_audioparam_exponential_ramp_to_value_at_time(
+  audioparam_self : AudioParam,
+  value : Double,
+  end_time : Double,
+) -> AudioParam =
   #| (audioparam_self, value, end_time) => audioparam_self.exponentialRampToValueAtTime(value, end_time)
 
 ///|
 /// Calls `AudioParam.prototype.exponentialRampToValueAtTime()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioParam/exponentialRampToValueAtTime
-pub fn AudioParam::exponential_ramp_to_value_at_time(self : AudioParam, value : Double, end_time : Double) -> AudioParam raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audioparam_exponential_ramp_to_value_at_time(self, value, end_time)) }))
+pub fn AudioParam::exponential_ramp_to_value_at_time(
+  self : AudioParam,
+  value : Double,
+  end_time : Double,
+) -> AudioParam raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_audioparam_exponential_ramp_to_value_at_time(
+          self, value, end_time,
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audioparam_set_target_at_time(audioparam_self : AudioParam, target : Double, start_time : Double, time_constant : Double) -> AudioParam =
+extern "js" fn webaudio_audioparam_set_target_at_time(
+  audioparam_self : AudioParam,
+  target : Double,
+  start_time : Double,
+  time_constant : Double,
+) -> AudioParam =
   #| (audioparam_self, target, start_time, time_constant) => audioparam_self.setTargetAtTime(target, start_time, time_constant)
 
 ///|
 /// Calls `AudioParam.prototype.setTargetAtTime()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioParam/setTargetAtTime
-pub fn AudioParam::set_target_at_time(self : AudioParam, target : Double, start_time : Double, time_constant : Double) -> AudioParam raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audioparam_set_target_at_time(self, target, start_time, time_constant)) }))
+pub fn AudioParam::set_target_at_time(
+  self : AudioParam,
+  target : Double,
+  start_time : Double,
+  time_constant : Double,
+) -> AudioParam raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_audioparam_set_target_at_time(
+          self, target, start_time, time_constant,
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audioparam_set_value_curve_at_time(audioparam_self : AudioParam, values : FixedArray[Double], start_time : Double, duration : Double) -> AudioParam =
+extern "js" fn webaudio_audioparam_set_value_curve_at_time(
+  audioparam_self : AudioParam,
+  values : FixedArray[Double],
+  start_time : Double,
+  duration : Double,
+) -> AudioParam =
   #| (audioparam_self, values, start_time, duration) => audioparam_self.setValueCurveAtTime(values, start_time, duration)
 
 ///|
 /// Calls `AudioParam.prototype.setValueCurveAtTime()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioParam/setValueCurveAtTime
-pub fn AudioParam::set_value_curve_at_time(self : AudioParam, values : ArrayView[Double], start_time : Double, duration : Double) -> AudioParam raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audioparam_set_value_curve_at_time(self, FixedArray::from_array(values), start_time, duration)) }))
+pub fn AudioParam::set_value_curve_at_time(
+  self : AudioParam,
+  values : ArrayView[Double],
+  start_time : Double,
+  duration : Double,
+) -> AudioParam raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_audioparam_set_value_curve_at_time(
+          self,
+          FixedArray::from_array(values),
+          start_time,
+          duration,
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audioparam_cancel_scheduled_values(audioparam_self : AudioParam, cancel_time : Double) -> AudioParam =
+extern "js" fn webaudio_audioparam_cancel_scheduled_values(
+  audioparam_self : AudioParam,
+  cancel_time : Double,
+) -> AudioParam =
   #| (audioparam_self, cancel_time) => audioparam_self.cancelScheduledValues(cancel_time)
 
 ///|
 /// Calls `AudioParam.prototype.cancelScheduledValues()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioParam/cancelScheduledValues
-pub fn AudioParam::cancel_scheduled_values(self : AudioParam, cancel_time : Double) -> AudioParam raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audioparam_cancel_scheduled_values(self, cancel_time)) }))
+pub fn AudioParam::cancel_scheduled_values(
+  self : AudioParam,
+  cancel_time : Double,
+) -> AudioParam raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_audioparam_cancel_scheduled_values(self, cancel_time),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audioparam_cancel_and_hold_at_time(audioparam_self : AudioParam, cancel_time : Double) -> AudioParam =
+extern "js" fn webaudio_audioparam_cancel_and_hold_at_time(
+  audioparam_self : AudioParam,
+  cancel_time : Double,
+) -> AudioParam =
   #| (audioparam_self, cancel_time) => audioparam_self.cancelAndHoldAtTime(cancel_time)
 
 ///|
 /// Calls `AudioParam.prototype.cancelAndHoldAtTime()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioParam/cancelAndHoldAtTime
-pub fn AudioParam::cancel_and_hold_at_time(self : AudioParam, cancel_time : Double) -> AudioParam raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audioparam_cancel_and_hold_at_time(self, cancel_time)) }))
+pub fn AudioParam::cancel_and_hold_at_time(
+  self : AudioParam,
+  cancel_time : Double,
+) -> AudioParam raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_audioparam_cancel_and_hold_at_time(self, cancel_time),
+      )
+    }),
+  )
 }
 
 ///|
@@ -1828,7 +2647,7 @@ pub fn AudioBuffer::as_any(self : AudioBuffer) -> @JsRuntime.Any = "%identity"
 ///|
 /// `AudioBuffer` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer
-pub impl @JsRuntime.JsValue for AudioBuffer with as_any(self : AudioBuffer) {
+pub impl @JsRuntime.JsValue for AudioBuffer with fn as_any(self : AudioBuffer) {
   self.as_any()
 }
 
@@ -1849,7 +2668,11 @@ pub fn[S : @JsRuntime.JsValue] AudioBuffer::cast(value : S) -> AudioBuffer? {
 }
 
 ///|
-extern "js" fn webaudio_audiobuffer_new(number_of_channels : @JsRuntime.Any, length : @JsRuntime.Any, sample_rate : @JsRuntime.Any) -> AudioBuffer =
+extern "js" fn webaudio_audiobuffer_new(
+  number_of_channels : @JsRuntime.Any,
+  length : @JsRuntime.Any,
+  sample_rate : @JsRuntime.Any,
+) -> AudioBuffer =
   #| (number_of_channels, length, sample_rate) => {
   #|   const _i = {};
   #|   if (number_of_channels !== undefined) _i.numberOfChannels = number_of_channels;
@@ -1862,13 +2685,29 @@ extern "js" fn webaudio_audiobuffer_new(number_of_channels : @JsRuntime.Any, len
 /// Creates a `AudioBuffer` (`new AudioBuffer(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer/AudioBuffer
-pub fn AudioBuffer::new(number_of_channels? : Int, length~ : Int, sample_rate~ : Double) -> AudioBuffer raise @JsRuntime.JsError {
+pub fn AudioBuffer::new(
+  number_of_channels? : Int32,
+  length~ : Int32,
+  sample_rate~ : Double,
+) -> AudioBuffer raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audiobuffer_new(@JsRuntime.from_option_undef(number_of_channels), @JsRuntime.any(length), @JsRuntime.any(sample_rate))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_audiobuffer_new(
+          @JsRuntime.from_option_undef(number_of_channels),
+          @JsRuntime.any(length),
+          @JsRuntime.any(sample_rate),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiobuffer_get_sample_rate(audiobuffer_self : AudioBuffer) -> Double =
+extern "js" fn webaudio_audiobuffer_get_sample_rate(
+  audiobuffer_self : AudioBuffer,
+) -> Double =
   #| (audiobuffer_self) => audiobuffer_self.sampleRate
 
 ///|
@@ -1879,18 +2718,22 @@ pub fn AudioBuffer::sample_rate(self : AudioBuffer) -> Double {
 }
 
 ///|
-extern "js" fn webaudio_audiobuffer_get_length(audiobuffer_self : AudioBuffer) -> @JsRuntime.Any =
+extern "js" fn webaudio_audiobuffer_get_length(
+  audiobuffer_self : AudioBuffer,
+) -> @JsRuntime.Any =
   #| (audiobuffer_self) => ((audiobuffer_self.length) | 0)
 
 ///|
 /// Reads `AudioBuffer.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer/length
-pub fn AudioBuffer::length(self : AudioBuffer) -> Int {
+pub fn AudioBuffer::length(self : AudioBuffer) -> Int32 {
   @JsRuntime.to_int32(webaudio_audiobuffer_get_length(self))
 }
 
 ///|
-extern "js" fn webaudio_audiobuffer_get_duration(audiobuffer_self : AudioBuffer) -> Double =
+extern "js" fn webaudio_audiobuffer_get_duration(
+  audiobuffer_self : AudioBuffer,
+) -> Double =
   #| (audiobuffer_self) => audiobuffer_self.duration
 
 ///|
@@ -1901,53 +2744,99 @@ pub fn AudioBuffer::duration(self : AudioBuffer) -> Double {
 }
 
 ///|
-extern "js" fn webaudio_audiobuffer_get_number_of_channels(audiobuffer_self : AudioBuffer) -> @JsRuntime.Any =
+extern "js" fn webaudio_audiobuffer_get_number_of_channels(
+  audiobuffer_self : AudioBuffer,
+) -> @JsRuntime.Any =
   #| (audiobuffer_self) => ((audiobuffer_self.numberOfChannels) | 0)
 
 ///|
 /// Reads `AudioBuffer.prototype.numberOfChannels`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer/numberOfChannels
-pub fn AudioBuffer::number_of_channels(self : AudioBuffer) -> Int {
+pub fn AudioBuffer::number_of_channels(self : AudioBuffer) -> Int32 {
   @JsRuntime.to_int32(webaudio_audiobuffer_get_number_of_channels(self))
 }
 
 ///|
-extern "js" fn webaudio_audiobuffer_get_channel_data(audiobuffer_self : AudioBuffer, channel : Int) -> @ArrayBuffer.Float32Array =
+extern "js" fn webaudio_audiobuffer_get_channel_data(
+  audiobuffer_self : AudioBuffer,
+  channel : Int32,
+) -> @ArrayBuffer.Float32Array =
   #| (audiobuffer_self, channel) => audiobuffer_self.getChannelData(channel)
 
 ///|
 /// Calls `AudioBuffer.prototype.getChannelData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer/getChannelData
-pub fn AudioBuffer::get_channel_data(self : AudioBuffer, channel : Int) -> @ArrayBuffer.Float32Array raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audiobuffer_get_channel_data(self, channel)) }))
+pub fn AudioBuffer::get_channel_data(
+  self : AudioBuffer,
+  channel : Int32,
+) -> @ArrayBuffer.Float32Array raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_audiobuffer_get_channel_data(self, channel))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiobuffer_copy_from_channel(audiobuffer_self : AudioBuffer, destination : @ArrayBuffer.Float32Array, channel_number : Int, buffer_offset : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audiobuffer_copy_from_channel(
+  audiobuffer_self : AudioBuffer,
+  destination : @ArrayBuffer.Float32Array,
+  channel_number : Int32,
+  buffer_offset : @JsRuntime.Any,
+) -> Unit =
   #| (audiobuffer_self, destination, channel_number, buffer_offset) => audiobuffer_self.copyFromChannel(destination, channel_number, buffer_offset)
 
 ///|
 /// Calls `AudioBuffer.prototype.copyFromChannel()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer/copyFromChannel
-pub fn AudioBuffer::copy_from_channel(self : AudioBuffer, destination : @ArrayBuffer.Float32Array, channel_number : Int, buffer_offset? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiobuffer_copy_from_channel(self, destination, channel_number, @JsRuntime.from_option_undef(buffer_offset))
-    @JsRuntime.undefined()
-  }))
+pub fn AudioBuffer::copy_from_channel(
+  self : AudioBuffer,
+  destination : @ArrayBuffer.Float32Array,
+  channel_number : Int32,
+  buffer_offset? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiobuffer_copy_from_channel(
+        self,
+        destination,
+        channel_number,
+        @JsRuntime.from_option_undef(buffer_offset),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiobuffer_copy_to_channel(audiobuffer_self : AudioBuffer, source : @ArrayBuffer.Float32Array, channel_number : Int, buffer_offset : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audiobuffer_copy_to_channel(
+  audiobuffer_self : AudioBuffer,
+  source : @ArrayBuffer.Float32Array,
+  channel_number : Int32,
+  buffer_offset : @JsRuntime.Any,
+) -> Unit =
   #| (audiobuffer_self, source, channel_number, buffer_offset) => audiobuffer_self.copyToChannel(source, channel_number, buffer_offset)
 
 ///|
 /// Calls `AudioBuffer.prototype.copyToChannel()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer/copyToChannel
-pub fn AudioBuffer::copy_to_channel(self : AudioBuffer, source : @ArrayBuffer.Float32Array, channel_number : Int, buffer_offset? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiobuffer_copy_to_channel(self, source, channel_number, @JsRuntime.from_option_undef(buffer_offset))
-    @JsRuntime.undefined()
-  }))
+pub fn AudioBuffer::copy_to_channel(
+  self : AudioBuffer,
+  source : @ArrayBuffer.Float32Array,
+  channel_number : Int32,
+  buffer_offset? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiobuffer_copy_to_channel(
+        self,
+        source,
+        channel_number,
+        @JsRuntime.from_option_undef(buffer_offset),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1964,7 +2853,7 @@ pub fn AnalyserNode::as_any(self : AnalyserNode) -> @JsRuntime.Any = "%identity"
 ///|
 /// `AnalyserNode` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode
-pub impl @JsRuntime.JsValue for AnalyserNode with as_any(self : AnalyserNode) {
+pub impl @JsRuntime.JsValue for AnalyserNode with fn as_any(self : AnalyserNode) {
   self.as_any()
 }
 
@@ -1976,7 +2865,7 @@ pub fn AnalyserNode::as_audio_node(self : AnalyserNode) -> AudioNode = "%identit
 ///|
 /// `AnalyserNode` inherits from `AudioNode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode
-pub impl IsAudioNode for AnalyserNode with as_audio_node(self : AnalyserNode) {
+pub impl IsAudioNode for AnalyserNode with fn as_audio_node(self : AnalyserNode) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -1988,8 +2877,17 @@ pub fn AnalyserNode::as_event_target(self : AnalyserNode) -> @Event.EventTarget 
 ///|
 /// Subscribe to `type_` events on this `AnalyserNode` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode
-pub fn AnalyserNode::on(self : AnalyserNode, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn AnalyserNode::on(
+  self : AnalyserNode,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -2015,7 +2913,16 @@ pub fn[S : @JsRuntime.JsValue] AnalyserNode::cast(value : S) -> AnalyserNode? {
 }
 
 ///|
-extern "js" fn webaudio_analysernode_new(context : BaseAudioContext, channel_count : @JsRuntime.Any, channel_count_mode : @JsRuntime.Any, channel_interpretation : @JsRuntime.Any, fft_size : @JsRuntime.Any, max_decibels : @JsRuntime.Any, min_decibels : @JsRuntime.Any, smoothing_time_constant : @JsRuntime.Any) -> AnalyserNode =
+extern "js" fn webaudio_analysernode_new(
+  context : BaseAudioContext,
+  channel_count : @JsRuntime.Any,
+  channel_count_mode : @JsRuntime.Any,
+  channel_interpretation : @JsRuntime.Any,
+  fft_size : @JsRuntime.Any,
+  max_decibels : @JsRuntime.Any,
+  min_decibels : @JsRuntime.Any,
+  smoothing_time_constant : @JsRuntime.Any,
+) -> AnalyserNode =
   #| (context, channel_count, channel_count_mode, channel_interpretation, fft_size, max_decibels, min_decibels, smoothing_time_constant) => {
   #|   let _i;
   #|   if (channel_count !== undefined) (_i || (_i = {})).channelCount = channel_count;
@@ -2032,102 +2939,171 @@ extern "js" fn webaudio_analysernode_new(context : BaseAudioContext, channel_cou
 /// Creates a `AnalyserNode` (`new AnalyserNode(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/AnalyserNode
-pub fn AnalyserNode::new(context : BaseAudioContext, channel_count? : Int, channel_count_mode? : ChannelCountMode, channel_interpretation? : ChannelInterpretation, fft_size? : Int, max_decibels? : Double, min_decibels? : Double, smoothing_time_constant? : Double) -> AnalyserNode raise @JsRuntime.JsError {
+pub fn AnalyserNode::new(
+  context : BaseAudioContext,
+  channel_count? : Int32,
+  channel_count_mode? : ChannelCountMode,
+  channel_interpretation? : ChannelInterpretation,
+  fft_size? : Int32,
+  max_decibels? : Double,
+  min_decibels? : Double,
+  smoothing_time_constant? : Double,
+) -> AnalyserNode raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_analysernode_new(context, @JsRuntime.from_option_undef(channel_count), @JsRuntime.from_option_undef(channel_count_mode.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(channel_interpretation.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(fft_size), @JsRuntime.from_option_undef(max_decibels), @JsRuntime.from_option_undef(min_decibels), @JsRuntime.from_option_undef(smoothing_time_constant))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_analysernode_new(
+          context,
+          @JsRuntime.from_option_undef(channel_count),
+          @JsRuntime.from_option_undef(
+            channel_count_mode.map(fn(v) { v.to_string() }),
+          ),
+          @JsRuntime.from_option_undef(
+            channel_interpretation.map(fn(v) { v.to_string() }),
+          ),
+          @JsRuntime.from_option_undef(fft_size),
+          @JsRuntime.from_option_undef(max_decibels),
+          @JsRuntime.from_option_undef(min_decibels),
+          @JsRuntime.from_option_undef(smoothing_time_constant),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_analysernode_get_float_frequency_data(analysernode_self : AnalyserNode, array : @ArrayBuffer.Float32Array) -> Unit =
+extern "js" fn webaudio_analysernode_get_float_frequency_data(
+  analysernode_self : AnalyserNode,
+  array : @ArrayBuffer.Float32Array,
+) -> Unit =
   #| (analysernode_self, array) => analysernode_self.getFloatFrequencyData(array)
 
 ///|
 /// Calls `AnalyserNode.prototype.getFloatFrequencyData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/getFloatFrequencyData
-pub fn AnalyserNode::get_float_frequency_data(self : AnalyserNode, array : @ArrayBuffer.Float32Array) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_analysernode_get_float_frequency_data(self, array)
-    @JsRuntime.undefined()
-  }))
+pub fn AnalyserNode::get_float_frequency_data(
+  self : AnalyserNode,
+  array : @ArrayBuffer.Float32Array,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_analysernode_get_float_frequency_data(self, array)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_analysernode_get_byte_frequency_data(analysernode_self : AnalyserNode, array : FixedArray[Byte]) -> Unit =
+extern "js" fn webaudio_analysernode_get_byte_frequency_data(
+  analysernode_self : AnalyserNode,
+  array : FixedArray[Byte],
+) -> Unit =
   #| (analysernode_self, array) => analysernode_self.getByteFrequencyData(array)
 
 ///|
 /// Calls `AnalyserNode.prototype.getByteFrequencyData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/getByteFrequencyData
-pub fn AnalyserNode::get_byte_frequency_data(self : AnalyserNode, array : FixedArray[Byte]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_analysernode_get_byte_frequency_data(self, array)
-    @JsRuntime.undefined()
-  }))
+pub fn AnalyserNode::get_byte_frequency_data(
+  self : AnalyserNode,
+  array : FixedArray[Byte],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_analysernode_get_byte_frequency_data(self, array)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_analysernode_get_float_time_domain_data(analysernode_self : AnalyserNode, array : @ArrayBuffer.Float32Array) -> Unit =
+extern "js" fn webaudio_analysernode_get_float_time_domain_data(
+  analysernode_self : AnalyserNode,
+  array : @ArrayBuffer.Float32Array,
+) -> Unit =
   #| (analysernode_self, array) => analysernode_self.getFloatTimeDomainData(array)
 
 ///|
 /// Calls `AnalyserNode.prototype.getFloatTimeDomainData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/getFloatTimeDomainData
-pub fn AnalyserNode::get_float_time_domain_data(self : AnalyserNode, array : @ArrayBuffer.Float32Array) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_analysernode_get_float_time_domain_data(self, array)
-    @JsRuntime.undefined()
-  }))
+pub fn AnalyserNode::get_float_time_domain_data(
+  self : AnalyserNode,
+  array : @ArrayBuffer.Float32Array,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_analysernode_get_float_time_domain_data(self, array)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_analysernode_get_byte_time_domain_data(analysernode_self : AnalyserNode, array : FixedArray[Byte]) -> Unit =
+extern "js" fn webaudio_analysernode_get_byte_time_domain_data(
+  analysernode_self : AnalyserNode,
+  array : FixedArray[Byte],
+) -> Unit =
   #| (analysernode_self, array) => analysernode_self.getByteTimeDomainData(array)
 
 ///|
 /// Calls `AnalyserNode.prototype.getByteTimeDomainData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/getByteTimeDomainData
-pub fn AnalyserNode::get_byte_time_domain_data(self : AnalyserNode, array : FixedArray[Byte]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_analysernode_get_byte_time_domain_data(self, array)
-    @JsRuntime.undefined()
-  }))
+pub fn AnalyserNode::get_byte_time_domain_data(
+  self : AnalyserNode,
+  array : FixedArray[Byte],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_analysernode_get_byte_time_domain_data(self, array)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_analysernode_get_fft_size(analysernode_self : AnalyserNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_analysernode_get_fft_size(
+  analysernode_self : AnalyserNode,
+) -> @JsRuntime.Any =
   #| (analysernode_self) => ((analysernode_self.fftSize) | 0)
 
 ///|
 /// Reads `AnalyserNode.prototype.fftSize`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/fftSize
-pub fn AnalyserNode::fft_size(self : AnalyserNode) -> Int {
+pub fn AnalyserNode::fft_size(self : AnalyserNode) -> Int32 {
   @JsRuntime.to_int32(webaudio_analysernode_get_fft_size(self))
 }
 
 ///|
-extern "js" fn webaudio_analysernode_set_fft_size(analysernode_self : AnalyserNode, value : Int) -> Unit =
+extern "js" fn webaudio_analysernode_set_fft_size(
+  analysernode_self : AnalyserNode,
+  value : Int32,
+) -> Unit =
   #| (analysernode_self, value) => { analysernode_self.fftSize = value; }
 
 ///|
 /// Sets `AnalyserNode.prototype.fftSize`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/fftSize
-pub fn AnalyserNode::set_fft_size(self : AnalyserNode, value : Int) -> Unit {
+pub fn AnalyserNode::set_fft_size(self : AnalyserNode, value : Int32) -> Unit {
   webaudio_analysernode_set_fft_size(self, value)
 }
 
 ///|
-extern "js" fn webaudio_analysernode_get_frequency_bin_count(analysernode_self : AnalyserNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_analysernode_get_frequency_bin_count(
+  analysernode_self : AnalyserNode,
+) -> @JsRuntime.Any =
   #| (analysernode_self) => ((analysernode_self.frequencyBinCount) | 0)
 
 ///|
 /// Reads `AnalyserNode.prototype.frequencyBinCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/frequencyBinCount
-pub fn AnalyserNode::frequency_bin_count(self : AnalyserNode) -> Int {
+pub fn AnalyserNode::frequency_bin_count(self : AnalyserNode) -> Int32 {
   @JsRuntime.to_int32(webaudio_analysernode_get_frequency_bin_count(self))
 }
 
 ///|
-extern "js" fn webaudio_analysernode_get_min_decibels(analysernode_self : AnalyserNode) -> Double =
+extern "js" fn webaudio_analysernode_get_min_decibels(
+  analysernode_self : AnalyserNode,
+) -> Double =
   #| (analysernode_self) => analysernode_self.minDecibels
 
 ///|
@@ -2138,18 +3114,26 @@ pub fn AnalyserNode::min_decibels(self : AnalyserNode) -> Double {
 }
 
 ///|
-extern "js" fn webaudio_analysernode_set_min_decibels(analysernode_self : AnalyserNode, value : Double) -> Unit =
+extern "js" fn webaudio_analysernode_set_min_decibels(
+  analysernode_self : AnalyserNode,
+  value : Double,
+) -> Unit =
   #| (analysernode_self, value) => { analysernode_self.minDecibels = value; }
 
 ///|
 /// Sets `AnalyserNode.prototype.minDecibels`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/minDecibels
-pub fn AnalyserNode::set_min_decibels(self : AnalyserNode, value : Double) -> Unit {
+pub fn AnalyserNode::set_min_decibels(
+  self : AnalyserNode,
+  value : Double,
+) -> Unit {
   webaudio_analysernode_set_min_decibels(self, value)
 }
 
 ///|
-extern "js" fn webaudio_analysernode_get_max_decibels(analysernode_self : AnalyserNode) -> Double =
+extern "js" fn webaudio_analysernode_get_max_decibels(
+  analysernode_self : AnalyserNode,
+) -> Double =
   #| (analysernode_self) => analysernode_self.maxDecibels
 
 ///|
@@ -2160,18 +3144,26 @@ pub fn AnalyserNode::max_decibels(self : AnalyserNode) -> Double {
 }
 
 ///|
-extern "js" fn webaudio_analysernode_set_max_decibels(analysernode_self : AnalyserNode, value : Double) -> Unit =
+extern "js" fn webaudio_analysernode_set_max_decibels(
+  analysernode_self : AnalyserNode,
+  value : Double,
+) -> Unit =
   #| (analysernode_self, value) => { analysernode_self.maxDecibels = value; }
 
 ///|
 /// Sets `AnalyserNode.prototype.maxDecibels`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/maxDecibels
-pub fn AnalyserNode::set_max_decibels(self : AnalyserNode, value : Double) -> Unit {
+pub fn AnalyserNode::set_max_decibels(
+  self : AnalyserNode,
+  value : Double,
+) -> Unit {
   webaudio_analysernode_set_max_decibels(self, value)
 }
 
 ///|
-extern "js" fn webaudio_analysernode_get_smoothing_time_constant(analysernode_self : AnalyserNode) -> Double =
+extern "js" fn webaudio_analysernode_get_smoothing_time_constant(
+  analysernode_self : AnalyserNode,
+) -> Double =
   #| (analysernode_self) => analysernode_self.smoothingTimeConstant
 
 ///|
@@ -2182,141 +3174,252 @@ pub fn AnalyserNode::smoothing_time_constant(self : AnalyserNode) -> Double {
 }
 
 ///|
-extern "js" fn webaudio_analysernode_set_smoothing_time_constant(analysernode_self : AnalyserNode, value : Double) -> Unit =
+extern "js" fn webaudio_analysernode_set_smoothing_time_constant(
+  analysernode_self : AnalyserNode,
+  value : Double,
+) -> Unit =
   #| (analysernode_self, value) => { analysernode_self.smoothingTimeConstant = value; }
 
 ///|
 /// Sets `AnalyserNode.prototype.smoothingTimeConstant`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/smoothingTimeConstant
-pub fn AnalyserNode::set_smoothing_time_constant(self : AnalyserNode, value : Double) -> Unit {
+pub fn AnalyserNode::set_smoothing_time_constant(
+  self : AnalyserNode,
+  value : Double,
+) -> Unit {
   webaudio_analysernode_set_smoothing_time_constant(self, value)
 }
 
 ///|
-extern "js" fn webaudio_analysernode_connect(analysernode_self : AnalyserNode, destination_node : AudioNode, output : @JsRuntime.Any, input : @JsRuntime.Any) -> AudioNode =
+extern "js" fn webaudio_analysernode_connect(
+  analysernode_self : AnalyserNode,
+  destination_node : AudioNode,
+  output : @JsRuntime.Any,
+  input : @JsRuntime.Any,
+) -> AudioNode =
   #| (analysernode_self, destination_node, output, input) => analysernode_self.connect(destination_node, output, input)
 
 ///|
 /// Calls `AnalyserNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/connect
-pub fn AnalyserNode::connect(self : AnalyserNode, destination_node : AudioNode, output? : Int, input? : Int) -> AudioNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_analysernode_connect(self, destination_node, @JsRuntime.from_option_undef(output), @JsRuntime.from_option_undef(input))) }))
+pub fn AnalyserNode::connect(
+  self : AnalyserNode,
+  destination_node : AudioNode,
+  output? : Int32,
+  input? : Int32,
+) -> AudioNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_analysernode_connect(
+          self,
+          destination_node,
+          @JsRuntime.from_option_undef(output),
+          @JsRuntime.from_option_undef(input),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_analysernode_connect_audio_param(analysernode_self : AnalyserNode, destination_param : AudioParam, output : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_analysernode_connect_audio_param(
+  analysernode_self : AnalyserNode,
+  destination_param : AudioParam,
+  output : @JsRuntime.Any,
+) -> Unit =
   #| (analysernode_self, destination_param, output) => analysernode_self.connect(destination_param, output)
 
 ///|
 /// Calls `AnalyserNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/connect
-pub fn AnalyserNode::connect_audio_param(self : AnalyserNode, destination_param : AudioParam, output? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_analysernode_connect_audio_param(self, destination_param, @JsRuntime.from_option_undef(output))
-    @JsRuntime.undefined()
-  }))
+pub fn AnalyserNode::connect_audio_param(
+  self : AnalyserNode,
+  destination_param : AudioParam,
+  output? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_analysernode_connect_audio_param(
+        self,
+        destination_param,
+        @JsRuntime.from_option_undef(output),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_analysernode_disconnect(analysernode_self : AnalyserNode) -> Unit =
+extern "js" fn webaudio_analysernode_disconnect(
+  analysernode_self : AnalyserNode,
+) -> Unit =
   #| (analysernode_self) => analysernode_self.disconnect()
 
 ///|
 /// Calls `AnalyserNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/disconnect
-pub fn AnalyserNode::disconnect(self : AnalyserNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_analysernode_disconnect(self)
-    @JsRuntime.undefined()
-  }))
+pub fn AnalyserNode::disconnect(
+  self : AnalyserNode,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_analysernode_disconnect(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_analysernode_disconnect_int(analysernode_self : AnalyserNode, output : Int) -> Unit =
+extern "js" fn webaudio_analysernode_disconnect_int(
+  analysernode_self : AnalyserNode,
+  output : Int32,
+) -> Unit =
   #| (analysernode_self, output) => analysernode_self.disconnect(output)
 
 ///|
 /// Calls `AnalyserNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/disconnect
-pub fn AnalyserNode::disconnect_int(self : AnalyserNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_analysernode_disconnect_int(self, output)
-    @JsRuntime.undefined()
-  }))
+pub fn AnalyserNode::disconnect_int(
+  self : AnalyserNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_analysernode_disconnect_int(self, output)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_analysernode_disconnect_audio_node(analysernode_self : AnalyserNode, destination_node : AudioNode) -> Unit =
+extern "js" fn webaudio_analysernode_disconnect_audio_node(
+  analysernode_self : AnalyserNode,
+  destination_node : AudioNode,
+) -> Unit =
   #| (analysernode_self, destination_node) => analysernode_self.disconnect(destination_node)
 
 ///|
 /// Calls `AnalyserNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/disconnect
-pub fn AnalyserNode::disconnect_audio_node(self : AnalyserNode, destination_node : AudioNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_analysernode_disconnect_audio_node(self, destination_node)
-    @JsRuntime.undefined()
-  }))
+pub fn AnalyserNode::disconnect_audio_node(
+  self : AnalyserNode,
+  destination_node : AudioNode,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_analysernode_disconnect_audio_node(self, destination_node)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_analysernode_disconnect_audio_node_destination_node(analysernode_self : AnalyserNode, destination_node : AudioNode, output : Int) -> Unit =
+extern "js" fn webaudio_analysernode_disconnect_audio_node_destination_node(
+  analysernode_self : AnalyserNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit =
   #| (analysernode_self, destination_node, output) => analysernode_self.disconnect(destination_node, output)
 
 ///|
 /// Calls `AnalyserNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/disconnect
-pub fn AnalyserNode::disconnect_audio_node_destination_node(self : AnalyserNode, destination_node : AudioNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_analysernode_disconnect_audio_node_destination_node(self, destination_node, output)
-    @JsRuntime.undefined()
-  }))
+pub fn AnalyserNode::disconnect_audio_node_destination_node(
+  self : AnalyserNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_analysernode_disconnect_audio_node_destination_node(
+        self, destination_node, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_analysernode_disconnect_audio_node_destination_node_output(analysernode_self : AnalyserNode, destination_node : AudioNode, output : Int, input : Int) -> Unit =
+extern "js" fn webaudio_analysernode_disconnect_audio_node_destination_node_output(
+  analysernode_self : AnalyserNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit =
   #| (analysernode_self, destination_node, output, input) => analysernode_self.disconnect(destination_node, output, input)
 
 ///|
 /// Calls `AnalyserNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/disconnect
-pub fn AnalyserNode::disconnect_audio_node_destination_node_output(self : AnalyserNode, destination_node : AudioNode, output : Int, input : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_analysernode_disconnect_audio_node_destination_node_output(self, destination_node, output, input)
-    @JsRuntime.undefined()
-  }))
+pub fn AnalyserNode::disconnect_audio_node_destination_node_output(
+  self : AnalyserNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_analysernode_disconnect_audio_node_destination_node_output(
+        self, destination_node, output, input,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_analysernode_disconnect_audio_param(analysernode_self : AnalyserNode, destination_param : AudioParam) -> Unit =
+extern "js" fn webaudio_analysernode_disconnect_audio_param(
+  analysernode_self : AnalyserNode,
+  destination_param : AudioParam,
+) -> Unit =
   #| (analysernode_self, destination_param) => analysernode_self.disconnect(destination_param)
 
 ///|
 /// Calls `AnalyserNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/disconnect
-pub fn AnalyserNode::disconnect_audio_param(self : AnalyserNode, destination_param : AudioParam) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_analysernode_disconnect_audio_param(self, destination_param)
-    @JsRuntime.undefined()
-  }))
+pub fn AnalyserNode::disconnect_audio_param(
+  self : AnalyserNode,
+  destination_param : AudioParam,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_analysernode_disconnect_audio_param(self, destination_param)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_analysernode_disconnect_audio_param_destination_param(analysernode_self : AnalyserNode, destination_param : AudioParam, output : Int) -> Unit =
+extern "js" fn webaudio_analysernode_disconnect_audio_param_destination_param(
+  analysernode_self : AnalyserNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit =
   #| (analysernode_self, destination_param, output) => analysernode_self.disconnect(destination_param, output)
 
 ///|
 /// Calls `AnalyserNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/disconnect
-pub fn AnalyserNode::disconnect_audio_param_destination_param(self : AnalyserNode, destination_param : AudioParam, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_analysernode_disconnect_audio_param_destination_param(self, destination_param, output)
-    @JsRuntime.undefined()
-  }))
+pub fn AnalyserNode::disconnect_audio_param_destination_param(
+  self : AnalyserNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_analysernode_disconnect_audio_param_destination_param(
+        self, destination_param, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_analysernode_get_context(analysernode_self : AnalyserNode) -> BaseAudioContext =
+extern "js" fn webaudio_analysernode_get_context(
+  analysernode_self : AnalyserNode,
+) -> BaseAudioContext =
   #| (analysernode_self) => analysernode_self.context
 
 ///|
@@ -2327,95 +3430,147 @@ pub fn AnalyserNode::context(self : AnalyserNode) -> BaseAudioContext {
 }
 
 ///|
-extern "js" fn webaudio_analysernode_get_number_of_inputs(analysernode_self : AnalyserNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_analysernode_get_number_of_inputs(
+  analysernode_self : AnalyserNode,
+) -> @JsRuntime.Any =
   #| (analysernode_self) => ((analysernode_self.numberOfInputs) | 0)
 
 ///|
 /// Reads `AnalyserNode.prototype.numberOfInputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/numberOfInputs
-pub fn AnalyserNode::number_of_inputs(self : AnalyserNode) -> Int {
+pub fn AnalyserNode::number_of_inputs(self : AnalyserNode) -> Int32 {
   @JsRuntime.to_int32(webaudio_analysernode_get_number_of_inputs(self))
 }
 
 ///|
-extern "js" fn webaudio_analysernode_get_number_of_outputs(analysernode_self : AnalyserNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_analysernode_get_number_of_outputs(
+  analysernode_self : AnalyserNode,
+) -> @JsRuntime.Any =
   #| (analysernode_self) => ((analysernode_self.numberOfOutputs) | 0)
 
 ///|
 /// Reads `AnalyserNode.prototype.numberOfOutputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/numberOfOutputs
-pub fn AnalyserNode::number_of_outputs(self : AnalyserNode) -> Int {
+pub fn AnalyserNode::number_of_outputs(self : AnalyserNode) -> Int32 {
   @JsRuntime.to_int32(webaudio_analysernode_get_number_of_outputs(self))
 }
 
 ///|
-extern "js" fn webaudio_analysernode_get_channel_count(analysernode_self : AnalyserNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_analysernode_get_channel_count(
+  analysernode_self : AnalyserNode,
+) -> @JsRuntime.Any =
   #| (analysernode_self) => ((analysernode_self.channelCount) | 0)
 
 ///|
 /// Reads `AnalyserNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/channelCount
-pub fn AnalyserNode::channel_count(self : AnalyserNode) -> Int {
+pub fn AnalyserNode::channel_count(self : AnalyserNode) -> Int32 {
   @JsRuntime.to_int32(webaudio_analysernode_get_channel_count(self))
 }
 
 ///|
-extern "js" fn webaudio_analysernode_set_channel_count(analysernode_self : AnalyserNode, value : Int) -> Unit =
+extern "js" fn webaudio_analysernode_set_channel_count(
+  analysernode_self : AnalyserNode,
+  value : Int32,
+) -> Unit =
   #| (analysernode_self, value) => { analysernode_self.channelCount = value; }
 
 ///|
 /// Sets `AnalyserNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/channelCount
-pub fn AnalyserNode::set_channel_count(self : AnalyserNode, value : Int) -> Unit {
+pub fn AnalyserNode::set_channel_count(
+  self : AnalyserNode,
+  value : Int32,
+) -> Unit {
   webaudio_analysernode_set_channel_count(self, value)
 }
 
 ///|
-extern "js" fn webaudio_analysernode_get_channel_count_mode(analysernode_self : AnalyserNode) -> String =
+extern "js" fn webaudio_analysernode_get_channel_count_mode(
+  analysernode_self : AnalyserNode,
+) -> String =
   #| (analysernode_self) => analysernode_self.channelCountMode
 
 ///|
 /// Reads `AnalyserNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/channelCountMode
-pub fn AnalyserNode::channel_count_mode(self : AnalyserNode) -> ChannelCountMode {
-  (match ChannelCountMode::from_string(webaudio_analysernode_get_channel_count_mode(self)) { Some(v) => v; None => abort("unexpected ChannelCountMode") })
+pub fn AnalyserNode::channel_count_mode(
+  self : AnalyserNode,
+) -> ChannelCountMode {
+  match
+    ChannelCountMode::from_string(
+      webaudio_analysernode_get_channel_count_mode(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelCountMode")
+  }
 }
 
 ///|
-extern "js" fn webaudio_analysernode_set_channel_count_mode(analysernode_self : AnalyserNode, value : String) -> Unit =
+extern "js" fn webaudio_analysernode_set_channel_count_mode(
+  analysernode_self : AnalyserNode,
+  value : String,
+) -> Unit =
   #| (analysernode_self, value) => { analysernode_self.channelCountMode = value; }
 
 ///|
 /// Sets `AnalyserNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/channelCountMode
-pub fn AnalyserNode::set_channel_count_mode(self : AnalyserNode, value : ChannelCountMode) -> Unit {
+pub fn AnalyserNode::set_channel_count_mode(
+  self : AnalyserNode,
+  value : ChannelCountMode,
+) -> Unit {
   webaudio_analysernode_set_channel_count_mode(self, value.to_string())
 }
 
 ///|
-extern "js" fn webaudio_analysernode_get_channel_interpretation(analysernode_self : AnalyserNode) -> String =
+extern "js" fn webaudio_analysernode_get_channel_interpretation(
+  analysernode_self : AnalyserNode,
+) -> String =
   #| (analysernode_self) => analysernode_self.channelInterpretation
 
 ///|
 /// Reads `AnalyserNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/channelInterpretation
-pub fn AnalyserNode::channel_interpretation(self : AnalyserNode) -> ChannelInterpretation {
-  (match ChannelInterpretation::from_string(webaudio_analysernode_get_channel_interpretation(self)) { Some(v) => v; None => abort("unexpected ChannelInterpretation") })
+pub fn AnalyserNode::channel_interpretation(
+  self : AnalyserNode,
+) -> ChannelInterpretation {
+  match
+    ChannelInterpretation::from_string(
+      webaudio_analysernode_get_channel_interpretation(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelInterpretation")
+  }
 }
 
 ///|
-extern "js" fn webaudio_analysernode_set_channel_interpretation(analysernode_self : AnalyserNode, value : String) -> Unit =
+extern "js" fn webaudio_analysernode_set_channel_interpretation(
+  analysernode_self : AnalyserNode,
+  value : String,
+) -> Unit =
   #| (analysernode_self, value) => { analysernode_self.channelInterpretation = value; }
 
 ///|
 /// Sets `AnalyserNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/channelInterpretation
-pub fn AnalyserNode::set_channel_interpretation(self : AnalyserNode, value : ChannelInterpretation) -> Unit {
+pub fn AnalyserNode::set_channel_interpretation(
+  self : AnalyserNode,
+  value : ChannelInterpretation,
+) -> Unit {
   webaudio_analysernode_set_channel_interpretation(self, value.to_string())
 }
 
 ///|
-extern "js" fn webaudio_analysernode_add_event_listener(analysernode_self : AnalyserNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_analysernode_add_event_listener(
+  analysernode_self : AnalyserNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (analysernode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2428,15 +3583,38 @@ extern "js" fn webaudio_analysernode_add_event_listener(analysernode_self : Anal
 ///|
 /// Calls `AnalyserNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/addEventListener
-pub fn AnalyserNode::add_event_listener(self : AnalyserNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_analysernode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn AnalyserNode::add_event_listener(
+  self : AnalyserNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_analysernode_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_analysernode_remove_event_listener(analysernode_self : AnalyserNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_analysernode_remove_event_listener(
+  analysernode_self : AnalyserNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (analysernode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2446,22 +3624,44 @@ extern "js" fn webaudio_analysernode_remove_event_listener(analysernode_self : A
 ///|
 /// Calls `AnalyserNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/removeEventListener
-pub fn AnalyserNode::remove_event_listener(self : AnalyserNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_analysernode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn AnalyserNode::remove_event_listener(
+  self : AnalyserNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_analysernode_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_analysernode_dispatch_event(analysernode_self : AnalyserNode, event : @Event.Event) -> Bool =
+extern "js" fn webaudio_analysernode_dispatch_event(
+  analysernode_self : AnalyserNode,
+  event : @Event.Event,
+) -> Bool =
   #| (analysernode_self, event) => analysernode_self.dispatchEvent(event)
 
 ///|
 /// Calls `AnalyserNode.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/dispatchEvent
-pub fn AnalyserNode::dispatch_event(self : AnalyserNode, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_analysernode_dispatch_event(self, event)) }))
+pub fn AnalyserNode::dispatch_event(
+  self : AnalyserNode,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_analysernode_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -2478,19 +3678,23 @@ pub fn AudioContext::as_any(self : AudioContext) -> @JsRuntime.Any = "%identity"
 ///|
 /// `AudioContext` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext
-pub impl @JsRuntime.JsValue for AudioContext with as_any(self : AudioContext) {
+pub impl @JsRuntime.JsValue for AudioContext with fn as_any(self : AudioContext) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `BaseAudioContext` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext
-pub fn AudioContext::as_base_audio_context(self : AudioContext) -> BaseAudioContext = "%identity"
+pub fn AudioContext::as_base_audio_context(
+  self : AudioContext,
+) -> BaseAudioContext = "%identity"
 
 ///|
 /// `AudioContext` inherits from `BaseAudioContext`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext
-pub impl IsBaseAudioContext for AudioContext with as_base_audio_context(self : AudioContext) {
+pub impl IsBaseAudioContext for AudioContext with fn as_base_audio_context(
+  self : AudioContext,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -2502,8 +3706,17 @@ pub fn AudioContext::as_event_target(self : AudioContext) -> @Event.EventTarget 
 ///|
 /// Subscribe to `type_` events on this `AudioContext` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext
-pub fn AudioContext::on(self : AudioContext, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn AudioContext::on(
+  self : AudioContext,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -2529,7 +3742,12 @@ pub fn[S : @JsRuntime.JsValue] AudioContext::cast(value : S) -> AudioContext? {
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_new(latency_hint : @JsRuntime.Any, sample_rate : @JsRuntime.Any, sink_id : @JsRuntime.Any, render_size_hint : @JsRuntime.Any) -> AudioContext =
+extern "js" fn webaudio_audiocontext_new(
+  latency_hint : @JsRuntime.Any,
+  sample_rate : @JsRuntime.Any,
+  sink_id : @JsRuntime.Any,
+  render_size_hint : @JsRuntime.Any,
+) -> AudioContext =
   #| (latency_hint, sample_rate, sink_id, render_size_hint) => {
   #|   let _i;
   #|   if (latency_hint !== undefined) (_i || (_i = {})).latencyHint = latency_hint;
@@ -2543,13 +3761,31 @@ extern "js" fn webaudio_audiocontext_new(latency_hint : @JsRuntime.Any, sample_r
 /// Creates a `AudioContext` (`new AudioContext(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/AudioContext
-pub fn AudioContext::new(latency_hint? : @JsRuntime.Any, sample_rate? : Double, sink_id? : @JsRuntime.Any, render_size_hint? : @JsRuntime.Any) -> AudioContext raise @JsRuntime.JsError {
+pub fn AudioContext::new(
+  latency_hint? : @JsRuntime.Any,
+  sample_rate? : Double,
+  sink_id? : @JsRuntime.Any,
+  render_size_hint? : @JsRuntime.Any,
+) -> AudioContext raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audiocontext_new(@JsRuntime.from_option_undef(latency_hint), @JsRuntime.from_option_undef(sample_rate), @JsRuntime.from_option_undef(sink_id), @JsRuntime.from_option_undef(render_size_hint))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_audiocontext_new(
+          @JsRuntime.from_option_undef(latency_hint),
+          @JsRuntime.from_option_undef(sample_rate),
+          @JsRuntime.from_option_undef(sink_id),
+          @JsRuntime.from_option_undef(render_size_hint),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_get_base_latency(audiocontext_self : AudioContext) -> Double =
+extern "js" fn webaudio_audiocontext_get_base_latency(
+  audiocontext_self : AudioContext,
+) -> Double =
   #| (audiocontext_self) => audiocontext_self.baseLatency
 
 ///|
@@ -2560,7 +3796,9 @@ pub fn AudioContext::base_latency(self : AudioContext) -> Double {
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_get_output_latency(audiocontext_self : AudioContext) -> Double =
+extern "js" fn webaudio_audiocontext_get_output_latency(
+  audiocontext_self : AudioContext,
+) -> Double =
   #| (audiocontext_self) => audiocontext_self.outputLatency
 
 ///|
@@ -2571,7 +3809,9 @@ pub fn AudioContext::output_latency(self : AudioContext) -> Double {
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_get_sink_id(audiocontext_self : AudioContext) -> @JsRuntime.Any =
+extern "js" fn webaudio_audiocontext_get_sink_id(
+  audiocontext_self : AudioContext,
+) -> @JsRuntime.Any =
   #| (audiocontext_self) => audiocontext_self.sinkId
 
 ///|
@@ -2582,109 +3822,177 @@ pub fn AudioContext::sink_id(self : AudioContext) -> @JsRuntime.Any {
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_set_onsinkchange(audiocontext_self : AudioContext, value : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audiocontext_set_onsinkchange(
+  audiocontext_self : AudioContext,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (audiocontext_self, value) => { audiocontext_self.onsinkchange = value; }
 
 ///|
 /// Sets `AudioContext.prototype.onsinkchange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/onsinkchange
-pub fn AudioContext::set_onsinkchange(self : AudioContext, value : (@Event.Event) -> Unit) -> Unit {
+pub fn AudioContext::set_onsinkchange(
+  self : AudioContext,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   webaudio_audiocontext_set_onsinkchange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_set_onerror(audiocontext_self : AudioContext, value : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audiocontext_set_onerror(
+  audiocontext_self : AudioContext,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (audiocontext_self, value) => { audiocontext_self.onerror = value; }
 
 ///|
 /// Sets `AudioContext.prototype.onerror`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/onerror
-pub fn AudioContext::set_onerror(self : AudioContext, value : (@Event.Event) -> Unit) -> Unit {
+pub fn AudioContext::set_onerror(
+  self : AudioContext,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   webaudio_audiocontext_set_onerror(self, @JsRuntime.from_fn1(value))
 }
 
 // skip AudioContext.playbackStats: unknown interface AudioPlaybackStats
+
 ///|
-extern "js" fn webaudio_audiocontext_get_output_timestamp(audiocontext_self : AudioContext) -> @JsRuntime.Any =
+extern "js" fn webaudio_audiocontext_get_output_timestamp(
+  audiocontext_self : AudioContext,
+) -> @JsRuntime.Any =
   #| (audiocontext_self) => audiocontext_self.getOutputTimestamp()
 
 ///|
 /// Calls `AudioContext.prototype.getOutputTimestamp()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/getOutputTimestamp
-pub fn AudioContext::get_output_timestamp(self : AudioContext) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audiocontext_get_output_timestamp(self)) }))
+pub fn AudioContext::get_output_timestamp(
+  self : AudioContext,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_audiocontext_get_output_timestamp(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_resume_(audiocontext_self : AudioContext) -> @JsRuntime.Promise[Unit] =
+extern "js" fn webaudio_audiocontext_resume_(
+  audiocontext_self : AudioContext,
+) -> @JsRuntime.Promise[Unit] =
   #| (audiocontext_self) => audiocontext_self.resume()
 
 ///|
 /// Calls `AudioContext.prototype.resume()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/resume
-pub async fn AudioContext::resume_(self : AudioContext) -> Unit raise @JsRuntime.JsError {
+pub async fn AudioContext::resume_(
+  self : AudioContext,
+) -> Unit raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { webaudio_audiocontext_resume_(self) }).wait()
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_suspend(audiocontext_self : AudioContext) -> @JsRuntime.Promise[Unit] =
+extern "js" fn webaudio_audiocontext_suspend(
+  audiocontext_self : AudioContext,
+) -> @JsRuntime.Promise[Unit] =
   #| (audiocontext_self) => audiocontext_self.suspend()
 
 ///|
 /// Calls `AudioContext.prototype.suspend()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/suspend
-pub async fn AudioContext::suspend(self : AudioContext) -> Unit raise @JsRuntime.JsError {
+pub async fn AudioContext::suspend(
+  self : AudioContext,
+) -> Unit raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { webaudio_audiocontext_suspend(self) }).wait()
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_close(audiocontext_self : AudioContext) -> @JsRuntime.Promise[Unit] =
+extern "js" fn webaudio_audiocontext_close(
+  audiocontext_self : AudioContext,
+) -> @JsRuntime.Promise[Unit] =
   #| (audiocontext_self) => audiocontext_self.close()
 
 ///|
 /// Calls `AudioContext.prototype.close()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/close
-pub async fn AudioContext::close(self : AudioContext) -> Unit raise @JsRuntime.JsError {
+pub async fn AudioContext::close(
+  self : AudioContext,
+) -> Unit raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { webaudio_audiocontext_close(self) }).wait()
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_set_sink_id(audiocontext_self : AudioContext, sink_id : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn webaudio_audiocontext_set_sink_id(
+  audiocontext_self : AudioContext,
+  sink_id : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (audiocontext_self, sink_id) => audiocontext_self.setSinkId(sink_id)
 
 ///|
 /// Calls `AudioContext.prototype.setSinkId()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/setSinkId
-pub async fn AudioContext::set_sink_id(self : AudioContext, sink_id : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { webaudio_audiocontext_set_sink_id(self, sink_id) }).wait()
+pub async fn AudioContext::set_sink_id(
+  self : AudioContext,
+  sink_id : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    webaudio_audiocontext_set_sink_id(self, sink_id)
+  }).wait()
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_create_media_element_source(audiocontext_self : AudioContext, media_element : @Html.HTMLMediaElement) -> MediaElementAudioSourceNode =
+extern "js" fn webaudio_audiocontext_create_media_element_source(
+  audiocontext_self : AudioContext,
+  media_element : @Html.HTMLMediaElement,
+) -> MediaElementAudioSourceNode =
   #| (audiocontext_self, media_element) => audiocontext_self.createMediaElementSource(media_element)
 
 ///|
 /// Calls `AudioContext.prototype.createMediaElementSource()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/createMediaElementSource
-pub fn AudioContext::create_media_element_source(self : AudioContext, media_element : @Html.HTMLMediaElement) -> MediaElementAudioSourceNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audiocontext_create_media_element_source(self, media_element)) }))
+pub fn AudioContext::create_media_element_source(
+  self : AudioContext,
+  media_element : @Html.HTMLMediaElement,
+) -> MediaElementAudioSourceNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_audiocontext_create_media_element_source(self, media_element),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_create_media_stream_source(audiocontext_self : AudioContext, media_stream : @Media.MediaStream) -> MediaStreamAudioSourceNode =
+extern "js" fn webaudio_audiocontext_create_media_stream_source(
+  audiocontext_self : AudioContext,
+  media_stream : @Media.MediaStream,
+) -> MediaStreamAudioSourceNode =
   #| (audiocontext_self, media_stream) => audiocontext_self.createMediaStreamSource(media_stream)
 
 ///|
 /// Calls `AudioContext.prototype.createMediaStreamSource()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/createMediaStreamSource
-pub fn AudioContext::create_media_stream_source(self : AudioContext, media_stream : @Media.MediaStream) -> MediaStreamAudioSourceNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audiocontext_create_media_stream_source(self, media_stream)) }))
+pub fn AudioContext::create_media_stream_source(
+  self : AudioContext,
+  media_stream : @Media.MediaStream,
+) -> MediaStreamAudioSourceNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_audiocontext_create_media_stream_source(self, media_stream),
+      )
+    }),
+  )
 }
 
 // skip AudioContext.createMediaStreamTrackSource: unknown interface MediaStreamTrackAudioSourceNode
 // skip AudioContext.createMediaStreamDestination: unknown interface MediaStreamAudioDestinationNode
+
 ///|
-extern "js" fn webaudio_audiocontext_get_destination(audiocontext_self : AudioContext) -> AudioDestinationNode =
+extern "js" fn webaudio_audiocontext_get_destination(
+  audiocontext_self : AudioContext,
+) -> AudioDestinationNode =
   #| (audiocontext_self) => audiocontext_self.destination
 
 ///|
@@ -2695,7 +4003,9 @@ pub fn AudioContext::destination(self : AudioContext) -> AudioDestinationNode {
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_get_sample_rate(audiocontext_self : AudioContext) -> Double =
+extern "js" fn webaudio_audiocontext_get_sample_rate(
+  audiocontext_self : AudioContext,
+) -> Double =
   #| (audiocontext_self) => audiocontext_self.sampleRate
 
 ///|
@@ -2706,7 +4016,9 @@ pub fn AudioContext::sample_rate(self : AudioContext) -> Double {
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_get_current_time(audiocontext_self : AudioContext) -> Double =
+extern "js" fn webaudio_audiocontext_get_current_time(
+  audiocontext_self : AudioContext,
+) -> Double =
   #| (audiocontext_self) => audiocontext_self.currentTime
 
 ///|
@@ -2717,7 +4029,9 @@ pub fn AudioContext::current_time(self : AudioContext) -> Double {
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_get_listener(audiocontext_self : AudioContext) -> AudioListener =
+extern "js" fn webaudio_audiocontext_get_listener(
+  audiocontext_self : AudioContext,
+) -> AudioListener =
   #| (audiocontext_self) => audiocontext_self.listener
 
 ///|
@@ -2728,139 +4042,246 @@ pub fn AudioContext::listener(self : AudioContext) -> AudioListener {
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_get_state(audiocontext_self : AudioContext) -> String =
+extern "js" fn webaudio_audiocontext_get_state(
+  audiocontext_self : AudioContext,
+) -> String =
   #| (audiocontext_self) => audiocontext_self.state
 
 ///|
 /// Reads `AudioContext.prototype.state`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/state
 pub fn AudioContext::state(self : AudioContext) -> AudioContextState {
-  (match AudioContextState::from_string(webaudio_audiocontext_get_state(self)) { Some(v) => v; None => abort("unexpected AudioContextState") })
+  match AudioContextState::from_string(webaudio_audiocontext_get_state(self)) {
+    Some(v) => v
+    None => abort("unexpected AudioContextState")
+  }
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_get_render_quantum_size(audiocontext_self : AudioContext) -> @JsRuntime.Any =
+extern "js" fn webaudio_audiocontext_get_render_quantum_size(
+  audiocontext_self : AudioContext,
+) -> @JsRuntime.Any =
   #| (audiocontext_self) => ((audiocontext_self.renderQuantumSize) | 0)
 
 ///|
 /// Reads `AudioContext.prototype.renderQuantumSize`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/renderQuantumSize
-pub fn AudioContext::render_quantum_size(self : AudioContext) -> Int {
+pub fn AudioContext::render_quantum_size(self : AudioContext) -> Int32 {
   @JsRuntime.to_int32(webaudio_audiocontext_get_render_quantum_size(self))
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_set_onstatechange(audiocontext_self : AudioContext, value : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audiocontext_set_onstatechange(
+  audiocontext_self : AudioContext,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (audiocontext_self, value) => { audiocontext_self.onstatechange = value; }
 
 ///|
 /// Sets `AudioContext.prototype.onstatechange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/onstatechange
-pub fn AudioContext::set_onstatechange(self : AudioContext, value : (@Event.Event) -> Unit) -> Unit {
+pub fn AudioContext::set_onstatechange(
+  self : AudioContext,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   webaudio_audiocontext_set_onstatechange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_create_analyser(audiocontext_self : AudioContext) -> AnalyserNode =
+extern "js" fn webaudio_audiocontext_create_analyser(
+  audiocontext_self : AudioContext,
+) -> AnalyserNode =
   #| (audiocontext_self) => audiocontext_self.createAnalyser()
 
 ///|
 /// Calls `AudioContext.prototype.createAnalyser()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/createAnalyser
-pub fn AudioContext::create_analyser(self : AudioContext) -> AnalyserNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audiocontext_create_analyser(self)) }))
+pub fn AudioContext::create_analyser(
+  self : AudioContext,
+) -> AnalyserNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_audiocontext_create_analyser(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_create_biquad_filter(audiocontext_self : AudioContext) -> BiquadFilterNode =
+extern "js" fn webaudio_audiocontext_create_biquad_filter(
+  audiocontext_self : AudioContext,
+) -> BiquadFilterNode =
   #| (audiocontext_self) => audiocontext_self.createBiquadFilter()
 
 ///|
 /// Calls `AudioContext.prototype.createBiquadFilter()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/createBiquadFilter
-pub fn AudioContext::create_biquad_filter(self : AudioContext) -> BiquadFilterNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audiocontext_create_biquad_filter(self)) }))
+pub fn AudioContext::create_biquad_filter(
+  self : AudioContext,
+) -> BiquadFilterNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_audiocontext_create_biquad_filter(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_create_buffer(audiocontext_self : AudioContext, number_of_channels : Int, length : Int, sample_rate : Double) -> AudioBuffer =
+extern "js" fn webaudio_audiocontext_create_buffer(
+  audiocontext_self : AudioContext,
+  number_of_channels : Int32,
+  length : Int32,
+  sample_rate : Double,
+) -> AudioBuffer =
   #| (audiocontext_self, number_of_channels, length, sample_rate) => audiocontext_self.createBuffer(number_of_channels, length, sample_rate)
 
 ///|
 /// Calls `AudioContext.prototype.createBuffer()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/createBuffer
-pub fn AudioContext::create_buffer(self : AudioContext, number_of_channels : Int, length : Int, sample_rate : Double) -> AudioBuffer raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audiocontext_create_buffer(self, number_of_channels, length, sample_rate)) }))
+pub fn AudioContext::create_buffer(
+  self : AudioContext,
+  number_of_channels : Int32,
+  length : Int32,
+  sample_rate : Double,
+) -> AudioBuffer raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_audiocontext_create_buffer(
+          self, number_of_channels, length, sample_rate,
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_create_buffer_source(audiocontext_self : AudioContext) -> AudioBufferSourceNode =
+extern "js" fn webaudio_audiocontext_create_buffer_source(
+  audiocontext_self : AudioContext,
+) -> AudioBufferSourceNode =
   #| (audiocontext_self) => audiocontext_self.createBufferSource()
 
 ///|
 /// Calls `AudioContext.prototype.createBufferSource()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/createBufferSource
-pub fn AudioContext::create_buffer_source(self : AudioContext) -> AudioBufferSourceNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audiocontext_create_buffer_source(self)) }))
+pub fn AudioContext::create_buffer_source(
+  self : AudioContext,
+) -> AudioBufferSourceNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_audiocontext_create_buffer_source(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_create_convolver(audiocontext_self : AudioContext) -> ConvolverNode =
+extern "js" fn webaudio_audiocontext_create_convolver(
+  audiocontext_self : AudioContext,
+) -> ConvolverNode =
   #| (audiocontext_self) => audiocontext_self.createConvolver()
 
 ///|
 /// Calls `AudioContext.prototype.createConvolver()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/createConvolver
-pub fn AudioContext::create_convolver(self : AudioContext) -> ConvolverNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audiocontext_create_convolver(self)) }))
+pub fn AudioContext::create_convolver(
+  self : AudioContext,
+) -> ConvolverNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_audiocontext_create_convolver(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_create_delay(audiocontext_self : AudioContext, max_delay_time : @JsRuntime.Any) -> DelayNode =
+extern "js" fn webaudio_audiocontext_create_delay(
+  audiocontext_self : AudioContext,
+  max_delay_time : @JsRuntime.Any,
+) -> DelayNode =
   #| (audiocontext_self, max_delay_time) => audiocontext_self.createDelay(max_delay_time)
 
 ///|
 /// Calls `AudioContext.prototype.createDelay()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/createDelay
-pub fn AudioContext::create_delay(self : AudioContext, max_delay_time? : Double) -> DelayNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audiocontext_create_delay(self, @JsRuntime.from_option_undef(max_delay_time))) }))
+pub fn AudioContext::create_delay(
+  self : AudioContext,
+  max_delay_time? : Double,
+) -> DelayNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_audiocontext_create_delay(
+          self,
+          @JsRuntime.from_option_undef(max_delay_time),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_create_dynamics_compressor(audiocontext_self : AudioContext) -> DynamicsCompressorNode =
+extern "js" fn webaudio_audiocontext_create_dynamics_compressor(
+  audiocontext_self : AudioContext,
+) -> DynamicsCompressorNode =
   #| (audiocontext_self) => audiocontext_self.createDynamicsCompressor()
 
 ///|
 /// Calls `AudioContext.prototype.createDynamicsCompressor()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/createDynamicsCompressor
-pub fn AudioContext::create_dynamics_compressor(self : AudioContext) -> DynamicsCompressorNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audiocontext_create_dynamics_compressor(self)) }))
+pub fn AudioContext::create_dynamics_compressor(
+  self : AudioContext,
+) -> DynamicsCompressorNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_audiocontext_create_dynamics_compressor(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_create_gain(audiocontext_self : AudioContext) -> GainNode =
+extern "js" fn webaudio_audiocontext_create_gain(
+  audiocontext_self : AudioContext,
+) -> GainNode =
   #| (audiocontext_self) => audiocontext_self.createGain()
 
 ///|
 /// Calls `AudioContext.prototype.createGain()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/createGain
-pub fn AudioContext::create_gain(self : AudioContext) -> GainNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audiocontext_create_gain(self)) }))
+pub fn AudioContext::create_gain(
+  self : AudioContext,
+) -> GainNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_audiocontext_create_gain(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_create_oscillator(audiocontext_self : AudioContext) -> OscillatorNode =
+extern "js" fn webaudio_audiocontext_create_oscillator(
+  audiocontext_self : AudioContext,
+) -> OscillatorNode =
   #| (audiocontext_self) => audiocontext_self.createOscillator()
 
 ///|
 /// Calls `AudioContext.prototype.createOscillator()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/createOscillator
-pub fn AudioContext::create_oscillator(self : AudioContext) -> OscillatorNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audiocontext_create_oscillator(self)) }))
+pub fn AudioContext::create_oscillator(
+  self : AudioContext,
+) -> OscillatorNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_audiocontext_create_oscillator(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_create_periodic_wave(audiocontext_self : AudioContext, real : FixedArray[Double], imag : FixedArray[Double], disable_normalization : @JsRuntime.Any) -> PeriodicWave =
+extern "js" fn webaudio_audiocontext_create_periodic_wave(
+  audiocontext_self : AudioContext,
+  real : FixedArray[Double],
+  imag : FixedArray[Double],
+  disable_normalization : @JsRuntime.Any,
+) -> PeriodicWave =
   #| (audiocontext_self, real, imag, disable_normalization) => {
   #|   let _i;
   #|   if (disable_normalization !== undefined) (_i || (_i = {})).disableNormalization = disable_normalization;
@@ -2870,34 +4291,83 @@ extern "js" fn webaudio_audiocontext_create_periodic_wave(audiocontext_self : Au
 ///|
 /// Calls `AudioContext.prototype.createPeriodicWave()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/createPeriodicWave
-pub fn AudioContext::create_periodic_wave(self : AudioContext, real : ArrayView[Double], imag : ArrayView[Double], disable_normalization? : Bool) -> PeriodicWave raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audiocontext_create_periodic_wave(self, FixedArray::from_array(real), FixedArray::from_array(imag), @JsRuntime.from_option_undef(disable_normalization))) }))
+pub fn AudioContext::create_periodic_wave(
+  self : AudioContext,
+  real : ArrayView[Double],
+  imag : ArrayView[Double],
+  disable_normalization? : Bool,
+) -> PeriodicWave raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_audiocontext_create_periodic_wave(
+          self,
+          FixedArray::from_array(real),
+          FixedArray::from_array(imag),
+          @JsRuntime.from_option_undef(disable_normalization),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_create_stereo_panner(audiocontext_self : AudioContext) -> StereoPannerNode =
+extern "js" fn webaudio_audiocontext_create_stereo_panner(
+  audiocontext_self : AudioContext,
+) -> StereoPannerNode =
   #| (audiocontext_self) => audiocontext_self.createStereoPanner()
 
 ///|
 /// Calls `AudioContext.prototype.createStereoPanner()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/createStereoPanner
-pub fn AudioContext::create_stereo_panner(self : AudioContext) -> StereoPannerNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audiocontext_create_stereo_panner(self)) }))
+pub fn AudioContext::create_stereo_panner(
+  self : AudioContext,
+) -> StereoPannerNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_audiocontext_create_stereo_panner(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_decode_audio_data(audiocontext_self : AudioContext, audio_data : Bytes, success_callback : @JsRuntime.Any, error_callback : @JsRuntime.Any) -> @JsRuntime.Promise[AudioBuffer] =
+extern "js" fn webaudio_audiocontext_decode_audio_data(
+  audiocontext_self : AudioContext,
+  audio_data : Bytes,
+  success_callback : @JsRuntime.Any,
+  error_callback : @JsRuntime.Any,
+) -> @JsRuntime.Promise[AudioBuffer] =
   #| (audiocontext_self, audio_data, success_callback, error_callback) => audiocontext_self.decodeAudioData(audio_data, success_callback, error_callback)
 
 ///|
 /// Calls `AudioContext.prototype.decodeAudioData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/decodeAudioData
-pub async fn AudioContext::decode_audio_data(self : AudioContext, audio_data : Bytes, success_callback? : @JsRuntime.Any, error_callback? : @JsRuntime.Any) -> AudioBuffer raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { webaudio_audiocontext_decode_audio_data(self, audio_data, @JsRuntime.from_option_undef(success_callback), @JsRuntime.from_option_undef(error_callback)) }).wait()
+pub async fn AudioContext::decode_audio_data(
+  self : AudioContext,
+  audio_data : Bytes,
+  success_callback? : @JsRuntime.Any,
+  error_callback? : @JsRuntime.Any,
+) -> AudioBuffer raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    webaudio_audiocontext_decode_audio_data(
+      self,
+      audio_data,
+      @JsRuntime.from_option_undef(success_callback),
+      @JsRuntime.from_option_undef(error_callback),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_add_event_listener(audiocontext_self : AudioContext, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audiocontext_add_event_listener(
+  audiocontext_self : AudioContext,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (audiocontext_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2910,15 +4380,38 @@ extern "js" fn webaudio_audiocontext_add_event_listener(audiocontext_self : Audi
 ///|
 /// Calls `AudioContext.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/addEventListener
-pub fn AudioContext::add_event_listener(self : AudioContext, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiocontext_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn AudioContext::add_event_listener(
+  self : AudioContext,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiocontext_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_remove_event_listener(audiocontext_self : AudioContext, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audiocontext_remove_event_listener(
+  audiocontext_self : AudioContext,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (audiocontext_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2928,22 +4421,44 @@ extern "js" fn webaudio_audiocontext_remove_event_listener(audiocontext_self : A
 ///|
 /// Calls `AudioContext.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/removeEventListener
-pub fn AudioContext::remove_event_listener(self : AudioContext, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiocontext_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn AudioContext::remove_event_listener(
+  self : AudioContext,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiocontext_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_dispatch_event(audiocontext_self : AudioContext, event : @Event.Event) -> Bool =
+extern "js" fn webaudio_audiocontext_dispatch_event(
+  audiocontext_self : AudioContext,
+  event : @Event.Event,
+) -> Bool =
   #| (audiocontext_self, event) => audiocontext_self.dispatchEvent(event)
 
 ///|
 /// Calls `AudioContext.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/dispatchEvent
-pub fn AudioContext::dispatch_event(self : AudioContext, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audiocontext_dispatch_event(self, event)) }))
+pub fn AudioContext::dispatch_event(
+  self : AudioContext,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_audiocontext_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -2960,7 +4475,7 @@ pub fn PeriodicWave::as_any(self : PeriodicWave) -> @JsRuntime.Any = "%identity"
 ///|
 /// `PeriodicWave` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PeriodicWave
-pub impl @JsRuntime.JsValue for PeriodicWave with as_any(self : PeriodicWave) {
+pub impl @JsRuntime.JsValue for PeriodicWave with fn as_any(self : PeriodicWave) {
   self.as_any()
 }
 
@@ -2981,7 +4496,12 @@ pub fn[S : @JsRuntime.JsValue] PeriodicWave::cast(value : S) -> PeriodicWave? {
 }
 
 ///|
-extern "js" fn webaudio_periodicwave_new(context : BaseAudioContext, disable_normalization : @JsRuntime.Any, real : @JsRuntime.Any, imag : @JsRuntime.Any) -> PeriodicWave =
+extern "js" fn webaudio_periodicwave_new(
+  context : BaseAudioContext,
+  disable_normalization : @JsRuntime.Any,
+  real : @JsRuntime.Any,
+  imag : @JsRuntime.Any,
+) -> PeriodicWave =
   #| (context, disable_normalization, real, imag) => {
   #|   let _i;
   #|   if (disable_normalization !== undefined) (_i || (_i = {})).disableNormalization = disable_normalization;
@@ -2994,9 +4514,35 @@ extern "js" fn webaudio_periodicwave_new(context : BaseAudioContext, disable_nor
 /// Creates a `PeriodicWave` (`new PeriodicWave(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PeriodicWave/PeriodicWave
-pub fn PeriodicWave::new(context : BaseAudioContext, disable_normalization? : Bool, real? : ArrayView[Double], imag? : ArrayView[Double]) -> PeriodicWave raise @JsRuntime.JsError {
+pub fn PeriodicWave::new(
+  context : BaseAudioContext,
+  disable_normalization? : Bool,
+  real? : ArrayView[Double],
+  imag? : ArrayView[Double],
+) -> PeriodicWave raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_periodicwave_new(context, @JsRuntime.from_option_undef(disable_normalization), @JsRuntime.from_option_undef((match real { None => None; Some(a) => Some(FixedArray::from_array(a)) })), @JsRuntime.from_option_undef((match imag { None => None; Some(a) => Some(FixedArray::from_array(a)) })))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_periodicwave_new(
+          context,
+          @JsRuntime.from_option_undef(disable_normalization),
+          @JsRuntime.from_option_undef(
+            match real {
+              None => None
+              Some(a) => Some(FixedArray::from_array(a))
+            },
+          ),
+          @JsRuntime.from_option_undef(
+            match imag {
+              None => None
+              Some(a) => Some(FixedArray::from_array(a))
+            },
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -3013,7 +4559,9 @@ pub fn AudioListener::as_any(self : AudioListener) -> @JsRuntime.Any = "%identit
 ///|
 /// `AudioListener` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioListener
-pub impl @JsRuntime.JsValue for AudioListener with as_any(self : AudioListener) {
+pub impl @JsRuntime.JsValue for AudioListener with fn as_any(
+  self : AudioListener,
+) {
   self.as_any()
 }
 
@@ -3034,7 +4582,9 @@ pub fn[S : @JsRuntime.JsValue] AudioListener::cast(value : S) -> AudioListener? 
 }
 
 ///|
-extern "js" fn webaudio_audiolistener_get_position_x(audiolistener_self : AudioListener) -> AudioParam =
+extern "js" fn webaudio_audiolistener_get_position_x(
+  audiolistener_self : AudioListener,
+) -> AudioParam =
   #| (audiolistener_self) => audiolistener_self.positionX
 
 ///|
@@ -3045,7 +4595,9 @@ pub fn AudioListener::position_x(self : AudioListener) -> AudioParam {
 }
 
 ///|
-extern "js" fn webaudio_audiolistener_get_position_y(audiolistener_self : AudioListener) -> AudioParam =
+extern "js" fn webaudio_audiolistener_get_position_y(
+  audiolistener_self : AudioListener,
+) -> AudioParam =
   #| (audiolistener_self) => audiolistener_self.positionY
 
 ///|
@@ -3056,7 +4608,9 @@ pub fn AudioListener::position_y(self : AudioListener) -> AudioParam {
 }
 
 ///|
-extern "js" fn webaudio_audiolistener_get_position_z(audiolistener_self : AudioListener) -> AudioParam =
+extern "js" fn webaudio_audiolistener_get_position_z(
+  audiolistener_self : AudioListener,
+) -> AudioParam =
   #| (audiolistener_self) => audiolistener_self.positionZ
 
 ///|
@@ -3067,7 +4621,9 @@ pub fn AudioListener::position_z(self : AudioListener) -> AudioParam {
 }
 
 ///|
-extern "js" fn webaudio_audiolistener_get_forward_x(audiolistener_self : AudioListener) -> AudioParam =
+extern "js" fn webaudio_audiolistener_get_forward_x(
+  audiolistener_self : AudioListener,
+) -> AudioParam =
   #| (audiolistener_self) => audiolistener_self.forwardX
 
 ///|
@@ -3078,7 +4634,9 @@ pub fn AudioListener::forward_x(self : AudioListener) -> AudioParam {
 }
 
 ///|
-extern "js" fn webaudio_audiolistener_get_forward_y(audiolistener_self : AudioListener) -> AudioParam =
+extern "js" fn webaudio_audiolistener_get_forward_y(
+  audiolistener_self : AudioListener,
+) -> AudioParam =
   #| (audiolistener_self) => audiolistener_self.forwardY
 
 ///|
@@ -3089,7 +4647,9 @@ pub fn AudioListener::forward_y(self : AudioListener) -> AudioParam {
 }
 
 ///|
-extern "js" fn webaudio_audiolistener_get_forward_z(audiolistener_self : AudioListener) -> AudioParam =
+extern "js" fn webaudio_audiolistener_get_forward_z(
+  audiolistener_self : AudioListener,
+) -> AudioParam =
   #| (audiolistener_self) => audiolistener_self.forwardZ
 
 ///|
@@ -3100,7 +4660,9 @@ pub fn AudioListener::forward_z(self : AudioListener) -> AudioParam {
 }
 
 ///|
-extern "js" fn webaudio_audiolistener_get_up_x(audiolistener_self : AudioListener) -> AudioParam =
+extern "js" fn webaudio_audiolistener_get_up_x(
+  audiolistener_self : AudioListener,
+) -> AudioParam =
   #| (audiolistener_self) => audiolistener_self.upX
 
 ///|
@@ -3111,7 +4673,9 @@ pub fn AudioListener::up_x(self : AudioListener) -> AudioParam {
 }
 
 ///|
-extern "js" fn webaudio_audiolistener_get_up_y(audiolistener_self : AudioListener) -> AudioParam =
+extern "js" fn webaudio_audiolistener_get_up_y(
+  audiolistener_self : AudioListener,
+) -> AudioParam =
   #| (audiolistener_self) => audiolistener_self.upY
 
 ///|
@@ -3122,7 +4686,9 @@ pub fn AudioListener::up_y(self : AudioListener) -> AudioParam {
 }
 
 ///|
-extern "js" fn webaudio_audiolistener_get_up_z(audiolistener_self : AudioListener) -> AudioParam =
+extern "js" fn webaudio_audiolistener_get_up_z(
+  audiolistener_self : AudioListener,
+) -> AudioParam =
   #| (audiolistener_self) => audiolistener_self.upZ
 
 ///|
@@ -3133,31 +4699,61 @@ pub fn AudioListener::up_z(self : AudioListener) -> AudioParam {
 }
 
 ///|
-extern "js" fn webaudio_audiolistener_set_position(audiolistener_self : AudioListener, x : Double, y : Double, z : Double) -> Unit =
+extern "js" fn webaudio_audiolistener_set_position(
+  audiolistener_self : AudioListener,
+  x : Double,
+  y : Double,
+  z : Double,
+) -> Unit =
   #| (audiolistener_self, x, y, z) => audiolistener_self.setPosition(x, y, z)
 
 ///|
 /// Calls `AudioListener.prototype.setPosition()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioListener/setPosition
-pub fn AudioListener::set_position(self : AudioListener, x : Double, y : Double, z : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiolistener_set_position(self, x, y, z)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioListener::set_position(
+  self : AudioListener,
+  x : Double,
+  y : Double,
+  z : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiolistener_set_position(self, x, y, z)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiolistener_set_orientation(audiolistener_self : AudioListener, x : Double, y : Double, z : Double, x_up : Double, y_up : Double, z_up : Double) -> Unit =
+extern "js" fn webaudio_audiolistener_set_orientation(
+  audiolistener_self : AudioListener,
+  x : Double,
+  y : Double,
+  z : Double,
+  x_up : Double,
+  y_up : Double,
+  z_up : Double,
+) -> Unit =
   #| (audiolistener_self, x, y, z, x_up, y_up, z_up) => audiolistener_self.setOrientation(x, y, z, x_up, y_up, z_up)
 
 ///|
 /// Calls `AudioListener.prototype.setOrientation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioListener/setOrientation
-pub fn AudioListener::set_orientation(self : AudioListener, x : Double, y : Double, z : Double, x_up : Double, y_up : Double, z_up : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiolistener_set_orientation(self, x, y, z, x_up, y_up, z_up)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioListener::set_orientation(
+  self : AudioListener,
+  x : Double,
+  y : Double,
+  z : Double,
+  x_up : Double,
+  y_up : Double,
+  z_up : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiolistener_set_orientation(self, x, y, z, x_up, y_up, z_up)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -3174,7 +4770,9 @@ pub fn ConvolverNode::as_any(self : ConvolverNode) -> @JsRuntime.Any = "%identit
 ///|
 /// `ConvolverNode` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode
-pub impl @JsRuntime.JsValue for ConvolverNode with as_any(self : ConvolverNode) {
+pub impl @JsRuntime.JsValue for ConvolverNode with fn as_any(
+  self : ConvolverNode,
+) {
   self.as_any()
 }
 
@@ -3186,20 +4784,33 @@ pub fn ConvolverNode::as_audio_node(self : ConvolverNode) -> AudioNode = "%ident
 ///|
 /// `ConvolverNode` inherits from `AudioNode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode
-pub impl IsAudioNode for ConvolverNode with as_audio_node(self : ConvolverNode) {
+pub impl IsAudioNode for ConvolverNode with fn as_audio_node(
+  self : ConvolverNode,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
 ///|
 /// Upcast to `EventTarget` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode
-pub fn ConvolverNode::as_event_target(self : ConvolverNode) -> @Event.EventTarget = "%identity"
+pub fn ConvolverNode::as_event_target(
+  self : ConvolverNode,
+) -> @Event.EventTarget = "%identity"
 
 ///|
 /// Subscribe to `type_` events on this `ConvolverNode` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode
-pub fn ConvolverNode::on(self : ConvolverNode, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn ConvolverNode::on(
+  self : ConvolverNode,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -3225,7 +4836,14 @@ pub fn[S : @JsRuntime.JsValue] ConvolverNode::cast(value : S) -> ConvolverNode? 
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_new(context : BaseAudioContext, channel_count : @JsRuntime.Any, channel_count_mode : @JsRuntime.Any, channel_interpretation : @JsRuntime.Any, buffer : @JsRuntime.Any, disable_normalization : @JsRuntime.Any) -> ConvolverNode =
+extern "js" fn webaudio_convolvernode_new(
+  context : BaseAudioContext,
+  channel_count : @JsRuntime.Any,
+  channel_count_mode : @JsRuntime.Any,
+  channel_interpretation : @JsRuntime.Any,
+  buffer : @JsRuntime.Any,
+  disable_normalization : @JsRuntime.Any,
+) -> ConvolverNode =
   #| (context, channel_count, channel_count_mode, channel_interpretation, buffer, disable_normalization) => {
   #|   let _i;
   #|   if (channel_count !== undefined) (_i || (_i = {})).channelCount = channel_count;
@@ -3240,13 +4858,39 @@ extern "js" fn webaudio_convolvernode_new(context : BaseAudioContext, channel_co
 /// Creates a `ConvolverNode` (`new ConvolverNode(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode/ConvolverNode
-pub fn ConvolverNode::new(context : BaseAudioContext, channel_count? : Int, channel_count_mode? : ChannelCountMode, channel_interpretation? : ChannelInterpretation, buffer? : AudioBuffer, disable_normalization? : Bool) -> ConvolverNode raise @JsRuntime.JsError {
+pub fn ConvolverNode::new(
+  context : BaseAudioContext,
+  channel_count? : Int32,
+  channel_count_mode? : ChannelCountMode,
+  channel_interpretation? : ChannelInterpretation,
+  buffer? : AudioBuffer,
+  disable_normalization? : Bool,
+) -> ConvolverNode raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_convolvernode_new(context, @JsRuntime.from_option_undef(channel_count), @JsRuntime.from_option_undef(channel_count_mode.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(channel_interpretation.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(buffer), @JsRuntime.from_option_undef(disable_normalization))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_convolvernode_new(
+          context,
+          @JsRuntime.from_option_undef(channel_count),
+          @JsRuntime.from_option_undef(
+            channel_count_mode.map(fn(v) { v.to_string() }),
+          ),
+          @JsRuntime.from_option_undef(
+            channel_interpretation.map(fn(v) { v.to_string() }),
+          ),
+          @JsRuntime.from_option_undef(buffer),
+          @JsRuntime.from_option_undef(disable_normalization),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_get_buffer(convolvernode_self : ConvolverNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_convolvernode_get_buffer(
+  convolvernode_self : ConvolverNode,
+) -> @JsRuntime.Any =
   #| (convolvernode_self) => convolvernode_self.buffer
 
 ///|
@@ -3257,18 +4901,26 @@ pub fn ConvolverNode::buffer(self : ConvolverNode) -> AudioBuffer? {
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_set_buffer(convolvernode_self : ConvolverNode, value : AudioBuffer) -> Unit =
+extern "js" fn webaudio_convolvernode_set_buffer(
+  convolvernode_self : ConvolverNode,
+  value : AudioBuffer,
+) -> Unit =
   #| (convolvernode_self, value) => { convolvernode_self.buffer = value; }
 
 ///|
 /// Sets `ConvolverNode.prototype.buffer`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode/buffer
-pub fn ConvolverNode::set_buffer(self : ConvolverNode, value : AudioBuffer) -> Unit {
+pub fn ConvolverNode::set_buffer(
+  self : ConvolverNode,
+  value : AudioBuffer,
+) -> Unit {
   webaudio_convolvernode_set_buffer(self, value)
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_get_normalize(convolvernode_self : ConvolverNode) -> Bool =
+extern "js" fn webaudio_convolvernode_get_normalize(
+  convolvernode_self : ConvolverNode,
+) -> Bool =
   #| (convolvernode_self) => convolvernode_self.normalize
 
 ///|
@@ -3279,7 +4931,10 @@ pub fn ConvolverNode::normalize(self : ConvolverNode) -> Bool {
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_set_normalize(convolvernode_self : ConvolverNode, value : Bool) -> Unit =
+extern "js" fn webaudio_convolvernode_set_normalize(
+  convolvernode_self : ConvolverNode,
+  value : Bool,
+) -> Unit =
   #| (convolvernode_self, value) => { convolvernode_self.normalize = value; }
 
 ///|
@@ -3290,130 +4945,235 @@ pub fn ConvolverNode::set_normalize(self : ConvolverNode, value : Bool) -> Unit 
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_connect(convolvernode_self : ConvolverNode, destination_node : AudioNode, output : @JsRuntime.Any, input : @JsRuntime.Any) -> AudioNode =
+extern "js" fn webaudio_convolvernode_connect(
+  convolvernode_self : ConvolverNode,
+  destination_node : AudioNode,
+  output : @JsRuntime.Any,
+  input : @JsRuntime.Any,
+) -> AudioNode =
   #| (convolvernode_self, destination_node, output, input) => convolvernode_self.connect(destination_node, output, input)
 
 ///|
 /// Calls `ConvolverNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode/connect
-pub fn ConvolverNode::connect(self : ConvolverNode, destination_node : AudioNode, output? : Int, input? : Int) -> AudioNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_convolvernode_connect(self, destination_node, @JsRuntime.from_option_undef(output), @JsRuntime.from_option_undef(input))) }))
+pub fn ConvolverNode::connect(
+  self : ConvolverNode,
+  destination_node : AudioNode,
+  output? : Int32,
+  input? : Int32,
+) -> AudioNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_convolvernode_connect(
+          self,
+          destination_node,
+          @JsRuntime.from_option_undef(output),
+          @JsRuntime.from_option_undef(input),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_connect_audio_param(convolvernode_self : ConvolverNode, destination_param : AudioParam, output : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_convolvernode_connect_audio_param(
+  convolvernode_self : ConvolverNode,
+  destination_param : AudioParam,
+  output : @JsRuntime.Any,
+) -> Unit =
   #| (convolvernode_self, destination_param, output) => convolvernode_self.connect(destination_param, output)
 
 ///|
 /// Calls `ConvolverNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode/connect
-pub fn ConvolverNode::connect_audio_param(self : ConvolverNode, destination_param : AudioParam, output? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_convolvernode_connect_audio_param(self, destination_param, @JsRuntime.from_option_undef(output))
-    @JsRuntime.undefined()
-  }))
+pub fn ConvolverNode::connect_audio_param(
+  self : ConvolverNode,
+  destination_param : AudioParam,
+  output? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_convolvernode_connect_audio_param(
+        self,
+        destination_param,
+        @JsRuntime.from_option_undef(output),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_disconnect(convolvernode_self : ConvolverNode) -> Unit =
+extern "js" fn webaudio_convolvernode_disconnect(
+  convolvernode_self : ConvolverNode,
+) -> Unit =
   #| (convolvernode_self) => convolvernode_self.disconnect()
 
 ///|
 /// Calls `ConvolverNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode/disconnect
-pub fn ConvolverNode::disconnect(self : ConvolverNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_convolvernode_disconnect(self)
-    @JsRuntime.undefined()
-  }))
+pub fn ConvolverNode::disconnect(
+  self : ConvolverNode,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_convolvernode_disconnect(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_disconnect_int(convolvernode_self : ConvolverNode, output : Int) -> Unit =
+extern "js" fn webaudio_convolvernode_disconnect_int(
+  convolvernode_self : ConvolverNode,
+  output : Int32,
+) -> Unit =
   #| (convolvernode_self, output) => convolvernode_self.disconnect(output)
 
 ///|
 /// Calls `ConvolverNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode/disconnect
-pub fn ConvolverNode::disconnect_int(self : ConvolverNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_convolvernode_disconnect_int(self, output)
-    @JsRuntime.undefined()
-  }))
+pub fn ConvolverNode::disconnect_int(
+  self : ConvolverNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_convolvernode_disconnect_int(self, output)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_disconnect_audio_node(convolvernode_self : ConvolverNode, destination_node : AudioNode) -> Unit =
+extern "js" fn webaudio_convolvernode_disconnect_audio_node(
+  convolvernode_self : ConvolverNode,
+  destination_node : AudioNode,
+) -> Unit =
   #| (convolvernode_self, destination_node) => convolvernode_self.disconnect(destination_node)
 
 ///|
 /// Calls `ConvolverNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode/disconnect
-pub fn ConvolverNode::disconnect_audio_node(self : ConvolverNode, destination_node : AudioNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_convolvernode_disconnect_audio_node(self, destination_node)
-    @JsRuntime.undefined()
-  }))
+pub fn ConvolverNode::disconnect_audio_node(
+  self : ConvolverNode,
+  destination_node : AudioNode,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_convolvernode_disconnect_audio_node(self, destination_node)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_disconnect_audio_node_destination_node(convolvernode_self : ConvolverNode, destination_node : AudioNode, output : Int) -> Unit =
+extern "js" fn webaudio_convolvernode_disconnect_audio_node_destination_node(
+  convolvernode_self : ConvolverNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit =
   #| (convolvernode_self, destination_node, output) => convolvernode_self.disconnect(destination_node, output)
 
 ///|
 /// Calls `ConvolverNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode/disconnect
-pub fn ConvolverNode::disconnect_audio_node_destination_node(self : ConvolverNode, destination_node : AudioNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_convolvernode_disconnect_audio_node_destination_node(self, destination_node, output)
-    @JsRuntime.undefined()
-  }))
+pub fn ConvolverNode::disconnect_audio_node_destination_node(
+  self : ConvolverNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_convolvernode_disconnect_audio_node_destination_node(
+        self, destination_node, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_disconnect_audio_node_destination_node_output(convolvernode_self : ConvolverNode, destination_node : AudioNode, output : Int, input : Int) -> Unit =
+extern "js" fn webaudio_convolvernode_disconnect_audio_node_destination_node_output(
+  convolvernode_self : ConvolverNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit =
   #| (convolvernode_self, destination_node, output, input) => convolvernode_self.disconnect(destination_node, output, input)
 
 ///|
 /// Calls `ConvolverNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode/disconnect
-pub fn ConvolverNode::disconnect_audio_node_destination_node_output(self : ConvolverNode, destination_node : AudioNode, output : Int, input : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_convolvernode_disconnect_audio_node_destination_node_output(self, destination_node, output, input)
-    @JsRuntime.undefined()
-  }))
+pub fn ConvolverNode::disconnect_audio_node_destination_node_output(
+  self : ConvolverNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_convolvernode_disconnect_audio_node_destination_node_output(
+        self, destination_node, output, input,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_disconnect_audio_param(convolvernode_self : ConvolverNode, destination_param : AudioParam) -> Unit =
+extern "js" fn webaudio_convolvernode_disconnect_audio_param(
+  convolvernode_self : ConvolverNode,
+  destination_param : AudioParam,
+) -> Unit =
   #| (convolvernode_self, destination_param) => convolvernode_self.disconnect(destination_param)
 
 ///|
 /// Calls `ConvolverNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode/disconnect
-pub fn ConvolverNode::disconnect_audio_param(self : ConvolverNode, destination_param : AudioParam) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_convolvernode_disconnect_audio_param(self, destination_param)
-    @JsRuntime.undefined()
-  }))
+pub fn ConvolverNode::disconnect_audio_param(
+  self : ConvolverNode,
+  destination_param : AudioParam,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_convolvernode_disconnect_audio_param(self, destination_param)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_disconnect_audio_param_destination_param(convolvernode_self : ConvolverNode, destination_param : AudioParam, output : Int) -> Unit =
+extern "js" fn webaudio_convolvernode_disconnect_audio_param_destination_param(
+  convolvernode_self : ConvolverNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit =
   #| (convolvernode_self, destination_param, output) => convolvernode_self.disconnect(destination_param, output)
 
 ///|
 /// Calls `ConvolverNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode/disconnect
-pub fn ConvolverNode::disconnect_audio_param_destination_param(self : ConvolverNode, destination_param : AudioParam, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_convolvernode_disconnect_audio_param_destination_param(self, destination_param, output)
-    @JsRuntime.undefined()
-  }))
+pub fn ConvolverNode::disconnect_audio_param_destination_param(
+  self : ConvolverNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_convolvernode_disconnect_audio_param_destination_param(
+        self, destination_param, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_get_context(convolvernode_self : ConvolverNode) -> BaseAudioContext =
+extern "js" fn webaudio_convolvernode_get_context(
+  convolvernode_self : ConvolverNode,
+) -> BaseAudioContext =
   #| (convolvernode_self) => convolvernode_self.context
 
 ///|
@@ -3424,95 +5184,147 @@ pub fn ConvolverNode::context(self : ConvolverNode) -> BaseAudioContext {
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_get_number_of_inputs(convolvernode_self : ConvolverNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_convolvernode_get_number_of_inputs(
+  convolvernode_self : ConvolverNode,
+) -> @JsRuntime.Any =
   #| (convolvernode_self) => ((convolvernode_self.numberOfInputs) | 0)
 
 ///|
 /// Reads `ConvolverNode.prototype.numberOfInputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode/numberOfInputs
-pub fn ConvolverNode::number_of_inputs(self : ConvolverNode) -> Int {
+pub fn ConvolverNode::number_of_inputs(self : ConvolverNode) -> Int32 {
   @JsRuntime.to_int32(webaudio_convolvernode_get_number_of_inputs(self))
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_get_number_of_outputs(convolvernode_self : ConvolverNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_convolvernode_get_number_of_outputs(
+  convolvernode_self : ConvolverNode,
+) -> @JsRuntime.Any =
   #| (convolvernode_self) => ((convolvernode_self.numberOfOutputs) | 0)
 
 ///|
 /// Reads `ConvolverNode.prototype.numberOfOutputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode/numberOfOutputs
-pub fn ConvolverNode::number_of_outputs(self : ConvolverNode) -> Int {
+pub fn ConvolverNode::number_of_outputs(self : ConvolverNode) -> Int32 {
   @JsRuntime.to_int32(webaudio_convolvernode_get_number_of_outputs(self))
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_get_channel_count(convolvernode_self : ConvolverNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_convolvernode_get_channel_count(
+  convolvernode_self : ConvolverNode,
+) -> @JsRuntime.Any =
   #| (convolvernode_self) => ((convolvernode_self.channelCount) | 0)
 
 ///|
 /// Reads `ConvolverNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode/channelCount
-pub fn ConvolverNode::channel_count(self : ConvolverNode) -> Int {
+pub fn ConvolverNode::channel_count(self : ConvolverNode) -> Int32 {
   @JsRuntime.to_int32(webaudio_convolvernode_get_channel_count(self))
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_set_channel_count(convolvernode_self : ConvolverNode, value : Int) -> Unit =
+extern "js" fn webaudio_convolvernode_set_channel_count(
+  convolvernode_self : ConvolverNode,
+  value : Int32,
+) -> Unit =
   #| (convolvernode_self, value) => { convolvernode_self.channelCount = value; }
 
 ///|
 /// Sets `ConvolverNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode/channelCount
-pub fn ConvolverNode::set_channel_count(self : ConvolverNode, value : Int) -> Unit {
+pub fn ConvolverNode::set_channel_count(
+  self : ConvolverNode,
+  value : Int32,
+) -> Unit {
   webaudio_convolvernode_set_channel_count(self, value)
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_get_channel_count_mode(convolvernode_self : ConvolverNode) -> String =
+extern "js" fn webaudio_convolvernode_get_channel_count_mode(
+  convolvernode_self : ConvolverNode,
+) -> String =
   #| (convolvernode_self) => convolvernode_self.channelCountMode
 
 ///|
 /// Reads `ConvolverNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode/channelCountMode
-pub fn ConvolverNode::channel_count_mode(self : ConvolverNode) -> ChannelCountMode {
-  (match ChannelCountMode::from_string(webaudio_convolvernode_get_channel_count_mode(self)) { Some(v) => v; None => abort("unexpected ChannelCountMode") })
+pub fn ConvolverNode::channel_count_mode(
+  self : ConvolverNode,
+) -> ChannelCountMode {
+  match
+    ChannelCountMode::from_string(
+      webaudio_convolvernode_get_channel_count_mode(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelCountMode")
+  }
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_set_channel_count_mode(convolvernode_self : ConvolverNode, value : String) -> Unit =
+extern "js" fn webaudio_convolvernode_set_channel_count_mode(
+  convolvernode_self : ConvolverNode,
+  value : String,
+) -> Unit =
   #| (convolvernode_self, value) => { convolvernode_self.channelCountMode = value; }
 
 ///|
 /// Sets `ConvolverNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode/channelCountMode
-pub fn ConvolverNode::set_channel_count_mode(self : ConvolverNode, value : ChannelCountMode) -> Unit {
+pub fn ConvolverNode::set_channel_count_mode(
+  self : ConvolverNode,
+  value : ChannelCountMode,
+) -> Unit {
   webaudio_convolvernode_set_channel_count_mode(self, value.to_string())
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_get_channel_interpretation(convolvernode_self : ConvolverNode) -> String =
+extern "js" fn webaudio_convolvernode_get_channel_interpretation(
+  convolvernode_self : ConvolverNode,
+) -> String =
   #| (convolvernode_self) => convolvernode_self.channelInterpretation
 
 ///|
 /// Reads `ConvolverNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode/channelInterpretation
-pub fn ConvolverNode::channel_interpretation(self : ConvolverNode) -> ChannelInterpretation {
-  (match ChannelInterpretation::from_string(webaudio_convolvernode_get_channel_interpretation(self)) { Some(v) => v; None => abort("unexpected ChannelInterpretation") })
+pub fn ConvolverNode::channel_interpretation(
+  self : ConvolverNode,
+) -> ChannelInterpretation {
+  match
+    ChannelInterpretation::from_string(
+      webaudio_convolvernode_get_channel_interpretation(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelInterpretation")
+  }
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_set_channel_interpretation(convolvernode_self : ConvolverNode, value : String) -> Unit =
+extern "js" fn webaudio_convolvernode_set_channel_interpretation(
+  convolvernode_self : ConvolverNode,
+  value : String,
+) -> Unit =
   #| (convolvernode_self, value) => { convolvernode_self.channelInterpretation = value; }
 
 ///|
 /// Sets `ConvolverNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode/channelInterpretation
-pub fn ConvolverNode::set_channel_interpretation(self : ConvolverNode, value : ChannelInterpretation) -> Unit {
+pub fn ConvolverNode::set_channel_interpretation(
+  self : ConvolverNode,
+  value : ChannelInterpretation,
+) -> Unit {
   webaudio_convolvernode_set_channel_interpretation(self, value.to_string())
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_add_event_listener(convolvernode_self : ConvolverNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_convolvernode_add_event_listener(
+  convolvernode_self : ConvolverNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (convolvernode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -3525,15 +5337,38 @@ extern "js" fn webaudio_convolvernode_add_event_listener(convolvernode_self : Co
 ///|
 /// Calls `ConvolverNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode/addEventListener
-pub fn ConvolverNode::add_event_listener(self : ConvolverNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_convolvernode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn ConvolverNode::add_event_listener(
+  self : ConvolverNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_convolvernode_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_remove_event_listener(convolvernode_self : ConvolverNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_convolvernode_remove_event_listener(
+  convolvernode_self : ConvolverNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (convolvernode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -3543,22 +5378,44 @@ extern "js" fn webaudio_convolvernode_remove_event_listener(convolvernode_self :
 ///|
 /// Calls `ConvolverNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode/removeEventListener
-pub fn ConvolverNode::remove_event_listener(self : ConvolverNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_convolvernode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn ConvolverNode::remove_event_listener(
+  self : ConvolverNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_convolvernode_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_dispatch_event(convolvernode_self : ConvolverNode, event : @Event.Event) -> Bool =
+extern "js" fn webaudio_convolvernode_dispatch_event(
+  convolvernode_self : ConvolverNode,
+  event : @Event.Event,
+) -> Bool =
   #| (convolvernode_self, event) => convolvernode_self.dispatchEvent(event)
 
 ///|
 /// Calls `ConvolverNode.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode/dispatchEvent
-pub fn ConvolverNode::dispatch_event(self : ConvolverNode, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_convolvernode_dispatch_event(self, event)) }))
+pub fn ConvolverNode::dispatch_event(
+  self : ConvolverNode,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_convolvernode_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -3575,19 +5432,25 @@ pub fn OscillatorNode::as_any(self : OscillatorNode) -> @JsRuntime.Any = "%ident
 ///|
 /// `OscillatorNode` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode
-pub impl @JsRuntime.JsValue for OscillatorNode with as_any(self : OscillatorNode) {
+pub impl @JsRuntime.JsValue for OscillatorNode with fn as_any(
+  self : OscillatorNode,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `AudioScheduledSourceNode` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode
-pub fn OscillatorNode::as_audio_scheduled_source_node(self : OscillatorNode) -> AudioScheduledSourceNode = "%identity"
+pub fn OscillatorNode::as_audio_scheduled_source_node(
+  self : OscillatorNode,
+) -> AudioScheduledSourceNode = "%identity"
 
 ///|
 /// `OscillatorNode` inherits from `AudioScheduledSourceNode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode
-pub impl IsAudioScheduledSourceNode for OscillatorNode with as_audio_scheduled_source_node(self : OscillatorNode) {
+pub impl IsAudioScheduledSourceNode for OscillatorNode with fn as_audio_scheduled_source_node(
+  self : OscillatorNode,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -3599,20 +5462,33 @@ pub fn OscillatorNode::as_audio_node(self : OscillatorNode) -> AudioNode = "%ide
 ///|
 /// `OscillatorNode` inherits from `AudioNode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode
-pub impl IsAudioNode for OscillatorNode with as_audio_node(self : OscillatorNode) {
+pub impl IsAudioNode for OscillatorNode with fn as_audio_node(
+  self : OscillatorNode,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
 ///|
 /// Upcast to `EventTarget` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode
-pub fn OscillatorNode::as_event_target(self : OscillatorNode) -> @Event.EventTarget = "%identity"
+pub fn OscillatorNode::as_event_target(
+  self : OscillatorNode,
+) -> @Event.EventTarget = "%identity"
 
 ///|
 /// Subscribe to `type_` events on this `OscillatorNode` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode
-pub fn OscillatorNode::on(self : OscillatorNode, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn OscillatorNode::on(
+  self : OscillatorNode,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -3628,7 +5504,9 @@ extern "js" fn webaudio_oscillatornode_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof OscillatorNode` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode
-pub fn[S : @JsRuntime.JsValue] OscillatorNode::cast(value : S) -> OscillatorNode? {
+pub fn[S : @JsRuntime.JsValue] OscillatorNode::cast(
+  value : S,
+) -> OscillatorNode? {
   let raw = value.as_any()
   if webaudio_oscillatornode_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -3638,7 +5516,16 @@ pub fn[S : @JsRuntime.JsValue] OscillatorNode::cast(value : S) -> OscillatorNode
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_new(context : BaseAudioContext, channel_count : @JsRuntime.Any, channel_count_mode : @JsRuntime.Any, channel_interpretation : @JsRuntime.Any, type_ : @JsRuntime.Any, frequency : @JsRuntime.Any, detune : @JsRuntime.Any, periodic_wave : @JsRuntime.Any) -> OscillatorNode =
+extern "js" fn webaudio_oscillatornode_new(
+  context : BaseAudioContext,
+  channel_count : @JsRuntime.Any,
+  channel_count_mode : @JsRuntime.Any,
+  channel_interpretation : @JsRuntime.Any,
+  type_ : @JsRuntime.Any,
+  frequency : @JsRuntime.Any,
+  detune : @JsRuntime.Any,
+  periodic_wave : @JsRuntime.Any,
+) -> OscillatorNode =
   #| (context, channel_count, channel_count_mode, channel_interpretation, type_, frequency, detune, periodic_wave) => {
   #|   let _i;
   #|   if (channel_count !== undefined) (_i || (_i = {})).channelCount = channel_count;
@@ -3655,35 +5542,76 @@ extern "js" fn webaudio_oscillatornode_new(context : BaseAudioContext, channel_c
 /// Creates a `OscillatorNode` (`new OscillatorNode(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/OscillatorNode
-pub fn OscillatorNode::new(context : BaseAudioContext, channel_count? : Int, channel_count_mode? : ChannelCountMode, channel_interpretation? : ChannelInterpretation, type_? : OscillatorType, frequency? : Double, detune? : Double, periodic_wave? : PeriodicWave) -> OscillatorNode raise @JsRuntime.JsError {
+pub fn OscillatorNode::new(
+  context : BaseAudioContext,
+  channel_count? : Int32,
+  channel_count_mode? : ChannelCountMode,
+  channel_interpretation? : ChannelInterpretation,
+  type_? : OscillatorType,
+  frequency? : Double,
+  detune? : Double,
+  periodic_wave? : PeriodicWave,
+) -> OscillatorNode raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_oscillatornode_new(context, @JsRuntime.from_option_undef(channel_count), @JsRuntime.from_option_undef(channel_count_mode.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(channel_interpretation.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(type_.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(frequency), @JsRuntime.from_option_undef(detune), @JsRuntime.from_option_undef(periodic_wave))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_oscillatornode_new(
+          context,
+          @JsRuntime.from_option_undef(channel_count),
+          @JsRuntime.from_option_undef(
+            channel_count_mode.map(fn(v) { v.to_string() }),
+          ),
+          @JsRuntime.from_option_undef(
+            channel_interpretation.map(fn(v) { v.to_string() }),
+          ),
+          @JsRuntime.from_option_undef(type_.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(frequency),
+          @JsRuntime.from_option_undef(detune),
+          @JsRuntime.from_option_undef(periodic_wave),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_get_type_(oscillatornode_self : OscillatorNode) -> String =
+extern "js" fn webaudio_oscillatornode_get_type_(
+  oscillatornode_self : OscillatorNode,
+) -> String =
   #| (oscillatornode_self) => oscillatornode_self.type
 
 ///|
 /// Reads `OscillatorNode.prototype.type`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/type
 pub fn OscillatorNode::type_(self : OscillatorNode) -> OscillatorType {
-  (match OscillatorType::from_string(webaudio_oscillatornode_get_type_(self)) { Some(v) => v; None => abort("unexpected OscillatorType") })
+  match OscillatorType::from_string(webaudio_oscillatornode_get_type_(self)) {
+    Some(v) => v
+    None => abort("unexpected OscillatorType")
+  }
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_set_type_(oscillatornode_self : OscillatorNode, value : String) -> Unit =
+extern "js" fn webaudio_oscillatornode_set_type_(
+  oscillatornode_self : OscillatorNode,
+  value : String,
+) -> Unit =
   #| (oscillatornode_self, value) => { oscillatornode_self.type = value; }
 
 ///|
 /// Sets `OscillatorNode.prototype.type`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/type
-pub fn OscillatorNode::set_type_(self : OscillatorNode, value : OscillatorType) -> Unit {
+pub fn OscillatorNode::set_type_(
+  self : OscillatorNode,
+  value : OscillatorType,
+) -> Unit {
   webaudio_oscillatornode_set_type_(self, value.to_string())
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_get_frequency(oscillatornode_self : OscillatorNode) -> AudioParam =
+extern "js" fn webaudio_oscillatornode_get_frequency(
+  oscillatornode_self : OscillatorNode,
+) -> AudioParam =
   #| (oscillatornode_self) => oscillatornode_self.frequency
 
 ///|
@@ -3694,7 +5622,9 @@ pub fn OscillatorNode::frequency(self : OscillatorNode) -> AudioParam {
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_get_detune(oscillatornode_self : OscillatorNode) -> AudioParam =
+extern "js" fn webaudio_oscillatornode_get_detune(
+  oscillatornode_self : OscillatorNode,
+) -> AudioParam =
   #| (oscillatornode_self) => oscillatornode_self.detune
 
 ///|
@@ -3705,183 +5635,318 @@ pub fn OscillatorNode::detune(self : OscillatorNode) -> AudioParam {
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_set_periodic_wave(oscillatornode_self : OscillatorNode, periodic_wave : PeriodicWave) -> Unit =
+extern "js" fn webaudio_oscillatornode_set_periodic_wave(
+  oscillatornode_self : OscillatorNode,
+  periodic_wave : PeriodicWave,
+) -> Unit =
   #| (oscillatornode_self, periodic_wave) => oscillatornode_self.setPeriodicWave(periodic_wave)
 
 ///|
 /// Calls `OscillatorNode.prototype.setPeriodicWave()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/setPeriodicWave
-pub fn OscillatorNode::set_periodic_wave(self : OscillatorNode, periodic_wave : PeriodicWave) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_oscillatornode_set_periodic_wave(self, periodic_wave)
-    @JsRuntime.undefined()
-  }))
+pub fn OscillatorNode::set_periodic_wave(
+  self : OscillatorNode,
+  periodic_wave : PeriodicWave,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_oscillatornode_set_periodic_wave(self, periodic_wave)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_set_onended(oscillatornode_self : OscillatorNode, value : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_oscillatornode_set_onended(
+  oscillatornode_self : OscillatorNode,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (oscillatornode_self, value) => { oscillatornode_self.onended = value; }
 
 ///|
 /// Sets `OscillatorNode.prototype.onended`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/onended
-pub fn OscillatorNode::set_onended(self : OscillatorNode, value : (@Event.Event) -> Unit) -> Unit {
+pub fn OscillatorNode::set_onended(
+  self : OscillatorNode,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   webaudio_oscillatornode_set_onended(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_start(oscillatornode_self : OscillatorNode, when : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_oscillatornode_start(
+  oscillatornode_self : OscillatorNode,
+  when : @JsRuntime.Any,
+) -> Unit =
   #| (oscillatornode_self, when) => oscillatornode_self.start(when)
 
 ///|
 /// Calls `OscillatorNode.prototype.start()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/start
-pub fn OscillatorNode::start(self : OscillatorNode, when? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_oscillatornode_start(self, @JsRuntime.from_option_undef(when))
-    @JsRuntime.undefined()
-  }))
+pub fn OscillatorNode::start(
+  self : OscillatorNode,
+  when? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_oscillatornode_start(self, @JsRuntime.from_option_undef(when))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_stop(oscillatornode_self : OscillatorNode, when : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_oscillatornode_stop(
+  oscillatornode_self : OscillatorNode,
+  when : @JsRuntime.Any,
+) -> Unit =
   #| (oscillatornode_self, when) => oscillatornode_self.stop(when)
 
 ///|
 /// Calls `OscillatorNode.prototype.stop()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/stop
-pub fn OscillatorNode::stop(self : OscillatorNode, when? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_oscillatornode_stop(self, @JsRuntime.from_option_undef(when))
-    @JsRuntime.undefined()
-  }))
+pub fn OscillatorNode::stop(
+  self : OscillatorNode,
+  when? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_oscillatornode_stop(self, @JsRuntime.from_option_undef(when))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_connect(oscillatornode_self : OscillatorNode, destination_node : AudioNode, output : @JsRuntime.Any, input : @JsRuntime.Any) -> AudioNode =
+extern "js" fn webaudio_oscillatornode_connect(
+  oscillatornode_self : OscillatorNode,
+  destination_node : AudioNode,
+  output : @JsRuntime.Any,
+  input : @JsRuntime.Any,
+) -> AudioNode =
   #| (oscillatornode_self, destination_node, output, input) => oscillatornode_self.connect(destination_node, output, input)
 
 ///|
 /// Calls `OscillatorNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/connect
-pub fn OscillatorNode::connect(self : OscillatorNode, destination_node : AudioNode, output? : Int, input? : Int) -> AudioNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_oscillatornode_connect(self, destination_node, @JsRuntime.from_option_undef(output), @JsRuntime.from_option_undef(input))) }))
+pub fn OscillatorNode::connect(
+  self : OscillatorNode,
+  destination_node : AudioNode,
+  output? : Int32,
+  input? : Int32,
+) -> AudioNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_oscillatornode_connect(
+          self,
+          destination_node,
+          @JsRuntime.from_option_undef(output),
+          @JsRuntime.from_option_undef(input),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_connect_audio_param(oscillatornode_self : OscillatorNode, destination_param : AudioParam, output : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_oscillatornode_connect_audio_param(
+  oscillatornode_self : OscillatorNode,
+  destination_param : AudioParam,
+  output : @JsRuntime.Any,
+) -> Unit =
   #| (oscillatornode_self, destination_param, output) => oscillatornode_self.connect(destination_param, output)
 
 ///|
 /// Calls `OscillatorNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/connect
-pub fn OscillatorNode::connect_audio_param(self : OscillatorNode, destination_param : AudioParam, output? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_oscillatornode_connect_audio_param(self, destination_param, @JsRuntime.from_option_undef(output))
-    @JsRuntime.undefined()
-  }))
+pub fn OscillatorNode::connect_audio_param(
+  self : OscillatorNode,
+  destination_param : AudioParam,
+  output? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_oscillatornode_connect_audio_param(
+        self,
+        destination_param,
+        @JsRuntime.from_option_undef(output),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_disconnect(oscillatornode_self : OscillatorNode) -> Unit =
+extern "js" fn webaudio_oscillatornode_disconnect(
+  oscillatornode_self : OscillatorNode,
+) -> Unit =
   #| (oscillatornode_self) => oscillatornode_self.disconnect()
 
 ///|
 /// Calls `OscillatorNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/disconnect
-pub fn OscillatorNode::disconnect(self : OscillatorNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_oscillatornode_disconnect(self)
-    @JsRuntime.undefined()
-  }))
+pub fn OscillatorNode::disconnect(
+  self : OscillatorNode,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_oscillatornode_disconnect(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_disconnect_int(oscillatornode_self : OscillatorNode, output : Int) -> Unit =
+extern "js" fn webaudio_oscillatornode_disconnect_int(
+  oscillatornode_self : OscillatorNode,
+  output : Int32,
+) -> Unit =
   #| (oscillatornode_self, output) => oscillatornode_self.disconnect(output)
 
 ///|
 /// Calls `OscillatorNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/disconnect
-pub fn OscillatorNode::disconnect_int(self : OscillatorNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_oscillatornode_disconnect_int(self, output)
-    @JsRuntime.undefined()
-  }))
+pub fn OscillatorNode::disconnect_int(
+  self : OscillatorNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_oscillatornode_disconnect_int(self, output)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_disconnect_audio_node(oscillatornode_self : OscillatorNode, destination_node : AudioNode) -> Unit =
+extern "js" fn webaudio_oscillatornode_disconnect_audio_node(
+  oscillatornode_self : OscillatorNode,
+  destination_node : AudioNode,
+) -> Unit =
   #| (oscillatornode_self, destination_node) => oscillatornode_self.disconnect(destination_node)
 
 ///|
 /// Calls `OscillatorNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/disconnect
-pub fn OscillatorNode::disconnect_audio_node(self : OscillatorNode, destination_node : AudioNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_oscillatornode_disconnect_audio_node(self, destination_node)
-    @JsRuntime.undefined()
-  }))
+pub fn OscillatorNode::disconnect_audio_node(
+  self : OscillatorNode,
+  destination_node : AudioNode,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_oscillatornode_disconnect_audio_node(self, destination_node)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_disconnect_audio_node_destination_node(oscillatornode_self : OscillatorNode, destination_node : AudioNode, output : Int) -> Unit =
+extern "js" fn webaudio_oscillatornode_disconnect_audio_node_destination_node(
+  oscillatornode_self : OscillatorNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit =
   #| (oscillatornode_self, destination_node, output) => oscillatornode_self.disconnect(destination_node, output)
 
 ///|
 /// Calls `OscillatorNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/disconnect
-pub fn OscillatorNode::disconnect_audio_node_destination_node(self : OscillatorNode, destination_node : AudioNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_oscillatornode_disconnect_audio_node_destination_node(self, destination_node, output)
-    @JsRuntime.undefined()
-  }))
+pub fn OscillatorNode::disconnect_audio_node_destination_node(
+  self : OscillatorNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_oscillatornode_disconnect_audio_node_destination_node(
+        self, destination_node, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_disconnect_audio_node_destination_node_output(oscillatornode_self : OscillatorNode, destination_node : AudioNode, output : Int, input : Int) -> Unit =
+extern "js" fn webaudio_oscillatornode_disconnect_audio_node_destination_node_output(
+  oscillatornode_self : OscillatorNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit =
   #| (oscillatornode_self, destination_node, output, input) => oscillatornode_self.disconnect(destination_node, output, input)
 
 ///|
 /// Calls `OscillatorNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/disconnect
-pub fn OscillatorNode::disconnect_audio_node_destination_node_output(self : OscillatorNode, destination_node : AudioNode, output : Int, input : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_oscillatornode_disconnect_audio_node_destination_node_output(self, destination_node, output, input)
-    @JsRuntime.undefined()
-  }))
+pub fn OscillatorNode::disconnect_audio_node_destination_node_output(
+  self : OscillatorNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_oscillatornode_disconnect_audio_node_destination_node_output(
+        self, destination_node, output, input,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_disconnect_audio_param(oscillatornode_self : OscillatorNode, destination_param : AudioParam) -> Unit =
+extern "js" fn webaudio_oscillatornode_disconnect_audio_param(
+  oscillatornode_self : OscillatorNode,
+  destination_param : AudioParam,
+) -> Unit =
   #| (oscillatornode_self, destination_param) => oscillatornode_self.disconnect(destination_param)
 
 ///|
 /// Calls `OscillatorNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/disconnect
-pub fn OscillatorNode::disconnect_audio_param(self : OscillatorNode, destination_param : AudioParam) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_oscillatornode_disconnect_audio_param(self, destination_param)
-    @JsRuntime.undefined()
-  }))
+pub fn OscillatorNode::disconnect_audio_param(
+  self : OscillatorNode,
+  destination_param : AudioParam,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_oscillatornode_disconnect_audio_param(self, destination_param)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_disconnect_audio_param_destination_param(oscillatornode_self : OscillatorNode, destination_param : AudioParam, output : Int) -> Unit =
+extern "js" fn webaudio_oscillatornode_disconnect_audio_param_destination_param(
+  oscillatornode_self : OscillatorNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit =
   #| (oscillatornode_self, destination_param, output) => oscillatornode_self.disconnect(destination_param, output)
 
 ///|
 /// Calls `OscillatorNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/disconnect
-pub fn OscillatorNode::disconnect_audio_param_destination_param(self : OscillatorNode, destination_param : AudioParam, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_oscillatornode_disconnect_audio_param_destination_param(self, destination_param, output)
-    @JsRuntime.undefined()
-  }))
+pub fn OscillatorNode::disconnect_audio_param_destination_param(
+  self : OscillatorNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_oscillatornode_disconnect_audio_param_destination_param(
+        self, destination_param, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_get_context(oscillatornode_self : OscillatorNode) -> BaseAudioContext =
+extern "js" fn webaudio_oscillatornode_get_context(
+  oscillatornode_self : OscillatorNode,
+) -> BaseAudioContext =
   #| (oscillatornode_self) => oscillatornode_self.context
 
 ///|
@@ -3892,95 +5957,147 @@ pub fn OscillatorNode::context(self : OscillatorNode) -> BaseAudioContext {
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_get_number_of_inputs(oscillatornode_self : OscillatorNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_oscillatornode_get_number_of_inputs(
+  oscillatornode_self : OscillatorNode,
+) -> @JsRuntime.Any =
   #| (oscillatornode_self) => ((oscillatornode_self.numberOfInputs) | 0)
 
 ///|
 /// Reads `OscillatorNode.prototype.numberOfInputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/numberOfInputs
-pub fn OscillatorNode::number_of_inputs(self : OscillatorNode) -> Int {
+pub fn OscillatorNode::number_of_inputs(self : OscillatorNode) -> Int32 {
   @JsRuntime.to_int32(webaudio_oscillatornode_get_number_of_inputs(self))
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_get_number_of_outputs(oscillatornode_self : OscillatorNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_oscillatornode_get_number_of_outputs(
+  oscillatornode_self : OscillatorNode,
+) -> @JsRuntime.Any =
   #| (oscillatornode_self) => ((oscillatornode_self.numberOfOutputs) | 0)
 
 ///|
 /// Reads `OscillatorNode.prototype.numberOfOutputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/numberOfOutputs
-pub fn OscillatorNode::number_of_outputs(self : OscillatorNode) -> Int {
+pub fn OscillatorNode::number_of_outputs(self : OscillatorNode) -> Int32 {
   @JsRuntime.to_int32(webaudio_oscillatornode_get_number_of_outputs(self))
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_get_channel_count(oscillatornode_self : OscillatorNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_oscillatornode_get_channel_count(
+  oscillatornode_self : OscillatorNode,
+) -> @JsRuntime.Any =
   #| (oscillatornode_self) => ((oscillatornode_self.channelCount) | 0)
 
 ///|
 /// Reads `OscillatorNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/channelCount
-pub fn OscillatorNode::channel_count(self : OscillatorNode) -> Int {
+pub fn OscillatorNode::channel_count(self : OscillatorNode) -> Int32 {
   @JsRuntime.to_int32(webaudio_oscillatornode_get_channel_count(self))
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_set_channel_count(oscillatornode_self : OscillatorNode, value : Int) -> Unit =
+extern "js" fn webaudio_oscillatornode_set_channel_count(
+  oscillatornode_self : OscillatorNode,
+  value : Int32,
+) -> Unit =
   #| (oscillatornode_self, value) => { oscillatornode_self.channelCount = value; }
 
 ///|
 /// Sets `OscillatorNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/channelCount
-pub fn OscillatorNode::set_channel_count(self : OscillatorNode, value : Int) -> Unit {
+pub fn OscillatorNode::set_channel_count(
+  self : OscillatorNode,
+  value : Int32,
+) -> Unit {
   webaudio_oscillatornode_set_channel_count(self, value)
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_get_channel_count_mode(oscillatornode_self : OscillatorNode) -> String =
+extern "js" fn webaudio_oscillatornode_get_channel_count_mode(
+  oscillatornode_self : OscillatorNode,
+) -> String =
   #| (oscillatornode_self) => oscillatornode_self.channelCountMode
 
 ///|
 /// Reads `OscillatorNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/channelCountMode
-pub fn OscillatorNode::channel_count_mode(self : OscillatorNode) -> ChannelCountMode {
-  (match ChannelCountMode::from_string(webaudio_oscillatornode_get_channel_count_mode(self)) { Some(v) => v; None => abort("unexpected ChannelCountMode") })
+pub fn OscillatorNode::channel_count_mode(
+  self : OscillatorNode,
+) -> ChannelCountMode {
+  match
+    ChannelCountMode::from_string(
+      webaudio_oscillatornode_get_channel_count_mode(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelCountMode")
+  }
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_set_channel_count_mode(oscillatornode_self : OscillatorNode, value : String) -> Unit =
+extern "js" fn webaudio_oscillatornode_set_channel_count_mode(
+  oscillatornode_self : OscillatorNode,
+  value : String,
+) -> Unit =
   #| (oscillatornode_self, value) => { oscillatornode_self.channelCountMode = value; }
 
 ///|
 /// Sets `OscillatorNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/channelCountMode
-pub fn OscillatorNode::set_channel_count_mode(self : OscillatorNode, value : ChannelCountMode) -> Unit {
+pub fn OscillatorNode::set_channel_count_mode(
+  self : OscillatorNode,
+  value : ChannelCountMode,
+) -> Unit {
   webaudio_oscillatornode_set_channel_count_mode(self, value.to_string())
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_get_channel_interpretation(oscillatornode_self : OscillatorNode) -> String =
+extern "js" fn webaudio_oscillatornode_get_channel_interpretation(
+  oscillatornode_self : OscillatorNode,
+) -> String =
   #| (oscillatornode_self) => oscillatornode_self.channelInterpretation
 
 ///|
 /// Reads `OscillatorNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/channelInterpretation
-pub fn OscillatorNode::channel_interpretation(self : OscillatorNode) -> ChannelInterpretation {
-  (match ChannelInterpretation::from_string(webaudio_oscillatornode_get_channel_interpretation(self)) { Some(v) => v; None => abort("unexpected ChannelInterpretation") })
+pub fn OscillatorNode::channel_interpretation(
+  self : OscillatorNode,
+) -> ChannelInterpretation {
+  match
+    ChannelInterpretation::from_string(
+      webaudio_oscillatornode_get_channel_interpretation(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelInterpretation")
+  }
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_set_channel_interpretation(oscillatornode_self : OscillatorNode, value : String) -> Unit =
+extern "js" fn webaudio_oscillatornode_set_channel_interpretation(
+  oscillatornode_self : OscillatorNode,
+  value : String,
+) -> Unit =
   #| (oscillatornode_self, value) => { oscillatornode_self.channelInterpretation = value; }
 
 ///|
 /// Sets `OscillatorNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/channelInterpretation
-pub fn OscillatorNode::set_channel_interpretation(self : OscillatorNode, value : ChannelInterpretation) -> Unit {
+pub fn OscillatorNode::set_channel_interpretation(
+  self : OscillatorNode,
+  value : ChannelInterpretation,
+) -> Unit {
   webaudio_oscillatornode_set_channel_interpretation(self, value.to_string())
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_add_event_listener(oscillatornode_self : OscillatorNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_oscillatornode_add_event_listener(
+  oscillatornode_self : OscillatorNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (oscillatornode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -3993,15 +6110,38 @@ extern "js" fn webaudio_oscillatornode_add_event_listener(oscillatornode_self : 
 ///|
 /// Calls `OscillatorNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/addEventListener
-pub fn OscillatorNode::add_event_listener(self : OscillatorNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_oscillatornode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn OscillatorNode::add_event_listener(
+  self : OscillatorNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_oscillatornode_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_remove_event_listener(oscillatornode_self : OscillatorNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_oscillatornode_remove_event_listener(
+  oscillatornode_self : OscillatorNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (oscillatornode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4011,22 +6151,44 @@ extern "js" fn webaudio_oscillatornode_remove_event_listener(oscillatornode_self
 ///|
 /// Calls `OscillatorNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/removeEventListener
-pub fn OscillatorNode::remove_event_listener(self : OscillatorNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_oscillatornode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn OscillatorNode::remove_event_listener(
+  self : OscillatorNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_oscillatornode_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_dispatch_event(oscillatornode_self : OscillatorNode, event : @Event.Event) -> Bool =
+extern "js" fn webaudio_oscillatornode_dispatch_event(
+  oscillatornode_self : OscillatorNode,
+  event : @Event.Event,
+) -> Bool =
   #| (oscillatornode_self, event) => oscillatornode_self.dispatchEvent(event)
 
 ///|
 /// Calls `OscillatorNode.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/dispatchEvent
-pub fn OscillatorNode::dispatch_event(self : OscillatorNode, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_oscillatornode_dispatch_event(self, event)) }))
+pub fn OscillatorNode::dispatch_event(
+  self : OscillatorNode,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_oscillatornode_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -4043,20 +6205,33 @@ pub fn BaseAudioContext::as_any(self : BaseAudioContext) -> @JsRuntime.Any = "%i
 ///|
 /// `BaseAudioContext` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext
-pub impl @JsRuntime.JsValue for BaseAudioContext with as_any(self : BaseAudioContext) {
+pub impl @JsRuntime.JsValue for BaseAudioContext with fn as_any(
+  self : BaseAudioContext,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `EventTarget` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext
-pub fn BaseAudioContext::as_event_target(self : BaseAudioContext) -> @Event.EventTarget = "%identity"
+pub fn BaseAudioContext::as_event_target(
+  self : BaseAudioContext,
+) -> @Event.EventTarget = "%identity"
 
 ///|
 /// Subscribe to `type_` events on this `BaseAudioContext` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext
-pub fn BaseAudioContext::on(self : BaseAudioContext, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn BaseAudioContext::on(
+  self : BaseAudioContext,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -4072,7 +6247,9 @@ extern "js" fn webaudio_baseaudiocontext_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof BaseAudioContext` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext
-pub fn[S : @JsRuntime.JsValue] BaseAudioContext::cast(value : S) -> BaseAudioContext? {
+pub fn[S : @JsRuntime.JsValue] BaseAudioContext::cast(
+  value : S,
+) -> BaseAudioContext? {
   let raw = value.as_any()
   if webaudio_baseaudiocontext_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -4082,18 +6259,24 @@ pub fn[S : @JsRuntime.JsValue] BaseAudioContext::cast(value : S) -> BaseAudioCon
 }
 
 ///|
-extern "js" fn webaudio_baseaudiocontext_get_destination(baseaudiocontext_self : BaseAudioContext) -> AudioDestinationNode =
+extern "js" fn webaudio_baseaudiocontext_get_destination(
+  baseaudiocontext_self : BaseAudioContext,
+) -> AudioDestinationNode =
   #| (baseaudiocontext_self) => baseaudiocontext_self.destination
 
 ///|
 /// Reads `BaseAudioContext.prototype.destination`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/destination
-pub fn BaseAudioContext::destination(self : BaseAudioContext) -> AudioDestinationNode {
+pub fn BaseAudioContext::destination(
+  self : BaseAudioContext,
+) -> AudioDestinationNode {
   webaudio_baseaudiocontext_get_destination(self)
 }
 
 ///|
-extern "js" fn webaudio_baseaudiocontext_get_sample_rate(baseaudiocontext_self : BaseAudioContext) -> Double =
+extern "js" fn webaudio_baseaudiocontext_get_sample_rate(
+  baseaudiocontext_self : BaseAudioContext,
+) -> Double =
   #| (baseaudiocontext_self) => baseaudiocontext_self.sampleRate
 
 ///|
@@ -4104,7 +6287,9 @@ pub fn BaseAudioContext::sample_rate(self : BaseAudioContext) -> Double {
 }
 
 ///|
-extern "js" fn webaudio_baseaudiocontext_get_current_time(baseaudiocontext_self : BaseAudioContext) -> Double =
+extern "js" fn webaudio_baseaudiocontext_get_current_time(
+  baseaudiocontext_self : BaseAudioContext,
+) -> Double =
   #| (baseaudiocontext_self) => baseaudiocontext_self.currentTime
 
 ///|
@@ -4115,7 +6300,9 @@ pub fn BaseAudioContext::current_time(self : BaseAudioContext) -> Double {
 }
 
 ///|
-extern "js" fn webaudio_baseaudiocontext_get_listener(baseaudiocontext_self : BaseAudioContext) -> AudioListener =
+extern "js" fn webaudio_baseaudiocontext_get_listener(
+  baseaudiocontext_self : BaseAudioContext,
+) -> AudioListener =
   #| (baseaudiocontext_self) => baseaudiocontext_self.listener
 
 ///|
@@ -4126,145 +6313,259 @@ pub fn BaseAudioContext::listener(self : BaseAudioContext) -> AudioListener {
 }
 
 ///|
-extern "js" fn webaudio_baseaudiocontext_get_state(baseaudiocontext_self : BaseAudioContext) -> String =
+extern "js" fn webaudio_baseaudiocontext_get_state(
+  baseaudiocontext_self : BaseAudioContext,
+) -> String =
   #| (baseaudiocontext_self) => baseaudiocontext_self.state
 
 ///|
 /// Reads `BaseAudioContext.prototype.state`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/state
 pub fn BaseAudioContext::state(self : BaseAudioContext) -> AudioContextState {
-  (match AudioContextState::from_string(webaudio_baseaudiocontext_get_state(self)) { Some(v) => v; None => abort("unexpected AudioContextState") })
+  match
+    AudioContextState::from_string(webaudio_baseaudiocontext_get_state(self)) {
+    Some(v) => v
+    None => abort("unexpected AudioContextState")
+  }
 }
 
 ///|
-extern "js" fn webaudio_baseaudiocontext_get_render_quantum_size(baseaudiocontext_self : BaseAudioContext) -> @JsRuntime.Any =
+extern "js" fn webaudio_baseaudiocontext_get_render_quantum_size(
+  baseaudiocontext_self : BaseAudioContext,
+) -> @JsRuntime.Any =
   #| (baseaudiocontext_self) => ((baseaudiocontext_self.renderQuantumSize) | 0)
 
 ///|
 /// Reads `BaseAudioContext.prototype.renderQuantumSize`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/renderQuantumSize
-pub fn BaseAudioContext::render_quantum_size(self : BaseAudioContext) -> Int {
+pub fn BaseAudioContext::render_quantum_size(self : BaseAudioContext) -> Int32 {
   @JsRuntime.to_int32(webaudio_baseaudiocontext_get_render_quantum_size(self))
 }
 
 // skip BaseAudioContext.audioWorklet: unknown interface AudioWorklet
+
 ///|
-extern "js" fn webaudio_baseaudiocontext_set_onstatechange(baseaudiocontext_self : BaseAudioContext, value : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_baseaudiocontext_set_onstatechange(
+  baseaudiocontext_self : BaseAudioContext,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (baseaudiocontext_self, value) => { baseaudiocontext_self.onstatechange = value; }
 
 ///|
 /// Sets `BaseAudioContext.prototype.onstatechange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/onstatechange
-pub fn BaseAudioContext::set_onstatechange(self : BaseAudioContext, value : (@Event.Event) -> Unit) -> Unit {
+pub fn BaseAudioContext::set_onstatechange(
+  self : BaseAudioContext,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   webaudio_baseaudiocontext_set_onstatechange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn webaudio_baseaudiocontext_create_analyser(baseaudiocontext_self : BaseAudioContext) -> AnalyserNode =
+extern "js" fn webaudio_baseaudiocontext_create_analyser(
+  baseaudiocontext_self : BaseAudioContext,
+) -> AnalyserNode =
   #| (baseaudiocontext_self) => baseaudiocontext_self.createAnalyser()
 
 ///|
 /// Calls `BaseAudioContext.prototype.createAnalyser()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/createAnalyser
-pub fn BaseAudioContext::create_analyser(self : BaseAudioContext) -> AnalyserNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_baseaudiocontext_create_analyser(self)) }))
+pub fn BaseAudioContext::create_analyser(
+  self : BaseAudioContext,
+) -> AnalyserNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_baseaudiocontext_create_analyser(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_baseaudiocontext_create_biquad_filter(baseaudiocontext_self : BaseAudioContext) -> BiquadFilterNode =
+extern "js" fn webaudio_baseaudiocontext_create_biquad_filter(
+  baseaudiocontext_self : BaseAudioContext,
+) -> BiquadFilterNode =
   #| (baseaudiocontext_self) => baseaudiocontext_self.createBiquadFilter()
 
 ///|
 /// Calls `BaseAudioContext.prototype.createBiquadFilter()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/createBiquadFilter
-pub fn BaseAudioContext::create_biquad_filter(self : BaseAudioContext) -> BiquadFilterNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_baseaudiocontext_create_biquad_filter(self)) }))
+pub fn BaseAudioContext::create_biquad_filter(
+  self : BaseAudioContext,
+) -> BiquadFilterNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_baseaudiocontext_create_biquad_filter(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_baseaudiocontext_create_buffer(baseaudiocontext_self : BaseAudioContext, number_of_channels : Int, length : Int, sample_rate : Double) -> AudioBuffer =
+extern "js" fn webaudio_baseaudiocontext_create_buffer(
+  baseaudiocontext_self : BaseAudioContext,
+  number_of_channels : Int32,
+  length : Int32,
+  sample_rate : Double,
+) -> AudioBuffer =
   #| (baseaudiocontext_self, number_of_channels, length, sample_rate) => baseaudiocontext_self.createBuffer(number_of_channels, length, sample_rate)
 
 ///|
 /// Calls `BaseAudioContext.prototype.createBuffer()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/createBuffer
-pub fn BaseAudioContext::create_buffer(self : BaseAudioContext, number_of_channels : Int, length : Int, sample_rate : Double) -> AudioBuffer raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_baseaudiocontext_create_buffer(self, number_of_channels, length, sample_rate)) }))
+pub fn BaseAudioContext::create_buffer(
+  self : BaseAudioContext,
+  number_of_channels : Int32,
+  length : Int32,
+  sample_rate : Double,
+) -> AudioBuffer raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_baseaudiocontext_create_buffer(
+          self, number_of_channels, length, sample_rate,
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_baseaudiocontext_create_buffer_source(baseaudiocontext_self : BaseAudioContext) -> AudioBufferSourceNode =
+extern "js" fn webaudio_baseaudiocontext_create_buffer_source(
+  baseaudiocontext_self : BaseAudioContext,
+) -> AudioBufferSourceNode =
   #| (baseaudiocontext_self) => baseaudiocontext_self.createBufferSource()
 
 ///|
 /// Calls `BaseAudioContext.prototype.createBufferSource()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/createBufferSource
-pub fn BaseAudioContext::create_buffer_source(self : BaseAudioContext) -> AudioBufferSourceNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_baseaudiocontext_create_buffer_source(self)) }))
+pub fn BaseAudioContext::create_buffer_source(
+  self : BaseAudioContext,
+) -> AudioBufferSourceNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_baseaudiocontext_create_buffer_source(self))
+    }),
+  )
 }
 
 // skip BaseAudioContext.createChannelMerger: unknown interface ChannelMergerNode
 // skip BaseAudioContext.createChannelSplitter: unknown interface ChannelSplitterNode
 // skip BaseAudioContext.createConstantSource: unknown interface ConstantSourceNode
+
 ///|
-extern "js" fn webaudio_baseaudiocontext_create_convolver(baseaudiocontext_self : BaseAudioContext) -> ConvolverNode =
+extern "js" fn webaudio_baseaudiocontext_create_convolver(
+  baseaudiocontext_self : BaseAudioContext,
+) -> ConvolverNode =
   #| (baseaudiocontext_self) => baseaudiocontext_self.createConvolver()
 
 ///|
 /// Calls `BaseAudioContext.prototype.createConvolver()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/createConvolver
-pub fn BaseAudioContext::create_convolver(self : BaseAudioContext) -> ConvolverNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_baseaudiocontext_create_convolver(self)) }))
+pub fn BaseAudioContext::create_convolver(
+  self : BaseAudioContext,
+) -> ConvolverNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_baseaudiocontext_create_convolver(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_baseaudiocontext_create_delay(baseaudiocontext_self : BaseAudioContext, max_delay_time : @JsRuntime.Any) -> DelayNode =
+extern "js" fn webaudio_baseaudiocontext_create_delay(
+  baseaudiocontext_self : BaseAudioContext,
+  max_delay_time : @JsRuntime.Any,
+) -> DelayNode =
   #| (baseaudiocontext_self, max_delay_time) => baseaudiocontext_self.createDelay(max_delay_time)
 
 ///|
 /// Calls `BaseAudioContext.prototype.createDelay()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/createDelay
-pub fn BaseAudioContext::create_delay(self : BaseAudioContext, max_delay_time? : Double) -> DelayNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_baseaudiocontext_create_delay(self, @JsRuntime.from_option_undef(max_delay_time))) }))
+pub fn BaseAudioContext::create_delay(
+  self : BaseAudioContext,
+  max_delay_time? : Double,
+) -> DelayNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_baseaudiocontext_create_delay(
+          self,
+          @JsRuntime.from_option_undef(max_delay_time),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_baseaudiocontext_create_dynamics_compressor(baseaudiocontext_self : BaseAudioContext) -> DynamicsCompressorNode =
+extern "js" fn webaudio_baseaudiocontext_create_dynamics_compressor(
+  baseaudiocontext_self : BaseAudioContext,
+) -> DynamicsCompressorNode =
   #| (baseaudiocontext_self) => baseaudiocontext_self.createDynamicsCompressor()
 
 ///|
 /// Calls `BaseAudioContext.prototype.createDynamicsCompressor()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/createDynamicsCompressor
-pub fn BaseAudioContext::create_dynamics_compressor(self : BaseAudioContext) -> DynamicsCompressorNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_baseaudiocontext_create_dynamics_compressor(self)) }))
+pub fn BaseAudioContext::create_dynamics_compressor(
+  self : BaseAudioContext,
+) -> DynamicsCompressorNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_baseaudiocontext_create_dynamics_compressor(self),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_baseaudiocontext_create_gain(baseaudiocontext_self : BaseAudioContext) -> GainNode =
+extern "js" fn webaudio_baseaudiocontext_create_gain(
+  baseaudiocontext_self : BaseAudioContext,
+) -> GainNode =
   #| (baseaudiocontext_self) => baseaudiocontext_self.createGain()
 
 ///|
 /// Calls `BaseAudioContext.prototype.createGain()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/createGain
-pub fn BaseAudioContext::create_gain(self : BaseAudioContext) -> GainNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_baseaudiocontext_create_gain(self)) }))
+pub fn BaseAudioContext::create_gain(
+  self : BaseAudioContext,
+) -> GainNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_baseaudiocontext_create_gain(self))
+    }),
+  )
 }
 
 // skip BaseAudioContext.createIIRFilter: unknown interface IIRFilterNode
+
 ///|
-extern "js" fn webaudio_baseaudiocontext_create_oscillator(baseaudiocontext_self : BaseAudioContext) -> OscillatorNode =
+extern "js" fn webaudio_baseaudiocontext_create_oscillator(
+  baseaudiocontext_self : BaseAudioContext,
+) -> OscillatorNode =
   #| (baseaudiocontext_self) => baseaudiocontext_self.createOscillator()
 
 ///|
 /// Calls `BaseAudioContext.prototype.createOscillator()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/createOscillator
-pub fn BaseAudioContext::create_oscillator(self : BaseAudioContext) -> OscillatorNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_baseaudiocontext_create_oscillator(self)) }))
+pub fn BaseAudioContext::create_oscillator(
+  self : BaseAudioContext,
+) -> OscillatorNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_baseaudiocontext_create_oscillator(self))
+    }),
+  )
 }
 
 // skip BaseAudioContext.createPanner: unknown interface PannerNode
+
 ///|
-extern "js" fn webaudio_baseaudiocontext_create_periodic_wave(baseaudiocontext_self : BaseAudioContext, real : FixedArray[Double], imag : FixedArray[Double], disable_normalization : @JsRuntime.Any) -> PeriodicWave =
+extern "js" fn webaudio_baseaudiocontext_create_periodic_wave(
+  baseaudiocontext_self : BaseAudioContext,
+  real : FixedArray[Double],
+  imag : FixedArray[Double],
+  disable_normalization : @JsRuntime.Any,
+) -> PeriodicWave =
   #| (baseaudiocontext_self, real, imag, disable_normalization) => {
   #|   let _i;
   #|   if (disable_normalization !== undefined) (_i || (_i = {})).disableNormalization = disable_normalization;
@@ -4274,36 +6575,87 @@ extern "js" fn webaudio_baseaudiocontext_create_periodic_wave(baseaudiocontext_s
 ///|
 /// Calls `BaseAudioContext.prototype.createPeriodicWave()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/createPeriodicWave
-pub fn BaseAudioContext::create_periodic_wave(self : BaseAudioContext, real : ArrayView[Double], imag : ArrayView[Double], disable_normalization? : Bool) -> PeriodicWave raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_baseaudiocontext_create_periodic_wave(self, FixedArray::from_array(real), FixedArray::from_array(imag), @JsRuntime.from_option_undef(disable_normalization))) }))
+pub fn BaseAudioContext::create_periodic_wave(
+  self : BaseAudioContext,
+  real : ArrayView[Double],
+  imag : ArrayView[Double],
+  disable_normalization? : Bool,
+) -> PeriodicWave raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_baseaudiocontext_create_periodic_wave(
+          self,
+          FixedArray::from_array(real),
+          FixedArray::from_array(imag),
+          @JsRuntime.from_option_undef(disable_normalization),
+        ),
+      )
+    }),
+  )
 }
 
 // skip BaseAudioContext.createScriptProcessor: unknown interface ScriptProcessorNode
+
 ///|
-extern "js" fn webaudio_baseaudiocontext_create_stereo_panner(baseaudiocontext_self : BaseAudioContext) -> StereoPannerNode =
+extern "js" fn webaudio_baseaudiocontext_create_stereo_panner(
+  baseaudiocontext_self : BaseAudioContext,
+) -> StereoPannerNode =
   #| (baseaudiocontext_self) => baseaudiocontext_self.createStereoPanner()
 
 ///|
 /// Calls `BaseAudioContext.prototype.createStereoPanner()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/createStereoPanner
-pub fn BaseAudioContext::create_stereo_panner(self : BaseAudioContext) -> StereoPannerNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_baseaudiocontext_create_stereo_panner(self)) }))
+pub fn BaseAudioContext::create_stereo_panner(
+  self : BaseAudioContext,
+) -> StereoPannerNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_baseaudiocontext_create_stereo_panner(self))
+    }),
+  )
 }
 
 // skip BaseAudioContext.createWaveShaper: unknown interface WaveShaperNode
+
 ///|
-extern "js" fn webaudio_baseaudiocontext_decode_audio_data(baseaudiocontext_self : BaseAudioContext, audio_data : Bytes, success_callback : @JsRuntime.Any, error_callback : @JsRuntime.Any) -> @JsRuntime.Promise[AudioBuffer] =
+extern "js" fn webaudio_baseaudiocontext_decode_audio_data(
+  baseaudiocontext_self : BaseAudioContext,
+  audio_data : Bytes,
+  success_callback : @JsRuntime.Any,
+  error_callback : @JsRuntime.Any,
+) -> @JsRuntime.Promise[AudioBuffer] =
   #| (baseaudiocontext_self, audio_data, success_callback, error_callback) => baseaudiocontext_self.decodeAudioData(audio_data, success_callback, error_callback)
 
 ///|
 /// Calls `BaseAudioContext.prototype.decodeAudioData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData
-pub async fn BaseAudioContext::decode_audio_data(self : BaseAudioContext, audio_data : Bytes, success_callback? : @JsRuntime.Any, error_callback? : @JsRuntime.Any) -> AudioBuffer raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { webaudio_baseaudiocontext_decode_audio_data(self, audio_data, @JsRuntime.from_option_undef(success_callback), @JsRuntime.from_option_undef(error_callback)) }).wait()
+pub async fn BaseAudioContext::decode_audio_data(
+  self : BaseAudioContext,
+  audio_data : Bytes,
+  success_callback? : @JsRuntime.Any,
+  error_callback? : @JsRuntime.Any,
+) -> AudioBuffer raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    webaudio_baseaudiocontext_decode_audio_data(
+      self,
+      audio_data,
+      @JsRuntime.from_option_undef(success_callback),
+      @JsRuntime.from_option_undef(error_callback),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn webaudio_baseaudiocontext_add_event_listener(baseaudiocontext_self : BaseAudioContext, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_baseaudiocontext_add_event_listener(
+  baseaudiocontext_self : BaseAudioContext,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (baseaudiocontext_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4316,15 +6668,38 @@ extern "js" fn webaudio_baseaudiocontext_add_event_listener(baseaudiocontext_sel
 ///|
 /// Calls `BaseAudioContext.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/addEventListener
-pub fn BaseAudioContext::add_event_listener(self : BaseAudioContext, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_baseaudiocontext_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn BaseAudioContext::add_event_listener(
+  self : BaseAudioContext,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_baseaudiocontext_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_baseaudiocontext_remove_event_listener(baseaudiocontext_self : BaseAudioContext, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_baseaudiocontext_remove_event_listener(
+  baseaudiocontext_self : BaseAudioContext,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (baseaudiocontext_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4334,22 +6709,44 @@ extern "js" fn webaudio_baseaudiocontext_remove_event_listener(baseaudiocontext_
 ///|
 /// Calls `BaseAudioContext.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/removeEventListener
-pub fn BaseAudioContext::remove_event_listener(self : BaseAudioContext, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_baseaudiocontext_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn BaseAudioContext::remove_event_listener(
+  self : BaseAudioContext,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_baseaudiocontext_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_baseaudiocontext_dispatch_event(baseaudiocontext_self : BaseAudioContext, event : @Event.Event) -> Bool =
+extern "js" fn webaudio_baseaudiocontext_dispatch_event(
+  baseaudiocontext_self : BaseAudioContext,
+  event : @Event.Event,
+) -> Bool =
   #| (baseaudiocontext_self, event) => baseaudiocontext_self.dispatchEvent(event)
 
 ///|
 /// Calls `BaseAudioContext.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/dispatchEvent
-pub fn BaseAudioContext::dispatch_event(self : BaseAudioContext, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_baseaudiocontext_dispatch_event(self, event)) }))
+pub fn BaseAudioContext::dispatch_event(
+  self : BaseAudioContext,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_baseaudiocontext_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -4366,7 +6763,9 @@ pub fn BiquadFilterNode::as_any(self : BiquadFilterNode) -> @JsRuntime.Any = "%i
 ///|
 /// `BiquadFilterNode` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode
-pub impl @JsRuntime.JsValue for BiquadFilterNode with as_any(self : BiquadFilterNode) {
+pub impl @JsRuntime.JsValue for BiquadFilterNode with fn as_any(
+  self : BiquadFilterNode,
+) {
   self.as_any()
 }
 
@@ -4378,20 +6777,33 @@ pub fn BiquadFilterNode::as_audio_node(self : BiquadFilterNode) -> AudioNode = "
 ///|
 /// `BiquadFilterNode` inherits from `AudioNode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode
-pub impl IsAudioNode for BiquadFilterNode with as_audio_node(self : BiquadFilterNode) {
+pub impl IsAudioNode for BiquadFilterNode with fn as_audio_node(
+  self : BiquadFilterNode,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
 ///|
 /// Upcast to `EventTarget` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode
-pub fn BiquadFilterNode::as_event_target(self : BiquadFilterNode) -> @Event.EventTarget = "%identity"
+pub fn BiquadFilterNode::as_event_target(
+  self : BiquadFilterNode,
+) -> @Event.EventTarget = "%identity"
 
 ///|
 /// Subscribe to `type_` events on this `BiquadFilterNode` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode
-pub fn BiquadFilterNode::on(self : BiquadFilterNode, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn BiquadFilterNode::on(
+  self : BiquadFilterNode,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -4407,7 +6819,9 @@ extern "js" fn webaudio_biquadfilternode_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof BiquadFilterNode` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode
-pub fn[S : @JsRuntime.JsValue] BiquadFilterNode::cast(value : S) -> BiquadFilterNode? {
+pub fn[S : @JsRuntime.JsValue] BiquadFilterNode::cast(
+  value : S,
+) -> BiquadFilterNode? {
   let raw = value.as_any()
   if webaudio_biquadfilternode_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -4417,7 +6831,17 @@ pub fn[S : @JsRuntime.JsValue] BiquadFilterNode::cast(value : S) -> BiquadFilter
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_new(context : BaseAudioContext, channel_count : @JsRuntime.Any, channel_count_mode : @JsRuntime.Any, channel_interpretation : @JsRuntime.Any, type_ : @JsRuntime.Any, q : @JsRuntime.Any, detune : @JsRuntime.Any, frequency : @JsRuntime.Any, gain : @JsRuntime.Any) -> BiquadFilterNode =
+extern "js" fn webaudio_biquadfilternode_new(
+  context : BaseAudioContext,
+  channel_count : @JsRuntime.Any,
+  channel_count_mode : @JsRuntime.Any,
+  channel_interpretation : @JsRuntime.Any,
+  type_ : @JsRuntime.Any,
+  q : @JsRuntime.Any,
+  detune : @JsRuntime.Any,
+  frequency : @JsRuntime.Any,
+  gain : @JsRuntime.Any,
+) -> BiquadFilterNode =
   #| (context, channel_count, channel_count_mode, channel_interpretation, type_, q, detune, frequency, gain) => {
   #|   let _i;
   #|   if (channel_count !== undefined) (_i || (_i = {})).channelCount = channel_count;
@@ -4435,35 +6859,79 @@ extern "js" fn webaudio_biquadfilternode_new(context : BaseAudioContext, channel
 /// Creates a `BiquadFilterNode` (`new BiquadFilterNode(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode/BiquadFilterNode
-pub fn BiquadFilterNode::new(context : BaseAudioContext, channel_count? : Int, channel_count_mode? : ChannelCountMode, channel_interpretation? : ChannelInterpretation, type_? : BiquadFilterType, q? : Double, detune? : Double, frequency? : Double, gain? : Double) -> BiquadFilterNode raise @JsRuntime.JsError {
+pub fn BiquadFilterNode::new(
+  context : BaseAudioContext,
+  channel_count? : Int32,
+  channel_count_mode? : ChannelCountMode,
+  channel_interpretation? : ChannelInterpretation,
+  type_? : BiquadFilterType,
+  q? : Double,
+  detune? : Double,
+  frequency? : Double,
+  gain? : Double,
+) -> BiquadFilterNode raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_biquadfilternode_new(context, @JsRuntime.from_option_undef(channel_count), @JsRuntime.from_option_undef(channel_count_mode.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(channel_interpretation.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(type_.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(q), @JsRuntime.from_option_undef(detune), @JsRuntime.from_option_undef(frequency), @JsRuntime.from_option_undef(gain))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_biquadfilternode_new(
+          context,
+          @JsRuntime.from_option_undef(channel_count),
+          @JsRuntime.from_option_undef(
+            channel_count_mode.map(fn(v) { v.to_string() }),
+          ),
+          @JsRuntime.from_option_undef(
+            channel_interpretation.map(fn(v) { v.to_string() }),
+          ),
+          @JsRuntime.from_option_undef(type_.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(q),
+          @JsRuntime.from_option_undef(detune),
+          @JsRuntime.from_option_undef(frequency),
+          @JsRuntime.from_option_undef(gain),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_get_type_(biquadfilternode_self : BiquadFilterNode) -> String =
+extern "js" fn webaudio_biquadfilternode_get_type_(
+  biquadfilternode_self : BiquadFilterNode,
+) -> String =
   #| (biquadfilternode_self) => biquadfilternode_self.type
 
 ///|
 /// Reads `BiquadFilterNode.prototype.type`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode/type
 pub fn BiquadFilterNode::type_(self : BiquadFilterNode) -> BiquadFilterType {
-  (match BiquadFilterType::from_string(webaudio_biquadfilternode_get_type_(self)) { Some(v) => v; None => abort("unexpected BiquadFilterType") })
+  match
+    BiquadFilterType::from_string(webaudio_biquadfilternode_get_type_(self)) {
+    Some(v) => v
+    None => abort("unexpected BiquadFilterType")
+  }
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_set_type_(biquadfilternode_self : BiquadFilterNode, value : String) -> Unit =
+extern "js" fn webaudio_biquadfilternode_set_type_(
+  biquadfilternode_self : BiquadFilterNode,
+  value : String,
+) -> Unit =
   #| (biquadfilternode_self, value) => { biquadfilternode_self.type = value; }
 
 ///|
 /// Sets `BiquadFilterNode.prototype.type`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode/type
-pub fn BiquadFilterNode::set_type_(self : BiquadFilterNode, value : BiquadFilterType) -> Unit {
+pub fn BiquadFilterNode::set_type_(
+  self : BiquadFilterNode,
+  value : BiquadFilterType,
+) -> Unit {
   webaudio_biquadfilternode_set_type_(self, value.to_string())
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_get_frequency(biquadfilternode_self : BiquadFilterNode) -> AudioParam =
+extern "js" fn webaudio_biquadfilternode_get_frequency(
+  biquadfilternode_self : BiquadFilterNode,
+) -> AudioParam =
   #| (biquadfilternode_self) => biquadfilternode_self.frequency
 
 ///|
@@ -4474,7 +6942,9 @@ pub fn BiquadFilterNode::frequency(self : BiquadFilterNode) -> AudioParam {
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_get_detune(biquadfilternode_self : BiquadFilterNode) -> AudioParam =
+extern "js" fn webaudio_biquadfilternode_get_detune(
+  biquadfilternode_self : BiquadFilterNode,
+) -> AudioParam =
   #| (biquadfilternode_self) => biquadfilternode_self.detune
 
 ///|
@@ -4485,7 +6955,9 @@ pub fn BiquadFilterNode::detune(self : BiquadFilterNode) -> AudioParam {
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_get_q(biquadfilternode_self : BiquadFilterNode) -> AudioParam =
+extern "js" fn webaudio_biquadfilternode_get_q(
+  biquadfilternode_self : BiquadFilterNode,
+) -> AudioParam =
   #| (biquadfilternode_self) => biquadfilternode_self.Q
 
 ///|
@@ -4496,7 +6968,9 @@ pub fn BiquadFilterNode::q(self : BiquadFilterNode) -> AudioParam {
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_get_gain(biquadfilternode_self : BiquadFilterNode) -> AudioParam =
+extern "js" fn webaudio_biquadfilternode_get_gain(
+  biquadfilternode_self : BiquadFilterNode,
+) -> AudioParam =
   #| (biquadfilternode_self) => biquadfilternode_self.gain
 
 ///|
@@ -4507,144 +6981,263 @@ pub fn BiquadFilterNode::gain(self : BiquadFilterNode) -> AudioParam {
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_get_frequency_response(biquadfilternode_self : BiquadFilterNode, frequency_hz : @ArrayBuffer.Float32Array, mag_response : @ArrayBuffer.Float32Array, phase_response : @ArrayBuffer.Float32Array) -> Unit =
+extern "js" fn webaudio_biquadfilternode_get_frequency_response(
+  biquadfilternode_self : BiquadFilterNode,
+  frequency_hz : @ArrayBuffer.Float32Array,
+  mag_response : @ArrayBuffer.Float32Array,
+  phase_response : @ArrayBuffer.Float32Array,
+) -> Unit =
   #| (biquadfilternode_self, frequency_hz, mag_response, phase_response) => biquadfilternode_self.getFrequencyResponse(frequency_hz, mag_response, phase_response)
 
 ///|
 /// Calls `BiquadFilterNode.prototype.getFrequencyResponse()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode/getFrequencyResponse
-pub fn BiquadFilterNode::get_frequency_response(self : BiquadFilterNode, frequency_hz : @ArrayBuffer.Float32Array, mag_response : @ArrayBuffer.Float32Array, phase_response : @ArrayBuffer.Float32Array) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_biquadfilternode_get_frequency_response(self, frequency_hz, mag_response, phase_response)
-    @JsRuntime.undefined()
-  }))
+pub fn BiquadFilterNode::get_frequency_response(
+  self : BiquadFilterNode,
+  frequency_hz : @ArrayBuffer.Float32Array,
+  mag_response : @ArrayBuffer.Float32Array,
+  phase_response : @ArrayBuffer.Float32Array,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_biquadfilternode_get_frequency_response(
+        self, frequency_hz, mag_response, phase_response,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_connect(biquadfilternode_self : BiquadFilterNode, destination_node : AudioNode, output : @JsRuntime.Any, input : @JsRuntime.Any) -> AudioNode =
+extern "js" fn webaudio_biquadfilternode_connect(
+  biquadfilternode_self : BiquadFilterNode,
+  destination_node : AudioNode,
+  output : @JsRuntime.Any,
+  input : @JsRuntime.Any,
+) -> AudioNode =
   #| (biquadfilternode_self, destination_node, output, input) => biquadfilternode_self.connect(destination_node, output, input)
 
 ///|
 /// Calls `BiquadFilterNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode/connect
-pub fn BiquadFilterNode::connect(self : BiquadFilterNode, destination_node : AudioNode, output? : Int, input? : Int) -> AudioNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_biquadfilternode_connect(self, destination_node, @JsRuntime.from_option_undef(output), @JsRuntime.from_option_undef(input))) }))
+pub fn BiquadFilterNode::connect(
+  self : BiquadFilterNode,
+  destination_node : AudioNode,
+  output? : Int32,
+  input? : Int32,
+) -> AudioNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_biquadfilternode_connect(
+          self,
+          destination_node,
+          @JsRuntime.from_option_undef(output),
+          @JsRuntime.from_option_undef(input),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_connect_audio_param(biquadfilternode_self : BiquadFilterNode, destination_param : AudioParam, output : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_biquadfilternode_connect_audio_param(
+  biquadfilternode_self : BiquadFilterNode,
+  destination_param : AudioParam,
+  output : @JsRuntime.Any,
+) -> Unit =
   #| (biquadfilternode_self, destination_param, output) => biquadfilternode_self.connect(destination_param, output)
 
 ///|
 /// Calls `BiquadFilterNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode/connect
-pub fn BiquadFilterNode::connect_audio_param(self : BiquadFilterNode, destination_param : AudioParam, output? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_biquadfilternode_connect_audio_param(self, destination_param, @JsRuntime.from_option_undef(output))
-    @JsRuntime.undefined()
-  }))
+pub fn BiquadFilterNode::connect_audio_param(
+  self : BiquadFilterNode,
+  destination_param : AudioParam,
+  output? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_biquadfilternode_connect_audio_param(
+        self,
+        destination_param,
+        @JsRuntime.from_option_undef(output),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_disconnect(biquadfilternode_self : BiquadFilterNode) -> Unit =
+extern "js" fn webaudio_biquadfilternode_disconnect(
+  biquadfilternode_self : BiquadFilterNode,
+) -> Unit =
   #| (biquadfilternode_self) => biquadfilternode_self.disconnect()
 
 ///|
 /// Calls `BiquadFilterNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode/disconnect
-pub fn BiquadFilterNode::disconnect(self : BiquadFilterNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_biquadfilternode_disconnect(self)
-    @JsRuntime.undefined()
-  }))
+pub fn BiquadFilterNode::disconnect(
+  self : BiquadFilterNode,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_biquadfilternode_disconnect(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_disconnect_int(biquadfilternode_self : BiquadFilterNode, output : Int) -> Unit =
+extern "js" fn webaudio_biquadfilternode_disconnect_int(
+  biquadfilternode_self : BiquadFilterNode,
+  output : Int32,
+) -> Unit =
   #| (biquadfilternode_self, output) => biquadfilternode_self.disconnect(output)
 
 ///|
 /// Calls `BiquadFilterNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode/disconnect
-pub fn BiquadFilterNode::disconnect_int(self : BiquadFilterNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_biquadfilternode_disconnect_int(self, output)
-    @JsRuntime.undefined()
-  }))
+pub fn BiquadFilterNode::disconnect_int(
+  self : BiquadFilterNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_biquadfilternode_disconnect_int(self, output)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_disconnect_audio_node(biquadfilternode_self : BiquadFilterNode, destination_node : AudioNode) -> Unit =
+extern "js" fn webaudio_biquadfilternode_disconnect_audio_node(
+  biquadfilternode_self : BiquadFilterNode,
+  destination_node : AudioNode,
+) -> Unit =
   #| (biquadfilternode_self, destination_node) => biquadfilternode_self.disconnect(destination_node)
 
 ///|
 /// Calls `BiquadFilterNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode/disconnect
-pub fn BiquadFilterNode::disconnect_audio_node(self : BiquadFilterNode, destination_node : AudioNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_biquadfilternode_disconnect_audio_node(self, destination_node)
-    @JsRuntime.undefined()
-  }))
+pub fn BiquadFilterNode::disconnect_audio_node(
+  self : BiquadFilterNode,
+  destination_node : AudioNode,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_biquadfilternode_disconnect_audio_node(self, destination_node)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_disconnect_audio_node_destination_node(biquadfilternode_self : BiquadFilterNode, destination_node : AudioNode, output : Int) -> Unit =
+extern "js" fn webaudio_biquadfilternode_disconnect_audio_node_destination_node(
+  biquadfilternode_self : BiquadFilterNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit =
   #| (biquadfilternode_self, destination_node, output) => biquadfilternode_self.disconnect(destination_node, output)
 
 ///|
 /// Calls `BiquadFilterNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode/disconnect
-pub fn BiquadFilterNode::disconnect_audio_node_destination_node(self : BiquadFilterNode, destination_node : AudioNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_biquadfilternode_disconnect_audio_node_destination_node(self, destination_node, output)
-    @JsRuntime.undefined()
-  }))
+pub fn BiquadFilterNode::disconnect_audio_node_destination_node(
+  self : BiquadFilterNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_biquadfilternode_disconnect_audio_node_destination_node(
+        self, destination_node, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_disconnect_audio_node_destination_node_output(biquadfilternode_self : BiquadFilterNode, destination_node : AudioNode, output : Int, input : Int) -> Unit =
+extern "js" fn webaudio_biquadfilternode_disconnect_audio_node_destination_node_output(
+  biquadfilternode_self : BiquadFilterNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit =
   #| (biquadfilternode_self, destination_node, output, input) => biquadfilternode_self.disconnect(destination_node, output, input)
 
 ///|
 /// Calls `BiquadFilterNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode/disconnect
-pub fn BiquadFilterNode::disconnect_audio_node_destination_node_output(self : BiquadFilterNode, destination_node : AudioNode, output : Int, input : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_biquadfilternode_disconnect_audio_node_destination_node_output(self, destination_node, output, input)
-    @JsRuntime.undefined()
-  }))
+pub fn BiquadFilterNode::disconnect_audio_node_destination_node_output(
+  self : BiquadFilterNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_biquadfilternode_disconnect_audio_node_destination_node_output(
+        self, destination_node, output, input,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_disconnect_audio_param(biquadfilternode_self : BiquadFilterNode, destination_param : AudioParam) -> Unit =
+extern "js" fn webaudio_biquadfilternode_disconnect_audio_param(
+  biquadfilternode_self : BiquadFilterNode,
+  destination_param : AudioParam,
+) -> Unit =
   #| (biquadfilternode_self, destination_param) => biquadfilternode_self.disconnect(destination_param)
 
 ///|
 /// Calls `BiquadFilterNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode/disconnect
-pub fn BiquadFilterNode::disconnect_audio_param(self : BiquadFilterNode, destination_param : AudioParam) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_biquadfilternode_disconnect_audio_param(self, destination_param)
-    @JsRuntime.undefined()
-  }))
+pub fn BiquadFilterNode::disconnect_audio_param(
+  self : BiquadFilterNode,
+  destination_param : AudioParam,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_biquadfilternode_disconnect_audio_param(self, destination_param)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_disconnect_audio_param_destination_param(biquadfilternode_self : BiquadFilterNode, destination_param : AudioParam, output : Int) -> Unit =
+extern "js" fn webaudio_biquadfilternode_disconnect_audio_param_destination_param(
+  biquadfilternode_self : BiquadFilterNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit =
   #| (biquadfilternode_self, destination_param, output) => biquadfilternode_self.disconnect(destination_param, output)
 
 ///|
 /// Calls `BiquadFilterNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode/disconnect
-pub fn BiquadFilterNode::disconnect_audio_param_destination_param(self : BiquadFilterNode, destination_param : AudioParam, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_biquadfilternode_disconnect_audio_param_destination_param(self, destination_param, output)
-    @JsRuntime.undefined()
-  }))
+pub fn BiquadFilterNode::disconnect_audio_param_destination_param(
+  self : BiquadFilterNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_biquadfilternode_disconnect_audio_param_destination_param(
+        self, destination_param, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_get_context(biquadfilternode_self : BiquadFilterNode) -> BaseAudioContext =
+extern "js" fn webaudio_biquadfilternode_get_context(
+  biquadfilternode_self : BiquadFilterNode,
+) -> BaseAudioContext =
   #| (biquadfilternode_self) => biquadfilternode_self.context
 
 ///|
@@ -4655,95 +7248,147 @@ pub fn BiquadFilterNode::context(self : BiquadFilterNode) -> BaseAudioContext {
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_get_number_of_inputs(biquadfilternode_self : BiquadFilterNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_biquadfilternode_get_number_of_inputs(
+  biquadfilternode_self : BiquadFilterNode,
+) -> @JsRuntime.Any =
   #| (biquadfilternode_self) => ((biquadfilternode_self.numberOfInputs) | 0)
 
 ///|
 /// Reads `BiquadFilterNode.prototype.numberOfInputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode/numberOfInputs
-pub fn BiquadFilterNode::number_of_inputs(self : BiquadFilterNode) -> Int {
+pub fn BiquadFilterNode::number_of_inputs(self : BiquadFilterNode) -> Int32 {
   @JsRuntime.to_int32(webaudio_biquadfilternode_get_number_of_inputs(self))
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_get_number_of_outputs(biquadfilternode_self : BiquadFilterNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_biquadfilternode_get_number_of_outputs(
+  biquadfilternode_self : BiquadFilterNode,
+) -> @JsRuntime.Any =
   #| (biquadfilternode_self) => ((biquadfilternode_self.numberOfOutputs) | 0)
 
 ///|
 /// Reads `BiquadFilterNode.prototype.numberOfOutputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode/numberOfOutputs
-pub fn BiquadFilterNode::number_of_outputs(self : BiquadFilterNode) -> Int {
+pub fn BiquadFilterNode::number_of_outputs(self : BiquadFilterNode) -> Int32 {
   @JsRuntime.to_int32(webaudio_biquadfilternode_get_number_of_outputs(self))
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_get_channel_count(biquadfilternode_self : BiquadFilterNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_biquadfilternode_get_channel_count(
+  biquadfilternode_self : BiquadFilterNode,
+) -> @JsRuntime.Any =
   #| (biquadfilternode_self) => ((biquadfilternode_self.channelCount) | 0)
 
 ///|
 /// Reads `BiquadFilterNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode/channelCount
-pub fn BiquadFilterNode::channel_count(self : BiquadFilterNode) -> Int {
+pub fn BiquadFilterNode::channel_count(self : BiquadFilterNode) -> Int32 {
   @JsRuntime.to_int32(webaudio_biquadfilternode_get_channel_count(self))
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_set_channel_count(biquadfilternode_self : BiquadFilterNode, value : Int) -> Unit =
+extern "js" fn webaudio_biquadfilternode_set_channel_count(
+  biquadfilternode_self : BiquadFilterNode,
+  value : Int32,
+) -> Unit =
   #| (biquadfilternode_self, value) => { biquadfilternode_self.channelCount = value; }
 
 ///|
 /// Sets `BiquadFilterNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode/channelCount
-pub fn BiquadFilterNode::set_channel_count(self : BiquadFilterNode, value : Int) -> Unit {
+pub fn BiquadFilterNode::set_channel_count(
+  self : BiquadFilterNode,
+  value : Int32,
+) -> Unit {
   webaudio_biquadfilternode_set_channel_count(self, value)
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_get_channel_count_mode(biquadfilternode_self : BiquadFilterNode) -> String =
+extern "js" fn webaudio_biquadfilternode_get_channel_count_mode(
+  biquadfilternode_self : BiquadFilterNode,
+) -> String =
   #| (biquadfilternode_self) => biquadfilternode_self.channelCountMode
 
 ///|
 /// Reads `BiquadFilterNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode/channelCountMode
-pub fn BiquadFilterNode::channel_count_mode(self : BiquadFilterNode) -> ChannelCountMode {
-  (match ChannelCountMode::from_string(webaudio_biquadfilternode_get_channel_count_mode(self)) { Some(v) => v; None => abort("unexpected ChannelCountMode") })
+pub fn BiquadFilterNode::channel_count_mode(
+  self : BiquadFilterNode,
+) -> ChannelCountMode {
+  match
+    ChannelCountMode::from_string(
+      webaudio_biquadfilternode_get_channel_count_mode(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelCountMode")
+  }
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_set_channel_count_mode(biquadfilternode_self : BiquadFilterNode, value : String) -> Unit =
+extern "js" fn webaudio_biquadfilternode_set_channel_count_mode(
+  biquadfilternode_self : BiquadFilterNode,
+  value : String,
+) -> Unit =
   #| (biquadfilternode_self, value) => { biquadfilternode_self.channelCountMode = value; }
 
 ///|
 /// Sets `BiquadFilterNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode/channelCountMode
-pub fn BiquadFilterNode::set_channel_count_mode(self : BiquadFilterNode, value : ChannelCountMode) -> Unit {
+pub fn BiquadFilterNode::set_channel_count_mode(
+  self : BiquadFilterNode,
+  value : ChannelCountMode,
+) -> Unit {
   webaudio_biquadfilternode_set_channel_count_mode(self, value.to_string())
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_get_channel_interpretation(biquadfilternode_self : BiquadFilterNode) -> String =
+extern "js" fn webaudio_biquadfilternode_get_channel_interpretation(
+  biquadfilternode_self : BiquadFilterNode,
+) -> String =
   #| (biquadfilternode_self) => biquadfilternode_self.channelInterpretation
 
 ///|
 /// Reads `BiquadFilterNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode/channelInterpretation
-pub fn BiquadFilterNode::channel_interpretation(self : BiquadFilterNode) -> ChannelInterpretation {
-  (match ChannelInterpretation::from_string(webaudio_biquadfilternode_get_channel_interpretation(self)) { Some(v) => v; None => abort("unexpected ChannelInterpretation") })
+pub fn BiquadFilterNode::channel_interpretation(
+  self : BiquadFilterNode,
+) -> ChannelInterpretation {
+  match
+    ChannelInterpretation::from_string(
+      webaudio_biquadfilternode_get_channel_interpretation(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelInterpretation")
+  }
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_set_channel_interpretation(biquadfilternode_self : BiquadFilterNode, value : String) -> Unit =
+extern "js" fn webaudio_biquadfilternode_set_channel_interpretation(
+  biquadfilternode_self : BiquadFilterNode,
+  value : String,
+) -> Unit =
   #| (biquadfilternode_self, value) => { biquadfilternode_self.channelInterpretation = value; }
 
 ///|
 /// Sets `BiquadFilterNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode/channelInterpretation
-pub fn BiquadFilterNode::set_channel_interpretation(self : BiquadFilterNode, value : ChannelInterpretation) -> Unit {
+pub fn BiquadFilterNode::set_channel_interpretation(
+  self : BiquadFilterNode,
+  value : ChannelInterpretation,
+) -> Unit {
   webaudio_biquadfilternode_set_channel_interpretation(self, value.to_string())
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_add_event_listener(biquadfilternode_self : BiquadFilterNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_biquadfilternode_add_event_listener(
+  biquadfilternode_self : BiquadFilterNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (biquadfilternode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4756,15 +7401,38 @@ extern "js" fn webaudio_biquadfilternode_add_event_listener(biquadfilternode_sel
 ///|
 /// Calls `BiquadFilterNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode/addEventListener
-pub fn BiquadFilterNode::add_event_listener(self : BiquadFilterNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_biquadfilternode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn BiquadFilterNode::add_event_listener(
+  self : BiquadFilterNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_biquadfilternode_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_remove_event_listener(biquadfilternode_self : BiquadFilterNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_biquadfilternode_remove_event_listener(
+  biquadfilternode_self : BiquadFilterNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (biquadfilternode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4774,22 +7442,44 @@ extern "js" fn webaudio_biquadfilternode_remove_event_listener(biquadfilternode_
 ///|
 /// Calls `BiquadFilterNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode/removeEventListener
-pub fn BiquadFilterNode::remove_event_listener(self : BiquadFilterNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_biquadfilternode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn BiquadFilterNode::remove_event_listener(
+  self : BiquadFilterNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_biquadfilternode_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_dispatch_event(biquadfilternode_self : BiquadFilterNode, event : @Event.Event) -> Bool =
+extern "js" fn webaudio_biquadfilternode_dispatch_event(
+  biquadfilternode_self : BiquadFilterNode,
+  event : @Event.Event,
+) -> Bool =
   #| (biquadfilternode_self, event) => biquadfilternode_self.dispatchEvent(event)
 
 ///|
 /// Calls `BiquadFilterNode.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode/dispatchEvent
-pub fn BiquadFilterNode::dispatch_event(self : BiquadFilterNode, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_biquadfilternode_dispatch_event(self, event)) }))
+pub fn BiquadFilterNode::dispatch_event(
+  self : BiquadFilterNode,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_biquadfilternode_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -4806,7 +7496,9 @@ pub fn StereoPannerNode::as_any(self : StereoPannerNode) -> @JsRuntime.Any = "%i
 ///|
 /// `StereoPannerNode` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode
-pub impl @JsRuntime.JsValue for StereoPannerNode with as_any(self : StereoPannerNode) {
+pub impl @JsRuntime.JsValue for StereoPannerNode with fn as_any(
+  self : StereoPannerNode,
+) {
   self.as_any()
 }
 
@@ -4818,20 +7510,33 @@ pub fn StereoPannerNode::as_audio_node(self : StereoPannerNode) -> AudioNode = "
 ///|
 /// `StereoPannerNode` inherits from `AudioNode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode
-pub impl IsAudioNode for StereoPannerNode with as_audio_node(self : StereoPannerNode) {
+pub impl IsAudioNode for StereoPannerNode with fn as_audio_node(
+  self : StereoPannerNode,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
 ///|
 /// Upcast to `EventTarget` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode
-pub fn StereoPannerNode::as_event_target(self : StereoPannerNode) -> @Event.EventTarget = "%identity"
+pub fn StereoPannerNode::as_event_target(
+  self : StereoPannerNode,
+) -> @Event.EventTarget = "%identity"
 
 ///|
 /// Subscribe to `type_` events on this `StereoPannerNode` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode
-pub fn StereoPannerNode::on(self : StereoPannerNode, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn StereoPannerNode::on(
+  self : StereoPannerNode,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -4847,7 +7552,9 @@ extern "js" fn webaudio_stereopannernode_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof StereoPannerNode` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode
-pub fn[S : @JsRuntime.JsValue] StereoPannerNode::cast(value : S) -> StereoPannerNode? {
+pub fn[S : @JsRuntime.JsValue] StereoPannerNode::cast(
+  value : S,
+) -> StereoPannerNode? {
   let raw = value.as_any()
   if webaudio_stereopannernode_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -4857,7 +7564,13 @@ pub fn[S : @JsRuntime.JsValue] StereoPannerNode::cast(value : S) -> StereoPanner
 }
 
 ///|
-extern "js" fn webaudio_stereopannernode_new(context : BaseAudioContext, channel_count : @JsRuntime.Any, channel_count_mode : @JsRuntime.Any, channel_interpretation : @JsRuntime.Any, pan : @JsRuntime.Any) -> StereoPannerNode =
+extern "js" fn webaudio_stereopannernode_new(
+  context : BaseAudioContext,
+  channel_count : @JsRuntime.Any,
+  channel_count_mode : @JsRuntime.Any,
+  channel_interpretation : @JsRuntime.Any,
+  pan : @JsRuntime.Any,
+) -> StereoPannerNode =
   #| (context, channel_count, channel_count_mode, channel_interpretation, pan) => {
   #|   let _i;
   #|   if (channel_count !== undefined) (_i || (_i = {})).channelCount = channel_count;
@@ -4871,13 +7584,37 @@ extern "js" fn webaudio_stereopannernode_new(context : BaseAudioContext, channel
 /// Creates a `StereoPannerNode` (`new StereoPannerNode(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode/StereoPannerNode
-pub fn StereoPannerNode::new(context : BaseAudioContext, channel_count? : Int, channel_count_mode? : ChannelCountMode, channel_interpretation? : ChannelInterpretation, pan? : Double) -> StereoPannerNode raise @JsRuntime.JsError {
+pub fn StereoPannerNode::new(
+  context : BaseAudioContext,
+  channel_count? : Int32,
+  channel_count_mode? : ChannelCountMode,
+  channel_interpretation? : ChannelInterpretation,
+  pan? : Double,
+) -> StereoPannerNode raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_stereopannernode_new(context, @JsRuntime.from_option_undef(channel_count), @JsRuntime.from_option_undef(channel_count_mode.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(channel_interpretation.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(pan))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_stereopannernode_new(
+          context,
+          @JsRuntime.from_option_undef(channel_count),
+          @JsRuntime.from_option_undef(
+            channel_count_mode.map(fn(v) { v.to_string() }),
+          ),
+          @JsRuntime.from_option_undef(
+            channel_interpretation.map(fn(v) { v.to_string() }),
+          ),
+          @JsRuntime.from_option_undef(pan),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_stereopannernode_get_pan(stereopannernode_self : StereoPannerNode) -> AudioParam =
+extern "js" fn webaudio_stereopannernode_get_pan(
+  stereopannernode_self : StereoPannerNode,
+) -> AudioParam =
   #| (stereopannernode_self) => stereopannernode_self.pan
 
 ///|
@@ -4888,130 +7625,235 @@ pub fn StereoPannerNode::pan(self : StereoPannerNode) -> AudioParam {
 }
 
 ///|
-extern "js" fn webaudio_stereopannernode_connect(stereopannernode_self : StereoPannerNode, destination_node : AudioNode, output : @JsRuntime.Any, input : @JsRuntime.Any) -> AudioNode =
+extern "js" fn webaudio_stereopannernode_connect(
+  stereopannernode_self : StereoPannerNode,
+  destination_node : AudioNode,
+  output : @JsRuntime.Any,
+  input : @JsRuntime.Any,
+) -> AudioNode =
   #| (stereopannernode_self, destination_node, output, input) => stereopannernode_self.connect(destination_node, output, input)
 
 ///|
 /// Calls `StereoPannerNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode/connect
-pub fn StereoPannerNode::connect(self : StereoPannerNode, destination_node : AudioNode, output? : Int, input? : Int) -> AudioNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_stereopannernode_connect(self, destination_node, @JsRuntime.from_option_undef(output), @JsRuntime.from_option_undef(input))) }))
+pub fn StereoPannerNode::connect(
+  self : StereoPannerNode,
+  destination_node : AudioNode,
+  output? : Int32,
+  input? : Int32,
+) -> AudioNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_stereopannernode_connect(
+          self,
+          destination_node,
+          @JsRuntime.from_option_undef(output),
+          @JsRuntime.from_option_undef(input),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_stereopannernode_connect_audio_param(stereopannernode_self : StereoPannerNode, destination_param : AudioParam, output : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_stereopannernode_connect_audio_param(
+  stereopannernode_self : StereoPannerNode,
+  destination_param : AudioParam,
+  output : @JsRuntime.Any,
+) -> Unit =
   #| (stereopannernode_self, destination_param, output) => stereopannernode_self.connect(destination_param, output)
 
 ///|
 /// Calls `StereoPannerNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode/connect
-pub fn StereoPannerNode::connect_audio_param(self : StereoPannerNode, destination_param : AudioParam, output? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_stereopannernode_connect_audio_param(self, destination_param, @JsRuntime.from_option_undef(output))
-    @JsRuntime.undefined()
-  }))
+pub fn StereoPannerNode::connect_audio_param(
+  self : StereoPannerNode,
+  destination_param : AudioParam,
+  output? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_stereopannernode_connect_audio_param(
+        self,
+        destination_param,
+        @JsRuntime.from_option_undef(output),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_stereopannernode_disconnect(stereopannernode_self : StereoPannerNode) -> Unit =
+extern "js" fn webaudio_stereopannernode_disconnect(
+  stereopannernode_self : StereoPannerNode,
+) -> Unit =
   #| (stereopannernode_self) => stereopannernode_self.disconnect()
 
 ///|
 /// Calls `StereoPannerNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode/disconnect
-pub fn StereoPannerNode::disconnect(self : StereoPannerNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_stereopannernode_disconnect(self)
-    @JsRuntime.undefined()
-  }))
+pub fn StereoPannerNode::disconnect(
+  self : StereoPannerNode,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_stereopannernode_disconnect(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_stereopannernode_disconnect_int(stereopannernode_self : StereoPannerNode, output : Int) -> Unit =
+extern "js" fn webaudio_stereopannernode_disconnect_int(
+  stereopannernode_self : StereoPannerNode,
+  output : Int32,
+) -> Unit =
   #| (stereopannernode_self, output) => stereopannernode_self.disconnect(output)
 
 ///|
 /// Calls `StereoPannerNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode/disconnect
-pub fn StereoPannerNode::disconnect_int(self : StereoPannerNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_stereopannernode_disconnect_int(self, output)
-    @JsRuntime.undefined()
-  }))
+pub fn StereoPannerNode::disconnect_int(
+  self : StereoPannerNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_stereopannernode_disconnect_int(self, output)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_stereopannernode_disconnect_audio_node(stereopannernode_self : StereoPannerNode, destination_node : AudioNode) -> Unit =
+extern "js" fn webaudio_stereopannernode_disconnect_audio_node(
+  stereopannernode_self : StereoPannerNode,
+  destination_node : AudioNode,
+) -> Unit =
   #| (stereopannernode_self, destination_node) => stereopannernode_self.disconnect(destination_node)
 
 ///|
 /// Calls `StereoPannerNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode/disconnect
-pub fn StereoPannerNode::disconnect_audio_node(self : StereoPannerNode, destination_node : AudioNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_stereopannernode_disconnect_audio_node(self, destination_node)
-    @JsRuntime.undefined()
-  }))
+pub fn StereoPannerNode::disconnect_audio_node(
+  self : StereoPannerNode,
+  destination_node : AudioNode,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_stereopannernode_disconnect_audio_node(self, destination_node)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_stereopannernode_disconnect_audio_node_destination_node(stereopannernode_self : StereoPannerNode, destination_node : AudioNode, output : Int) -> Unit =
+extern "js" fn webaudio_stereopannernode_disconnect_audio_node_destination_node(
+  stereopannernode_self : StereoPannerNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit =
   #| (stereopannernode_self, destination_node, output) => stereopannernode_self.disconnect(destination_node, output)
 
 ///|
 /// Calls `StereoPannerNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode/disconnect
-pub fn StereoPannerNode::disconnect_audio_node_destination_node(self : StereoPannerNode, destination_node : AudioNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_stereopannernode_disconnect_audio_node_destination_node(self, destination_node, output)
-    @JsRuntime.undefined()
-  }))
+pub fn StereoPannerNode::disconnect_audio_node_destination_node(
+  self : StereoPannerNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_stereopannernode_disconnect_audio_node_destination_node(
+        self, destination_node, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_stereopannernode_disconnect_audio_node_destination_node_output(stereopannernode_self : StereoPannerNode, destination_node : AudioNode, output : Int, input : Int) -> Unit =
+extern "js" fn webaudio_stereopannernode_disconnect_audio_node_destination_node_output(
+  stereopannernode_self : StereoPannerNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit =
   #| (stereopannernode_self, destination_node, output, input) => stereopannernode_self.disconnect(destination_node, output, input)
 
 ///|
 /// Calls `StereoPannerNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode/disconnect
-pub fn StereoPannerNode::disconnect_audio_node_destination_node_output(self : StereoPannerNode, destination_node : AudioNode, output : Int, input : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_stereopannernode_disconnect_audio_node_destination_node_output(self, destination_node, output, input)
-    @JsRuntime.undefined()
-  }))
+pub fn StereoPannerNode::disconnect_audio_node_destination_node_output(
+  self : StereoPannerNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_stereopannernode_disconnect_audio_node_destination_node_output(
+        self, destination_node, output, input,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_stereopannernode_disconnect_audio_param(stereopannernode_self : StereoPannerNode, destination_param : AudioParam) -> Unit =
+extern "js" fn webaudio_stereopannernode_disconnect_audio_param(
+  stereopannernode_self : StereoPannerNode,
+  destination_param : AudioParam,
+) -> Unit =
   #| (stereopannernode_self, destination_param) => stereopannernode_self.disconnect(destination_param)
 
 ///|
 /// Calls `StereoPannerNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode/disconnect
-pub fn StereoPannerNode::disconnect_audio_param(self : StereoPannerNode, destination_param : AudioParam) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_stereopannernode_disconnect_audio_param(self, destination_param)
-    @JsRuntime.undefined()
-  }))
+pub fn StereoPannerNode::disconnect_audio_param(
+  self : StereoPannerNode,
+  destination_param : AudioParam,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_stereopannernode_disconnect_audio_param(self, destination_param)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_stereopannernode_disconnect_audio_param_destination_param(stereopannernode_self : StereoPannerNode, destination_param : AudioParam, output : Int) -> Unit =
+extern "js" fn webaudio_stereopannernode_disconnect_audio_param_destination_param(
+  stereopannernode_self : StereoPannerNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit =
   #| (stereopannernode_self, destination_param, output) => stereopannernode_self.disconnect(destination_param, output)
 
 ///|
 /// Calls `StereoPannerNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode/disconnect
-pub fn StereoPannerNode::disconnect_audio_param_destination_param(self : StereoPannerNode, destination_param : AudioParam, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_stereopannernode_disconnect_audio_param_destination_param(self, destination_param, output)
-    @JsRuntime.undefined()
-  }))
+pub fn StereoPannerNode::disconnect_audio_param_destination_param(
+  self : StereoPannerNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_stereopannernode_disconnect_audio_param_destination_param(
+        self, destination_param, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_stereopannernode_get_context(stereopannernode_self : StereoPannerNode) -> BaseAudioContext =
+extern "js" fn webaudio_stereopannernode_get_context(
+  stereopannernode_self : StereoPannerNode,
+) -> BaseAudioContext =
   #| (stereopannernode_self) => stereopannernode_self.context
 
 ///|
@@ -5022,95 +7864,147 @@ pub fn StereoPannerNode::context(self : StereoPannerNode) -> BaseAudioContext {
 }
 
 ///|
-extern "js" fn webaudio_stereopannernode_get_number_of_inputs(stereopannernode_self : StereoPannerNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_stereopannernode_get_number_of_inputs(
+  stereopannernode_self : StereoPannerNode,
+) -> @JsRuntime.Any =
   #| (stereopannernode_self) => ((stereopannernode_self.numberOfInputs) | 0)
 
 ///|
 /// Reads `StereoPannerNode.prototype.numberOfInputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode/numberOfInputs
-pub fn StereoPannerNode::number_of_inputs(self : StereoPannerNode) -> Int {
+pub fn StereoPannerNode::number_of_inputs(self : StereoPannerNode) -> Int32 {
   @JsRuntime.to_int32(webaudio_stereopannernode_get_number_of_inputs(self))
 }
 
 ///|
-extern "js" fn webaudio_stereopannernode_get_number_of_outputs(stereopannernode_self : StereoPannerNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_stereopannernode_get_number_of_outputs(
+  stereopannernode_self : StereoPannerNode,
+) -> @JsRuntime.Any =
   #| (stereopannernode_self) => ((stereopannernode_self.numberOfOutputs) | 0)
 
 ///|
 /// Reads `StereoPannerNode.prototype.numberOfOutputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode/numberOfOutputs
-pub fn StereoPannerNode::number_of_outputs(self : StereoPannerNode) -> Int {
+pub fn StereoPannerNode::number_of_outputs(self : StereoPannerNode) -> Int32 {
   @JsRuntime.to_int32(webaudio_stereopannernode_get_number_of_outputs(self))
 }
 
 ///|
-extern "js" fn webaudio_stereopannernode_get_channel_count(stereopannernode_self : StereoPannerNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_stereopannernode_get_channel_count(
+  stereopannernode_self : StereoPannerNode,
+) -> @JsRuntime.Any =
   #| (stereopannernode_self) => ((stereopannernode_self.channelCount) | 0)
 
 ///|
 /// Reads `StereoPannerNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode/channelCount
-pub fn StereoPannerNode::channel_count(self : StereoPannerNode) -> Int {
+pub fn StereoPannerNode::channel_count(self : StereoPannerNode) -> Int32 {
   @JsRuntime.to_int32(webaudio_stereopannernode_get_channel_count(self))
 }
 
 ///|
-extern "js" fn webaudio_stereopannernode_set_channel_count(stereopannernode_self : StereoPannerNode, value : Int) -> Unit =
+extern "js" fn webaudio_stereopannernode_set_channel_count(
+  stereopannernode_self : StereoPannerNode,
+  value : Int32,
+) -> Unit =
   #| (stereopannernode_self, value) => { stereopannernode_self.channelCount = value; }
 
 ///|
 /// Sets `StereoPannerNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode/channelCount
-pub fn StereoPannerNode::set_channel_count(self : StereoPannerNode, value : Int) -> Unit {
+pub fn StereoPannerNode::set_channel_count(
+  self : StereoPannerNode,
+  value : Int32,
+) -> Unit {
   webaudio_stereopannernode_set_channel_count(self, value)
 }
 
 ///|
-extern "js" fn webaudio_stereopannernode_get_channel_count_mode(stereopannernode_self : StereoPannerNode) -> String =
+extern "js" fn webaudio_stereopannernode_get_channel_count_mode(
+  stereopannernode_self : StereoPannerNode,
+) -> String =
   #| (stereopannernode_self) => stereopannernode_self.channelCountMode
 
 ///|
 /// Reads `StereoPannerNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode/channelCountMode
-pub fn StereoPannerNode::channel_count_mode(self : StereoPannerNode) -> ChannelCountMode {
-  (match ChannelCountMode::from_string(webaudio_stereopannernode_get_channel_count_mode(self)) { Some(v) => v; None => abort("unexpected ChannelCountMode") })
+pub fn StereoPannerNode::channel_count_mode(
+  self : StereoPannerNode,
+) -> ChannelCountMode {
+  match
+    ChannelCountMode::from_string(
+      webaudio_stereopannernode_get_channel_count_mode(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelCountMode")
+  }
 }
 
 ///|
-extern "js" fn webaudio_stereopannernode_set_channel_count_mode(stereopannernode_self : StereoPannerNode, value : String) -> Unit =
+extern "js" fn webaudio_stereopannernode_set_channel_count_mode(
+  stereopannernode_self : StereoPannerNode,
+  value : String,
+) -> Unit =
   #| (stereopannernode_self, value) => { stereopannernode_self.channelCountMode = value; }
 
 ///|
 /// Sets `StereoPannerNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode/channelCountMode
-pub fn StereoPannerNode::set_channel_count_mode(self : StereoPannerNode, value : ChannelCountMode) -> Unit {
+pub fn StereoPannerNode::set_channel_count_mode(
+  self : StereoPannerNode,
+  value : ChannelCountMode,
+) -> Unit {
   webaudio_stereopannernode_set_channel_count_mode(self, value.to_string())
 }
 
 ///|
-extern "js" fn webaudio_stereopannernode_get_channel_interpretation(stereopannernode_self : StereoPannerNode) -> String =
+extern "js" fn webaudio_stereopannernode_get_channel_interpretation(
+  stereopannernode_self : StereoPannerNode,
+) -> String =
   #| (stereopannernode_self) => stereopannernode_self.channelInterpretation
 
 ///|
 /// Reads `StereoPannerNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode/channelInterpretation
-pub fn StereoPannerNode::channel_interpretation(self : StereoPannerNode) -> ChannelInterpretation {
-  (match ChannelInterpretation::from_string(webaudio_stereopannernode_get_channel_interpretation(self)) { Some(v) => v; None => abort("unexpected ChannelInterpretation") })
+pub fn StereoPannerNode::channel_interpretation(
+  self : StereoPannerNode,
+) -> ChannelInterpretation {
+  match
+    ChannelInterpretation::from_string(
+      webaudio_stereopannernode_get_channel_interpretation(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelInterpretation")
+  }
 }
 
 ///|
-extern "js" fn webaudio_stereopannernode_set_channel_interpretation(stereopannernode_self : StereoPannerNode, value : String) -> Unit =
+extern "js" fn webaudio_stereopannernode_set_channel_interpretation(
+  stereopannernode_self : StereoPannerNode,
+  value : String,
+) -> Unit =
   #| (stereopannernode_self, value) => { stereopannernode_self.channelInterpretation = value; }
 
 ///|
 /// Sets `StereoPannerNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode/channelInterpretation
-pub fn StereoPannerNode::set_channel_interpretation(self : StereoPannerNode, value : ChannelInterpretation) -> Unit {
+pub fn StereoPannerNode::set_channel_interpretation(
+  self : StereoPannerNode,
+  value : ChannelInterpretation,
+) -> Unit {
   webaudio_stereopannernode_set_channel_interpretation(self, value.to_string())
 }
 
 ///|
-extern "js" fn webaudio_stereopannernode_add_event_listener(stereopannernode_self : StereoPannerNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_stereopannernode_add_event_listener(
+  stereopannernode_self : StereoPannerNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (stereopannernode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -5123,15 +8017,38 @@ extern "js" fn webaudio_stereopannernode_add_event_listener(stereopannernode_sel
 ///|
 /// Calls `StereoPannerNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode/addEventListener
-pub fn StereoPannerNode::add_event_listener(self : StereoPannerNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_stereopannernode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn StereoPannerNode::add_event_listener(
+  self : StereoPannerNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_stereopannernode_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_stereopannernode_remove_event_listener(stereopannernode_self : StereoPannerNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_stereopannernode_remove_event_listener(
+  stereopannernode_self : StereoPannerNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (stereopannernode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -5141,22 +8058,44 @@ extern "js" fn webaudio_stereopannernode_remove_event_listener(stereopannernode_
 ///|
 /// Calls `StereoPannerNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode/removeEventListener
-pub fn StereoPannerNode::remove_event_listener(self : StereoPannerNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_stereopannernode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn StereoPannerNode::remove_event_listener(
+  self : StereoPannerNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_stereopannernode_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_stereopannernode_dispatch_event(stereopannernode_self : StereoPannerNode, event : @Event.Event) -> Bool =
+extern "js" fn webaudio_stereopannernode_dispatch_event(
+  stereopannernode_self : StereoPannerNode,
+  event : @Event.Event,
+) -> Bool =
   #| (stereopannernode_self, event) => stereopannernode_self.dispatchEvent(event)
 
 ///|
 /// Calls `StereoPannerNode.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode/dispatchEvent
-pub fn StereoPannerNode::dispatch_event(self : StereoPannerNode, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_stereopannernode_dispatch_event(self, event)) }))
+pub fn StereoPannerNode::dispatch_event(
+  self : StereoPannerNode,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_stereopannernode_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -5168,37 +8107,56 @@ pub type OfflineAudioContext
 ///|
 /// View this `OfflineAudioContext` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext
-pub fn OfflineAudioContext::as_any(self : OfflineAudioContext) -> @JsRuntime.Any = "%identity"
+pub fn OfflineAudioContext::as_any(
+  self : OfflineAudioContext,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `OfflineAudioContext` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext
-pub impl @JsRuntime.JsValue for OfflineAudioContext with as_any(self : OfflineAudioContext) {
+pub impl @JsRuntime.JsValue for OfflineAudioContext with fn as_any(
+  self : OfflineAudioContext,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `BaseAudioContext` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext
-pub fn OfflineAudioContext::as_base_audio_context(self : OfflineAudioContext) -> BaseAudioContext = "%identity"
+pub fn OfflineAudioContext::as_base_audio_context(
+  self : OfflineAudioContext,
+) -> BaseAudioContext = "%identity"
 
 ///|
 /// `OfflineAudioContext` inherits from `BaseAudioContext`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext
-pub impl IsBaseAudioContext for OfflineAudioContext with as_base_audio_context(self : OfflineAudioContext) {
+pub impl IsBaseAudioContext for OfflineAudioContext with fn as_base_audio_context(
+  self : OfflineAudioContext,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
 ///|
 /// Upcast to `EventTarget` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext
-pub fn OfflineAudioContext::as_event_target(self : OfflineAudioContext) -> @Event.EventTarget = "%identity"
+pub fn OfflineAudioContext::as_event_target(
+  self : OfflineAudioContext,
+) -> @Event.EventTarget = "%identity"
 
 ///|
 /// Subscribe to `type_` events on this `OfflineAudioContext` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext
-pub fn OfflineAudioContext::on(self : OfflineAudioContext, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn OfflineAudioContext::on(
+  self : OfflineAudioContext,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -5214,7 +8172,9 @@ extern "js" fn webaudio_offlineaudiocontext_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof OfflineAudioContext` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext
-pub fn[S : @JsRuntime.JsValue] OfflineAudioContext::cast(value : S) -> OfflineAudioContext? {
+pub fn[S : @JsRuntime.JsValue] OfflineAudioContext::cast(
+  value : S,
+) -> OfflineAudioContext? {
   let raw = value.as_any()
   if webaudio_offlineaudiocontext_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -5224,7 +8184,12 @@ pub fn[S : @JsRuntime.JsValue] OfflineAudioContext::cast(value : S) -> OfflineAu
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_new(number_of_channels : @JsRuntime.Any, length : @JsRuntime.Any, sample_rate : @JsRuntime.Any, render_size_hint : @JsRuntime.Any) -> OfflineAudioContext =
+extern "js" fn webaudio_offlineaudiocontext_new(
+  number_of_channels : @JsRuntime.Any,
+  length : @JsRuntime.Any,
+  sample_rate : @JsRuntime.Any,
+  render_size_hint : @JsRuntime.Any,
+) -> OfflineAudioContext =
   #| (number_of_channels, length, sample_rate, render_size_hint) => {
   #|   const _i = {};
   #|   if (number_of_channels !== undefined) _i.numberOfChannels = number_of_channels;
@@ -5238,103 +8203,182 @@ extern "js" fn webaudio_offlineaudiocontext_new(number_of_channels : @JsRuntime.
 /// Creates a `OfflineAudioContext` (`new OfflineAudioContext(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/OfflineAudioContext
-pub fn OfflineAudioContext::new(number_of_channels? : Int, length? : Int, sample_rate~ : Double, render_size_hint? : @JsRuntime.Any) -> OfflineAudioContext raise @JsRuntime.JsError {
+pub fn OfflineAudioContext::new(
+  number_of_channels? : Int32,
+  length? : Int32,
+  sample_rate~ : Double,
+  render_size_hint? : @JsRuntime.Any,
+) -> OfflineAudioContext raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_offlineaudiocontext_new(@JsRuntime.from_option_undef(number_of_channels), @JsRuntime.from_option_undef(length), @JsRuntime.any(sample_rate), @JsRuntime.from_option_undef(render_size_hint))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_offlineaudiocontext_new(
+          @JsRuntime.from_option_undef(number_of_channels),
+          @JsRuntime.from_option_undef(length),
+          @JsRuntime.any(sample_rate),
+          @JsRuntime.from_option_undef(render_size_hint),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_new_int(number_of_channels : Int, length : Int, sample_rate : Double) -> OfflineAudioContext =
+extern "js" fn webaudio_offlineaudiocontext_new_int(
+  number_of_channels : Int32,
+  length : Int32,
+  sample_rate : Double,
+) -> OfflineAudioContext =
   #| (number_of_channels, length, sample_rate) => new OfflineAudioContext(number_of_channels, length, sample_rate)
 
 ///|
 /// Creates a `OfflineAudioContext` (`new OfflineAudioContext(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/OfflineAudioContext
-pub fn OfflineAudioContext::from_int(number_of_channels : Int, length : Int, sample_rate : Double) -> OfflineAudioContext raise @JsRuntime.JsError {
+pub fn OfflineAudioContext::from_int(
+  number_of_channels : Int32,
+  length : Int32,
+  sample_rate : Double,
+) -> OfflineAudioContext raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_offlineaudiocontext_new_int(number_of_channels, length, sample_rate)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_offlineaudiocontext_new_int(
+          number_of_channels, length, sample_rate,
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_start_rendering(offlineaudiocontext_self : OfflineAudioContext, chunk_size : @JsRuntime.Any) -> @JsRuntime.Promise[AudioBuffer] =
+extern "js" fn webaudio_offlineaudiocontext_start_rendering(
+  offlineaudiocontext_self : OfflineAudioContext,
+  chunk_size : @JsRuntime.Any,
+) -> @JsRuntime.Promise[AudioBuffer] =
   #| (offlineaudiocontext_self, chunk_size) => offlineaudiocontext_self.startRendering(chunk_size)
 
 ///|
 /// Calls `OfflineAudioContext.prototype.startRendering()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/startRendering
-pub async fn OfflineAudioContext::start_rendering(self : OfflineAudioContext, chunk_size? : Int) -> AudioBuffer raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { webaudio_offlineaudiocontext_start_rendering(self, @JsRuntime.from_option_undef(chunk_size)) }).wait()
+pub async fn OfflineAudioContext::start_rendering(
+  self : OfflineAudioContext,
+  chunk_size? : Int32,
+) -> AudioBuffer raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    webaudio_offlineaudiocontext_start_rendering(
+      self,
+      @JsRuntime.from_option_undef(chunk_size),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_resume_(offlineaudiocontext_self : OfflineAudioContext) -> @JsRuntime.Promise[Unit] =
+extern "js" fn webaudio_offlineaudiocontext_resume_(
+  offlineaudiocontext_self : OfflineAudioContext,
+) -> @JsRuntime.Promise[Unit] =
   #| (offlineaudiocontext_self) => offlineaudiocontext_self.resume()
 
 ///|
 /// Calls `OfflineAudioContext.prototype.resume()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/resume
-pub async fn OfflineAudioContext::resume_(self : OfflineAudioContext) -> Unit raise @JsRuntime.JsError {
+pub async fn OfflineAudioContext::resume_(
+  self : OfflineAudioContext,
+) -> Unit raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { webaudio_offlineaudiocontext_resume_(self) }).wait()
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_suspend(offlineaudiocontext_self : OfflineAudioContext, suspend_time : Double) -> @JsRuntime.Promise[Unit] =
+extern "js" fn webaudio_offlineaudiocontext_suspend(
+  offlineaudiocontext_self : OfflineAudioContext,
+  suspend_time : Double,
+) -> @JsRuntime.Promise[Unit] =
   #| (offlineaudiocontext_self, suspend_time) => offlineaudiocontext_self.suspend(suspend_time)
 
 ///|
 /// Calls `OfflineAudioContext.prototype.suspend()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/suspend
-pub async fn OfflineAudioContext::suspend(self : OfflineAudioContext, suspend_time : Double) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { webaudio_offlineaudiocontext_suspend(self, suspend_time) }).wait()
+pub async fn OfflineAudioContext::suspend(
+  self : OfflineAudioContext,
+  suspend_time : Double,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    webaudio_offlineaudiocontext_suspend(self, suspend_time)
+  }).wait()
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_close(offlineaudiocontext_self : OfflineAudioContext) -> @JsRuntime.Promise[Unit] =
+extern "js" fn webaudio_offlineaudiocontext_close(
+  offlineaudiocontext_self : OfflineAudioContext,
+) -> @JsRuntime.Promise[Unit] =
   #| (offlineaudiocontext_self) => offlineaudiocontext_self.close()
 
 ///|
 /// Calls `OfflineAudioContext.prototype.close()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/close
-pub async fn OfflineAudioContext::close(self : OfflineAudioContext) -> Unit raise @JsRuntime.JsError {
+pub async fn OfflineAudioContext::close(
+  self : OfflineAudioContext,
+) -> Unit raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { webaudio_offlineaudiocontext_close(self) }).wait()
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_get_length(offlineaudiocontext_self : OfflineAudioContext) -> @JsRuntime.Any =
+extern "js" fn webaudio_offlineaudiocontext_get_length(
+  offlineaudiocontext_self : OfflineAudioContext,
+) -> @JsRuntime.Any =
   #| (offlineaudiocontext_self) => ((x) => (x == null ? undefined : (x | 0)))(offlineaudiocontext_self.length)
 
 ///|
 /// Reads `OfflineAudioContext.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/length
-pub fn OfflineAudioContext::length(self : OfflineAudioContext) -> Int? {
-  (match (@JsRuntime.identity_option(webaudio_offlineaudiocontext_get_length(self)) : @JsRuntime.Any?) { None => None; Some(v) => Some(@JsRuntime.to_int32(v)) })
+pub fn OfflineAudioContext::length(self : OfflineAudioContext) -> Int32? {
+  match
+    (
+      @JsRuntime.identity_option(webaudio_offlineaudiocontext_get_length(self)) :
+      @JsRuntime.Any?) {
+    None => None
+    Some(v) => Some(@JsRuntime.to_int32(v))
+  }
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_set_oncomplete(offlineaudiocontext_self : OfflineAudioContext, value : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_offlineaudiocontext_set_oncomplete(
+  offlineaudiocontext_self : OfflineAudioContext,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (offlineaudiocontext_self, value) => { offlineaudiocontext_self.oncomplete = value; }
 
 ///|
 /// Sets `OfflineAudioContext.prototype.oncomplete`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/oncomplete
-pub fn OfflineAudioContext::set_oncomplete(self : OfflineAudioContext, value : (@Event.Event) -> Unit) -> Unit {
+pub fn OfflineAudioContext::set_oncomplete(
+  self : OfflineAudioContext,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   webaudio_offlineaudiocontext_set_oncomplete(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_get_destination(offlineaudiocontext_self : OfflineAudioContext) -> AudioDestinationNode =
+extern "js" fn webaudio_offlineaudiocontext_get_destination(
+  offlineaudiocontext_self : OfflineAudioContext,
+) -> AudioDestinationNode =
   #| (offlineaudiocontext_self) => offlineaudiocontext_self.destination
 
 ///|
 /// Reads `OfflineAudioContext.prototype.destination`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/destination
-pub fn OfflineAudioContext::destination(self : OfflineAudioContext) -> AudioDestinationNode {
+pub fn OfflineAudioContext::destination(
+  self : OfflineAudioContext,
+) -> AudioDestinationNode {
   webaudio_offlineaudiocontext_get_destination(self)
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_get_sample_rate(offlineaudiocontext_self : OfflineAudioContext) -> Double =
+extern "js" fn webaudio_offlineaudiocontext_get_sample_rate(
+  offlineaudiocontext_self : OfflineAudioContext,
+) -> Double =
   #| (offlineaudiocontext_self) => offlineaudiocontext_self.sampleRate
 
 ///|
@@ -5345,7 +8389,9 @@ pub fn OfflineAudioContext::sample_rate(self : OfflineAudioContext) -> Double {
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_get_current_time(offlineaudiocontext_self : OfflineAudioContext) -> Double =
+extern "js" fn webaudio_offlineaudiocontext_get_current_time(
+  offlineaudiocontext_self : OfflineAudioContext,
+) -> Double =
   #| (offlineaudiocontext_self) => offlineaudiocontext_self.currentTime
 
 ///|
@@ -5356,150 +8402,273 @@ pub fn OfflineAudioContext::current_time(self : OfflineAudioContext) -> Double {
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_get_listener(offlineaudiocontext_self : OfflineAudioContext) -> AudioListener =
+extern "js" fn webaudio_offlineaudiocontext_get_listener(
+  offlineaudiocontext_self : OfflineAudioContext,
+) -> AudioListener =
   #| (offlineaudiocontext_self) => offlineaudiocontext_self.listener
 
 ///|
 /// Reads `OfflineAudioContext.prototype.listener`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/listener
-pub fn OfflineAudioContext::listener(self : OfflineAudioContext) -> AudioListener {
+pub fn OfflineAudioContext::listener(
+  self : OfflineAudioContext,
+) -> AudioListener {
   webaudio_offlineaudiocontext_get_listener(self)
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_get_state(offlineaudiocontext_self : OfflineAudioContext) -> String =
+extern "js" fn webaudio_offlineaudiocontext_get_state(
+  offlineaudiocontext_self : OfflineAudioContext,
+) -> String =
   #| (offlineaudiocontext_self) => offlineaudiocontext_self.state
 
 ///|
 /// Reads `OfflineAudioContext.prototype.state`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/state
-pub fn OfflineAudioContext::state(self : OfflineAudioContext) -> AudioContextState {
-  (match AudioContextState::from_string(webaudio_offlineaudiocontext_get_state(self)) { Some(v) => v; None => abort("unexpected AudioContextState") })
+pub fn OfflineAudioContext::state(
+  self : OfflineAudioContext,
+) -> AudioContextState {
+  match
+    AudioContextState::from_string(webaudio_offlineaudiocontext_get_state(self)) {
+    Some(v) => v
+    None => abort("unexpected AudioContextState")
+  }
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_get_render_quantum_size(offlineaudiocontext_self : OfflineAudioContext) -> @JsRuntime.Any =
+extern "js" fn webaudio_offlineaudiocontext_get_render_quantum_size(
+  offlineaudiocontext_self : OfflineAudioContext,
+) -> @JsRuntime.Any =
   #| (offlineaudiocontext_self) => ((offlineaudiocontext_self.renderQuantumSize) | 0)
 
 ///|
 /// Reads `OfflineAudioContext.prototype.renderQuantumSize`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/renderQuantumSize
-pub fn OfflineAudioContext::render_quantum_size(self : OfflineAudioContext) -> Int {
-  @JsRuntime.to_int32(webaudio_offlineaudiocontext_get_render_quantum_size(self))
+pub fn OfflineAudioContext::render_quantum_size(
+  self : OfflineAudioContext,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webaudio_offlineaudiocontext_get_render_quantum_size(self),
+  )
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_set_onstatechange(offlineaudiocontext_self : OfflineAudioContext, value : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_offlineaudiocontext_set_onstatechange(
+  offlineaudiocontext_self : OfflineAudioContext,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (offlineaudiocontext_self, value) => { offlineaudiocontext_self.onstatechange = value; }
 
 ///|
 /// Sets `OfflineAudioContext.prototype.onstatechange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/onstatechange
-pub fn OfflineAudioContext::set_onstatechange(self : OfflineAudioContext, value : (@Event.Event) -> Unit) -> Unit {
-  webaudio_offlineaudiocontext_set_onstatechange(self, @JsRuntime.from_fn1(value))
+pub fn OfflineAudioContext::set_onstatechange(
+  self : OfflineAudioContext,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  webaudio_offlineaudiocontext_set_onstatechange(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_create_analyser(offlineaudiocontext_self : OfflineAudioContext) -> AnalyserNode =
+extern "js" fn webaudio_offlineaudiocontext_create_analyser(
+  offlineaudiocontext_self : OfflineAudioContext,
+) -> AnalyserNode =
   #| (offlineaudiocontext_self) => offlineaudiocontext_self.createAnalyser()
 
 ///|
 /// Calls `OfflineAudioContext.prototype.createAnalyser()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/createAnalyser
-pub fn OfflineAudioContext::create_analyser(self : OfflineAudioContext) -> AnalyserNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_offlineaudiocontext_create_analyser(self)) }))
+pub fn OfflineAudioContext::create_analyser(
+  self : OfflineAudioContext,
+) -> AnalyserNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_offlineaudiocontext_create_analyser(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_create_biquad_filter(offlineaudiocontext_self : OfflineAudioContext) -> BiquadFilterNode =
+extern "js" fn webaudio_offlineaudiocontext_create_biquad_filter(
+  offlineaudiocontext_self : OfflineAudioContext,
+) -> BiquadFilterNode =
   #| (offlineaudiocontext_self) => offlineaudiocontext_self.createBiquadFilter()
 
 ///|
 /// Calls `OfflineAudioContext.prototype.createBiquadFilter()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/createBiquadFilter
-pub fn OfflineAudioContext::create_biquad_filter(self : OfflineAudioContext) -> BiquadFilterNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_offlineaudiocontext_create_biquad_filter(self)) }))
+pub fn OfflineAudioContext::create_biquad_filter(
+  self : OfflineAudioContext,
+) -> BiquadFilterNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_offlineaudiocontext_create_biquad_filter(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_create_buffer(offlineaudiocontext_self : OfflineAudioContext, number_of_channels : Int, length : Int, sample_rate : Double) -> AudioBuffer =
+extern "js" fn webaudio_offlineaudiocontext_create_buffer(
+  offlineaudiocontext_self : OfflineAudioContext,
+  number_of_channels : Int32,
+  length : Int32,
+  sample_rate : Double,
+) -> AudioBuffer =
   #| (offlineaudiocontext_self, number_of_channels, length, sample_rate) => offlineaudiocontext_self.createBuffer(number_of_channels, length, sample_rate)
 
 ///|
 /// Calls `OfflineAudioContext.prototype.createBuffer()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/createBuffer
-pub fn OfflineAudioContext::create_buffer(self : OfflineAudioContext, number_of_channels : Int, length : Int, sample_rate : Double) -> AudioBuffer raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_offlineaudiocontext_create_buffer(self, number_of_channels, length, sample_rate)) }))
+pub fn OfflineAudioContext::create_buffer(
+  self : OfflineAudioContext,
+  number_of_channels : Int32,
+  length : Int32,
+  sample_rate : Double,
+) -> AudioBuffer raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_offlineaudiocontext_create_buffer(
+          self, number_of_channels, length, sample_rate,
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_create_buffer_source(offlineaudiocontext_self : OfflineAudioContext) -> AudioBufferSourceNode =
+extern "js" fn webaudio_offlineaudiocontext_create_buffer_source(
+  offlineaudiocontext_self : OfflineAudioContext,
+) -> AudioBufferSourceNode =
   #| (offlineaudiocontext_self) => offlineaudiocontext_self.createBufferSource()
 
 ///|
 /// Calls `OfflineAudioContext.prototype.createBufferSource()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/createBufferSource
-pub fn OfflineAudioContext::create_buffer_source(self : OfflineAudioContext) -> AudioBufferSourceNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_offlineaudiocontext_create_buffer_source(self)) }))
+pub fn OfflineAudioContext::create_buffer_source(
+  self : OfflineAudioContext,
+) -> AudioBufferSourceNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_offlineaudiocontext_create_buffer_source(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_create_convolver(offlineaudiocontext_self : OfflineAudioContext) -> ConvolverNode =
+extern "js" fn webaudio_offlineaudiocontext_create_convolver(
+  offlineaudiocontext_self : OfflineAudioContext,
+) -> ConvolverNode =
   #| (offlineaudiocontext_self) => offlineaudiocontext_self.createConvolver()
 
 ///|
 /// Calls `OfflineAudioContext.prototype.createConvolver()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/createConvolver
-pub fn OfflineAudioContext::create_convolver(self : OfflineAudioContext) -> ConvolverNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_offlineaudiocontext_create_convolver(self)) }))
+pub fn OfflineAudioContext::create_convolver(
+  self : OfflineAudioContext,
+) -> ConvolverNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_offlineaudiocontext_create_convolver(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_create_delay(offlineaudiocontext_self : OfflineAudioContext, max_delay_time : @JsRuntime.Any) -> DelayNode =
+extern "js" fn webaudio_offlineaudiocontext_create_delay(
+  offlineaudiocontext_self : OfflineAudioContext,
+  max_delay_time : @JsRuntime.Any,
+) -> DelayNode =
   #| (offlineaudiocontext_self, max_delay_time) => offlineaudiocontext_self.createDelay(max_delay_time)
 
 ///|
 /// Calls `OfflineAudioContext.prototype.createDelay()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/createDelay
-pub fn OfflineAudioContext::create_delay(self : OfflineAudioContext, max_delay_time? : Double) -> DelayNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_offlineaudiocontext_create_delay(self, @JsRuntime.from_option_undef(max_delay_time))) }))
+pub fn OfflineAudioContext::create_delay(
+  self : OfflineAudioContext,
+  max_delay_time? : Double,
+) -> DelayNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_offlineaudiocontext_create_delay(
+          self,
+          @JsRuntime.from_option_undef(max_delay_time),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_create_dynamics_compressor(offlineaudiocontext_self : OfflineAudioContext) -> DynamicsCompressorNode =
+extern "js" fn webaudio_offlineaudiocontext_create_dynamics_compressor(
+  offlineaudiocontext_self : OfflineAudioContext,
+) -> DynamicsCompressorNode =
   #| (offlineaudiocontext_self) => offlineaudiocontext_self.createDynamicsCompressor()
 
 ///|
 /// Calls `OfflineAudioContext.prototype.createDynamicsCompressor()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/createDynamicsCompressor
-pub fn OfflineAudioContext::create_dynamics_compressor(self : OfflineAudioContext) -> DynamicsCompressorNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_offlineaudiocontext_create_dynamics_compressor(self)) }))
+pub fn OfflineAudioContext::create_dynamics_compressor(
+  self : OfflineAudioContext,
+) -> DynamicsCompressorNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_offlineaudiocontext_create_dynamics_compressor(self),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_create_gain(offlineaudiocontext_self : OfflineAudioContext) -> GainNode =
+extern "js" fn webaudio_offlineaudiocontext_create_gain(
+  offlineaudiocontext_self : OfflineAudioContext,
+) -> GainNode =
   #| (offlineaudiocontext_self) => offlineaudiocontext_self.createGain()
 
 ///|
 /// Calls `OfflineAudioContext.prototype.createGain()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/createGain
-pub fn OfflineAudioContext::create_gain(self : OfflineAudioContext) -> GainNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_offlineaudiocontext_create_gain(self)) }))
+pub fn OfflineAudioContext::create_gain(
+  self : OfflineAudioContext,
+) -> GainNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_offlineaudiocontext_create_gain(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_create_oscillator(offlineaudiocontext_self : OfflineAudioContext) -> OscillatorNode =
+extern "js" fn webaudio_offlineaudiocontext_create_oscillator(
+  offlineaudiocontext_self : OfflineAudioContext,
+) -> OscillatorNode =
   #| (offlineaudiocontext_self) => offlineaudiocontext_self.createOscillator()
 
 ///|
 /// Calls `OfflineAudioContext.prototype.createOscillator()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/createOscillator
-pub fn OfflineAudioContext::create_oscillator(self : OfflineAudioContext) -> OscillatorNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_offlineaudiocontext_create_oscillator(self)) }))
+pub fn OfflineAudioContext::create_oscillator(
+  self : OfflineAudioContext,
+) -> OscillatorNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_offlineaudiocontext_create_oscillator(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_create_periodic_wave(offlineaudiocontext_self : OfflineAudioContext, real : FixedArray[Double], imag : FixedArray[Double], disable_normalization : @JsRuntime.Any) -> PeriodicWave =
+extern "js" fn webaudio_offlineaudiocontext_create_periodic_wave(
+  offlineaudiocontext_self : OfflineAudioContext,
+  real : FixedArray[Double],
+  imag : FixedArray[Double],
+  disable_normalization : @JsRuntime.Any,
+) -> PeriodicWave =
   #| (offlineaudiocontext_self, real, imag, disable_normalization) => {
   #|   let _i;
   #|   if (disable_normalization !== undefined) (_i || (_i = {})).disableNormalization = disable_normalization;
@@ -5509,34 +8678,83 @@ extern "js" fn webaudio_offlineaudiocontext_create_periodic_wave(offlineaudiocon
 ///|
 /// Calls `OfflineAudioContext.prototype.createPeriodicWave()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/createPeriodicWave
-pub fn OfflineAudioContext::create_periodic_wave(self : OfflineAudioContext, real : ArrayView[Double], imag : ArrayView[Double], disable_normalization? : Bool) -> PeriodicWave raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_offlineaudiocontext_create_periodic_wave(self, FixedArray::from_array(real), FixedArray::from_array(imag), @JsRuntime.from_option_undef(disable_normalization))) }))
+pub fn OfflineAudioContext::create_periodic_wave(
+  self : OfflineAudioContext,
+  real : ArrayView[Double],
+  imag : ArrayView[Double],
+  disable_normalization? : Bool,
+) -> PeriodicWave raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_offlineaudiocontext_create_periodic_wave(
+          self,
+          FixedArray::from_array(real),
+          FixedArray::from_array(imag),
+          @JsRuntime.from_option_undef(disable_normalization),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_create_stereo_panner(offlineaudiocontext_self : OfflineAudioContext) -> StereoPannerNode =
+extern "js" fn webaudio_offlineaudiocontext_create_stereo_panner(
+  offlineaudiocontext_self : OfflineAudioContext,
+) -> StereoPannerNode =
   #| (offlineaudiocontext_self) => offlineaudiocontext_self.createStereoPanner()
 
 ///|
 /// Calls `OfflineAudioContext.prototype.createStereoPanner()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/createStereoPanner
-pub fn OfflineAudioContext::create_stereo_panner(self : OfflineAudioContext) -> StereoPannerNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_offlineaudiocontext_create_stereo_panner(self)) }))
+pub fn OfflineAudioContext::create_stereo_panner(
+  self : OfflineAudioContext,
+) -> StereoPannerNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webaudio_offlineaudiocontext_create_stereo_panner(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_decode_audio_data(offlineaudiocontext_self : OfflineAudioContext, audio_data : Bytes, success_callback : @JsRuntime.Any, error_callback : @JsRuntime.Any) -> @JsRuntime.Promise[AudioBuffer] =
+extern "js" fn webaudio_offlineaudiocontext_decode_audio_data(
+  offlineaudiocontext_self : OfflineAudioContext,
+  audio_data : Bytes,
+  success_callback : @JsRuntime.Any,
+  error_callback : @JsRuntime.Any,
+) -> @JsRuntime.Promise[AudioBuffer] =
   #| (offlineaudiocontext_self, audio_data, success_callback, error_callback) => offlineaudiocontext_self.decodeAudioData(audio_data, success_callback, error_callback)
 
 ///|
 /// Calls `OfflineAudioContext.prototype.decodeAudioData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/decodeAudioData
-pub async fn OfflineAudioContext::decode_audio_data(self : OfflineAudioContext, audio_data : Bytes, success_callback? : @JsRuntime.Any, error_callback? : @JsRuntime.Any) -> AudioBuffer raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { webaudio_offlineaudiocontext_decode_audio_data(self, audio_data, @JsRuntime.from_option_undef(success_callback), @JsRuntime.from_option_undef(error_callback)) }).wait()
+pub async fn OfflineAudioContext::decode_audio_data(
+  self : OfflineAudioContext,
+  audio_data : Bytes,
+  success_callback? : @JsRuntime.Any,
+  error_callback? : @JsRuntime.Any,
+) -> AudioBuffer raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    webaudio_offlineaudiocontext_decode_audio_data(
+      self,
+      audio_data,
+      @JsRuntime.from_option_undef(success_callback),
+      @JsRuntime.from_option_undef(error_callback),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_add_event_listener(offlineaudiocontext_self : OfflineAudioContext, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_offlineaudiocontext_add_event_listener(
+  offlineaudiocontext_self : OfflineAudioContext,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (offlineaudiocontext_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -5549,15 +8767,38 @@ extern "js" fn webaudio_offlineaudiocontext_add_event_listener(offlineaudioconte
 ///|
 /// Calls `OfflineAudioContext.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/addEventListener
-pub fn OfflineAudioContext::add_event_listener(self : OfflineAudioContext, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_offlineaudiocontext_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn OfflineAudioContext::add_event_listener(
+  self : OfflineAudioContext,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_offlineaudiocontext_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_remove_event_listener(offlineaudiocontext_self : OfflineAudioContext, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_offlineaudiocontext_remove_event_listener(
+  offlineaudiocontext_self : OfflineAudioContext,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (offlineaudiocontext_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -5567,22 +8808,46 @@ extern "js" fn webaudio_offlineaudiocontext_remove_event_listener(offlineaudioco
 ///|
 /// Calls `OfflineAudioContext.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/removeEventListener
-pub fn OfflineAudioContext::remove_event_listener(self : OfflineAudioContext, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_offlineaudiocontext_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn OfflineAudioContext::remove_event_listener(
+  self : OfflineAudioContext,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_offlineaudiocontext_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_dispatch_event(offlineaudiocontext_self : OfflineAudioContext, event : @Event.Event) -> Bool =
+extern "js" fn webaudio_offlineaudiocontext_dispatch_event(
+  offlineaudiocontext_self : OfflineAudioContext,
+  event : @Event.Event,
+) -> Bool =
   #| (offlineaudiocontext_self, event) => offlineaudiocontext_self.dispatchEvent(event)
 
 ///|
 /// Calls `OfflineAudioContext.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/dispatchEvent
-pub fn OfflineAudioContext::dispatch_event(self : OfflineAudioContext, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_offlineaudiocontext_dispatch_event(self, event)) }))
+pub fn OfflineAudioContext::dispatch_event(
+  self : OfflineAudioContext,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_offlineaudiocontext_dispatch_event(self, event),
+      )
+    }),
+  )
 }
 
 ///|
@@ -5594,37 +8859,56 @@ pub type AudioDestinationNode
 ///|
 /// View this `AudioDestinationNode` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode
-pub fn AudioDestinationNode::as_any(self : AudioDestinationNode) -> @JsRuntime.Any = "%identity"
+pub fn AudioDestinationNode::as_any(
+  self : AudioDestinationNode,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `AudioDestinationNode` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode
-pub impl @JsRuntime.JsValue for AudioDestinationNode with as_any(self : AudioDestinationNode) {
+pub impl @JsRuntime.JsValue for AudioDestinationNode with fn as_any(
+  self : AudioDestinationNode,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `AudioNode` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode
-pub fn AudioDestinationNode::as_audio_node(self : AudioDestinationNode) -> AudioNode = "%identity"
+pub fn AudioDestinationNode::as_audio_node(
+  self : AudioDestinationNode,
+) -> AudioNode = "%identity"
 
 ///|
 /// `AudioDestinationNode` inherits from `AudioNode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode
-pub impl IsAudioNode for AudioDestinationNode with as_audio_node(self : AudioDestinationNode) {
+pub impl IsAudioNode for AudioDestinationNode with fn as_audio_node(
+  self : AudioDestinationNode,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
 ///|
 /// Upcast to `EventTarget` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode
-pub fn AudioDestinationNode::as_event_target(self : AudioDestinationNode) -> @Event.EventTarget = "%identity"
+pub fn AudioDestinationNode::as_event_target(
+  self : AudioDestinationNode,
+) -> @Event.EventTarget = "%identity"
 
 ///|
 /// Subscribe to `type_` events on this `AudioDestinationNode` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode
-pub fn AudioDestinationNode::on(self : AudioDestinationNode, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn AudioDestinationNode::on(
+  self : AudioDestinationNode,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -5640,7 +8924,9 @@ extern "js" fn webaudio_audiodestinationnode_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof AudioDestinationNode` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode
-pub fn[S : @JsRuntime.JsValue] AudioDestinationNode::cast(value : S) -> AudioDestinationNode? {
+pub fn[S : @JsRuntime.JsValue] AudioDestinationNode::cast(
+  value : S,
+) -> AudioDestinationNode? {
   let raw = value.as_any()
   if webaudio_audiodestinationnode_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -5650,240 +8936,416 @@ pub fn[S : @JsRuntime.JsValue] AudioDestinationNode::cast(value : S) -> AudioDes
 }
 
 ///|
-extern "js" fn webaudio_audiodestinationnode_get_max_channel_count(audiodestinationnode_self : AudioDestinationNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_audiodestinationnode_get_max_channel_count(
+  audiodestinationnode_self : AudioDestinationNode,
+) -> @JsRuntime.Any =
   #| (audiodestinationnode_self) => ((audiodestinationnode_self.maxChannelCount) | 0)
 
 ///|
 /// Reads `AudioDestinationNode.prototype.maxChannelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode/maxChannelCount
-pub fn AudioDestinationNode::max_channel_count(self : AudioDestinationNode) -> Int {
+pub fn AudioDestinationNode::max_channel_count(
+  self : AudioDestinationNode,
+) -> Int32 {
   @JsRuntime.to_int32(webaudio_audiodestinationnode_get_max_channel_count(self))
 }
 
 ///|
-extern "js" fn webaudio_audiodestinationnode_connect(audiodestinationnode_self : AudioDestinationNode, destination_node : AudioNode, output : @JsRuntime.Any, input : @JsRuntime.Any) -> AudioNode =
+extern "js" fn webaudio_audiodestinationnode_connect(
+  audiodestinationnode_self : AudioDestinationNode,
+  destination_node : AudioNode,
+  output : @JsRuntime.Any,
+  input : @JsRuntime.Any,
+) -> AudioNode =
   #| (audiodestinationnode_self, destination_node, output, input) => audiodestinationnode_self.connect(destination_node, output, input)
 
 ///|
 /// Calls `AudioDestinationNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode/connect
-pub fn AudioDestinationNode::connect(self : AudioDestinationNode, destination_node : AudioNode, output? : Int, input? : Int) -> AudioNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audiodestinationnode_connect(self, destination_node, @JsRuntime.from_option_undef(output), @JsRuntime.from_option_undef(input))) }))
+pub fn AudioDestinationNode::connect(
+  self : AudioDestinationNode,
+  destination_node : AudioNode,
+  output? : Int32,
+  input? : Int32,
+) -> AudioNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_audiodestinationnode_connect(
+          self,
+          destination_node,
+          @JsRuntime.from_option_undef(output),
+          @JsRuntime.from_option_undef(input),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiodestinationnode_connect_audio_param(audiodestinationnode_self : AudioDestinationNode, destination_param : AudioParam, output : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audiodestinationnode_connect_audio_param(
+  audiodestinationnode_self : AudioDestinationNode,
+  destination_param : AudioParam,
+  output : @JsRuntime.Any,
+) -> Unit =
   #| (audiodestinationnode_self, destination_param, output) => audiodestinationnode_self.connect(destination_param, output)
 
 ///|
 /// Calls `AudioDestinationNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode/connect
-pub fn AudioDestinationNode::connect_audio_param(self : AudioDestinationNode, destination_param : AudioParam, output? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiodestinationnode_connect_audio_param(self, destination_param, @JsRuntime.from_option_undef(output))
-    @JsRuntime.undefined()
-  }))
+pub fn AudioDestinationNode::connect_audio_param(
+  self : AudioDestinationNode,
+  destination_param : AudioParam,
+  output? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiodestinationnode_connect_audio_param(
+        self,
+        destination_param,
+        @JsRuntime.from_option_undef(output),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiodestinationnode_disconnect(audiodestinationnode_self : AudioDestinationNode) -> Unit =
+extern "js" fn webaudio_audiodestinationnode_disconnect(
+  audiodestinationnode_self : AudioDestinationNode,
+) -> Unit =
   #| (audiodestinationnode_self) => audiodestinationnode_self.disconnect()
 
 ///|
 /// Calls `AudioDestinationNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode/disconnect
-pub fn AudioDestinationNode::disconnect(self : AudioDestinationNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiodestinationnode_disconnect(self)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioDestinationNode::disconnect(
+  self : AudioDestinationNode,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiodestinationnode_disconnect(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiodestinationnode_disconnect_int(audiodestinationnode_self : AudioDestinationNode, output : Int) -> Unit =
+extern "js" fn webaudio_audiodestinationnode_disconnect_int(
+  audiodestinationnode_self : AudioDestinationNode,
+  output : Int32,
+) -> Unit =
   #| (audiodestinationnode_self, output) => audiodestinationnode_self.disconnect(output)
 
 ///|
 /// Calls `AudioDestinationNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode/disconnect
-pub fn AudioDestinationNode::disconnect_int(self : AudioDestinationNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiodestinationnode_disconnect_int(self, output)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioDestinationNode::disconnect_int(
+  self : AudioDestinationNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiodestinationnode_disconnect_int(self, output)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiodestinationnode_disconnect_audio_node(audiodestinationnode_self : AudioDestinationNode, destination_node : AudioNode) -> Unit =
+extern "js" fn webaudio_audiodestinationnode_disconnect_audio_node(
+  audiodestinationnode_self : AudioDestinationNode,
+  destination_node : AudioNode,
+) -> Unit =
   #| (audiodestinationnode_self, destination_node) => audiodestinationnode_self.disconnect(destination_node)
 
 ///|
 /// Calls `AudioDestinationNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode/disconnect
-pub fn AudioDestinationNode::disconnect_audio_node(self : AudioDestinationNode, destination_node : AudioNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiodestinationnode_disconnect_audio_node(self, destination_node)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioDestinationNode::disconnect_audio_node(
+  self : AudioDestinationNode,
+  destination_node : AudioNode,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiodestinationnode_disconnect_audio_node(
+        self, destination_node,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiodestinationnode_disconnect_audio_node_destination_node(audiodestinationnode_self : AudioDestinationNode, destination_node : AudioNode, output : Int) -> Unit =
+extern "js" fn webaudio_audiodestinationnode_disconnect_audio_node_destination_node(
+  audiodestinationnode_self : AudioDestinationNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit =
   #| (audiodestinationnode_self, destination_node, output) => audiodestinationnode_self.disconnect(destination_node, output)
 
 ///|
 /// Calls `AudioDestinationNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode/disconnect
-pub fn AudioDestinationNode::disconnect_audio_node_destination_node(self : AudioDestinationNode, destination_node : AudioNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiodestinationnode_disconnect_audio_node_destination_node(self, destination_node, output)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioDestinationNode::disconnect_audio_node_destination_node(
+  self : AudioDestinationNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiodestinationnode_disconnect_audio_node_destination_node(
+        self, destination_node, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiodestinationnode_disconnect_audio_node_destination_node_output(audiodestinationnode_self : AudioDestinationNode, destination_node : AudioNode, output : Int, input : Int) -> Unit =
+extern "js" fn webaudio_audiodestinationnode_disconnect_audio_node_destination_node_output(
+  audiodestinationnode_self : AudioDestinationNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit =
   #| (audiodestinationnode_self, destination_node, output, input) => audiodestinationnode_self.disconnect(destination_node, output, input)
 
 ///|
 /// Calls `AudioDestinationNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode/disconnect
-pub fn AudioDestinationNode::disconnect_audio_node_destination_node_output(self : AudioDestinationNode, destination_node : AudioNode, output : Int, input : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiodestinationnode_disconnect_audio_node_destination_node_output(self, destination_node, output, input)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioDestinationNode::disconnect_audio_node_destination_node_output(
+  self : AudioDestinationNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiodestinationnode_disconnect_audio_node_destination_node_output(
+        self, destination_node, output, input,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiodestinationnode_disconnect_audio_param(audiodestinationnode_self : AudioDestinationNode, destination_param : AudioParam) -> Unit =
+extern "js" fn webaudio_audiodestinationnode_disconnect_audio_param(
+  audiodestinationnode_self : AudioDestinationNode,
+  destination_param : AudioParam,
+) -> Unit =
   #| (audiodestinationnode_self, destination_param) => audiodestinationnode_self.disconnect(destination_param)
 
 ///|
 /// Calls `AudioDestinationNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode/disconnect
-pub fn AudioDestinationNode::disconnect_audio_param(self : AudioDestinationNode, destination_param : AudioParam) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiodestinationnode_disconnect_audio_param(self, destination_param)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioDestinationNode::disconnect_audio_param(
+  self : AudioDestinationNode,
+  destination_param : AudioParam,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiodestinationnode_disconnect_audio_param(
+        self, destination_param,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiodestinationnode_disconnect_audio_param_destination_param(audiodestinationnode_self : AudioDestinationNode, destination_param : AudioParam, output : Int) -> Unit =
+extern "js" fn webaudio_audiodestinationnode_disconnect_audio_param_destination_param(
+  audiodestinationnode_self : AudioDestinationNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit =
   #| (audiodestinationnode_self, destination_param, output) => audiodestinationnode_self.disconnect(destination_param, output)
 
 ///|
 /// Calls `AudioDestinationNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode/disconnect
-pub fn AudioDestinationNode::disconnect_audio_param_destination_param(self : AudioDestinationNode, destination_param : AudioParam, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiodestinationnode_disconnect_audio_param_destination_param(self, destination_param, output)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioDestinationNode::disconnect_audio_param_destination_param(
+  self : AudioDestinationNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiodestinationnode_disconnect_audio_param_destination_param(
+        self, destination_param, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiodestinationnode_get_context(audiodestinationnode_self : AudioDestinationNode) -> BaseAudioContext =
+extern "js" fn webaudio_audiodestinationnode_get_context(
+  audiodestinationnode_self : AudioDestinationNode,
+) -> BaseAudioContext =
   #| (audiodestinationnode_self) => audiodestinationnode_self.context
 
 ///|
 /// Reads `AudioDestinationNode.prototype.context`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode/context
-pub fn AudioDestinationNode::context(self : AudioDestinationNode) -> BaseAudioContext {
+pub fn AudioDestinationNode::context(
+  self : AudioDestinationNode,
+) -> BaseAudioContext {
   webaudio_audiodestinationnode_get_context(self)
 }
 
 ///|
-extern "js" fn webaudio_audiodestinationnode_get_number_of_inputs(audiodestinationnode_self : AudioDestinationNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_audiodestinationnode_get_number_of_inputs(
+  audiodestinationnode_self : AudioDestinationNode,
+) -> @JsRuntime.Any =
   #| (audiodestinationnode_self) => ((audiodestinationnode_self.numberOfInputs) | 0)
 
 ///|
 /// Reads `AudioDestinationNode.prototype.numberOfInputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode/numberOfInputs
-pub fn AudioDestinationNode::number_of_inputs(self : AudioDestinationNode) -> Int {
+pub fn AudioDestinationNode::number_of_inputs(
+  self : AudioDestinationNode,
+) -> Int32 {
   @JsRuntime.to_int32(webaudio_audiodestinationnode_get_number_of_inputs(self))
 }
 
 ///|
-extern "js" fn webaudio_audiodestinationnode_get_number_of_outputs(audiodestinationnode_self : AudioDestinationNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_audiodestinationnode_get_number_of_outputs(
+  audiodestinationnode_self : AudioDestinationNode,
+) -> @JsRuntime.Any =
   #| (audiodestinationnode_self) => ((audiodestinationnode_self.numberOfOutputs) | 0)
 
 ///|
 /// Reads `AudioDestinationNode.prototype.numberOfOutputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode/numberOfOutputs
-pub fn AudioDestinationNode::number_of_outputs(self : AudioDestinationNode) -> Int {
+pub fn AudioDestinationNode::number_of_outputs(
+  self : AudioDestinationNode,
+) -> Int32 {
   @JsRuntime.to_int32(webaudio_audiodestinationnode_get_number_of_outputs(self))
 }
 
 ///|
-extern "js" fn webaudio_audiodestinationnode_get_channel_count(audiodestinationnode_self : AudioDestinationNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_audiodestinationnode_get_channel_count(
+  audiodestinationnode_self : AudioDestinationNode,
+) -> @JsRuntime.Any =
   #| (audiodestinationnode_self) => ((audiodestinationnode_self.channelCount) | 0)
 
 ///|
 /// Reads `AudioDestinationNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode/channelCount
-pub fn AudioDestinationNode::channel_count(self : AudioDestinationNode) -> Int {
+pub fn AudioDestinationNode::channel_count(
+  self : AudioDestinationNode,
+) -> Int32 {
   @JsRuntime.to_int32(webaudio_audiodestinationnode_get_channel_count(self))
 }
 
 ///|
-extern "js" fn webaudio_audiodestinationnode_set_channel_count(audiodestinationnode_self : AudioDestinationNode, value : Int) -> Unit =
+extern "js" fn webaudio_audiodestinationnode_set_channel_count(
+  audiodestinationnode_self : AudioDestinationNode,
+  value : Int32,
+) -> Unit =
   #| (audiodestinationnode_self, value) => { audiodestinationnode_self.channelCount = value; }
 
 ///|
 /// Sets `AudioDestinationNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode/channelCount
-pub fn AudioDestinationNode::set_channel_count(self : AudioDestinationNode, value : Int) -> Unit {
+pub fn AudioDestinationNode::set_channel_count(
+  self : AudioDestinationNode,
+  value : Int32,
+) -> Unit {
   webaudio_audiodestinationnode_set_channel_count(self, value)
 }
 
 ///|
-extern "js" fn webaudio_audiodestinationnode_get_channel_count_mode(audiodestinationnode_self : AudioDestinationNode) -> String =
+extern "js" fn webaudio_audiodestinationnode_get_channel_count_mode(
+  audiodestinationnode_self : AudioDestinationNode,
+) -> String =
   #| (audiodestinationnode_self) => audiodestinationnode_self.channelCountMode
 
 ///|
 /// Reads `AudioDestinationNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode/channelCountMode
-pub fn AudioDestinationNode::channel_count_mode(self : AudioDestinationNode) -> ChannelCountMode {
-  (match ChannelCountMode::from_string(webaudio_audiodestinationnode_get_channel_count_mode(self)) { Some(v) => v; None => abort("unexpected ChannelCountMode") })
+pub fn AudioDestinationNode::channel_count_mode(
+  self : AudioDestinationNode,
+) -> ChannelCountMode {
+  match
+    ChannelCountMode::from_string(
+      webaudio_audiodestinationnode_get_channel_count_mode(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelCountMode")
+  }
 }
 
 ///|
-extern "js" fn webaudio_audiodestinationnode_set_channel_count_mode(audiodestinationnode_self : AudioDestinationNode, value : String) -> Unit =
+extern "js" fn webaudio_audiodestinationnode_set_channel_count_mode(
+  audiodestinationnode_self : AudioDestinationNode,
+  value : String,
+) -> Unit =
   #| (audiodestinationnode_self, value) => { audiodestinationnode_self.channelCountMode = value; }
 
 ///|
 /// Sets `AudioDestinationNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode/channelCountMode
-pub fn AudioDestinationNode::set_channel_count_mode(self : AudioDestinationNode, value : ChannelCountMode) -> Unit {
+pub fn AudioDestinationNode::set_channel_count_mode(
+  self : AudioDestinationNode,
+  value : ChannelCountMode,
+) -> Unit {
   webaudio_audiodestinationnode_set_channel_count_mode(self, value.to_string())
 }
 
 ///|
-extern "js" fn webaudio_audiodestinationnode_get_channel_interpretation(audiodestinationnode_self : AudioDestinationNode) -> String =
+extern "js" fn webaudio_audiodestinationnode_get_channel_interpretation(
+  audiodestinationnode_self : AudioDestinationNode,
+) -> String =
   #| (audiodestinationnode_self) => audiodestinationnode_self.channelInterpretation
 
 ///|
 /// Reads `AudioDestinationNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode/channelInterpretation
-pub fn AudioDestinationNode::channel_interpretation(self : AudioDestinationNode) -> ChannelInterpretation {
-  (match ChannelInterpretation::from_string(webaudio_audiodestinationnode_get_channel_interpretation(self)) { Some(v) => v; None => abort("unexpected ChannelInterpretation") })
+pub fn AudioDestinationNode::channel_interpretation(
+  self : AudioDestinationNode,
+) -> ChannelInterpretation {
+  match
+    ChannelInterpretation::from_string(
+      webaudio_audiodestinationnode_get_channel_interpretation(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelInterpretation")
+  }
 }
 
 ///|
-extern "js" fn webaudio_audiodestinationnode_set_channel_interpretation(audiodestinationnode_self : AudioDestinationNode, value : String) -> Unit =
+extern "js" fn webaudio_audiodestinationnode_set_channel_interpretation(
+  audiodestinationnode_self : AudioDestinationNode,
+  value : String,
+) -> Unit =
   #| (audiodestinationnode_self, value) => { audiodestinationnode_self.channelInterpretation = value; }
 
 ///|
 /// Sets `AudioDestinationNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode/channelInterpretation
-pub fn AudioDestinationNode::set_channel_interpretation(self : AudioDestinationNode, value : ChannelInterpretation) -> Unit {
-  webaudio_audiodestinationnode_set_channel_interpretation(self, value.to_string())
+pub fn AudioDestinationNode::set_channel_interpretation(
+  self : AudioDestinationNode,
+  value : ChannelInterpretation,
+) -> Unit {
+  webaudio_audiodestinationnode_set_channel_interpretation(
+    self,
+    value.to_string(),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiodestinationnode_add_event_listener(audiodestinationnode_self : AudioDestinationNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audiodestinationnode_add_event_listener(
+  audiodestinationnode_self : AudioDestinationNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (audiodestinationnode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -5896,15 +9358,38 @@ extern "js" fn webaudio_audiodestinationnode_add_event_listener(audiodestination
 ///|
 /// Calls `AudioDestinationNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode/addEventListener
-pub fn AudioDestinationNode::add_event_listener(self : AudioDestinationNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiodestinationnode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn AudioDestinationNode::add_event_listener(
+  self : AudioDestinationNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiodestinationnode_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiodestinationnode_remove_event_listener(audiodestinationnode_self : AudioDestinationNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audiodestinationnode_remove_event_listener(
+  audiodestinationnode_self : AudioDestinationNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (audiodestinationnode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -5914,22 +9399,46 @@ extern "js" fn webaudio_audiodestinationnode_remove_event_listener(audiodestinat
 ///|
 /// Calls `AudioDestinationNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode/removeEventListener
-pub fn AudioDestinationNode::remove_event_listener(self : AudioDestinationNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiodestinationnode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn AudioDestinationNode::remove_event_listener(
+  self : AudioDestinationNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiodestinationnode_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiodestinationnode_dispatch_event(audiodestinationnode_self : AudioDestinationNode, event : @Event.Event) -> Bool =
+extern "js" fn webaudio_audiodestinationnode_dispatch_event(
+  audiodestinationnode_self : AudioDestinationNode,
+  event : @Event.Event,
+) -> Bool =
   #| (audiodestinationnode_self, event) => audiodestinationnode_self.dispatchEvent(event)
 
 ///|
 /// Calls `AudioDestinationNode.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode/dispatchEvent
-pub fn AudioDestinationNode::dispatch_event(self : AudioDestinationNode, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audiodestinationnode_dispatch_event(self, event)) }))
+pub fn AudioDestinationNode::dispatch_event(
+  self : AudioDestinationNode,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_audiodestinationnode_dispatch_event(self, event),
+      )
+    }),
+  )
 }
 
 ///|
@@ -5941,49 +9450,72 @@ pub type AudioBufferSourceNode
 ///|
 /// View this `AudioBufferSourceNode` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode
-pub fn AudioBufferSourceNode::as_any(self : AudioBufferSourceNode) -> @JsRuntime.Any = "%identity"
+pub fn AudioBufferSourceNode::as_any(
+  self : AudioBufferSourceNode,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `AudioBufferSourceNode` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode
-pub impl @JsRuntime.JsValue for AudioBufferSourceNode with as_any(self : AudioBufferSourceNode) {
+pub impl @JsRuntime.JsValue for AudioBufferSourceNode with fn as_any(
+  self : AudioBufferSourceNode,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `AudioScheduledSourceNode` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode
-pub fn AudioBufferSourceNode::as_audio_scheduled_source_node(self : AudioBufferSourceNode) -> AudioScheduledSourceNode = "%identity"
+pub fn AudioBufferSourceNode::as_audio_scheduled_source_node(
+  self : AudioBufferSourceNode,
+) -> AudioScheduledSourceNode = "%identity"
 
 ///|
 /// `AudioBufferSourceNode` inherits from `AudioScheduledSourceNode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode
-pub impl IsAudioScheduledSourceNode for AudioBufferSourceNode with as_audio_scheduled_source_node(self : AudioBufferSourceNode) {
+pub impl IsAudioScheduledSourceNode for AudioBufferSourceNode with fn as_audio_scheduled_source_node(
+  self : AudioBufferSourceNode,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
 ///|
 /// Upcast to `AudioNode` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode
-pub fn AudioBufferSourceNode::as_audio_node(self : AudioBufferSourceNode) -> AudioNode = "%identity"
+pub fn AudioBufferSourceNode::as_audio_node(
+  self : AudioBufferSourceNode,
+) -> AudioNode = "%identity"
 
 ///|
 /// `AudioBufferSourceNode` inherits from `AudioNode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode
-pub impl IsAudioNode for AudioBufferSourceNode with as_audio_node(self : AudioBufferSourceNode) {
+pub impl IsAudioNode for AudioBufferSourceNode with fn as_audio_node(
+  self : AudioBufferSourceNode,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
 ///|
 /// Upcast to `EventTarget` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode
-pub fn AudioBufferSourceNode::as_event_target(self : AudioBufferSourceNode) -> @Event.EventTarget = "%identity"
+pub fn AudioBufferSourceNode::as_event_target(
+  self : AudioBufferSourceNode,
+) -> @Event.EventTarget = "%identity"
 
 ///|
 /// Subscribe to `type_` events on this `AudioBufferSourceNode` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode
-pub fn AudioBufferSourceNode::on(self : AudioBufferSourceNode, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn AudioBufferSourceNode::on(
+  self : AudioBufferSourceNode,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -5999,7 +9531,9 @@ extern "js" fn webaudio_audiobuffersourcenode_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof AudioBufferSourceNode` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode
-pub fn[S : @JsRuntime.JsValue] AudioBufferSourceNode::cast(value : S) -> AudioBufferSourceNode? {
+pub fn[S : @JsRuntime.JsValue] AudioBufferSourceNode::cast(
+  value : S,
+) -> AudioBufferSourceNode? {
   let raw = value.as_any()
   if webaudio_audiobuffersourcenode_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -6009,7 +9543,15 @@ pub fn[S : @JsRuntime.JsValue] AudioBufferSourceNode::cast(value : S) -> AudioBu
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_new(context : BaseAudioContext, buffer : @JsRuntime.Any, detune : @JsRuntime.Any, loop_ : @JsRuntime.Any, loop_end : @JsRuntime.Any, loop_start : @JsRuntime.Any, playback_rate : @JsRuntime.Any) -> AudioBufferSourceNode =
+extern "js" fn webaudio_audiobuffersourcenode_new(
+  context : BaseAudioContext,
+  buffer : @JsRuntime.Any,
+  detune : @JsRuntime.Any,
+  loop_ : @JsRuntime.Any,
+  loop_end : @JsRuntime.Any,
+  loop_start : @JsRuntime.Any,
+  playback_rate : @JsRuntime.Any,
+) -> AudioBufferSourceNode =
   #| (context, buffer, detune, loop_, loop_end, loop_start, playback_rate) => {
   #|   let _i;
   #|   if (buffer !== undefined) (_i || (_i = {})).buffer = buffer;
@@ -6025,57 +9567,99 @@ extern "js" fn webaudio_audiobuffersourcenode_new(context : BaseAudioContext, bu
 /// Creates a `AudioBufferSourceNode` (`new AudioBufferSourceNode(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/AudioBufferSourceNode
-pub fn AudioBufferSourceNode::new(context : BaseAudioContext, buffer? : AudioBuffer, detune? : Double, loop_? : Bool, loop_end? : Double, loop_start? : Double, playback_rate? : Double) -> AudioBufferSourceNode raise @JsRuntime.JsError {
+pub fn AudioBufferSourceNode::new(
+  context : BaseAudioContext,
+  buffer? : AudioBuffer,
+  detune? : Double,
+  loop_? : Bool,
+  loop_end? : Double,
+  loop_start? : Double,
+  playback_rate? : Double,
+) -> AudioBufferSourceNode raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audiobuffersourcenode_new(context, @JsRuntime.from_option_undef(buffer), @JsRuntime.from_option_undef(detune), @JsRuntime.from_option_undef(loop_), @JsRuntime.from_option_undef(loop_end), @JsRuntime.from_option_undef(loop_start), @JsRuntime.from_option_undef(playback_rate))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_audiobuffersourcenode_new(
+          context,
+          @JsRuntime.from_option_undef(buffer),
+          @JsRuntime.from_option_undef(detune),
+          @JsRuntime.from_option_undef(loop_),
+          @JsRuntime.from_option_undef(loop_end),
+          @JsRuntime.from_option_undef(loop_start),
+          @JsRuntime.from_option_undef(playback_rate),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_get_buffer(audiobuffersourcenode_self : AudioBufferSourceNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_audiobuffersourcenode_get_buffer(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+) -> @JsRuntime.Any =
   #| (audiobuffersourcenode_self) => audiobuffersourcenode_self.buffer
 
 ///|
 /// Reads `AudioBufferSourceNode.prototype.buffer`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/buffer
-pub fn AudioBufferSourceNode::buffer(self : AudioBufferSourceNode) -> AudioBuffer? {
+pub fn AudioBufferSourceNode::buffer(
+  self : AudioBufferSourceNode,
+) -> AudioBuffer? {
   @JsRuntime.identity_option(webaudio_audiobuffersourcenode_get_buffer(self))
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_set_buffer(audiobuffersourcenode_self : AudioBufferSourceNode, value : AudioBuffer) -> Unit =
+extern "js" fn webaudio_audiobuffersourcenode_set_buffer(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+  value : AudioBuffer,
+) -> Unit =
   #| (audiobuffersourcenode_self, value) => { audiobuffersourcenode_self.buffer = value; }
 
 ///|
 /// Sets `AudioBufferSourceNode.prototype.buffer`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/buffer
-pub fn AudioBufferSourceNode::set_buffer(self : AudioBufferSourceNode, value : AudioBuffer) -> Unit {
+pub fn AudioBufferSourceNode::set_buffer(
+  self : AudioBufferSourceNode,
+  value : AudioBuffer,
+) -> Unit {
   webaudio_audiobuffersourcenode_set_buffer(self, value)
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_get_playback_rate(audiobuffersourcenode_self : AudioBufferSourceNode) -> AudioParam =
+extern "js" fn webaudio_audiobuffersourcenode_get_playback_rate(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+) -> AudioParam =
   #| (audiobuffersourcenode_self) => audiobuffersourcenode_self.playbackRate
 
 ///|
 /// Reads `AudioBufferSourceNode.prototype.playbackRate`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/playbackRate
-pub fn AudioBufferSourceNode::playback_rate(self : AudioBufferSourceNode) -> AudioParam {
+pub fn AudioBufferSourceNode::playback_rate(
+  self : AudioBufferSourceNode,
+) -> AudioParam {
   webaudio_audiobuffersourcenode_get_playback_rate(self)
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_get_detune(audiobuffersourcenode_self : AudioBufferSourceNode) -> AudioParam =
+extern "js" fn webaudio_audiobuffersourcenode_get_detune(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+) -> AudioParam =
   #| (audiobuffersourcenode_self) => audiobuffersourcenode_self.detune
 
 ///|
 /// Reads `AudioBufferSourceNode.prototype.detune`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/detune
-pub fn AudioBufferSourceNode::detune(self : AudioBufferSourceNode) -> AudioParam {
+pub fn AudioBufferSourceNode::detune(
+  self : AudioBufferSourceNode,
+) -> AudioParam {
   webaudio_audiobuffersourcenode_get_detune(self)
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_get_loop_(audiobuffersourcenode_self : AudioBufferSourceNode) -> Bool =
+extern "js" fn webaudio_audiobuffersourcenode_get_loop_(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+) -> Bool =
   #| (audiobuffersourcenode_self) => audiobuffersourcenode_self.loop
 
 ///|
@@ -6086,40 +9670,58 @@ pub fn AudioBufferSourceNode::loop_(self : AudioBufferSourceNode) -> Bool {
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_set_loop_(audiobuffersourcenode_self : AudioBufferSourceNode, value : Bool) -> Unit =
+extern "js" fn webaudio_audiobuffersourcenode_set_loop_(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+  value : Bool,
+) -> Unit =
   #| (audiobuffersourcenode_self, value) => { audiobuffersourcenode_self.loop = value; }
 
 ///|
 /// Sets `AudioBufferSourceNode.prototype.loop`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/loop
-pub fn AudioBufferSourceNode::set_loop_(self : AudioBufferSourceNode, value : Bool) -> Unit {
+pub fn AudioBufferSourceNode::set_loop_(
+  self : AudioBufferSourceNode,
+  value : Bool,
+) -> Unit {
   webaudio_audiobuffersourcenode_set_loop_(self, value)
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_get_loop_start(audiobuffersourcenode_self : AudioBufferSourceNode) -> Double =
+extern "js" fn webaudio_audiobuffersourcenode_get_loop_start(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+) -> Double =
   #| (audiobuffersourcenode_self) => audiobuffersourcenode_self.loopStart
 
 ///|
 /// Reads `AudioBufferSourceNode.prototype.loopStart`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/loopStart
-pub fn AudioBufferSourceNode::loop_start(self : AudioBufferSourceNode) -> Double {
+pub fn AudioBufferSourceNode::loop_start(
+  self : AudioBufferSourceNode,
+) -> Double {
   webaudio_audiobuffersourcenode_get_loop_start(self)
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_set_loop_start(audiobuffersourcenode_self : AudioBufferSourceNode, value : Double) -> Unit =
+extern "js" fn webaudio_audiobuffersourcenode_set_loop_start(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+  value : Double,
+) -> Unit =
   #| (audiobuffersourcenode_self, value) => { audiobuffersourcenode_self.loopStart = value; }
 
 ///|
 /// Sets `AudioBufferSourceNode.prototype.loopStart`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/loopStart
-pub fn AudioBufferSourceNode::set_loop_start(self : AudioBufferSourceNode, value : Double) -> Unit {
+pub fn AudioBufferSourceNode::set_loop_start(
+  self : AudioBufferSourceNode,
+  value : Double,
+) -> Unit {
   webaudio_audiobuffersourcenode_set_loop_start(self, value)
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_get_loop_end(audiobuffersourcenode_self : AudioBufferSourceNode) -> Double =
+extern "js" fn webaudio_audiobuffersourcenode_get_loop_end(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+) -> Double =
   #| (audiobuffersourcenode_self) => audiobuffersourcenode_self.loopEnd
 
 ///|
@@ -6130,279 +9732,493 @@ pub fn AudioBufferSourceNode::loop_end(self : AudioBufferSourceNode) -> Double {
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_set_loop_end(audiobuffersourcenode_self : AudioBufferSourceNode, value : Double) -> Unit =
+extern "js" fn webaudio_audiobuffersourcenode_set_loop_end(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+  value : Double,
+) -> Unit =
   #| (audiobuffersourcenode_self, value) => { audiobuffersourcenode_self.loopEnd = value; }
 
 ///|
 /// Sets `AudioBufferSourceNode.prototype.loopEnd`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/loopEnd
-pub fn AudioBufferSourceNode::set_loop_end(self : AudioBufferSourceNode, value : Double) -> Unit {
+pub fn AudioBufferSourceNode::set_loop_end(
+  self : AudioBufferSourceNode,
+  value : Double,
+) -> Unit {
   webaudio_audiobuffersourcenode_set_loop_end(self, value)
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_start(audiobuffersourcenode_self : AudioBufferSourceNode, when : @JsRuntime.Any, offset : @JsRuntime.Any, duration : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audiobuffersourcenode_start(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+  when : @JsRuntime.Any,
+  offset : @JsRuntime.Any,
+  duration : @JsRuntime.Any,
+) -> Unit =
   #| (audiobuffersourcenode_self, when, offset, duration) => audiobuffersourcenode_self.start(when, offset, duration)
 
 ///|
 /// Calls `AudioBufferSourceNode.prototype.start()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/start
-pub fn AudioBufferSourceNode::start(self : AudioBufferSourceNode, when? : Double, offset? : Double, duration? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiobuffersourcenode_start(self, @JsRuntime.from_option_undef(when), @JsRuntime.from_option_undef(offset), @JsRuntime.from_option_undef(duration))
-    @JsRuntime.undefined()
-  }))
+pub fn AudioBufferSourceNode::start(
+  self : AudioBufferSourceNode,
+  when? : Double,
+  offset? : Double,
+  duration? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiobuffersourcenode_start(
+        self,
+        @JsRuntime.from_option_undef(when),
+        @JsRuntime.from_option_undef(offset),
+        @JsRuntime.from_option_undef(duration),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_set_onended(audiobuffersourcenode_self : AudioBufferSourceNode, value : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audiobuffersourcenode_set_onended(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (audiobuffersourcenode_self, value) => { audiobuffersourcenode_self.onended = value; }
 
 ///|
 /// Sets `AudioBufferSourceNode.prototype.onended`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/onended
-pub fn AudioBufferSourceNode::set_onended(self : AudioBufferSourceNode, value : (@Event.Event) -> Unit) -> Unit {
+pub fn AudioBufferSourceNode::set_onended(
+  self : AudioBufferSourceNode,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   webaudio_audiobuffersourcenode_set_onended(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_stop(audiobuffersourcenode_self : AudioBufferSourceNode, when : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audiobuffersourcenode_stop(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+  when : @JsRuntime.Any,
+) -> Unit =
   #| (audiobuffersourcenode_self, when) => audiobuffersourcenode_self.stop(when)
 
 ///|
 /// Calls `AudioBufferSourceNode.prototype.stop()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/stop
-pub fn AudioBufferSourceNode::stop(self : AudioBufferSourceNode, when? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiobuffersourcenode_stop(self, @JsRuntime.from_option_undef(when))
-    @JsRuntime.undefined()
-  }))
+pub fn AudioBufferSourceNode::stop(
+  self : AudioBufferSourceNode,
+  when? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiobuffersourcenode_stop(
+        self,
+        @JsRuntime.from_option_undef(when),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_connect(audiobuffersourcenode_self : AudioBufferSourceNode, destination_node : AudioNode, output : @JsRuntime.Any, input : @JsRuntime.Any) -> AudioNode =
+extern "js" fn webaudio_audiobuffersourcenode_connect(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+  destination_node : AudioNode,
+  output : @JsRuntime.Any,
+  input : @JsRuntime.Any,
+) -> AudioNode =
   #| (audiobuffersourcenode_self, destination_node, output, input) => audiobuffersourcenode_self.connect(destination_node, output, input)
 
 ///|
 /// Calls `AudioBufferSourceNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/connect
-pub fn AudioBufferSourceNode::connect(self : AudioBufferSourceNode, destination_node : AudioNode, output? : Int, input? : Int) -> AudioNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audiobuffersourcenode_connect(self, destination_node, @JsRuntime.from_option_undef(output), @JsRuntime.from_option_undef(input))) }))
+pub fn AudioBufferSourceNode::connect(
+  self : AudioBufferSourceNode,
+  destination_node : AudioNode,
+  output? : Int32,
+  input? : Int32,
+) -> AudioNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_audiobuffersourcenode_connect(
+          self,
+          destination_node,
+          @JsRuntime.from_option_undef(output),
+          @JsRuntime.from_option_undef(input),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_connect_audio_param(audiobuffersourcenode_self : AudioBufferSourceNode, destination_param : AudioParam, output : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audiobuffersourcenode_connect_audio_param(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+  destination_param : AudioParam,
+  output : @JsRuntime.Any,
+) -> Unit =
   #| (audiobuffersourcenode_self, destination_param, output) => audiobuffersourcenode_self.connect(destination_param, output)
 
 ///|
 /// Calls `AudioBufferSourceNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/connect
-pub fn AudioBufferSourceNode::connect_audio_param(self : AudioBufferSourceNode, destination_param : AudioParam, output? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiobuffersourcenode_connect_audio_param(self, destination_param, @JsRuntime.from_option_undef(output))
-    @JsRuntime.undefined()
-  }))
+pub fn AudioBufferSourceNode::connect_audio_param(
+  self : AudioBufferSourceNode,
+  destination_param : AudioParam,
+  output? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiobuffersourcenode_connect_audio_param(
+        self,
+        destination_param,
+        @JsRuntime.from_option_undef(output),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_disconnect(audiobuffersourcenode_self : AudioBufferSourceNode) -> Unit =
+extern "js" fn webaudio_audiobuffersourcenode_disconnect(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+) -> Unit =
   #| (audiobuffersourcenode_self) => audiobuffersourcenode_self.disconnect()
 
 ///|
 /// Calls `AudioBufferSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/disconnect
-pub fn AudioBufferSourceNode::disconnect(self : AudioBufferSourceNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiobuffersourcenode_disconnect(self)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioBufferSourceNode::disconnect(
+  self : AudioBufferSourceNode,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiobuffersourcenode_disconnect(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_disconnect_int(audiobuffersourcenode_self : AudioBufferSourceNode, output : Int) -> Unit =
+extern "js" fn webaudio_audiobuffersourcenode_disconnect_int(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+  output : Int32,
+) -> Unit =
   #| (audiobuffersourcenode_self, output) => audiobuffersourcenode_self.disconnect(output)
 
 ///|
 /// Calls `AudioBufferSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/disconnect
-pub fn AudioBufferSourceNode::disconnect_int(self : AudioBufferSourceNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiobuffersourcenode_disconnect_int(self, output)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioBufferSourceNode::disconnect_int(
+  self : AudioBufferSourceNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiobuffersourcenode_disconnect_int(self, output)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_disconnect_audio_node(audiobuffersourcenode_self : AudioBufferSourceNode, destination_node : AudioNode) -> Unit =
+extern "js" fn webaudio_audiobuffersourcenode_disconnect_audio_node(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+  destination_node : AudioNode,
+) -> Unit =
   #| (audiobuffersourcenode_self, destination_node) => audiobuffersourcenode_self.disconnect(destination_node)
 
 ///|
 /// Calls `AudioBufferSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/disconnect
-pub fn AudioBufferSourceNode::disconnect_audio_node(self : AudioBufferSourceNode, destination_node : AudioNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiobuffersourcenode_disconnect_audio_node(self, destination_node)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioBufferSourceNode::disconnect_audio_node(
+  self : AudioBufferSourceNode,
+  destination_node : AudioNode,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiobuffersourcenode_disconnect_audio_node(
+        self, destination_node,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_disconnect_audio_node_destination_node(audiobuffersourcenode_self : AudioBufferSourceNode, destination_node : AudioNode, output : Int) -> Unit =
+extern "js" fn webaudio_audiobuffersourcenode_disconnect_audio_node_destination_node(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit =
   #| (audiobuffersourcenode_self, destination_node, output) => audiobuffersourcenode_self.disconnect(destination_node, output)
 
 ///|
 /// Calls `AudioBufferSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/disconnect
-pub fn AudioBufferSourceNode::disconnect_audio_node_destination_node(self : AudioBufferSourceNode, destination_node : AudioNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiobuffersourcenode_disconnect_audio_node_destination_node(self, destination_node, output)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioBufferSourceNode::disconnect_audio_node_destination_node(
+  self : AudioBufferSourceNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiobuffersourcenode_disconnect_audio_node_destination_node(
+        self, destination_node, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_disconnect_audio_node_destination_node_output(audiobuffersourcenode_self : AudioBufferSourceNode, destination_node : AudioNode, output : Int, input : Int) -> Unit =
+extern "js" fn webaudio_audiobuffersourcenode_disconnect_audio_node_destination_node_output(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit =
   #| (audiobuffersourcenode_self, destination_node, output, input) => audiobuffersourcenode_self.disconnect(destination_node, output, input)
 
 ///|
 /// Calls `AudioBufferSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/disconnect
-pub fn AudioBufferSourceNode::disconnect_audio_node_destination_node_output(self : AudioBufferSourceNode, destination_node : AudioNode, output : Int, input : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiobuffersourcenode_disconnect_audio_node_destination_node_output(self, destination_node, output, input)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioBufferSourceNode::disconnect_audio_node_destination_node_output(
+  self : AudioBufferSourceNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiobuffersourcenode_disconnect_audio_node_destination_node_output(
+        self, destination_node, output, input,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_disconnect_audio_param(audiobuffersourcenode_self : AudioBufferSourceNode, destination_param : AudioParam) -> Unit =
+extern "js" fn webaudio_audiobuffersourcenode_disconnect_audio_param(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+  destination_param : AudioParam,
+) -> Unit =
   #| (audiobuffersourcenode_self, destination_param) => audiobuffersourcenode_self.disconnect(destination_param)
 
 ///|
 /// Calls `AudioBufferSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/disconnect
-pub fn AudioBufferSourceNode::disconnect_audio_param(self : AudioBufferSourceNode, destination_param : AudioParam) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiobuffersourcenode_disconnect_audio_param(self, destination_param)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioBufferSourceNode::disconnect_audio_param(
+  self : AudioBufferSourceNode,
+  destination_param : AudioParam,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiobuffersourcenode_disconnect_audio_param(
+        self, destination_param,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_disconnect_audio_param_destination_param(audiobuffersourcenode_self : AudioBufferSourceNode, destination_param : AudioParam, output : Int) -> Unit =
+extern "js" fn webaudio_audiobuffersourcenode_disconnect_audio_param_destination_param(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit =
   #| (audiobuffersourcenode_self, destination_param, output) => audiobuffersourcenode_self.disconnect(destination_param, output)
 
 ///|
 /// Calls `AudioBufferSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/disconnect
-pub fn AudioBufferSourceNode::disconnect_audio_param_destination_param(self : AudioBufferSourceNode, destination_param : AudioParam, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiobuffersourcenode_disconnect_audio_param_destination_param(self, destination_param, output)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioBufferSourceNode::disconnect_audio_param_destination_param(
+  self : AudioBufferSourceNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiobuffersourcenode_disconnect_audio_param_destination_param(
+        self, destination_param, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_get_context(audiobuffersourcenode_self : AudioBufferSourceNode) -> BaseAudioContext =
+extern "js" fn webaudio_audiobuffersourcenode_get_context(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+) -> BaseAudioContext =
   #| (audiobuffersourcenode_self) => audiobuffersourcenode_self.context
 
 ///|
 /// Reads `AudioBufferSourceNode.prototype.context`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/context
-pub fn AudioBufferSourceNode::context(self : AudioBufferSourceNode) -> BaseAudioContext {
+pub fn AudioBufferSourceNode::context(
+  self : AudioBufferSourceNode,
+) -> BaseAudioContext {
   webaudio_audiobuffersourcenode_get_context(self)
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_get_number_of_inputs(audiobuffersourcenode_self : AudioBufferSourceNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_audiobuffersourcenode_get_number_of_inputs(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+) -> @JsRuntime.Any =
   #| (audiobuffersourcenode_self) => ((audiobuffersourcenode_self.numberOfInputs) | 0)
 
 ///|
 /// Reads `AudioBufferSourceNode.prototype.numberOfInputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/numberOfInputs
-pub fn AudioBufferSourceNode::number_of_inputs(self : AudioBufferSourceNode) -> Int {
+pub fn AudioBufferSourceNode::number_of_inputs(
+  self : AudioBufferSourceNode,
+) -> Int32 {
   @JsRuntime.to_int32(webaudio_audiobuffersourcenode_get_number_of_inputs(self))
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_get_number_of_outputs(audiobuffersourcenode_self : AudioBufferSourceNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_audiobuffersourcenode_get_number_of_outputs(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+) -> @JsRuntime.Any =
   #| (audiobuffersourcenode_self) => ((audiobuffersourcenode_self.numberOfOutputs) | 0)
 
 ///|
 /// Reads `AudioBufferSourceNode.prototype.numberOfOutputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/numberOfOutputs
-pub fn AudioBufferSourceNode::number_of_outputs(self : AudioBufferSourceNode) -> Int {
-  @JsRuntime.to_int32(webaudio_audiobuffersourcenode_get_number_of_outputs(self))
+pub fn AudioBufferSourceNode::number_of_outputs(
+  self : AudioBufferSourceNode,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webaudio_audiobuffersourcenode_get_number_of_outputs(self),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_get_channel_count(audiobuffersourcenode_self : AudioBufferSourceNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_audiobuffersourcenode_get_channel_count(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+) -> @JsRuntime.Any =
   #| (audiobuffersourcenode_self) => ((audiobuffersourcenode_self.channelCount) | 0)
 
 ///|
 /// Reads `AudioBufferSourceNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/channelCount
-pub fn AudioBufferSourceNode::channel_count(self : AudioBufferSourceNode) -> Int {
+pub fn AudioBufferSourceNode::channel_count(
+  self : AudioBufferSourceNode,
+) -> Int32 {
   @JsRuntime.to_int32(webaudio_audiobuffersourcenode_get_channel_count(self))
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_set_channel_count(audiobuffersourcenode_self : AudioBufferSourceNode, value : Int) -> Unit =
+extern "js" fn webaudio_audiobuffersourcenode_set_channel_count(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+  value : Int32,
+) -> Unit =
   #| (audiobuffersourcenode_self, value) => { audiobuffersourcenode_self.channelCount = value; }
 
 ///|
 /// Sets `AudioBufferSourceNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/channelCount
-pub fn AudioBufferSourceNode::set_channel_count(self : AudioBufferSourceNode, value : Int) -> Unit {
+pub fn AudioBufferSourceNode::set_channel_count(
+  self : AudioBufferSourceNode,
+  value : Int32,
+) -> Unit {
   webaudio_audiobuffersourcenode_set_channel_count(self, value)
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_get_channel_count_mode(audiobuffersourcenode_self : AudioBufferSourceNode) -> String =
+extern "js" fn webaudio_audiobuffersourcenode_get_channel_count_mode(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+) -> String =
   #| (audiobuffersourcenode_self) => audiobuffersourcenode_self.channelCountMode
 
 ///|
 /// Reads `AudioBufferSourceNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/channelCountMode
-pub fn AudioBufferSourceNode::channel_count_mode(self : AudioBufferSourceNode) -> ChannelCountMode {
-  (match ChannelCountMode::from_string(webaudio_audiobuffersourcenode_get_channel_count_mode(self)) { Some(v) => v; None => abort("unexpected ChannelCountMode") })
+pub fn AudioBufferSourceNode::channel_count_mode(
+  self : AudioBufferSourceNode,
+) -> ChannelCountMode {
+  match
+    ChannelCountMode::from_string(
+      webaudio_audiobuffersourcenode_get_channel_count_mode(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelCountMode")
+  }
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_set_channel_count_mode(audiobuffersourcenode_self : AudioBufferSourceNode, value : String) -> Unit =
+extern "js" fn webaudio_audiobuffersourcenode_set_channel_count_mode(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+  value : String,
+) -> Unit =
   #| (audiobuffersourcenode_self, value) => { audiobuffersourcenode_self.channelCountMode = value; }
 
 ///|
 /// Sets `AudioBufferSourceNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/channelCountMode
-pub fn AudioBufferSourceNode::set_channel_count_mode(self : AudioBufferSourceNode, value : ChannelCountMode) -> Unit {
+pub fn AudioBufferSourceNode::set_channel_count_mode(
+  self : AudioBufferSourceNode,
+  value : ChannelCountMode,
+) -> Unit {
   webaudio_audiobuffersourcenode_set_channel_count_mode(self, value.to_string())
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_get_channel_interpretation(audiobuffersourcenode_self : AudioBufferSourceNode) -> String =
+extern "js" fn webaudio_audiobuffersourcenode_get_channel_interpretation(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+) -> String =
   #| (audiobuffersourcenode_self) => audiobuffersourcenode_self.channelInterpretation
 
 ///|
 /// Reads `AudioBufferSourceNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/channelInterpretation
-pub fn AudioBufferSourceNode::channel_interpretation(self : AudioBufferSourceNode) -> ChannelInterpretation {
-  (match ChannelInterpretation::from_string(webaudio_audiobuffersourcenode_get_channel_interpretation(self)) { Some(v) => v; None => abort("unexpected ChannelInterpretation") })
+pub fn AudioBufferSourceNode::channel_interpretation(
+  self : AudioBufferSourceNode,
+) -> ChannelInterpretation {
+  match
+    ChannelInterpretation::from_string(
+      webaudio_audiobuffersourcenode_get_channel_interpretation(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelInterpretation")
+  }
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_set_channel_interpretation(audiobuffersourcenode_self : AudioBufferSourceNode, value : String) -> Unit =
+extern "js" fn webaudio_audiobuffersourcenode_set_channel_interpretation(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+  value : String,
+) -> Unit =
   #| (audiobuffersourcenode_self, value) => { audiobuffersourcenode_self.channelInterpretation = value; }
 
 ///|
 /// Sets `AudioBufferSourceNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/channelInterpretation
-pub fn AudioBufferSourceNode::set_channel_interpretation(self : AudioBufferSourceNode, value : ChannelInterpretation) -> Unit {
-  webaudio_audiobuffersourcenode_set_channel_interpretation(self, value.to_string())
+pub fn AudioBufferSourceNode::set_channel_interpretation(
+  self : AudioBufferSourceNode,
+  value : ChannelInterpretation,
+) -> Unit {
+  webaudio_audiobuffersourcenode_set_channel_interpretation(
+    self,
+    value.to_string(),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_add_event_listener(audiobuffersourcenode_self : AudioBufferSourceNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audiobuffersourcenode_add_event_listener(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (audiobuffersourcenode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -6415,15 +10231,38 @@ extern "js" fn webaudio_audiobuffersourcenode_add_event_listener(audiobuffersour
 ///|
 /// Calls `AudioBufferSourceNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/addEventListener
-pub fn AudioBufferSourceNode::add_event_listener(self : AudioBufferSourceNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiobuffersourcenode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn AudioBufferSourceNode::add_event_listener(
+  self : AudioBufferSourceNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiobuffersourcenode_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_remove_event_listener(audiobuffersourcenode_self : AudioBufferSourceNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audiobuffersourcenode_remove_event_listener(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (audiobuffersourcenode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -6433,22 +10272,46 @@ extern "js" fn webaudio_audiobuffersourcenode_remove_event_listener(audiobuffers
 ///|
 /// Calls `AudioBufferSourceNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/removeEventListener
-pub fn AudioBufferSourceNode::remove_event_listener(self : AudioBufferSourceNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audiobuffersourcenode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn AudioBufferSourceNode::remove_event_listener(
+  self : AudioBufferSourceNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audiobuffersourcenode_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_dispatch_event(audiobuffersourcenode_self : AudioBufferSourceNode, event : @Event.Event) -> Bool =
+extern "js" fn webaudio_audiobuffersourcenode_dispatch_event(
+  audiobuffersourcenode_self : AudioBufferSourceNode,
+  event : @Event.Event,
+) -> Bool =
   #| (audiobuffersourcenode_self, event) => audiobuffersourcenode_self.dispatchEvent(event)
 
 ///|
 /// Calls `AudioBufferSourceNode.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/dispatchEvent
-pub fn AudioBufferSourceNode::dispatch_event(self : AudioBufferSourceNode, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audiobuffersourcenode_dispatch_event(self, event)) }))
+pub fn AudioBufferSourceNode::dispatch_event(
+  self : AudioBufferSourceNode,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_audiobuffersourcenode_dispatch_event(self, event),
+      )
+    }),
+  )
 }
 
 ///|
@@ -6460,37 +10323,56 @@ pub type DynamicsCompressorNode
 ///|
 /// View this `DynamicsCompressorNode` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode
-pub fn DynamicsCompressorNode::as_any(self : DynamicsCompressorNode) -> @JsRuntime.Any = "%identity"
+pub fn DynamicsCompressorNode::as_any(
+  self : DynamicsCompressorNode,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `DynamicsCompressorNode` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode
-pub impl @JsRuntime.JsValue for DynamicsCompressorNode with as_any(self : DynamicsCompressorNode) {
+pub impl @JsRuntime.JsValue for DynamicsCompressorNode with fn as_any(
+  self : DynamicsCompressorNode,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `AudioNode` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode
-pub fn DynamicsCompressorNode::as_audio_node(self : DynamicsCompressorNode) -> AudioNode = "%identity"
+pub fn DynamicsCompressorNode::as_audio_node(
+  self : DynamicsCompressorNode,
+) -> AudioNode = "%identity"
 
 ///|
 /// `DynamicsCompressorNode` inherits from `AudioNode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode
-pub impl IsAudioNode for DynamicsCompressorNode with as_audio_node(self : DynamicsCompressorNode) {
+pub impl IsAudioNode for DynamicsCompressorNode with fn as_audio_node(
+  self : DynamicsCompressorNode,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
 ///|
 /// Upcast to `EventTarget` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode
-pub fn DynamicsCompressorNode::as_event_target(self : DynamicsCompressorNode) -> @Event.EventTarget = "%identity"
+pub fn DynamicsCompressorNode::as_event_target(
+  self : DynamicsCompressorNode,
+) -> @Event.EventTarget = "%identity"
 
 ///|
 /// Subscribe to `type_` events on this `DynamicsCompressorNode` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode
-pub fn DynamicsCompressorNode::on(self : DynamicsCompressorNode, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn DynamicsCompressorNode::on(
+  self : DynamicsCompressorNode,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -6506,7 +10388,9 @@ extern "js" fn webaudio_dynamicscompressornode_cast(v : @JsRuntime.Any) -> Bool 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof DynamicsCompressorNode` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode
-pub fn[S : @JsRuntime.JsValue] DynamicsCompressorNode::cast(value : S) -> DynamicsCompressorNode? {
+pub fn[S : @JsRuntime.JsValue] DynamicsCompressorNode::cast(
+  value : S,
+) -> DynamicsCompressorNode? {
   let raw = value.as_any()
   if webaudio_dynamicscompressornode_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -6516,7 +10400,18 @@ pub fn[S : @JsRuntime.JsValue] DynamicsCompressorNode::cast(value : S) -> Dynami
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_new(context : BaseAudioContext, channel_count : @JsRuntime.Any, channel_count_mode : @JsRuntime.Any, channel_interpretation : @JsRuntime.Any, attack : @JsRuntime.Any, knee : @JsRuntime.Any, makeup_gain : @JsRuntime.Any, ratio : @JsRuntime.Any, release : @JsRuntime.Any, threshold : @JsRuntime.Any) -> DynamicsCompressorNode =
+extern "js" fn webaudio_dynamicscompressornode_new(
+  context : BaseAudioContext,
+  channel_count : @JsRuntime.Any,
+  channel_count_mode : @JsRuntime.Any,
+  channel_interpretation : @JsRuntime.Any,
+  attack : @JsRuntime.Any,
+  knee : @JsRuntime.Any,
+  makeup_gain : @JsRuntime.Any,
+  ratio : @JsRuntime.Any,
+  release : @JsRuntime.Any,
+  threshold : @JsRuntime.Any,
+) -> DynamicsCompressorNode =
   #| (context, channel_count, channel_count_mode, channel_interpretation, attack, knee, makeup_gain, ratio, release, threshold) => {
   #|   let _i;
   #|   if (channel_count !== undefined) (_i || (_i = {})).channelCount = channel_count;
@@ -6535,312 +10430,551 @@ extern "js" fn webaudio_dynamicscompressornode_new(context : BaseAudioContext, c
 /// Creates a `DynamicsCompressorNode` (`new DynamicsCompressorNode(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/DynamicsCompressorNode
-pub fn DynamicsCompressorNode::new(context : BaseAudioContext, channel_count? : Int, channel_count_mode? : ChannelCountMode, channel_interpretation? : ChannelInterpretation, attack? : Double, knee? : Double, makeup_gain? : @JsRuntime.Any, ratio? : Double, release? : Double, threshold? : Double) -> DynamicsCompressorNode raise @JsRuntime.JsError {
+pub fn DynamicsCompressorNode::new(
+  context : BaseAudioContext,
+  channel_count? : Int32,
+  channel_count_mode? : ChannelCountMode,
+  channel_interpretation? : ChannelInterpretation,
+  attack? : Double,
+  knee? : Double,
+  makeup_gain? : @JsRuntime.Any,
+  ratio? : Double,
+  release? : Double,
+  threshold? : Double,
+) -> DynamicsCompressorNode raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_dynamicscompressornode_new(context, @JsRuntime.from_option_undef(channel_count), @JsRuntime.from_option_undef(channel_count_mode.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(channel_interpretation.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(attack), @JsRuntime.from_option_undef(knee), @JsRuntime.from_option_undef(makeup_gain), @JsRuntime.from_option_undef(ratio), @JsRuntime.from_option_undef(release), @JsRuntime.from_option_undef(threshold))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_dynamicscompressornode_new(
+          context,
+          @JsRuntime.from_option_undef(channel_count),
+          @JsRuntime.from_option_undef(
+            channel_count_mode.map(fn(v) { v.to_string() }),
+          ),
+          @JsRuntime.from_option_undef(
+            channel_interpretation.map(fn(v) { v.to_string() }),
+          ),
+          @JsRuntime.from_option_undef(attack),
+          @JsRuntime.from_option_undef(knee),
+          @JsRuntime.from_option_undef(makeup_gain),
+          @JsRuntime.from_option_undef(ratio),
+          @JsRuntime.from_option_undef(release),
+          @JsRuntime.from_option_undef(threshold),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_get_threshold(dynamicscompressornode_self : DynamicsCompressorNode) -> AudioParam =
+extern "js" fn webaudio_dynamicscompressornode_get_threshold(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+) -> AudioParam =
   #| (dynamicscompressornode_self) => dynamicscompressornode_self.threshold
 
 ///|
 /// Reads `DynamicsCompressorNode.prototype.threshold`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/threshold
-pub fn DynamicsCompressorNode::threshold(self : DynamicsCompressorNode) -> AudioParam {
+pub fn DynamicsCompressorNode::threshold(
+  self : DynamicsCompressorNode,
+) -> AudioParam {
   webaudio_dynamicscompressornode_get_threshold(self)
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_get_knee(dynamicscompressornode_self : DynamicsCompressorNode) -> AudioParam =
+extern "js" fn webaudio_dynamicscompressornode_get_knee(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+) -> AudioParam =
   #| (dynamicscompressornode_self) => dynamicscompressornode_self.knee
 
 ///|
 /// Reads `DynamicsCompressorNode.prototype.knee`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/knee
-pub fn DynamicsCompressorNode::knee(self : DynamicsCompressorNode) -> AudioParam {
+pub fn DynamicsCompressorNode::knee(
+  self : DynamicsCompressorNode,
+) -> AudioParam {
   webaudio_dynamicscompressornode_get_knee(self)
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_get_ratio(dynamicscompressornode_self : DynamicsCompressorNode) -> AudioParam =
+extern "js" fn webaudio_dynamicscompressornode_get_ratio(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+) -> AudioParam =
   #| (dynamicscompressornode_self) => dynamicscompressornode_self.ratio
 
 ///|
 /// Reads `DynamicsCompressorNode.prototype.ratio`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/ratio
-pub fn DynamicsCompressorNode::ratio(self : DynamicsCompressorNode) -> AudioParam {
+pub fn DynamicsCompressorNode::ratio(
+  self : DynamicsCompressorNode,
+) -> AudioParam {
   webaudio_dynamicscompressornode_get_ratio(self)
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_get_reduction(dynamicscompressornode_self : DynamicsCompressorNode) -> Double =
+extern "js" fn webaudio_dynamicscompressornode_get_reduction(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+) -> Double =
   #| (dynamicscompressornode_self) => dynamicscompressornode_self.reduction
 
 ///|
 /// Reads `DynamicsCompressorNode.prototype.reduction`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/reduction
-pub fn DynamicsCompressorNode::reduction(self : DynamicsCompressorNode) -> Double {
+pub fn DynamicsCompressorNode::reduction(
+  self : DynamicsCompressorNode,
+) -> Double {
   webaudio_dynamicscompressornode_get_reduction(self)
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_get_attack(dynamicscompressornode_self : DynamicsCompressorNode) -> AudioParam =
+extern "js" fn webaudio_dynamicscompressornode_get_attack(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+) -> AudioParam =
   #| (dynamicscompressornode_self) => dynamicscompressornode_self.attack
 
 ///|
 /// Reads `DynamicsCompressorNode.prototype.attack`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/attack
-pub fn DynamicsCompressorNode::attack(self : DynamicsCompressorNode) -> AudioParam {
+pub fn DynamicsCompressorNode::attack(
+  self : DynamicsCompressorNode,
+) -> AudioParam {
   webaudio_dynamicscompressornode_get_attack(self)
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_get_release(dynamicscompressornode_self : DynamicsCompressorNode) -> AudioParam =
+extern "js" fn webaudio_dynamicscompressornode_get_release(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+) -> AudioParam =
   #| (dynamicscompressornode_self) => dynamicscompressornode_self.release
 
 ///|
 /// Reads `DynamicsCompressorNode.prototype.release`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/release
-pub fn DynamicsCompressorNode::release(self : DynamicsCompressorNode) -> AudioParam {
+pub fn DynamicsCompressorNode::release(
+  self : DynamicsCompressorNode,
+) -> AudioParam {
   webaudio_dynamicscompressornode_get_release(self)
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_get_makeup_gain(dynamicscompressornode_self : DynamicsCompressorNode) -> AudioParam =
+extern "js" fn webaudio_dynamicscompressornode_get_makeup_gain(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+) -> AudioParam =
   #| (dynamicscompressornode_self) => dynamicscompressornode_self.makeupGain
 
 ///|
 /// Reads `DynamicsCompressorNode.prototype.makeupGain`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/makeupGain
-pub fn DynamicsCompressorNode::makeup_gain(self : DynamicsCompressorNode) -> AudioParam {
+pub fn DynamicsCompressorNode::makeup_gain(
+  self : DynamicsCompressorNode,
+) -> AudioParam {
   webaudio_dynamicscompressornode_get_makeup_gain(self)
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_connect(dynamicscompressornode_self : DynamicsCompressorNode, destination_node : AudioNode, output : @JsRuntime.Any, input : @JsRuntime.Any) -> AudioNode =
+extern "js" fn webaudio_dynamicscompressornode_connect(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+  destination_node : AudioNode,
+  output : @JsRuntime.Any,
+  input : @JsRuntime.Any,
+) -> AudioNode =
   #| (dynamicscompressornode_self, destination_node, output, input) => dynamicscompressornode_self.connect(destination_node, output, input)
 
 ///|
 /// Calls `DynamicsCompressorNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/connect
-pub fn DynamicsCompressorNode::connect(self : DynamicsCompressorNode, destination_node : AudioNode, output? : Int, input? : Int) -> AudioNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_dynamicscompressornode_connect(self, destination_node, @JsRuntime.from_option_undef(output), @JsRuntime.from_option_undef(input))) }))
+pub fn DynamicsCompressorNode::connect(
+  self : DynamicsCompressorNode,
+  destination_node : AudioNode,
+  output? : Int32,
+  input? : Int32,
+) -> AudioNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_dynamicscompressornode_connect(
+          self,
+          destination_node,
+          @JsRuntime.from_option_undef(output),
+          @JsRuntime.from_option_undef(input),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_connect_audio_param(dynamicscompressornode_self : DynamicsCompressorNode, destination_param : AudioParam, output : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_dynamicscompressornode_connect_audio_param(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+  destination_param : AudioParam,
+  output : @JsRuntime.Any,
+) -> Unit =
   #| (dynamicscompressornode_self, destination_param, output) => dynamicscompressornode_self.connect(destination_param, output)
 
 ///|
 /// Calls `DynamicsCompressorNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/connect
-pub fn DynamicsCompressorNode::connect_audio_param(self : DynamicsCompressorNode, destination_param : AudioParam, output? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_dynamicscompressornode_connect_audio_param(self, destination_param, @JsRuntime.from_option_undef(output))
-    @JsRuntime.undefined()
-  }))
+pub fn DynamicsCompressorNode::connect_audio_param(
+  self : DynamicsCompressorNode,
+  destination_param : AudioParam,
+  output? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_dynamicscompressornode_connect_audio_param(
+        self,
+        destination_param,
+        @JsRuntime.from_option_undef(output),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_disconnect(dynamicscompressornode_self : DynamicsCompressorNode) -> Unit =
+extern "js" fn webaudio_dynamicscompressornode_disconnect(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+) -> Unit =
   #| (dynamicscompressornode_self) => dynamicscompressornode_self.disconnect()
 
 ///|
 /// Calls `DynamicsCompressorNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/disconnect
-pub fn DynamicsCompressorNode::disconnect(self : DynamicsCompressorNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_dynamicscompressornode_disconnect(self)
-    @JsRuntime.undefined()
-  }))
+pub fn DynamicsCompressorNode::disconnect(
+  self : DynamicsCompressorNode,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_dynamicscompressornode_disconnect(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_disconnect_int(dynamicscompressornode_self : DynamicsCompressorNode, output : Int) -> Unit =
+extern "js" fn webaudio_dynamicscompressornode_disconnect_int(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+  output : Int32,
+) -> Unit =
   #| (dynamicscompressornode_self, output) => dynamicscompressornode_self.disconnect(output)
 
 ///|
 /// Calls `DynamicsCompressorNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/disconnect
-pub fn DynamicsCompressorNode::disconnect_int(self : DynamicsCompressorNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_dynamicscompressornode_disconnect_int(self, output)
-    @JsRuntime.undefined()
-  }))
+pub fn DynamicsCompressorNode::disconnect_int(
+  self : DynamicsCompressorNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_dynamicscompressornode_disconnect_int(self, output)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_disconnect_audio_node(dynamicscompressornode_self : DynamicsCompressorNode, destination_node : AudioNode) -> Unit =
+extern "js" fn webaudio_dynamicscompressornode_disconnect_audio_node(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+  destination_node : AudioNode,
+) -> Unit =
   #| (dynamicscompressornode_self, destination_node) => dynamicscompressornode_self.disconnect(destination_node)
 
 ///|
 /// Calls `DynamicsCompressorNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/disconnect
-pub fn DynamicsCompressorNode::disconnect_audio_node(self : DynamicsCompressorNode, destination_node : AudioNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_dynamicscompressornode_disconnect_audio_node(self, destination_node)
-    @JsRuntime.undefined()
-  }))
+pub fn DynamicsCompressorNode::disconnect_audio_node(
+  self : DynamicsCompressorNode,
+  destination_node : AudioNode,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_dynamicscompressornode_disconnect_audio_node(
+        self, destination_node,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_disconnect_audio_node_destination_node(dynamicscompressornode_self : DynamicsCompressorNode, destination_node : AudioNode, output : Int) -> Unit =
+extern "js" fn webaudio_dynamicscompressornode_disconnect_audio_node_destination_node(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit =
   #| (dynamicscompressornode_self, destination_node, output) => dynamicscompressornode_self.disconnect(destination_node, output)
 
 ///|
 /// Calls `DynamicsCompressorNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/disconnect
-pub fn DynamicsCompressorNode::disconnect_audio_node_destination_node(self : DynamicsCompressorNode, destination_node : AudioNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_dynamicscompressornode_disconnect_audio_node_destination_node(self, destination_node, output)
-    @JsRuntime.undefined()
-  }))
+pub fn DynamicsCompressorNode::disconnect_audio_node_destination_node(
+  self : DynamicsCompressorNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_dynamicscompressornode_disconnect_audio_node_destination_node(
+        self, destination_node, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_disconnect_audio_node_destination_node_output(dynamicscompressornode_self : DynamicsCompressorNode, destination_node : AudioNode, output : Int, input : Int) -> Unit =
+extern "js" fn webaudio_dynamicscompressornode_disconnect_audio_node_destination_node_output(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit =
   #| (dynamicscompressornode_self, destination_node, output, input) => dynamicscompressornode_self.disconnect(destination_node, output, input)
 
 ///|
 /// Calls `DynamicsCompressorNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/disconnect
-pub fn DynamicsCompressorNode::disconnect_audio_node_destination_node_output(self : DynamicsCompressorNode, destination_node : AudioNode, output : Int, input : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_dynamicscompressornode_disconnect_audio_node_destination_node_output(self, destination_node, output, input)
-    @JsRuntime.undefined()
-  }))
+pub fn DynamicsCompressorNode::disconnect_audio_node_destination_node_output(
+  self : DynamicsCompressorNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_dynamicscompressornode_disconnect_audio_node_destination_node_output(
+        self, destination_node, output, input,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_disconnect_audio_param(dynamicscompressornode_self : DynamicsCompressorNode, destination_param : AudioParam) -> Unit =
+extern "js" fn webaudio_dynamicscompressornode_disconnect_audio_param(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+  destination_param : AudioParam,
+) -> Unit =
   #| (dynamicscompressornode_self, destination_param) => dynamicscompressornode_self.disconnect(destination_param)
 
 ///|
 /// Calls `DynamicsCompressorNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/disconnect
-pub fn DynamicsCompressorNode::disconnect_audio_param(self : DynamicsCompressorNode, destination_param : AudioParam) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_dynamicscompressornode_disconnect_audio_param(self, destination_param)
-    @JsRuntime.undefined()
-  }))
+pub fn DynamicsCompressorNode::disconnect_audio_param(
+  self : DynamicsCompressorNode,
+  destination_param : AudioParam,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_dynamicscompressornode_disconnect_audio_param(
+        self, destination_param,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_disconnect_audio_param_destination_param(dynamicscompressornode_self : DynamicsCompressorNode, destination_param : AudioParam, output : Int) -> Unit =
+extern "js" fn webaudio_dynamicscompressornode_disconnect_audio_param_destination_param(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit =
   #| (dynamicscompressornode_self, destination_param, output) => dynamicscompressornode_self.disconnect(destination_param, output)
 
 ///|
 /// Calls `DynamicsCompressorNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/disconnect
-pub fn DynamicsCompressorNode::disconnect_audio_param_destination_param(self : DynamicsCompressorNode, destination_param : AudioParam, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_dynamicscompressornode_disconnect_audio_param_destination_param(self, destination_param, output)
-    @JsRuntime.undefined()
-  }))
+pub fn DynamicsCompressorNode::disconnect_audio_param_destination_param(
+  self : DynamicsCompressorNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_dynamicscompressornode_disconnect_audio_param_destination_param(
+        self, destination_param, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_get_context(dynamicscompressornode_self : DynamicsCompressorNode) -> BaseAudioContext =
+extern "js" fn webaudio_dynamicscompressornode_get_context(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+) -> BaseAudioContext =
   #| (dynamicscompressornode_self) => dynamicscompressornode_self.context
 
 ///|
 /// Reads `DynamicsCompressorNode.prototype.context`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/context
-pub fn DynamicsCompressorNode::context(self : DynamicsCompressorNode) -> BaseAudioContext {
+pub fn DynamicsCompressorNode::context(
+  self : DynamicsCompressorNode,
+) -> BaseAudioContext {
   webaudio_dynamicscompressornode_get_context(self)
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_get_number_of_inputs(dynamicscompressornode_self : DynamicsCompressorNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_dynamicscompressornode_get_number_of_inputs(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+) -> @JsRuntime.Any =
   #| (dynamicscompressornode_self) => ((dynamicscompressornode_self.numberOfInputs) | 0)
 
 ///|
 /// Reads `DynamicsCompressorNode.prototype.numberOfInputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/numberOfInputs
-pub fn DynamicsCompressorNode::number_of_inputs(self : DynamicsCompressorNode) -> Int {
-  @JsRuntime.to_int32(webaudio_dynamicscompressornode_get_number_of_inputs(self))
+pub fn DynamicsCompressorNode::number_of_inputs(
+  self : DynamicsCompressorNode,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webaudio_dynamicscompressornode_get_number_of_inputs(self),
+  )
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_get_number_of_outputs(dynamicscompressornode_self : DynamicsCompressorNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_dynamicscompressornode_get_number_of_outputs(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+) -> @JsRuntime.Any =
   #| (dynamicscompressornode_self) => ((dynamicscompressornode_self.numberOfOutputs) | 0)
 
 ///|
 /// Reads `DynamicsCompressorNode.prototype.numberOfOutputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/numberOfOutputs
-pub fn DynamicsCompressorNode::number_of_outputs(self : DynamicsCompressorNode) -> Int {
-  @JsRuntime.to_int32(webaudio_dynamicscompressornode_get_number_of_outputs(self))
+pub fn DynamicsCompressorNode::number_of_outputs(
+  self : DynamicsCompressorNode,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webaudio_dynamicscompressornode_get_number_of_outputs(self),
+  )
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_get_channel_count(dynamicscompressornode_self : DynamicsCompressorNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_dynamicscompressornode_get_channel_count(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+) -> @JsRuntime.Any =
   #| (dynamicscompressornode_self) => ((dynamicscompressornode_self.channelCount) | 0)
 
 ///|
 /// Reads `DynamicsCompressorNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/channelCount
-pub fn DynamicsCompressorNode::channel_count(self : DynamicsCompressorNode) -> Int {
+pub fn DynamicsCompressorNode::channel_count(
+  self : DynamicsCompressorNode,
+) -> Int32 {
   @JsRuntime.to_int32(webaudio_dynamicscompressornode_get_channel_count(self))
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_set_channel_count(dynamicscompressornode_self : DynamicsCompressorNode, value : Int) -> Unit =
+extern "js" fn webaudio_dynamicscompressornode_set_channel_count(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+  value : Int32,
+) -> Unit =
   #| (dynamicscompressornode_self, value) => { dynamicscompressornode_self.channelCount = value; }
 
 ///|
 /// Sets `DynamicsCompressorNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/channelCount
-pub fn DynamicsCompressorNode::set_channel_count(self : DynamicsCompressorNode, value : Int) -> Unit {
+pub fn DynamicsCompressorNode::set_channel_count(
+  self : DynamicsCompressorNode,
+  value : Int32,
+) -> Unit {
   webaudio_dynamicscompressornode_set_channel_count(self, value)
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_get_channel_count_mode(dynamicscompressornode_self : DynamicsCompressorNode) -> String =
+extern "js" fn webaudio_dynamicscompressornode_get_channel_count_mode(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+) -> String =
   #| (dynamicscompressornode_self) => dynamicscompressornode_self.channelCountMode
 
 ///|
 /// Reads `DynamicsCompressorNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/channelCountMode
-pub fn DynamicsCompressorNode::channel_count_mode(self : DynamicsCompressorNode) -> ChannelCountMode {
-  (match ChannelCountMode::from_string(webaudio_dynamicscompressornode_get_channel_count_mode(self)) { Some(v) => v; None => abort("unexpected ChannelCountMode") })
+pub fn DynamicsCompressorNode::channel_count_mode(
+  self : DynamicsCompressorNode,
+) -> ChannelCountMode {
+  match
+    ChannelCountMode::from_string(
+      webaudio_dynamicscompressornode_get_channel_count_mode(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelCountMode")
+  }
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_set_channel_count_mode(dynamicscompressornode_self : DynamicsCompressorNode, value : String) -> Unit =
+extern "js" fn webaudio_dynamicscompressornode_set_channel_count_mode(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+  value : String,
+) -> Unit =
   #| (dynamicscompressornode_self, value) => { dynamicscompressornode_self.channelCountMode = value; }
 
 ///|
 /// Sets `DynamicsCompressorNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/channelCountMode
-pub fn DynamicsCompressorNode::set_channel_count_mode(self : DynamicsCompressorNode, value : ChannelCountMode) -> Unit {
-  webaudio_dynamicscompressornode_set_channel_count_mode(self, value.to_string())
+pub fn DynamicsCompressorNode::set_channel_count_mode(
+  self : DynamicsCompressorNode,
+  value : ChannelCountMode,
+) -> Unit {
+  webaudio_dynamicscompressornode_set_channel_count_mode(
+    self,
+    value.to_string(),
+  )
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_get_channel_interpretation(dynamicscompressornode_self : DynamicsCompressorNode) -> String =
+extern "js" fn webaudio_dynamicscompressornode_get_channel_interpretation(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+) -> String =
   #| (dynamicscompressornode_self) => dynamicscompressornode_self.channelInterpretation
 
 ///|
 /// Reads `DynamicsCompressorNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/channelInterpretation
-pub fn DynamicsCompressorNode::channel_interpretation(self : DynamicsCompressorNode) -> ChannelInterpretation {
-  (match ChannelInterpretation::from_string(webaudio_dynamicscompressornode_get_channel_interpretation(self)) { Some(v) => v; None => abort("unexpected ChannelInterpretation") })
+pub fn DynamicsCompressorNode::channel_interpretation(
+  self : DynamicsCompressorNode,
+) -> ChannelInterpretation {
+  match
+    ChannelInterpretation::from_string(
+      webaudio_dynamicscompressornode_get_channel_interpretation(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelInterpretation")
+  }
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_set_channel_interpretation(dynamicscompressornode_self : DynamicsCompressorNode, value : String) -> Unit =
+extern "js" fn webaudio_dynamicscompressornode_set_channel_interpretation(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+  value : String,
+) -> Unit =
   #| (dynamicscompressornode_self, value) => { dynamicscompressornode_self.channelInterpretation = value; }
 
 ///|
 /// Sets `DynamicsCompressorNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/channelInterpretation
-pub fn DynamicsCompressorNode::set_channel_interpretation(self : DynamicsCompressorNode, value : ChannelInterpretation) -> Unit {
-  webaudio_dynamicscompressornode_set_channel_interpretation(self, value.to_string())
+pub fn DynamicsCompressorNode::set_channel_interpretation(
+  self : DynamicsCompressorNode,
+  value : ChannelInterpretation,
+) -> Unit {
+  webaudio_dynamicscompressornode_set_channel_interpretation(
+    self,
+    value.to_string(),
+  )
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_add_event_listener(dynamicscompressornode_self : DynamicsCompressorNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_dynamicscompressornode_add_event_listener(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (dynamicscompressornode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -6853,15 +10987,38 @@ extern "js" fn webaudio_dynamicscompressornode_add_event_listener(dynamicscompre
 ///|
 /// Calls `DynamicsCompressorNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/addEventListener
-pub fn DynamicsCompressorNode::add_event_listener(self : DynamicsCompressorNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_dynamicscompressornode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn DynamicsCompressorNode::add_event_listener(
+  self : DynamicsCompressorNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_dynamicscompressornode_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_remove_event_listener(dynamicscompressornode_self : DynamicsCompressorNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_dynamicscompressornode_remove_event_listener(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (dynamicscompressornode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -6871,22 +11028,46 @@ extern "js" fn webaudio_dynamicscompressornode_remove_event_listener(dynamicscom
 ///|
 /// Calls `DynamicsCompressorNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/removeEventListener
-pub fn DynamicsCompressorNode::remove_event_listener(self : DynamicsCompressorNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_dynamicscompressornode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn DynamicsCompressorNode::remove_event_listener(
+  self : DynamicsCompressorNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_dynamicscompressornode_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_dispatch_event(dynamicscompressornode_self : DynamicsCompressorNode, event : @Event.Event) -> Bool =
+extern "js" fn webaudio_dynamicscompressornode_dispatch_event(
+  dynamicscompressornode_self : DynamicsCompressorNode,
+  event : @Event.Event,
+) -> Bool =
   #| (dynamicscompressornode_self, event) => dynamicscompressornode_self.dispatchEvent(event)
 
 ///|
 /// Calls `DynamicsCompressorNode.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/dispatchEvent
-pub fn DynamicsCompressorNode::dispatch_event(self : DynamicsCompressorNode, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_dynamicscompressornode_dispatch_event(self, event)) }))
+pub fn DynamicsCompressorNode::dispatch_event(
+  self : DynamicsCompressorNode,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_dynamicscompressornode_dispatch_event(self, event),
+      )
+    }),
+  )
 }
 
 ///|
@@ -6898,37 +11079,56 @@ pub type AudioScheduledSourceNode
 ///|
 /// View this `AudioScheduledSourceNode` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode
-pub fn AudioScheduledSourceNode::as_any(self : AudioScheduledSourceNode) -> @JsRuntime.Any = "%identity"
+pub fn AudioScheduledSourceNode::as_any(
+  self : AudioScheduledSourceNode,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `AudioScheduledSourceNode` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode
-pub impl @JsRuntime.JsValue for AudioScheduledSourceNode with as_any(self : AudioScheduledSourceNode) {
+pub impl @JsRuntime.JsValue for AudioScheduledSourceNode with fn as_any(
+  self : AudioScheduledSourceNode,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `AudioNode` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode
-pub fn AudioScheduledSourceNode::as_audio_node(self : AudioScheduledSourceNode) -> AudioNode = "%identity"
+pub fn AudioScheduledSourceNode::as_audio_node(
+  self : AudioScheduledSourceNode,
+) -> AudioNode = "%identity"
 
 ///|
 /// `AudioScheduledSourceNode` inherits from `AudioNode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode
-pub impl IsAudioNode for AudioScheduledSourceNode with as_audio_node(self : AudioScheduledSourceNode) {
+pub impl IsAudioNode for AudioScheduledSourceNode with fn as_audio_node(
+  self : AudioScheduledSourceNode,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
 ///|
 /// Upcast to `EventTarget` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode
-pub fn AudioScheduledSourceNode::as_event_target(self : AudioScheduledSourceNode) -> @Event.EventTarget = "%identity"
+pub fn AudioScheduledSourceNode::as_event_target(
+  self : AudioScheduledSourceNode,
+) -> @Event.EventTarget = "%identity"
 
 ///|
 /// Subscribe to `type_` events on this `AudioScheduledSourceNode` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode
-pub fn AudioScheduledSourceNode::on(self : AudioScheduledSourceNode, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn AudioScheduledSourceNode::on(
+  self : AudioScheduledSourceNode,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -6938,13 +11138,17 @@ pub fn AudioScheduledSourceNode::on(self : AudioScheduledSourceNode, type_ : Str
 }
 
 ///|
-extern "js" fn webaudio_audioscheduledsourcenode_cast(v : @JsRuntime.Any) -> Bool =
+extern "js" fn webaudio_audioscheduledsourcenode_cast(
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (v) => { try { const C = globalThis.AudioScheduledSourceNode; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof AudioScheduledSourceNode` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode
-pub fn[S : @JsRuntime.JsValue] AudioScheduledSourceNode::cast(value : S) -> AudioScheduledSourceNode? {
+pub fn[S : @JsRuntime.JsValue] AudioScheduledSourceNode::cast(
+  value : S,
+) -> AudioScheduledSourceNode? {
   let raw = value.as_any()
   if webaudio_audioscheduledsourcenode_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -6954,268 +11158,478 @@ pub fn[S : @JsRuntime.JsValue] AudioScheduledSourceNode::cast(value : S) -> Audi
 }
 
 ///|
-extern "js" fn webaudio_audioscheduledsourcenode_set_onended(audioscheduledsourcenode_self : AudioScheduledSourceNode, value : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audioscheduledsourcenode_set_onended(
+  audioscheduledsourcenode_self : AudioScheduledSourceNode,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (audioscheduledsourcenode_self, value) => { audioscheduledsourcenode_self.onended = value; }
 
 ///|
 /// Sets `AudioScheduledSourceNode.prototype.onended`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode/onended
-pub fn AudioScheduledSourceNode::set_onended(self : AudioScheduledSourceNode, value : (@Event.Event) -> Unit) -> Unit {
-  webaudio_audioscheduledsourcenode_set_onended(self, @JsRuntime.from_fn1(value))
+pub fn AudioScheduledSourceNode::set_onended(
+  self : AudioScheduledSourceNode,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  webaudio_audioscheduledsourcenode_set_onended(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audioscheduledsourcenode_start(audioscheduledsourcenode_self : AudioScheduledSourceNode, when : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audioscheduledsourcenode_start(
+  audioscheduledsourcenode_self : AudioScheduledSourceNode,
+  when : @JsRuntime.Any,
+) -> Unit =
   #| (audioscheduledsourcenode_self, when) => audioscheduledsourcenode_self.start(when)
 
 ///|
 /// Calls `AudioScheduledSourceNode.prototype.start()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode/start
-pub fn AudioScheduledSourceNode::start(self : AudioScheduledSourceNode, when? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audioscheduledsourcenode_start(self, @JsRuntime.from_option_undef(when))
-    @JsRuntime.undefined()
-  }))
+pub fn AudioScheduledSourceNode::start(
+  self : AudioScheduledSourceNode,
+  when? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audioscheduledsourcenode_start(
+        self,
+        @JsRuntime.from_option_undef(when),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audioscheduledsourcenode_stop(audioscheduledsourcenode_self : AudioScheduledSourceNode, when : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audioscheduledsourcenode_stop(
+  audioscheduledsourcenode_self : AudioScheduledSourceNode,
+  when : @JsRuntime.Any,
+) -> Unit =
   #| (audioscheduledsourcenode_self, when) => audioscheduledsourcenode_self.stop(when)
 
 ///|
 /// Calls `AudioScheduledSourceNode.prototype.stop()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode/stop
-pub fn AudioScheduledSourceNode::stop(self : AudioScheduledSourceNode, when? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audioscheduledsourcenode_stop(self, @JsRuntime.from_option_undef(when))
-    @JsRuntime.undefined()
-  }))
+pub fn AudioScheduledSourceNode::stop(
+  self : AudioScheduledSourceNode,
+  when? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audioscheduledsourcenode_stop(
+        self,
+        @JsRuntime.from_option_undef(when),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audioscheduledsourcenode_connect(audioscheduledsourcenode_self : AudioScheduledSourceNode, destination_node : AudioNode, output : @JsRuntime.Any, input : @JsRuntime.Any) -> AudioNode =
+extern "js" fn webaudio_audioscheduledsourcenode_connect(
+  audioscheduledsourcenode_self : AudioScheduledSourceNode,
+  destination_node : AudioNode,
+  output : @JsRuntime.Any,
+  input : @JsRuntime.Any,
+) -> AudioNode =
   #| (audioscheduledsourcenode_self, destination_node, output, input) => audioscheduledsourcenode_self.connect(destination_node, output, input)
 
 ///|
 /// Calls `AudioScheduledSourceNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode/connect
-pub fn AudioScheduledSourceNode::connect(self : AudioScheduledSourceNode, destination_node : AudioNode, output? : Int, input? : Int) -> AudioNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audioscheduledsourcenode_connect(self, destination_node, @JsRuntime.from_option_undef(output), @JsRuntime.from_option_undef(input))) }))
+pub fn AudioScheduledSourceNode::connect(
+  self : AudioScheduledSourceNode,
+  destination_node : AudioNode,
+  output? : Int32,
+  input? : Int32,
+) -> AudioNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_audioscheduledsourcenode_connect(
+          self,
+          destination_node,
+          @JsRuntime.from_option_undef(output),
+          @JsRuntime.from_option_undef(input),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audioscheduledsourcenode_connect_audio_param(audioscheduledsourcenode_self : AudioScheduledSourceNode, destination_param : AudioParam, output : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audioscheduledsourcenode_connect_audio_param(
+  audioscheduledsourcenode_self : AudioScheduledSourceNode,
+  destination_param : AudioParam,
+  output : @JsRuntime.Any,
+) -> Unit =
   #| (audioscheduledsourcenode_self, destination_param, output) => audioscheduledsourcenode_self.connect(destination_param, output)
 
 ///|
 /// Calls `AudioScheduledSourceNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode/connect
-pub fn AudioScheduledSourceNode::connect_audio_param(self : AudioScheduledSourceNode, destination_param : AudioParam, output? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audioscheduledsourcenode_connect_audio_param(self, destination_param, @JsRuntime.from_option_undef(output))
-    @JsRuntime.undefined()
-  }))
+pub fn AudioScheduledSourceNode::connect_audio_param(
+  self : AudioScheduledSourceNode,
+  destination_param : AudioParam,
+  output? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audioscheduledsourcenode_connect_audio_param(
+        self,
+        destination_param,
+        @JsRuntime.from_option_undef(output),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audioscheduledsourcenode_disconnect(audioscheduledsourcenode_self : AudioScheduledSourceNode) -> Unit =
+extern "js" fn webaudio_audioscheduledsourcenode_disconnect(
+  audioscheduledsourcenode_self : AudioScheduledSourceNode,
+) -> Unit =
   #| (audioscheduledsourcenode_self) => audioscheduledsourcenode_self.disconnect()
 
 ///|
 /// Calls `AudioScheduledSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode/disconnect
-pub fn AudioScheduledSourceNode::disconnect(self : AudioScheduledSourceNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audioscheduledsourcenode_disconnect(self)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioScheduledSourceNode::disconnect(
+  self : AudioScheduledSourceNode,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audioscheduledsourcenode_disconnect(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audioscheduledsourcenode_disconnect_int(audioscheduledsourcenode_self : AudioScheduledSourceNode, output : Int) -> Unit =
+extern "js" fn webaudio_audioscheduledsourcenode_disconnect_int(
+  audioscheduledsourcenode_self : AudioScheduledSourceNode,
+  output : Int32,
+) -> Unit =
   #| (audioscheduledsourcenode_self, output) => audioscheduledsourcenode_self.disconnect(output)
 
 ///|
 /// Calls `AudioScheduledSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode/disconnect
-pub fn AudioScheduledSourceNode::disconnect_int(self : AudioScheduledSourceNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audioscheduledsourcenode_disconnect_int(self, output)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioScheduledSourceNode::disconnect_int(
+  self : AudioScheduledSourceNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audioscheduledsourcenode_disconnect_int(self, output)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audioscheduledsourcenode_disconnect_audio_node(audioscheduledsourcenode_self : AudioScheduledSourceNode, destination_node : AudioNode) -> Unit =
+extern "js" fn webaudio_audioscheduledsourcenode_disconnect_audio_node(
+  audioscheduledsourcenode_self : AudioScheduledSourceNode,
+  destination_node : AudioNode,
+) -> Unit =
   #| (audioscheduledsourcenode_self, destination_node) => audioscheduledsourcenode_self.disconnect(destination_node)
 
 ///|
 /// Calls `AudioScheduledSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode/disconnect
-pub fn AudioScheduledSourceNode::disconnect_audio_node(self : AudioScheduledSourceNode, destination_node : AudioNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audioscheduledsourcenode_disconnect_audio_node(self, destination_node)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioScheduledSourceNode::disconnect_audio_node(
+  self : AudioScheduledSourceNode,
+  destination_node : AudioNode,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audioscheduledsourcenode_disconnect_audio_node(
+        self, destination_node,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audioscheduledsourcenode_disconnect_audio_node_destination_node(audioscheduledsourcenode_self : AudioScheduledSourceNode, destination_node : AudioNode, output : Int) -> Unit =
+extern "js" fn webaudio_audioscheduledsourcenode_disconnect_audio_node_destination_node(
+  audioscheduledsourcenode_self : AudioScheduledSourceNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit =
   #| (audioscheduledsourcenode_self, destination_node, output) => audioscheduledsourcenode_self.disconnect(destination_node, output)
 
 ///|
 /// Calls `AudioScheduledSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode/disconnect
-pub fn AudioScheduledSourceNode::disconnect_audio_node_destination_node(self : AudioScheduledSourceNode, destination_node : AudioNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audioscheduledsourcenode_disconnect_audio_node_destination_node(self, destination_node, output)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioScheduledSourceNode::disconnect_audio_node_destination_node(
+  self : AudioScheduledSourceNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audioscheduledsourcenode_disconnect_audio_node_destination_node(
+        self, destination_node, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audioscheduledsourcenode_disconnect_audio_node_destination_node_output(audioscheduledsourcenode_self : AudioScheduledSourceNode, destination_node : AudioNode, output : Int, input : Int) -> Unit =
+extern "js" fn webaudio_audioscheduledsourcenode_disconnect_audio_node_destination_node_output(
+  audioscheduledsourcenode_self : AudioScheduledSourceNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit =
   #| (audioscheduledsourcenode_self, destination_node, output, input) => audioscheduledsourcenode_self.disconnect(destination_node, output, input)
 
 ///|
 /// Calls `AudioScheduledSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode/disconnect
-pub fn AudioScheduledSourceNode::disconnect_audio_node_destination_node_output(self : AudioScheduledSourceNode, destination_node : AudioNode, output : Int, input : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audioscheduledsourcenode_disconnect_audio_node_destination_node_output(self, destination_node, output, input)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioScheduledSourceNode::disconnect_audio_node_destination_node_output(
+  self : AudioScheduledSourceNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audioscheduledsourcenode_disconnect_audio_node_destination_node_output(
+        self, destination_node, output, input,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audioscheduledsourcenode_disconnect_audio_param(audioscheduledsourcenode_self : AudioScheduledSourceNode, destination_param : AudioParam) -> Unit =
+extern "js" fn webaudio_audioscheduledsourcenode_disconnect_audio_param(
+  audioscheduledsourcenode_self : AudioScheduledSourceNode,
+  destination_param : AudioParam,
+) -> Unit =
   #| (audioscheduledsourcenode_self, destination_param) => audioscheduledsourcenode_self.disconnect(destination_param)
 
 ///|
 /// Calls `AudioScheduledSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode/disconnect
-pub fn AudioScheduledSourceNode::disconnect_audio_param(self : AudioScheduledSourceNode, destination_param : AudioParam) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audioscheduledsourcenode_disconnect_audio_param(self, destination_param)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioScheduledSourceNode::disconnect_audio_param(
+  self : AudioScheduledSourceNode,
+  destination_param : AudioParam,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audioscheduledsourcenode_disconnect_audio_param(
+        self, destination_param,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audioscheduledsourcenode_disconnect_audio_param_destination_param(audioscheduledsourcenode_self : AudioScheduledSourceNode, destination_param : AudioParam, output : Int) -> Unit =
+extern "js" fn webaudio_audioscheduledsourcenode_disconnect_audio_param_destination_param(
+  audioscheduledsourcenode_self : AudioScheduledSourceNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit =
   #| (audioscheduledsourcenode_self, destination_param, output) => audioscheduledsourcenode_self.disconnect(destination_param, output)
 
 ///|
 /// Calls `AudioScheduledSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode/disconnect
-pub fn AudioScheduledSourceNode::disconnect_audio_param_destination_param(self : AudioScheduledSourceNode, destination_param : AudioParam, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audioscheduledsourcenode_disconnect_audio_param_destination_param(self, destination_param, output)
-    @JsRuntime.undefined()
-  }))
+pub fn AudioScheduledSourceNode::disconnect_audio_param_destination_param(
+  self : AudioScheduledSourceNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audioscheduledsourcenode_disconnect_audio_param_destination_param(
+        self, destination_param, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audioscheduledsourcenode_get_context(audioscheduledsourcenode_self : AudioScheduledSourceNode) -> BaseAudioContext =
+extern "js" fn webaudio_audioscheduledsourcenode_get_context(
+  audioscheduledsourcenode_self : AudioScheduledSourceNode,
+) -> BaseAudioContext =
   #| (audioscheduledsourcenode_self) => audioscheduledsourcenode_self.context
 
 ///|
 /// Reads `AudioScheduledSourceNode.prototype.context`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode/context
-pub fn AudioScheduledSourceNode::context(self : AudioScheduledSourceNode) -> BaseAudioContext {
+pub fn AudioScheduledSourceNode::context(
+  self : AudioScheduledSourceNode,
+) -> BaseAudioContext {
   webaudio_audioscheduledsourcenode_get_context(self)
 }
 
 ///|
-extern "js" fn webaudio_audioscheduledsourcenode_get_number_of_inputs(audioscheduledsourcenode_self : AudioScheduledSourceNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_audioscheduledsourcenode_get_number_of_inputs(
+  audioscheduledsourcenode_self : AudioScheduledSourceNode,
+) -> @JsRuntime.Any =
   #| (audioscheduledsourcenode_self) => ((audioscheduledsourcenode_self.numberOfInputs) | 0)
 
 ///|
 /// Reads `AudioScheduledSourceNode.prototype.numberOfInputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode/numberOfInputs
-pub fn AudioScheduledSourceNode::number_of_inputs(self : AudioScheduledSourceNode) -> Int {
-  @JsRuntime.to_int32(webaudio_audioscheduledsourcenode_get_number_of_inputs(self))
+pub fn AudioScheduledSourceNode::number_of_inputs(
+  self : AudioScheduledSourceNode,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webaudio_audioscheduledsourcenode_get_number_of_inputs(self),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audioscheduledsourcenode_get_number_of_outputs(audioscheduledsourcenode_self : AudioScheduledSourceNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_audioscheduledsourcenode_get_number_of_outputs(
+  audioscheduledsourcenode_self : AudioScheduledSourceNode,
+) -> @JsRuntime.Any =
   #| (audioscheduledsourcenode_self) => ((audioscheduledsourcenode_self.numberOfOutputs) | 0)
 
 ///|
 /// Reads `AudioScheduledSourceNode.prototype.numberOfOutputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode/numberOfOutputs
-pub fn AudioScheduledSourceNode::number_of_outputs(self : AudioScheduledSourceNode) -> Int {
-  @JsRuntime.to_int32(webaudio_audioscheduledsourcenode_get_number_of_outputs(self))
+pub fn AudioScheduledSourceNode::number_of_outputs(
+  self : AudioScheduledSourceNode,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webaudio_audioscheduledsourcenode_get_number_of_outputs(self),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audioscheduledsourcenode_get_channel_count(audioscheduledsourcenode_self : AudioScheduledSourceNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_audioscheduledsourcenode_get_channel_count(
+  audioscheduledsourcenode_self : AudioScheduledSourceNode,
+) -> @JsRuntime.Any =
   #| (audioscheduledsourcenode_self) => ((audioscheduledsourcenode_self.channelCount) | 0)
 
 ///|
 /// Reads `AudioScheduledSourceNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode/channelCount
-pub fn AudioScheduledSourceNode::channel_count(self : AudioScheduledSourceNode) -> Int {
+pub fn AudioScheduledSourceNode::channel_count(
+  self : AudioScheduledSourceNode,
+) -> Int32 {
   @JsRuntime.to_int32(webaudio_audioscheduledsourcenode_get_channel_count(self))
 }
 
 ///|
-extern "js" fn webaudio_audioscheduledsourcenode_set_channel_count(audioscheduledsourcenode_self : AudioScheduledSourceNode, value : Int) -> Unit =
+extern "js" fn webaudio_audioscheduledsourcenode_set_channel_count(
+  audioscheduledsourcenode_self : AudioScheduledSourceNode,
+  value : Int32,
+) -> Unit =
   #| (audioscheduledsourcenode_self, value) => { audioscheduledsourcenode_self.channelCount = value; }
 
 ///|
 /// Sets `AudioScheduledSourceNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode/channelCount
-pub fn AudioScheduledSourceNode::set_channel_count(self : AudioScheduledSourceNode, value : Int) -> Unit {
+pub fn AudioScheduledSourceNode::set_channel_count(
+  self : AudioScheduledSourceNode,
+  value : Int32,
+) -> Unit {
   webaudio_audioscheduledsourcenode_set_channel_count(self, value)
 }
 
 ///|
-extern "js" fn webaudio_audioscheduledsourcenode_get_channel_count_mode(audioscheduledsourcenode_self : AudioScheduledSourceNode) -> String =
+extern "js" fn webaudio_audioscheduledsourcenode_get_channel_count_mode(
+  audioscheduledsourcenode_self : AudioScheduledSourceNode,
+) -> String =
   #| (audioscheduledsourcenode_self) => audioscheduledsourcenode_self.channelCountMode
 
 ///|
 /// Reads `AudioScheduledSourceNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode/channelCountMode
-pub fn AudioScheduledSourceNode::channel_count_mode(self : AudioScheduledSourceNode) -> ChannelCountMode {
-  (match ChannelCountMode::from_string(webaudio_audioscheduledsourcenode_get_channel_count_mode(self)) { Some(v) => v; None => abort("unexpected ChannelCountMode") })
+pub fn AudioScheduledSourceNode::channel_count_mode(
+  self : AudioScheduledSourceNode,
+) -> ChannelCountMode {
+  match
+    ChannelCountMode::from_string(
+      webaudio_audioscheduledsourcenode_get_channel_count_mode(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelCountMode")
+  }
 }
 
 ///|
-extern "js" fn webaudio_audioscheduledsourcenode_set_channel_count_mode(audioscheduledsourcenode_self : AudioScheduledSourceNode, value : String) -> Unit =
+extern "js" fn webaudio_audioscheduledsourcenode_set_channel_count_mode(
+  audioscheduledsourcenode_self : AudioScheduledSourceNode,
+  value : String,
+) -> Unit =
   #| (audioscheduledsourcenode_self, value) => { audioscheduledsourcenode_self.channelCountMode = value; }
 
 ///|
 /// Sets `AudioScheduledSourceNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode/channelCountMode
-pub fn AudioScheduledSourceNode::set_channel_count_mode(self : AudioScheduledSourceNode, value : ChannelCountMode) -> Unit {
-  webaudio_audioscheduledsourcenode_set_channel_count_mode(self, value.to_string())
+pub fn AudioScheduledSourceNode::set_channel_count_mode(
+  self : AudioScheduledSourceNode,
+  value : ChannelCountMode,
+) -> Unit {
+  webaudio_audioscheduledsourcenode_set_channel_count_mode(
+    self,
+    value.to_string(),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audioscheduledsourcenode_get_channel_interpretation(audioscheduledsourcenode_self : AudioScheduledSourceNode) -> String =
+extern "js" fn webaudio_audioscheduledsourcenode_get_channel_interpretation(
+  audioscheduledsourcenode_self : AudioScheduledSourceNode,
+) -> String =
   #| (audioscheduledsourcenode_self) => audioscheduledsourcenode_self.channelInterpretation
 
 ///|
 /// Reads `AudioScheduledSourceNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode/channelInterpretation
-pub fn AudioScheduledSourceNode::channel_interpretation(self : AudioScheduledSourceNode) -> ChannelInterpretation {
-  (match ChannelInterpretation::from_string(webaudio_audioscheduledsourcenode_get_channel_interpretation(self)) { Some(v) => v; None => abort("unexpected ChannelInterpretation") })
+pub fn AudioScheduledSourceNode::channel_interpretation(
+  self : AudioScheduledSourceNode,
+) -> ChannelInterpretation {
+  match
+    ChannelInterpretation::from_string(
+      webaudio_audioscheduledsourcenode_get_channel_interpretation(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelInterpretation")
+  }
 }
 
 ///|
-extern "js" fn webaudio_audioscheduledsourcenode_set_channel_interpretation(audioscheduledsourcenode_self : AudioScheduledSourceNode, value : String) -> Unit =
+extern "js" fn webaudio_audioscheduledsourcenode_set_channel_interpretation(
+  audioscheduledsourcenode_self : AudioScheduledSourceNode,
+  value : String,
+) -> Unit =
   #| (audioscheduledsourcenode_self, value) => { audioscheduledsourcenode_self.channelInterpretation = value; }
 
 ///|
 /// Sets `AudioScheduledSourceNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode/channelInterpretation
-pub fn AudioScheduledSourceNode::set_channel_interpretation(self : AudioScheduledSourceNode, value : ChannelInterpretation) -> Unit {
-  webaudio_audioscheduledsourcenode_set_channel_interpretation(self, value.to_string())
+pub fn AudioScheduledSourceNode::set_channel_interpretation(
+  self : AudioScheduledSourceNode,
+  value : ChannelInterpretation,
+) -> Unit {
+  webaudio_audioscheduledsourcenode_set_channel_interpretation(
+    self,
+    value.to_string(),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audioscheduledsourcenode_add_event_listener(audioscheduledsourcenode_self : AudioScheduledSourceNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audioscheduledsourcenode_add_event_listener(
+  audioscheduledsourcenode_self : AudioScheduledSourceNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (audioscheduledsourcenode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -7228,15 +11642,38 @@ extern "js" fn webaudio_audioscheduledsourcenode_add_event_listener(audioschedul
 ///|
 /// Calls `AudioScheduledSourceNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode/addEventListener
-pub fn AudioScheduledSourceNode::add_event_listener(self : AudioScheduledSourceNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audioscheduledsourcenode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn AudioScheduledSourceNode::add_event_listener(
+  self : AudioScheduledSourceNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audioscheduledsourcenode_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audioscheduledsourcenode_remove_event_listener(audioscheduledsourcenode_self : AudioScheduledSourceNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audioscheduledsourcenode_remove_event_listener(
+  audioscheduledsourcenode_self : AudioScheduledSourceNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (audioscheduledsourcenode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -7246,22 +11683,46 @@ extern "js" fn webaudio_audioscheduledsourcenode_remove_event_listener(audiosche
 ///|
 /// Calls `AudioScheduledSourceNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode/removeEventListener
-pub fn AudioScheduledSourceNode::remove_event_listener(self : AudioScheduledSourceNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_audioscheduledsourcenode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn AudioScheduledSourceNode::remove_event_listener(
+  self : AudioScheduledSourceNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_audioscheduledsourcenode_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_audioscheduledsourcenode_dispatch_event(audioscheduledsourcenode_self : AudioScheduledSourceNode, event : @Event.Event) -> Bool =
+extern "js" fn webaudio_audioscheduledsourcenode_dispatch_event(
+  audioscheduledsourcenode_self : AudioScheduledSourceNode,
+  event : @Event.Event,
+) -> Bool =
   #| (audioscheduledsourcenode_self, event) => audioscheduledsourcenode_self.dispatchEvent(event)
 
 ///|
 /// Calls `AudioScheduledSourceNode.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode/dispatchEvent
-pub fn AudioScheduledSourceNode::dispatch_event(self : AudioScheduledSourceNode, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_audioscheduledsourcenode_dispatch_event(self, event)) }))
+pub fn AudioScheduledSourceNode::dispatch_event(
+  self : AudioScheduledSourceNode,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_audioscheduledsourcenode_dispatch_event(self, event),
+      )
+    }),
+  )
 }
 
 ///|
@@ -7273,37 +11734,56 @@ pub type MediaStreamAudioSourceNode
 ///|
 /// View this `MediaStreamAudioSourceNode` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode
-pub fn MediaStreamAudioSourceNode::as_any(self : MediaStreamAudioSourceNode) -> @JsRuntime.Any = "%identity"
+pub fn MediaStreamAudioSourceNode::as_any(
+  self : MediaStreamAudioSourceNode,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `MediaStreamAudioSourceNode` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode
-pub impl @JsRuntime.JsValue for MediaStreamAudioSourceNode with as_any(self : MediaStreamAudioSourceNode) {
+pub impl @JsRuntime.JsValue for MediaStreamAudioSourceNode with fn as_any(
+  self : MediaStreamAudioSourceNode,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `AudioNode` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode
-pub fn MediaStreamAudioSourceNode::as_audio_node(self : MediaStreamAudioSourceNode) -> AudioNode = "%identity"
+pub fn MediaStreamAudioSourceNode::as_audio_node(
+  self : MediaStreamAudioSourceNode,
+) -> AudioNode = "%identity"
 
 ///|
 /// `MediaStreamAudioSourceNode` inherits from `AudioNode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode
-pub impl IsAudioNode for MediaStreamAudioSourceNode with as_audio_node(self : MediaStreamAudioSourceNode) {
+pub impl IsAudioNode for MediaStreamAudioSourceNode with fn as_audio_node(
+  self : MediaStreamAudioSourceNode,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
 ///|
 /// Upcast to `EventTarget` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode
-pub fn MediaStreamAudioSourceNode::as_event_target(self : MediaStreamAudioSourceNode) -> @Event.EventTarget = "%identity"
+pub fn MediaStreamAudioSourceNode::as_event_target(
+  self : MediaStreamAudioSourceNode,
+) -> @Event.EventTarget = "%identity"
 
 ///|
 /// Subscribe to `type_` events on this `MediaStreamAudioSourceNode` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode
-pub fn MediaStreamAudioSourceNode::on(self : MediaStreamAudioSourceNode, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn MediaStreamAudioSourceNode::on(
+  self : MediaStreamAudioSourceNode,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -7313,13 +11793,17 @@ pub fn MediaStreamAudioSourceNode::on(self : MediaStreamAudioSourceNode, type_ :
 }
 
 ///|
-extern "js" fn webaudio_mediastreamaudiosourcenode_cast(v : @JsRuntime.Any) -> Bool =
+extern "js" fn webaudio_mediastreamaudiosourcenode_cast(
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (v) => { try { const C = globalThis.MediaStreamAudioSourceNode; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof MediaStreamAudioSourceNode` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode
-pub fn[S : @JsRuntime.JsValue] MediaStreamAudioSourceNode::cast(value : S) -> MediaStreamAudioSourceNode? {
+pub fn[S : @JsRuntime.JsValue] MediaStreamAudioSourceNode::cast(
+  value : S,
+) -> MediaStreamAudioSourceNode? {
   let raw = value.as_any()
   if webaudio_mediastreamaudiosourcenode_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -7329,7 +11813,10 @@ pub fn[S : @JsRuntime.JsValue] MediaStreamAudioSourceNode::cast(value : S) -> Me
 }
 
 ///|
-extern "js" fn webaudio_mediastreamaudiosourcenode_new(context : AudioContext, media_stream : @JsRuntime.Any) -> MediaStreamAudioSourceNode =
+extern "js" fn webaudio_mediastreamaudiosourcenode_new(
+  context : AudioContext,
+  media_stream : @JsRuntime.Any,
+) -> MediaStreamAudioSourceNode =
   #| (context, media_stream) => {
   #|   const _i = {};
   #|   _i.mediaStream = media_stream;
@@ -7340,246 +11827,443 @@ extern "js" fn webaudio_mediastreamaudiosourcenode_new(context : AudioContext, m
 /// Creates a `MediaStreamAudioSourceNode` (`new MediaStreamAudioSourceNode(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode/MediaStreamAudioSourceNode
-pub fn MediaStreamAudioSourceNode::new(context : AudioContext, media_stream~ : @Media.MediaStream) -> MediaStreamAudioSourceNode raise @JsRuntime.JsError {
+pub fn MediaStreamAudioSourceNode::new(
+  context : AudioContext,
+  media_stream~ : @Media.MediaStream,
+) -> MediaStreamAudioSourceNode raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_mediastreamaudiosourcenode_new(context, @JsRuntime.any(media_stream))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_mediastreamaudiosourcenode_new(
+          context,
+          @JsRuntime.any(media_stream),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediastreamaudiosourcenode_get_media_stream(mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode) -> @Media.MediaStream =
+extern "js" fn webaudio_mediastreamaudiosourcenode_get_media_stream(
+  mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode,
+) -> @Media.MediaStream =
   #| (mediastreamaudiosourcenode_self) => mediastreamaudiosourcenode_self.mediaStream
 
 ///|
 /// Reads `MediaStreamAudioSourceNode.prototype.mediaStream`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode/mediaStream
-pub fn MediaStreamAudioSourceNode::media_stream(self : MediaStreamAudioSourceNode) -> @Media.MediaStream {
+pub fn MediaStreamAudioSourceNode::media_stream(
+  self : MediaStreamAudioSourceNode,
+) -> @Media.MediaStream {
   webaudio_mediastreamaudiosourcenode_get_media_stream(self)
 }
 
 ///|
-extern "js" fn webaudio_mediastreamaudiosourcenode_connect(mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode, destination_node : AudioNode, output : @JsRuntime.Any, input : @JsRuntime.Any) -> AudioNode =
+extern "js" fn webaudio_mediastreamaudiosourcenode_connect(
+  mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode,
+  destination_node : AudioNode,
+  output : @JsRuntime.Any,
+  input : @JsRuntime.Any,
+) -> AudioNode =
   #| (mediastreamaudiosourcenode_self, destination_node, output, input) => mediastreamaudiosourcenode_self.connect(destination_node, output, input)
 
 ///|
 /// Calls `MediaStreamAudioSourceNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode/connect
-pub fn MediaStreamAudioSourceNode::connect(self : MediaStreamAudioSourceNode, destination_node : AudioNode, output? : Int, input? : Int) -> AudioNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_mediastreamaudiosourcenode_connect(self, destination_node, @JsRuntime.from_option_undef(output), @JsRuntime.from_option_undef(input))) }))
+pub fn MediaStreamAudioSourceNode::connect(
+  self : MediaStreamAudioSourceNode,
+  destination_node : AudioNode,
+  output? : Int32,
+  input? : Int32,
+) -> AudioNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_mediastreamaudiosourcenode_connect(
+          self,
+          destination_node,
+          @JsRuntime.from_option_undef(output),
+          @JsRuntime.from_option_undef(input),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediastreamaudiosourcenode_connect_audio_param(mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode, destination_param : AudioParam, output : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_mediastreamaudiosourcenode_connect_audio_param(
+  mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode,
+  destination_param : AudioParam,
+  output : @JsRuntime.Any,
+) -> Unit =
   #| (mediastreamaudiosourcenode_self, destination_param, output) => mediastreamaudiosourcenode_self.connect(destination_param, output)
 
 ///|
 /// Calls `MediaStreamAudioSourceNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode/connect
-pub fn MediaStreamAudioSourceNode::connect_audio_param(self : MediaStreamAudioSourceNode, destination_param : AudioParam, output? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_mediastreamaudiosourcenode_connect_audio_param(self, destination_param, @JsRuntime.from_option_undef(output))
-    @JsRuntime.undefined()
-  }))
+pub fn MediaStreamAudioSourceNode::connect_audio_param(
+  self : MediaStreamAudioSourceNode,
+  destination_param : AudioParam,
+  output? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_mediastreamaudiosourcenode_connect_audio_param(
+        self,
+        destination_param,
+        @JsRuntime.from_option_undef(output),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediastreamaudiosourcenode_disconnect(mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode) -> Unit =
+extern "js" fn webaudio_mediastreamaudiosourcenode_disconnect(
+  mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode,
+) -> Unit =
   #| (mediastreamaudiosourcenode_self) => mediastreamaudiosourcenode_self.disconnect()
 
 ///|
 /// Calls `MediaStreamAudioSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode/disconnect
-pub fn MediaStreamAudioSourceNode::disconnect(self : MediaStreamAudioSourceNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_mediastreamaudiosourcenode_disconnect(self)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaStreamAudioSourceNode::disconnect(
+  self : MediaStreamAudioSourceNode,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_mediastreamaudiosourcenode_disconnect(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediastreamaudiosourcenode_disconnect_int(mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode, output : Int) -> Unit =
+extern "js" fn webaudio_mediastreamaudiosourcenode_disconnect_int(
+  mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode,
+  output : Int32,
+) -> Unit =
   #| (mediastreamaudiosourcenode_self, output) => mediastreamaudiosourcenode_self.disconnect(output)
 
 ///|
 /// Calls `MediaStreamAudioSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode/disconnect
-pub fn MediaStreamAudioSourceNode::disconnect_int(self : MediaStreamAudioSourceNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_mediastreamaudiosourcenode_disconnect_int(self, output)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaStreamAudioSourceNode::disconnect_int(
+  self : MediaStreamAudioSourceNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_mediastreamaudiosourcenode_disconnect_int(self, output)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediastreamaudiosourcenode_disconnect_audio_node(mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode, destination_node : AudioNode) -> Unit =
+extern "js" fn webaudio_mediastreamaudiosourcenode_disconnect_audio_node(
+  mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode,
+  destination_node : AudioNode,
+) -> Unit =
   #| (mediastreamaudiosourcenode_self, destination_node) => mediastreamaudiosourcenode_self.disconnect(destination_node)
 
 ///|
 /// Calls `MediaStreamAudioSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode/disconnect
-pub fn MediaStreamAudioSourceNode::disconnect_audio_node(self : MediaStreamAudioSourceNode, destination_node : AudioNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_mediastreamaudiosourcenode_disconnect_audio_node(self, destination_node)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaStreamAudioSourceNode::disconnect_audio_node(
+  self : MediaStreamAudioSourceNode,
+  destination_node : AudioNode,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_mediastreamaudiosourcenode_disconnect_audio_node(
+        self, destination_node,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediastreamaudiosourcenode_disconnect_audio_node_destination_node(mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode, destination_node : AudioNode, output : Int) -> Unit =
+extern "js" fn webaudio_mediastreamaudiosourcenode_disconnect_audio_node_destination_node(
+  mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit =
   #| (mediastreamaudiosourcenode_self, destination_node, output) => mediastreamaudiosourcenode_self.disconnect(destination_node, output)
 
 ///|
 /// Calls `MediaStreamAudioSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode/disconnect
-pub fn MediaStreamAudioSourceNode::disconnect_audio_node_destination_node(self : MediaStreamAudioSourceNode, destination_node : AudioNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_mediastreamaudiosourcenode_disconnect_audio_node_destination_node(self, destination_node, output)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaStreamAudioSourceNode::disconnect_audio_node_destination_node(
+  self : MediaStreamAudioSourceNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_mediastreamaudiosourcenode_disconnect_audio_node_destination_node(
+        self, destination_node, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediastreamaudiosourcenode_disconnect_audio_node_destination_node_output(mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode, destination_node : AudioNode, output : Int, input : Int) -> Unit =
+extern "js" fn webaudio_mediastreamaudiosourcenode_disconnect_audio_node_destination_node_output(
+  mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit =
   #| (mediastreamaudiosourcenode_self, destination_node, output, input) => mediastreamaudiosourcenode_self.disconnect(destination_node, output, input)
 
 ///|
 /// Calls `MediaStreamAudioSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode/disconnect
-pub fn MediaStreamAudioSourceNode::disconnect_audio_node_destination_node_output(self : MediaStreamAudioSourceNode, destination_node : AudioNode, output : Int, input : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_mediastreamaudiosourcenode_disconnect_audio_node_destination_node_output(self, destination_node, output, input)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaStreamAudioSourceNode::disconnect_audio_node_destination_node_output(
+  self : MediaStreamAudioSourceNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_mediastreamaudiosourcenode_disconnect_audio_node_destination_node_output(
+        self, destination_node, output, input,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediastreamaudiosourcenode_disconnect_audio_param(mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode, destination_param : AudioParam) -> Unit =
+extern "js" fn webaudio_mediastreamaudiosourcenode_disconnect_audio_param(
+  mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode,
+  destination_param : AudioParam,
+) -> Unit =
   #| (mediastreamaudiosourcenode_self, destination_param) => mediastreamaudiosourcenode_self.disconnect(destination_param)
 
 ///|
 /// Calls `MediaStreamAudioSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode/disconnect
-pub fn MediaStreamAudioSourceNode::disconnect_audio_param(self : MediaStreamAudioSourceNode, destination_param : AudioParam) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_mediastreamaudiosourcenode_disconnect_audio_param(self, destination_param)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaStreamAudioSourceNode::disconnect_audio_param(
+  self : MediaStreamAudioSourceNode,
+  destination_param : AudioParam,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_mediastreamaudiosourcenode_disconnect_audio_param(
+        self, destination_param,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediastreamaudiosourcenode_disconnect_audio_param_destination_param(mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode, destination_param : AudioParam, output : Int) -> Unit =
+extern "js" fn webaudio_mediastreamaudiosourcenode_disconnect_audio_param_destination_param(
+  mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit =
   #| (mediastreamaudiosourcenode_self, destination_param, output) => mediastreamaudiosourcenode_self.disconnect(destination_param, output)
 
 ///|
 /// Calls `MediaStreamAudioSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode/disconnect
-pub fn MediaStreamAudioSourceNode::disconnect_audio_param_destination_param(self : MediaStreamAudioSourceNode, destination_param : AudioParam, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_mediastreamaudiosourcenode_disconnect_audio_param_destination_param(self, destination_param, output)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaStreamAudioSourceNode::disconnect_audio_param_destination_param(
+  self : MediaStreamAudioSourceNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_mediastreamaudiosourcenode_disconnect_audio_param_destination_param(
+        self, destination_param, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediastreamaudiosourcenode_get_context(mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode) -> BaseAudioContext =
+extern "js" fn webaudio_mediastreamaudiosourcenode_get_context(
+  mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode,
+) -> BaseAudioContext =
   #| (mediastreamaudiosourcenode_self) => mediastreamaudiosourcenode_self.context
 
 ///|
 /// Reads `MediaStreamAudioSourceNode.prototype.context`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode/context
-pub fn MediaStreamAudioSourceNode::context(self : MediaStreamAudioSourceNode) -> BaseAudioContext {
+pub fn MediaStreamAudioSourceNode::context(
+  self : MediaStreamAudioSourceNode,
+) -> BaseAudioContext {
   webaudio_mediastreamaudiosourcenode_get_context(self)
 }
 
 ///|
-extern "js" fn webaudio_mediastreamaudiosourcenode_get_number_of_inputs(mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_mediastreamaudiosourcenode_get_number_of_inputs(
+  mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode,
+) -> @JsRuntime.Any =
   #| (mediastreamaudiosourcenode_self) => ((mediastreamaudiosourcenode_self.numberOfInputs) | 0)
 
 ///|
 /// Reads `MediaStreamAudioSourceNode.prototype.numberOfInputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode/numberOfInputs
-pub fn MediaStreamAudioSourceNode::number_of_inputs(self : MediaStreamAudioSourceNode) -> Int {
-  @JsRuntime.to_int32(webaudio_mediastreamaudiosourcenode_get_number_of_inputs(self))
+pub fn MediaStreamAudioSourceNode::number_of_inputs(
+  self : MediaStreamAudioSourceNode,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webaudio_mediastreamaudiosourcenode_get_number_of_inputs(self),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediastreamaudiosourcenode_get_number_of_outputs(mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_mediastreamaudiosourcenode_get_number_of_outputs(
+  mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode,
+) -> @JsRuntime.Any =
   #| (mediastreamaudiosourcenode_self) => ((mediastreamaudiosourcenode_self.numberOfOutputs) | 0)
 
 ///|
 /// Reads `MediaStreamAudioSourceNode.prototype.numberOfOutputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode/numberOfOutputs
-pub fn MediaStreamAudioSourceNode::number_of_outputs(self : MediaStreamAudioSourceNode) -> Int {
-  @JsRuntime.to_int32(webaudio_mediastreamaudiosourcenode_get_number_of_outputs(self))
+pub fn MediaStreamAudioSourceNode::number_of_outputs(
+  self : MediaStreamAudioSourceNode,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webaudio_mediastreamaudiosourcenode_get_number_of_outputs(self),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediastreamaudiosourcenode_get_channel_count(mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_mediastreamaudiosourcenode_get_channel_count(
+  mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode,
+) -> @JsRuntime.Any =
   #| (mediastreamaudiosourcenode_self) => ((mediastreamaudiosourcenode_self.channelCount) | 0)
 
 ///|
 /// Reads `MediaStreamAudioSourceNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode/channelCount
-pub fn MediaStreamAudioSourceNode::channel_count(self : MediaStreamAudioSourceNode) -> Int {
-  @JsRuntime.to_int32(webaudio_mediastreamaudiosourcenode_get_channel_count(self))
+pub fn MediaStreamAudioSourceNode::channel_count(
+  self : MediaStreamAudioSourceNode,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webaudio_mediastreamaudiosourcenode_get_channel_count(self),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediastreamaudiosourcenode_set_channel_count(mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode, value : Int) -> Unit =
+extern "js" fn webaudio_mediastreamaudiosourcenode_set_channel_count(
+  mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode,
+  value : Int32,
+) -> Unit =
   #| (mediastreamaudiosourcenode_self, value) => { mediastreamaudiosourcenode_self.channelCount = value; }
 
 ///|
 /// Sets `MediaStreamAudioSourceNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode/channelCount
-pub fn MediaStreamAudioSourceNode::set_channel_count(self : MediaStreamAudioSourceNode, value : Int) -> Unit {
+pub fn MediaStreamAudioSourceNode::set_channel_count(
+  self : MediaStreamAudioSourceNode,
+  value : Int32,
+) -> Unit {
   webaudio_mediastreamaudiosourcenode_set_channel_count(self, value)
 }
 
 ///|
-extern "js" fn webaudio_mediastreamaudiosourcenode_get_channel_count_mode(mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode) -> String =
+extern "js" fn webaudio_mediastreamaudiosourcenode_get_channel_count_mode(
+  mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode,
+) -> String =
   #| (mediastreamaudiosourcenode_self) => mediastreamaudiosourcenode_self.channelCountMode
 
 ///|
 /// Reads `MediaStreamAudioSourceNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode/channelCountMode
-pub fn MediaStreamAudioSourceNode::channel_count_mode(self : MediaStreamAudioSourceNode) -> ChannelCountMode {
-  (match ChannelCountMode::from_string(webaudio_mediastreamaudiosourcenode_get_channel_count_mode(self)) { Some(v) => v; None => abort("unexpected ChannelCountMode") })
+pub fn MediaStreamAudioSourceNode::channel_count_mode(
+  self : MediaStreamAudioSourceNode,
+) -> ChannelCountMode {
+  match
+    ChannelCountMode::from_string(
+      webaudio_mediastreamaudiosourcenode_get_channel_count_mode(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelCountMode")
+  }
 }
 
 ///|
-extern "js" fn webaudio_mediastreamaudiosourcenode_set_channel_count_mode(mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode, value : String) -> Unit =
+extern "js" fn webaudio_mediastreamaudiosourcenode_set_channel_count_mode(
+  mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode,
+  value : String,
+) -> Unit =
   #| (mediastreamaudiosourcenode_self, value) => { mediastreamaudiosourcenode_self.channelCountMode = value; }
 
 ///|
 /// Sets `MediaStreamAudioSourceNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode/channelCountMode
-pub fn MediaStreamAudioSourceNode::set_channel_count_mode(self : MediaStreamAudioSourceNode, value : ChannelCountMode) -> Unit {
-  webaudio_mediastreamaudiosourcenode_set_channel_count_mode(self, value.to_string())
+pub fn MediaStreamAudioSourceNode::set_channel_count_mode(
+  self : MediaStreamAudioSourceNode,
+  value : ChannelCountMode,
+) -> Unit {
+  webaudio_mediastreamaudiosourcenode_set_channel_count_mode(
+    self,
+    value.to_string(),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediastreamaudiosourcenode_get_channel_interpretation(mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode) -> String =
+extern "js" fn webaudio_mediastreamaudiosourcenode_get_channel_interpretation(
+  mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode,
+) -> String =
   #| (mediastreamaudiosourcenode_self) => mediastreamaudiosourcenode_self.channelInterpretation
 
 ///|
 /// Reads `MediaStreamAudioSourceNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode/channelInterpretation
-pub fn MediaStreamAudioSourceNode::channel_interpretation(self : MediaStreamAudioSourceNode) -> ChannelInterpretation {
-  (match ChannelInterpretation::from_string(webaudio_mediastreamaudiosourcenode_get_channel_interpretation(self)) { Some(v) => v; None => abort("unexpected ChannelInterpretation") })
+pub fn MediaStreamAudioSourceNode::channel_interpretation(
+  self : MediaStreamAudioSourceNode,
+) -> ChannelInterpretation {
+  match
+    ChannelInterpretation::from_string(
+      webaudio_mediastreamaudiosourcenode_get_channel_interpretation(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelInterpretation")
+  }
 }
 
 ///|
-extern "js" fn webaudio_mediastreamaudiosourcenode_set_channel_interpretation(mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode, value : String) -> Unit =
+extern "js" fn webaudio_mediastreamaudiosourcenode_set_channel_interpretation(
+  mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode,
+  value : String,
+) -> Unit =
   #| (mediastreamaudiosourcenode_self, value) => { mediastreamaudiosourcenode_self.channelInterpretation = value; }
 
 ///|
 /// Sets `MediaStreamAudioSourceNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode/channelInterpretation
-pub fn MediaStreamAudioSourceNode::set_channel_interpretation(self : MediaStreamAudioSourceNode, value : ChannelInterpretation) -> Unit {
-  webaudio_mediastreamaudiosourcenode_set_channel_interpretation(self, value.to_string())
+pub fn MediaStreamAudioSourceNode::set_channel_interpretation(
+  self : MediaStreamAudioSourceNode,
+  value : ChannelInterpretation,
+) -> Unit {
+  webaudio_mediastreamaudiosourcenode_set_channel_interpretation(
+    self,
+    value.to_string(),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediastreamaudiosourcenode_add_event_listener(mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_mediastreamaudiosourcenode_add_event_listener(
+  mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (mediastreamaudiosourcenode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -7592,15 +12276,38 @@ extern "js" fn webaudio_mediastreamaudiosourcenode_add_event_listener(mediastrea
 ///|
 /// Calls `MediaStreamAudioSourceNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode/addEventListener
-pub fn MediaStreamAudioSourceNode::add_event_listener(self : MediaStreamAudioSourceNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_mediastreamaudiosourcenode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn MediaStreamAudioSourceNode::add_event_listener(
+  self : MediaStreamAudioSourceNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_mediastreamaudiosourcenode_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediastreamaudiosourcenode_remove_event_listener(mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_mediastreamaudiosourcenode_remove_event_listener(
+  mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (mediastreamaudiosourcenode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -7610,22 +12317,46 @@ extern "js" fn webaudio_mediastreamaudiosourcenode_remove_event_listener(mediast
 ///|
 /// Calls `MediaStreamAudioSourceNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode/removeEventListener
-pub fn MediaStreamAudioSourceNode::remove_event_listener(self : MediaStreamAudioSourceNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_mediastreamaudiosourcenode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn MediaStreamAudioSourceNode::remove_event_listener(
+  self : MediaStreamAudioSourceNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_mediastreamaudiosourcenode_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediastreamaudiosourcenode_dispatch_event(mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode, event : @Event.Event) -> Bool =
+extern "js" fn webaudio_mediastreamaudiosourcenode_dispatch_event(
+  mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode,
+  event : @Event.Event,
+) -> Bool =
   #| (mediastreamaudiosourcenode_self, event) => mediastreamaudiosourcenode_self.dispatchEvent(event)
 
 ///|
 /// Calls `MediaStreamAudioSourceNode.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode/dispatchEvent
-pub fn MediaStreamAudioSourceNode::dispatch_event(self : MediaStreamAudioSourceNode, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_mediastreamaudiosourcenode_dispatch_event(self, event)) }))
+pub fn MediaStreamAudioSourceNode::dispatch_event(
+  self : MediaStreamAudioSourceNode,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_mediastreamaudiosourcenode_dispatch_event(self, event),
+      )
+    }),
+  )
 }
 
 ///|
@@ -7637,37 +12368,56 @@ pub type MediaElementAudioSourceNode
 ///|
 /// View this `MediaElementAudioSourceNode` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode
-pub fn MediaElementAudioSourceNode::as_any(self : MediaElementAudioSourceNode) -> @JsRuntime.Any = "%identity"
+pub fn MediaElementAudioSourceNode::as_any(
+  self : MediaElementAudioSourceNode,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `MediaElementAudioSourceNode` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode
-pub impl @JsRuntime.JsValue for MediaElementAudioSourceNode with as_any(self : MediaElementAudioSourceNode) {
+pub impl @JsRuntime.JsValue for MediaElementAudioSourceNode with fn as_any(
+  self : MediaElementAudioSourceNode,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `AudioNode` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode
-pub fn MediaElementAudioSourceNode::as_audio_node(self : MediaElementAudioSourceNode) -> AudioNode = "%identity"
+pub fn MediaElementAudioSourceNode::as_audio_node(
+  self : MediaElementAudioSourceNode,
+) -> AudioNode = "%identity"
 
 ///|
 /// `MediaElementAudioSourceNode` inherits from `AudioNode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode
-pub impl IsAudioNode for MediaElementAudioSourceNode with as_audio_node(self : MediaElementAudioSourceNode) {
+pub impl IsAudioNode for MediaElementAudioSourceNode with fn as_audio_node(
+  self : MediaElementAudioSourceNode,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
 ///|
 /// Upcast to `EventTarget` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode
-pub fn MediaElementAudioSourceNode::as_event_target(self : MediaElementAudioSourceNode) -> @Event.EventTarget = "%identity"
+pub fn MediaElementAudioSourceNode::as_event_target(
+  self : MediaElementAudioSourceNode,
+) -> @Event.EventTarget = "%identity"
 
 ///|
 /// Subscribe to `type_` events on this `MediaElementAudioSourceNode` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode
-pub fn MediaElementAudioSourceNode::on(self : MediaElementAudioSourceNode, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn MediaElementAudioSourceNode::on(
+  self : MediaElementAudioSourceNode,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -7677,13 +12427,17 @@ pub fn MediaElementAudioSourceNode::on(self : MediaElementAudioSourceNode, type_
 }
 
 ///|
-extern "js" fn webaudio_mediaelementaudiosourcenode_cast(v : @JsRuntime.Any) -> Bool =
+extern "js" fn webaudio_mediaelementaudiosourcenode_cast(
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (v) => { try { const C = globalThis.MediaElementAudioSourceNode; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof MediaElementAudioSourceNode` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode
-pub fn[S : @JsRuntime.JsValue] MediaElementAudioSourceNode::cast(value : S) -> MediaElementAudioSourceNode? {
+pub fn[S : @JsRuntime.JsValue] MediaElementAudioSourceNode::cast(
+  value : S,
+) -> MediaElementAudioSourceNode? {
   let raw = value.as_any()
   if webaudio_mediaelementaudiosourcenode_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -7693,7 +12447,10 @@ pub fn[S : @JsRuntime.JsValue] MediaElementAudioSourceNode::cast(value : S) -> M
 }
 
 ///|
-extern "js" fn webaudio_mediaelementaudiosourcenode_new(context : AudioContext, media_element : @JsRuntime.Any) -> MediaElementAudioSourceNode =
+extern "js" fn webaudio_mediaelementaudiosourcenode_new(
+  context : AudioContext,
+  media_element : @JsRuntime.Any,
+) -> MediaElementAudioSourceNode =
   #| (context, media_element) => {
   #|   const _i = {};
   #|   _i.mediaElement = media_element;
@@ -7704,246 +12461,443 @@ extern "js" fn webaudio_mediaelementaudiosourcenode_new(context : AudioContext, 
 /// Creates a `MediaElementAudioSourceNode` (`new MediaElementAudioSourceNode(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode/MediaElementAudioSourceNode
-pub fn MediaElementAudioSourceNode::new(context : AudioContext, media_element~ : @Html.HTMLMediaElement) -> MediaElementAudioSourceNode raise @JsRuntime.JsError {
+pub fn MediaElementAudioSourceNode::new(
+  context : AudioContext,
+  media_element~ : @Html.HTMLMediaElement,
+) -> MediaElementAudioSourceNode raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_mediaelementaudiosourcenode_new(context, @JsRuntime.any(media_element))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_mediaelementaudiosourcenode_new(
+          context,
+          @JsRuntime.any(media_element),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediaelementaudiosourcenode_get_media_element(mediaelementaudiosourcenode_self : MediaElementAudioSourceNode) -> @Html.HTMLMediaElement =
+extern "js" fn webaudio_mediaelementaudiosourcenode_get_media_element(
+  mediaelementaudiosourcenode_self : MediaElementAudioSourceNode,
+) -> @Html.HTMLMediaElement =
   #| (mediaelementaudiosourcenode_self) => mediaelementaudiosourcenode_self.mediaElement
 
 ///|
 /// Reads `MediaElementAudioSourceNode.prototype.mediaElement`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode/mediaElement
-pub fn MediaElementAudioSourceNode::media_element(self : MediaElementAudioSourceNode) -> @Html.HTMLMediaElement {
+pub fn MediaElementAudioSourceNode::media_element(
+  self : MediaElementAudioSourceNode,
+) -> @Html.HTMLMediaElement {
   webaudio_mediaelementaudiosourcenode_get_media_element(self)
 }
 
 ///|
-extern "js" fn webaudio_mediaelementaudiosourcenode_connect(mediaelementaudiosourcenode_self : MediaElementAudioSourceNode, destination_node : AudioNode, output : @JsRuntime.Any, input : @JsRuntime.Any) -> AudioNode =
+extern "js" fn webaudio_mediaelementaudiosourcenode_connect(
+  mediaelementaudiosourcenode_self : MediaElementAudioSourceNode,
+  destination_node : AudioNode,
+  output : @JsRuntime.Any,
+  input : @JsRuntime.Any,
+) -> AudioNode =
   #| (mediaelementaudiosourcenode_self, destination_node, output, input) => mediaelementaudiosourcenode_self.connect(destination_node, output, input)
 
 ///|
 /// Calls `MediaElementAudioSourceNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode/connect
-pub fn MediaElementAudioSourceNode::connect(self : MediaElementAudioSourceNode, destination_node : AudioNode, output? : Int, input? : Int) -> AudioNode raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_mediaelementaudiosourcenode_connect(self, destination_node, @JsRuntime.from_option_undef(output), @JsRuntime.from_option_undef(input))) }))
+pub fn MediaElementAudioSourceNode::connect(
+  self : MediaElementAudioSourceNode,
+  destination_node : AudioNode,
+  output? : Int32,
+  input? : Int32,
+) -> AudioNode raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_mediaelementaudiosourcenode_connect(
+          self,
+          destination_node,
+          @JsRuntime.from_option_undef(output),
+          @JsRuntime.from_option_undef(input),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediaelementaudiosourcenode_connect_audio_param(mediaelementaudiosourcenode_self : MediaElementAudioSourceNode, destination_param : AudioParam, output : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_mediaelementaudiosourcenode_connect_audio_param(
+  mediaelementaudiosourcenode_self : MediaElementAudioSourceNode,
+  destination_param : AudioParam,
+  output : @JsRuntime.Any,
+) -> Unit =
   #| (mediaelementaudiosourcenode_self, destination_param, output) => mediaelementaudiosourcenode_self.connect(destination_param, output)
 
 ///|
 /// Calls `MediaElementAudioSourceNode.prototype.connect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode/connect
-pub fn MediaElementAudioSourceNode::connect_audio_param(self : MediaElementAudioSourceNode, destination_param : AudioParam, output? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_mediaelementaudiosourcenode_connect_audio_param(self, destination_param, @JsRuntime.from_option_undef(output))
-    @JsRuntime.undefined()
-  }))
+pub fn MediaElementAudioSourceNode::connect_audio_param(
+  self : MediaElementAudioSourceNode,
+  destination_param : AudioParam,
+  output? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_mediaelementaudiosourcenode_connect_audio_param(
+        self,
+        destination_param,
+        @JsRuntime.from_option_undef(output),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediaelementaudiosourcenode_disconnect(mediaelementaudiosourcenode_self : MediaElementAudioSourceNode) -> Unit =
+extern "js" fn webaudio_mediaelementaudiosourcenode_disconnect(
+  mediaelementaudiosourcenode_self : MediaElementAudioSourceNode,
+) -> Unit =
   #| (mediaelementaudiosourcenode_self) => mediaelementaudiosourcenode_self.disconnect()
 
 ///|
 /// Calls `MediaElementAudioSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode/disconnect
-pub fn MediaElementAudioSourceNode::disconnect(self : MediaElementAudioSourceNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_mediaelementaudiosourcenode_disconnect(self)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaElementAudioSourceNode::disconnect(
+  self : MediaElementAudioSourceNode,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_mediaelementaudiosourcenode_disconnect(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediaelementaudiosourcenode_disconnect_int(mediaelementaudiosourcenode_self : MediaElementAudioSourceNode, output : Int) -> Unit =
+extern "js" fn webaudio_mediaelementaudiosourcenode_disconnect_int(
+  mediaelementaudiosourcenode_self : MediaElementAudioSourceNode,
+  output : Int32,
+) -> Unit =
   #| (mediaelementaudiosourcenode_self, output) => mediaelementaudiosourcenode_self.disconnect(output)
 
 ///|
 /// Calls `MediaElementAudioSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode/disconnect
-pub fn MediaElementAudioSourceNode::disconnect_int(self : MediaElementAudioSourceNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_mediaelementaudiosourcenode_disconnect_int(self, output)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaElementAudioSourceNode::disconnect_int(
+  self : MediaElementAudioSourceNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_mediaelementaudiosourcenode_disconnect_int(self, output)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediaelementaudiosourcenode_disconnect_audio_node(mediaelementaudiosourcenode_self : MediaElementAudioSourceNode, destination_node : AudioNode) -> Unit =
+extern "js" fn webaudio_mediaelementaudiosourcenode_disconnect_audio_node(
+  mediaelementaudiosourcenode_self : MediaElementAudioSourceNode,
+  destination_node : AudioNode,
+) -> Unit =
   #| (mediaelementaudiosourcenode_self, destination_node) => mediaelementaudiosourcenode_self.disconnect(destination_node)
 
 ///|
 /// Calls `MediaElementAudioSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode/disconnect
-pub fn MediaElementAudioSourceNode::disconnect_audio_node(self : MediaElementAudioSourceNode, destination_node : AudioNode) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_mediaelementaudiosourcenode_disconnect_audio_node(self, destination_node)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaElementAudioSourceNode::disconnect_audio_node(
+  self : MediaElementAudioSourceNode,
+  destination_node : AudioNode,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_mediaelementaudiosourcenode_disconnect_audio_node(
+        self, destination_node,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediaelementaudiosourcenode_disconnect_audio_node_destination_node(mediaelementaudiosourcenode_self : MediaElementAudioSourceNode, destination_node : AudioNode, output : Int) -> Unit =
+extern "js" fn webaudio_mediaelementaudiosourcenode_disconnect_audio_node_destination_node(
+  mediaelementaudiosourcenode_self : MediaElementAudioSourceNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit =
   #| (mediaelementaudiosourcenode_self, destination_node, output) => mediaelementaudiosourcenode_self.disconnect(destination_node, output)
 
 ///|
 /// Calls `MediaElementAudioSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode/disconnect
-pub fn MediaElementAudioSourceNode::disconnect_audio_node_destination_node(self : MediaElementAudioSourceNode, destination_node : AudioNode, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_mediaelementaudiosourcenode_disconnect_audio_node_destination_node(self, destination_node, output)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaElementAudioSourceNode::disconnect_audio_node_destination_node(
+  self : MediaElementAudioSourceNode,
+  destination_node : AudioNode,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_mediaelementaudiosourcenode_disconnect_audio_node_destination_node(
+        self, destination_node, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediaelementaudiosourcenode_disconnect_audio_node_destination_node_output(mediaelementaudiosourcenode_self : MediaElementAudioSourceNode, destination_node : AudioNode, output : Int, input : Int) -> Unit =
+extern "js" fn webaudio_mediaelementaudiosourcenode_disconnect_audio_node_destination_node_output(
+  mediaelementaudiosourcenode_self : MediaElementAudioSourceNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit =
   #| (mediaelementaudiosourcenode_self, destination_node, output, input) => mediaelementaudiosourcenode_self.disconnect(destination_node, output, input)
 
 ///|
 /// Calls `MediaElementAudioSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode/disconnect
-pub fn MediaElementAudioSourceNode::disconnect_audio_node_destination_node_output(self : MediaElementAudioSourceNode, destination_node : AudioNode, output : Int, input : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_mediaelementaudiosourcenode_disconnect_audio_node_destination_node_output(self, destination_node, output, input)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaElementAudioSourceNode::disconnect_audio_node_destination_node_output(
+  self : MediaElementAudioSourceNode,
+  destination_node : AudioNode,
+  output : Int32,
+  input : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_mediaelementaudiosourcenode_disconnect_audio_node_destination_node_output(
+        self, destination_node, output, input,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediaelementaudiosourcenode_disconnect_audio_param(mediaelementaudiosourcenode_self : MediaElementAudioSourceNode, destination_param : AudioParam) -> Unit =
+extern "js" fn webaudio_mediaelementaudiosourcenode_disconnect_audio_param(
+  mediaelementaudiosourcenode_self : MediaElementAudioSourceNode,
+  destination_param : AudioParam,
+) -> Unit =
   #| (mediaelementaudiosourcenode_self, destination_param) => mediaelementaudiosourcenode_self.disconnect(destination_param)
 
 ///|
 /// Calls `MediaElementAudioSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode/disconnect
-pub fn MediaElementAudioSourceNode::disconnect_audio_param(self : MediaElementAudioSourceNode, destination_param : AudioParam) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_mediaelementaudiosourcenode_disconnect_audio_param(self, destination_param)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaElementAudioSourceNode::disconnect_audio_param(
+  self : MediaElementAudioSourceNode,
+  destination_param : AudioParam,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_mediaelementaudiosourcenode_disconnect_audio_param(
+        self, destination_param,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediaelementaudiosourcenode_disconnect_audio_param_destination_param(mediaelementaudiosourcenode_self : MediaElementAudioSourceNode, destination_param : AudioParam, output : Int) -> Unit =
+extern "js" fn webaudio_mediaelementaudiosourcenode_disconnect_audio_param_destination_param(
+  mediaelementaudiosourcenode_self : MediaElementAudioSourceNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit =
   #| (mediaelementaudiosourcenode_self, destination_param, output) => mediaelementaudiosourcenode_self.disconnect(destination_param, output)
 
 ///|
 /// Calls `MediaElementAudioSourceNode.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode/disconnect
-pub fn MediaElementAudioSourceNode::disconnect_audio_param_destination_param(self : MediaElementAudioSourceNode, destination_param : AudioParam, output : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_mediaelementaudiosourcenode_disconnect_audio_param_destination_param(self, destination_param, output)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaElementAudioSourceNode::disconnect_audio_param_destination_param(
+  self : MediaElementAudioSourceNode,
+  destination_param : AudioParam,
+  output : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_mediaelementaudiosourcenode_disconnect_audio_param_destination_param(
+        self, destination_param, output,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediaelementaudiosourcenode_get_context(mediaelementaudiosourcenode_self : MediaElementAudioSourceNode) -> BaseAudioContext =
+extern "js" fn webaudio_mediaelementaudiosourcenode_get_context(
+  mediaelementaudiosourcenode_self : MediaElementAudioSourceNode,
+) -> BaseAudioContext =
   #| (mediaelementaudiosourcenode_self) => mediaelementaudiosourcenode_self.context
 
 ///|
 /// Reads `MediaElementAudioSourceNode.prototype.context`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode/context
-pub fn MediaElementAudioSourceNode::context(self : MediaElementAudioSourceNode) -> BaseAudioContext {
+pub fn MediaElementAudioSourceNode::context(
+  self : MediaElementAudioSourceNode,
+) -> BaseAudioContext {
   webaudio_mediaelementaudiosourcenode_get_context(self)
 }
 
 ///|
-extern "js" fn webaudio_mediaelementaudiosourcenode_get_number_of_inputs(mediaelementaudiosourcenode_self : MediaElementAudioSourceNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_mediaelementaudiosourcenode_get_number_of_inputs(
+  mediaelementaudiosourcenode_self : MediaElementAudioSourceNode,
+) -> @JsRuntime.Any =
   #| (mediaelementaudiosourcenode_self) => ((mediaelementaudiosourcenode_self.numberOfInputs) | 0)
 
 ///|
 /// Reads `MediaElementAudioSourceNode.prototype.numberOfInputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode/numberOfInputs
-pub fn MediaElementAudioSourceNode::number_of_inputs(self : MediaElementAudioSourceNode) -> Int {
-  @JsRuntime.to_int32(webaudio_mediaelementaudiosourcenode_get_number_of_inputs(self))
+pub fn MediaElementAudioSourceNode::number_of_inputs(
+  self : MediaElementAudioSourceNode,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webaudio_mediaelementaudiosourcenode_get_number_of_inputs(self),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediaelementaudiosourcenode_get_number_of_outputs(mediaelementaudiosourcenode_self : MediaElementAudioSourceNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_mediaelementaudiosourcenode_get_number_of_outputs(
+  mediaelementaudiosourcenode_self : MediaElementAudioSourceNode,
+) -> @JsRuntime.Any =
   #| (mediaelementaudiosourcenode_self) => ((mediaelementaudiosourcenode_self.numberOfOutputs) | 0)
 
 ///|
 /// Reads `MediaElementAudioSourceNode.prototype.numberOfOutputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode/numberOfOutputs
-pub fn MediaElementAudioSourceNode::number_of_outputs(self : MediaElementAudioSourceNode) -> Int {
-  @JsRuntime.to_int32(webaudio_mediaelementaudiosourcenode_get_number_of_outputs(self))
+pub fn MediaElementAudioSourceNode::number_of_outputs(
+  self : MediaElementAudioSourceNode,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webaudio_mediaelementaudiosourcenode_get_number_of_outputs(self),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediaelementaudiosourcenode_get_channel_count(mediaelementaudiosourcenode_self : MediaElementAudioSourceNode) -> @JsRuntime.Any =
+extern "js" fn webaudio_mediaelementaudiosourcenode_get_channel_count(
+  mediaelementaudiosourcenode_self : MediaElementAudioSourceNode,
+) -> @JsRuntime.Any =
   #| (mediaelementaudiosourcenode_self) => ((mediaelementaudiosourcenode_self.channelCount) | 0)
 
 ///|
 /// Reads `MediaElementAudioSourceNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode/channelCount
-pub fn MediaElementAudioSourceNode::channel_count(self : MediaElementAudioSourceNode) -> Int {
-  @JsRuntime.to_int32(webaudio_mediaelementaudiosourcenode_get_channel_count(self))
+pub fn MediaElementAudioSourceNode::channel_count(
+  self : MediaElementAudioSourceNode,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    webaudio_mediaelementaudiosourcenode_get_channel_count(self),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediaelementaudiosourcenode_set_channel_count(mediaelementaudiosourcenode_self : MediaElementAudioSourceNode, value : Int) -> Unit =
+extern "js" fn webaudio_mediaelementaudiosourcenode_set_channel_count(
+  mediaelementaudiosourcenode_self : MediaElementAudioSourceNode,
+  value : Int32,
+) -> Unit =
   #| (mediaelementaudiosourcenode_self, value) => { mediaelementaudiosourcenode_self.channelCount = value; }
 
 ///|
 /// Sets `MediaElementAudioSourceNode.prototype.channelCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode/channelCount
-pub fn MediaElementAudioSourceNode::set_channel_count(self : MediaElementAudioSourceNode, value : Int) -> Unit {
+pub fn MediaElementAudioSourceNode::set_channel_count(
+  self : MediaElementAudioSourceNode,
+  value : Int32,
+) -> Unit {
   webaudio_mediaelementaudiosourcenode_set_channel_count(self, value)
 }
 
 ///|
-extern "js" fn webaudio_mediaelementaudiosourcenode_get_channel_count_mode(mediaelementaudiosourcenode_self : MediaElementAudioSourceNode) -> String =
+extern "js" fn webaudio_mediaelementaudiosourcenode_get_channel_count_mode(
+  mediaelementaudiosourcenode_self : MediaElementAudioSourceNode,
+) -> String =
   #| (mediaelementaudiosourcenode_self) => mediaelementaudiosourcenode_self.channelCountMode
 
 ///|
 /// Reads `MediaElementAudioSourceNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode/channelCountMode
-pub fn MediaElementAudioSourceNode::channel_count_mode(self : MediaElementAudioSourceNode) -> ChannelCountMode {
-  (match ChannelCountMode::from_string(webaudio_mediaelementaudiosourcenode_get_channel_count_mode(self)) { Some(v) => v; None => abort("unexpected ChannelCountMode") })
+pub fn MediaElementAudioSourceNode::channel_count_mode(
+  self : MediaElementAudioSourceNode,
+) -> ChannelCountMode {
+  match
+    ChannelCountMode::from_string(
+      webaudio_mediaelementaudiosourcenode_get_channel_count_mode(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelCountMode")
+  }
 }
 
 ///|
-extern "js" fn webaudio_mediaelementaudiosourcenode_set_channel_count_mode(mediaelementaudiosourcenode_self : MediaElementAudioSourceNode, value : String) -> Unit =
+extern "js" fn webaudio_mediaelementaudiosourcenode_set_channel_count_mode(
+  mediaelementaudiosourcenode_self : MediaElementAudioSourceNode,
+  value : String,
+) -> Unit =
   #| (mediaelementaudiosourcenode_self, value) => { mediaelementaudiosourcenode_self.channelCountMode = value; }
 
 ///|
 /// Sets `MediaElementAudioSourceNode.prototype.channelCountMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode/channelCountMode
-pub fn MediaElementAudioSourceNode::set_channel_count_mode(self : MediaElementAudioSourceNode, value : ChannelCountMode) -> Unit {
-  webaudio_mediaelementaudiosourcenode_set_channel_count_mode(self, value.to_string())
+pub fn MediaElementAudioSourceNode::set_channel_count_mode(
+  self : MediaElementAudioSourceNode,
+  value : ChannelCountMode,
+) -> Unit {
+  webaudio_mediaelementaudiosourcenode_set_channel_count_mode(
+    self,
+    value.to_string(),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediaelementaudiosourcenode_get_channel_interpretation(mediaelementaudiosourcenode_self : MediaElementAudioSourceNode) -> String =
+extern "js" fn webaudio_mediaelementaudiosourcenode_get_channel_interpretation(
+  mediaelementaudiosourcenode_self : MediaElementAudioSourceNode,
+) -> String =
   #| (mediaelementaudiosourcenode_self) => mediaelementaudiosourcenode_self.channelInterpretation
 
 ///|
 /// Reads `MediaElementAudioSourceNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode/channelInterpretation
-pub fn MediaElementAudioSourceNode::channel_interpretation(self : MediaElementAudioSourceNode) -> ChannelInterpretation {
-  (match ChannelInterpretation::from_string(webaudio_mediaelementaudiosourcenode_get_channel_interpretation(self)) { Some(v) => v; None => abort("unexpected ChannelInterpretation") })
+pub fn MediaElementAudioSourceNode::channel_interpretation(
+  self : MediaElementAudioSourceNode,
+) -> ChannelInterpretation {
+  match
+    ChannelInterpretation::from_string(
+      webaudio_mediaelementaudiosourcenode_get_channel_interpretation(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ChannelInterpretation")
+  }
 }
 
 ///|
-extern "js" fn webaudio_mediaelementaudiosourcenode_set_channel_interpretation(mediaelementaudiosourcenode_self : MediaElementAudioSourceNode, value : String) -> Unit =
+extern "js" fn webaudio_mediaelementaudiosourcenode_set_channel_interpretation(
+  mediaelementaudiosourcenode_self : MediaElementAudioSourceNode,
+  value : String,
+) -> Unit =
   #| (mediaelementaudiosourcenode_self, value) => { mediaelementaudiosourcenode_self.channelInterpretation = value; }
 
 ///|
 /// Sets `MediaElementAudioSourceNode.prototype.channelInterpretation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode/channelInterpretation
-pub fn MediaElementAudioSourceNode::set_channel_interpretation(self : MediaElementAudioSourceNode, value : ChannelInterpretation) -> Unit {
-  webaudio_mediaelementaudiosourcenode_set_channel_interpretation(self, value.to_string())
+pub fn MediaElementAudioSourceNode::set_channel_interpretation(
+  self : MediaElementAudioSourceNode,
+  value : ChannelInterpretation,
+) -> Unit {
+  webaudio_mediaelementaudiosourcenode_set_channel_interpretation(
+    self,
+    value.to_string(),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediaelementaudiosourcenode_add_event_listener(mediaelementaudiosourcenode_self : MediaElementAudioSourceNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_mediaelementaudiosourcenode_add_event_listener(
+  mediaelementaudiosourcenode_self : MediaElementAudioSourceNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (mediaelementaudiosourcenode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -7956,15 +12910,38 @@ extern "js" fn webaudio_mediaelementaudiosourcenode_add_event_listener(mediaelem
 ///|
 /// Calls `MediaElementAudioSourceNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode/addEventListener
-pub fn MediaElementAudioSourceNode::add_event_listener(self : MediaElementAudioSourceNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_mediaelementaudiosourcenode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn MediaElementAudioSourceNode::add_event_listener(
+  self : MediaElementAudioSourceNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_mediaelementaudiosourcenode_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediaelementaudiosourcenode_remove_event_listener(mediaelementaudiosourcenode_self : MediaElementAudioSourceNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_mediaelementaudiosourcenode_remove_event_listener(
+  mediaelementaudiosourcenode_self : MediaElementAudioSourceNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (mediaelementaudiosourcenode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -7974,22 +12951,46 @@ extern "js" fn webaudio_mediaelementaudiosourcenode_remove_event_listener(mediae
 ///|
 /// Calls `MediaElementAudioSourceNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode/removeEventListener
-pub fn MediaElementAudioSourceNode::remove_event_listener(self : MediaElementAudioSourceNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webaudio_mediaelementaudiosourcenode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn MediaElementAudioSourceNode::remove_event_listener(
+  self : MediaElementAudioSourceNode,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webaudio_mediaelementaudiosourcenode_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webaudio_mediaelementaudiosourcenode_dispatch_event(mediaelementaudiosourcenode_self : MediaElementAudioSourceNode, event : @Event.Event) -> Bool =
+extern "js" fn webaudio_mediaelementaudiosourcenode_dispatch_event(
+  mediaelementaudiosourcenode_self : MediaElementAudioSourceNode,
+  event : @Event.Event,
+) -> Bool =
   #| (mediaelementaudiosourcenode_self, event) => mediaelementaudiosourcenode_self.dispatchEvent(event)
 
 ///|
 /// Calls `MediaElementAudioSourceNode.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode/dispatchEvent
-pub fn MediaElementAudioSourceNode::dispatch_event(self : MediaElementAudioSourceNode, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webaudio_mediaelementaudiosourcenode_dispatch_event(self, event)) }))
+pub fn MediaElementAudioSourceNode::dispatch_event(
+  self : MediaElementAudioSourceNode,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webaudio_mediaelementaudiosourcenode_dispatch_event(self, event),
+      )
+    }),
+  )
 }
 
 ///|
@@ -8009,9 +13010,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_probe() {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "WebAudio is not available on this JavaScript host",
+      "NotSupportedError", "WebAudio is not available on this JavaScript host",
     )
   }
 }
-

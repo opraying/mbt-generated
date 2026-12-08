@@ -4,20 +4,24 @@
 /// Implemented by `DOMRectReadOnly` and every interface inheriting from it.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly
 pub(open) trait IsDOMRectReadOnly {
-  as_dom_rect_read_only(Self) -> DOMRectReadOnly
+  fn as_dom_rect_read_only(Self) -> DOMRectReadOnly
 }
 
 ///|
 /// Identity upcast (see `IsDOMRectReadOnly`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly
-pub fn DOMRectReadOnly::as_dom_rect_read_only(self : DOMRectReadOnly) -> DOMRectReadOnly {
+pub fn DOMRectReadOnly::as_dom_rect_read_only(
+  self : DOMRectReadOnly,
+) -> DOMRectReadOnly {
   self
 }
 
 ///|
 /// `DOMRectReadOnly` is its own `IsDOMRectReadOnly`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly
-pub impl IsDOMRectReadOnly for DOMRectReadOnly with as_dom_rect_read_only(self : DOMRectReadOnly) {
+pub impl IsDOMRectReadOnly for DOMRectReadOnly with fn as_dom_rect_read_only(
+  self : DOMRectReadOnly,
+) {
   self
 }
 
@@ -25,20 +29,24 @@ pub impl IsDOMRectReadOnly for DOMRectReadOnly with as_dom_rect_read_only(self :
 /// Implemented by `DOMPointReadOnly` and every interface inheriting from it.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMPointReadOnly
 pub(open) trait IsDOMPointReadOnly {
-  as_dom_point_read_only(Self) -> DOMPointReadOnly
+  fn as_dom_point_read_only(Self) -> DOMPointReadOnly
 }
 
 ///|
 /// Identity upcast (see `IsDOMPointReadOnly`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMPointReadOnly
-pub fn DOMPointReadOnly::as_dom_point_read_only(self : DOMPointReadOnly) -> DOMPointReadOnly {
+pub fn DOMPointReadOnly::as_dom_point_read_only(
+  self : DOMPointReadOnly,
+) -> DOMPointReadOnly {
   self
 }
 
 ///|
 /// `DOMPointReadOnly` is its own `IsDOMPointReadOnly`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMPointReadOnly
-pub impl IsDOMPointReadOnly for DOMPointReadOnly with as_dom_point_read_only(self : DOMPointReadOnly) {
+pub impl IsDOMPointReadOnly for DOMPointReadOnly with fn as_dom_point_read_only(
+  self : DOMPointReadOnly,
+) {
   self
 }
 
@@ -46,20 +54,24 @@ pub impl IsDOMPointReadOnly for DOMPointReadOnly with as_dom_point_read_only(sel
 /// Implemented by `DOMMatrixReadOnly` and every interface inheriting from it.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrixReadOnly
 pub(open) trait IsDOMMatrixReadOnly {
-  as_dom_matrix_read_only(Self) -> DOMMatrixReadOnly
+  fn as_dom_matrix_read_only(Self) -> DOMMatrixReadOnly
 }
 
 ///|
 /// Identity upcast (see `IsDOMMatrixReadOnly`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrixReadOnly
-pub fn DOMMatrixReadOnly::as_dom_matrix_read_only(self : DOMMatrixReadOnly) -> DOMMatrixReadOnly {
+pub fn DOMMatrixReadOnly::as_dom_matrix_read_only(
+  self : DOMMatrixReadOnly,
+) -> DOMMatrixReadOnly {
   self
 }
 
 ///|
 /// `DOMMatrixReadOnly` is its own `IsDOMMatrixReadOnly`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrixReadOnly
-pub impl IsDOMMatrixReadOnly for DOMMatrixReadOnly with as_dom_matrix_read_only(self : DOMMatrixReadOnly) {
+pub impl IsDOMMatrixReadOnly for DOMMatrixReadOnly with fn as_dom_matrix_read_only(
+  self : DOMMatrixReadOnly,
+) {
   self
 }
 
@@ -77,7 +89,7 @@ pub fn DOMQuad::as_any(self : DOMQuad) -> @JsRuntime.Any = "%identity"
 ///|
 /// `DOMQuad` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMQuad
-pub impl @JsRuntime.JsValue for DOMQuad with as_any(self : DOMQuad) {
+pub impl @JsRuntime.JsValue for DOMQuad with fn as_any(self : DOMQuad) {
   self.as_any()
 }
 
@@ -98,7 +110,24 @@ pub fn[S : @JsRuntime.JsValue] DOMQuad::cast(value : S) -> DOMQuad? {
 }
 
 ///|
-extern "js" fn geometry_domquad_new(x : @JsRuntime.Any, y : @JsRuntime.Any, z : @JsRuntime.Any, w : @JsRuntime.Any, p2_x : @JsRuntime.Any, p2_y : @JsRuntime.Any, p2_z : @JsRuntime.Any, p2_w : @JsRuntime.Any, p3_x : @JsRuntime.Any, p3_y : @JsRuntime.Any, p3_z : @JsRuntime.Any, p3_w : @JsRuntime.Any, p4_x : @JsRuntime.Any, p4_y : @JsRuntime.Any, p4_z : @JsRuntime.Any, p4_w : @JsRuntime.Any) -> DOMQuad =
+extern "js" fn geometry_domquad_new(
+  x : @JsRuntime.Any,
+  y : @JsRuntime.Any,
+  z : @JsRuntime.Any,
+  w : @JsRuntime.Any,
+  p2_x : @JsRuntime.Any,
+  p2_y : @JsRuntime.Any,
+  p2_z : @JsRuntime.Any,
+  p2_w : @JsRuntime.Any,
+  p3_x : @JsRuntime.Any,
+  p3_y : @JsRuntime.Any,
+  p3_z : @JsRuntime.Any,
+  p3_w : @JsRuntime.Any,
+  p4_x : @JsRuntime.Any,
+  p4_y : @JsRuntime.Any,
+  p4_z : @JsRuntime.Any,
+  p4_w : @JsRuntime.Any,
+) -> DOMQuad =
   #| (x, y, z, w, p2_x, p2_y, p2_z, p2_w, p3_x, p3_y, p3_z, p3_w, p4_x, p4_y, p4_z, p4_w) => {
   #|   let _i;
   #|   if (x !== undefined) (_i || (_i = {})).x = x;
@@ -127,13 +156,58 @@ extern "js" fn geometry_domquad_new(x : @JsRuntime.Any, y : @JsRuntime.Any, z : 
 /// Creates a `DOMQuad` (`new DOMQuad(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMQuad/DOMQuad
-pub fn DOMQuad::new(x? : Double, y? : Double, z? : Double, w? : Double, p2_x? : Double, p2_y? : Double, p2_z? : Double, p2_w? : Double, p3_x? : Double, p3_y? : Double, p3_z? : Double, p3_w? : Double, p4_x? : Double, p4_y? : Double, p4_z? : Double, p4_w? : Double) -> DOMQuad raise @JsRuntime.JsError {
+pub fn DOMQuad::new(
+  x? : Double,
+  y? : Double,
+  z? : Double,
+  w? : Double,
+  p2_x? : Double,
+  p2_y? : Double,
+  p2_z? : Double,
+  p2_w? : Double,
+  p3_x? : Double,
+  p3_y? : Double,
+  p3_z? : Double,
+  p3_w? : Double,
+  p4_x? : Double,
+  p4_y? : Double,
+  p4_z? : Double,
+  p4_w? : Double,
+) -> DOMQuad raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_domquad_new(@JsRuntime.from_option_undef(x), @JsRuntime.from_option_undef(y), @JsRuntime.from_option_undef(z), @JsRuntime.from_option_undef(w), @JsRuntime.from_option_undef(p2_x), @JsRuntime.from_option_undef(p2_y), @JsRuntime.from_option_undef(p2_z), @JsRuntime.from_option_undef(p2_w), @JsRuntime.from_option_undef(p3_x), @JsRuntime.from_option_undef(p3_y), @JsRuntime.from_option_undef(p3_z), @JsRuntime.from_option_undef(p3_w), @JsRuntime.from_option_undef(p4_x), @JsRuntime.from_option_undef(p4_y), @JsRuntime.from_option_undef(p4_z), @JsRuntime.from_option_undef(p4_w))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_domquad_new(
+          @JsRuntime.from_option_undef(x),
+          @JsRuntime.from_option_undef(y),
+          @JsRuntime.from_option_undef(z),
+          @JsRuntime.from_option_undef(w),
+          @JsRuntime.from_option_undef(p2_x),
+          @JsRuntime.from_option_undef(p2_y),
+          @JsRuntime.from_option_undef(p2_z),
+          @JsRuntime.from_option_undef(p2_w),
+          @JsRuntime.from_option_undef(p3_x),
+          @JsRuntime.from_option_undef(p3_y),
+          @JsRuntime.from_option_undef(p3_z),
+          @JsRuntime.from_option_undef(p3_w),
+          @JsRuntime.from_option_undef(p4_x),
+          @JsRuntime.from_option_undef(p4_y),
+          @JsRuntime.from_option_undef(p4_z),
+          @JsRuntime.from_option_undef(p4_w),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_domquad_from_rect(x : @JsRuntime.Any, y : @JsRuntime.Any, width : @JsRuntime.Any, height : @JsRuntime.Any) -> DOMQuad =
+extern "js" fn geometry_domquad_from_rect(
+  x : @JsRuntime.Any,
+  y : @JsRuntime.Any,
+  width : @JsRuntime.Any,
+  height : @JsRuntime.Any,
+) -> DOMQuad =
   #| (x, y, width, height) => {
   #|   let _i;
   #|   if (x !== undefined) (_i || (_i = {})).x = x;
@@ -147,13 +221,34 @@ extern "js" fn geometry_domquad_from_rect(x : @JsRuntime.Any, y : @JsRuntime.Any
 /// Calls `DOMQuad.fromRect()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMQuad/fromRect_static
-pub fn DOMQuad::from_rect(x? : Double, y? : Double, width? : Double, height? : Double) -> DOMQuad raise @JsRuntime.JsError {
+pub fn DOMQuad::from_rect(
+  x? : Double,
+  y? : Double,
+  width? : Double,
+  height? : Double,
+) -> DOMQuad raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_domquad_from_rect(@JsRuntime.from_option_undef(x), @JsRuntime.from_option_undef(y), @JsRuntime.from_option_undef(width), @JsRuntime.from_option_undef(height))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_domquad_from_rect(
+          @JsRuntime.from_option_undef(x),
+          @JsRuntime.from_option_undef(y),
+          @JsRuntime.from_option_undef(width),
+          @JsRuntime.from_option_undef(height),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_domquad_from_quad(p1 : @JsRuntime.Any, p2 : @JsRuntime.Any, p3 : @JsRuntime.Any, p4 : @JsRuntime.Any) -> DOMQuad =
+extern "js" fn geometry_domquad_from_quad(
+  p1 : @JsRuntime.Any,
+  p2 : @JsRuntime.Any,
+  p3 : @JsRuntime.Any,
+  p4 : @JsRuntime.Any,
+) -> DOMQuad =
   #| (p1, p2, p3, p4) => {
   #|   let _i;
   #|   if (p1 !== undefined) (_i || (_i = {})).p1 = p1;
@@ -167,9 +262,25 @@ extern "js" fn geometry_domquad_from_quad(p1 : @JsRuntime.Any, p2 : @JsRuntime.A
 /// Calls `DOMQuad.fromQuad()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMQuad/fromQuad_static
-pub fn DOMQuad::from_quad(p1? : @JsRuntime.Any, p2? : @JsRuntime.Any, p3? : @JsRuntime.Any, p4? : @JsRuntime.Any) -> DOMQuad raise @JsRuntime.JsError {
+pub fn DOMQuad::from_quad(
+  p1? : @JsRuntime.Any,
+  p2? : @JsRuntime.Any,
+  p3? : @JsRuntime.Any,
+  p4? : @JsRuntime.Any,
+) -> DOMQuad raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_domquad_from_quad(@JsRuntime.from_option_undef(p1), @JsRuntime.from_option_undef(p2), @JsRuntime.from_option_undef(p3), @JsRuntime.from_option_undef(p4))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_domquad_from_quad(
+          @JsRuntime.from_option_undef(p1),
+          @JsRuntime.from_option_undef(p2),
+          @JsRuntime.from_option_undef(p3),
+          @JsRuntime.from_option_undef(p4),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -224,18 +335,30 @@ extern "js" fn geometry_domquad_get_bounds(domquad_self : DOMQuad) -> DOMRect =
 /// Calls `DOMQuad.prototype.getBounds()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMQuad/getBounds
 pub fn DOMQuad::get_bounds(self : DOMQuad) -> DOMRect raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_domquad_get_bounds(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(geometry_domquad_get_bounds(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_domquad_to_json(domquad_self : DOMQuad) -> @JsRuntime.Any =
+extern "js" fn geometry_domquad_to_json(
+  domquad_self : DOMQuad,
+) -> @JsRuntime.Any =
   #| (domquad_self) => domquad_self.toJSON()
 
 ///|
 /// Calls `DOMQuad.prototype.toJSON()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMQuad/toJSON
-pub fn DOMQuad::to_json(self : DOMQuad) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_domquad_to_json(self)) }))
+pub fn DOMQuad::to_json(
+  self : DOMQuad,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(geometry_domquad_to_json(self))
+    }),
+  )
 }
 
 ///|
@@ -252,7 +375,7 @@ pub fn DOMRect::as_any(self : DOMRect) -> @JsRuntime.Any = "%identity"
 ///|
 /// `DOMRect` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMRect
-pub impl @JsRuntime.JsValue for DOMRect with as_any(self : DOMRect) {
+pub impl @JsRuntime.JsValue for DOMRect with fn as_any(self : DOMRect) {
   self.as_any()
 }
 
@@ -264,7 +387,9 @@ pub fn DOMRect::as_dom_rect_read_only(self : DOMRect) -> DOMRectReadOnly = "%ide
 ///|
 /// `DOMRect` inherits from `DOMRectReadOnly`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMRect
-pub impl IsDOMRectReadOnly for DOMRect with as_dom_rect_read_only(self : DOMRect) {
+pub impl IsDOMRectReadOnly for DOMRect with fn as_dom_rect_read_only(
+  self : DOMRect,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -285,20 +410,46 @@ pub fn[S : @JsRuntime.JsValue] DOMRect::cast(value : S) -> DOMRect? {
 }
 
 ///|
-extern "js" fn geometry_domrect_new(x : @JsRuntime.Any, y : @JsRuntime.Any, width : @JsRuntime.Any, height : @JsRuntime.Any) -> DOMRect =
+extern "js" fn geometry_domrect_new(
+  x : @JsRuntime.Any,
+  y : @JsRuntime.Any,
+  width : @JsRuntime.Any,
+  height : @JsRuntime.Any,
+) -> DOMRect =
   #| (x, y, width, height) => new DOMRect(x, y, width, height)
 
 ///|
 /// Creates a `DOMRect` (`new DOMRect(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMRect/DOMRect
-pub fn DOMRect::new(x? : Double, y? : Double, width? : Double, height? : Double) -> DOMRect raise @JsRuntime.JsError {
+pub fn DOMRect::new(
+  x? : Double,
+  y? : Double,
+  width? : Double,
+  height? : Double,
+) -> DOMRect raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_domrect_new(@JsRuntime.from_option_undef(x), @JsRuntime.from_option_undef(y), @JsRuntime.from_option_undef(width), @JsRuntime.from_option_undef(height))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_domrect_new(
+          @JsRuntime.from_option_undef(x),
+          @JsRuntime.from_option_undef(y),
+          @JsRuntime.from_option_undef(width),
+          @JsRuntime.from_option_undef(height),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_domrect_from_rect(x : @JsRuntime.Any, y : @JsRuntime.Any, width : @JsRuntime.Any, height : @JsRuntime.Any) -> DOMRect =
+extern "js" fn geometry_domrect_from_rect(
+  x : @JsRuntime.Any,
+  y : @JsRuntime.Any,
+  width : @JsRuntime.Any,
+  height : @JsRuntime.Any,
+) -> DOMRect =
   #| (x, y, width, height) => {
   #|   let _i;
   #|   if (x !== undefined) (_i || (_i = {})).x = x;
@@ -312,9 +463,25 @@ extern "js" fn geometry_domrect_from_rect(x : @JsRuntime.Any, y : @JsRuntime.Any
 /// Calls `DOMRect.fromRect()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMRect/fromRect_static
-pub fn DOMRect::from_rect(x? : Double, y? : Double, width? : Double, height? : Double) -> DOMRect raise @JsRuntime.JsError {
+pub fn DOMRect::from_rect(
+  x? : Double,
+  y? : Double,
+  width? : Double,
+  height? : Double,
+) -> DOMRect raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_domrect_from_rect(@JsRuntime.from_option_undef(x), @JsRuntime.from_option_undef(y), @JsRuntime.from_option_undef(width), @JsRuntime.from_option_undef(height))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_domrect_from_rect(
+          @JsRuntime.from_option_undef(x),
+          @JsRuntime.from_option_undef(y),
+          @JsRuntime.from_option_undef(width),
+          @JsRuntime.from_option_undef(height),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -329,7 +496,10 @@ pub fn DOMRect::x(self : DOMRect) -> Double {
 }
 
 ///|
-extern "js" fn geometry_domrect_set_x(domrect_self : DOMRect, value : Double) -> Unit =
+extern "js" fn geometry_domrect_set_x(
+  domrect_self : DOMRect,
+  value : Double,
+) -> Unit =
   #| (domrect_self, value) => { domrect_self.x = value; }
 
 ///|
@@ -351,7 +521,10 @@ pub fn DOMRect::y(self : DOMRect) -> Double {
 }
 
 ///|
-extern "js" fn geometry_domrect_set_y(domrect_self : DOMRect, value : Double) -> Unit =
+extern "js" fn geometry_domrect_set_y(
+  domrect_self : DOMRect,
+  value : Double,
+) -> Unit =
   #| (domrect_self, value) => { domrect_self.y = value; }
 
 ///|
@@ -373,7 +546,10 @@ pub fn DOMRect::width(self : DOMRect) -> Double {
 }
 
 ///|
-extern "js" fn geometry_domrect_set_width(domrect_self : DOMRect, value : Double) -> Unit =
+extern "js" fn geometry_domrect_set_width(
+  domrect_self : DOMRect,
+  value : Double,
+) -> Unit =
   #| (domrect_self, value) => { domrect_self.width = value; }
 
 ///|
@@ -395,7 +571,10 @@ pub fn DOMRect::height(self : DOMRect) -> Double {
 }
 
 ///|
-extern "js" fn geometry_domrect_set_height(domrect_self : DOMRect, value : Double) -> Unit =
+extern "js" fn geometry_domrect_set_height(
+  domrect_self : DOMRect,
+  value : Double,
+) -> Unit =
   #| (domrect_self, value) => { domrect_self.height = value; }
 
 ///|
@@ -450,14 +629,22 @@ pub fn DOMRect::left(self : DOMRect) -> Double {
 }
 
 ///|
-extern "js" fn geometry_domrect_to_json(domrect_self : DOMRect) -> @JsRuntime.Any =
+extern "js" fn geometry_domrect_to_json(
+  domrect_self : DOMRect,
+) -> @JsRuntime.Any =
   #| (domrect_self) => domrect_self.toJSON()
 
 ///|
 /// Calls `DOMRect.prototype.toJSON()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMRect/toJSON
-pub fn DOMRect::to_json(self : DOMRect) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_domrect_to_json(self)) }))
+pub fn DOMRect::to_json(
+  self : DOMRect,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(geometry_domrect_to_json(self))
+    }),
+  )
 }
 
 ///|
@@ -474,7 +661,7 @@ pub fn DOMPoint::as_any(self : DOMPoint) -> @JsRuntime.Any = "%identity"
 ///|
 /// `DOMPoint` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMPoint
-pub impl @JsRuntime.JsValue for DOMPoint with as_any(self : DOMPoint) {
+pub impl @JsRuntime.JsValue for DOMPoint with fn as_any(self : DOMPoint) {
   self.as_any()
 }
 
@@ -486,7 +673,9 @@ pub fn DOMPoint::as_dom_point_read_only(self : DOMPoint) -> DOMPointReadOnly = "
 ///|
 /// `DOMPoint` inherits from `DOMPointReadOnly`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMPoint
-pub impl IsDOMPointReadOnly for DOMPoint with as_dom_point_read_only(self : DOMPoint) {
+pub impl IsDOMPointReadOnly for DOMPoint with fn as_dom_point_read_only(
+  self : DOMPoint,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -507,20 +696,46 @@ pub fn[S : @JsRuntime.JsValue] DOMPoint::cast(value : S) -> DOMPoint? {
 }
 
 ///|
-extern "js" fn geometry_dompoint_new(x : @JsRuntime.Any, y : @JsRuntime.Any, z : @JsRuntime.Any, w : @JsRuntime.Any) -> DOMPoint =
+extern "js" fn geometry_dompoint_new(
+  x : @JsRuntime.Any,
+  y : @JsRuntime.Any,
+  z : @JsRuntime.Any,
+  w : @JsRuntime.Any,
+) -> DOMPoint =
   #| (x, y, z, w) => new DOMPoint(x, y, z, w)
 
 ///|
 /// Creates a `DOMPoint` (`new DOMPoint(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMPoint/DOMPoint
-pub fn DOMPoint::new(x? : Double, y? : Double, z? : Double, w? : Double) -> DOMPoint raise @JsRuntime.JsError {
+pub fn DOMPoint::new(
+  x? : Double,
+  y? : Double,
+  z? : Double,
+  w? : Double,
+) -> DOMPoint raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dompoint_new(@JsRuntime.from_option_undef(x), @JsRuntime.from_option_undef(y), @JsRuntime.from_option_undef(z), @JsRuntime.from_option_undef(w))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dompoint_new(
+          @JsRuntime.from_option_undef(x),
+          @JsRuntime.from_option_undef(y),
+          @JsRuntime.from_option_undef(z),
+          @JsRuntime.from_option_undef(w),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dompoint_from_point(x : @JsRuntime.Any, y : @JsRuntime.Any, z : @JsRuntime.Any, w : @JsRuntime.Any) -> DOMPoint =
+extern "js" fn geometry_dompoint_from_point(
+  x : @JsRuntime.Any,
+  y : @JsRuntime.Any,
+  z : @JsRuntime.Any,
+  w : @JsRuntime.Any,
+) -> DOMPoint =
   #| (x, y, z, w) => {
   #|   let _i;
   #|   if (x !== undefined) (_i || (_i = {})).x = x;
@@ -534,9 +749,25 @@ extern "js" fn geometry_dompoint_from_point(x : @JsRuntime.Any, y : @JsRuntime.A
 /// Calls `DOMPoint.fromPoint()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMPoint/fromPoint_static
-pub fn DOMPoint::from_point(x? : Double, y? : Double, z? : Double, w? : Double) -> DOMPoint raise @JsRuntime.JsError {
+pub fn DOMPoint::from_point(
+  x? : Double,
+  y? : Double,
+  z? : Double,
+  w? : Double,
+) -> DOMPoint raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dompoint_from_point(@JsRuntime.from_option_undef(x), @JsRuntime.from_option_undef(y), @JsRuntime.from_option_undef(z), @JsRuntime.from_option_undef(w))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dompoint_from_point(
+          @JsRuntime.from_option_undef(x),
+          @JsRuntime.from_option_undef(y),
+          @JsRuntime.from_option_undef(z),
+          @JsRuntime.from_option_undef(w),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -551,7 +782,10 @@ pub fn DOMPoint::x(self : DOMPoint) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dompoint_set_x(dompoint_self : DOMPoint, value : Double) -> Unit =
+extern "js" fn geometry_dompoint_set_x(
+  dompoint_self : DOMPoint,
+  value : Double,
+) -> Unit =
   #| (dompoint_self, value) => { dompoint_self.x = value; }
 
 ///|
@@ -573,7 +807,10 @@ pub fn DOMPoint::y(self : DOMPoint) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dompoint_set_y(dompoint_self : DOMPoint, value : Double) -> Unit =
+extern "js" fn geometry_dompoint_set_y(
+  dompoint_self : DOMPoint,
+  value : Double,
+) -> Unit =
   #| (dompoint_self, value) => { dompoint_self.y = value; }
 
 ///|
@@ -595,7 +832,10 @@ pub fn DOMPoint::z(self : DOMPoint) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dompoint_set_z(dompoint_self : DOMPoint, value : Double) -> Unit =
+extern "js" fn geometry_dompoint_set_z(
+  dompoint_self : DOMPoint,
+  value : Double,
+) -> Unit =
   #| (dompoint_self, value) => { dompoint_self.z = value; }
 
 ///|
@@ -617,7 +857,10 @@ pub fn DOMPoint::w(self : DOMPoint) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dompoint_set_w(dompoint_self : DOMPoint, value : Double) -> Unit =
+extern "js" fn geometry_dompoint_set_w(
+  dompoint_self : DOMPoint,
+  value : Double,
+) -> Unit =
   #| (dompoint_self, value) => { dompoint_self.w = value; }
 
 ///|
@@ -628,7 +871,32 @@ pub fn DOMPoint::set_w(self : DOMPoint, value : Double) -> Unit {
 }
 
 ///|
-extern "js" fn geometry_dompoint_matrix_transform(dompoint_self : DOMPoint, a : @JsRuntime.Any, b : @JsRuntime.Any, c : @JsRuntime.Any, d : @JsRuntime.Any, e : @JsRuntime.Any, f : @JsRuntime.Any, m11 : @JsRuntime.Any, m12 : @JsRuntime.Any, m21 : @JsRuntime.Any, m22 : @JsRuntime.Any, m41 : @JsRuntime.Any, m42 : @JsRuntime.Any, m13 : @JsRuntime.Any, m14 : @JsRuntime.Any, m23 : @JsRuntime.Any, m24 : @JsRuntime.Any, m31 : @JsRuntime.Any, m32 : @JsRuntime.Any, m33 : @JsRuntime.Any, m34 : @JsRuntime.Any, m43 : @JsRuntime.Any, m44 : @JsRuntime.Any, is2d : @JsRuntime.Any) -> DOMPoint =
+extern "js" fn geometry_dompoint_matrix_transform(
+  dompoint_self : DOMPoint,
+  a : @JsRuntime.Any,
+  b : @JsRuntime.Any,
+  c : @JsRuntime.Any,
+  d : @JsRuntime.Any,
+  e : @JsRuntime.Any,
+  f : @JsRuntime.Any,
+  m11 : @JsRuntime.Any,
+  m12 : @JsRuntime.Any,
+  m21 : @JsRuntime.Any,
+  m22 : @JsRuntime.Any,
+  m41 : @JsRuntime.Any,
+  m42 : @JsRuntime.Any,
+  m13 : @JsRuntime.Any,
+  m14 : @JsRuntime.Any,
+  m23 : @JsRuntime.Any,
+  m24 : @JsRuntime.Any,
+  m31 : @JsRuntime.Any,
+  m32 : @JsRuntime.Any,
+  m33 : @JsRuntime.Any,
+  m34 : @JsRuntime.Any,
+  m43 : @JsRuntime.Any,
+  m44 : @JsRuntime.Any,
+  is2d : @JsRuntime.Any,
+) -> DOMPoint =
   #| (dompoint_self, a, b, c, d, e, f, m11, m12, m21, m22, m41, m42, m13, m14, m23, m24, m31, m32, m33, m34, m43, m44, is2d) => {
   #|   let _i;
   #|   if (a !== undefined) (_i || (_i = {})).a = a;
@@ -660,19 +928,83 @@ extern "js" fn geometry_dompoint_matrix_transform(dompoint_self : DOMPoint, a : 
 ///|
 /// Calls `DOMPoint.prototype.matrixTransform()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMPoint/matrixTransform
-pub fn DOMPoint::matrix_transform(self : DOMPoint, a? : Double, b? : Double, c? : Double, d? : Double, e? : Double, f? : Double, m11? : Double, m12? : Double, m21? : Double, m22? : Double, m41? : Double, m42? : Double, m13? : Double, m14? : Double, m23? : Double, m24? : Double, m31? : Double, m32? : Double, m33? : Double, m34? : Double, m43? : Double, m44? : Double, is2d? : Bool) -> DOMPoint raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dompoint_matrix_transform(self, @JsRuntime.from_option_undef(a), @JsRuntime.from_option_undef(b), @JsRuntime.from_option_undef(c), @JsRuntime.from_option_undef(d), @JsRuntime.from_option_undef(e), @JsRuntime.from_option_undef(f), @JsRuntime.from_option_undef(m11), @JsRuntime.from_option_undef(m12), @JsRuntime.from_option_undef(m21), @JsRuntime.from_option_undef(m22), @JsRuntime.from_option_undef(m41), @JsRuntime.from_option_undef(m42), @JsRuntime.from_option_undef(m13), @JsRuntime.from_option_undef(m14), @JsRuntime.from_option_undef(m23), @JsRuntime.from_option_undef(m24), @JsRuntime.from_option_undef(m31), @JsRuntime.from_option_undef(m32), @JsRuntime.from_option_undef(m33), @JsRuntime.from_option_undef(m34), @JsRuntime.from_option_undef(m43), @JsRuntime.from_option_undef(m44), @JsRuntime.from_option_undef(is2d))) }))
+pub fn DOMPoint::matrix_transform(
+  self : DOMPoint,
+  a? : Double,
+  b? : Double,
+  c? : Double,
+  d? : Double,
+  e? : Double,
+  f? : Double,
+  m11? : Double,
+  m12? : Double,
+  m21? : Double,
+  m22? : Double,
+  m41? : Double,
+  m42? : Double,
+  m13? : Double,
+  m14? : Double,
+  m23? : Double,
+  m24? : Double,
+  m31? : Double,
+  m32? : Double,
+  m33? : Double,
+  m34? : Double,
+  m43? : Double,
+  m44? : Double,
+  is2d? : Bool,
+) -> DOMPoint raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dompoint_matrix_transform(
+          self,
+          @JsRuntime.from_option_undef(a),
+          @JsRuntime.from_option_undef(b),
+          @JsRuntime.from_option_undef(c),
+          @JsRuntime.from_option_undef(d),
+          @JsRuntime.from_option_undef(e),
+          @JsRuntime.from_option_undef(f),
+          @JsRuntime.from_option_undef(m11),
+          @JsRuntime.from_option_undef(m12),
+          @JsRuntime.from_option_undef(m21),
+          @JsRuntime.from_option_undef(m22),
+          @JsRuntime.from_option_undef(m41),
+          @JsRuntime.from_option_undef(m42),
+          @JsRuntime.from_option_undef(m13),
+          @JsRuntime.from_option_undef(m14),
+          @JsRuntime.from_option_undef(m23),
+          @JsRuntime.from_option_undef(m24),
+          @JsRuntime.from_option_undef(m31),
+          @JsRuntime.from_option_undef(m32),
+          @JsRuntime.from_option_undef(m33),
+          @JsRuntime.from_option_undef(m34),
+          @JsRuntime.from_option_undef(m43),
+          @JsRuntime.from_option_undef(m44),
+          @JsRuntime.from_option_undef(is2d),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dompoint_to_json(dompoint_self : DOMPoint) -> @JsRuntime.Any =
+extern "js" fn geometry_dompoint_to_json(
+  dompoint_self : DOMPoint,
+) -> @JsRuntime.Any =
   #| (dompoint_self) => dompoint_self.toJSON()
 
 ///|
 /// Calls `DOMPoint.prototype.toJSON()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMPoint/toJSON
-pub fn DOMPoint::to_json(self : DOMPoint) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dompoint_to_json(self)) }))
+pub fn DOMPoint::to_json(
+  self : DOMPoint,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(geometry_dompoint_to_json(self))
+    }),
+  )
 }
 
 ///|
@@ -689,19 +1021,23 @@ pub fn DOMMatrix::as_any(self : DOMMatrix) -> @JsRuntime.Any = "%identity"
 ///|
 /// `DOMMatrix` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix
-pub impl @JsRuntime.JsValue for DOMMatrix with as_any(self : DOMMatrix) {
+pub impl @JsRuntime.JsValue for DOMMatrix with fn as_any(self : DOMMatrix) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `DOMMatrixReadOnly` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix
-pub fn DOMMatrix::as_dom_matrix_read_only(self : DOMMatrix) -> DOMMatrixReadOnly = "%identity"
+pub fn DOMMatrix::as_dom_matrix_read_only(
+  self : DOMMatrix,
+) -> DOMMatrixReadOnly = "%identity"
 
 ///|
 /// `DOMMatrix` inherits from `DOMMatrixReadOnly`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix
-pub impl IsDOMMatrixReadOnly for DOMMatrix with as_dom_matrix_read_only(self : DOMMatrix) {
+pub impl IsDOMMatrixReadOnly for DOMMatrix with fn as_dom_matrix_read_only(
+  self : DOMMatrix,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -729,13 +1065,45 @@ extern "js" fn geometry_dommatrix_new(init : @JsRuntime.Any) -> DOMMatrix =
 /// Creates a `DOMMatrix` (`new DOMMatrix(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/DOMMatrix
-pub fn DOMMatrix::new(init? : @JsRuntime.Any) -> DOMMatrix raise @JsRuntime.JsError {
+pub fn DOMMatrix::new(
+  init? : @JsRuntime.Any,
+) -> DOMMatrix raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_new(@JsRuntime.from_option_undef(init))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrix_new(@JsRuntime.from_option_undef(init)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_from_matrix(a : @JsRuntime.Any, b : @JsRuntime.Any, c : @JsRuntime.Any, d : @JsRuntime.Any, e : @JsRuntime.Any, f : @JsRuntime.Any, m11 : @JsRuntime.Any, m12 : @JsRuntime.Any, m21 : @JsRuntime.Any, m22 : @JsRuntime.Any, m41 : @JsRuntime.Any, m42 : @JsRuntime.Any, m13 : @JsRuntime.Any, m14 : @JsRuntime.Any, m23 : @JsRuntime.Any, m24 : @JsRuntime.Any, m31 : @JsRuntime.Any, m32 : @JsRuntime.Any, m33 : @JsRuntime.Any, m34 : @JsRuntime.Any, m43 : @JsRuntime.Any, m44 : @JsRuntime.Any, is2d : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_from_matrix(
+  a : @JsRuntime.Any,
+  b : @JsRuntime.Any,
+  c : @JsRuntime.Any,
+  d : @JsRuntime.Any,
+  e : @JsRuntime.Any,
+  f : @JsRuntime.Any,
+  m11 : @JsRuntime.Any,
+  m12 : @JsRuntime.Any,
+  m21 : @JsRuntime.Any,
+  m22 : @JsRuntime.Any,
+  m41 : @JsRuntime.Any,
+  m42 : @JsRuntime.Any,
+  m13 : @JsRuntime.Any,
+  m14 : @JsRuntime.Any,
+  m23 : @JsRuntime.Any,
+  m24 : @JsRuntime.Any,
+  m31 : @JsRuntime.Any,
+  m32 : @JsRuntime.Any,
+  m33 : @JsRuntime.Any,
+  m34 : @JsRuntime.Any,
+  m43 : @JsRuntime.Any,
+  m44 : @JsRuntime.Any,
+  is2d : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (a, b, c, d, e, f, m11, m12, m21, m22, m41, m42, m13, m14, m23, m24, m31, m32, m33, m34, m43, m44, is2d) => {
   #|   let _i;
   #|   if (a !== undefined) (_i || (_i = {})).a = a;
@@ -768,35 +1136,105 @@ extern "js" fn geometry_dommatrix_from_matrix(a : @JsRuntime.Any, b : @JsRuntime
 /// Calls `DOMMatrix.fromMatrix()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/fromMatrix_static
-pub fn DOMMatrix::from_matrix(a? : Double, b? : Double, c? : Double, d? : Double, e? : Double, f? : Double, m11? : Double, m12? : Double, m21? : Double, m22? : Double, m41? : Double, m42? : Double, m13? : Double, m14? : Double, m23? : Double, m24? : Double, m31? : Double, m32? : Double, m33? : Double, m34? : Double, m43? : Double, m44? : Double, is2d? : Bool) -> DOMMatrix raise @JsRuntime.JsError {
+pub fn DOMMatrix::from_matrix(
+  a? : Double,
+  b? : Double,
+  c? : Double,
+  d? : Double,
+  e? : Double,
+  f? : Double,
+  m11? : Double,
+  m12? : Double,
+  m21? : Double,
+  m22? : Double,
+  m41? : Double,
+  m42? : Double,
+  m13? : Double,
+  m14? : Double,
+  m23? : Double,
+  m24? : Double,
+  m31? : Double,
+  m32? : Double,
+  m33? : Double,
+  m34? : Double,
+  m43? : Double,
+  m44? : Double,
+  is2d? : Bool,
+) -> DOMMatrix raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_from_matrix(@JsRuntime.from_option_undef(a), @JsRuntime.from_option_undef(b), @JsRuntime.from_option_undef(c), @JsRuntime.from_option_undef(d), @JsRuntime.from_option_undef(e), @JsRuntime.from_option_undef(f), @JsRuntime.from_option_undef(m11), @JsRuntime.from_option_undef(m12), @JsRuntime.from_option_undef(m21), @JsRuntime.from_option_undef(m22), @JsRuntime.from_option_undef(m41), @JsRuntime.from_option_undef(m42), @JsRuntime.from_option_undef(m13), @JsRuntime.from_option_undef(m14), @JsRuntime.from_option_undef(m23), @JsRuntime.from_option_undef(m24), @JsRuntime.from_option_undef(m31), @JsRuntime.from_option_undef(m32), @JsRuntime.from_option_undef(m33), @JsRuntime.from_option_undef(m34), @JsRuntime.from_option_undef(m43), @JsRuntime.from_option_undef(m44), @JsRuntime.from_option_undef(is2d))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrix_from_matrix(
+          @JsRuntime.from_option_undef(a),
+          @JsRuntime.from_option_undef(b),
+          @JsRuntime.from_option_undef(c),
+          @JsRuntime.from_option_undef(d),
+          @JsRuntime.from_option_undef(e),
+          @JsRuntime.from_option_undef(f),
+          @JsRuntime.from_option_undef(m11),
+          @JsRuntime.from_option_undef(m12),
+          @JsRuntime.from_option_undef(m21),
+          @JsRuntime.from_option_undef(m22),
+          @JsRuntime.from_option_undef(m41),
+          @JsRuntime.from_option_undef(m42),
+          @JsRuntime.from_option_undef(m13),
+          @JsRuntime.from_option_undef(m14),
+          @JsRuntime.from_option_undef(m23),
+          @JsRuntime.from_option_undef(m24),
+          @JsRuntime.from_option_undef(m31),
+          @JsRuntime.from_option_undef(m32),
+          @JsRuntime.from_option_undef(m33),
+          @JsRuntime.from_option_undef(m34),
+          @JsRuntime.from_option_undef(m43),
+          @JsRuntime.from_option_undef(m44),
+          @JsRuntime.from_option_undef(is2d),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_from_float32_array(array32 : @ArrayBuffer.Float32Array) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_from_float32_array(
+  array32 : @ArrayBuffer.Float32Array,
+) -> DOMMatrix =
   #| (array32) => DOMMatrix.fromFloat32Array(array32)
 
 ///|
 /// Calls `DOMMatrix.fromFloat32Array()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/fromFloat32Array_static
-pub fn DOMMatrix::from_float32_array(array32 : @ArrayBuffer.Float32Array) -> DOMMatrix raise @JsRuntime.JsError {
+pub fn DOMMatrix::from_float32_array(
+  array32 : @ArrayBuffer.Float32Array,
+) -> DOMMatrix raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_from_float32_array(array32)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(geometry_dommatrix_from_float32_array(array32))
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_from_float64_array(array64 : @ArrayBuffer.Float64Array) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_from_float64_array(
+  array64 : @ArrayBuffer.Float64Array,
+) -> DOMMatrix =
   #| (array64) => DOMMatrix.fromFloat64Array(array64)
 
 ///|
 /// Calls `DOMMatrix.fromFloat64Array()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/fromFloat64Array_static
-pub fn DOMMatrix::from_float64_array(array64 : @ArrayBuffer.Float64Array) -> DOMMatrix raise @JsRuntime.JsError {
+pub fn DOMMatrix::from_float64_array(
+  array64 : @ArrayBuffer.Float64Array,
+) -> DOMMatrix raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_from_float64_array(array64)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(geometry_dommatrix_from_float64_array(array64))
+    }),
+  )
 }
 
 ///|
@@ -811,7 +1249,10 @@ pub fn DOMMatrix::a(self : DOMMatrix) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrix_set_a(dommatrix_self : DOMMatrix, value : Double) -> Unit =
+extern "js" fn geometry_dommatrix_set_a(
+  dommatrix_self : DOMMatrix,
+  value : Double,
+) -> Unit =
   #| (dommatrix_self, value) => { dommatrix_self.a = value; }
 
 ///|
@@ -833,7 +1274,10 @@ pub fn DOMMatrix::b(self : DOMMatrix) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrix_set_b(dommatrix_self : DOMMatrix, value : Double) -> Unit =
+extern "js" fn geometry_dommatrix_set_b(
+  dommatrix_self : DOMMatrix,
+  value : Double,
+) -> Unit =
   #| (dommatrix_self, value) => { dommatrix_self.b = value; }
 
 ///|
@@ -855,7 +1299,10 @@ pub fn DOMMatrix::c(self : DOMMatrix) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrix_set_c(dommatrix_self : DOMMatrix, value : Double) -> Unit =
+extern "js" fn geometry_dommatrix_set_c(
+  dommatrix_self : DOMMatrix,
+  value : Double,
+) -> Unit =
   #| (dommatrix_self, value) => { dommatrix_self.c = value; }
 
 ///|
@@ -877,7 +1324,10 @@ pub fn DOMMatrix::d(self : DOMMatrix) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrix_set_d(dommatrix_self : DOMMatrix, value : Double) -> Unit =
+extern "js" fn geometry_dommatrix_set_d(
+  dommatrix_self : DOMMatrix,
+  value : Double,
+) -> Unit =
   #| (dommatrix_self, value) => { dommatrix_self.d = value; }
 
 ///|
@@ -899,7 +1349,10 @@ pub fn DOMMatrix::e(self : DOMMatrix) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrix_set_e(dommatrix_self : DOMMatrix, value : Double) -> Unit =
+extern "js" fn geometry_dommatrix_set_e(
+  dommatrix_self : DOMMatrix,
+  value : Double,
+) -> Unit =
   #| (dommatrix_self, value) => { dommatrix_self.e = value; }
 
 ///|
@@ -921,7 +1374,10 @@ pub fn DOMMatrix::f(self : DOMMatrix) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrix_set_f(dommatrix_self : DOMMatrix, value : Double) -> Unit =
+extern "js" fn geometry_dommatrix_set_f(
+  dommatrix_self : DOMMatrix,
+  value : Double,
+) -> Unit =
   #| (dommatrix_self, value) => { dommatrix_self.f = value; }
 
 ///|
@@ -943,7 +1399,10 @@ pub fn DOMMatrix::m11(self : DOMMatrix) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrix_set_m11(dommatrix_self : DOMMatrix, value : Double) -> Unit =
+extern "js" fn geometry_dommatrix_set_m11(
+  dommatrix_self : DOMMatrix,
+  value : Double,
+) -> Unit =
   #| (dommatrix_self, value) => { dommatrix_self.m11 = value; }
 
 ///|
@@ -965,7 +1424,10 @@ pub fn DOMMatrix::m12(self : DOMMatrix) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrix_set_m12(dommatrix_self : DOMMatrix, value : Double) -> Unit =
+extern "js" fn geometry_dommatrix_set_m12(
+  dommatrix_self : DOMMatrix,
+  value : Double,
+) -> Unit =
   #| (dommatrix_self, value) => { dommatrix_self.m12 = value; }
 
 ///|
@@ -987,7 +1449,10 @@ pub fn DOMMatrix::m13(self : DOMMatrix) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrix_set_m13(dommatrix_self : DOMMatrix, value : Double) -> Unit =
+extern "js" fn geometry_dommatrix_set_m13(
+  dommatrix_self : DOMMatrix,
+  value : Double,
+) -> Unit =
   #| (dommatrix_self, value) => { dommatrix_self.m13 = value; }
 
 ///|
@@ -1009,7 +1474,10 @@ pub fn DOMMatrix::m14(self : DOMMatrix) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrix_set_m14(dommatrix_self : DOMMatrix, value : Double) -> Unit =
+extern "js" fn geometry_dommatrix_set_m14(
+  dommatrix_self : DOMMatrix,
+  value : Double,
+) -> Unit =
   #| (dommatrix_self, value) => { dommatrix_self.m14 = value; }
 
 ///|
@@ -1031,7 +1499,10 @@ pub fn DOMMatrix::m21(self : DOMMatrix) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrix_set_m21(dommatrix_self : DOMMatrix, value : Double) -> Unit =
+extern "js" fn geometry_dommatrix_set_m21(
+  dommatrix_self : DOMMatrix,
+  value : Double,
+) -> Unit =
   #| (dommatrix_self, value) => { dommatrix_self.m21 = value; }
 
 ///|
@@ -1053,7 +1524,10 @@ pub fn DOMMatrix::m22(self : DOMMatrix) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrix_set_m22(dommatrix_self : DOMMatrix, value : Double) -> Unit =
+extern "js" fn geometry_dommatrix_set_m22(
+  dommatrix_self : DOMMatrix,
+  value : Double,
+) -> Unit =
   #| (dommatrix_self, value) => { dommatrix_self.m22 = value; }
 
 ///|
@@ -1075,7 +1549,10 @@ pub fn DOMMatrix::m23(self : DOMMatrix) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrix_set_m23(dommatrix_self : DOMMatrix, value : Double) -> Unit =
+extern "js" fn geometry_dommatrix_set_m23(
+  dommatrix_self : DOMMatrix,
+  value : Double,
+) -> Unit =
   #| (dommatrix_self, value) => { dommatrix_self.m23 = value; }
 
 ///|
@@ -1097,7 +1574,10 @@ pub fn DOMMatrix::m24(self : DOMMatrix) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrix_set_m24(dommatrix_self : DOMMatrix, value : Double) -> Unit =
+extern "js" fn geometry_dommatrix_set_m24(
+  dommatrix_self : DOMMatrix,
+  value : Double,
+) -> Unit =
   #| (dommatrix_self, value) => { dommatrix_self.m24 = value; }
 
 ///|
@@ -1119,7 +1599,10 @@ pub fn DOMMatrix::m31(self : DOMMatrix) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrix_set_m31(dommatrix_self : DOMMatrix, value : Double) -> Unit =
+extern "js" fn geometry_dommatrix_set_m31(
+  dommatrix_self : DOMMatrix,
+  value : Double,
+) -> Unit =
   #| (dommatrix_self, value) => { dommatrix_self.m31 = value; }
 
 ///|
@@ -1141,7 +1624,10 @@ pub fn DOMMatrix::m32(self : DOMMatrix) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrix_set_m32(dommatrix_self : DOMMatrix, value : Double) -> Unit =
+extern "js" fn geometry_dommatrix_set_m32(
+  dommatrix_self : DOMMatrix,
+  value : Double,
+) -> Unit =
   #| (dommatrix_self, value) => { dommatrix_self.m32 = value; }
 
 ///|
@@ -1163,7 +1649,10 @@ pub fn DOMMatrix::m33(self : DOMMatrix) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrix_set_m33(dommatrix_self : DOMMatrix, value : Double) -> Unit =
+extern "js" fn geometry_dommatrix_set_m33(
+  dommatrix_self : DOMMatrix,
+  value : Double,
+) -> Unit =
   #| (dommatrix_self, value) => { dommatrix_self.m33 = value; }
 
 ///|
@@ -1185,7 +1674,10 @@ pub fn DOMMatrix::m34(self : DOMMatrix) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrix_set_m34(dommatrix_self : DOMMatrix, value : Double) -> Unit =
+extern "js" fn geometry_dommatrix_set_m34(
+  dommatrix_self : DOMMatrix,
+  value : Double,
+) -> Unit =
   #| (dommatrix_self, value) => { dommatrix_self.m34 = value; }
 
 ///|
@@ -1207,7 +1699,10 @@ pub fn DOMMatrix::m41(self : DOMMatrix) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrix_set_m41(dommatrix_self : DOMMatrix, value : Double) -> Unit =
+extern "js" fn geometry_dommatrix_set_m41(
+  dommatrix_self : DOMMatrix,
+  value : Double,
+) -> Unit =
   #| (dommatrix_self, value) => { dommatrix_self.m41 = value; }
 
 ///|
@@ -1229,7 +1724,10 @@ pub fn DOMMatrix::m42(self : DOMMatrix) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrix_set_m42(dommatrix_self : DOMMatrix, value : Double) -> Unit =
+extern "js" fn geometry_dommatrix_set_m42(
+  dommatrix_self : DOMMatrix,
+  value : Double,
+) -> Unit =
   #| (dommatrix_self, value) => { dommatrix_self.m42 = value; }
 
 ///|
@@ -1251,7 +1749,10 @@ pub fn DOMMatrix::m43(self : DOMMatrix) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrix_set_m43(dommatrix_self : DOMMatrix, value : Double) -> Unit =
+extern "js" fn geometry_dommatrix_set_m43(
+  dommatrix_self : DOMMatrix,
+  value : Double,
+) -> Unit =
   #| (dommatrix_self, value) => { dommatrix_self.m43 = value; }
 
 ///|
@@ -1273,7 +1774,10 @@ pub fn DOMMatrix::m44(self : DOMMatrix) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrix_set_m44(dommatrix_self : DOMMatrix, value : Double) -> Unit =
+extern "js" fn geometry_dommatrix_set_m44(
+  dommatrix_self : DOMMatrix,
+  value : Double,
+) -> Unit =
   #| (dommatrix_self, value) => { dommatrix_self.m44 = value; }
 
 ///|
@@ -1284,7 +1788,32 @@ pub fn DOMMatrix::set_m44(self : DOMMatrix, value : Double) -> Unit {
 }
 
 ///|
-extern "js" fn geometry_dommatrix_multiply_self(dommatrix_self : DOMMatrix, a : @JsRuntime.Any, b : @JsRuntime.Any, c : @JsRuntime.Any, d : @JsRuntime.Any, e : @JsRuntime.Any, f : @JsRuntime.Any, m11 : @JsRuntime.Any, m12 : @JsRuntime.Any, m21 : @JsRuntime.Any, m22 : @JsRuntime.Any, m41 : @JsRuntime.Any, m42 : @JsRuntime.Any, m13 : @JsRuntime.Any, m14 : @JsRuntime.Any, m23 : @JsRuntime.Any, m24 : @JsRuntime.Any, m31 : @JsRuntime.Any, m32 : @JsRuntime.Any, m33 : @JsRuntime.Any, m34 : @JsRuntime.Any, m43 : @JsRuntime.Any, m44 : @JsRuntime.Any, is2d : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_multiply_self(
+  dommatrix_self : DOMMatrix,
+  a : @JsRuntime.Any,
+  b : @JsRuntime.Any,
+  c : @JsRuntime.Any,
+  d : @JsRuntime.Any,
+  e : @JsRuntime.Any,
+  f : @JsRuntime.Any,
+  m11 : @JsRuntime.Any,
+  m12 : @JsRuntime.Any,
+  m21 : @JsRuntime.Any,
+  m22 : @JsRuntime.Any,
+  m41 : @JsRuntime.Any,
+  m42 : @JsRuntime.Any,
+  m13 : @JsRuntime.Any,
+  m14 : @JsRuntime.Any,
+  m23 : @JsRuntime.Any,
+  m24 : @JsRuntime.Any,
+  m31 : @JsRuntime.Any,
+  m32 : @JsRuntime.Any,
+  m33 : @JsRuntime.Any,
+  m34 : @JsRuntime.Any,
+  m43 : @JsRuntime.Any,
+  m44 : @JsRuntime.Any,
+  is2d : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrix_self, a, b, c, d, e, f, m11, m12, m21, m22, m41, m42, m13, m14, m23, m24, m31, m32, m33, m34, m43, m44, is2d) => {
   #|   let _i;
   #|   if (a !== undefined) (_i || (_i = {})).a = a;
@@ -1316,12 +1845,93 @@ extern "js" fn geometry_dommatrix_multiply_self(dommatrix_self : DOMMatrix, a : 
 ///|
 /// Calls `DOMMatrix.prototype.multiplySelf()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/multiplySelf
-pub fn DOMMatrix::multiply_self(self : DOMMatrix, a? : Double, b? : Double, c? : Double, d? : Double, e? : Double, f? : Double, m11? : Double, m12? : Double, m21? : Double, m22? : Double, m41? : Double, m42? : Double, m13? : Double, m14? : Double, m23? : Double, m24? : Double, m31? : Double, m32? : Double, m33? : Double, m34? : Double, m43? : Double, m44? : Double, is2d? : Bool) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_multiply_self(self, @JsRuntime.from_option_undef(a), @JsRuntime.from_option_undef(b), @JsRuntime.from_option_undef(c), @JsRuntime.from_option_undef(d), @JsRuntime.from_option_undef(e), @JsRuntime.from_option_undef(f), @JsRuntime.from_option_undef(m11), @JsRuntime.from_option_undef(m12), @JsRuntime.from_option_undef(m21), @JsRuntime.from_option_undef(m22), @JsRuntime.from_option_undef(m41), @JsRuntime.from_option_undef(m42), @JsRuntime.from_option_undef(m13), @JsRuntime.from_option_undef(m14), @JsRuntime.from_option_undef(m23), @JsRuntime.from_option_undef(m24), @JsRuntime.from_option_undef(m31), @JsRuntime.from_option_undef(m32), @JsRuntime.from_option_undef(m33), @JsRuntime.from_option_undef(m34), @JsRuntime.from_option_undef(m43), @JsRuntime.from_option_undef(m44), @JsRuntime.from_option_undef(is2d))) }))
+pub fn DOMMatrix::multiply_self(
+  self : DOMMatrix,
+  a? : Double,
+  b? : Double,
+  c? : Double,
+  d? : Double,
+  e? : Double,
+  f? : Double,
+  m11? : Double,
+  m12? : Double,
+  m21? : Double,
+  m22? : Double,
+  m41? : Double,
+  m42? : Double,
+  m13? : Double,
+  m14? : Double,
+  m23? : Double,
+  m24? : Double,
+  m31? : Double,
+  m32? : Double,
+  m33? : Double,
+  m34? : Double,
+  m43? : Double,
+  m44? : Double,
+  is2d? : Bool,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrix_multiply_self(
+          self,
+          @JsRuntime.from_option_undef(a),
+          @JsRuntime.from_option_undef(b),
+          @JsRuntime.from_option_undef(c),
+          @JsRuntime.from_option_undef(d),
+          @JsRuntime.from_option_undef(e),
+          @JsRuntime.from_option_undef(f),
+          @JsRuntime.from_option_undef(m11),
+          @JsRuntime.from_option_undef(m12),
+          @JsRuntime.from_option_undef(m21),
+          @JsRuntime.from_option_undef(m22),
+          @JsRuntime.from_option_undef(m41),
+          @JsRuntime.from_option_undef(m42),
+          @JsRuntime.from_option_undef(m13),
+          @JsRuntime.from_option_undef(m14),
+          @JsRuntime.from_option_undef(m23),
+          @JsRuntime.from_option_undef(m24),
+          @JsRuntime.from_option_undef(m31),
+          @JsRuntime.from_option_undef(m32),
+          @JsRuntime.from_option_undef(m33),
+          @JsRuntime.from_option_undef(m34),
+          @JsRuntime.from_option_undef(m43),
+          @JsRuntime.from_option_undef(m44),
+          @JsRuntime.from_option_undef(is2d),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_pre_multiply_self(dommatrix_self : DOMMatrix, a : @JsRuntime.Any, b : @JsRuntime.Any, c : @JsRuntime.Any, d : @JsRuntime.Any, e : @JsRuntime.Any, f : @JsRuntime.Any, m11 : @JsRuntime.Any, m12 : @JsRuntime.Any, m21 : @JsRuntime.Any, m22 : @JsRuntime.Any, m41 : @JsRuntime.Any, m42 : @JsRuntime.Any, m13 : @JsRuntime.Any, m14 : @JsRuntime.Any, m23 : @JsRuntime.Any, m24 : @JsRuntime.Any, m31 : @JsRuntime.Any, m32 : @JsRuntime.Any, m33 : @JsRuntime.Any, m34 : @JsRuntime.Any, m43 : @JsRuntime.Any, m44 : @JsRuntime.Any, is2d : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_pre_multiply_self(
+  dommatrix_self : DOMMatrix,
+  a : @JsRuntime.Any,
+  b : @JsRuntime.Any,
+  c : @JsRuntime.Any,
+  d : @JsRuntime.Any,
+  e : @JsRuntime.Any,
+  f : @JsRuntime.Any,
+  m11 : @JsRuntime.Any,
+  m12 : @JsRuntime.Any,
+  m21 : @JsRuntime.Any,
+  m22 : @JsRuntime.Any,
+  m41 : @JsRuntime.Any,
+  m42 : @JsRuntime.Any,
+  m13 : @JsRuntime.Any,
+  m14 : @JsRuntime.Any,
+  m23 : @JsRuntime.Any,
+  m24 : @JsRuntime.Any,
+  m31 : @JsRuntime.Any,
+  m32 : @JsRuntime.Any,
+  m33 : @JsRuntime.Any,
+  m34 : @JsRuntime.Any,
+  m43 : @JsRuntime.Any,
+  m44 : @JsRuntime.Any,
+  is2d : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrix_self, a, b, c, d, e, f, m11, m12, m21, m22, m41, m42, m13, m14, m23, m24, m31, m32, m33, m34, m43, m44, is2d) => {
   #|   let _i;
   #|   if (a !== undefined) (_i || (_i = {})).a = a;
@@ -1353,118 +1963,356 @@ extern "js" fn geometry_dommatrix_pre_multiply_self(dommatrix_self : DOMMatrix, 
 ///|
 /// Calls `DOMMatrix.prototype.preMultiplySelf()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/preMultiplySelf
-pub fn DOMMatrix::pre_multiply_self(self : DOMMatrix, a? : Double, b? : Double, c? : Double, d? : Double, e? : Double, f? : Double, m11? : Double, m12? : Double, m21? : Double, m22? : Double, m41? : Double, m42? : Double, m13? : Double, m14? : Double, m23? : Double, m24? : Double, m31? : Double, m32? : Double, m33? : Double, m34? : Double, m43? : Double, m44? : Double, is2d? : Bool) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_pre_multiply_self(self, @JsRuntime.from_option_undef(a), @JsRuntime.from_option_undef(b), @JsRuntime.from_option_undef(c), @JsRuntime.from_option_undef(d), @JsRuntime.from_option_undef(e), @JsRuntime.from_option_undef(f), @JsRuntime.from_option_undef(m11), @JsRuntime.from_option_undef(m12), @JsRuntime.from_option_undef(m21), @JsRuntime.from_option_undef(m22), @JsRuntime.from_option_undef(m41), @JsRuntime.from_option_undef(m42), @JsRuntime.from_option_undef(m13), @JsRuntime.from_option_undef(m14), @JsRuntime.from_option_undef(m23), @JsRuntime.from_option_undef(m24), @JsRuntime.from_option_undef(m31), @JsRuntime.from_option_undef(m32), @JsRuntime.from_option_undef(m33), @JsRuntime.from_option_undef(m34), @JsRuntime.from_option_undef(m43), @JsRuntime.from_option_undef(m44), @JsRuntime.from_option_undef(is2d))) }))
+pub fn DOMMatrix::pre_multiply_self(
+  self : DOMMatrix,
+  a? : Double,
+  b? : Double,
+  c? : Double,
+  d? : Double,
+  e? : Double,
+  f? : Double,
+  m11? : Double,
+  m12? : Double,
+  m21? : Double,
+  m22? : Double,
+  m41? : Double,
+  m42? : Double,
+  m13? : Double,
+  m14? : Double,
+  m23? : Double,
+  m24? : Double,
+  m31? : Double,
+  m32? : Double,
+  m33? : Double,
+  m34? : Double,
+  m43? : Double,
+  m44? : Double,
+  is2d? : Bool,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrix_pre_multiply_self(
+          self,
+          @JsRuntime.from_option_undef(a),
+          @JsRuntime.from_option_undef(b),
+          @JsRuntime.from_option_undef(c),
+          @JsRuntime.from_option_undef(d),
+          @JsRuntime.from_option_undef(e),
+          @JsRuntime.from_option_undef(f),
+          @JsRuntime.from_option_undef(m11),
+          @JsRuntime.from_option_undef(m12),
+          @JsRuntime.from_option_undef(m21),
+          @JsRuntime.from_option_undef(m22),
+          @JsRuntime.from_option_undef(m41),
+          @JsRuntime.from_option_undef(m42),
+          @JsRuntime.from_option_undef(m13),
+          @JsRuntime.from_option_undef(m14),
+          @JsRuntime.from_option_undef(m23),
+          @JsRuntime.from_option_undef(m24),
+          @JsRuntime.from_option_undef(m31),
+          @JsRuntime.from_option_undef(m32),
+          @JsRuntime.from_option_undef(m33),
+          @JsRuntime.from_option_undef(m34),
+          @JsRuntime.from_option_undef(m43),
+          @JsRuntime.from_option_undef(m44),
+          @JsRuntime.from_option_undef(is2d),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_translate_self(dommatrix_self : DOMMatrix, tx : @JsRuntime.Any, ty : @JsRuntime.Any, tz : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_translate_self(
+  dommatrix_self : DOMMatrix,
+  tx : @JsRuntime.Any,
+  ty : @JsRuntime.Any,
+  tz : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrix_self, tx, ty, tz) => dommatrix_self.translateSelf(tx, ty, tz)
 
 ///|
 /// Calls `DOMMatrix.prototype.translateSelf()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/translateSelf
-pub fn DOMMatrix::translate_self(self : DOMMatrix, tx? : Double, ty? : Double, tz? : Double) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_translate_self(self, @JsRuntime.from_option_undef(tx), @JsRuntime.from_option_undef(ty), @JsRuntime.from_option_undef(tz))) }))
+pub fn DOMMatrix::translate_self(
+  self : DOMMatrix,
+  tx? : Double,
+  ty? : Double,
+  tz? : Double,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrix_translate_self(
+          self,
+          @JsRuntime.from_option_undef(tx),
+          @JsRuntime.from_option_undef(ty),
+          @JsRuntime.from_option_undef(tz),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_scale_self(dommatrix_self : DOMMatrix, scale_x : @JsRuntime.Any, scale_y : @JsRuntime.Any, scale_z : @JsRuntime.Any, origin_x : @JsRuntime.Any, origin_y : @JsRuntime.Any, origin_z : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_scale_self(
+  dommatrix_self : DOMMatrix,
+  scale_x : @JsRuntime.Any,
+  scale_y : @JsRuntime.Any,
+  scale_z : @JsRuntime.Any,
+  origin_x : @JsRuntime.Any,
+  origin_y : @JsRuntime.Any,
+  origin_z : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrix_self, scale_x, scale_y, scale_z, origin_x, origin_y, origin_z) => dommatrix_self.scaleSelf(scale_x, scale_y, scale_z, origin_x, origin_y, origin_z)
 
 ///|
 /// Calls `DOMMatrix.prototype.scaleSelf()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/scaleSelf
-pub fn DOMMatrix::scale_self(self : DOMMatrix, scale_x? : Double, scale_y? : Double, scale_z? : Double, origin_x? : Double, origin_y? : Double, origin_z? : Double) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_scale_self(self, @JsRuntime.from_option_undef(scale_x), @JsRuntime.from_option_undef(scale_y), @JsRuntime.from_option_undef(scale_z), @JsRuntime.from_option_undef(origin_x), @JsRuntime.from_option_undef(origin_y), @JsRuntime.from_option_undef(origin_z))) }))
+pub fn DOMMatrix::scale_self(
+  self : DOMMatrix,
+  scale_x? : Double,
+  scale_y? : Double,
+  scale_z? : Double,
+  origin_x? : Double,
+  origin_y? : Double,
+  origin_z? : Double,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrix_scale_self(
+          self,
+          @JsRuntime.from_option_undef(scale_x),
+          @JsRuntime.from_option_undef(scale_y),
+          @JsRuntime.from_option_undef(scale_z),
+          @JsRuntime.from_option_undef(origin_x),
+          @JsRuntime.from_option_undef(origin_y),
+          @JsRuntime.from_option_undef(origin_z),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_scale3d_self(dommatrix_self : DOMMatrix, scale : @JsRuntime.Any, origin_x : @JsRuntime.Any, origin_y : @JsRuntime.Any, origin_z : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_scale3d_self(
+  dommatrix_self : DOMMatrix,
+  scale : @JsRuntime.Any,
+  origin_x : @JsRuntime.Any,
+  origin_y : @JsRuntime.Any,
+  origin_z : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrix_self, scale, origin_x, origin_y, origin_z) => dommatrix_self.scale3dSelf(scale, origin_x, origin_y, origin_z)
 
 ///|
 /// Calls `DOMMatrix.prototype.scale3dSelf()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/scale3dSelf
-pub fn DOMMatrix::scale3d_self(self : DOMMatrix, scale? : Double, origin_x? : Double, origin_y? : Double, origin_z? : Double) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_scale3d_self(self, @JsRuntime.from_option_undef(scale), @JsRuntime.from_option_undef(origin_x), @JsRuntime.from_option_undef(origin_y), @JsRuntime.from_option_undef(origin_z))) }))
+pub fn DOMMatrix::scale3d_self(
+  self : DOMMatrix,
+  scale? : Double,
+  origin_x? : Double,
+  origin_y? : Double,
+  origin_z? : Double,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrix_scale3d_self(
+          self,
+          @JsRuntime.from_option_undef(scale),
+          @JsRuntime.from_option_undef(origin_x),
+          @JsRuntime.from_option_undef(origin_y),
+          @JsRuntime.from_option_undef(origin_z),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_rotate_self(dommatrix_self : DOMMatrix, rot_x : @JsRuntime.Any, rot_y : @JsRuntime.Any, rot_z : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_rotate_self(
+  dommatrix_self : DOMMatrix,
+  rot_x : @JsRuntime.Any,
+  rot_y : @JsRuntime.Any,
+  rot_z : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrix_self, rot_x, rot_y, rot_z) => dommatrix_self.rotateSelf(rot_x, rot_y, rot_z)
 
 ///|
 /// Calls `DOMMatrix.prototype.rotateSelf()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/rotateSelf
-pub fn DOMMatrix::rotate_self(self : DOMMatrix, rot_x? : Double, rot_y? : Double, rot_z? : Double) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_rotate_self(self, @JsRuntime.from_option_undef(rot_x), @JsRuntime.from_option_undef(rot_y), @JsRuntime.from_option_undef(rot_z))) }))
+pub fn DOMMatrix::rotate_self(
+  self : DOMMatrix,
+  rot_x? : Double,
+  rot_y? : Double,
+  rot_z? : Double,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrix_rotate_self(
+          self,
+          @JsRuntime.from_option_undef(rot_x),
+          @JsRuntime.from_option_undef(rot_y),
+          @JsRuntime.from_option_undef(rot_z),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_rotate_from_vector_self(dommatrix_self : DOMMatrix, x : @JsRuntime.Any, y : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_rotate_from_vector_self(
+  dommatrix_self : DOMMatrix,
+  x : @JsRuntime.Any,
+  y : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrix_self, x, y) => dommatrix_self.rotateFromVectorSelf(x, y)
 
 ///|
 /// Calls `DOMMatrix.prototype.rotateFromVectorSelf()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/rotateFromVectorSelf
-pub fn DOMMatrix::rotate_from_vector_self(self : DOMMatrix, x? : Double, y? : Double) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_rotate_from_vector_self(self, @JsRuntime.from_option_undef(x), @JsRuntime.from_option_undef(y))) }))
+pub fn DOMMatrix::rotate_from_vector_self(
+  self : DOMMatrix,
+  x? : Double,
+  y? : Double,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrix_rotate_from_vector_self(
+          self,
+          @JsRuntime.from_option_undef(x),
+          @JsRuntime.from_option_undef(y),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_rotate_axis_angle_self(dommatrix_self : DOMMatrix, x : @JsRuntime.Any, y : @JsRuntime.Any, z : @JsRuntime.Any, angle : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_rotate_axis_angle_self(
+  dommatrix_self : DOMMatrix,
+  x : @JsRuntime.Any,
+  y : @JsRuntime.Any,
+  z : @JsRuntime.Any,
+  angle : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrix_self, x, y, z, angle) => dommatrix_self.rotateAxisAngleSelf(x, y, z, angle)
 
 ///|
 /// Calls `DOMMatrix.prototype.rotateAxisAngleSelf()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/rotateAxisAngleSelf
-pub fn DOMMatrix::rotate_axis_angle_self(self : DOMMatrix, x? : Double, y? : Double, z? : Double, angle? : Double) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_rotate_axis_angle_self(self, @JsRuntime.from_option_undef(x), @JsRuntime.from_option_undef(y), @JsRuntime.from_option_undef(z), @JsRuntime.from_option_undef(angle))) }))
+pub fn DOMMatrix::rotate_axis_angle_self(
+  self : DOMMatrix,
+  x? : Double,
+  y? : Double,
+  z? : Double,
+  angle? : Double,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrix_rotate_axis_angle_self(
+          self,
+          @JsRuntime.from_option_undef(x),
+          @JsRuntime.from_option_undef(y),
+          @JsRuntime.from_option_undef(z),
+          @JsRuntime.from_option_undef(angle),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_skew_x_self(dommatrix_self : DOMMatrix, sx : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_skew_x_self(
+  dommatrix_self : DOMMatrix,
+  sx : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrix_self, sx) => dommatrix_self.skewXSelf(sx)
 
 ///|
 /// Calls `DOMMatrix.prototype.skewXSelf()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/skewXSelf
-pub fn DOMMatrix::skew_x_self(self : DOMMatrix, sx? : Double) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_skew_x_self(self, @JsRuntime.from_option_undef(sx))) }))
+pub fn DOMMatrix::skew_x_self(
+  self : DOMMatrix,
+  sx? : Double,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrix_skew_x_self(self, @JsRuntime.from_option_undef(sx)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_skew_y_self(dommatrix_self : DOMMatrix, sy : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_skew_y_self(
+  dommatrix_self : DOMMatrix,
+  sy : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrix_self, sy) => dommatrix_self.skewYSelf(sy)
 
 ///|
 /// Calls `DOMMatrix.prototype.skewYSelf()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/skewYSelf
-pub fn DOMMatrix::skew_y_self(self : DOMMatrix, sy? : Double) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_skew_y_self(self, @JsRuntime.from_option_undef(sy))) }))
+pub fn DOMMatrix::skew_y_self(
+  self : DOMMatrix,
+  sy? : Double,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrix_skew_y_self(self, @JsRuntime.from_option_undef(sy)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_invert_self(dommatrix_self : DOMMatrix) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_invert_self(
+  dommatrix_self : DOMMatrix,
+) -> DOMMatrix =
   #| (dommatrix_self) => dommatrix_self.invertSelf()
 
 ///|
 /// Calls `DOMMatrix.prototype.invertSelf()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/invertSelf
-pub fn DOMMatrix::invert_self(self : DOMMatrix) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_invert_self(self)) }))
+pub fn DOMMatrix::invert_self(
+  self : DOMMatrix,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(geometry_dommatrix_invert_self(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_set_matrix_value(dommatrix_self : DOMMatrix, transform_list : String) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_set_matrix_value(
+  dommatrix_self : DOMMatrix,
+  transform_list : String,
+) -> DOMMatrix =
   #| (dommatrix_self, transform_list) => dommatrix_self.setMatrixValue(transform_list)
 
 ///|
 /// Calls `DOMMatrix.prototype.setMatrixValue()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/setMatrixValue
-pub fn DOMMatrix::set_matrix_value(self : DOMMatrix, transform_list : String) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_set_matrix_value(self, transform_list)) }))
+pub fn DOMMatrix::set_matrix_value(
+  self : DOMMatrix,
+  transform_list : String,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrix_set_matrix_value(self, transform_list),
+      )
+    }),
+  )
 }
 
 ///|
@@ -1479,7 +2327,9 @@ pub fn DOMMatrix::is2d(self : DOMMatrix) -> Bool {
 }
 
 ///|
-extern "js" fn geometry_dommatrix_get_is_identity(dommatrix_self : DOMMatrix) -> Bool =
+extern "js" fn geometry_dommatrix_get_is_identity(
+  dommatrix_self : DOMMatrix,
+) -> Bool =
   #| (dommatrix_self) => dommatrix_self.isIdentity
 
 ///|
@@ -1490,106 +2340,311 @@ pub fn DOMMatrix::is_identity(self : DOMMatrix) -> Bool {
 }
 
 ///|
-extern "js" fn geometry_dommatrix_translate(dommatrix_self : DOMMatrix, tx : @JsRuntime.Any, ty : @JsRuntime.Any, tz : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_translate(
+  dommatrix_self : DOMMatrix,
+  tx : @JsRuntime.Any,
+  ty : @JsRuntime.Any,
+  tz : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrix_self, tx, ty, tz) => dommatrix_self.translate(tx, ty, tz)
 
 ///|
 /// Calls `DOMMatrix.prototype.translate()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/translate
-pub fn DOMMatrix::translate(self : DOMMatrix, tx? : Double, ty? : Double, tz? : Double) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_translate(self, @JsRuntime.from_option_undef(tx), @JsRuntime.from_option_undef(ty), @JsRuntime.from_option_undef(tz))) }))
+pub fn DOMMatrix::translate(
+  self : DOMMatrix,
+  tx? : Double,
+  ty? : Double,
+  tz? : Double,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrix_translate(
+          self,
+          @JsRuntime.from_option_undef(tx),
+          @JsRuntime.from_option_undef(ty),
+          @JsRuntime.from_option_undef(tz),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_scale(dommatrix_self : DOMMatrix, scale_x : @JsRuntime.Any, scale_y : @JsRuntime.Any, scale_z : @JsRuntime.Any, origin_x : @JsRuntime.Any, origin_y : @JsRuntime.Any, origin_z : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_scale(
+  dommatrix_self : DOMMatrix,
+  scale_x : @JsRuntime.Any,
+  scale_y : @JsRuntime.Any,
+  scale_z : @JsRuntime.Any,
+  origin_x : @JsRuntime.Any,
+  origin_y : @JsRuntime.Any,
+  origin_z : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrix_self, scale_x, scale_y, scale_z, origin_x, origin_y, origin_z) => dommatrix_self.scale(scale_x, scale_y, scale_z, origin_x, origin_y, origin_z)
 
 ///|
 /// Calls `DOMMatrix.prototype.scale()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/scale
-pub fn DOMMatrix::scale(self : DOMMatrix, scale_x? : Double, scale_y? : Double, scale_z? : Double, origin_x? : Double, origin_y? : Double, origin_z? : Double) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_scale(self, @JsRuntime.from_option_undef(scale_x), @JsRuntime.from_option_undef(scale_y), @JsRuntime.from_option_undef(scale_z), @JsRuntime.from_option_undef(origin_x), @JsRuntime.from_option_undef(origin_y), @JsRuntime.from_option_undef(origin_z))) }))
+pub fn DOMMatrix::scale(
+  self : DOMMatrix,
+  scale_x? : Double,
+  scale_y? : Double,
+  scale_z? : Double,
+  origin_x? : Double,
+  origin_y? : Double,
+  origin_z? : Double,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrix_scale(
+          self,
+          @JsRuntime.from_option_undef(scale_x),
+          @JsRuntime.from_option_undef(scale_y),
+          @JsRuntime.from_option_undef(scale_z),
+          @JsRuntime.from_option_undef(origin_x),
+          @JsRuntime.from_option_undef(origin_y),
+          @JsRuntime.from_option_undef(origin_z),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_scale_non_uniform(dommatrix_self : DOMMatrix, scale_x : @JsRuntime.Any, scale_y : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_scale_non_uniform(
+  dommatrix_self : DOMMatrix,
+  scale_x : @JsRuntime.Any,
+  scale_y : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrix_self, scale_x, scale_y) => dommatrix_self.scaleNonUniform(scale_x, scale_y)
 
 ///|
 /// Calls `DOMMatrix.prototype.scaleNonUniform()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/scaleNonUniform
-pub fn DOMMatrix::scale_non_uniform(self : DOMMatrix, scale_x? : Double, scale_y? : Double) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_scale_non_uniform(self, @JsRuntime.from_option_undef(scale_x), @JsRuntime.from_option_undef(scale_y))) }))
+pub fn DOMMatrix::scale_non_uniform(
+  self : DOMMatrix,
+  scale_x? : Double,
+  scale_y? : Double,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrix_scale_non_uniform(
+          self,
+          @JsRuntime.from_option_undef(scale_x),
+          @JsRuntime.from_option_undef(scale_y),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_scale3d(dommatrix_self : DOMMatrix, scale : @JsRuntime.Any, origin_x : @JsRuntime.Any, origin_y : @JsRuntime.Any, origin_z : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_scale3d(
+  dommatrix_self : DOMMatrix,
+  scale : @JsRuntime.Any,
+  origin_x : @JsRuntime.Any,
+  origin_y : @JsRuntime.Any,
+  origin_z : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrix_self, scale, origin_x, origin_y, origin_z) => dommatrix_self.scale3d(scale, origin_x, origin_y, origin_z)
 
 ///|
 /// Calls `DOMMatrix.prototype.scale3d()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/scale3d
-pub fn DOMMatrix::scale3d(self : DOMMatrix, scale? : Double, origin_x? : Double, origin_y? : Double, origin_z? : Double) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_scale3d(self, @JsRuntime.from_option_undef(scale), @JsRuntime.from_option_undef(origin_x), @JsRuntime.from_option_undef(origin_y), @JsRuntime.from_option_undef(origin_z))) }))
+pub fn DOMMatrix::scale3d(
+  self : DOMMatrix,
+  scale? : Double,
+  origin_x? : Double,
+  origin_y? : Double,
+  origin_z? : Double,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrix_scale3d(
+          self,
+          @JsRuntime.from_option_undef(scale),
+          @JsRuntime.from_option_undef(origin_x),
+          @JsRuntime.from_option_undef(origin_y),
+          @JsRuntime.from_option_undef(origin_z),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_rotate(dommatrix_self : DOMMatrix, rot_x : @JsRuntime.Any, rot_y : @JsRuntime.Any, rot_z : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_rotate(
+  dommatrix_self : DOMMatrix,
+  rot_x : @JsRuntime.Any,
+  rot_y : @JsRuntime.Any,
+  rot_z : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrix_self, rot_x, rot_y, rot_z) => dommatrix_self.rotate(rot_x, rot_y, rot_z)
 
 ///|
 /// Calls `DOMMatrix.prototype.rotate()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/rotate
-pub fn DOMMatrix::rotate(self : DOMMatrix, rot_x? : Double, rot_y? : Double, rot_z? : Double) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_rotate(self, @JsRuntime.from_option_undef(rot_x), @JsRuntime.from_option_undef(rot_y), @JsRuntime.from_option_undef(rot_z))) }))
+pub fn DOMMatrix::rotate(
+  self : DOMMatrix,
+  rot_x? : Double,
+  rot_y? : Double,
+  rot_z? : Double,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrix_rotate(
+          self,
+          @JsRuntime.from_option_undef(rot_x),
+          @JsRuntime.from_option_undef(rot_y),
+          @JsRuntime.from_option_undef(rot_z),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_rotate_from_vector(dommatrix_self : DOMMatrix, x : @JsRuntime.Any, y : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_rotate_from_vector(
+  dommatrix_self : DOMMatrix,
+  x : @JsRuntime.Any,
+  y : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrix_self, x, y) => dommatrix_self.rotateFromVector(x, y)
 
 ///|
 /// Calls `DOMMatrix.prototype.rotateFromVector()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/rotateFromVector
-pub fn DOMMatrix::rotate_from_vector(self : DOMMatrix, x? : Double, y? : Double) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_rotate_from_vector(self, @JsRuntime.from_option_undef(x), @JsRuntime.from_option_undef(y))) }))
+pub fn DOMMatrix::rotate_from_vector(
+  self : DOMMatrix,
+  x? : Double,
+  y? : Double,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrix_rotate_from_vector(
+          self,
+          @JsRuntime.from_option_undef(x),
+          @JsRuntime.from_option_undef(y),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_rotate_axis_angle(dommatrix_self : DOMMatrix, x : @JsRuntime.Any, y : @JsRuntime.Any, z : @JsRuntime.Any, angle : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_rotate_axis_angle(
+  dommatrix_self : DOMMatrix,
+  x : @JsRuntime.Any,
+  y : @JsRuntime.Any,
+  z : @JsRuntime.Any,
+  angle : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrix_self, x, y, z, angle) => dommatrix_self.rotateAxisAngle(x, y, z, angle)
 
 ///|
 /// Calls `DOMMatrix.prototype.rotateAxisAngle()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/rotateAxisAngle
-pub fn DOMMatrix::rotate_axis_angle(self : DOMMatrix, x? : Double, y? : Double, z? : Double, angle? : Double) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_rotate_axis_angle(self, @JsRuntime.from_option_undef(x), @JsRuntime.from_option_undef(y), @JsRuntime.from_option_undef(z), @JsRuntime.from_option_undef(angle))) }))
+pub fn DOMMatrix::rotate_axis_angle(
+  self : DOMMatrix,
+  x? : Double,
+  y? : Double,
+  z? : Double,
+  angle? : Double,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrix_rotate_axis_angle(
+          self,
+          @JsRuntime.from_option_undef(x),
+          @JsRuntime.from_option_undef(y),
+          @JsRuntime.from_option_undef(z),
+          @JsRuntime.from_option_undef(angle),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_skew_x(dommatrix_self : DOMMatrix, sx : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_skew_x(
+  dommatrix_self : DOMMatrix,
+  sx : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrix_self, sx) => dommatrix_self.skewX(sx)
 
 ///|
 /// Calls `DOMMatrix.prototype.skewX()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/skewX
-pub fn DOMMatrix::skew_x(self : DOMMatrix, sx? : Double) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_skew_x(self, @JsRuntime.from_option_undef(sx))) }))
+pub fn DOMMatrix::skew_x(
+  self : DOMMatrix,
+  sx? : Double,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrix_skew_x(self, @JsRuntime.from_option_undef(sx)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_skew_y(dommatrix_self : DOMMatrix, sy : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_skew_y(
+  dommatrix_self : DOMMatrix,
+  sy : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrix_self, sy) => dommatrix_self.skewY(sy)
 
 ///|
 /// Calls `DOMMatrix.prototype.skewY()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/skewY
-pub fn DOMMatrix::skew_y(self : DOMMatrix, sy? : Double) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_skew_y(self, @JsRuntime.from_option_undef(sy))) }))
+pub fn DOMMatrix::skew_y(
+  self : DOMMatrix,
+  sy? : Double,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrix_skew_y(self, @JsRuntime.from_option_undef(sy)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_multiply(dommatrix_self : DOMMatrix, a : @JsRuntime.Any, b : @JsRuntime.Any, c : @JsRuntime.Any, d : @JsRuntime.Any, e : @JsRuntime.Any, f : @JsRuntime.Any, m11 : @JsRuntime.Any, m12 : @JsRuntime.Any, m21 : @JsRuntime.Any, m22 : @JsRuntime.Any, m41 : @JsRuntime.Any, m42 : @JsRuntime.Any, m13 : @JsRuntime.Any, m14 : @JsRuntime.Any, m23 : @JsRuntime.Any, m24 : @JsRuntime.Any, m31 : @JsRuntime.Any, m32 : @JsRuntime.Any, m33 : @JsRuntime.Any, m34 : @JsRuntime.Any, m43 : @JsRuntime.Any, m44 : @JsRuntime.Any, is2d : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_multiply(
+  dommatrix_self : DOMMatrix,
+  a : @JsRuntime.Any,
+  b : @JsRuntime.Any,
+  c : @JsRuntime.Any,
+  d : @JsRuntime.Any,
+  e : @JsRuntime.Any,
+  f : @JsRuntime.Any,
+  m11 : @JsRuntime.Any,
+  m12 : @JsRuntime.Any,
+  m21 : @JsRuntime.Any,
+  m22 : @JsRuntime.Any,
+  m41 : @JsRuntime.Any,
+  m42 : @JsRuntime.Any,
+  m13 : @JsRuntime.Any,
+  m14 : @JsRuntime.Any,
+  m23 : @JsRuntime.Any,
+  m24 : @JsRuntime.Any,
+  m31 : @JsRuntime.Any,
+  m32 : @JsRuntime.Any,
+  m33 : @JsRuntime.Any,
+  m34 : @JsRuntime.Any,
+  m43 : @JsRuntime.Any,
+  m44 : @JsRuntime.Any,
+  is2d : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrix_self, a, b, c, d, e, f, m11, m12, m21, m22, m41, m42, m13, m14, m23, m24, m31, m32, m33, m34, m43, m44, is2d) => {
   #|   let _i;
   #|   if (a !== undefined) (_i || (_i = {})).a = a;
@@ -1621,45 +2676,131 @@ extern "js" fn geometry_dommatrix_multiply(dommatrix_self : DOMMatrix, a : @JsRu
 ///|
 /// Calls `DOMMatrix.prototype.multiply()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/multiply
-pub fn DOMMatrix::multiply(self : DOMMatrix, a? : Double, b? : Double, c? : Double, d? : Double, e? : Double, f? : Double, m11? : Double, m12? : Double, m21? : Double, m22? : Double, m41? : Double, m42? : Double, m13? : Double, m14? : Double, m23? : Double, m24? : Double, m31? : Double, m32? : Double, m33? : Double, m34? : Double, m43? : Double, m44? : Double, is2d? : Bool) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_multiply(self, @JsRuntime.from_option_undef(a), @JsRuntime.from_option_undef(b), @JsRuntime.from_option_undef(c), @JsRuntime.from_option_undef(d), @JsRuntime.from_option_undef(e), @JsRuntime.from_option_undef(f), @JsRuntime.from_option_undef(m11), @JsRuntime.from_option_undef(m12), @JsRuntime.from_option_undef(m21), @JsRuntime.from_option_undef(m22), @JsRuntime.from_option_undef(m41), @JsRuntime.from_option_undef(m42), @JsRuntime.from_option_undef(m13), @JsRuntime.from_option_undef(m14), @JsRuntime.from_option_undef(m23), @JsRuntime.from_option_undef(m24), @JsRuntime.from_option_undef(m31), @JsRuntime.from_option_undef(m32), @JsRuntime.from_option_undef(m33), @JsRuntime.from_option_undef(m34), @JsRuntime.from_option_undef(m43), @JsRuntime.from_option_undef(m44), @JsRuntime.from_option_undef(is2d))) }))
+pub fn DOMMatrix::multiply(
+  self : DOMMatrix,
+  a? : Double,
+  b? : Double,
+  c? : Double,
+  d? : Double,
+  e? : Double,
+  f? : Double,
+  m11? : Double,
+  m12? : Double,
+  m21? : Double,
+  m22? : Double,
+  m41? : Double,
+  m42? : Double,
+  m13? : Double,
+  m14? : Double,
+  m23? : Double,
+  m24? : Double,
+  m31? : Double,
+  m32? : Double,
+  m33? : Double,
+  m34? : Double,
+  m43? : Double,
+  m44? : Double,
+  is2d? : Bool,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrix_multiply(
+          self,
+          @JsRuntime.from_option_undef(a),
+          @JsRuntime.from_option_undef(b),
+          @JsRuntime.from_option_undef(c),
+          @JsRuntime.from_option_undef(d),
+          @JsRuntime.from_option_undef(e),
+          @JsRuntime.from_option_undef(f),
+          @JsRuntime.from_option_undef(m11),
+          @JsRuntime.from_option_undef(m12),
+          @JsRuntime.from_option_undef(m21),
+          @JsRuntime.from_option_undef(m22),
+          @JsRuntime.from_option_undef(m41),
+          @JsRuntime.from_option_undef(m42),
+          @JsRuntime.from_option_undef(m13),
+          @JsRuntime.from_option_undef(m14),
+          @JsRuntime.from_option_undef(m23),
+          @JsRuntime.from_option_undef(m24),
+          @JsRuntime.from_option_undef(m31),
+          @JsRuntime.from_option_undef(m32),
+          @JsRuntime.from_option_undef(m33),
+          @JsRuntime.from_option_undef(m34),
+          @JsRuntime.from_option_undef(m43),
+          @JsRuntime.from_option_undef(m44),
+          @JsRuntime.from_option_undef(is2d),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_flip_x(dommatrix_self : DOMMatrix) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_flip_x(
+  dommatrix_self : DOMMatrix,
+) -> DOMMatrix =
   #| (dommatrix_self) => dommatrix_self.flipX()
 
 ///|
 /// Calls `DOMMatrix.prototype.flipX()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/flipX
-pub fn DOMMatrix::flip_x(self : DOMMatrix) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_flip_x(self)) }))
+pub fn DOMMatrix::flip_x(
+  self : DOMMatrix,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(geometry_dommatrix_flip_x(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_flip_y(dommatrix_self : DOMMatrix) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_flip_y(
+  dommatrix_self : DOMMatrix,
+) -> DOMMatrix =
   #| (dommatrix_self) => dommatrix_self.flipY()
 
 ///|
 /// Calls `DOMMatrix.prototype.flipY()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/flipY
-pub fn DOMMatrix::flip_y(self : DOMMatrix) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_flip_y(self)) }))
+pub fn DOMMatrix::flip_y(
+  self : DOMMatrix,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(geometry_dommatrix_flip_y(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_inverse(dommatrix_self : DOMMatrix) -> DOMMatrix =
+extern "js" fn geometry_dommatrix_inverse(
+  dommatrix_self : DOMMatrix,
+) -> DOMMatrix =
   #| (dommatrix_self) => dommatrix_self.inverse()
 
 ///|
 /// Calls `DOMMatrix.prototype.inverse()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/inverse
-pub fn DOMMatrix::inverse(self : DOMMatrix) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_inverse(self)) }))
+pub fn DOMMatrix::inverse(
+  self : DOMMatrix,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(geometry_dommatrix_inverse(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_transform_point(dommatrix_self : DOMMatrix, x : @JsRuntime.Any, y : @JsRuntime.Any, z : @JsRuntime.Any, w : @JsRuntime.Any) -> DOMPoint =
+extern "js" fn geometry_dommatrix_transform_point(
+  dommatrix_self : DOMMatrix,
+  x : @JsRuntime.Any,
+  y : @JsRuntime.Any,
+  z : @JsRuntime.Any,
+  w : @JsRuntime.Any,
+) -> DOMPoint =
   #| (dommatrix_self, x, y, z, w) => {
   #|   let _i;
   #|   if (x !== undefined) (_i || (_i = {})).x = x;
@@ -1672,41 +2813,83 @@ extern "js" fn geometry_dommatrix_transform_point(dommatrix_self : DOMMatrix, x 
 ///|
 /// Calls `DOMMatrix.prototype.transformPoint()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/transformPoint
-pub fn DOMMatrix::transform_point(self : DOMMatrix, x? : Double, y? : Double, z? : Double, w? : Double) -> DOMPoint raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_transform_point(self, @JsRuntime.from_option_undef(x), @JsRuntime.from_option_undef(y), @JsRuntime.from_option_undef(z), @JsRuntime.from_option_undef(w))) }))
+pub fn DOMMatrix::transform_point(
+  self : DOMMatrix,
+  x? : Double,
+  y? : Double,
+  z? : Double,
+  w? : Double,
+) -> DOMPoint raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrix_transform_point(
+          self,
+          @JsRuntime.from_option_undef(x),
+          @JsRuntime.from_option_undef(y),
+          @JsRuntime.from_option_undef(z),
+          @JsRuntime.from_option_undef(w),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_to_float32_array(dommatrix_self : DOMMatrix) -> @ArrayBuffer.Float32Array =
+extern "js" fn geometry_dommatrix_to_float32_array(
+  dommatrix_self : DOMMatrix,
+) -> @ArrayBuffer.Float32Array =
   #| (dommatrix_self) => dommatrix_self.toFloat32Array()
 
 ///|
 /// Calls `DOMMatrix.prototype.toFloat32Array()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/toFloat32Array
-pub fn DOMMatrix::to_float32_array(self : DOMMatrix) -> @ArrayBuffer.Float32Array raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_to_float32_array(self)) }))
+pub fn DOMMatrix::to_float32_array(
+  self : DOMMatrix,
+) -> @ArrayBuffer.Float32Array raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(geometry_dommatrix_to_float32_array(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_to_float64_array(dommatrix_self : DOMMatrix) -> @ArrayBuffer.Float64Array =
+extern "js" fn geometry_dommatrix_to_float64_array(
+  dommatrix_self : DOMMatrix,
+) -> @ArrayBuffer.Float64Array =
   #| (dommatrix_self) => dommatrix_self.toFloat64Array()
 
 ///|
 /// Calls `DOMMatrix.prototype.toFloat64Array()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/toFloat64Array
-pub fn DOMMatrix::to_float64_array(self : DOMMatrix) -> @ArrayBuffer.Float64Array raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_to_float64_array(self)) }))
+pub fn DOMMatrix::to_float64_array(
+  self : DOMMatrix,
+) -> @ArrayBuffer.Float64Array raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(geometry_dommatrix_to_float64_array(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrix_to_json(dommatrix_self : DOMMatrix) -> @JsRuntime.Any =
+extern "js" fn geometry_dommatrix_to_json(
+  dommatrix_self : DOMMatrix,
+) -> @JsRuntime.Any =
   #| (dommatrix_self) => dommatrix_self.toJSON()
 
 ///|
 /// Calls `DOMMatrix.prototype.toJSON()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix/toJSON
-pub fn DOMMatrix::to_json(self : DOMMatrix) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrix_to_json(self)) }))
+pub fn DOMMatrix::to_json(
+  self : DOMMatrix,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(geometry_dommatrix_to_json(self))
+    }),
+  )
 }
 
 ///|
@@ -1723,7 +2906,7 @@ pub fn DOMRectList::as_any(self : DOMRectList) -> @JsRuntime.Any = "%identity"
 ///|
 /// `DOMRectList` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMRectList
-pub impl @JsRuntime.JsValue for DOMRectList with as_any(self : DOMRectList) {
+pub impl @JsRuntime.JsValue for DOMRectList with fn as_any(self : DOMRectList) {
   self.as_any()
 }
 
@@ -1744,25 +2927,30 @@ pub fn[S : @JsRuntime.JsValue] DOMRectList::cast(value : S) -> DOMRectList? {
 }
 
 ///|
-extern "js" fn geometry_domrectlist_get_length(domrectlist_self : DOMRectList) -> @JsRuntime.Any =
+extern "js" fn geometry_domrectlist_get_length(
+  domrectlist_self : DOMRectList,
+) -> @JsRuntime.Any =
   #| (domrectlist_self) => ((domrectlist_self.length) | 0)
 
 ///|
 /// Reads `DOMRectList.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMRectList/length
-pub fn DOMRectList::length(self : DOMRectList) -> Int {
+pub fn DOMRectList::length(self : DOMRectList) -> Int32 {
   @JsRuntime.to_int32(geometry_domrectlist_get_length(self))
 }
 
 ///|
-extern "js" fn geometry_domrectlist_idx_item(domrectlist_self : DOMRectList, index : Int) -> @JsRuntime.Any =
+extern "js" fn geometry_domrectlist_idx_item(
+  domrectlist_self : DOMRectList,
+  index : Int32,
+) -> @JsRuntime.Any =
   #| (domrectlist_self, index) => domrectlist_self.item(index)
 
 ///|
 /// Calls `DOMRectList.prototype.item()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMRectList/item
 #alias("_[_]")
-pub fn DOMRectList::item(self : DOMRectList, index : Int) -> DOMRect? {
+pub fn DOMRectList::item(self : DOMRectList, index : Int32) -> DOMRect? {
   @JsRuntime.identity_option(geometry_domrectlist_idx_item(self, index))
 }
 
@@ -1780,7 +2968,9 @@ pub fn DOMRectReadOnly::as_any(self : DOMRectReadOnly) -> @JsRuntime.Any = "%ide
 ///|
 /// `DOMRectReadOnly` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly
-pub impl @JsRuntime.JsValue for DOMRectReadOnly with as_any(self : DOMRectReadOnly) {
+pub impl @JsRuntime.JsValue for DOMRectReadOnly with fn as_any(
+  self : DOMRectReadOnly,
+) {
   self.as_any()
 }
 
@@ -1791,7 +2981,9 @@ extern "js" fn geometry_domrectreadonly_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof DOMRectReadOnly` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly
-pub fn[S : @JsRuntime.JsValue] DOMRectReadOnly::cast(value : S) -> DOMRectReadOnly? {
+pub fn[S : @JsRuntime.JsValue] DOMRectReadOnly::cast(
+  value : S,
+) -> DOMRectReadOnly? {
   let raw = value.as_any()
   if geometry_domrectreadonly_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -1801,20 +2993,46 @@ pub fn[S : @JsRuntime.JsValue] DOMRectReadOnly::cast(value : S) -> DOMRectReadOn
 }
 
 ///|
-extern "js" fn geometry_domrectreadonly_new(x : @JsRuntime.Any, y : @JsRuntime.Any, width : @JsRuntime.Any, height : @JsRuntime.Any) -> DOMRectReadOnly =
+extern "js" fn geometry_domrectreadonly_new(
+  x : @JsRuntime.Any,
+  y : @JsRuntime.Any,
+  width : @JsRuntime.Any,
+  height : @JsRuntime.Any,
+) -> DOMRectReadOnly =
   #| (x, y, width, height) => new DOMRectReadOnly(x, y, width, height)
 
 ///|
 /// Creates a `DOMRectReadOnly` (`new DOMRectReadOnly(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly/DOMRectReadOnly
-pub fn DOMRectReadOnly::new(x? : Double, y? : Double, width? : Double, height? : Double) -> DOMRectReadOnly raise @JsRuntime.JsError {
+pub fn DOMRectReadOnly::new(
+  x? : Double,
+  y? : Double,
+  width? : Double,
+  height? : Double,
+) -> DOMRectReadOnly raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_domrectreadonly_new(@JsRuntime.from_option_undef(x), @JsRuntime.from_option_undef(y), @JsRuntime.from_option_undef(width), @JsRuntime.from_option_undef(height))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_domrectreadonly_new(
+          @JsRuntime.from_option_undef(x),
+          @JsRuntime.from_option_undef(y),
+          @JsRuntime.from_option_undef(width),
+          @JsRuntime.from_option_undef(height),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_domrectreadonly_from_rect(x : @JsRuntime.Any, y : @JsRuntime.Any, width : @JsRuntime.Any, height : @JsRuntime.Any) -> DOMRectReadOnly =
+extern "js" fn geometry_domrectreadonly_from_rect(
+  x : @JsRuntime.Any,
+  y : @JsRuntime.Any,
+  width : @JsRuntime.Any,
+  height : @JsRuntime.Any,
+) -> DOMRectReadOnly =
   #| (x, y, width, height) => {
   #|   let _i;
   #|   if (x !== undefined) (_i || (_i = {})).x = x;
@@ -1828,13 +3046,31 @@ extern "js" fn geometry_domrectreadonly_from_rect(x : @JsRuntime.Any, y : @JsRun
 /// Calls `DOMRectReadOnly.fromRect()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly/fromRect_static
-pub fn DOMRectReadOnly::from_rect(x? : Double, y? : Double, width? : Double, height? : Double) -> DOMRectReadOnly raise @JsRuntime.JsError {
+pub fn DOMRectReadOnly::from_rect(
+  x? : Double,
+  y? : Double,
+  width? : Double,
+  height? : Double,
+) -> DOMRectReadOnly raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_domrectreadonly_from_rect(@JsRuntime.from_option_undef(x), @JsRuntime.from_option_undef(y), @JsRuntime.from_option_undef(width), @JsRuntime.from_option_undef(height))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_domrectreadonly_from_rect(
+          @JsRuntime.from_option_undef(x),
+          @JsRuntime.from_option_undef(y),
+          @JsRuntime.from_option_undef(width),
+          @JsRuntime.from_option_undef(height),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_domrectreadonly_get_x(domrectreadonly_self : DOMRectReadOnly) -> Double =
+extern "js" fn geometry_domrectreadonly_get_x(
+  domrectreadonly_self : DOMRectReadOnly,
+) -> Double =
   #| (domrectreadonly_self) => domrectreadonly_self.x
 
 ///|
@@ -1845,7 +3081,9 @@ pub fn DOMRectReadOnly::x(self : DOMRectReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_domrectreadonly_get_y(domrectreadonly_self : DOMRectReadOnly) -> Double =
+extern "js" fn geometry_domrectreadonly_get_y(
+  domrectreadonly_self : DOMRectReadOnly,
+) -> Double =
   #| (domrectreadonly_self) => domrectreadonly_self.y
 
 ///|
@@ -1856,7 +3094,9 @@ pub fn DOMRectReadOnly::y(self : DOMRectReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_domrectreadonly_get_width(domrectreadonly_self : DOMRectReadOnly) -> Double =
+extern "js" fn geometry_domrectreadonly_get_width(
+  domrectreadonly_self : DOMRectReadOnly,
+) -> Double =
   #| (domrectreadonly_self) => domrectreadonly_self.width
 
 ///|
@@ -1867,7 +3107,9 @@ pub fn DOMRectReadOnly::width(self : DOMRectReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_domrectreadonly_get_height(domrectreadonly_self : DOMRectReadOnly) -> Double =
+extern "js" fn geometry_domrectreadonly_get_height(
+  domrectreadonly_self : DOMRectReadOnly,
+) -> Double =
   #| (domrectreadonly_self) => domrectreadonly_self.height
 
 ///|
@@ -1878,7 +3120,9 @@ pub fn DOMRectReadOnly::height(self : DOMRectReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_domrectreadonly_get_top(domrectreadonly_self : DOMRectReadOnly) -> Double =
+extern "js" fn geometry_domrectreadonly_get_top(
+  domrectreadonly_self : DOMRectReadOnly,
+) -> Double =
   #| (domrectreadonly_self) => domrectreadonly_self.top
 
 ///|
@@ -1889,7 +3133,9 @@ pub fn DOMRectReadOnly::top(self : DOMRectReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_domrectreadonly_get_right(domrectreadonly_self : DOMRectReadOnly) -> Double =
+extern "js" fn geometry_domrectreadonly_get_right(
+  domrectreadonly_self : DOMRectReadOnly,
+) -> Double =
   #| (domrectreadonly_self) => domrectreadonly_self.right
 
 ///|
@@ -1900,7 +3146,9 @@ pub fn DOMRectReadOnly::right(self : DOMRectReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_domrectreadonly_get_bottom(domrectreadonly_self : DOMRectReadOnly) -> Double =
+extern "js" fn geometry_domrectreadonly_get_bottom(
+  domrectreadonly_self : DOMRectReadOnly,
+) -> Double =
   #| (domrectreadonly_self) => domrectreadonly_self.bottom
 
 ///|
@@ -1911,7 +3159,9 @@ pub fn DOMRectReadOnly::bottom(self : DOMRectReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_domrectreadonly_get_left(domrectreadonly_self : DOMRectReadOnly) -> Double =
+extern "js" fn geometry_domrectreadonly_get_left(
+  domrectreadonly_self : DOMRectReadOnly,
+) -> Double =
   #| (domrectreadonly_self) => domrectreadonly_self.left
 
 ///|
@@ -1922,14 +3172,22 @@ pub fn DOMRectReadOnly::left(self : DOMRectReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_domrectreadonly_to_json(domrectreadonly_self : DOMRectReadOnly) -> @JsRuntime.Any =
+extern "js" fn geometry_domrectreadonly_to_json(
+  domrectreadonly_self : DOMRectReadOnly,
+) -> @JsRuntime.Any =
   #| (domrectreadonly_self) => domrectreadonly_self.toJSON()
 
 ///|
 /// Calls `DOMRectReadOnly.prototype.toJSON()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMRectReadOnly/toJSON
-pub fn DOMRectReadOnly::to_json(self : DOMRectReadOnly) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_domrectreadonly_to_json(self)) }))
+pub fn DOMRectReadOnly::to_json(
+  self : DOMRectReadOnly,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(geometry_domrectreadonly_to_json(self))
+    }),
+  )
 }
 
 ///|
@@ -1946,7 +3204,9 @@ pub fn DOMPointReadOnly::as_any(self : DOMPointReadOnly) -> @JsRuntime.Any = "%i
 ///|
 /// `DOMPointReadOnly` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMPointReadOnly
-pub impl @JsRuntime.JsValue for DOMPointReadOnly with as_any(self : DOMPointReadOnly) {
+pub impl @JsRuntime.JsValue for DOMPointReadOnly with fn as_any(
+  self : DOMPointReadOnly,
+) {
   self.as_any()
 }
 
@@ -1957,7 +3217,9 @@ extern "js" fn geometry_dompointreadonly_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof DOMPointReadOnly` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMPointReadOnly
-pub fn[S : @JsRuntime.JsValue] DOMPointReadOnly::cast(value : S) -> DOMPointReadOnly? {
+pub fn[S : @JsRuntime.JsValue] DOMPointReadOnly::cast(
+  value : S,
+) -> DOMPointReadOnly? {
   let raw = value.as_any()
   if geometry_dompointreadonly_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -1967,20 +3229,46 @@ pub fn[S : @JsRuntime.JsValue] DOMPointReadOnly::cast(value : S) -> DOMPointRead
 }
 
 ///|
-extern "js" fn geometry_dompointreadonly_new(x : @JsRuntime.Any, y : @JsRuntime.Any, z : @JsRuntime.Any, w : @JsRuntime.Any) -> DOMPointReadOnly =
+extern "js" fn geometry_dompointreadonly_new(
+  x : @JsRuntime.Any,
+  y : @JsRuntime.Any,
+  z : @JsRuntime.Any,
+  w : @JsRuntime.Any,
+) -> DOMPointReadOnly =
   #| (x, y, z, w) => new DOMPointReadOnly(x, y, z, w)
 
 ///|
 /// Creates a `DOMPointReadOnly` (`new DOMPointReadOnly(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMPointReadOnly/DOMPointReadOnly
-pub fn DOMPointReadOnly::new(x? : Double, y? : Double, z? : Double, w? : Double) -> DOMPointReadOnly raise @JsRuntime.JsError {
+pub fn DOMPointReadOnly::new(
+  x? : Double,
+  y? : Double,
+  z? : Double,
+  w? : Double,
+) -> DOMPointReadOnly raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dompointreadonly_new(@JsRuntime.from_option_undef(x), @JsRuntime.from_option_undef(y), @JsRuntime.from_option_undef(z), @JsRuntime.from_option_undef(w))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dompointreadonly_new(
+          @JsRuntime.from_option_undef(x),
+          @JsRuntime.from_option_undef(y),
+          @JsRuntime.from_option_undef(z),
+          @JsRuntime.from_option_undef(w),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dompointreadonly_from_point(x : @JsRuntime.Any, y : @JsRuntime.Any, z : @JsRuntime.Any, w : @JsRuntime.Any) -> DOMPointReadOnly =
+extern "js" fn geometry_dompointreadonly_from_point(
+  x : @JsRuntime.Any,
+  y : @JsRuntime.Any,
+  z : @JsRuntime.Any,
+  w : @JsRuntime.Any,
+) -> DOMPointReadOnly =
   #| (x, y, z, w) => {
   #|   let _i;
   #|   if (x !== undefined) (_i || (_i = {})).x = x;
@@ -1994,13 +3282,31 @@ extern "js" fn geometry_dompointreadonly_from_point(x : @JsRuntime.Any, y : @JsR
 /// Calls `DOMPointReadOnly.fromPoint()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMPointReadOnly/fromPoint_static
-pub fn DOMPointReadOnly::from_point(x? : Double, y? : Double, z? : Double, w? : Double) -> DOMPointReadOnly raise @JsRuntime.JsError {
+pub fn DOMPointReadOnly::from_point(
+  x? : Double,
+  y? : Double,
+  z? : Double,
+  w? : Double,
+) -> DOMPointReadOnly raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dompointreadonly_from_point(@JsRuntime.from_option_undef(x), @JsRuntime.from_option_undef(y), @JsRuntime.from_option_undef(z), @JsRuntime.from_option_undef(w))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dompointreadonly_from_point(
+          @JsRuntime.from_option_undef(x),
+          @JsRuntime.from_option_undef(y),
+          @JsRuntime.from_option_undef(z),
+          @JsRuntime.from_option_undef(w),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dompointreadonly_get_x(dompointreadonly_self : DOMPointReadOnly) -> Double =
+extern "js" fn geometry_dompointreadonly_get_x(
+  dompointreadonly_self : DOMPointReadOnly,
+) -> Double =
   #| (dompointreadonly_self) => dompointreadonly_self.x
 
 ///|
@@ -2011,7 +3317,9 @@ pub fn DOMPointReadOnly::x(self : DOMPointReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dompointreadonly_get_y(dompointreadonly_self : DOMPointReadOnly) -> Double =
+extern "js" fn geometry_dompointreadonly_get_y(
+  dompointreadonly_self : DOMPointReadOnly,
+) -> Double =
   #| (dompointreadonly_self) => dompointreadonly_self.y
 
 ///|
@@ -2022,7 +3330,9 @@ pub fn DOMPointReadOnly::y(self : DOMPointReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dompointreadonly_get_z(dompointreadonly_self : DOMPointReadOnly) -> Double =
+extern "js" fn geometry_dompointreadonly_get_z(
+  dompointreadonly_self : DOMPointReadOnly,
+) -> Double =
   #| (dompointreadonly_self) => dompointreadonly_self.z
 
 ///|
@@ -2033,7 +3343,9 @@ pub fn DOMPointReadOnly::z(self : DOMPointReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dompointreadonly_get_w(dompointreadonly_self : DOMPointReadOnly) -> Double =
+extern "js" fn geometry_dompointreadonly_get_w(
+  dompointreadonly_self : DOMPointReadOnly,
+) -> Double =
   #| (dompointreadonly_self) => dompointreadonly_self.w
 
 ///|
@@ -2044,7 +3356,32 @@ pub fn DOMPointReadOnly::w(self : DOMPointReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dompointreadonly_matrix_transform(dompointreadonly_self : DOMPointReadOnly, a : @JsRuntime.Any, b : @JsRuntime.Any, c : @JsRuntime.Any, d : @JsRuntime.Any, e : @JsRuntime.Any, f : @JsRuntime.Any, m11 : @JsRuntime.Any, m12 : @JsRuntime.Any, m21 : @JsRuntime.Any, m22 : @JsRuntime.Any, m41 : @JsRuntime.Any, m42 : @JsRuntime.Any, m13 : @JsRuntime.Any, m14 : @JsRuntime.Any, m23 : @JsRuntime.Any, m24 : @JsRuntime.Any, m31 : @JsRuntime.Any, m32 : @JsRuntime.Any, m33 : @JsRuntime.Any, m34 : @JsRuntime.Any, m43 : @JsRuntime.Any, m44 : @JsRuntime.Any, is2d : @JsRuntime.Any) -> DOMPoint =
+extern "js" fn geometry_dompointreadonly_matrix_transform(
+  dompointreadonly_self : DOMPointReadOnly,
+  a : @JsRuntime.Any,
+  b : @JsRuntime.Any,
+  c : @JsRuntime.Any,
+  d : @JsRuntime.Any,
+  e : @JsRuntime.Any,
+  f : @JsRuntime.Any,
+  m11 : @JsRuntime.Any,
+  m12 : @JsRuntime.Any,
+  m21 : @JsRuntime.Any,
+  m22 : @JsRuntime.Any,
+  m41 : @JsRuntime.Any,
+  m42 : @JsRuntime.Any,
+  m13 : @JsRuntime.Any,
+  m14 : @JsRuntime.Any,
+  m23 : @JsRuntime.Any,
+  m24 : @JsRuntime.Any,
+  m31 : @JsRuntime.Any,
+  m32 : @JsRuntime.Any,
+  m33 : @JsRuntime.Any,
+  m34 : @JsRuntime.Any,
+  m43 : @JsRuntime.Any,
+  m44 : @JsRuntime.Any,
+  is2d : @JsRuntime.Any,
+) -> DOMPoint =
   #| (dompointreadonly_self, a, b, c, d, e, f, m11, m12, m21, m22, m41, m42, m13, m14, m23, m24, m31, m32, m33, m34, m43, m44, is2d) => {
   #|   let _i;
   #|   if (a !== undefined) (_i || (_i = {})).a = a;
@@ -2076,19 +3413,83 @@ extern "js" fn geometry_dompointreadonly_matrix_transform(dompointreadonly_self 
 ///|
 /// Calls `DOMPointReadOnly.prototype.matrixTransform()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMPointReadOnly/matrixTransform
-pub fn DOMPointReadOnly::matrix_transform(self : DOMPointReadOnly, a? : Double, b? : Double, c? : Double, d? : Double, e? : Double, f? : Double, m11? : Double, m12? : Double, m21? : Double, m22? : Double, m41? : Double, m42? : Double, m13? : Double, m14? : Double, m23? : Double, m24? : Double, m31? : Double, m32? : Double, m33? : Double, m34? : Double, m43? : Double, m44? : Double, is2d? : Bool) -> DOMPoint raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dompointreadonly_matrix_transform(self, @JsRuntime.from_option_undef(a), @JsRuntime.from_option_undef(b), @JsRuntime.from_option_undef(c), @JsRuntime.from_option_undef(d), @JsRuntime.from_option_undef(e), @JsRuntime.from_option_undef(f), @JsRuntime.from_option_undef(m11), @JsRuntime.from_option_undef(m12), @JsRuntime.from_option_undef(m21), @JsRuntime.from_option_undef(m22), @JsRuntime.from_option_undef(m41), @JsRuntime.from_option_undef(m42), @JsRuntime.from_option_undef(m13), @JsRuntime.from_option_undef(m14), @JsRuntime.from_option_undef(m23), @JsRuntime.from_option_undef(m24), @JsRuntime.from_option_undef(m31), @JsRuntime.from_option_undef(m32), @JsRuntime.from_option_undef(m33), @JsRuntime.from_option_undef(m34), @JsRuntime.from_option_undef(m43), @JsRuntime.from_option_undef(m44), @JsRuntime.from_option_undef(is2d))) }))
+pub fn DOMPointReadOnly::matrix_transform(
+  self : DOMPointReadOnly,
+  a? : Double,
+  b? : Double,
+  c? : Double,
+  d? : Double,
+  e? : Double,
+  f? : Double,
+  m11? : Double,
+  m12? : Double,
+  m21? : Double,
+  m22? : Double,
+  m41? : Double,
+  m42? : Double,
+  m13? : Double,
+  m14? : Double,
+  m23? : Double,
+  m24? : Double,
+  m31? : Double,
+  m32? : Double,
+  m33? : Double,
+  m34? : Double,
+  m43? : Double,
+  m44? : Double,
+  is2d? : Bool,
+) -> DOMPoint raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dompointreadonly_matrix_transform(
+          self,
+          @JsRuntime.from_option_undef(a),
+          @JsRuntime.from_option_undef(b),
+          @JsRuntime.from_option_undef(c),
+          @JsRuntime.from_option_undef(d),
+          @JsRuntime.from_option_undef(e),
+          @JsRuntime.from_option_undef(f),
+          @JsRuntime.from_option_undef(m11),
+          @JsRuntime.from_option_undef(m12),
+          @JsRuntime.from_option_undef(m21),
+          @JsRuntime.from_option_undef(m22),
+          @JsRuntime.from_option_undef(m41),
+          @JsRuntime.from_option_undef(m42),
+          @JsRuntime.from_option_undef(m13),
+          @JsRuntime.from_option_undef(m14),
+          @JsRuntime.from_option_undef(m23),
+          @JsRuntime.from_option_undef(m24),
+          @JsRuntime.from_option_undef(m31),
+          @JsRuntime.from_option_undef(m32),
+          @JsRuntime.from_option_undef(m33),
+          @JsRuntime.from_option_undef(m34),
+          @JsRuntime.from_option_undef(m43),
+          @JsRuntime.from_option_undef(m44),
+          @JsRuntime.from_option_undef(is2d),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dompointreadonly_to_json(dompointreadonly_self : DOMPointReadOnly) -> @JsRuntime.Any =
+extern "js" fn geometry_dompointreadonly_to_json(
+  dompointreadonly_self : DOMPointReadOnly,
+) -> @JsRuntime.Any =
   #| (dompointreadonly_self) => dompointreadonly_self.toJSON()
 
 ///|
 /// Calls `DOMPointReadOnly.prototype.toJSON()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMPointReadOnly/toJSON
-pub fn DOMPointReadOnly::to_json(self : DOMPointReadOnly) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dompointreadonly_to_json(self)) }))
+pub fn DOMPointReadOnly::to_json(
+  self : DOMPointReadOnly,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(geometry_dompointreadonly_to_json(self))
+    }),
+  )
 }
 
 ///|
@@ -2105,7 +3506,9 @@ pub fn DOMMatrixReadOnly::as_any(self : DOMMatrixReadOnly) -> @JsRuntime.Any = "
 ///|
 /// `DOMMatrixReadOnly` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrixReadOnly
-pub impl @JsRuntime.JsValue for DOMMatrixReadOnly with as_any(self : DOMMatrixReadOnly) {
+pub impl @JsRuntime.JsValue for DOMMatrixReadOnly with fn as_any(
+  self : DOMMatrixReadOnly,
+) {
   self.as_any()
 }
 
@@ -2116,7 +3519,9 @@ extern "js" fn geometry_dommatrixreadonly_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof DOMMatrixReadOnly` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrixReadOnly
-pub fn[S : @JsRuntime.JsValue] DOMMatrixReadOnly::cast(value : S) -> DOMMatrixReadOnly? {
+pub fn[S : @JsRuntime.JsValue] DOMMatrixReadOnly::cast(
+  value : S,
+) -> DOMMatrixReadOnly? {
   let raw = value.as_any()
   if geometry_dommatrixreadonly_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -2126,20 +3531,54 @@ pub fn[S : @JsRuntime.JsValue] DOMMatrixReadOnly::cast(value : S) -> DOMMatrixRe
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_new(init : @JsRuntime.Any) -> DOMMatrixReadOnly =
+extern "js" fn geometry_dommatrixreadonly_new(
+  init : @JsRuntime.Any,
+) -> DOMMatrixReadOnly =
   #| (init) => new DOMMatrixReadOnly(init)
 
 ///|
 /// Creates a `DOMMatrixReadOnly` (`new DOMMatrixReadOnly(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrixReadOnly/DOMMatrixReadOnly
-pub fn DOMMatrixReadOnly::new(init? : @JsRuntime.Any) -> DOMMatrixReadOnly raise @JsRuntime.JsError {
+pub fn DOMMatrixReadOnly::new(
+  init? : @JsRuntime.Any,
+) -> DOMMatrixReadOnly raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrixreadonly_new(@JsRuntime.from_option_undef(init))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrixreadonly_new(@JsRuntime.from_option_undef(init)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_from_matrix(a : @JsRuntime.Any, b : @JsRuntime.Any, c : @JsRuntime.Any, d : @JsRuntime.Any, e : @JsRuntime.Any, f : @JsRuntime.Any, m11 : @JsRuntime.Any, m12 : @JsRuntime.Any, m21 : @JsRuntime.Any, m22 : @JsRuntime.Any, m41 : @JsRuntime.Any, m42 : @JsRuntime.Any, m13 : @JsRuntime.Any, m14 : @JsRuntime.Any, m23 : @JsRuntime.Any, m24 : @JsRuntime.Any, m31 : @JsRuntime.Any, m32 : @JsRuntime.Any, m33 : @JsRuntime.Any, m34 : @JsRuntime.Any, m43 : @JsRuntime.Any, m44 : @JsRuntime.Any, is2d : @JsRuntime.Any) -> DOMMatrixReadOnly =
+extern "js" fn geometry_dommatrixreadonly_from_matrix(
+  a : @JsRuntime.Any,
+  b : @JsRuntime.Any,
+  c : @JsRuntime.Any,
+  d : @JsRuntime.Any,
+  e : @JsRuntime.Any,
+  f : @JsRuntime.Any,
+  m11 : @JsRuntime.Any,
+  m12 : @JsRuntime.Any,
+  m21 : @JsRuntime.Any,
+  m22 : @JsRuntime.Any,
+  m41 : @JsRuntime.Any,
+  m42 : @JsRuntime.Any,
+  m13 : @JsRuntime.Any,
+  m14 : @JsRuntime.Any,
+  m23 : @JsRuntime.Any,
+  m24 : @JsRuntime.Any,
+  m31 : @JsRuntime.Any,
+  m32 : @JsRuntime.Any,
+  m33 : @JsRuntime.Any,
+  m34 : @JsRuntime.Any,
+  m43 : @JsRuntime.Any,
+  m44 : @JsRuntime.Any,
+  is2d : @JsRuntime.Any,
+) -> DOMMatrixReadOnly =
   #| (a, b, c, d, e, f, m11, m12, m21, m22, m41, m42, m13, m14, m23, m24, m31, m32, m33, m34, m43, m44, is2d) => {
   #|   let _i;
   #|   if (a !== undefined) (_i || (_i = {})).a = a;
@@ -2172,39 +3611,111 @@ extern "js" fn geometry_dommatrixreadonly_from_matrix(a : @JsRuntime.Any, b : @J
 /// Calls `DOMMatrixReadOnly.fromMatrix()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrixReadOnly/fromMatrix_static
-pub fn DOMMatrixReadOnly::from_matrix(a? : Double, b? : Double, c? : Double, d? : Double, e? : Double, f? : Double, m11? : Double, m12? : Double, m21? : Double, m22? : Double, m41? : Double, m42? : Double, m13? : Double, m14? : Double, m23? : Double, m24? : Double, m31? : Double, m32? : Double, m33? : Double, m34? : Double, m43? : Double, m44? : Double, is2d? : Bool) -> DOMMatrixReadOnly raise @JsRuntime.JsError {
+pub fn DOMMatrixReadOnly::from_matrix(
+  a? : Double,
+  b? : Double,
+  c? : Double,
+  d? : Double,
+  e? : Double,
+  f? : Double,
+  m11? : Double,
+  m12? : Double,
+  m21? : Double,
+  m22? : Double,
+  m41? : Double,
+  m42? : Double,
+  m13? : Double,
+  m14? : Double,
+  m23? : Double,
+  m24? : Double,
+  m31? : Double,
+  m32? : Double,
+  m33? : Double,
+  m34? : Double,
+  m43? : Double,
+  m44? : Double,
+  is2d? : Bool,
+) -> DOMMatrixReadOnly raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrixreadonly_from_matrix(@JsRuntime.from_option_undef(a), @JsRuntime.from_option_undef(b), @JsRuntime.from_option_undef(c), @JsRuntime.from_option_undef(d), @JsRuntime.from_option_undef(e), @JsRuntime.from_option_undef(f), @JsRuntime.from_option_undef(m11), @JsRuntime.from_option_undef(m12), @JsRuntime.from_option_undef(m21), @JsRuntime.from_option_undef(m22), @JsRuntime.from_option_undef(m41), @JsRuntime.from_option_undef(m42), @JsRuntime.from_option_undef(m13), @JsRuntime.from_option_undef(m14), @JsRuntime.from_option_undef(m23), @JsRuntime.from_option_undef(m24), @JsRuntime.from_option_undef(m31), @JsRuntime.from_option_undef(m32), @JsRuntime.from_option_undef(m33), @JsRuntime.from_option_undef(m34), @JsRuntime.from_option_undef(m43), @JsRuntime.from_option_undef(m44), @JsRuntime.from_option_undef(is2d))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrixreadonly_from_matrix(
+          @JsRuntime.from_option_undef(a),
+          @JsRuntime.from_option_undef(b),
+          @JsRuntime.from_option_undef(c),
+          @JsRuntime.from_option_undef(d),
+          @JsRuntime.from_option_undef(e),
+          @JsRuntime.from_option_undef(f),
+          @JsRuntime.from_option_undef(m11),
+          @JsRuntime.from_option_undef(m12),
+          @JsRuntime.from_option_undef(m21),
+          @JsRuntime.from_option_undef(m22),
+          @JsRuntime.from_option_undef(m41),
+          @JsRuntime.from_option_undef(m42),
+          @JsRuntime.from_option_undef(m13),
+          @JsRuntime.from_option_undef(m14),
+          @JsRuntime.from_option_undef(m23),
+          @JsRuntime.from_option_undef(m24),
+          @JsRuntime.from_option_undef(m31),
+          @JsRuntime.from_option_undef(m32),
+          @JsRuntime.from_option_undef(m33),
+          @JsRuntime.from_option_undef(m34),
+          @JsRuntime.from_option_undef(m43),
+          @JsRuntime.from_option_undef(m44),
+          @JsRuntime.from_option_undef(is2d),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_from_float32_array(array32 : @ArrayBuffer.Float32Array) -> DOMMatrixReadOnly =
+extern "js" fn geometry_dommatrixreadonly_from_float32_array(
+  array32 : @ArrayBuffer.Float32Array,
+) -> DOMMatrixReadOnly =
   #| (array32) => DOMMatrixReadOnly.fromFloat32Array(array32)
 
 ///|
 /// Calls `DOMMatrixReadOnly.fromFloat32Array()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrixReadOnly/fromFloat32Array_static
-pub fn DOMMatrixReadOnly::from_float32_array(array32 : @ArrayBuffer.Float32Array) -> DOMMatrixReadOnly raise @JsRuntime.JsError {
+pub fn DOMMatrixReadOnly::from_float32_array(
+  array32 : @ArrayBuffer.Float32Array,
+) -> DOMMatrixReadOnly raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrixreadonly_from_float32_array(array32)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(geometry_dommatrixreadonly_from_float32_array(array32))
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_from_float64_array(array64 : @ArrayBuffer.Float64Array) -> DOMMatrixReadOnly =
+extern "js" fn geometry_dommatrixreadonly_from_float64_array(
+  array64 : @ArrayBuffer.Float64Array,
+) -> DOMMatrixReadOnly =
   #| (array64) => DOMMatrixReadOnly.fromFloat64Array(array64)
 
 ///|
 /// Calls `DOMMatrixReadOnly.fromFloat64Array()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrixReadOnly/fromFloat64Array_static
-pub fn DOMMatrixReadOnly::from_float64_array(array64 : @ArrayBuffer.Float64Array) -> DOMMatrixReadOnly raise @JsRuntime.JsError {
+pub fn DOMMatrixReadOnly::from_float64_array(
+  array64 : @ArrayBuffer.Float64Array,
+) -> DOMMatrixReadOnly raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrixreadonly_from_float64_array(array64)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(geometry_dommatrixreadonly_from_float64_array(array64))
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_get_a(dommatrixreadonly_self : DOMMatrixReadOnly) -> Double =
+extern "js" fn geometry_dommatrixreadonly_get_a(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> Double =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.a
 
 ///|
@@ -2215,7 +3726,9 @@ pub fn DOMMatrixReadOnly::a(self : DOMMatrixReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_get_b(dommatrixreadonly_self : DOMMatrixReadOnly) -> Double =
+extern "js" fn geometry_dommatrixreadonly_get_b(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> Double =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.b
 
 ///|
@@ -2226,7 +3739,9 @@ pub fn DOMMatrixReadOnly::b(self : DOMMatrixReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_get_c(dommatrixreadonly_self : DOMMatrixReadOnly) -> Double =
+extern "js" fn geometry_dommatrixreadonly_get_c(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> Double =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.c
 
 ///|
@@ -2237,7 +3752,9 @@ pub fn DOMMatrixReadOnly::c(self : DOMMatrixReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_get_d(dommatrixreadonly_self : DOMMatrixReadOnly) -> Double =
+extern "js" fn geometry_dommatrixreadonly_get_d(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> Double =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.d
 
 ///|
@@ -2248,7 +3765,9 @@ pub fn DOMMatrixReadOnly::d(self : DOMMatrixReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_get_e(dommatrixreadonly_self : DOMMatrixReadOnly) -> Double =
+extern "js" fn geometry_dommatrixreadonly_get_e(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> Double =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.e
 
 ///|
@@ -2259,7 +3778,9 @@ pub fn DOMMatrixReadOnly::e(self : DOMMatrixReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_get_f(dommatrixreadonly_self : DOMMatrixReadOnly) -> Double =
+extern "js" fn geometry_dommatrixreadonly_get_f(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> Double =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.f
 
 ///|
@@ -2270,7 +3791,9 @@ pub fn DOMMatrixReadOnly::f(self : DOMMatrixReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_get_m11(dommatrixreadonly_self : DOMMatrixReadOnly) -> Double =
+extern "js" fn geometry_dommatrixreadonly_get_m11(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> Double =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.m11
 
 ///|
@@ -2281,7 +3804,9 @@ pub fn DOMMatrixReadOnly::m11(self : DOMMatrixReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_get_m12(dommatrixreadonly_self : DOMMatrixReadOnly) -> Double =
+extern "js" fn geometry_dommatrixreadonly_get_m12(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> Double =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.m12
 
 ///|
@@ -2292,7 +3817,9 @@ pub fn DOMMatrixReadOnly::m12(self : DOMMatrixReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_get_m13(dommatrixreadonly_self : DOMMatrixReadOnly) -> Double =
+extern "js" fn geometry_dommatrixreadonly_get_m13(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> Double =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.m13
 
 ///|
@@ -2303,7 +3830,9 @@ pub fn DOMMatrixReadOnly::m13(self : DOMMatrixReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_get_m14(dommatrixreadonly_self : DOMMatrixReadOnly) -> Double =
+extern "js" fn geometry_dommatrixreadonly_get_m14(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> Double =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.m14
 
 ///|
@@ -2314,7 +3843,9 @@ pub fn DOMMatrixReadOnly::m14(self : DOMMatrixReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_get_m21(dommatrixreadonly_self : DOMMatrixReadOnly) -> Double =
+extern "js" fn geometry_dommatrixreadonly_get_m21(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> Double =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.m21
 
 ///|
@@ -2325,7 +3856,9 @@ pub fn DOMMatrixReadOnly::m21(self : DOMMatrixReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_get_m22(dommatrixreadonly_self : DOMMatrixReadOnly) -> Double =
+extern "js" fn geometry_dommatrixreadonly_get_m22(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> Double =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.m22
 
 ///|
@@ -2336,7 +3869,9 @@ pub fn DOMMatrixReadOnly::m22(self : DOMMatrixReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_get_m23(dommatrixreadonly_self : DOMMatrixReadOnly) -> Double =
+extern "js" fn geometry_dommatrixreadonly_get_m23(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> Double =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.m23
 
 ///|
@@ -2347,7 +3882,9 @@ pub fn DOMMatrixReadOnly::m23(self : DOMMatrixReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_get_m24(dommatrixreadonly_self : DOMMatrixReadOnly) -> Double =
+extern "js" fn geometry_dommatrixreadonly_get_m24(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> Double =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.m24
 
 ///|
@@ -2358,7 +3895,9 @@ pub fn DOMMatrixReadOnly::m24(self : DOMMatrixReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_get_m31(dommatrixreadonly_self : DOMMatrixReadOnly) -> Double =
+extern "js" fn geometry_dommatrixreadonly_get_m31(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> Double =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.m31
 
 ///|
@@ -2369,7 +3908,9 @@ pub fn DOMMatrixReadOnly::m31(self : DOMMatrixReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_get_m32(dommatrixreadonly_self : DOMMatrixReadOnly) -> Double =
+extern "js" fn geometry_dommatrixreadonly_get_m32(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> Double =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.m32
 
 ///|
@@ -2380,7 +3921,9 @@ pub fn DOMMatrixReadOnly::m32(self : DOMMatrixReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_get_m33(dommatrixreadonly_self : DOMMatrixReadOnly) -> Double =
+extern "js" fn geometry_dommatrixreadonly_get_m33(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> Double =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.m33
 
 ///|
@@ -2391,7 +3934,9 @@ pub fn DOMMatrixReadOnly::m33(self : DOMMatrixReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_get_m34(dommatrixreadonly_self : DOMMatrixReadOnly) -> Double =
+extern "js" fn geometry_dommatrixreadonly_get_m34(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> Double =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.m34
 
 ///|
@@ -2402,7 +3947,9 @@ pub fn DOMMatrixReadOnly::m34(self : DOMMatrixReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_get_m41(dommatrixreadonly_self : DOMMatrixReadOnly) -> Double =
+extern "js" fn geometry_dommatrixreadonly_get_m41(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> Double =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.m41
 
 ///|
@@ -2413,7 +3960,9 @@ pub fn DOMMatrixReadOnly::m41(self : DOMMatrixReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_get_m42(dommatrixreadonly_self : DOMMatrixReadOnly) -> Double =
+extern "js" fn geometry_dommatrixreadonly_get_m42(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> Double =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.m42
 
 ///|
@@ -2424,7 +3973,9 @@ pub fn DOMMatrixReadOnly::m42(self : DOMMatrixReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_get_m43(dommatrixreadonly_self : DOMMatrixReadOnly) -> Double =
+extern "js" fn geometry_dommatrixreadonly_get_m43(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> Double =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.m43
 
 ///|
@@ -2435,7 +3986,9 @@ pub fn DOMMatrixReadOnly::m43(self : DOMMatrixReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_get_m44(dommatrixreadonly_self : DOMMatrixReadOnly) -> Double =
+extern "js" fn geometry_dommatrixreadonly_get_m44(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> Double =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.m44
 
 ///|
@@ -2446,7 +3999,9 @@ pub fn DOMMatrixReadOnly::m44(self : DOMMatrixReadOnly) -> Double {
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_get_is2d(dommatrixreadonly_self : DOMMatrixReadOnly) -> Bool =
+extern "js" fn geometry_dommatrixreadonly_get_is2d(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> Bool =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.is2D
 
 ///|
@@ -2457,7 +4012,9 @@ pub fn DOMMatrixReadOnly::is2d(self : DOMMatrixReadOnly) -> Bool {
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_get_is_identity(dommatrixreadonly_self : DOMMatrixReadOnly) -> Bool =
+extern "js" fn geometry_dommatrixreadonly_get_is_identity(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> Bool =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.isIdentity
 
 ///|
@@ -2468,106 +4025,317 @@ pub fn DOMMatrixReadOnly::is_identity(self : DOMMatrixReadOnly) -> Bool {
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_translate(dommatrixreadonly_self : DOMMatrixReadOnly, tx : @JsRuntime.Any, ty : @JsRuntime.Any, tz : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrixreadonly_translate(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+  tx : @JsRuntime.Any,
+  ty : @JsRuntime.Any,
+  tz : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrixreadonly_self, tx, ty, tz) => dommatrixreadonly_self.translate(tx, ty, tz)
 
 ///|
 /// Calls `DOMMatrixReadOnly.prototype.translate()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrixReadOnly/translate
-pub fn DOMMatrixReadOnly::translate(self : DOMMatrixReadOnly, tx? : Double, ty? : Double, tz? : Double) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrixreadonly_translate(self, @JsRuntime.from_option_undef(tx), @JsRuntime.from_option_undef(ty), @JsRuntime.from_option_undef(tz))) }))
+pub fn DOMMatrixReadOnly::translate(
+  self : DOMMatrixReadOnly,
+  tx? : Double,
+  ty? : Double,
+  tz? : Double,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrixreadonly_translate(
+          self,
+          @JsRuntime.from_option_undef(tx),
+          @JsRuntime.from_option_undef(ty),
+          @JsRuntime.from_option_undef(tz),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_scale(dommatrixreadonly_self : DOMMatrixReadOnly, scale_x : @JsRuntime.Any, scale_y : @JsRuntime.Any, scale_z : @JsRuntime.Any, origin_x : @JsRuntime.Any, origin_y : @JsRuntime.Any, origin_z : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrixreadonly_scale(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+  scale_x : @JsRuntime.Any,
+  scale_y : @JsRuntime.Any,
+  scale_z : @JsRuntime.Any,
+  origin_x : @JsRuntime.Any,
+  origin_y : @JsRuntime.Any,
+  origin_z : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrixreadonly_self, scale_x, scale_y, scale_z, origin_x, origin_y, origin_z) => dommatrixreadonly_self.scale(scale_x, scale_y, scale_z, origin_x, origin_y, origin_z)
 
 ///|
 /// Calls `DOMMatrixReadOnly.prototype.scale()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrixReadOnly/scale
-pub fn DOMMatrixReadOnly::scale(self : DOMMatrixReadOnly, scale_x? : Double, scale_y? : Double, scale_z? : Double, origin_x? : Double, origin_y? : Double, origin_z? : Double) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrixreadonly_scale(self, @JsRuntime.from_option_undef(scale_x), @JsRuntime.from_option_undef(scale_y), @JsRuntime.from_option_undef(scale_z), @JsRuntime.from_option_undef(origin_x), @JsRuntime.from_option_undef(origin_y), @JsRuntime.from_option_undef(origin_z))) }))
+pub fn DOMMatrixReadOnly::scale(
+  self : DOMMatrixReadOnly,
+  scale_x? : Double,
+  scale_y? : Double,
+  scale_z? : Double,
+  origin_x? : Double,
+  origin_y? : Double,
+  origin_z? : Double,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrixreadonly_scale(
+          self,
+          @JsRuntime.from_option_undef(scale_x),
+          @JsRuntime.from_option_undef(scale_y),
+          @JsRuntime.from_option_undef(scale_z),
+          @JsRuntime.from_option_undef(origin_x),
+          @JsRuntime.from_option_undef(origin_y),
+          @JsRuntime.from_option_undef(origin_z),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_scale_non_uniform(dommatrixreadonly_self : DOMMatrixReadOnly, scale_x : @JsRuntime.Any, scale_y : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrixreadonly_scale_non_uniform(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+  scale_x : @JsRuntime.Any,
+  scale_y : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrixreadonly_self, scale_x, scale_y) => dommatrixreadonly_self.scaleNonUniform(scale_x, scale_y)
 
 ///|
 /// Calls `DOMMatrixReadOnly.prototype.scaleNonUniform()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrixReadOnly/scaleNonUniform
-pub fn DOMMatrixReadOnly::scale_non_uniform(self : DOMMatrixReadOnly, scale_x? : Double, scale_y? : Double) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrixreadonly_scale_non_uniform(self, @JsRuntime.from_option_undef(scale_x), @JsRuntime.from_option_undef(scale_y))) }))
+pub fn DOMMatrixReadOnly::scale_non_uniform(
+  self : DOMMatrixReadOnly,
+  scale_x? : Double,
+  scale_y? : Double,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrixreadonly_scale_non_uniform(
+          self,
+          @JsRuntime.from_option_undef(scale_x),
+          @JsRuntime.from_option_undef(scale_y),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_scale3d(dommatrixreadonly_self : DOMMatrixReadOnly, scale : @JsRuntime.Any, origin_x : @JsRuntime.Any, origin_y : @JsRuntime.Any, origin_z : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrixreadonly_scale3d(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+  scale : @JsRuntime.Any,
+  origin_x : @JsRuntime.Any,
+  origin_y : @JsRuntime.Any,
+  origin_z : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrixreadonly_self, scale, origin_x, origin_y, origin_z) => dommatrixreadonly_self.scale3d(scale, origin_x, origin_y, origin_z)
 
 ///|
 /// Calls `DOMMatrixReadOnly.prototype.scale3d()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrixReadOnly/scale3d
-pub fn DOMMatrixReadOnly::scale3d(self : DOMMatrixReadOnly, scale? : Double, origin_x? : Double, origin_y? : Double, origin_z? : Double) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrixreadonly_scale3d(self, @JsRuntime.from_option_undef(scale), @JsRuntime.from_option_undef(origin_x), @JsRuntime.from_option_undef(origin_y), @JsRuntime.from_option_undef(origin_z))) }))
+pub fn DOMMatrixReadOnly::scale3d(
+  self : DOMMatrixReadOnly,
+  scale? : Double,
+  origin_x? : Double,
+  origin_y? : Double,
+  origin_z? : Double,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrixreadonly_scale3d(
+          self,
+          @JsRuntime.from_option_undef(scale),
+          @JsRuntime.from_option_undef(origin_x),
+          @JsRuntime.from_option_undef(origin_y),
+          @JsRuntime.from_option_undef(origin_z),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_rotate(dommatrixreadonly_self : DOMMatrixReadOnly, rot_x : @JsRuntime.Any, rot_y : @JsRuntime.Any, rot_z : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrixreadonly_rotate(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+  rot_x : @JsRuntime.Any,
+  rot_y : @JsRuntime.Any,
+  rot_z : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrixreadonly_self, rot_x, rot_y, rot_z) => dommatrixreadonly_self.rotate(rot_x, rot_y, rot_z)
 
 ///|
 /// Calls `DOMMatrixReadOnly.prototype.rotate()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrixReadOnly/rotate
-pub fn DOMMatrixReadOnly::rotate(self : DOMMatrixReadOnly, rot_x? : Double, rot_y? : Double, rot_z? : Double) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrixreadonly_rotate(self, @JsRuntime.from_option_undef(rot_x), @JsRuntime.from_option_undef(rot_y), @JsRuntime.from_option_undef(rot_z))) }))
+pub fn DOMMatrixReadOnly::rotate(
+  self : DOMMatrixReadOnly,
+  rot_x? : Double,
+  rot_y? : Double,
+  rot_z? : Double,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrixreadonly_rotate(
+          self,
+          @JsRuntime.from_option_undef(rot_x),
+          @JsRuntime.from_option_undef(rot_y),
+          @JsRuntime.from_option_undef(rot_z),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_rotate_from_vector(dommatrixreadonly_self : DOMMatrixReadOnly, x : @JsRuntime.Any, y : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrixreadonly_rotate_from_vector(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+  x : @JsRuntime.Any,
+  y : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrixreadonly_self, x, y) => dommatrixreadonly_self.rotateFromVector(x, y)
 
 ///|
 /// Calls `DOMMatrixReadOnly.prototype.rotateFromVector()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrixReadOnly/rotateFromVector
-pub fn DOMMatrixReadOnly::rotate_from_vector(self : DOMMatrixReadOnly, x? : Double, y? : Double) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrixreadonly_rotate_from_vector(self, @JsRuntime.from_option_undef(x), @JsRuntime.from_option_undef(y))) }))
+pub fn DOMMatrixReadOnly::rotate_from_vector(
+  self : DOMMatrixReadOnly,
+  x? : Double,
+  y? : Double,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrixreadonly_rotate_from_vector(
+          self,
+          @JsRuntime.from_option_undef(x),
+          @JsRuntime.from_option_undef(y),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_rotate_axis_angle(dommatrixreadonly_self : DOMMatrixReadOnly, x : @JsRuntime.Any, y : @JsRuntime.Any, z : @JsRuntime.Any, angle : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrixreadonly_rotate_axis_angle(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+  x : @JsRuntime.Any,
+  y : @JsRuntime.Any,
+  z : @JsRuntime.Any,
+  angle : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrixreadonly_self, x, y, z, angle) => dommatrixreadonly_self.rotateAxisAngle(x, y, z, angle)
 
 ///|
 /// Calls `DOMMatrixReadOnly.prototype.rotateAxisAngle()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrixReadOnly/rotateAxisAngle
-pub fn DOMMatrixReadOnly::rotate_axis_angle(self : DOMMatrixReadOnly, x? : Double, y? : Double, z? : Double, angle? : Double) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrixreadonly_rotate_axis_angle(self, @JsRuntime.from_option_undef(x), @JsRuntime.from_option_undef(y), @JsRuntime.from_option_undef(z), @JsRuntime.from_option_undef(angle))) }))
+pub fn DOMMatrixReadOnly::rotate_axis_angle(
+  self : DOMMatrixReadOnly,
+  x? : Double,
+  y? : Double,
+  z? : Double,
+  angle? : Double,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrixreadonly_rotate_axis_angle(
+          self,
+          @JsRuntime.from_option_undef(x),
+          @JsRuntime.from_option_undef(y),
+          @JsRuntime.from_option_undef(z),
+          @JsRuntime.from_option_undef(angle),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_skew_x(dommatrixreadonly_self : DOMMatrixReadOnly, sx : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrixreadonly_skew_x(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+  sx : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrixreadonly_self, sx) => dommatrixreadonly_self.skewX(sx)
 
 ///|
 /// Calls `DOMMatrixReadOnly.prototype.skewX()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrixReadOnly/skewX
-pub fn DOMMatrixReadOnly::skew_x(self : DOMMatrixReadOnly, sx? : Double) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrixreadonly_skew_x(self, @JsRuntime.from_option_undef(sx))) }))
+pub fn DOMMatrixReadOnly::skew_x(
+  self : DOMMatrixReadOnly,
+  sx? : Double,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrixreadonly_skew_x(
+          self,
+          @JsRuntime.from_option_undef(sx),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_skew_y(dommatrixreadonly_self : DOMMatrixReadOnly, sy : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrixreadonly_skew_y(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+  sy : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrixreadonly_self, sy) => dommatrixreadonly_self.skewY(sy)
 
 ///|
 /// Calls `DOMMatrixReadOnly.prototype.skewY()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrixReadOnly/skewY
-pub fn DOMMatrixReadOnly::skew_y(self : DOMMatrixReadOnly, sy? : Double) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrixreadonly_skew_y(self, @JsRuntime.from_option_undef(sy))) }))
+pub fn DOMMatrixReadOnly::skew_y(
+  self : DOMMatrixReadOnly,
+  sy? : Double,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrixreadonly_skew_y(
+          self,
+          @JsRuntime.from_option_undef(sy),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_multiply(dommatrixreadonly_self : DOMMatrixReadOnly, a : @JsRuntime.Any, b : @JsRuntime.Any, c : @JsRuntime.Any, d : @JsRuntime.Any, e : @JsRuntime.Any, f : @JsRuntime.Any, m11 : @JsRuntime.Any, m12 : @JsRuntime.Any, m21 : @JsRuntime.Any, m22 : @JsRuntime.Any, m41 : @JsRuntime.Any, m42 : @JsRuntime.Any, m13 : @JsRuntime.Any, m14 : @JsRuntime.Any, m23 : @JsRuntime.Any, m24 : @JsRuntime.Any, m31 : @JsRuntime.Any, m32 : @JsRuntime.Any, m33 : @JsRuntime.Any, m34 : @JsRuntime.Any, m43 : @JsRuntime.Any, m44 : @JsRuntime.Any, is2d : @JsRuntime.Any) -> DOMMatrix =
+extern "js" fn geometry_dommatrixreadonly_multiply(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+  a : @JsRuntime.Any,
+  b : @JsRuntime.Any,
+  c : @JsRuntime.Any,
+  d : @JsRuntime.Any,
+  e : @JsRuntime.Any,
+  f : @JsRuntime.Any,
+  m11 : @JsRuntime.Any,
+  m12 : @JsRuntime.Any,
+  m21 : @JsRuntime.Any,
+  m22 : @JsRuntime.Any,
+  m41 : @JsRuntime.Any,
+  m42 : @JsRuntime.Any,
+  m13 : @JsRuntime.Any,
+  m14 : @JsRuntime.Any,
+  m23 : @JsRuntime.Any,
+  m24 : @JsRuntime.Any,
+  m31 : @JsRuntime.Any,
+  m32 : @JsRuntime.Any,
+  m33 : @JsRuntime.Any,
+  m34 : @JsRuntime.Any,
+  m43 : @JsRuntime.Any,
+  m44 : @JsRuntime.Any,
+  is2d : @JsRuntime.Any,
+) -> DOMMatrix =
   #| (dommatrixreadonly_self, a, b, c, d, e, f, m11, m12, m21, m22, m41, m42, m13, m14, m23, m24, m31, m32, m33, m34, m43, m44, is2d) => {
   #|   let _i;
   #|   if (a !== undefined) (_i || (_i = {})).a = a;
@@ -2599,45 +4367,131 @@ extern "js" fn geometry_dommatrixreadonly_multiply(dommatrixreadonly_self : DOMM
 ///|
 /// Calls `DOMMatrixReadOnly.prototype.multiply()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrixReadOnly/multiply
-pub fn DOMMatrixReadOnly::multiply(self : DOMMatrixReadOnly, a? : Double, b? : Double, c? : Double, d? : Double, e? : Double, f? : Double, m11? : Double, m12? : Double, m21? : Double, m22? : Double, m41? : Double, m42? : Double, m13? : Double, m14? : Double, m23? : Double, m24? : Double, m31? : Double, m32? : Double, m33? : Double, m34? : Double, m43? : Double, m44? : Double, is2d? : Bool) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrixreadonly_multiply(self, @JsRuntime.from_option_undef(a), @JsRuntime.from_option_undef(b), @JsRuntime.from_option_undef(c), @JsRuntime.from_option_undef(d), @JsRuntime.from_option_undef(e), @JsRuntime.from_option_undef(f), @JsRuntime.from_option_undef(m11), @JsRuntime.from_option_undef(m12), @JsRuntime.from_option_undef(m21), @JsRuntime.from_option_undef(m22), @JsRuntime.from_option_undef(m41), @JsRuntime.from_option_undef(m42), @JsRuntime.from_option_undef(m13), @JsRuntime.from_option_undef(m14), @JsRuntime.from_option_undef(m23), @JsRuntime.from_option_undef(m24), @JsRuntime.from_option_undef(m31), @JsRuntime.from_option_undef(m32), @JsRuntime.from_option_undef(m33), @JsRuntime.from_option_undef(m34), @JsRuntime.from_option_undef(m43), @JsRuntime.from_option_undef(m44), @JsRuntime.from_option_undef(is2d))) }))
+pub fn DOMMatrixReadOnly::multiply(
+  self : DOMMatrixReadOnly,
+  a? : Double,
+  b? : Double,
+  c? : Double,
+  d? : Double,
+  e? : Double,
+  f? : Double,
+  m11? : Double,
+  m12? : Double,
+  m21? : Double,
+  m22? : Double,
+  m41? : Double,
+  m42? : Double,
+  m13? : Double,
+  m14? : Double,
+  m23? : Double,
+  m24? : Double,
+  m31? : Double,
+  m32? : Double,
+  m33? : Double,
+  m34? : Double,
+  m43? : Double,
+  m44? : Double,
+  is2d? : Bool,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrixreadonly_multiply(
+          self,
+          @JsRuntime.from_option_undef(a),
+          @JsRuntime.from_option_undef(b),
+          @JsRuntime.from_option_undef(c),
+          @JsRuntime.from_option_undef(d),
+          @JsRuntime.from_option_undef(e),
+          @JsRuntime.from_option_undef(f),
+          @JsRuntime.from_option_undef(m11),
+          @JsRuntime.from_option_undef(m12),
+          @JsRuntime.from_option_undef(m21),
+          @JsRuntime.from_option_undef(m22),
+          @JsRuntime.from_option_undef(m41),
+          @JsRuntime.from_option_undef(m42),
+          @JsRuntime.from_option_undef(m13),
+          @JsRuntime.from_option_undef(m14),
+          @JsRuntime.from_option_undef(m23),
+          @JsRuntime.from_option_undef(m24),
+          @JsRuntime.from_option_undef(m31),
+          @JsRuntime.from_option_undef(m32),
+          @JsRuntime.from_option_undef(m33),
+          @JsRuntime.from_option_undef(m34),
+          @JsRuntime.from_option_undef(m43),
+          @JsRuntime.from_option_undef(m44),
+          @JsRuntime.from_option_undef(is2d),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_flip_x(dommatrixreadonly_self : DOMMatrixReadOnly) -> DOMMatrix =
+extern "js" fn geometry_dommatrixreadonly_flip_x(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> DOMMatrix =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.flipX()
 
 ///|
 /// Calls `DOMMatrixReadOnly.prototype.flipX()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrixReadOnly/flipX
-pub fn DOMMatrixReadOnly::flip_x(self : DOMMatrixReadOnly) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrixreadonly_flip_x(self)) }))
+pub fn DOMMatrixReadOnly::flip_x(
+  self : DOMMatrixReadOnly,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(geometry_dommatrixreadonly_flip_x(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_flip_y(dommatrixreadonly_self : DOMMatrixReadOnly) -> DOMMatrix =
+extern "js" fn geometry_dommatrixreadonly_flip_y(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> DOMMatrix =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.flipY()
 
 ///|
 /// Calls `DOMMatrixReadOnly.prototype.flipY()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrixReadOnly/flipY
-pub fn DOMMatrixReadOnly::flip_y(self : DOMMatrixReadOnly) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrixreadonly_flip_y(self)) }))
+pub fn DOMMatrixReadOnly::flip_y(
+  self : DOMMatrixReadOnly,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(geometry_dommatrixreadonly_flip_y(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_inverse(dommatrixreadonly_self : DOMMatrixReadOnly) -> DOMMatrix =
+extern "js" fn geometry_dommatrixreadonly_inverse(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> DOMMatrix =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.inverse()
 
 ///|
 /// Calls `DOMMatrixReadOnly.prototype.inverse()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrixReadOnly/inverse
-pub fn DOMMatrixReadOnly::inverse(self : DOMMatrixReadOnly) -> DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrixreadonly_inverse(self)) }))
+pub fn DOMMatrixReadOnly::inverse(
+  self : DOMMatrixReadOnly,
+) -> DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(geometry_dommatrixreadonly_inverse(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_transform_point(dommatrixreadonly_self : DOMMatrixReadOnly, x : @JsRuntime.Any, y : @JsRuntime.Any, z : @JsRuntime.Any, w : @JsRuntime.Any) -> DOMPoint =
+extern "js" fn geometry_dommatrixreadonly_transform_point(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+  x : @JsRuntime.Any,
+  y : @JsRuntime.Any,
+  z : @JsRuntime.Any,
+  w : @JsRuntime.Any,
+) -> DOMPoint =
   #| (dommatrixreadonly_self, x, y, z, w) => {
   #|   let _i;
   #|   if (x !== undefined) (_i || (_i = {})).x = x;
@@ -2650,42 +4504,85 @@ extern "js" fn geometry_dommatrixreadonly_transform_point(dommatrixreadonly_self
 ///|
 /// Calls `DOMMatrixReadOnly.prototype.transformPoint()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrixReadOnly/transformPoint
-pub fn DOMMatrixReadOnly::transform_point(self : DOMMatrixReadOnly, x? : Double, y? : Double, z? : Double, w? : Double) -> DOMPoint raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrixreadonly_transform_point(self, @JsRuntime.from_option_undef(x), @JsRuntime.from_option_undef(y), @JsRuntime.from_option_undef(z), @JsRuntime.from_option_undef(w))) }))
+pub fn DOMMatrixReadOnly::transform_point(
+  self : DOMMatrixReadOnly,
+  x? : Double,
+  y? : Double,
+  z? : Double,
+  w? : Double,
+) -> DOMPoint raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        geometry_dommatrixreadonly_transform_point(
+          self,
+          @JsRuntime.from_option_undef(x),
+          @JsRuntime.from_option_undef(y),
+          @JsRuntime.from_option_undef(z),
+          @JsRuntime.from_option_undef(w),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_to_float32_array(dommatrixreadonly_self : DOMMatrixReadOnly) -> @ArrayBuffer.Float32Array =
+extern "js" fn geometry_dommatrixreadonly_to_float32_array(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> @ArrayBuffer.Float32Array =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.toFloat32Array()
 
 ///|
 /// Calls `DOMMatrixReadOnly.prototype.toFloat32Array()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrixReadOnly/toFloat32Array
-pub fn DOMMatrixReadOnly::to_float32_array(self : DOMMatrixReadOnly) -> @ArrayBuffer.Float32Array raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrixreadonly_to_float32_array(self)) }))
+pub fn DOMMatrixReadOnly::to_float32_array(
+  self : DOMMatrixReadOnly,
+) -> @ArrayBuffer.Float32Array raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(geometry_dommatrixreadonly_to_float32_array(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn geometry_dommatrixreadonly_to_float64_array(dommatrixreadonly_self : DOMMatrixReadOnly) -> @ArrayBuffer.Float64Array =
+extern "js" fn geometry_dommatrixreadonly_to_float64_array(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> @ArrayBuffer.Float64Array =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.toFloat64Array()
 
 ///|
 /// Calls `DOMMatrixReadOnly.prototype.toFloat64Array()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrixReadOnly/toFloat64Array
-pub fn DOMMatrixReadOnly::to_float64_array(self : DOMMatrixReadOnly) -> @ArrayBuffer.Float64Array raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrixreadonly_to_float64_array(self)) }))
+pub fn DOMMatrixReadOnly::to_float64_array(
+  self : DOMMatrixReadOnly,
+) -> @ArrayBuffer.Float64Array raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(geometry_dommatrixreadonly_to_float64_array(self))
+    }),
+  )
 }
 
 // skip DOMMatrixReadOnly.stringifier: special stringifier
+
 ///|
-extern "js" fn geometry_dommatrixreadonly_to_json(dommatrixreadonly_self : DOMMatrixReadOnly) -> @JsRuntime.Any =
+extern "js" fn geometry_dommatrixreadonly_to_json(
+  dommatrixreadonly_self : DOMMatrixReadOnly,
+) -> @JsRuntime.Any =
   #| (dommatrixreadonly_self) => dommatrixreadonly_self.toJSON()
 
 ///|
 /// Calls `DOMMatrixReadOnly.prototype.toJSON()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrixReadOnly/toJSON
-pub fn DOMMatrixReadOnly::to_json(self : DOMMatrixReadOnly) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(geometry_dommatrixreadonly_to_json(self)) }))
+pub fn DOMMatrixReadOnly::to_json(
+  self : DOMMatrixReadOnly,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(geometry_dommatrixreadonly_to_json(self))
+    }),
+  )
 }
 
 ///|
@@ -2705,9 +4602,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_probe() {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "Geometry is not available on this JavaScript host",
+      "NotSupportedError", "Geometry is not available on this JavaScript host",
     )
   }
 }
-

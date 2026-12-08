@@ -14,12 +14,16 @@ pub fn CookieListItem::as_any(self : CookieListItem) -> @JsRuntime.Any = "%ident
 ///|
 /// `CookieListItem` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CookieStore/get
-pub impl @JsRuntime.JsValue for CookieListItem with as_any(self : CookieListItem) {
+pub impl @JsRuntime.JsValue for CookieListItem with fn as_any(
+  self : CookieListItem,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn cookiestore_cookielistitem_get_name(bag : CookieListItem) -> @JsRuntime.Any =
+extern "js" fn cookiestore_cookielistitem_get_name(
+  bag : CookieListItem,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.name)
 
 ///|
@@ -30,7 +34,9 @@ pub fn CookieListItem::name(self : CookieListItem) -> String? {
 }
 
 ///|
-extern "js" fn cookiestore_cookielistitem_get_value(bag : CookieListItem) -> @JsRuntime.Any =
+extern "js" fn cookiestore_cookielistitem_get_value(
+  bag : CookieListItem,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.value)
 
 ///|
@@ -41,7 +47,9 @@ pub fn CookieListItem::value(self : CookieListItem) -> String? {
 }
 
 ///|
-extern "js" fn cookiestore_cookielistitem_get_domain(bag : CookieListItem) -> @JsRuntime.Any =
+extern "js" fn cookiestore_cookielistitem_get_domain(
+  bag : CookieListItem,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.domain)
 
 ///|
@@ -52,7 +60,9 @@ pub fn CookieListItem::domain(self : CookieListItem) -> String? {
 }
 
 ///|
-extern "js" fn cookiestore_cookielistitem_get_path(bag : CookieListItem) -> @JsRuntime.Any =
+extern "js" fn cookiestore_cookielistitem_get_path(
+  bag : CookieListItem,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.path)
 
 ///|
@@ -63,7 +73,9 @@ pub fn CookieListItem::path(self : CookieListItem) -> String? {
 }
 
 ///|
-extern "js" fn cookiestore_cookielistitem_get_expires(bag : CookieListItem) -> @JsRuntime.Any =
+extern "js" fn cookiestore_cookielistitem_get_expires(
+  bag : CookieListItem,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.expires)
 
 ///|
@@ -74,7 +86,9 @@ pub fn CookieListItem::expires(self : CookieListItem) -> Double? {
 }
 
 ///|
-extern "js" fn cookiestore_cookielistitem_get_secure(bag : CookieListItem) -> @JsRuntime.Any =
+extern "js" fn cookiestore_cookielistitem_get_secure(
+  bag : CookieListItem,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.secure)
 
 ///|
@@ -82,11 +96,17 @@ extern "js" fn cookiestore_cookielistitem_get_secure(bag : CookieListItem) -> @J
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CookieStore/get
 pub fn CookieListItem::secure(self : CookieListItem) -> Bool? {
   let v = cookiestore_cookielistitem_get_secure(self)
-  if @JsRuntime.is_nullish(v) { None } else { Some(@JsRuntime.to_bool(v)) }
+  if @JsRuntime.is_nullish(v) {
+    None
+  } else {
+    Some(@JsRuntime.to_bool(v))
+  }
 }
 
 ///|
-extern "js" fn cookiestore_cookielistitem_get_same_site(bag : CookieListItem) -> @JsRuntime.Any =
+extern "js" fn cookiestore_cookielistitem_get_same_site(
+  bag : CookieListItem,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.sameSite)
 
 ///|
@@ -97,7 +117,9 @@ pub fn CookieListItem::same_site(self : CookieListItem) -> String? {
 }
 
 ///|
-extern "js" fn cookiestore_cookielistitem_get_partitioned(bag : CookieListItem) -> @JsRuntime.Any =
+extern "js" fn cookiestore_cookielistitem_get_partitioned(
+  bag : CookieListItem,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.partitioned)
 
 ///|
@@ -105,11 +127,17 @@ extern "js" fn cookiestore_cookielistitem_get_partitioned(bag : CookieListItem) 
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CookieStore/get
 pub fn CookieListItem::partitioned(self : CookieListItem) -> Bool? {
   let v = cookiestore_cookielistitem_get_partitioned(self)
-  if @JsRuntime.is_nullish(v) { None } else { Some(@JsRuntime.to_bool(v)) }
+  if @JsRuntime.is_nullish(v) {
+    None
+  } else {
+    Some(@JsRuntime.to_bool(v))
+  }
 }
 
 ///|
-extern "js" fn cookiestore_cookiestore_get(name : String) -> @JsRuntime.Promise[@JsRuntime.Any] =
+extern "js" fn cookiestore_cookiestore_get(
+  name : String,
+) -> @JsRuntime.Promise[@JsRuntime.Any] =
   #| (name) => cookieStore.get(name)
 
 ///|
@@ -118,11 +146,15 @@ extern "js" fn cookiestore_cookiestore_get(name : String) -> @JsRuntime.Promise[
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CookieStore/get
 pub async fn get(name : String) -> CookieListItem? raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.identity_option(@JsRuntime.try_promise(fn() { cookiestore_cookiestore_get(name) }).wait())
+  @JsRuntime.identity_option(
+    @JsRuntime.try_promise(fn() { cookiestore_cookiestore_get(name) }).wait(),
+  )
 }
 
 ///|
-extern "js" fn cookiestore_cookiestore_get_all() -> @JsRuntime.Promise[FixedArray[CookieListItem]] =
+extern "js" fn cookiestore_cookiestore_get_all() -> @JsRuntime.Promise[
+  FixedArray[CookieListItem],
+] =
   #| () => cookieStore.getAll()
 
 ///|
@@ -131,24 +163,34 @@ extern "js" fn cookiestore_cookiestore_get_all() -> @JsRuntime.Promise[FixedArra
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CookieStore/getAll
 pub async fn get_all() -> Array[CookieListItem] raise @JsRuntime.JsError {
   require_available()
-  Array::from_fixed_array(@JsRuntime.try_promise(fn() { cookiestore_cookiestore_get_all() }).wait())
+  Array::from_fixed_array(
+    @JsRuntime.try_promise(fn() { cookiestore_cookiestore_get_all() }).wait(),
+  )
 }
 
 ///|
-extern "js" fn cookiestore_cookiestore_set(name : String, value : String) -> @JsRuntime.Promise[Unit] =
+extern "js" fn cookiestore_cookiestore_set(
+  name : String,
+  value : String,
+) -> @JsRuntime.Promise[Unit] =
   #| (name, value) => cookieStore.set(name, value)
 
 ///|
 /// Calls `cookieStore.set()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CookieStore/set
-pub async fn set(name : String, value : String) -> Unit raise @JsRuntime.JsError {
+pub async fn set(
+  name : String,
+  value : String,
+) -> Unit raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.try_promise(fn() { cookiestore_cookiestore_set(name, value) }).wait()
 }
 
 ///|
-extern "js" fn cookiestore_cookiestore_delete_(name : String) -> @JsRuntime.Promise[Unit] =
+extern "js" fn cookiestore_cookiestore_delete_(
+  name : String,
+) -> @JsRuntime.Promise[Unit] =
   #| (name) => cookieStore.delete(name)
 
 ///|
@@ -180,9 +222,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "CookieStore is not available on this JavaScript host",
+      "NotSupportedError", "CookieStore is not available on this JavaScript host",
     )
   }
 }
-

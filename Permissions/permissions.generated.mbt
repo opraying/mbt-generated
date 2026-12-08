@@ -23,7 +23,7 @@ pub extend PermissionState with @debug.Debug::{to_repr}
 ///|
 /// Format `PermissionState` as its WebIDL string.
 /// Docs: https://w3c.github.io/permissions/
-pub impl Show for PermissionState with output(self, logger) {
+pub impl Show for PermissionState with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -69,7 +69,7 @@ pub fn Permissions::as_any(self : Permissions) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Permissions` implements `@JsRuntime.JsValue`.
 /// Docs: https://w3c.github.io/permissions/
-pub impl @JsRuntime.JsValue for Permissions with as_any(self : Permissions) {
+pub impl @JsRuntime.JsValue for Permissions with fn as_any(self : Permissions) {
   self.as_any()
 }
 
@@ -90,18 +90,28 @@ pub fn[S : @JsRuntime.JsValue] Permissions::cast(value : S) -> Permissions? {
 }
 
 ///|
-extern "js" fn permissions_permissions_method_query(permissions_self : Permissions, name : @JsRuntime.Any) -> @JsRuntime.Promise[PermissionStatus] =
+extern "js" fn permissions_permissions_method_query(
+  permissions_self : Permissions,
+  name : @JsRuntime.Any,
+) -> @JsRuntime.Promise[PermissionStatus] =
   #| (permissions_self, name) => permissions_self.query({ name })
 
 ///|
 /// Calls `Permissions.prototype.query({ name })`.
 /// Docs: https://w3c.github.io/permissions/
-pub async fn Permissions::query(self : Permissions, name~ : String) -> PermissionStatus raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { permissions_permissions_method_query(self, @JsRuntime.any(name)) }).wait()
+pub async fn Permissions::query(
+  self : Permissions,
+  name~ : String,
+) -> PermissionStatus raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    permissions_permissions_method_query(self, @JsRuntime.any(name))
+  }).wait()
 }
 
 ///|
-extern "js" fn permissions_permissions_query(name : @JsRuntime.Any) -> @JsRuntime.Promise[PermissionStatus] =
+extern "js" fn permissions_permissions_query(
+  name : @JsRuntime.Any,
+) -> @JsRuntime.Promise[PermissionStatus] =
   #| (name) => {
   #|   const _i = {};
   #|   _i.name = name;
@@ -114,7 +124,9 @@ extern "js" fn permissions_permissions_query(name : @JsRuntime.Any) -> @JsRuntim
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Permissions/query
 pub async fn query(name~ : String) -> PermissionStatus raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.try_promise(fn() { permissions_permissions_query(@JsRuntime.any(name)) }).wait()
+  @JsRuntime.try_promise(fn() {
+    permissions_permissions_query(@JsRuntime.any(name))
+  }).wait()
 }
 
 ///|
@@ -131,7 +143,9 @@ pub fn PermissionStatus::as_any(self : PermissionStatus) -> @JsRuntime.Any = "%i
 ///|
 /// `PermissionStatus` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PermissionStatus
-pub impl @JsRuntime.JsValue for PermissionStatus with as_any(self : PermissionStatus) {
+pub impl @JsRuntime.JsValue for PermissionStatus with fn as_any(
+  self : PermissionStatus,
+) {
   self.as_any()
 }
 
@@ -142,7 +156,9 @@ extern "js" fn permissions_permissionstatus_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof PermissionStatus` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PermissionStatus
-pub fn[S : @JsRuntime.JsValue] PermissionStatus::cast(value : S) -> PermissionStatus? {
+pub fn[S : @JsRuntime.JsValue] PermissionStatus::cast(
+  value : S,
+) -> PermissionStatus? {
   let raw = value.as_any()
   if permissions_permissionstatus_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -152,7 +168,9 @@ pub fn[S : @JsRuntime.JsValue] PermissionStatus::cast(value : S) -> PermissionSt
 }
 
 ///|
-extern "js" fn permissions_permissionstatus_get_state(permissionstatus_self : PermissionStatus) -> String =
+extern "js" fn permissions_permissionstatus_get_state(
+  permissionstatus_self : PermissionStatus,
+) -> String =
   #| (permissionstatus_self) => permissionstatus_self.state
 
 ///|
@@ -163,7 +181,9 @@ pub fn PermissionStatus::state(self : PermissionStatus) -> String {
 }
 
 ///|
-extern "js" fn permissions_permissionstatus_get_name(permissionstatus_self : PermissionStatus) -> String =
+extern "js" fn permissions_permissionstatus_get_name(
+  permissionstatus_self : PermissionStatus,
+) -> String =
   #| (permissionstatus_self) => permissionstatus_self.name
 
 ///|
@@ -193,9 +213,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "Permissions is not available on this JavaScript host",
+      "NotSupportedError", "Permissions is not available on this JavaScript host",
     )
   }
 }
-

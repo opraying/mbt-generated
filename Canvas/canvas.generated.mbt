@@ -23,7 +23,7 @@ pub extend CanvasLineCap with @debug.Debug::{to_repr}
 ///|
 /// Format `CanvasLineCap` as its WebIDL string.
 /// Docs: https://html.spec.whatwg.org/multipage/canvas.html
-pub impl Show for CanvasLineCap with output(self, logger) {
+pub impl Show for CanvasLineCap with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -77,7 +77,7 @@ pub extend CanvasFillRule with @debug.Debug::{to_repr}
 ///|
 /// Format `CanvasFillRule` as its WebIDL string.
 /// Docs: https://html.spec.whatwg.org/multipage/canvas.html
-pub impl Show for CanvasFillRule with output(self, logger) {
+pub impl Show for CanvasFillRule with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -130,7 +130,7 @@ pub extend CanvasLineJoin with @debug.Debug::{to_repr}
 ///|
 /// Format `CanvasLineJoin` as its WebIDL string.
 /// Docs: https://html.spec.whatwg.org/multipage/canvas.html
-pub impl Show for CanvasLineJoin with output(self, logger) {
+pub impl Show for CanvasLineJoin with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -184,7 +184,7 @@ pub extend CanvasColorType with @debug.Debug::{to_repr}
 ///|
 /// Format `CanvasColorType` as its WebIDL string.
 /// Docs: https://html.spec.whatwg.org/multipage/canvas.html
-pub impl Show for CanvasColorType with output(self, logger) {
+pub impl Show for CanvasColorType with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -237,7 +237,7 @@ pub extend CanvasDirection with @debug.Debug::{to_repr}
 ///|
 /// Format `CanvasDirection` as its WebIDL string.
 /// Docs: https://html.spec.whatwg.org/multipage/canvas.html
-pub impl Show for CanvasDirection with output(self, logger) {
+pub impl Show for CanvasDirection with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -294,7 +294,7 @@ pub extend CanvasTextAlign with @debug.Debug::{to_repr}
 ///|
 /// Format `CanvasTextAlign` as its WebIDL string.
 /// Docs: https://html.spec.whatwg.org/multipage/canvas.html
-pub impl Show for CanvasTextAlign with output(self, logger) {
+pub impl Show for CanvasTextAlign with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -353,7 +353,7 @@ pub extend CanvasFontKerning with @debug.Debug::{to_repr}
 ///|
 /// Format `CanvasFontKerning` as its WebIDL string.
 /// Docs: https://html.spec.whatwg.org/multipage/canvas.html
-pub impl Show for CanvasFontKerning with output(self, logger) {
+pub impl Show for CanvasFontKerning with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -414,7 +414,7 @@ pub extend CanvasFontStretch with @debug.Debug::{to_repr}
 ///|
 /// Format `CanvasFontStretch` as its WebIDL string.
 /// Docs: https://html.spec.whatwg.org/multipage/canvas.html
-pub impl Show for CanvasFontStretch with output(self, logger) {
+pub impl Show for CanvasFontStretch with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -484,7 +484,7 @@ pub extend CanvasTextBaseline with @debug.Debug::{to_repr}
 ///|
 /// Format `CanvasTextBaseline` as its WebIDL string.
 /// Docs: https://html.spec.whatwg.org/multipage/canvas.html
-pub impl Show for CanvasTextBaseline with output(self, logger) {
+pub impl Show for CanvasTextBaseline with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -546,7 +546,7 @@ pub extend CanvasTextRendering with @debug.Debug::{to_repr}
 ///|
 /// Format `CanvasTextRendering` as its WebIDL string.
 /// Docs: https://html.spec.whatwg.org/multipage/canvas.html
-pub impl Show for CanvasTextRendering with output(self, logger) {
+pub impl Show for CanvasTextRendering with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -602,7 +602,7 @@ pub extend ImageDataPixelFormat with @debug.Debug::{to_repr}
 ///|
 /// Format `ImageDataPixelFormat` as its WebIDL string.
 /// Docs: https://html.spec.whatwg.org/multipage/canvas.html
-pub impl Show for ImageDataPixelFormat with output(self, logger) {
+pub impl Show for ImageDataPixelFormat with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -656,7 +656,7 @@ pub extend PredefinedColorSpace with @debug.Debug::{to_repr}
 ///|
 /// Format `PredefinedColorSpace` as its WebIDL string.
 /// Docs: https://html.spec.whatwg.org/multipage/canvas.html
-pub impl Show for PredefinedColorSpace with output(self, logger) {
+pub impl Show for PredefinedColorSpace with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -717,7 +717,7 @@ pub extend CanvasFontVariantCaps with @debug.Debug::{to_repr}
 ///|
 /// Format `CanvasFontVariantCaps` as its WebIDL string.
 /// Docs: https://html.spec.whatwg.org/multipage/canvas.html
-pub impl Show for CanvasFontVariantCaps with output(self, logger) {
+pub impl Show for CanvasFontVariantCaps with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -779,7 +779,7 @@ pub extend CanvasToneMappingMode with @debug.Debug::{to_repr}
 ///|
 /// Format `CanvasToneMappingMode` as its WebIDL string.
 /// Docs: https://html.spec.whatwg.org/multipage/canvas.html
-pub impl Show for CanvasToneMappingMode with output(self, logger) {
+pub impl Show for CanvasToneMappingMode with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -832,7 +832,7 @@ pub extend ImageSmoothingQuality with @debug.Debug::{to_repr}
 ///|
 /// Format `ImageSmoothingQuality` as its WebIDL string.
 /// Docs: https://html.spec.whatwg.org/multipage/canvas.html
-pub impl Show for ImageSmoothingQuality with output(self, logger) {
+pub impl Show for ImageSmoothingQuality with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -889,7 +889,7 @@ pub extend OffscreenRenderingContextId with @debug.Debug::{to_repr}
 ///|
 /// Format `OffscreenRenderingContextId` as its WebIDL string.
 /// Docs: https://html.spec.whatwg.org/multipage/canvas.html
-pub impl Show for OffscreenRenderingContextId with output(self, logger) {
+pub impl Show for OffscreenRenderingContextId with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -901,7 +901,9 @@ pub extend OffscreenRenderingContextId with Show::{output}
 ///|
 /// Convert `OffscreenRenderingContextId` to its JavaScript string value.
 /// Docs: https://html.spec.whatwg.org/multipage/canvas.html
-pub fn OffscreenRenderingContextId::to_string(self : OffscreenRenderingContextId) -> String {
+pub fn OffscreenRenderingContextId::to_string(
+  self : OffscreenRenderingContextId,
+) -> String {
   match self {
     V2d => "2d"
     Bitmaprenderer => "bitmaprenderer"
@@ -914,7 +916,9 @@ pub fn OffscreenRenderingContextId::to_string(self : OffscreenRenderingContextId
 ///|
 /// Parse `OffscreenRenderingContextId` from its JavaScript string value.
 /// Docs: https://html.spec.whatwg.org/multipage/canvas.html
-pub fn OffscreenRenderingContextId::from_string(s : String) -> OffscreenRenderingContextId? {
+pub fn OffscreenRenderingContextId::from_string(
+  s : String,
+) -> OffscreenRenderingContextId? {
   match s {
     "2d" => Some(V2d)
     "bitmaprenderer" => Some(Bitmaprenderer)
@@ -939,7 +943,7 @@ pub fn Path2D::as_any(self : Path2D) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Path2D` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Path2D
-pub impl @JsRuntime.JsValue for Path2D with as_any(self : Path2D) {
+pub impl @JsRuntime.JsValue for Path2D with fn as_any(self : Path2D) {
   self.as_any()
 }
 
@@ -969,11 +973,30 @@ extern "js" fn canvas_path2d_new(path : @JsRuntime.Any) -> Path2D =
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Path2D/Path2D
 pub fn Path2D::new(path? : @JsRuntime.Any) -> Path2D raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_path2d_new(@JsRuntime.from_option_undef(path))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(canvas_path2d_new(@JsRuntime.from_option_undef(path)))
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_path2d_add_path(path2d_self : Path2D, path : Path2D, a : @JsRuntime.Any, b : @JsRuntime.Any, c : @JsRuntime.Any, d : @JsRuntime.Any, e : @JsRuntime.Any, f : @JsRuntime.Any, m11 : @JsRuntime.Any, m12 : @JsRuntime.Any, m21 : @JsRuntime.Any, m22 : @JsRuntime.Any, m41 : @JsRuntime.Any, m42 : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_path2d_add_path(
+  path2d_self : Path2D,
+  path : Path2D,
+  a : @JsRuntime.Any,
+  b : @JsRuntime.Any,
+  c : @JsRuntime.Any,
+  d : @JsRuntime.Any,
+  e : @JsRuntime.Any,
+  f : @JsRuntime.Any,
+  m11 : @JsRuntime.Any,
+  m12 : @JsRuntime.Any,
+  m21 : @JsRuntime.Any,
+  m22 : @JsRuntime.Any,
+  m41 : @JsRuntime.Any,
+  m42 : @JsRuntime.Any,
+) -> Unit =
   #| (path2d_self, path, a, b, c, d, e, f, m11, m12, m21, m22, m41, m42) => {
   #|   let _i;
   #|   if (a !== undefined) (_i || (_i = {})).a = a;
@@ -994,11 +1017,43 @@ extern "js" fn canvas_path2d_add_path(path2d_self : Path2D, path : Path2D, a : @
 ///|
 /// Calls `Path2D.prototype.addPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Path2D/addPath
-pub fn Path2D::add_path(self : Path2D, path : Path2D, a? : Double, b? : Double, c? : Double, d? : Double, e? : Double, f? : Double, m11? : Double, m12? : Double, m21? : Double, m22? : Double, m41? : Double, m42? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_path2d_add_path(self, path, @JsRuntime.from_option_undef(a), @JsRuntime.from_option_undef(b), @JsRuntime.from_option_undef(c), @JsRuntime.from_option_undef(d), @JsRuntime.from_option_undef(e), @JsRuntime.from_option_undef(f), @JsRuntime.from_option_undef(m11), @JsRuntime.from_option_undef(m12), @JsRuntime.from_option_undef(m21), @JsRuntime.from_option_undef(m22), @JsRuntime.from_option_undef(m41), @JsRuntime.from_option_undef(m42))
-    @JsRuntime.undefined()
-  }))
+pub fn Path2D::add_path(
+  self : Path2D,
+  path : Path2D,
+  a? : Double,
+  b? : Double,
+  c? : Double,
+  d? : Double,
+  e? : Double,
+  f? : Double,
+  m11? : Double,
+  m12? : Double,
+  m21? : Double,
+  m22? : Double,
+  m41? : Double,
+  m42? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_path2d_add_path(
+        self,
+        path,
+        @JsRuntime.from_option_undef(a),
+        @JsRuntime.from_option_undef(b),
+        @JsRuntime.from_option_undef(c),
+        @JsRuntime.from_option_undef(d),
+        @JsRuntime.from_option_undef(e),
+        @JsRuntime.from_option_undef(f),
+        @JsRuntime.from_option_undef(m11),
+        @JsRuntime.from_option_undef(m12),
+        @JsRuntime.from_option_undef(m21),
+        @JsRuntime.from_option_undef(m22),
+        @JsRuntime.from_option_undef(m41),
+        @JsRuntime.from_option_undef(m42),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1009,136 +1064,301 @@ extern "js" fn canvas_path2d_close_path(path2d_self : Path2D) -> Unit =
 /// Calls `Path2D.prototype.closePath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Path2D/closePath
 pub fn Path2D::close_path(self : Path2D) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_path2d_close_path(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_path2d_close_path(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_path2d_move_to(path2d_self : Path2D, x : Double, y : Double) -> Unit =
+extern "js" fn canvas_path2d_move_to(
+  path2d_self : Path2D,
+  x : Double,
+  y : Double,
+) -> Unit =
   #| (path2d_self, x, y) => path2d_self.moveTo(x, y)
 
 ///|
 /// Calls `Path2D.prototype.moveTo()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Path2D/moveTo
-pub fn Path2D::move_to(self : Path2D, x : Double, y : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_path2d_move_to(self, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn Path2D::move_to(
+  self : Path2D,
+  x : Double,
+  y : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_path2d_move_to(self, x, y)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_path2d_line_to(path2d_self : Path2D, x : Double, y : Double) -> Unit =
+extern "js" fn canvas_path2d_line_to(
+  path2d_self : Path2D,
+  x : Double,
+  y : Double,
+) -> Unit =
   #| (path2d_self, x, y) => path2d_self.lineTo(x, y)
 
 ///|
 /// Calls `Path2D.prototype.lineTo()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Path2D/lineTo
-pub fn Path2D::line_to(self : Path2D, x : Double, y : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_path2d_line_to(self, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn Path2D::line_to(
+  self : Path2D,
+  x : Double,
+  y : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_path2d_line_to(self, x, y)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_path2d_quadratic_curve_to(path2d_self : Path2D, cpx : Double, cpy : Double, x : Double, y : Double) -> Unit =
+extern "js" fn canvas_path2d_quadratic_curve_to(
+  path2d_self : Path2D,
+  cpx : Double,
+  cpy : Double,
+  x : Double,
+  y : Double,
+) -> Unit =
   #| (path2d_self, cpx, cpy, x, y) => path2d_self.quadraticCurveTo(cpx, cpy, x, y)
 
 ///|
 /// Calls `Path2D.prototype.quadraticCurveTo()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Path2D/quadraticCurveTo
-pub fn Path2D::quadratic_curve_to(self : Path2D, cpx : Double, cpy : Double, x : Double, y : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_path2d_quadratic_curve_to(self, cpx, cpy, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn Path2D::quadratic_curve_to(
+  self : Path2D,
+  cpx : Double,
+  cpy : Double,
+  x : Double,
+  y : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_path2d_quadratic_curve_to(self, cpx, cpy, x, y)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_path2d_bezier_curve_to(path2d_self : Path2D, cp1x : Double, cp1y : Double, cp2x : Double, cp2y : Double, x : Double, y : Double) -> Unit =
+extern "js" fn canvas_path2d_bezier_curve_to(
+  path2d_self : Path2D,
+  cp1x : Double,
+  cp1y : Double,
+  cp2x : Double,
+  cp2y : Double,
+  x : Double,
+  y : Double,
+) -> Unit =
   #| (path2d_self, cp1x, cp1y, cp2x, cp2y, x, y) => path2d_self.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, x, y)
 
 ///|
 /// Calls `Path2D.prototype.bezierCurveTo()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Path2D/bezierCurveTo
-pub fn Path2D::bezier_curve_to(self : Path2D, cp1x : Double, cp1y : Double, cp2x : Double, cp2y : Double, x : Double, y : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_path2d_bezier_curve_to(self, cp1x, cp1y, cp2x, cp2y, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn Path2D::bezier_curve_to(
+  self : Path2D,
+  cp1x : Double,
+  cp1y : Double,
+  cp2x : Double,
+  cp2y : Double,
+  x : Double,
+  y : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_path2d_bezier_curve_to(self, cp1x, cp1y, cp2x, cp2y, x, y)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_path2d_arc_to(path2d_self : Path2D, x1 : Double, y1 : Double, x2 : Double, y2 : Double, radius : Double) -> Unit =
+extern "js" fn canvas_path2d_arc_to(
+  path2d_self : Path2D,
+  x1 : Double,
+  y1 : Double,
+  x2 : Double,
+  y2 : Double,
+  radius : Double,
+) -> Unit =
   #| (path2d_self, x1, y1, x2, y2, radius) => path2d_self.arcTo(x1, y1, x2, y2, radius)
 
 ///|
 /// Calls `Path2D.prototype.arcTo()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Path2D/arcTo
-pub fn Path2D::arc_to(self : Path2D, x1 : Double, y1 : Double, x2 : Double, y2 : Double, radius : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_path2d_arc_to(self, x1, y1, x2, y2, radius)
-    @JsRuntime.undefined()
-  }))
+pub fn Path2D::arc_to(
+  self : Path2D,
+  x1 : Double,
+  y1 : Double,
+  x2 : Double,
+  y2 : Double,
+  radius : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_path2d_arc_to(self, x1, y1, x2, y2, radius)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_path2d_rect(path2d_self : Path2D, x : Double, y : Double, w : Double, h : Double) -> Unit =
+extern "js" fn canvas_path2d_rect(
+  path2d_self : Path2D,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+) -> Unit =
   #| (path2d_self, x, y, w, h) => path2d_self.rect(x, y, w, h)
 
 ///|
 /// Calls `Path2D.prototype.rect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Path2D/rect
-pub fn Path2D::rect(self : Path2D, x : Double, y : Double, w : Double, h : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_path2d_rect(self, x, y, w, h)
-    @JsRuntime.undefined()
-  }))
+pub fn Path2D::rect(
+  self : Path2D,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_path2d_rect(self, x, y, w, h)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_path2d_round_rect(path2d_self : Path2D, x : Double, y : Double, w : Double, h : Double, radii : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_path2d_round_rect(
+  path2d_self : Path2D,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+  radii : @JsRuntime.Any,
+) -> Unit =
   #| (path2d_self, x, y, w, h, radii) => path2d_self.roundRect(x, y, w, h, radii)
 
 ///|
 /// Calls `Path2D.prototype.roundRect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Path2D/roundRect
-pub fn Path2D::round_rect(self : Path2D, x : Double, y : Double, w : Double, h : Double, radii? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_path2d_round_rect(self, x, y, w, h, @JsRuntime.from_option_undef(radii))
-    @JsRuntime.undefined()
-  }))
+pub fn Path2D::round_rect(
+  self : Path2D,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+  radii? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_path2d_round_rect(
+        self,
+        x,
+        y,
+        w,
+        h,
+        @JsRuntime.from_option_undef(radii),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_path2d_arc(path2d_self : Path2D, x : Double, y : Double, radius : Double, start_angle : Double, end_angle : Double, counterclockwise : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_path2d_arc(
+  path2d_self : Path2D,
+  x : Double,
+  y : Double,
+  radius : Double,
+  start_angle : Double,
+  end_angle : Double,
+  counterclockwise : @JsRuntime.Any,
+) -> Unit =
   #| (path2d_self, x, y, radius, start_angle, end_angle, counterclockwise) => path2d_self.arc(x, y, radius, start_angle, end_angle, counterclockwise)
 
 ///|
 /// Calls `Path2D.prototype.arc()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Path2D/arc
-pub fn Path2D::arc(self : Path2D, x : Double, y : Double, radius : Double, start_angle : Double, end_angle : Double, counterclockwise? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_path2d_arc(self, x, y, radius, start_angle, end_angle, @JsRuntime.from_option_undef(counterclockwise))
-    @JsRuntime.undefined()
-  }))
+pub fn Path2D::arc(
+  self : Path2D,
+  x : Double,
+  y : Double,
+  radius : Double,
+  start_angle : Double,
+  end_angle : Double,
+  counterclockwise? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_path2d_arc(
+        self,
+        x,
+        y,
+        radius,
+        start_angle,
+        end_angle,
+        @JsRuntime.from_option_undef(counterclockwise),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_path2d_ellipse(path2d_self : Path2D, x : Double, y : Double, radius_x : Double, radius_y : Double, rotation : Double, start_angle : Double, end_angle : Double, counterclockwise : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_path2d_ellipse(
+  path2d_self : Path2D,
+  x : Double,
+  y : Double,
+  radius_x : Double,
+  radius_y : Double,
+  rotation : Double,
+  start_angle : Double,
+  end_angle : Double,
+  counterclockwise : @JsRuntime.Any,
+) -> Unit =
   #| (path2d_self, x, y, radius_x, radius_y, rotation, start_angle, end_angle, counterclockwise) => path2d_self.ellipse(x, y, radius_x, radius_y, rotation, start_angle, end_angle, counterclockwise)
 
 ///|
 /// Calls `Path2D.prototype.ellipse()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Path2D/ellipse
-pub fn Path2D::ellipse(self : Path2D, x : Double, y : Double, radius_x : Double, radius_y : Double, rotation : Double, start_angle : Double, end_angle : Double, counterclockwise? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_path2d_ellipse(self, x, y, radius_x, radius_y, rotation, start_angle, end_angle, @JsRuntime.from_option_undef(counterclockwise))
-    @JsRuntime.undefined()
-  }))
+pub fn Path2D::ellipse(
+  self : Path2D,
+  x : Double,
+  y : Double,
+  radius_x : Double,
+  radius_y : Double,
+  rotation : Double,
+  start_angle : Double,
+  end_angle : Double,
+  counterclockwise? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_path2d_ellipse(
+        self,
+        x,
+        y,
+        radius_x,
+        radius_y,
+        rotation,
+        start_angle,
+        end_angle,
+        @JsRuntime.from_option_undef(counterclockwise),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1155,7 +1375,7 @@ pub fn ImageData::as_any(self : ImageData) -> @JsRuntime.Any = "%identity"
 ///|
 /// `ImageData` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ImageData
-pub impl @JsRuntime.JsValue for ImageData with as_any(self : ImageData) {
+pub impl @JsRuntime.JsValue for ImageData with fn as_any(self : ImageData) {
   self.as_any()
 }
 
@@ -1176,7 +1396,12 @@ pub fn[S : @JsRuntime.JsValue] ImageData::cast(value : S) -> ImageData? {
 }
 
 ///|
-extern "js" fn canvas_imagedata_new(sw : Int, sh : Int, color_space : @JsRuntime.Any, pixel_format : @JsRuntime.Any) -> ImageData =
+extern "js" fn canvas_imagedata_new(
+  sw : Int32,
+  sh : Int32,
+  color_space : @JsRuntime.Any,
+  pixel_format : @JsRuntime.Any,
+) -> ImageData =
   #| (sw, sh, color_space, pixel_format) => {
   #|   let _i;
   #|   if (color_space !== undefined) (_i || (_i = {})).colorSpace = color_space;
@@ -1188,13 +1413,37 @@ extern "js" fn canvas_imagedata_new(sw : Int, sh : Int, color_space : @JsRuntime
 /// Creates a `ImageData` (`new ImageData(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ImageData/ImageData
-pub fn ImageData::new(sw : Int, sh : Int, color_space? : PredefinedColorSpace, pixel_format? : ImageDataPixelFormat) -> ImageData raise @JsRuntime.JsError {
+pub fn ImageData::new(
+  sw : Int32,
+  sh : Int32,
+  color_space? : PredefinedColorSpace,
+  pixel_format? : ImageDataPixelFormat,
+) -> ImageData raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_imagedata_new(sw, sh, @JsRuntime.from_option_undef(color_space.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(pixel_format.map(fn(v) { v.to_string() })))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_imagedata_new(
+          sw,
+          sh,
+          @JsRuntime.from_option_undef(color_space.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(
+            pixel_format.map(fn(v) { v.to_string() }),
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_imagedata_new_with_data(data : FixedArray[Byte], sw : Int, sh : @JsRuntime.Any, color_space : @JsRuntime.Any, pixel_format : @JsRuntime.Any) -> ImageData =
+extern "js" fn canvas_imagedata_new_with_data(
+  data : FixedArray[Byte],
+  sw : Int32,
+  sh : @JsRuntime.Any,
+  color_space : @JsRuntime.Any,
+  pixel_format : @JsRuntime.Any,
+) -> ImageData =
   #| (data, sw, sh, color_space, pixel_format) => {
   #|   let _i;
   #|   if (color_space !== undefined) (_i || (_i = {})).colorSpace = color_space;
@@ -1206,35 +1455,61 @@ extern "js" fn canvas_imagedata_new_with_data(data : FixedArray[Byte], sw : Int,
 /// Creates a `ImageData` (`new ImageData(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ImageData/ImageData
-pub fn ImageData::from_data(data : FixedArray[Byte], sw : Int, sh? : Int, color_space? : PredefinedColorSpace, pixel_format? : ImageDataPixelFormat) -> ImageData raise @JsRuntime.JsError {
+pub fn ImageData::from_data(
+  data : FixedArray[Byte],
+  sw : Int32,
+  sh? : Int32,
+  color_space? : PredefinedColorSpace,
+  pixel_format? : ImageDataPixelFormat,
+) -> ImageData raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_imagedata_new_with_data(data, sw, @JsRuntime.from_option_undef(sh), @JsRuntime.from_option_undef(color_space.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(pixel_format.map(fn(v) { v.to_string() })))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_imagedata_new_with_data(
+          data,
+          sw,
+          @JsRuntime.from_option_undef(sh),
+          @JsRuntime.from_option_undef(color_space.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(
+            pixel_format.map(fn(v) { v.to_string() }),
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_imagedata_get_width(imagedata_self : ImageData) -> @JsRuntime.Any =
+extern "js" fn canvas_imagedata_get_width(
+  imagedata_self : ImageData,
+) -> @JsRuntime.Any =
   #| (imagedata_self) => ((imagedata_self.width) | 0)
 
 ///|
 /// Reads `ImageData.prototype.width`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ImageData/width
-pub fn ImageData::width(self : ImageData) -> Int {
+pub fn ImageData::width(self : ImageData) -> Int32 {
   @JsRuntime.to_int32(canvas_imagedata_get_width(self))
 }
 
 ///|
-extern "js" fn canvas_imagedata_get_height(imagedata_self : ImageData) -> @JsRuntime.Any =
+extern "js" fn canvas_imagedata_get_height(
+  imagedata_self : ImageData,
+) -> @JsRuntime.Any =
   #| (imagedata_self) => ((imagedata_self.height) | 0)
 
 ///|
 /// Reads `ImageData.prototype.height`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ImageData/height
-pub fn ImageData::height(self : ImageData) -> Int {
+pub fn ImageData::height(self : ImageData) -> Int32 {
   @JsRuntime.to_int32(canvas_imagedata_get_height(self))
 }
 
 ///|
-extern "js" fn canvas_imagedata_get_data(imagedata_self : ImageData) -> FixedArray[Byte] =
+extern "js" fn canvas_imagedata_get_data(
+  imagedata_self : ImageData,
+) -> FixedArray[Byte] =
   #| (imagedata_self) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(imagedata_self.data)
 
 ///|
@@ -1245,25 +1520,37 @@ pub fn ImageData::data(self : ImageData) -> FixedArray[Byte] {
 }
 
 ///|
-extern "js" fn canvas_imagedata_get_pixel_format(imagedata_self : ImageData) -> String =
+extern "js" fn canvas_imagedata_get_pixel_format(
+  imagedata_self : ImageData,
+) -> String =
   #| (imagedata_self) => imagedata_self.pixelFormat
 
 ///|
 /// Reads `ImageData.prototype.pixelFormat`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ImageData/pixelFormat
 pub fn ImageData::pixel_format(self : ImageData) -> ImageDataPixelFormat {
-  (match ImageDataPixelFormat::from_string(canvas_imagedata_get_pixel_format(self)) { Some(v) => v; None => abort("unexpected ImageDataPixelFormat") })
+  match
+    ImageDataPixelFormat::from_string(canvas_imagedata_get_pixel_format(self)) {
+    Some(v) => v
+    None => abort("unexpected ImageDataPixelFormat")
+  }
 }
 
 ///|
-extern "js" fn canvas_imagedata_get_color_space(imagedata_self : ImageData) -> String =
+extern "js" fn canvas_imagedata_get_color_space(
+  imagedata_self : ImageData,
+) -> String =
   #| (imagedata_self) => imagedata_self.colorSpace
 
 ///|
 /// Reads `ImageData.prototype.colorSpace`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ImageData/colorSpace
 pub fn ImageData::color_space(self : ImageData) -> PredefinedColorSpace {
-  (match PredefinedColorSpace::from_string(canvas_imagedata_get_color_space(self)) { Some(v) => v; None => abort("unexpected PredefinedColorSpace") })
+  match
+    PredefinedColorSpace::from_string(canvas_imagedata_get_color_space(self)) {
+    Some(v) => v
+    None => abort("unexpected PredefinedColorSpace")
+  }
 }
 
 ///|
@@ -1280,7 +1567,7 @@ pub fn ImageBitmap::as_any(self : ImageBitmap) -> @JsRuntime.Any = "%identity"
 ///|
 /// `ImageBitmap` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ImageBitmap
-pub impl @JsRuntime.JsValue for ImageBitmap with as_any(self : ImageBitmap) {
+pub impl @JsRuntime.JsValue for ImageBitmap with fn as_any(self : ImageBitmap) {
   self.as_any()
 }
 
@@ -1301,24 +1588,28 @@ pub fn[S : @JsRuntime.JsValue] ImageBitmap::cast(value : S) -> ImageBitmap? {
 }
 
 ///|
-extern "js" fn canvas_imagebitmap_get_width(imagebitmap_self : ImageBitmap) -> @JsRuntime.Any =
+extern "js" fn canvas_imagebitmap_get_width(
+  imagebitmap_self : ImageBitmap,
+) -> @JsRuntime.Any =
   #| (imagebitmap_self) => ((imagebitmap_self.width) | 0)
 
 ///|
 /// Reads `ImageBitmap.prototype.width`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ImageBitmap/width
-pub fn ImageBitmap::width(self : ImageBitmap) -> Int {
+pub fn ImageBitmap::width(self : ImageBitmap) -> Int32 {
   @JsRuntime.to_int32(canvas_imagebitmap_get_width(self))
 }
 
 ///|
-extern "js" fn canvas_imagebitmap_get_height(imagebitmap_self : ImageBitmap) -> @JsRuntime.Any =
+extern "js" fn canvas_imagebitmap_get_height(
+  imagebitmap_self : ImageBitmap,
+) -> @JsRuntime.Any =
   #| (imagebitmap_self) => ((imagebitmap_self.height) | 0)
 
 ///|
 /// Reads `ImageBitmap.prototype.height`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ImageBitmap/height
-pub fn ImageBitmap::height(self : ImageBitmap) -> Int {
+pub fn ImageBitmap::height(self : ImageBitmap) -> Int32 {
   @JsRuntime.to_int32(canvas_imagebitmap_get_height(self))
 }
 
@@ -1330,10 +1621,12 @@ extern "js" fn canvas_imagebitmap_close(imagebitmap_self : ImageBitmap) -> Unit 
 /// Calls `ImageBitmap.prototype.close()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ImageBitmap/close
 pub fn ImageBitmap::close(self : ImageBitmap) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_imagebitmap_close(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_imagebitmap_close(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1350,7 +1643,7 @@ pub fn TextMetrics::as_any(self : TextMetrics) -> @JsRuntime.Any = "%identity"
 ///|
 /// `TextMetrics` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TextMetrics
-pub impl @JsRuntime.JsValue for TextMetrics with as_any(self : TextMetrics) {
+pub impl @JsRuntime.JsValue for TextMetrics with fn as_any(self : TextMetrics) {
   self.as_any()
 }
 
@@ -1371,7 +1664,9 @@ pub fn[S : @JsRuntime.JsValue] TextMetrics::cast(value : S) -> TextMetrics? {
 }
 
 ///|
-extern "js" fn canvas_textmetrics_get_width(textmetrics_self : TextMetrics) -> Double =
+extern "js" fn canvas_textmetrics_get_width(
+  textmetrics_self : TextMetrics,
+) -> Double =
   #| (textmetrics_self) => textmetrics_self.width
 
 ///|
@@ -1382,7 +1677,9 @@ pub fn TextMetrics::width(self : TextMetrics) -> Double {
 }
 
 ///|
-extern "js" fn canvas_textmetrics_get_actual_bounding_box_left(textmetrics_self : TextMetrics) -> Double =
+extern "js" fn canvas_textmetrics_get_actual_bounding_box_left(
+  textmetrics_self : TextMetrics,
+) -> Double =
   #| (textmetrics_self) => textmetrics_self.actualBoundingBoxLeft
 
 ///|
@@ -1393,7 +1690,9 @@ pub fn TextMetrics::actual_bounding_box_left(self : TextMetrics) -> Double {
 }
 
 ///|
-extern "js" fn canvas_textmetrics_get_actual_bounding_box_right(textmetrics_self : TextMetrics) -> Double =
+extern "js" fn canvas_textmetrics_get_actual_bounding_box_right(
+  textmetrics_self : TextMetrics,
+) -> Double =
   #| (textmetrics_self) => textmetrics_self.actualBoundingBoxRight
 
 ///|
@@ -1404,7 +1703,9 @@ pub fn TextMetrics::actual_bounding_box_right(self : TextMetrics) -> Double {
 }
 
 ///|
-extern "js" fn canvas_textmetrics_get_font_bounding_box_ascent(textmetrics_self : TextMetrics) -> Double =
+extern "js" fn canvas_textmetrics_get_font_bounding_box_ascent(
+  textmetrics_self : TextMetrics,
+) -> Double =
   #| (textmetrics_self) => textmetrics_self.fontBoundingBoxAscent
 
 ///|
@@ -1415,7 +1716,9 @@ pub fn TextMetrics::font_bounding_box_ascent(self : TextMetrics) -> Double {
 }
 
 ///|
-extern "js" fn canvas_textmetrics_get_font_bounding_box_descent(textmetrics_self : TextMetrics) -> Double =
+extern "js" fn canvas_textmetrics_get_font_bounding_box_descent(
+  textmetrics_self : TextMetrics,
+) -> Double =
   #| (textmetrics_self) => textmetrics_self.fontBoundingBoxDescent
 
 ///|
@@ -1426,7 +1729,9 @@ pub fn TextMetrics::font_bounding_box_descent(self : TextMetrics) -> Double {
 }
 
 ///|
-extern "js" fn canvas_textmetrics_get_actual_bounding_box_ascent(textmetrics_self : TextMetrics) -> Double =
+extern "js" fn canvas_textmetrics_get_actual_bounding_box_ascent(
+  textmetrics_self : TextMetrics,
+) -> Double =
   #| (textmetrics_self) => textmetrics_self.actualBoundingBoxAscent
 
 ///|
@@ -1437,7 +1742,9 @@ pub fn TextMetrics::actual_bounding_box_ascent(self : TextMetrics) -> Double {
 }
 
 ///|
-extern "js" fn canvas_textmetrics_get_actual_bounding_box_descent(textmetrics_self : TextMetrics) -> Double =
+extern "js" fn canvas_textmetrics_get_actual_bounding_box_descent(
+  textmetrics_self : TextMetrics,
+) -> Double =
   #| (textmetrics_self) => textmetrics_self.actualBoundingBoxDescent
 
 ///|
@@ -1448,7 +1755,9 @@ pub fn TextMetrics::actual_bounding_box_descent(self : TextMetrics) -> Double {
 }
 
 ///|
-extern "js" fn canvas_textmetrics_get_em_height_ascent(textmetrics_self : TextMetrics) -> Double =
+extern "js" fn canvas_textmetrics_get_em_height_ascent(
+  textmetrics_self : TextMetrics,
+) -> Double =
   #| (textmetrics_self) => textmetrics_self.emHeightAscent
 
 ///|
@@ -1459,7 +1768,9 @@ pub fn TextMetrics::em_height_ascent(self : TextMetrics) -> Double {
 }
 
 ///|
-extern "js" fn canvas_textmetrics_get_em_height_descent(textmetrics_self : TextMetrics) -> Double =
+extern "js" fn canvas_textmetrics_get_em_height_descent(
+  textmetrics_self : TextMetrics,
+) -> Double =
   #| (textmetrics_self) => textmetrics_self.emHeightDescent
 
 ///|
@@ -1470,7 +1781,9 @@ pub fn TextMetrics::em_height_descent(self : TextMetrics) -> Double {
 }
 
 ///|
-extern "js" fn canvas_textmetrics_get_hanging_baseline(textmetrics_self : TextMetrics) -> Double =
+extern "js" fn canvas_textmetrics_get_hanging_baseline(
+  textmetrics_self : TextMetrics,
+) -> Double =
   #| (textmetrics_self) => textmetrics_self.hangingBaseline
 
 ///|
@@ -1481,7 +1794,9 @@ pub fn TextMetrics::hanging_baseline(self : TextMetrics) -> Double {
 }
 
 ///|
-extern "js" fn canvas_textmetrics_get_alphabetic_baseline(textmetrics_self : TextMetrics) -> Double =
+extern "js" fn canvas_textmetrics_get_alphabetic_baseline(
+  textmetrics_self : TextMetrics,
+) -> Double =
   #| (textmetrics_self) => textmetrics_self.alphabeticBaseline
 
 ///|
@@ -1492,7 +1807,9 @@ pub fn TextMetrics::alphabetic_baseline(self : TextMetrics) -> Double {
 }
 
 ///|
-extern "js" fn canvas_textmetrics_get_ideographic_baseline(textmetrics_self : TextMetrics) -> Double =
+extern "js" fn canvas_textmetrics_get_ideographic_baseline(
+  textmetrics_self : TextMetrics,
+) -> Double =
   #| (textmetrics_self) => textmetrics_self.ideographicBaseline
 
 ///|
@@ -1516,7 +1833,9 @@ pub fn CanvasPattern::as_any(self : CanvasPattern) -> @JsRuntime.Any = "%identit
 ///|
 /// `CanvasPattern` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasPattern
-pub impl @JsRuntime.JsValue for CanvasPattern with as_any(self : CanvasPattern) {
+pub impl @JsRuntime.JsValue for CanvasPattern with fn as_any(
+  self : CanvasPattern,
+) {
   self.as_any()
 }
 
@@ -1537,7 +1856,21 @@ pub fn[S : @JsRuntime.JsValue] CanvasPattern::cast(value : S) -> CanvasPattern? 
 }
 
 ///|
-extern "js" fn canvas_canvaspattern_set_transform(canvaspattern_self : CanvasPattern, a : @JsRuntime.Any, b : @JsRuntime.Any, c : @JsRuntime.Any, d : @JsRuntime.Any, e : @JsRuntime.Any, f : @JsRuntime.Any, m11 : @JsRuntime.Any, m12 : @JsRuntime.Any, m21 : @JsRuntime.Any, m22 : @JsRuntime.Any, m41 : @JsRuntime.Any, m42 : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_canvaspattern_set_transform(
+  canvaspattern_self : CanvasPattern,
+  a : @JsRuntime.Any,
+  b : @JsRuntime.Any,
+  c : @JsRuntime.Any,
+  d : @JsRuntime.Any,
+  e : @JsRuntime.Any,
+  f : @JsRuntime.Any,
+  m11 : @JsRuntime.Any,
+  m12 : @JsRuntime.Any,
+  m21 : @JsRuntime.Any,
+  m22 : @JsRuntime.Any,
+  m41 : @JsRuntime.Any,
+  m42 : @JsRuntime.Any,
+) -> Unit =
   #| (canvaspattern_self, a, b, c, d, e, f, m11, m12, m21, m22, m41, m42) => {
   #|   let _i;
   #|   if (a !== undefined) (_i || (_i = {})).a = a;
@@ -1558,11 +1891,41 @@ extern "js" fn canvas_canvaspattern_set_transform(canvaspattern_self : CanvasPat
 ///|
 /// Calls `CanvasPattern.prototype.setTransform()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasPattern/setTransform
-pub fn CanvasPattern::set_transform(self : CanvasPattern, a? : Double, b? : Double, c? : Double, d? : Double, e? : Double, f? : Double, m11? : Double, m12? : Double, m21? : Double, m22? : Double, m41? : Double, m42? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvaspattern_set_transform(self, @JsRuntime.from_option_undef(a), @JsRuntime.from_option_undef(b), @JsRuntime.from_option_undef(c), @JsRuntime.from_option_undef(d), @JsRuntime.from_option_undef(e), @JsRuntime.from_option_undef(f), @JsRuntime.from_option_undef(m11), @JsRuntime.from_option_undef(m12), @JsRuntime.from_option_undef(m21), @JsRuntime.from_option_undef(m22), @JsRuntime.from_option_undef(m41), @JsRuntime.from_option_undef(m42))
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasPattern::set_transform(
+  self : CanvasPattern,
+  a? : Double,
+  b? : Double,
+  c? : Double,
+  d? : Double,
+  e? : Double,
+  f? : Double,
+  m11? : Double,
+  m12? : Double,
+  m21? : Double,
+  m22? : Double,
+  m41? : Double,
+  m42? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvaspattern_set_transform(
+        self,
+        @JsRuntime.from_option_undef(a),
+        @JsRuntime.from_option_undef(b),
+        @JsRuntime.from_option_undef(c),
+        @JsRuntime.from_option_undef(d),
+        @JsRuntime.from_option_undef(e),
+        @JsRuntime.from_option_undef(f),
+        @JsRuntime.from_option_undef(m11),
+        @JsRuntime.from_option_undef(m12),
+        @JsRuntime.from_option_undef(m21),
+        @JsRuntime.from_option_undef(m22),
+        @JsRuntime.from_option_undef(m41),
+        @JsRuntime.from_option_undef(m42),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1579,7 +1942,9 @@ pub fn CanvasGradient::as_any(self : CanvasGradient) -> @JsRuntime.Any = "%ident
 ///|
 /// `CanvasGradient` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasGradient
-pub impl @JsRuntime.JsValue for CanvasGradient with as_any(self : CanvasGradient) {
+pub impl @JsRuntime.JsValue for CanvasGradient with fn as_any(
+  self : CanvasGradient,
+) {
   self.as_any()
 }
 
@@ -1590,7 +1955,9 @@ extern "js" fn canvas_canvasgradient_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof CanvasGradient` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasGradient
-pub fn[S : @JsRuntime.JsValue] CanvasGradient::cast(value : S) -> CanvasGradient? {
+pub fn[S : @JsRuntime.JsValue] CanvasGradient::cast(
+  value : S,
+) -> CanvasGradient? {
   let raw = value.as_any()
   if canvas_canvasgradient_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -1600,17 +1967,27 @@ pub fn[S : @JsRuntime.JsValue] CanvasGradient::cast(value : S) -> CanvasGradient
 }
 
 ///|
-extern "js" fn canvas_canvasgradient_add_color_stop(canvasgradient_self : CanvasGradient, offset : Double, color : String) -> Unit =
+extern "js" fn canvas_canvasgradient_add_color_stop(
+  canvasgradient_self : CanvasGradient,
+  offset : Double,
+  color : String,
+) -> Unit =
   #| (canvasgradient_self, offset, color) => canvasgradient_self.addColorStop(offset, color)
 
 ///|
 /// Calls `CanvasGradient.prototype.addColorStop()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasGradient/addColorStop
-pub fn CanvasGradient::add_color_stop(self : CanvasGradient, offset : Double, color : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasgradient_add_color_stop(self, offset, color)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasGradient::add_color_stop(
+  self : CanvasGradient,
+  offset : Double,
+  color : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasgradient_add_color_stop(self, offset, color)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1627,20 +2004,33 @@ pub fn OffscreenCanvas::as_any(self : OffscreenCanvas) -> @JsRuntime.Any = "%ide
 ///|
 /// `OffscreenCanvas` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas
-pub impl @JsRuntime.JsValue for OffscreenCanvas with as_any(self : OffscreenCanvas) {
+pub impl @JsRuntime.JsValue for OffscreenCanvas with fn as_any(
+  self : OffscreenCanvas,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `EventTarget` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas
-pub fn OffscreenCanvas::as_event_target(self : OffscreenCanvas) -> @Event.EventTarget = "%identity"
+pub fn OffscreenCanvas::as_event_target(
+  self : OffscreenCanvas,
+) -> @Event.EventTarget = "%identity"
 
 ///|
 /// Subscribe to `type_` events on this `OffscreenCanvas` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas
-pub fn OffscreenCanvas::on(self : OffscreenCanvas, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn OffscreenCanvas::on(
+  self : OffscreenCanvas,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -1656,7 +2046,9 @@ extern "js" fn canvas_offscreencanvas_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof OffscreenCanvas` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas
-pub fn[S : @JsRuntime.JsValue] OffscreenCanvas::cast(value : S) -> OffscreenCanvas? {
+pub fn[S : @JsRuntime.JsValue] OffscreenCanvas::cast(
+  value : S,
+) -> OffscreenCanvas? {
   let raw = value.as_any()
   if canvas_offscreencanvas_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -1666,20 +2058,32 @@ pub fn[S : @JsRuntime.JsValue] OffscreenCanvas::cast(value : S) -> OffscreenCanv
 }
 
 ///|
-extern "js" fn canvas_offscreencanvas_new(width : Double, height : Double) -> OffscreenCanvas =
+extern "js" fn canvas_offscreencanvas_new(
+  width : Double,
+  height : Double,
+) -> OffscreenCanvas =
   #| (width, height) => new OffscreenCanvas(width, height)
 
 ///|
 /// Creates a `OffscreenCanvas` (`new OffscreenCanvas(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas/OffscreenCanvas
-pub fn OffscreenCanvas::new(width : Double, height : Double) -> OffscreenCanvas raise @JsRuntime.JsError {
+pub fn OffscreenCanvas::new(
+  width : Double,
+  height : Double,
+) -> OffscreenCanvas raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_offscreencanvas_new(width, height)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(canvas_offscreencanvas_new(width, height))
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvas_get_width(offscreencanvas_self : OffscreenCanvas) -> Double =
+extern "js" fn canvas_offscreencanvas_get_width(
+  offscreencanvas_self : OffscreenCanvas,
+) -> Double =
   #| (offscreencanvas_self) => offscreencanvas_self.width
 
 ///|
@@ -1690,18 +2094,26 @@ pub fn OffscreenCanvas::width(self : OffscreenCanvas) -> Double {
 }
 
 ///|
-extern "js" fn canvas_offscreencanvas_set_width(offscreencanvas_self : OffscreenCanvas, value : Double) -> Unit =
+extern "js" fn canvas_offscreencanvas_set_width(
+  offscreencanvas_self : OffscreenCanvas,
+  value : Double,
+) -> Unit =
   #| (offscreencanvas_self, value) => { offscreencanvas_self.width = value; }
 
 ///|
 /// Sets `OffscreenCanvas.prototype.width`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas/width
-pub fn OffscreenCanvas::set_width(self : OffscreenCanvas, value : Double) -> Unit {
+pub fn OffscreenCanvas::set_width(
+  self : OffscreenCanvas,
+  value : Double,
+) -> Unit {
   canvas_offscreencanvas_set_width(self, value)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvas_get_height(offscreencanvas_self : OffscreenCanvas) -> Double =
+extern "js" fn canvas_offscreencanvas_get_height(
+  offscreencanvas_self : OffscreenCanvas,
+) -> Double =
   #| (offscreencanvas_self) => offscreencanvas_self.height
 
 ///|
@@ -1712,40 +2124,78 @@ pub fn OffscreenCanvas::height(self : OffscreenCanvas) -> Double {
 }
 
 ///|
-extern "js" fn canvas_offscreencanvas_set_height(offscreencanvas_self : OffscreenCanvas, value : Double) -> Unit =
+extern "js" fn canvas_offscreencanvas_set_height(
+  offscreencanvas_self : OffscreenCanvas,
+  value : Double,
+) -> Unit =
   #| (offscreencanvas_self, value) => { offscreencanvas_self.height = value; }
 
 ///|
 /// Sets `OffscreenCanvas.prototype.height`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas/height
-pub fn OffscreenCanvas::set_height(self : OffscreenCanvas, value : Double) -> Unit {
+pub fn OffscreenCanvas::set_height(
+  self : OffscreenCanvas,
+  value : Double,
+) -> Unit {
   canvas_offscreencanvas_set_height(self, value)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvas_get_context(offscreencanvas_self : OffscreenCanvas, context_id : String, options : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn canvas_offscreencanvas_get_context(
+  offscreencanvas_self : OffscreenCanvas,
+  context_id : String,
+  options : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (offscreencanvas_self, context_id, options) => offscreencanvas_self.getContext(context_id, options)
 
 ///|
 /// Calls `OffscreenCanvas.prototype.getContext()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas/getContext
-pub fn OffscreenCanvas::get_context(self : OffscreenCanvas, context_id : OffscreenRenderingContextId, options? : @JsRuntime.Any) -> @JsRuntime.Any? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_offscreencanvas_get_context(self, context_id.to_string(), @JsRuntime.from_option_undef(options))) })))
+pub fn OffscreenCanvas::get_context(
+  self : OffscreenCanvas,
+  context_id : OffscreenRenderingContextId,
+  options? : @JsRuntime.Any,
+) -> @JsRuntime.Any? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          canvas_offscreencanvas_get_context(
+            self,
+            context_id.to_string(),
+            @JsRuntime.from_option_undef(options),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvas_transfer_to_image_bitmap(offscreencanvas_self : OffscreenCanvas) -> ImageBitmap =
+extern "js" fn canvas_offscreencanvas_transfer_to_image_bitmap(
+  offscreencanvas_self : OffscreenCanvas,
+) -> ImageBitmap =
   #| (offscreencanvas_self) => offscreencanvas_self.transferToImageBitmap()
 
 ///|
 /// Calls `OffscreenCanvas.prototype.transferToImageBitmap()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas/transferToImageBitmap
-pub fn OffscreenCanvas::transfer_to_image_bitmap(self : OffscreenCanvas) -> ImageBitmap raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_offscreencanvas_transfer_to_image_bitmap(self)) }))
+pub fn OffscreenCanvas::transfer_to_image_bitmap(
+  self : OffscreenCanvas,
+) -> ImageBitmap raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(canvas_offscreencanvas_transfer_to_image_bitmap(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvas_convert_to_blob(offscreencanvas_self : OffscreenCanvas, type_ : @JsRuntime.Any, quality : @JsRuntime.Any) -> @JsRuntime.Promise[@Blob.Blob] =
+extern "js" fn canvas_offscreencanvas_convert_to_blob(
+  offscreencanvas_self : OffscreenCanvas,
+  type_ : @JsRuntime.Any,
+  quality : @JsRuntime.Any,
+) -> @JsRuntime.Promise[@Blob.Blob] =
   #| (offscreencanvas_self, type_, quality) => {
   #|   let _i;
   #|   if (type_ !== undefined) (_i || (_i = {})).type = type_;
@@ -1756,34 +2206,64 @@ extern "js" fn canvas_offscreencanvas_convert_to_blob(offscreencanvas_self : Off
 ///|
 /// Calls `OffscreenCanvas.prototype.convertToBlob()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas/convertToBlob
-pub async fn OffscreenCanvas::convert_to_blob(self : OffscreenCanvas, type_? : String, quality? : Double) -> @Blob.Blob raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { canvas_offscreencanvas_convert_to_blob(self, @JsRuntime.from_option_undef(type_), @JsRuntime.from_option_undef(quality)) }).wait()
+pub async fn OffscreenCanvas::convert_to_blob(
+  self : OffscreenCanvas,
+  type_? : String,
+  quality? : Double,
+) -> @Blob.Blob raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    canvas_offscreencanvas_convert_to_blob(
+      self,
+      @JsRuntime.from_option_undef(type_),
+      @JsRuntime.from_option_undef(quality),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn canvas_offscreencanvas_set_oncontextlost(offscreencanvas_self : OffscreenCanvas, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_offscreencanvas_set_oncontextlost(
+  offscreencanvas_self : OffscreenCanvas,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (offscreencanvas_self, value) => { offscreencanvas_self.oncontextlost = value; }
 
 ///|
 /// Sets `OffscreenCanvas.prototype.oncontextlost`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas/oncontextlost
-pub fn OffscreenCanvas::set_oncontextlost(self : OffscreenCanvas, value : (@Event.Event) -> Unit) -> Unit {
+pub fn OffscreenCanvas::set_oncontextlost(
+  self : OffscreenCanvas,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_offscreencanvas_set_oncontextlost(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_offscreencanvas_set_oncontextrestored(offscreencanvas_self : OffscreenCanvas, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_offscreencanvas_set_oncontextrestored(
+  offscreencanvas_self : OffscreenCanvas,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (offscreencanvas_self, value) => { offscreencanvas_self.oncontextrestored = value; }
 
 ///|
 /// Sets `OffscreenCanvas.prototype.oncontextrestored`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas/oncontextrestored
-pub fn OffscreenCanvas::set_oncontextrestored(self : OffscreenCanvas, value : (@Event.Event) -> Unit) -> Unit {
+pub fn OffscreenCanvas::set_oncontextrestored(
+  self : OffscreenCanvas,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_offscreencanvas_set_oncontextrestored(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_offscreencanvas_add_event_listener(offscreencanvas_self : OffscreenCanvas, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_offscreencanvas_add_event_listener(
+  offscreencanvas_self : OffscreenCanvas,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (offscreencanvas_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1796,15 +2276,38 @@ extern "js" fn canvas_offscreencanvas_add_event_listener(offscreencanvas_self : 
 ///|
 /// Calls `OffscreenCanvas.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas/addEventListener
-pub fn OffscreenCanvas::add_event_listener(self : OffscreenCanvas, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvas_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvas::add_event_listener(
+  self : OffscreenCanvas,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvas_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvas_remove_event_listener(offscreencanvas_self : OffscreenCanvas, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_offscreencanvas_remove_event_listener(
+  offscreencanvas_self : OffscreenCanvas,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (offscreencanvas_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1814,22 +2317,44 @@ extern "js" fn canvas_offscreencanvas_remove_event_listener(offscreencanvas_self
 ///|
 /// Calls `OffscreenCanvas.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas/removeEventListener
-pub fn OffscreenCanvas::remove_event_listener(self : OffscreenCanvas, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvas_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvas::remove_event_listener(
+  self : OffscreenCanvas,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvas_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvas_dispatch_event(offscreencanvas_self : OffscreenCanvas, event : @Event.Event) -> Bool =
+extern "js" fn canvas_offscreencanvas_dispatch_event(
+  offscreencanvas_self : OffscreenCanvas,
+  event : @Event.Event,
+) -> Bool =
   #| (offscreencanvas_self, event) => offscreencanvas_self.dispatchEvent(event)
 
 ///|
 /// Calls `OffscreenCanvas.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas/dispatchEvent
-pub fn OffscreenCanvas::dispatch_event(self : OffscreenCanvas, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_offscreencanvas_dispatch_event(self, event)) }))
+pub fn OffscreenCanvas::dispatch_event(
+  self : OffscreenCanvas,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(canvas_offscreencanvas_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -1846,14 +2371,18 @@ pub fn HTMLCanvasElement::as_any(self : HTMLCanvasElement) -> @JsRuntime.Any = "
 ///|
 /// `HTMLCanvasElement` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement
-pub impl @JsRuntime.JsValue for HTMLCanvasElement with as_any(self : HTMLCanvasElement) {
+pub impl @JsRuntime.JsValue for HTMLCanvasElement with fn as_any(
+  self : HTMLCanvasElement,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `HTMLElement` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement
-pub fn HTMLCanvasElement::as_html_element(self : HTMLCanvasElement) -> @Html.HTMLElement = "%identity"
+pub fn HTMLCanvasElement::as_html_element(
+  self : HTMLCanvasElement,
+) -> @Html.HTMLElement = "%identity"
 
 ///|
 /// Upcast to `Element` (IDL inheritance).
@@ -1868,13 +2397,24 @@ pub fn HTMLCanvasElement::as_node(self : HTMLCanvasElement) -> @Dom.Node = "%ide
 ///|
 /// Upcast to `EventTarget` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement
-pub fn HTMLCanvasElement::as_event_target(self : HTMLCanvasElement) -> @Event.EventTarget = "%identity"
+pub fn HTMLCanvasElement::as_event_target(
+  self : HTMLCanvasElement,
+) -> @Event.EventTarget = "%identity"
 
 ///|
 /// Subscribe to `type_` events on this `HTMLCanvasElement` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement
-pub fn HTMLCanvasElement::on(self : HTMLCanvasElement, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn HTMLCanvasElement::on(
+  self : HTMLCanvasElement,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -1890,7 +2430,9 @@ extern "js" fn canvas_htmlcanvaselement_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof HTMLCanvasElement` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement
-pub fn[S : @JsRuntime.JsValue] HTMLCanvasElement::cast(value : S) -> HTMLCanvasElement? {
+pub fn[S : @JsRuntime.JsValue] HTMLCanvasElement::cast(
+  value : S,
+) -> HTMLCanvasElement? {
   let raw = value.as_any()
   if canvas_htmlcanvaselement_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -1909,102 +2451,189 @@ extern "js" fn canvas_htmlcanvaselement_new() -> HTMLCanvasElement =
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/HTMLCanvasElement
 pub fn HTMLCanvasElement::new() -> HTMLCanvasElement raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_new()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(canvas_htmlcanvaselement_new())
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_width(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_width(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => ((htmlcanvaselement_self.width) | 0)
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.width`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/width
-pub fn HTMLCanvasElement::width(self : HTMLCanvasElement) -> Int {
+pub fn HTMLCanvasElement::width(self : HTMLCanvasElement) -> Int32 {
   @JsRuntime.to_int32(canvas_htmlcanvaselement_get_width(self))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_width(htmlcanvaselement_self : HTMLCanvasElement, value : Int) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_width(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : Int32,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.width = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.width`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/width
-pub fn HTMLCanvasElement::set_width(self : HTMLCanvasElement, value : Int) -> Unit {
+pub fn HTMLCanvasElement::set_width(
+  self : HTMLCanvasElement,
+  value : Int32,
+) -> Unit {
   canvas_htmlcanvaselement_set_width(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_height(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_height(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => ((htmlcanvaselement_self.height) | 0)
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.height`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/height
-pub fn HTMLCanvasElement::height(self : HTMLCanvasElement) -> Int {
+pub fn HTMLCanvasElement::height(self : HTMLCanvasElement) -> Int32 {
   @JsRuntime.to_int32(canvas_htmlcanvaselement_get_height(self))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_height(htmlcanvaselement_self : HTMLCanvasElement, value : Int) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_height(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : Int32,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.height = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.height`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/height
-pub fn HTMLCanvasElement::set_height(self : HTMLCanvasElement, value : Int) -> Unit {
+pub fn HTMLCanvasElement::set_height(
+  self : HTMLCanvasElement,
+  value : Int32,
+) -> Unit {
   canvas_htmlcanvaselement_set_height(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_context(htmlcanvaselement_self : HTMLCanvasElement, context_id : String, options : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_context(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  context_id : String,
+  options : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self, context_id, options) => htmlcanvaselement_self.getContext(context_id, options)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.getContext()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/getContext
-pub fn HTMLCanvasElement::get_context(self : HTMLCanvasElement, context_id : String, options? : @JsRuntime.Any) -> @JsRuntime.Any? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_get_context(self, context_id, @JsRuntime.from_option_undef(options))) })))
+pub fn HTMLCanvasElement::get_context(
+  self : HTMLCanvasElement,
+  context_id : String,
+  options? : @JsRuntime.Any,
+) -> @JsRuntime.Any? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          canvas_htmlcanvaselement_get_context(
+            self,
+            context_id,
+            @JsRuntime.from_option_undef(options),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_to_data_url(htmlcanvaselement_self : HTMLCanvasElement, type_ : @JsRuntime.Any, quality : @JsRuntime.Any) -> String =
+extern "js" fn canvas_htmlcanvaselement_to_data_url(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  type_ : @JsRuntime.Any,
+  quality : @JsRuntime.Any,
+) -> String =
   #| (htmlcanvaselement_self, type_, quality) => htmlcanvaselement_self.toDataURL(type_, quality)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.toDataURL()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toDataURL
-pub fn HTMLCanvasElement::to_data_url(self : HTMLCanvasElement, type_? : String, quality? : @JsRuntime.Any) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_to_data_url(self, @JsRuntime.from_option_undef(type_), @JsRuntime.from_option_undef(quality))) }))
+pub fn HTMLCanvasElement::to_data_url(
+  self : HTMLCanvasElement,
+  type_? : String,
+  quality? : @JsRuntime.Any,
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_to_data_url(
+          self,
+          @JsRuntime.from_option_undef(type_),
+          @JsRuntime.from_option_undef(quality),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_to_blob(htmlcanvaselement_self : HTMLCanvasElement, callback : @JsRuntime.Any, type_ : @JsRuntime.Any, quality : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_to_blob(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  callback : @JsRuntime.Any,
+  type_ : @JsRuntime.Any,
+  quality : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, callback, type_, quality) => htmlcanvaselement_self.toBlob(callback, type_, quality)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.toBlob()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob
-pub fn HTMLCanvasElement::to_blob(self : HTMLCanvasElement, callback : @JsRuntime.Any, type_? : String, quality? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_to_blob(self, callback, @JsRuntime.from_option_undef(type_), @JsRuntime.from_option_undef(quality))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::to_blob(
+  self : HTMLCanvasElement,
+  callback : @JsRuntime.Any,
+  type_? : String,
+  quality? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_to_blob(
+        self,
+        callback,
+        @JsRuntime.from_option_undef(type_),
+        @JsRuntime.from_option_undef(quality),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_transfer_control_to_offscreen(htmlcanvaselement_self : HTMLCanvasElement) -> OffscreenCanvas =
+extern "js" fn canvas_htmlcanvaselement_transfer_control_to_offscreen(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> OffscreenCanvas =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.transferControlToOffscreen()
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.transferControlToOffscreen()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/transferControlToOffscreen
-pub fn HTMLCanvasElement::transfer_control_to_offscreen(self : HTMLCanvasElement) -> OffscreenCanvas raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_transfer_control_to_offscreen(self)) }))
+pub fn HTMLCanvasElement::transfer_control_to_offscreen(
+  self : HTMLCanvasElement,
+) -> OffscreenCanvas raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_transfer_control_to_offscreen(self),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_title(htmlcanvaselement_self : HTMLCanvasElement) -> String =
+extern "js" fn canvas_htmlcanvaselement_get_title(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> String =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.title
 
 ///|
@@ -2015,18 +2644,26 @@ pub fn HTMLCanvasElement::title(self : HTMLCanvasElement) -> String {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_title(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_title(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.title = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.title`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/title
-pub fn HTMLCanvasElement::set_title(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_title(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_title(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_lang(htmlcanvaselement_self : HTMLCanvasElement) -> String =
+extern "js" fn canvas_htmlcanvaselement_get_lang(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> String =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.lang
 
 ///|
@@ -2037,18 +2674,26 @@ pub fn HTMLCanvasElement::lang(self : HTMLCanvasElement) -> String {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_lang(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_lang(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.lang = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.lang`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/lang
-pub fn HTMLCanvasElement::set_lang(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_lang(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_lang(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_translate(htmlcanvaselement_self : HTMLCanvasElement) -> Bool =
+extern "js" fn canvas_htmlcanvaselement_get_translate(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> Bool =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.translate
 
 ///|
@@ -2059,18 +2704,26 @@ pub fn HTMLCanvasElement::translate(self : HTMLCanvasElement) -> Bool {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_translate(htmlcanvaselement_self : HTMLCanvasElement, value : Bool) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_translate(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : Bool,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.translate = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.translate`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/translate
-pub fn HTMLCanvasElement::set_translate(self : HTMLCanvasElement, value : Bool) -> Unit {
+pub fn HTMLCanvasElement::set_translate(
+  self : HTMLCanvasElement,
+  value : Bool,
+) -> Unit {
   canvas_htmlcanvaselement_set_translate(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_dir(htmlcanvaselement_self : HTMLCanvasElement) -> String =
+extern "js" fn canvas_htmlcanvaselement_get_dir(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> String =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.dir
 
 ///|
@@ -2081,18 +2734,26 @@ pub fn HTMLCanvasElement::dir(self : HTMLCanvasElement) -> String {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_dir(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_dir(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.dir = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.dir`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/dir
-pub fn HTMLCanvasElement::set_dir(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_dir(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_dir(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_hidden(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_hidden(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.hidden
 
 ///|
@@ -2103,18 +2764,26 @@ pub fn HTMLCanvasElement::hidden(self : HTMLCanvasElement) -> @JsRuntime.Any? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_hidden(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_hidden(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.hidden = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.hidden`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/hidden
-pub fn HTMLCanvasElement::set_hidden(self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit {
+pub fn HTMLCanvasElement::set_hidden(
+  self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit {
   canvas_htmlcanvaselement_set_hidden(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_inert(htmlcanvaselement_self : HTMLCanvasElement) -> Bool =
+extern "js" fn canvas_htmlcanvaselement_get_inert(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> Bool =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.inert
 
 ///|
@@ -2125,32 +2794,46 @@ pub fn HTMLCanvasElement::inert(self : HTMLCanvasElement) -> Bool {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_inert(htmlcanvaselement_self : HTMLCanvasElement, value : Bool) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_inert(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : Bool,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.inert = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.inert`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/inert
-pub fn HTMLCanvasElement::set_inert(self : HTMLCanvasElement, value : Bool) -> Unit {
+pub fn HTMLCanvasElement::set_inert(
+  self : HTMLCanvasElement,
+  value : Bool,
+) -> Unit {
   canvas_htmlcanvaselement_set_inert(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_click(htmlcanvaselement_self : HTMLCanvasElement) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_click(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> Unit =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.click()
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.click()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/click
-pub fn HTMLCanvasElement::click(self : HTMLCanvasElement) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_click(self)
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::click(
+  self : HTMLCanvasElement,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_click(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_access_key(htmlcanvaselement_self : HTMLCanvasElement) -> String =
+extern "js" fn canvas_htmlcanvaselement_get_access_key(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> String =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.accessKey
 
 ///|
@@ -2161,18 +2844,26 @@ pub fn HTMLCanvasElement::access_key(self : HTMLCanvasElement) -> String {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_access_key(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_access_key(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.accessKey = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.accessKey`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/accessKey
-pub fn HTMLCanvasElement::set_access_key(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_access_key(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_access_key(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_access_key_label(htmlcanvaselement_self : HTMLCanvasElement) -> String =
+extern "js" fn canvas_htmlcanvaselement_get_access_key_label(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> String =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.accessKeyLabel
 
 ///|
@@ -2183,7 +2874,9 @@ pub fn HTMLCanvasElement::access_key_label(self : HTMLCanvasElement) -> String {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_draggable(htmlcanvaselement_self : HTMLCanvasElement) -> Bool =
+extern "js" fn canvas_htmlcanvaselement_get_draggable(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> Bool =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.draggable
 
 ///|
@@ -2194,18 +2887,26 @@ pub fn HTMLCanvasElement::draggable(self : HTMLCanvasElement) -> Bool {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_draggable(htmlcanvaselement_self : HTMLCanvasElement, value : Bool) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_draggable(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : Bool,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.draggable = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.draggable`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/draggable
-pub fn HTMLCanvasElement::set_draggable(self : HTMLCanvasElement, value : Bool) -> Unit {
+pub fn HTMLCanvasElement::set_draggable(
+  self : HTMLCanvasElement,
+  value : Bool,
+) -> Unit {
   canvas_htmlcanvaselement_set_draggable(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_spellcheck(htmlcanvaselement_self : HTMLCanvasElement) -> Bool =
+extern "js" fn canvas_htmlcanvaselement_get_spellcheck(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> Bool =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.spellcheck
 
 ///|
@@ -2216,40 +2917,58 @@ pub fn HTMLCanvasElement::spellcheck(self : HTMLCanvasElement) -> Bool {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_spellcheck(htmlcanvaselement_self : HTMLCanvasElement, value : Bool) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_spellcheck(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : Bool,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.spellcheck = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.spellcheck`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/spellcheck
-pub fn HTMLCanvasElement::set_spellcheck(self : HTMLCanvasElement, value : Bool) -> Unit {
+pub fn HTMLCanvasElement::set_spellcheck(
+  self : HTMLCanvasElement,
+  value : Bool,
+) -> Unit {
   canvas_htmlcanvaselement_set_spellcheck(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_writing_suggestions(htmlcanvaselement_self : HTMLCanvasElement) -> String =
+extern "js" fn canvas_htmlcanvaselement_get_writing_suggestions(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> String =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.writingSuggestions
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.writingSuggestions`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/writingSuggestions
-pub fn HTMLCanvasElement::writing_suggestions(self : HTMLCanvasElement) -> String {
+pub fn HTMLCanvasElement::writing_suggestions(
+  self : HTMLCanvasElement,
+) -> String {
   canvas_htmlcanvaselement_get_writing_suggestions(self)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_writing_suggestions(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_writing_suggestions(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.writingSuggestions = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.writingSuggestions`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/writingSuggestions
-pub fn HTMLCanvasElement::set_writing_suggestions(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_writing_suggestions(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_writing_suggestions(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_autocapitalize(htmlcanvaselement_self : HTMLCanvasElement) -> String =
+extern "js" fn canvas_htmlcanvaselement_get_autocapitalize(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> String =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.autocapitalize
 
 ///|
@@ -2260,18 +2979,26 @@ pub fn HTMLCanvasElement::autocapitalize(self : HTMLCanvasElement) -> String {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_autocapitalize(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_autocapitalize(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.autocapitalize = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.autocapitalize`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/autocapitalize
-pub fn HTMLCanvasElement::set_autocapitalize(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_autocapitalize(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_autocapitalize(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_autocorrect(htmlcanvaselement_self : HTMLCanvasElement) -> Bool =
+extern "js" fn canvas_htmlcanvaselement_get_autocorrect(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> Bool =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.autocorrect
 
 ///|
@@ -2282,18 +3009,26 @@ pub fn HTMLCanvasElement::autocorrect(self : HTMLCanvasElement) -> Bool {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_autocorrect(htmlcanvaselement_self : HTMLCanvasElement, value : Bool) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_autocorrect(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : Bool,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.autocorrect = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.autocorrect`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/autocorrect
-pub fn HTMLCanvasElement::set_autocorrect(self : HTMLCanvasElement, value : Bool) -> Unit {
+pub fn HTMLCanvasElement::set_autocorrect(
+  self : HTMLCanvasElement,
+  value : Bool,
+) -> Unit {
   canvas_htmlcanvaselement_set_autocorrect(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_inner_text(htmlcanvaselement_self : HTMLCanvasElement) -> String =
+extern "js" fn canvas_htmlcanvaselement_get_inner_text(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> String =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.innerText
 
 ///|
@@ -2304,18 +3039,26 @@ pub fn HTMLCanvasElement::inner_text(self : HTMLCanvasElement) -> String {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_inner_text(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_inner_text(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.innerText = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.innerText`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/innerText
-pub fn HTMLCanvasElement::set_inner_text(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_inner_text(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_inner_text(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_outer_text(htmlcanvaselement_self : HTMLCanvasElement) -> String =
+extern "js" fn canvas_htmlcanvaselement_get_outer_text(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> String =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.outerText
 
 ///|
@@ -2326,18 +3069,27 @@ pub fn HTMLCanvasElement::outer_text(self : HTMLCanvasElement) -> String {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_outer_text(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_outer_text(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.outerText = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.outerText`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/outerText
-pub fn HTMLCanvasElement::set_outer_text(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_outer_text(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_outer_text(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_show_popover(htmlcanvaselement_self : HTMLCanvasElement, source : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_show_popover(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  source : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, source) => {
   #|   let _i;
   #|   if (source !== undefined) (_i || (_i = {})).source = source;
@@ -2347,40 +3099,71 @@ extern "js" fn canvas_htmlcanvaselement_show_popover(htmlcanvaselement_self : HT
 ///|
 /// Calls `HTMLCanvasElement.prototype.showPopover()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/showPopover
-pub fn HTMLCanvasElement::show_popover(self : HTMLCanvasElement, source? : @Html.HTMLElement) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_show_popover(self, @JsRuntime.from_option_undef(source))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::show_popover(
+  self : HTMLCanvasElement,
+  source? : @Html.HTMLElement,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_show_popover(
+        self,
+        @JsRuntime.from_option_undef(source),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_hide_popover(htmlcanvaselement_self : HTMLCanvasElement) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_hide_popover(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> Unit =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.hidePopover()
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.hidePopover()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/hidePopover
-pub fn HTMLCanvasElement::hide_popover(self : HTMLCanvasElement) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_hide_popover(self)
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::hide_popover(
+  self : HTMLCanvasElement,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_hide_popover(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_toggle_popover(htmlcanvaselement_self : HTMLCanvasElement, options : @JsRuntime.Any) -> Bool =
+extern "js" fn canvas_htmlcanvaselement_toggle_popover(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  options : @JsRuntime.Any,
+) -> Bool =
   #| (htmlcanvaselement_self, options) => htmlcanvaselement_self.togglePopover(options)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.togglePopover()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/togglePopover
-pub fn HTMLCanvasElement::toggle_popover(self : HTMLCanvasElement, options? : @JsRuntime.Any) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_toggle_popover(self, @JsRuntime.from_option_undef(options))) }))
+pub fn HTMLCanvasElement::toggle_popover(
+  self : HTMLCanvasElement,
+  options? : @JsRuntime.Any,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_toggle_popover(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_popover(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_popover(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.popover
 
 ///|
@@ -2391,40 +3174,56 @@ pub fn HTMLCanvasElement::popover(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_popover(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_popover(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.popover = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.popover`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/popover
-pub fn HTMLCanvasElement::set_popover(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_popover(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_popover(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_heading_offset(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_heading_offset(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => ((htmlcanvaselement_self.headingOffset) | 0)
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.headingOffset`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/headingOffset
-pub fn HTMLCanvasElement::heading_offset(self : HTMLCanvasElement) -> Int {
+pub fn HTMLCanvasElement::heading_offset(self : HTMLCanvasElement) -> Int32 {
   @JsRuntime.to_int32(canvas_htmlcanvaselement_get_heading_offset(self))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_heading_offset(htmlcanvaselement_self : HTMLCanvasElement, value : Int) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_heading_offset(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : Int32,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.headingOffset = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.headingOffset`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/headingOffset
-pub fn HTMLCanvasElement::set_heading_offset(self : HTMLCanvasElement, value : Int) -> Unit {
+pub fn HTMLCanvasElement::set_heading_offset(
+  self : HTMLCanvasElement,
+  value : Int32,
+) -> Unit {
   canvas_htmlcanvaselement_set_heading_offset(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_heading_reset(htmlcanvaselement_self : HTMLCanvasElement) -> Bool =
+extern "js" fn canvas_htmlcanvaselement_get_heading_reset(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> Bool =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.headingReset
 
 ///|
@@ -2435,1195 +3234,1879 @@ pub fn HTMLCanvasElement::heading_reset(self : HTMLCanvasElement) -> Bool {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_heading_reset(htmlcanvaselement_self : HTMLCanvasElement, value : Bool) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_heading_reset(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : Bool,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.headingReset = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.headingReset`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/headingReset
-pub fn HTMLCanvasElement::set_heading_reset(self : HTMLCanvasElement, value : Bool) -> Unit {
+pub fn HTMLCanvasElement::set_heading_reset(
+  self : HTMLCanvasElement,
+  value : Bool,
+) -> Unit {
   canvas_htmlcanvaselement_set_heading_reset(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_scroll_parent(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_scroll_parent(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.scrollParent
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.scrollParent`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/scrollParent
-pub fn HTMLCanvasElement::scroll_parent(self : HTMLCanvasElement) -> @Dom.Element? {
+pub fn HTMLCanvasElement::scroll_parent(
+  self : HTMLCanvasElement,
+) -> @Dom.Element? {
   @JsRuntime.identity_option(canvas_htmlcanvaselement_get_scroll_parent(self))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_offset_parent(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_offset_parent(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.offsetParent
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.offsetParent`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/offsetParent
-pub fn HTMLCanvasElement::offset_parent(self : HTMLCanvasElement) -> @Dom.Element? {
+pub fn HTMLCanvasElement::offset_parent(
+  self : HTMLCanvasElement,
+) -> @Dom.Element? {
   @JsRuntime.identity_option(canvas_htmlcanvaselement_get_offset_parent(self))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_offset_top(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_offset_top(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => ((htmlcanvaselement_self.offsetTop) | 0)
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.offsetTop`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/offsetTop
-pub fn HTMLCanvasElement::offset_top(self : HTMLCanvasElement) -> Int {
+pub fn HTMLCanvasElement::offset_top(self : HTMLCanvasElement) -> Int32 {
   @JsRuntime.to_int32(canvas_htmlcanvaselement_get_offset_top(self))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_offset_left(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_offset_left(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => ((htmlcanvaselement_self.offsetLeft) | 0)
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.offsetLeft`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/offsetLeft
-pub fn HTMLCanvasElement::offset_left(self : HTMLCanvasElement) -> Int {
+pub fn HTMLCanvasElement::offset_left(self : HTMLCanvasElement) -> Int32 {
   @JsRuntime.to_int32(canvas_htmlcanvaselement_get_offset_left(self))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_offset_width(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_offset_width(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => ((htmlcanvaselement_self.offsetWidth) | 0)
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.offsetWidth`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/offsetWidth
-pub fn HTMLCanvasElement::offset_width(self : HTMLCanvasElement) -> Int {
+pub fn HTMLCanvasElement::offset_width(self : HTMLCanvasElement) -> Int32 {
   @JsRuntime.to_int32(canvas_htmlcanvaselement_get_offset_width(self))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_offset_height(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_offset_height(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => ((htmlcanvaselement_self.offsetHeight) | 0)
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.offsetHeight`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/offsetHeight
-pub fn HTMLCanvasElement::offset_height(self : HTMLCanvasElement) -> Int {
+pub fn HTMLCanvasElement::offset_height(self : HTMLCanvasElement) -> Int32 {
   @JsRuntime.to_int32(canvas_htmlcanvaselement_get_offset_height(self))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onabort(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onabort(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onabort = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onabort`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onabort
-pub fn HTMLCanvasElement::set_onabort(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onabort(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onabort(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onauxclick(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onauxclick(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onauxclick = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onauxclick`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onauxclick
-pub fn HTMLCanvasElement::set_onauxclick(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onauxclick(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onauxclick(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onbeforeinput(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onbeforeinput(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onbeforeinput = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onbeforeinput`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onbeforeinput
-pub fn HTMLCanvasElement::set_onbeforeinput(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onbeforeinput(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onbeforeinput(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onbeforematch(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onbeforematch(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onbeforematch = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onbeforematch`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onbeforematch
-pub fn HTMLCanvasElement::set_onbeforematch(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onbeforematch(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onbeforematch(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onbeforetoggle(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onbeforetoggle(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onbeforetoggle = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onbeforetoggle`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onbeforetoggle
-pub fn HTMLCanvasElement::set_onbeforetoggle(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onbeforetoggle(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onbeforetoggle(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onblur(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onblur(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onblur = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onblur`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onblur
-pub fn HTMLCanvasElement::set_onblur(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onblur(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onblur(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_oncancel(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_oncancel(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.oncancel = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.oncancel`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/oncancel
-pub fn HTMLCanvasElement::set_oncancel(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_oncancel(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_oncancel(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_oncanplay(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_oncanplay(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.oncanplay = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.oncanplay`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/oncanplay
-pub fn HTMLCanvasElement::set_oncanplay(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_oncanplay(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_oncanplay(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_oncanplaythrough(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_oncanplaythrough(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.oncanplaythrough = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.oncanplaythrough`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/oncanplaythrough
-pub fn HTMLCanvasElement::set_oncanplaythrough(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
-  canvas_htmlcanvaselement_set_oncanplaythrough(self, @JsRuntime.from_fn1(value))
+pub fn HTMLCanvasElement::set_oncanplaythrough(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  canvas_htmlcanvaselement_set_oncanplaythrough(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onchange(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onchange(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onchange = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onchange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onchange
-pub fn HTMLCanvasElement::set_onchange(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onchange(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onchange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onclick(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onclick(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onclick = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onclick`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onclick
-pub fn HTMLCanvasElement::set_onclick(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onclick(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onclick(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onclose(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onclose(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onclose = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onclose`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onclose
-pub fn HTMLCanvasElement::set_onclose(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onclose(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onclose(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_oncommand(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_oncommand(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.oncommand = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.oncommand`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/oncommand
-pub fn HTMLCanvasElement::set_oncommand(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_oncommand(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_oncommand(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_oncontextlost(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_oncontextlost(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.oncontextlost = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.oncontextlost`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/oncontextlost
-pub fn HTMLCanvasElement::set_oncontextlost(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_oncontextlost(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_oncontextlost(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_oncontextmenu(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_oncontextmenu(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.oncontextmenu = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.oncontextmenu`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/oncontextmenu
-pub fn HTMLCanvasElement::set_oncontextmenu(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_oncontextmenu(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_oncontextmenu(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_oncontextrestored(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_oncontextrestored(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.oncontextrestored = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.oncontextrestored`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/oncontextrestored
-pub fn HTMLCanvasElement::set_oncontextrestored(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
-  canvas_htmlcanvaselement_set_oncontextrestored(self, @JsRuntime.from_fn1(value))
+pub fn HTMLCanvasElement::set_oncontextrestored(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  canvas_htmlcanvaselement_set_oncontextrestored(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_oncopy(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_oncopy(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.oncopy = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.oncopy`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/oncopy
-pub fn HTMLCanvasElement::set_oncopy(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_oncopy(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_oncopy(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_oncuechange(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_oncuechange(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.oncuechange = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.oncuechange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/oncuechange
-pub fn HTMLCanvasElement::set_oncuechange(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_oncuechange(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_oncuechange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_oncut(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_oncut(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.oncut = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.oncut`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/oncut
-pub fn HTMLCanvasElement::set_oncut(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_oncut(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_oncut(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_ondblclick(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_ondblclick(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ondblclick = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ondblclick`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ondblclick
-pub fn HTMLCanvasElement::set_ondblclick(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_ondblclick(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_ondblclick(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_ondrag(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_ondrag(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ondrag = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ondrag`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ondrag
-pub fn HTMLCanvasElement::set_ondrag(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_ondrag(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_ondrag(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_ondragend(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_ondragend(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ondragend = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ondragend`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ondragend
-pub fn HTMLCanvasElement::set_ondragend(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_ondragend(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_ondragend(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_ondragenter(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_ondragenter(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ondragenter = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ondragenter`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ondragenter
-pub fn HTMLCanvasElement::set_ondragenter(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_ondragenter(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_ondragenter(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_ondragleave(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_ondragleave(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ondragleave = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ondragleave`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ondragleave
-pub fn HTMLCanvasElement::set_ondragleave(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_ondragleave(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_ondragleave(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_ondragover(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_ondragover(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ondragover = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ondragover`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ondragover
-pub fn HTMLCanvasElement::set_ondragover(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_ondragover(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_ondragover(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_ondragstart(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_ondragstart(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ondragstart = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ondragstart`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ondragstart
-pub fn HTMLCanvasElement::set_ondragstart(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_ondragstart(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_ondragstart(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_ondrop(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_ondrop(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ondrop = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ondrop`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ondrop
-pub fn HTMLCanvasElement::set_ondrop(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_ondrop(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_ondrop(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_ondurationchange(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_ondurationchange(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ondurationchange = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ondurationchange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ondurationchange
-pub fn HTMLCanvasElement::set_ondurationchange(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
-  canvas_htmlcanvaselement_set_ondurationchange(self, @JsRuntime.from_fn1(value))
+pub fn HTMLCanvasElement::set_ondurationchange(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  canvas_htmlcanvaselement_set_ondurationchange(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onemptied(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onemptied(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onemptied = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onemptied`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onemptied
-pub fn HTMLCanvasElement::set_onemptied(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onemptied(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onemptied(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onended(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onended(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onended = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onended`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onended
-pub fn HTMLCanvasElement::set_onended(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onended(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onended(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onerror(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onerror(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onerror = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onerror`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onerror
-pub fn HTMLCanvasElement::set_onerror(self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit {
+pub fn HTMLCanvasElement::set_onerror(
+  self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit {
   canvas_htmlcanvaselement_set_onerror(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onfocus(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onfocus(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onfocus = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onfocus`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onfocus
-pub fn HTMLCanvasElement::set_onfocus(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onfocus(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onfocus(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onformdata(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onformdata(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onformdata = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onformdata`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onformdata
-pub fn HTMLCanvasElement::set_onformdata(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onformdata(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onformdata(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_oninput(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_oninput(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.oninput = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.oninput`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/oninput
-pub fn HTMLCanvasElement::set_oninput(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_oninput(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_oninput(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_oninvalid(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_oninvalid(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.oninvalid = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.oninvalid`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/oninvalid
-pub fn HTMLCanvasElement::set_oninvalid(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_oninvalid(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_oninvalid(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onkeydown(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onkeydown(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onkeydown = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onkeydown`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onkeydown
-pub fn HTMLCanvasElement::set_onkeydown(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onkeydown(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onkeydown(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onkeypress(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onkeypress(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onkeypress = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onkeypress`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onkeypress
-pub fn HTMLCanvasElement::set_onkeypress(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onkeypress(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onkeypress(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onkeyup(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onkeyup(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onkeyup = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onkeyup`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onkeyup
-pub fn HTMLCanvasElement::set_onkeyup(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onkeyup(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onkeyup(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onload(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onload(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onload = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onload`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onload
-pub fn HTMLCanvasElement::set_onload(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onload(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onload(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onloadeddata(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onloadeddata(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onloadeddata = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onloadeddata`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onloadeddata
-pub fn HTMLCanvasElement::set_onloadeddata(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onloadeddata(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onloadeddata(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onloadedmetadata(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onloadedmetadata(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onloadedmetadata = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onloadedmetadata`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onloadedmetadata
-pub fn HTMLCanvasElement::set_onloadedmetadata(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
-  canvas_htmlcanvaselement_set_onloadedmetadata(self, @JsRuntime.from_fn1(value))
+pub fn HTMLCanvasElement::set_onloadedmetadata(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  canvas_htmlcanvaselement_set_onloadedmetadata(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onloadstart(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onloadstart(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onloadstart = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onloadstart`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onloadstart
-pub fn HTMLCanvasElement::set_onloadstart(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onloadstart(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onloadstart(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onmousedown(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onmousedown(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onmousedown = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onmousedown`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onmousedown
-pub fn HTMLCanvasElement::set_onmousedown(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onmousedown(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onmousedown(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onmouseenter(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onmouseenter(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onmouseenter = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onmouseenter`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onmouseenter
-pub fn HTMLCanvasElement::set_onmouseenter(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onmouseenter(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onmouseenter(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onmouseleave(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onmouseleave(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onmouseleave = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onmouseleave`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onmouseleave
-pub fn HTMLCanvasElement::set_onmouseleave(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onmouseleave(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onmouseleave(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onmousemove(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onmousemove(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onmousemove = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onmousemove`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onmousemove
-pub fn HTMLCanvasElement::set_onmousemove(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onmousemove(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onmousemove(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onmouseout(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onmouseout(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onmouseout = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onmouseout`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onmouseout
-pub fn HTMLCanvasElement::set_onmouseout(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onmouseout(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onmouseout(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onmouseover(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onmouseover(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onmouseover = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onmouseover`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onmouseover
-pub fn HTMLCanvasElement::set_onmouseover(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onmouseover(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onmouseover(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onmouseup(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onmouseup(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onmouseup = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onmouseup`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onmouseup
-pub fn HTMLCanvasElement::set_onmouseup(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onmouseup(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onmouseup(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onpaste(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onpaste(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onpaste = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onpaste`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onpaste
-pub fn HTMLCanvasElement::set_onpaste(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onpaste(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onpaste(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onpause(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onpause(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onpause = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onpause`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onpause
-pub fn HTMLCanvasElement::set_onpause(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onpause(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onpause(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onplay(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onplay(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onplay = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onplay`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onplay
-pub fn HTMLCanvasElement::set_onplay(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onplay(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onplay(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onplaying(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onplaying(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onplaying = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onplaying`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onplaying
-pub fn HTMLCanvasElement::set_onplaying(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onplaying(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onplaying(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onprogress(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onprogress(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onprogress = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onprogress`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onprogress
-pub fn HTMLCanvasElement::set_onprogress(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onprogress(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onprogress(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onratechange(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onratechange(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onratechange = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onratechange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onratechange
-pub fn HTMLCanvasElement::set_onratechange(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onratechange(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onratechange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onreset(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onreset(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onreset = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onreset`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onreset
-pub fn HTMLCanvasElement::set_onreset(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onreset(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onreset(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onresize(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onresize(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onresize = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onresize`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onresize
-pub fn HTMLCanvasElement::set_onresize(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onresize(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onresize(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onscroll(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onscroll(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onscroll = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onscroll`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onscroll
-pub fn HTMLCanvasElement::set_onscroll(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onscroll(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onscroll(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onscrollend(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onscrollend(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onscrollend = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onscrollend`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onscrollend
-pub fn HTMLCanvasElement::set_onscrollend(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onscrollend(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onscrollend(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onsecuritypolicyviolation(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onsecuritypolicyviolation(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onsecuritypolicyviolation = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onsecuritypolicyviolation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onsecuritypolicyviolation
-pub fn HTMLCanvasElement::set_onsecuritypolicyviolation(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
-  canvas_htmlcanvaselement_set_onsecuritypolicyviolation(self, @JsRuntime.from_fn1(value))
+pub fn HTMLCanvasElement::set_onsecuritypolicyviolation(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  canvas_htmlcanvaselement_set_onsecuritypolicyviolation(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onseeked(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onseeked(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onseeked = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onseeked`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onseeked
-pub fn HTMLCanvasElement::set_onseeked(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onseeked(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onseeked(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onseeking(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onseeking(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onseeking = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onseeking`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onseeking
-pub fn HTMLCanvasElement::set_onseeking(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onseeking(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onseeking(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onselect(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onselect(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onselect = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onselect`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onselect
-pub fn HTMLCanvasElement::set_onselect(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onselect(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onselect(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onslotchange(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onslotchange(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onslotchange = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onslotchange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onslotchange
-pub fn HTMLCanvasElement::set_onslotchange(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onslotchange(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onslotchange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onstalled(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onstalled(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onstalled = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onstalled`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onstalled
-pub fn HTMLCanvasElement::set_onstalled(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onstalled(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onstalled(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onsubmit(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onsubmit(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onsubmit = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onsubmit`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onsubmit
-pub fn HTMLCanvasElement::set_onsubmit(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onsubmit(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onsubmit(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onsuspend(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onsuspend(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onsuspend = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onsuspend`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onsuspend
-pub fn HTMLCanvasElement::set_onsuspend(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onsuspend(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onsuspend(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_ontimeupdate(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_ontimeupdate(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ontimeupdate = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ontimeupdate`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ontimeupdate
-pub fn HTMLCanvasElement::set_ontimeupdate(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_ontimeupdate(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_ontimeupdate(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_ontoggle(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_ontoggle(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ontoggle = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ontoggle`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ontoggle
-pub fn HTMLCanvasElement::set_ontoggle(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_ontoggle(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_ontoggle(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onvolumechange(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onvolumechange(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onvolumechange = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onvolumechange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onvolumechange
-pub fn HTMLCanvasElement::set_onvolumechange(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onvolumechange(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onvolumechange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onwaiting(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onwaiting(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onwaiting = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onwaiting`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onwaiting
-pub fn HTMLCanvasElement::set_onwaiting(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onwaiting(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onwaiting(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onwebkitanimationend(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onwebkitanimationend(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onwebkitanimationend = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onwebkitanimationend`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onwebkitanimationend
-pub fn HTMLCanvasElement::set_onwebkitanimationend(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
-  canvas_htmlcanvaselement_set_onwebkitanimationend(self, @JsRuntime.from_fn1(value))
+pub fn HTMLCanvasElement::set_onwebkitanimationend(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  canvas_htmlcanvaselement_set_onwebkitanimationend(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onwebkitanimationiteration(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onwebkitanimationiteration(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onwebkitanimationiteration = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onwebkitanimationiteration`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onwebkitanimationiteration
-pub fn HTMLCanvasElement::set_onwebkitanimationiteration(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
-  canvas_htmlcanvaselement_set_onwebkitanimationiteration(self, @JsRuntime.from_fn1(value))
+pub fn HTMLCanvasElement::set_onwebkitanimationiteration(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  canvas_htmlcanvaselement_set_onwebkitanimationiteration(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onwebkitanimationstart(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onwebkitanimationstart(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onwebkitanimationstart = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onwebkitanimationstart`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onwebkitanimationstart
-pub fn HTMLCanvasElement::set_onwebkitanimationstart(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
-  canvas_htmlcanvaselement_set_onwebkitanimationstart(self, @JsRuntime.from_fn1(value))
+pub fn HTMLCanvasElement::set_onwebkitanimationstart(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  canvas_htmlcanvaselement_set_onwebkitanimationstart(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onwebkittransitionend(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onwebkittransitionend(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onwebkittransitionend = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onwebkittransitionend`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onwebkittransitionend
-pub fn HTMLCanvasElement::set_onwebkittransitionend(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
-  canvas_htmlcanvaselement_set_onwebkittransitionend(self, @JsRuntime.from_fn1(value))
+pub fn HTMLCanvasElement::set_onwebkittransitionend(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  canvas_htmlcanvaselement_set_onwebkittransitionend(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onwheel(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onwheel(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onwheel = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onwheel`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onwheel
-pub fn HTMLCanvasElement::set_onwheel(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onwheel(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onwheel(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onanimationstart(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onanimationstart(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onanimationstart = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onanimationstart`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onanimationstart
-pub fn HTMLCanvasElement::set_onanimationstart(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
-  canvas_htmlcanvaselement_set_onanimationstart(self, @JsRuntime.from_fn1(value))
+pub fn HTMLCanvasElement::set_onanimationstart(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  canvas_htmlcanvaselement_set_onanimationstart(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onanimationiteration(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onanimationiteration(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onanimationiteration = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onanimationiteration`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onanimationiteration
-pub fn HTMLCanvasElement::set_onanimationiteration(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
-  canvas_htmlcanvaselement_set_onanimationiteration(self, @JsRuntime.from_fn1(value))
+pub fn HTMLCanvasElement::set_onanimationiteration(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  canvas_htmlcanvaselement_set_onanimationiteration(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onanimationend(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onanimationend(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onanimationend = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onanimationend`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onanimationend
-pub fn HTMLCanvasElement::set_onanimationend(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onanimationend(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onanimationend(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onanimationcancel(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onanimationcancel(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onanimationcancel = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onanimationcancel`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onanimationcancel
-pub fn HTMLCanvasElement::set_onanimationcancel(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
-  canvas_htmlcanvaselement_set_onanimationcancel(self, @JsRuntime.from_fn1(value))
+pub fn HTMLCanvasElement::set_onanimationcancel(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  canvas_htmlcanvaselement_set_onanimationcancel(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_ontransitionrun(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_ontransitionrun(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ontransitionrun = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ontransitionrun`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ontransitionrun
-pub fn HTMLCanvasElement::set_ontransitionrun(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_ontransitionrun(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_ontransitionrun(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_ontransitionstart(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_ontransitionstart(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ontransitionstart = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ontransitionstart`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ontransitionstart
-pub fn HTMLCanvasElement::set_ontransitionstart(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
-  canvas_htmlcanvaselement_set_ontransitionstart(self, @JsRuntime.from_fn1(value))
+pub fn HTMLCanvasElement::set_ontransitionstart(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  canvas_htmlcanvaselement_set_ontransitionstart(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_ontransitionend(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_ontransitionend(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ontransitionend = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ontransitionend`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ontransitionend
-pub fn HTMLCanvasElement::set_ontransitionend(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_ontransitionend(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_ontransitionend(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_ontransitioncancel(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_ontransitioncancel(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ontransitioncancel = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ontransitioncancel`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ontransitioncancel
-pub fn HTMLCanvasElement::set_ontransitioncancel(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
-  canvas_htmlcanvaselement_set_ontransitioncancel(self, @JsRuntime.from_fn1(value))
+pub fn HTMLCanvasElement::set_ontransitioncancel(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  canvas_htmlcanvaselement_set_ontransitioncancel(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onpointerover(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onpointerover(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onpointerover = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onpointerover`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onpointerover
-pub fn HTMLCanvasElement::set_onpointerover(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onpointerover(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onpointerover(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onpointerenter(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onpointerenter(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onpointerenter = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onpointerenter`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onpointerenter
-pub fn HTMLCanvasElement::set_onpointerenter(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onpointerenter(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onpointerenter(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onpointerdown(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onpointerdown(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onpointerdown = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onpointerdown`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onpointerdown
-pub fn HTMLCanvasElement::set_onpointerdown(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onpointerdown(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onpointerdown(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onpointermove(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onpointermove(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onpointermove = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onpointermove`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onpointermove
-pub fn HTMLCanvasElement::set_onpointermove(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onpointermove(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onpointermove(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onpointerrawupdate(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onpointerrawupdate(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onpointerrawupdate = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onpointerrawupdate`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onpointerrawupdate
-pub fn HTMLCanvasElement::set_onpointerrawupdate(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
-  canvas_htmlcanvaselement_set_onpointerrawupdate(self, @JsRuntime.from_fn1(value))
+pub fn HTMLCanvasElement::set_onpointerrawupdate(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  canvas_htmlcanvaselement_set_onpointerrawupdate(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onpointerup(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onpointerup(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onpointerup = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onpointerup`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onpointerup
-pub fn HTMLCanvasElement::set_onpointerup(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onpointerup(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onpointerup(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onpointercancel(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onpointercancel(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onpointercancel = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onpointercancel`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onpointercancel
-pub fn HTMLCanvasElement::set_onpointercancel(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onpointercancel(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onpointercancel(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onpointerout(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onpointerout(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onpointerout = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onpointerout`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onpointerout
-pub fn HTMLCanvasElement::set_onpointerout(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onpointerout(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onpointerout(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onpointerleave(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onpointerleave(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onpointerleave = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onpointerleave`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onpointerleave
-pub fn HTMLCanvasElement::set_onpointerleave(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onpointerleave(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onpointerleave(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_ongotpointercapture(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_ongotpointercapture(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ongotpointercapture = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ongotpointercapture`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ongotpointercapture
-pub fn HTMLCanvasElement::set_ongotpointercapture(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
-  canvas_htmlcanvaselement_set_ongotpointercapture(self, @JsRuntime.from_fn1(value))
+pub fn HTMLCanvasElement::set_ongotpointercapture(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  canvas_htmlcanvaselement_set_ongotpointercapture(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onlostpointercapture(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onlostpointercapture(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onlostpointercapture = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onlostpointercapture`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onlostpointercapture
-pub fn HTMLCanvasElement::set_onlostpointercapture(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
-  canvas_htmlcanvaselement_set_onlostpointercapture(self, @JsRuntime.from_fn1(value))
+pub fn HTMLCanvasElement::set_onlostpointercapture(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  canvas_htmlcanvaselement_set_onlostpointercapture(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_ontouchstart(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_ontouchstart(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ontouchstart = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ontouchstart`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ontouchstart
-pub fn HTMLCanvasElement::set_ontouchstart(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_ontouchstart(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_ontouchstart(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_ontouchend(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_ontouchend(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ontouchend = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ontouchend`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ontouchend
-pub fn HTMLCanvasElement::set_ontouchend(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_ontouchend(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_ontouchend(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_ontouchmove(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_ontouchmove(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ontouchmove = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ontouchmove`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ontouchmove
-pub fn HTMLCanvasElement::set_ontouchmove(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_ontouchmove(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_ontouchmove(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_ontouchcancel(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_ontouchcancel(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ontouchcancel = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ontouchcancel`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ontouchcancel
-pub fn HTMLCanvasElement::set_ontouchcancel(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_ontouchcancel(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_ontouchcancel(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onselectstart(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onselectstart(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onselectstart = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onselectstart`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onselectstart
-pub fn HTMLCanvasElement::set_onselectstart(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
+pub fn HTMLCanvasElement::set_onselectstart(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   canvas_htmlcanvaselement_set_onselectstart(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onselectionchange(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onselectionchange(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onselectionchange = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onselectionchange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onselectionchange
-pub fn HTMLCanvasElement::set_onselectionchange(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
-  canvas_htmlcanvaselement_set_onselectionchange(self, @JsRuntime.from_fn1(value))
+pub fn HTMLCanvasElement::set_onselectionchange(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  canvas_htmlcanvaselement_set_onselectionchange(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_content_editable(htmlcanvaselement_self : HTMLCanvasElement) -> String =
+extern "js" fn canvas_htmlcanvaselement_get_content_editable(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> String =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.contentEditable
 
 ///|
@@ -3634,18 +5117,26 @@ pub fn HTMLCanvasElement::content_editable(self : HTMLCanvasElement) -> String {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_content_editable(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_content_editable(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.contentEditable = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.contentEditable`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/contentEditable
-pub fn HTMLCanvasElement::set_content_editable(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_content_editable(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_content_editable(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_enter_key_hint(htmlcanvaselement_self : HTMLCanvasElement) -> String =
+extern "js" fn canvas_htmlcanvaselement_get_enter_key_hint(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> String =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.enterKeyHint
 
 ///|
@@ -3656,18 +5147,26 @@ pub fn HTMLCanvasElement::enter_key_hint(self : HTMLCanvasElement) -> String {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_enter_key_hint(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_enter_key_hint(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.enterKeyHint = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.enterKeyHint`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/enterKeyHint
-pub fn HTMLCanvasElement::set_enter_key_hint(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_enter_key_hint(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_enter_key_hint(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_is_content_editable(htmlcanvaselement_self : HTMLCanvasElement) -> Bool =
+extern "js" fn canvas_htmlcanvaselement_get_is_content_editable(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> Bool =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.isContentEditable
 
 ///|
@@ -3678,7 +5177,9 @@ pub fn HTMLCanvasElement::is_content_editable(self : HTMLCanvasElement) -> Bool 
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_input_mode(htmlcanvaselement_self : HTMLCanvasElement) -> String =
+extern "js" fn canvas_htmlcanvaselement_get_input_mode(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> String =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.inputMode
 
 ///|
@@ -3689,18 +5190,26 @@ pub fn HTMLCanvasElement::input_mode(self : HTMLCanvasElement) -> String {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_input_mode(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_input_mode(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.inputMode = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.inputMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/inputMode
-pub fn HTMLCanvasElement::set_input_mode(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_input_mode(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_input_mode(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_nonce(htmlcanvaselement_self : HTMLCanvasElement) -> String =
+extern "js" fn canvas_htmlcanvaselement_get_nonce(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> String =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.nonce
 
 ///|
@@ -3711,18 +5220,26 @@ pub fn HTMLCanvasElement::nonce(self : HTMLCanvasElement) -> String {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_nonce(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_nonce(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.nonce = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.nonce`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/nonce
-pub fn HTMLCanvasElement::set_nonce(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_nonce(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_nonce(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_autofocus(htmlcanvaselement_self : HTMLCanvasElement) -> Bool =
+extern "js" fn canvas_htmlcanvaselement_get_autofocus(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> Bool =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.autofocus
 
 ///|
@@ -3733,40 +5250,58 @@ pub fn HTMLCanvasElement::autofocus(self : HTMLCanvasElement) -> Bool {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_autofocus(htmlcanvaselement_self : HTMLCanvasElement, value : Bool) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_autofocus(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : Bool,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.autofocus = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.autofocus`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/autofocus
-pub fn HTMLCanvasElement::set_autofocus(self : HTMLCanvasElement, value : Bool) -> Unit {
+pub fn HTMLCanvasElement::set_autofocus(
+  self : HTMLCanvasElement,
+  value : Bool,
+) -> Unit {
   canvas_htmlcanvaselement_set_autofocus(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_tab_index(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_tab_index(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => ((htmlcanvaselement_self.tabIndex) | 0)
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.tabIndex`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/tabIndex
-pub fn HTMLCanvasElement::tab_index(self : HTMLCanvasElement) -> Int {
+pub fn HTMLCanvasElement::tab_index(self : HTMLCanvasElement) -> Int32 {
   @JsRuntime.to_int32(canvas_htmlcanvaselement_get_tab_index(self))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_tab_index(htmlcanvaselement_self : HTMLCanvasElement, value : Int) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_tab_index(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : Int32,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.tabIndex = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.tabIndex`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/tabIndex
-pub fn HTMLCanvasElement::set_tab_index(self : HTMLCanvasElement, value : Int) -> Unit {
+pub fn HTMLCanvasElement::set_tab_index(
+  self : HTMLCanvasElement,
+  value : Int32,
+) -> Unit {
   canvas_htmlcanvaselement_set_tab_index(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_focus(htmlcanvaselement_self : HTMLCanvasElement, prevent_scroll : @JsRuntime.Any, focus_visible : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_focus(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  prevent_scroll : @JsRuntime.Any,
+  focus_visible : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, prevent_scroll, focus_visible) => {
   #|   let _i;
   #|   if (prevent_scroll !== undefined) (_i || (_i = {})).preventScroll = prevent_scroll;
@@ -3777,40 +5312,62 @@ extern "js" fn canvas_htmlcanvaselement_focus(htmlcanvaselement_self : HTMLCanva
 ///|
 /// Calls `HTMLCanvasElement.prototype.focus()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/focus
-pub fn HTMLCanvasElement::focus(self : HTMLCanvasElement, prevent_scroll? : Bool, focus_visible? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_focus(self, @JsRuntime.from_option_undef(prevent_scroll), @JsRuntime.from_option_undef(focus_visible))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::focus(
+  self : HTMLCanvasElement,
+  prevent_scroll? : Bool,
+  focus_visible? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_focus(
+        self,
+        @JsRuntime.from_option_undef(prevent_scroll),
+        @JsRuntime.from_option_undef(focus_visible),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_blur(htmlcanvaselement_self : HTMLCanvasElement) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_blur(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> Unit =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.blur()
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.blur()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/blur
-pub fn HTMLCanvasElement::blur(self : HTMLCanvasElement) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_blur(self)
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::blur(
+  self : HTMLCanvasElement,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_blur(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_style(htmlcanvaselement_self : HTMLCanvasElement) -> @Css.CSSStyleDeclaration =
+extern "js" fn canvas_htmlcanvaselement_get_style(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @Css.CSSStyleDeclaration =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.style
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.style`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/style
-pub fn HTMLCanvasElement::style(self : HTMLCanvasElement) -> @Css.CSSStyleDeclaration {
+pub fn HTMLCanvasElement::style(
+  self : HTMLCanvasElement,
+) -> @Css.CSSStyleDeclaration {
   canvas_htmlcanvaselement_get_style(self)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_namespace_uri(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_namespace_uri(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.namespaceURI
 
 ///|
@@ -3821,7 +5378,9 @@ pub fn HTMLCanvasElement::namespace_uri(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_prefix(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_prefix(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.prefix
 
 ///|
@@ -3832,7 +5391,9 @@ pub fn HTMLCanvasElement::prefix(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_local_name(htmlcanvaselement_self : HTMLCanvasElement) -> String =
+extern "js" fn canvas_htmlcanvaselement_get_local_name(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> String =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.localName
 
 ///|
@@ -3843,7 +5404,9 @@ pub fn HTMLCanvasElement::local_name(self : HTMLCanvasElement) -> String {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_tag_name(htmlcanvaselement_self : HTMLCanvasElement) -> String =
+extern "js" fn canvas_htmlcanvaselement_get_tag_name(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> String =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.tagName
 
 ///|
@@ -3854,7 +5417,9 @@ pub fn HTMLCanvasElement::tag_name(self : HTMLCanvasElement) -> String {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_id(htmlcanvaselement_self : HTMLCanvasElement) -> String =
+extern "js" fn canvas_htmlcanvaselement_get_id(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> String =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.id
 
 ///|
@@ -3865,18 +5430,26 @@ pub fn HTMLCanvasElement::id(self : HTMLCanvasElement) -> String {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_id(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_id(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.id = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.id`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/id
-pub fn HTMLCanvasElement::set_id(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_id(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_id(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_class_name(htmlcanvaselement_self : HTMLCanvasElement) -> String =
+extern "js" fn canvas_htmlcanvaselement_get_class_name(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> String =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.className
 
 ///|
@@ -3887,29 +5460,41 @@ pub fn HTMLCanvasElement::class_name(self : HTMLCanvasElement) -> String {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_class_name(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_class_name(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.className = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.className`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/className
-pub fn HTMLCanvasElement::set_class_name(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_class_name(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_class_name(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_class_list(htmlcanvaselement_self : HTMLCanvasElement) -> @Dom.DOMTokenList =
+extern "js" fn canvas_htmlcanvaselement_get_class_list(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @Dom.DOMTokenList =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.classList
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.classList`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/classList
-pub fn HTMLCanvasElement::class_list(self : HTMLCanvasElement) -> @Dom.DOMTokenList {
+pub fn HTMLCanvasElement::class_list(
+  self : HTMLCanvasElement,
+) -> @Dom.DOMTokenList {
   canvas_htmlcanvaselement_get_class_list(self)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_slot(htmlcanvaselement_self : HTMLCanvasElement) -> String =
+extern "js" fn canvas_htmlcanvaselement_get_slot(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> String =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.slot
 
 ///|
@@ -3920,319 +5505,647 @@ pub fn HTMLCanvasElement::slot(self : HTMLCanvasElement) -> String {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_slot(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_slot(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.slot = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.slot`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/slot
-pub fn HTMLCanvasElement::set_slot(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_slot(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_slot(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_has_attributes(htmlcanvaselement_self : HTMLCanvasElement) -> Bool =
+extern "js" fn canvas_htmlcanvaselement_has_attributes(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> Bool =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.hasAttributes()
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.hasAttributes()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/hasAttributes
-pub fn HTMLCanvasElement::has_attributes(self : HTMLCanvasElement) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_has_attributes(self)) }))
+pub fn HTMLCanvasElement::has_attributes(
+  self : HTMLCanvasElement,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(canvas_htmlcanvaselement_has_attributes(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_attributes(htmlcanvaselement_self : HTMLCanvasElement) -> @Dom.NamedNodeMap =
+extern "js" fn canvas_htmlcanvaselement_get_attributes(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @Dom.NamedNodeMap =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.attributes
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.attributes`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/attributes
-pub fn HTMLCanvasElement::attributes(self : HTMLCanvasElement) -> @Dom.NamedNodeMap {
+pub fn HTMLCanvasElement::attributes(
+  self : HTMLCanvasElement,
+) -> @Dom.NamedNodeMap {
   canvas_htmlcanvaselement_get_attributes(self)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_attribute_names(htmlcanvaselement_self : HTMLCanvasElement) -> FixedArray[String] =
+extern "js" fn canvas_htmlcanvaselement_get_attribute_names(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> FixedArray[String] =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.getAttributeNames()
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.getAttributeNames()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/getAttributeNames
-pub fn HTMLCanvasElement::get_attribute_names(self : HTMLCanvasElement) -> Array[String] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_get_attribute_names(self)) })))
+pub fn HTMLCanvasElement::get_attribute_names(
+  self : HTMLCanvasElement,
+) -> Array[String] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(canvas_htmlcanvaselement_get_attribute_names(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_attribute(htmlcanvaselement_self : HTMLCanvasElement, qualified_name : String) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_attribute(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  qualified_name : String,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self, qualified_name) => htmlcanvaselement_self.getAttribute(qualified_name)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.getAttribute()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/getAttribute
-pub fn HTMLCanvasElement::get_attribute(self : HTMLCanvasElement, qualified_name : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_get_attribute(self, qualified_name)) })))
+pub fn HTMLCanvasElement::get_attribute(
+  self : HTMLCanvasElement,
+  qualified_name : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          canvas_htmlcanvaselement_get_attribute(self, qualified_name),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_attribute_ns(htmlcanvaselement_self : HTMLCanvasElement, namespace_ : String, local_name : String) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_attribute_ns(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  namespace_ : String,
+  local_name : String,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self, namespace_, local_name) => htmlcanvaselement_self.getAttributeNS(namespace_, local_name)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.getAttributeNS()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/getAttributeNS
-pub fn HTMLCanvasElement::get_attribute_ns(self : HTMLCanvasElement, namespace_ : String, local_name : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_get_attribute_ns(self, namespace_, local_name)) })))
+pub fn HTMLCanvasElement::get_attribute_ns(
+  self : HTMLCanvasElement,
+  namespace_ : String,
+  local_name : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          canvas_htmlcanvaselement_get_attribute_ns(
+            self, namespace_, local_name,
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_attribute(htmlcanvaselement_self : HTMLCanvasElement, qualified_name : String, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_attribute(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  qualified_name : String,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, qualified_name, value) => htmlcanvaselement_self.setAttribute(qualified_name, value)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.setAttribute()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/setAttribute
-pub fn HTMLCanvasElement::set_attribute(self : HTMLCanvasElement, qualified_name : String, value : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_set_attribute(self, qualified_name, value)
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::set_attribute(
+  self : HTMLCanvasElement,
+  qualified_name : String,
+  value : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_set_attribute(self, qualified_name, value)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_attribute_ns(htmlcanvaselement_self : HTMLCanvasElement, namespace_ : String, qualified_name : String, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_attribute_ns(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  namespace_ : String,
+  qualified_name : String,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, namespace_, qualified_name, value) => htmlcanvaselement_self.setAttributeNS(namespace_, qualified_name, value)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.setAttributeNS()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/setAttributeNS
-pub fn HTMLCanvasElement::set_attribute_ns(self : HTMLCanvasElement, namespace_ : String, qualified_name : String, value : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_set_attribute_ns(self, namespace_, qualified_name, value)
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::set_attribute_ns(
+  self : HTMLCanvasElement,
+  namespace_ : String,
+  qualified_name : String,
+  value : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_set_attribute_ns(
+        self, namespace_, qualified_name, value,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_remove_attribute(htmlcanvaselement_self : HTMLCanvasElement, qualified_name : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_remove_attribute(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  qualified_name : String,
+) -> Unit =
   #| (htmlcanvaselement_self, qualified_name) => htmlcanvaselement_self.removeAttribute(qualified_name)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.removeAttribute()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/removeAttribute
-pub fn HTMLCanvasElement::remove_attribute(self : HTMLCanvasElement, qualified_name : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_remove_attribute(self, qualified_name)
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::remove_attribute(
+  self : HTMLCanvasElement,
+  qualified_name : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_remove_attribute(self, qualified_name)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_remove_attribute_ns(htmlcanvaselement_self : HTMLCanvasElement, namespace_ : String, local_name : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_remove_attribute_ns(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  namespace_ : String,
+  local_name : String,
+) -> Unit =
   #| (htmlcanvaselement_self, namespace_, local_name) => htmlcanvaselement_self.removeAttributeNS(namespace_, local_name)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.removeAttributeNS()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/removeAttributeNS
-pub fn HTMLCanvasElement::remove_attribute_ns(self : HTMLCanvasElement, namespace_ : String, local_name : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_remove_attribute_ns(self, namespace_, local_name)
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::remove_attribute_ns(
+  self : HTMLCanvasElement,
+  namespace_ : String,
+  local_name : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_remove_attribute_ns(self, namespace_, local_name)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_toggle_attribute(htmlcanvaselement_self : HTMLCanvasElement, qualified_name : String, force : @JsRuntime.Any) -> Bool =
+extern "js" fn canvas_htmlcanvaselement_toggle_attribute(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  qualified_name : String,
+  force : @JsRuntime.Any,
+) -> Bool =
   #| (htmlcanvaselement_self, qualified_name, force) => htmlcanvaselement_self.toggleAttribute(qualified_name, force)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.toggleAttribute()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toggleAttribute
-pub fn HTMLCanvasElement::toggle_attribute(self : HTMLCanvasElement, qualified_name : String, force? : Bool) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_toggle_attribute(self, qualified_name, @JsRuntime.from_option_undef(force))) }))
+pub fn HTMLCanvasElement::toggle_attribute(
+  self : HTMLCanvasElement,
+  qualified_name : String,
+  force? : Bool,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_toggle_attribute(
+          self,
+          qualified_name,
+          @JsRuntime.from_option_undef(force),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_has_attribute(htmlcanvaselement_self : HTMLCanvasElement, qualified_name : String) -> Bool =
+extern "js" fn canvas_htmlcanvaselement_has_attribute(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  qualified_name : String,
+) -> Bool =
   #| (htmlcanvaselement_self, qualified_name) => htmlcanvaselement_self.hasAttribute(qualified_name)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.hasAttribute()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/hasAttribute
-pub fn HTMLCanvasElement::has_attribute(self : HTMLCanvasElement, qualified_name : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_has_attribute(self, qualified_name)) }))
+pub fn HTMLCanvasElement::has_attribute(
+  self : HTMLCanvasElement,
+  qualified_name : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_has_attribute(self, qualified_name),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_has_attribute_ns(htmlcanvaselement_self : HTMLCanvasElement, namespace_ : String, local_name : String) -> Bool =
+extern "js" fn canvas_htmlcanvaselement_has_attribute_ns(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  namespace_ : String,
+  local_name : String,
+) -> Bool =
   #| (htmlcanvaselement_self, namespace_, local_name) => htmlcanvaselement_self.hasAttributeNS(namespace_, local_name)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.hasAttributeNS()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/hasAttributeNS
-pub fn HTMLCanvasElement::has_attribute_ns(self : HTMLCanvasElement, namespace_ : String, local_name : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_has_attribute_ns(self, namespace_, local_name)) }))
+pub fn HTMLCanvasElement::has_attribute_ns(
+  self : HTMLCanvasElement,
+  namespace_ : String,
+  local_name : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_has_attribute_ns(self, namespace_, local_name),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_attribute_node(htmlcanvaselement_self : HTMLCanvasElement, qualified_name : String) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_attribute_node(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  qualified_name : String,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self, qualified_name) => htmlcanvaselement_self.getAttributeNode(qualified_name)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.getAttributeNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/getAttributeNode
-pub fn HTMLCanvasElement::get_attribute_node(self : HTMLCanvasElement, qualified_name : String) -> @Dom.Attr? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_get_attribute_node(self, qualified_name)) })))
+pub fn HTMLCanvasElement::get_attribute_node(
+  self : HTMLCanvasElement,
+  qualified_name : String,
+) -> @Dom.Attr? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          canvas_htmlcanvaselement_get_attribute_node(self, qualified_name),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_attribute_node_ns(htmlcanvaselement_self : HTMLCanvasElement, namespace_ : String, local_name : String) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_attribute_node_ns(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  namespace_ : String,
+  local_name : String,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self, namespace_, local_name) => htmlcanvaselement_self.getAttributeNodeNS(namespace_, local_name)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.getAttributeNodeNS()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/getAttributeNodeNS
-pub fn HTMLCanvasElement::get_attribute_node_ns(self : HTMLCanvasElement, namespace_ : String, local_name : String) -> @Dom.Attr? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_get_attribute_node_ns(self, namespace_, local_name)) })))
+pub fn HTMLCanvasElement::get_attribute_node_ns(
+  self : HTMLCanvasElement,
+  namespace_ : String,
+  local_name : String,
+) -> @Dom.Attr? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          canvas_htmlcanvaselement_get_attribute_node_ns(
+            self, namespace_, local_name,
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_attribute_node(htmlcanvaselement_self : HTMLCanvasElement, attr : @Dom.Attr) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_set_attribute_node(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  attr : @Dom.Attr,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self, attr) => htmlcanvaselement_self.setAttributeNode(attr)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.setAttributeNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/setAttributeNode
-pub fn HTMLCanvasElement::set_attribute_node(self : HTMLCanvasElement, attr : @Dom.Attr) -> @Dom.Attr? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_set_attribute_node(self, attr)) })))
+pub fn HTMLCanvasElement::set_attribute_node(
+  self : HTMLCanvasElement,
+  attr : @Dom.Attr,
+) -> @Dom.Attr? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          canvas_htmlcanvaselement_set_attribute_node(self, attr),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_attribute_node_ns(htmlcanvaselement_self : HTMLCanvasElement, attr : @Dom.Attr) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_set_attribute_node_ns(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  attr : @Dom.Attr,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self, attr) => htmlcanvaselement_self.setAttributeNodeNS(attr)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.setAttributeNodeNS()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/setAttributeNodeNS
-pub fn HTMLCanvasElement::set_attribute_node_ns(self : HTMLCanvasElement, attr : @Dom.Attr) -> @Dom.Attr? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_set_attribute_node_ns(self, attr)) })))
+pub fn HTMLCanvasElement::set_attribute_node_ns(
+  self : HTMLCanvasElement,
+  attr : @Dom.Attr,
+) -> @Dom.Attr? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          canvas_htmlcanvaselement_set_attribute_node_ns(self, attr),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_remove_attribute_node(htmlcanvaselement_self : HTMLCanvasElement, attr : @Dom.Attr) -> @Dom.Attr =
+extern "js" fn canvas_htmlcanvaselement_remove_attribute_node(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  attr : @Dom.Attr,
+) -> @Dom.Attr =
   #| (htmlcanvaselement_self, attr) => htmlcanvaselement_self.removeAttributeNode(attr)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.removeAttributeNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/removeAttributeNode
-pub fn HTMLCanvasElement::remove_attribute_node(self : HTMLCanvasElement, attr : @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_remove_attribute_node(self, attr)) }))
+pub fn HTMLCanvasElement::remove_attribute_node(
+  self : HTMLCanvasElement,
+  attr : @Dom.Attr,
+) -> @Dom.Attr raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_remove_attribute_node(self, attr),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_shadow_root(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_shadow_root(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.shadowRoot
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.shadowRoot`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/shadowRoot
-pub fn HTMLCanvasElement::shadow_root(self : HTMLCanvasElement) -> @Dom.ShadowRoot? {
+pub fn HTMLCanvasElement::shadow_root(
+  self : HTMLCanvasElement,
+) -> @Dom.ShadowRoot? {
   @JsRuntime.identity_option(canvas_htmlcanvaselement_get_shadow_root(self))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_closest(htmlcanvaselement_self : HTMLCanvasElement, selectors : String) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_closest(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  selectors : String,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self, selectors) => htmlcanvaselement_self.closest(selectors)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.closest()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/closest
-pub fn HTMLCanvasElement::closest(self : HTMLCanvasElement, selectors : String) -> @Dom.Element? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_closest(self, selectors)) })))
+pub fn HTMLCanvasElement::closest(
+  self : HTMLCanvasElement,
+  selectors : String,
+) -> @Dom.Element? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(canvas_htmlcanvaselement_closest(self, selectors))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_matches(htmlcanvaselement_self : HTMLCanvasElement, selectors : String) -> Bool =
+extern "js" fn canvas_htmlcanvaselement_matches(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  selectors : String,
+) -> Bool =
   #| (htmlcanvaselement_self, selectors) => htmlcanvaselement_self.matches(selectors)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.matches()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/matches
-pub fn HTMLCanvasElement::matches(self : HTMLCanvasElement, selectors : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_matches(self, selectors)) }))
+pub fn HTMLCanvasElement::matches(
+  self : HTMLCanvasElement,
+  selectors : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(canvas_htmlcanvaselement_matches(self, selectors))
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_webkit_matches_selector(htmlcanvaselement_self : HTMLCanvasElement, selectors : String) -> Bool =
+extern "js" fn canvas_htmlcanvaselement_webkit_matches_selector(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  selectors : String,
+) -> Bool =
   #| (htmlcanvaselement_self, selectors) => htmlcanvaselement_self.webkitMatchesSelector(selectors)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.webkitMatchesSelector()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/webkitMatchesSelector
-pub fn HTMLCanvasElement::webkit_matches_selector(self : HTMLCanvasElement, selectors : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_webkit_matches_selector(self, selectors)) }))
+pub fn HTMLCanvasElement::webkit_matches_selector(
+  self : HTMLCanvasElement,
+  selectors : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_webkit_matches_selector(self, selectors),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_elements_by_tag_name(htmlcanvaselement_self : HTMLCanvasElement, qualified_name : String) -> @Dom.HTMLCollection =
+extern "js" fn canvas_htmlcanvaselement_get_elements_by_tag_name(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  qualified_name : String,
+) -> @Dom.HTMLCollection =
   #| (htmlcanvaselement_self, qualified_name) => htmlcanvaselement_self.getElementsByTagName(qualified_name)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.getElementsByTagName()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/getElementsByTagName
-pub fn HTMLCanvasElement::get_elements_by_tag_name(self : HTMLCanvasElement, qualified_name : String) -> @Dom.HTMLCollection raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_get_elements_by_tag_name(self, qualified_name)) }))
+pub fn HTMLCanvasElement::get_elements_by_tag_name(
+  self : HTMLCanvasElement,
+  qualified_name : String,
+) -> @Dom.HTMLCollection raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_get_elements_by_tag_name(self, qualified_name),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_elements_by_tag_name_ns(htmlcanvaselement_self : HTMLCanvasElement, namespace_ : String, local_name : String) -> @Dom.HTMLCollection =
+extern "js" fn canvas_htmlcanvaselement_get_elements_by_tag_name_ns(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  namespace_ : String,
+  local_name : String,
+) -> @Dom.HTMLCollection =
   #| (htmlcanvaselement_self, namespace_, local_name) => htmlcanvaselement_self.getElementsByTagNameNS(namespace_, local_name)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.getElementsByTagNameNS()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/getElementsByTagNameNS
-pub fn HTMLCanvasElement::get_elements_by_tag_name_ns(self : HTMLCanvasElement, namespace_ : String, local_name : String) -> @Dom.HTMLCollection raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_get_elements_by_tag_name_ns(self, namespace_, local_name)) }))
+pub fn HTMLCanvasElement::get_elements_by_tag_name_ns(
+  self : HTMLCanvasElement,
+  namespace_ : String,
+  local_name : String,
+) -> @Dom.HTMLCollection raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_get_elements_by_tag_name_ns(
+          self, namespace_, local_name,
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_elements_by_class_name(htmlcanvaselement_self : HTMLCanvasElement, class_names : String) -> @Dom.HTMLCollection =
+extern "js" fn canvas_htmlcanvaselement_get_elements_by_class_name(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  class_names : String,
+) -> @Dom.HTMLCollection =
   #| (htmlcanvaselement_self, class_names) => htmlcanvaselement_self.getElementsByClassName(class_names)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.getElementsByClassName()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/getElementsByClassName
-pub fn HTMLCanvasElement::get_elements_by_class_name(self : HTMLCanvasElement, class_names : String) -> @Dom.HTMLCollection raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_get_elements_by_class_name(self, class_names)) }))
+pub fn HTMLCanvasElement::get_elements_by_class_name(
+  self : HTMLCanvasElement,
+  class_names : String,
+) -> @Dom.HTMLCollection raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_get_elements_by_class_name(self, class_names),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_insert_adjacent_element(htmlcanvaselement_self : HTMLCanvasElement, where_ : String, element : @Dom.Element) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_insert_adjacent_element(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  where_ : String,
+  element : @Dom.Element,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self, where_, element) => htmlcanvaselement_self.insertAdjacentElement(where_, element)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.insertAdjacentElement()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/insertAdjacentElement
-pub fn HTMLCanvasElement::insert_adjacent_element(self : HTMLCanvasElement, where_ : String, element : @Dom.Element) -> @Dom.Element? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_insert_adjacent_element(self, where_, element)) })))
+pub fn HTMLCanvasElement::insert_adjacent_element(
+  self : HTMLCanvasElement,
+  where_ : String,
+  element : @Dom.Element,
+) -> @Dom.Element? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          canvas_htmlcanvaselement_insert_adjacent_element(
+            self, where_, element,
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_insert_adjacent_text(htmlcanvaselement_self : HTMLCanvasElement, where_ : String, data : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_insert_adjacent_text(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  where_ : String,
+  data : String,
+) -> Unit =
   #| (htmlcanvaselement_self, where_, data) => htmlcanvaselement_self.insertAdjacentText(where_, data)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.insertAdjacentText()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/insertAdjacentText
-pub fn HTMLCanvasElement::insert_adjacent_text(self : HTMLCanvasElement, where_ : String, data : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_insert_adjacent_text(self, where_, data)
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::insert_adjacent_text(
+  self : HTMLCanvasElement,
+  where_ : String,
+  data : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_insert_adjacent_text(self, where_, data)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_html(htmlcanvaselement_self : HTMLCanvasElement, html : String, sanitizer : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_html(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -4242,15 +6155,29 @@ extern "js" fn canvas_htmlcanvaselement_set_html(htmlcanvaselement_self : HTMLCa
 ///|
 /// Calls `HTMLCanvasElement.prototype.setHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/setHTML
-pub fn HTMLCanvasElement::set_html(self : HTMLCanvasElement, html : String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_set_html(self, html, @JsRuntime.from_option_undef(sanitizer))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::set_html(
+  self : HTMLCanvasElement,
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_set_html(
+        self,
+        html,
+        @JsRuntime.from_option_undef(sanitizer),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_append_html(htmlcanvaselement_self : HTMLCanvasElement, html : String, sanitizer : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_append_html(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -4260,15 +6187,29 @@ extern "js" fn canvas_htmlcanvaselement_append_html(htmlcanvaselement_self : HTM
 ///|
 /// Calls `HTMLCanvasElement.prototype.appendHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/appendHTML
-pub fn HTMLCanvasElement::append_html(self : HTMLCanvasElement, html : String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_append_html(self, html, @JsRuntime.from_option_undef(sanitizer))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::append_html(
+  self : HTMLCanvasElement,
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_append_html(
+        self,
+        html,
+        @JsRuntime.from_option_undef(sanitizer),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_prepend_html(htmlcanvaselement_self : HTMLCanvasElement, html : String, sanitizer : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_prepend_html(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -4278,15 +6219,28 @@ extern "js" fn canvas_htmlcanvaselement_prepend_html(htmlcanvaselement_self : HT
 ///|
 /// Calls `HTMLCanvasElement.prototype.prependHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/prependHTML
-pub fn HTMLCanvasElement::prepend_html(self : HTMLCanvasElement, html : String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_prepend_html(self, html, @JsRuntime.from_option_undef(sanitizer))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::prepend_html(
+  self : HTMLCanvasElement,
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_prepend_html(
+        self,
+        html,
+        @JsRuntime.from_option_undef(sanitizer),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_stream_html(htmlcanvaselement_self : HTMLCanvasElement, sanitizer : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn canvas_htmlcanvaselement_stream_html(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  sanitizer : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (htmlcanvaselement_self, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -4296,12 +6250,27 @@ extern "js" fn canvas_htmlcanvaselement_stream_html(htmlcanvaselement_self : HTM
 ///|
 /// Calls `HTMLCanvasElement.prototype.streamHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/streamHTML
-pub fn HTMLCanvasElement::stream_html(self : HTMLCanvasElement, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_stream_html(self, @JsRuntime.from_option_undef(sanitizer))) }))
+pub fn HTMLCanvasElement::stream_html(
+  self : HTMLCanvasElement,
+  sanitizer? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_stream_html(
+          self,
+          @JsRuntime.from_option_undef(sanitizer),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_stream_append_html(htmlcanvaselement_self : HTMLCanvasElement, sanitizer : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn canvas_htmlcanvaselement_stream_append_html(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  sanitizer : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (htmlcanvaselement_self, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -4311,12 +6280,27 @@ extern "js" fn canvas_htmlcanvaselement_stream_append_html(htmlcanvaselement_sel
 ///|
 /// Calls `HTMLCanvasElement.prototype.streamAppendHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/streamAppendHTML
-pub fn HTMLCanvasElement::stream_append_html(self : HTMLCanvasElement, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_stream_append_html(self, @JsRuntime.from_option_undef(sanitizer))) }))
+pub fn HTMLCanvasElement::stream_append_html(
+  self : HTMLCanvasElement,
+  sanitizer? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_stream_append_html(
+          self,
+          @JsRuntime.from_option_undef(sanitizer),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_stream_prepend_html(htmlcanvaselement_self : HTMLCanvasElement, sanitizer : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn canvas_htmlcanvaselement_stream_prepend_html(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  sanitizer : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (htmlcanvaselement_self, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -4326,87 +6310,190 @@ extern "js" fn canvas_htmlcanvaselement_stream_prepend_html(htmlcanvaselement_se
 ///|
 /// Calls `HTMLCanvasElement.prototype.streamPrependHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/streamPrependHTML
-pub fn HTMLCanvasElement::stream_prepend_html(self : HTMLCanvasElement, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_stream_prepend_html(self, @JsRuntime.from_option_undef(sanitizer))) }))
+pub fn HTMLCanvasElement::stream_prepend_html(
+  self : HTMLCanvasElement,
+  sanitizer? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_stream_prepend_html(
+          self,
+          @JsRuntime.from_option_undef(sanitizer),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_html_unsafe(htmlcanvaselement_self : HTMLCanvasElement, html : String, options : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_html_unsafe(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  html : String,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, html, options) => htmlcanvaselement_self.setHTMLUnsafe(html, options)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.setHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/setHTMLUnsafe
-pub fn HTMLCanvasElement::set_html_unsafe(self : HTMLCanvasElement, html : String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_set_html_unsafe(self, html, @JsRuntime.from_option_undef(options))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::set_html_unsafe(
+  self : HTMLCanvasElement,
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_set_html_unsafe(
+        self,
+        html,
+        @JsRuntime.from_option_undef(options),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_append_html_unsafe(htmlcanvaselement_self : HTMLCanvasElement, html : String, options : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_append_html_unsafe(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  html : String,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, html, options) => htmlcanvaselement_self.appendHTMLUnsafe(html, options)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.appendHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/appendHTMLUnsafe
-pub fn HTMLCanvasElement::append_html_unsafe(self : HTMLCanvasElement, html : String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_append_html_unsafe(self, html, @JsRuntime.from_option_undef(options))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::append_html_unsafe(
+  self : HTMLCanvasElement,
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_append_html_unsafe(
+        self,
+        html,
+        @JsRuntime.from_option_undef(options),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_prepend_html_unsafe(htmlcanvaselement_self : HTMLCanvasElement, html : String, options : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_prepend_html_unsafe(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  html : String,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, html, options) => htmlcanvaselement_self.prependHTMLUnsafe(html, options)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.prependHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/prependHTMLUnsafe
-pub fn HTMLCanvasElement::prepend_html_unsafe(self : HTMLCanvasElement, html : String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_prepend_html_unsafe(self, html, @JsRuntime.from_option_undef(options))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::prepend_html_unsafe(
+  self : HTMLCanvasElement,
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_prepend_html_unsafe(
+        self,
+        html,
+        @JsRuntime.from_option_undef(options),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_stream_html_unsafe(htmlcanvaselement_self : HTMLCanvasElement, options : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn canvas_htmlcanvaselement_stream_html_unsafe(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  options : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (htmlcanvaselement_self, options) => htmlcanvaselement_self.streamHTMLUnsafe(options)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.streamHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/streamHTMLUnsafe
-pub fn HTMLCanvasElement::stream_html_unsafe(self : HTMLCanvasElement, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_stream_html_unsafe(self, @JsRuntime.from_option_undef(options))) }))
+pub fn HTMLCanvasElement::stream_html_unsafe(
+  self : HTMLCanvasElement,
+  options? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_stream_html_unsafe(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_stream_append_html_unsafe(htmlcanvaselement_self : HTMLCanvasElement, options : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn canvas_htmlcanvaselement_stream_append_html_unsafe(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  options : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (htmlcanvaselement_self, options) => htmlcanvaselement_self.streamAppendHTMLUnsafe(options)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.streamAppendHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/streamAppendHTMLUnsafe
-pub fn HTMLCanvasElement::stream_append_html_unsafe(self : HTMLCanvasElement, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_stream_append_html_unsafe(self, @JsRuntime.from_option_undef(options))) }))
+pub fn HTMLCanvasElement::stream_append_html_unsafe(
+  self : HTMLCanvasElement,
+  options? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_stream_append_html_unsafe(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_stream_prepend_html_unsafe(htmlcanvaselement_self : HTMLCanvasElement, options : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn canvas_htmlcanvaselement_stream_prepend_html_unsafe(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  options : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (htmlcanvaselement_self, options) => htmlcanvaselement_self.streamPrependHTMLUnsafe(options)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.streamPrependHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/streamPrependHTMLUnsafe
-pub fn HTMLCanvasElement::stream_prepend_html_unsafe(self : HTMLCanvasElement, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_stream_prepend_html_unsafe(self, @JsRuntime.from_option_undef(options))) }))
+pub fn HTMLCanvasElement::stream_prepend_html_unsafe(
+  self : HTMLCanvasElement,
+  options? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_stream_prepend_html_unsafe(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_html(htmlcanvaselement_self : HTMLCanvasElement, serializable_shadow_roots : @JsRuntime.Any, shadow_roots : @JsRuntime.Any) -> String =
+extern "js" fn canvas_htmlcanvaselement_get_html(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  serializable_shadow_roots : @JsRuntime.Any,
+  shadow_roots : @JsRuntime.Any,
+) -> String =
   #| (htmlcanvaselement_self, serializable_shadow_roots, shadow_roots) => {
   #|   let _i;
   #|   if (serializable_shadow_roots !== undefined) (_i || (_i = {})).serializableShadowRoots = serializable_shadow_roots;
@@ -4417,12 +6504,33 @@ extern "js" fn canvas_htmlcanvaselement_get_html(htmlcanvaselement_self : HTMLCa
 ///|
 /// Calls `HTMLCanvasElement.prototype.getHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/getHTML
-pub fn HTMLCanvasElement::get_html(self : HTMLCanvasElement, serializable_shadow_roots? : Bool, shadow_roots? : ArrayView[@Dom.ShadowRoot]) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_get_html(self, @JsRuntime.from_option_undef(serializable_shadow_roots), @JsRuntime.from_option_undef((match shadow_roots { None => None; Some(a) => Some(FixedArray::from_array(a)) })))) }))
+pub fn HTMLCanvasElement::get_html(
+  self : HTMLCanvasElement,
+  serializable_shadow_roots? : Bool,
+  shadow_roots? : ArrayView[@Dom.ShadowRoot],
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_get_html(
+          self,
+          @JsRuntime.from_option_undef(serializable_shadow_roots),
+          @JsRuntime.from_option_undef(
+            match shadow_roots {
+              None => None
+              Some(a) => Some(FixedArray::from_array(a))
+            },
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_inner_html(htmlcanvaselement_self : HTMLCanvasElement) -> String =
+extern "js" fn canvas_htmlcanvaselement_get_inner_html(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> String =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.innerHTML
 
 ///|
@@ -4433,18 +6541,26 @@ pub fn HTMLCanvasElement::inner_html(self : HTMLCanvasElement) -> String {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_inner_html(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_inner_html(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.innerHTML = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.innerHTML`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/innerHTML
-pub fn HTMLCanvasElement::set_inner_html(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_inner_html(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_inner_html(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_outer_html(htmlcanvaselement_self : HTMLCanvasElement) -> String =
+extern "js" fn canvas_htmlcanvaselement_get_outer_html(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> String =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.outerHTML
 
 ///|
@@ -4455,54 +6571,93 @@ pub fn HTMLCanvasElement::outer_html(self : HTMLCanvasElement) -> String {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_outer_html(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_outer_html(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.outerHTML = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.outerHTML`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/outerHTML
-pub fn HTMLCanvasElement::set_outer_html(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_outer_html(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_outer_html(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_insert_adjacent_html(htmlcanvaselement_self : HTMLCanvasElement, position : String, string : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_insert_adjacent_html(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  position : String,
+  string : String,
+) -> Unit =
   #| (htmlcanvaselement_self, position, string) => htmlcanvaselement_self.insertAdjacentHTML(position, string)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.insertAdjacentHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/insertAdjacentHTML
-pub fn HTMLCanvasElement::insert_adjacent_html(self : HTMLCanvasElement, position : String, string : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_insert_adjacent_html(self, position, string)
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::insert_adjacent_html(
+  self : HTMLCanvasElement,
+  position : String,
+  string : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_insert_adjacent_html(self, position, string)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_client_rects(htmlcanvaselement_self : HTMLCanvasElement) -> @Geometry.DOMRectList =
+extern "js" fn canvas_htmlcanvaselement_get_client_rects(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @Geometry.DOMRectList =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.getClientRects()
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.getClientRects()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/getClientRects
-pub fn HTMLCanvasElement::get_client_rects(self : HTMLCanvasElement) -> @Geometry.DOMRectList raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_get_client_rects(self)) }))
+pub fn HTMLCanvasElement::get_client_rects(
+  self : HTMLCanvasElement,
+) -> @Geometry.DOMRectList raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(canvas_htmlcanvaselement_get_client_rects(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_bounding_client_rect(htmlcanvaselement_self : HTMLCanvasElement) -> @Geometry.DOMRect =
+extern "js" fn canvas_htmlcanvaselement_get_bounding_client_rect(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @Geometry.DOMRect =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.getBoundingClientRect()
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.getBoundingClientRect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/getBoundingClientRect
-pub fn HTMLCanvasElement::get_bounding_client_rect(self : HTMLCanvasElement) -> @Geometry.DOMRect raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_get_bounding_client_rect(self)) }))
+pub fn HTMLCanvasElement::get_bounding_client_rect(
+  self : HTMLCanvasElement,
+) -> @Geometry.DOMRect raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(canvas_htmlcanvaselement_get_bounding_client_rect(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_check_visibility(htmlcanvaselement_self : HTMLCanvasElement, check_opacity : @JsRuntime.Any, check_visibility_css : @JsRuntime.Any, content_visibility_auto : @JsRuntime.Any, opacity_property : @JsRuntime.Any, visibility_property : @JsRuntime.Any) -> Bool =
+extern "js" fn canvas_htmlcanvaselement_check_visibility(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  check_opacity : @JsRuntime.Any,
+  check_visibility_css : @JsRuntime.Any,
+  content_visibility_auto : @JsRuntime.Any,
+  opacity_property : @JsRuntime.Any,
+  visibility_property : @JsRuntime.Any,
+) -> Bool =
   #| (htmlcanvaselement_self, check_opacity, check_visibility_css, content_visibility_auto, opacity_property, visibility_property) => {
   #|   let _i;
   #|   if (check_opacity !== undefined) (_i || (_i = {})).checkOpacity = check_opacity;
@@ -4516,26 +6671,62 @@ extern "js" fn canvas_htmlcanvaselement_check_visibility(htmlcanvaselement_self 
 ///|
 /// Calls `HTMLCanvasElement.prototype.checkVisibility()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/checkVisibility
-pub fn HTMLCanvasElement::check_visibility(self : HTMLCanvasElement, check_opacity? : Bool, check_visibility_css? : Bool, content_visibility_auto? : Bool, opacity_property? : Bool, visibility_property? : Bool) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_check_visibility(self, @JsRuntime.from_option_undef(check_opacity), @JsRuntime.from_option_undef(check_visibility_css), @JsRuntime.from_option_undef(content_visibility_auto), @JsRuntime.from_option_undef(opacity_property), @JsRuntime.from_option_undef(visibility_property))) }))
+pub fn HTMLCanvasElement::check_visibility(
+  self : HTMLCanvasElement,
+  check_opacity? : Bool,
+  check_visibility_css? : Bool,
+  content_visibility_auto? : Bool,
+  opacity_property? : Bool,
+  visibility_property? : Bool,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_check_visibility(
+          self,
+          @JsRuntime.from_option_undef(check_opacity),
+          @JsRuntime.from_option_undef(check_visibility_css),
+          @JsRuntime.from_option_undef(content_visibility_auto),
+          @JsRuntime.from_option_undef(opacity_property),
+          @JsRuntime.from_option_undef(visibility_property),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_scroll_into_view(htmlcanvaselement_self : HTMLCanvasElement, arg : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_scroll_into_view(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  arg : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, arg) => htmlcanvaselement_self.scrollIntoView(arg)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.scrollIntoView()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/scrollIntoView
-pub fn HTMLCanvasElement::scroll_into_view(self : HTMLCanvasElement, arg? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_scroll_into_view(self, @JsRuntime.from_option_undef(arg))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::scroll_into_view(
+  self : HTMLCanvasElement,
+  arg? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_scroll_into_view(
+        self,
+        @JsRuntime.from_option_undef(arg),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_scroll(htmlcanvaselement_self : HTMLCanvasElement, behavior : @JsRuntime.Any, left : @JsRuntime.Any, top : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_scroll(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  behavior : @JsRuntime.Any,
+  left : @JsRuntime.Any,
+  top : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, behavior, left, top) => {
   #|   let _i;
   #|   if (behavior !== undefined) (_i || (_i = {})).behavior = behavior;
@@ -4547,29 +6738,56 @@ extern "js" fn canvas_htmlcanvaselement_scroll(htmlcanvaselement_self : HTMLCanv
 ///|
 /// Calls `HTMLCanvasElement.prototype.scroll()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/scroll
-pub fn HTMLCanvasElement::scroll(self : HTMLCanvasElement, behavior? : @Dom.ScrollBehavior, left? : Double, top? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_scroll(self, @JsRuntime.from_option_undef(behavior.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(left), @JsRuntime.from_option_undef(top))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::scroll(
+  self : HTMLCanvasElement,
+  behavior? : @Dom.ScrollBehavior,
+  left? : Double,
+  top? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_scroll(
+        self,
+        @JsRuntime.from_option_undef(behavior.map(fn(v) { v.to_string() })),
+        @JsRuntime.from_option_undef(left),
+        @JsRuntime.from_option_undef(top),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_scroll_double(htmlcanvaselement_self : HTMLCanvasElement, x : Double, y : Double) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_scroll_double(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  x : Double,
+  y : Double,
+) -> Unit =
   #| (htmlcanvaselement_self, x, y) => htmlcanvaselement_self.scroll(x, y)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.scroll()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/scroll
-pub fn HTMLCanvasElement::scroll_double(self : HTMLCanvasElement, x : Double, y : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_scroll_double(self, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::scroll_double(
+  self : HTMLCanvasElement,
+  x : Double,
+  y : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_scroll_double(self, x, y)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_scroll_to(htmlcanvaselement_self : HTMLCanvasElement, behavior : @JsRuntime.Any, left : @JsRuntime.Any, top : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_scroll_to(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  behavior : @JsRuntime.Any,
+  left : @JsRuntime.Any,
+  top : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, behavior, left, top) => {
   #|   let _i;
   #|   if (behavior !== undefined) (_i || (_i = {})).behavior = behavior;
@@ -4581,29 +6799,56 @@ extern "js" fn canvas_htmlcanvaselement_scroll_to(htmlcanvaselement_self : HTMLC
 ///|
 /// Calls `HTMLCanvasElement.prototype.scrollTo()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/scrollTo
-pub fn HTMLCanvasElement::scroll_to(self : HTMLCanvasElement, behavior? : @Dom.ScrollBehavior, left? : Double, top? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_scroll_to(self, @JsRuntime.from_option_undef(behavior.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(left), @JsRuntime.from_option_undef(top))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::scroll_to(
+  self : HTMLCanvasElement,
+  behavior? : @Dom.ScrollBehavior,
+  left? : Double,
+  top? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_scroll_to(
+        self,
+        @JsRuntime.from_option_undef(behavior.map(fn(v) { v.to_string() })),
+        @JsRuntime.from_option_undef(left),
+        @JsRuntime.from_option_undef(top),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_scroll_to_double(htmlcanvaselement_self : HTMLCanvasElement, x : Double, y : Double) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_scroll_to_double(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  x : Double,
+  y : Double,
+) -> Unit =
   #| (htmlcanvaselement_self, x, y) => htmlcanvaselement_self.scrollTo(x, y)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.scrollTo()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/scrollTo
-pub fn HTMLCanvasElement::scroll_to_double(self : HTMLCanvasElement, x : Double, y : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_scroll_to_double(self, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::scroll_to_double(
+  self : HTMLCanvasElement,
+  x : Double,
+  y : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_scroll_to_double(self, x, y)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_scroll_by(htmlcanvaselement_self : HTMLCanvasElement, behavior : @JsRuntime.Any, left : @JsRuntime.Any, top : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_scroll_by(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  behavior : @JsRuntime.Any,
+  left : @JsRuntime.Any,
+  top : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, behavior, left, top) => {
   #|   let _i;
   #|   if (behavior !== undefined) (_i || (_i = {})).behavior = behavior;
@@ -4615,29 +6860,53 @@ extern "js" fn canvas_htmlcanvaselement_scroll_by(htmlcanvaselement_self : HTMLC
 ///|
 /// Calls `HTMLCanvasElement.prototype.scrollBy()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/scrollBy
-pub fn HTMLCanvasElement::scroll_by(self : HTMLCanvasElement, behavior? : @Dom.ScrollBehavior, left? : Double, top? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_scroll_by(self, @JsRuntime.from_option_undef(behavior.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(left), @JsRuntime.from_option_undef(top))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::scroll_by(
+  self : HTMLCanvasElement,
+  behavior? : @Dom.ScrollBehavior,
+  left? : Double,
+  top? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_scroll_by(
+        self,
+        @JsRuntime.from_option_undef(behavior.map(fn(v) { v.to_string() })),
+        @JsRuntime.from_option_undef(left),
+        @JsRuntime.from_option_undef(top),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_scroll_by_double(htmlcanvaselement_self : HTMLCanvasElement, x : Double, y : Double) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_scroll_by_double(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  x : Double,
+  y : Double,
+) -> Unit =
   #| (htmlcanvaselement_self, x, y) => htmlcanvaselement_self.scrollBy(x, y)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.scrollBy()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/scrollBy
-pub fn HTMLCanvasElement::scroll_by_double(self : HTMLCanvasElement, x : Double, y : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_scroll_by_double(self, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::scroll_by_double(
+  self : HTMLCanvasElement,
+  x : Double,
+  y : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_scroll_by_double(self, x, y)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_scroll_top(htmlcanvaselement_self : HTMLCanvasElement) -> Double =
+extern "js" fn canvas_htmlcanvaselement_get_scroll_top(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> Double =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.scrollTop
 
 ///|
@@ -4648,18 +6917,26 @@ pub fn HTMLCanvasElement::scroll_top(self : HTMLCanvasElement) -> Double {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_scroll_top(htmlcanvaselement_self : HTMLCanvasElement, value : Double) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_scroll_top(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : Double,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.scrollTop = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.scrollTop`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/scrollTop
-pub fn HTMLCanvasElement::set_scroll_top(self : HTMLCanvasElement, value : Double) -> Unit {
+pub fn HTMLCanvasElement::set_scroll_top(
+  self : HTMLCanvasElement,
+  value : Double,
+) -> Unit {
   canvas_htmlcanvaselement_set_scroll_top(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_scroll_left(htmlcanvaselement_self : HTMLCanvasElement) -> Double =
+extern "js" fn canvas_htmlcanvaselement_get_scroll_left(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> Double =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.scrollLeft
 
 ///|
@@ -4670,84 +6947,104 @@ pub fn HTMLCanvasElement::scroll_left(self : HTMLCanvasElement) -> Double {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_scroll_left(htmlcanvaselement_self : HTMLCanvasElement, value : Double) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_scroll_left(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : Double,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.scrollLeft = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.scrollLeft`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/scrollLeft
-pub fn HTMLCanvasElement::set_scroll_left(self : HTMLCanvasElement, value : Double) -> Unit {
+pub fn HTMLCanvasElement::set_scroll_left(
+  self : HTMLCanvasElement,
+  value : Double,
+) -> Unit {
   canvas_htmlcanvaselement_set_scroll_left(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_scroll_width(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_scroll_width(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => ((htmlcanvaselement_self.scrollWidth) | 0)
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.scrollWidth`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/scrollWidth
-pub fn HTMLCanvasElement::scroll_width(self : HTMLCanvasElement) -> Int {
+pub fn HTMLCanvasElement::scroll_width(self : HTMLCanvasElement) -> Int32 {
   @JsRuntime.to_int32(canvas_htmlcanvaselement_get_scroll_width(self))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_scroll_height(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_scroll_height(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => ((htmlcanvaselement_self.scrollHeight) | 0)
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.scrollHeight`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/scrollHeight
-pub fn HTMLCanvasElement::scroll_height(self : HTMLCanvasElement) -> Int {
+pub fn HTMLCanvasElement::scroll_height(self : HTMLCanvasElement) -> Int32 {
   @JsRuntime.to_int32(canvas_htmlcanvaselement_get_scroll_height(self))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_client_top(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_client_top(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => ((htmlcanvaselement_self.clientTop) | 0)
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.clientTop`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/clientTop
-pub fn HTMLCanvasElement::client_top(self : HTMLCanvasElement) -> Int {
+pub fn HTMLCanvasElement::client_top(self : HTMLCanvasElement) -> Int32 {
   @JsRuntime.to_int32(canvas_htmlcanvaselement_get_client_top(self))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_client_left(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_client_left(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => ((htmlcanvaselement_self.clientLeft) | 0)
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.clientLeft`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/clientLeft
-pub fn HTMLCanvasElement::client_left(self : HTMLCanvasElement) -> Int {
+pub fn HTMLCanvasElement::client_left(self : HTMLCanvasElement) -> Int32 {
   @JsRuntime.to_int32(canvas_htmlcanvaselement_get_client_left(self))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_client_width(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_client_width(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => ((htmlcanvaselement_self.clientWidth) | 0)
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.clientWidth`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/clientWidth
-pub fn HTMLCanvasElement::client_width(self : HTMLCanvasElement) -> Int {
+pub fn HTMLCanvasElement::client_width(self : HTMLCanvasElement) -> Int32 {
   @JsRuntime.to_int32(canvas_htmlcanvaselement_get_client_width(self))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_client_height(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_client_height(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => ((htmlcanvaselement_self.clientHeight) | 0)
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.clientHeight`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/clientHeight
-pub fn HTMLCanvasElement::client_height(self : HTMLCanvasElement) -> Int {
+pub fn HTMLCanvasElement::client_height(self : HTMLCanvasElement) -> Int32 {
   @JsRuntime.to_int32(canvas_htmlcanvaselement_get_client_height(self))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_current_css_zoom(htmlcanvaselement_self : HTMLCanvasElement) -> Double =
+extern "js" fn canvas_htmlcanvaselement_get_current_css_zoom(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> Double =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.currentCSSZoom
 
 ///|
@@ -4758,46 +7055,78 @@ pub fn HTMLCanvasElement::current_css_zoom(self : HTMLCanvasElement) -> Double {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_pointer_capture(htmlcanvaselement_self : HTMLCanvasElement, pointer_id : Int) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_pointer_capture(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  pointer_id : Int32,
+) -> Unit =
   #| (htmlcanvaselement_self, pointer_id) => htmlcanvaselement_self.setPointerCapture(pointer_id)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.setPointerCapture()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/setPointerCapture
-pub fn HTMLCanvasElement::set_pointer_capture(self : HTMLCanvasElement, pointer_id : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_set_pointer_capture(self, pointer_id)
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::set_pointer_capture(
+  self : HTMLCanvasElement,
+  pointer_id : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_set_pointer_capture(self, pointer_id)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_release_pointer_capture(htmlcanvaselement_self : HTMLCanvasElement, pointer_id : Int) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_release_pointer_capture(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  pointer_id : Int32,
+) -> Unit =
   #| (htmlcanvaselement_self, pointer_id) => htmlcanvaselement_self.releasePointerCapture(pointer_id)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.releasePointerCapture()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/releasePointerCapture
-pub fn HTMLCanvasElement::release_pointer_capture(self : HTMLCanvasElement, pointer_id : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_release_pointer_capture(self, pointer_id)
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::release_pointer_capture(
+  self : HTMLCanvasElement,
+  pointer_id : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_release_pointer_capture(self, pointer_id)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_has_pointer_capture(htmlcanvaselement_self : HTMLCanvasElement, pointer_id : Int) -> Bool =
+extern "js" fn canvas_htmlcanvaselement_has_pointer_capture(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  pointer_id : Int32,
+) -> Bool =
   #| (htmlcanvaselement_self, pointer_id) => htmlcanvaselement_self.hasPointerCapture(pointer_id)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.hasPointerCapture()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/hasPointerCapture
-pub fn HTMLCanvasElement::has_pointer_capture(self : HTMLCanvasElement, pointer_id : Int) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_has_pointer_capture(self, pointer_id)) }))
+pub fn HTMLCanvasElement::has_pointer_capture(
+  self : HTMLCanvasElement,
+  pointer_id : Int32,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_has_pointer_capture(self, pointer_id),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_request_fullscreen(htmlcanvaselement_self : HTMLCanvasElement, keyboard_lock : @JsRuntime.Any, navigation_ui : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn canvas_htmlcanvaselement_request_fullscreen(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  keyboard_lock : @JsRuntime.Any,
+  navigation_ui : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (htmlcanvaselement_self, keyboard_lock, navigation_ui) => {
   #|   let _i;
   #|   if (keyboard_lock !== undefined) (_i || (_i = {})).keyboardLock = keyboard_lock;
@@ -4808,178 +7137,311 @@ extern "js" fn canvas_htmlcanvaselement_request_fullscreen(htmlcanvaselement_sel
 ///|
 /// Calls `HTMLCanvasElement.prototype.requestFullscreen()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/requestFullscreen
-pub async fn HTMLCanvasElement::request_fullscreen(self : HTMLCanvasElement, keyboard_lock? : @Dom.FullscreenKeyboardLock, navigation_ui? : @Dom.FullscreenNavigationUI) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { canvas_htmlcanvaselement_request_fullscreen(self, @JsRuntime.from_option_undef(keyboard_lock.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(navigation_ui.map(fn(v) { v.to_string() }))) }).wait()
+pub async fn HTMLCanvasElement::request_fullscreen(
+  self : HTMLCanvasElement,
+  keyboard_lock? : @Dom.FullscreenKeyboardLock,
+  navigation_ui? : @Dom.FullscreenNavigationUI,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    canvas_htmlcanvaselement_request_fullscreen(
+      self,
+      @JsRuntime.from_option_undef(keyboard_lock.map(fn(v) { v.to_string() })),
+      @JsRuntime.from_option_undef(navigation_ui.map(fn(v) { v.to_string() })),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onfullscreenchange(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onfullscreenchange(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onfullscreenchange = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onfullscreenchange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onfullscreenchange
-pub fn HTMLCanvasElement::set_onfullscreenchange(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
-  canvas_htmlcanvaselement_set_onfullscreenchange(self, @JsRuntime.from_fn1(value))
+pub fn HTMLCanvasElement::set_onfullscreenchange(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  canvas_htmlcanvaselement_set_onfullscreenchange(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_onfullscreenerror(htmlcanvaselement_self : HTMLCanvasElement, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_onfullscreenerror(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.onfullscreenerror = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.onfullscreenerror`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/onfullscreenerror
-pub fn HTMLCanvasElement::set_onfullscreenerror(self : HTMLCanvasElement, value : (@Event.Event) -> Unit) -> Unit {
-  canvas_htmlcanvaselement_set_onfullscreenerror(self, @JsRuntime.from_fn1(value))
+pub fn HTMLCanvasElement::set_onfullscreenerror(
+  self : HTMLCanvasElement,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  canvas_htmlcanvaselement_set_onfullscreenerror(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_children(htmlcanvaselement_self : HTMLCanvasElement) -> @Dom.HTMLCollection =
+extern "js" fn canvas_htmlcanvaselement_get_children(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @Dom.HTMLCollection =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.children
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.children`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/children
-pub fn HTMLCanvasElement::children(self : HTMLCanvasElement) -> @Dom.HTMLCollection {
+pub fn HTMLCanvasElement::children(
+  self : HTMLCanvasElement,
+) -> @Dom.HTMLCollection {
   canvas_htmlcanvaselement_get_children(self)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_first_element_child(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_first_element_child(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.firstElementChild
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.firstElementChild`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/firstElementChild
-pub fn HTMLCanvasElement::first_element_child(self : HTMLCanvasElement) -> @Dom.Element? {
-  @JsRuntime.identity_option(canvas_htmlcanvaselement_get_first_element_child(self))
+pub fn HTMLCanvasElement::first_element_child(
+  self : HTMLCanvasElement,
+) -> @Dom.Element? {
+  @JsRuntime.identity_option(
+    canvas_htmlcanvaselement_get_first_element_child(self),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_last_element_child(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_last_element_child(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.lastElementChild
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.lastElementChild`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/lastElementChild
-pub fn HTMLCanvasElement::last_element_child(self : HTMLCanvasElement) -> @Dom.Element? {
-  @JsRuntime.identity_option(canvas_htmlcanvaselement_get_last_element_child(self))
+pub fn HTMLCanvasElement::last_element_child(
+  self : HTMLCanvasElement,
+) -> @Dom.Element? {
+  @JsRuntime.identity_option(
+    canvas_htmlcanvaselement_get_last_element_child(self),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_child_element_count(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_child_element_count(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => ((htmlcanvaselement_self.childElementCount) | 0)
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.childElementCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/childElementCount
-pub fn HTMLCanvasElement::child_element_count(self : HTMLCanvasElement) -> Int {
+pub fn HTMLCanvasElement::child_element_count(
+  self : HTMLCanvasElement,
+) -> Int32 {
   @JsRuntime.to_int32(canvas_htmlcanvaselement_get_child_element_count(self))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_prepend(htmlcanvaselement_self : HTMLCanvasElement, nodes : FixedArray[@Dom.RawDomNode]) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_prepend(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  nodes : FixedArray[@Dom.RawDomNode],
+) -> Unit =
   #| (htmlcanvaselement_self, nodes) => htmlcanvaselement_self.prepend(...nodes)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.prepend()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/prepend
-pub fn HTMLCanvasElement::prepend(self : HTMLCanvasElement, nodes : ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_prepend(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::prepend(
+  self : HTMLCanvasElement,
+  nodes : ArrayView[@Dom.DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_prepend(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_append(htmlcanvaselement_self : HTMLCanvasElement, nodes : FixedArray[@Dom.RawDomNode]) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_append(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  nodes : FixedArray[@Dom.RawDomNode],
+) -> Unit =
   #| (htmlcanvaselement_self, nodes) => htmlcanvaselement_self.append(...nodes)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.append()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/append
-pub fn HTMLCanvasElement::append(self : HTMLCanvasElement, nodes : ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_append(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::append(
+  self : HTMLCanvasElement,
+  nodes : ArrayView[@Dom.DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_append(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_replace_children(htmlcanvaselement_self : HTMLCanvasElement, nodes : FixedArray[@Dom.RawDomNode]) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_replace_children(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  nodes : FixedArray[@Dom.RawDomNode],
+) -> Unit =
   #| (htmlcanvaselement_self, nodes) => htmlcanvaselement_self.replaceChildren(...nodes)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.replaceChildren()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/replaceChildren
-pub fn HTMLCanvasElement::replace_children(self : HTMLCanvasElement, nodes : ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_replace_children(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::replace_children(
+  self : HTMLCanvasElement,
+  nodes : ArrayView[@Dom.DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_replace_children(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_move_before(htmlcanvaselement_self : HTMLCanvasElement, node : @Dom.Node, child : @Dom.Node) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_move_before(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  node : @Dom.Node,
+  child : @Dom.Node,
+) -> Unit =
   #| (htmlcanvaselement_self, node, child) => htmlcanvaselement_self.moveBefore(node, child)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.moveBefore()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/moveBefore
-pub fn HTMLCanvasElement::move_before(self : HTMLCanvasElement, node : @Dom.Node, child : @Dom.Node) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_move_before(self, node, child)
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::move_before(
+  self : HTMLCanvasElement,
+  node : @Dom.Node,
+  child : @Dom.Node,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_move_before(self, node, child)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_query_selector(htmlcanvaselement_self : HTMLCanvasElement, selectors : String) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_query_selector(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  selectors : String,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self, selectors) => htmlcanvaselement_self.querySelector(selectors)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.querySelector()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/querySelector
-pub fn HTMLCanvasElement::query_selector(self : HTMLCanvasElement, selectors : String) -> @Dom.Element? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_query_selector(self, selectors)) })))
+pub fn HTMLCanvasElement::query_selector(
+  self : HTMLCanvasElement,
+  selectors : String,
+) -> @Dom.Element? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          canvas_htmlcanvaselement_query_selector(self, selectors),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_query_selector_all(htmlcanvaselement_self : HTMLCanvasElement, selectors : String) -> @Dom.NodeList =
+extern "js" fn canvas_htmlcanvaselement_query_selector_all(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  selectors : String,
+) -> @Dom.NodeList =
   #| (htmlcanvaselement_self, selectors) => htmlcanvaselement_self.querySelectorAll(selectors)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.querySelectorAll()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/querySelectorAll
-pub fn HTMLCanvasElement::query_selector_all(self : HTMLCanvasElement, selectors : String) -> @Dom.NodeList raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_query_selector_all(self, selectors)) }))
+pub fn HTMLCanvasElement::query_selector_all(
+  self : HTMLCanvasElement,
+  selectors : String,
+) -> @Dom.NodeList raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_query_selector_all(self, selectors),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_previous_element_sibling(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_previous_element_sibling(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.previousElementSibling
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.previousElementSibling`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/previousElementSibling
-pub fn HTMLCanvasElement::previous_element_sibling(self : HTMLCanvasElement) -> @Dom.Element? {
-  @JsRuntime.identity_option(canvas_htmlcanvaselement_get_previous_element_sibling(self))
+pub fn HTMLCanvasElement::previous_element_sibling(
+  self : HTMLCanvasElement,
+) -> @Dom.Element? {
+  @JsRuntime.identity_option(
+    canvas_htmlcanvaselement_get_previous_element_sibling(self),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_next_element_sibling(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_next_element_sibling(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.nextElementSibling
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.nextElementSibling`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/nextElementSibling
-pub fn HTMLCanvasElement::next_element_sibling(self : HTMLCanvasElement) -> @Dom.Element? {
-  @JsRuntime.identity_option(canvas_htmlcanvaselement_get_next_element_sibling(self))
+pub fn HTMLCanvasElement::next_element_sibling(
+  self : HTMLCanvasElement,
+) -> @Dom.Element? {
+  @JsRuntime.identity_option(
+    canvas_htmlcanvaselement_get_next_element_sibling(self),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_before_html(htmlcanvaselement_self : HTMLCanvasElement, html : String, sanitizer : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_before_html(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -4989,15 +7451,29 @@ extern "js" fn canvas_htmlcanvaselement_before_html(htmlcanvaselement_self : HTM
 ///|
 /// Calls `HTMLCanvasElement.prototype.beforeHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/beforeHTML
-pub fn HTMLCanvasElement::before_html(self : HTMLCanvasElement, html : String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_before_html(self, html, @JsRuntime.from_option_undef(sanitizer))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::before_html(
+  self : HTMLCanvasElement,
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_before_html(
+        self,
+        html,
+        @JsRuntime.from_option_undef(sanitizer),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_after_html(htmlcanvaselement_self : HTMLCanvasElement, html : String, sanitizer : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_after_html(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -5007,15 +7483,29 @@ extern "js" fn canvas_htmlcanvaselement_after_html(htmlcanvaselement_self : HTML
 ///|
 /// Calls `HTMLCanvasElement.prototype.afterHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/afterHTML
-pub fn HTMLCanvasElement::after_html(self : HTMLCanvasElement, html : String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_after_html(self, html, @JsRuntime.from_option_undef(sanitizer))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::after_html(
+  self : HTMLCanvasElement,
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_after_html(
+        self,
+        html,
+        @JsRuntime.from_option_undef(sanitizer),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_replace_with_html(htmlcanvaselement_self : HTMLCanvasElement, html : String, sanitizer : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_replace_with_html(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -5025,15 +7515,28 @@ extern "js" fn canvas_htmlcanvaselement_replace_with_html(htmlcanvaselement_self
 ///|
 /// Calls `HTMLCanvasElement.prototype.replaceWithHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/replaceWithHTML
-pub fn HTMLCanvasElement::replace_with_html(self : HTMLCanvasElement, html : String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_replace_with_html(self, html, @JsRuntime.from_option_undef(sanitizer))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::replace_with_html(
+  self : HTMLCanvasElement,
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_replace_with_html(
+        self,
+        html,
+        @JsRuntime.from_option_undef(sanitizer),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_stream_before_html(htmlcanvaselement_self : HTMLCanvasElement, sanitizer : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn canvas_htmlcanvaselement_stream_before_html(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  sanitizer : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (htmlcanvaselement_self, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -5043,12 +7546,27 @@ extern "js" fn canvas_htmlcanvaselement_stream_before_html(htmlcanvaselement_sel
 ///|
 /// Calls `HTMLCanvasElement.prototype.streamBeforeHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/streamBeforeHTML
-pub fn HTMLCanvasElement::stream_before_html(self : HTMLCanvasElement, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_stream_before_html(self, @JsRuntime.from_option_undef(sanitizer))) }))
+pub fn HTMLCanvasElement::stream_before_html(
+  self : HTMLCanvasElement,
+  sanitizer? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_stream_before_html(
+          self,
+          @JsRuntime.from_option_undef(sanitizer),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_stream_after_html(htmlcanvaselement_self : HTMLCanvasElement, sanitizer : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn canvas_htmlcanvaselement_stream_after_html(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  sanitizer : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (htmlcanvaselement_self, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -5058,12 +7576,27 @@ extern "js" fn canvas_htmlcanvaselement_stream_after_html(htmlcanvaselement_self
 ///|
 /// Calls `HTMLCanvasElement.prototype.streamAfterHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/streamAfterHTML
-pub fn HTMLCanvasElement::stream_after_html(self : HTMLCanvasElement, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_stream_after_html(self, @JsRuntime.from_option_undef(sanitizer))) }))
+pub fn HTMLCanvasElement::stream_after_html(
+  self : HTMLCanvasElement,
+  sanitizer? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_stream_after_html(
+          self,
+          @JsRuntime.from_option_undef(sanitizer),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_stream_replace_with_html(htmlcanvaselement_self : HTMLCanvasElement, sanitizer : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn canvas_htmlcanvaselement_stream_replace_with_html(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  sanitizer : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (htmlcanvaselement_self, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -5073,154 +7606,300 @@ extern "js" fn canvas_htmlcanvaselement_stream_replace_with_html(htmlcanvaseleme
 ///|
 /// Calls `HTMLCanvasElement.prototype.streamReplaceWithHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/streamReplaceWithHTML
-pub fn HTMLCanvasElement::stream_replace_with_html(self : HTMLCanvasElement, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_stream_replace_with_html(self, @JsRuntime.from_option_undef(sanitizer))) }))
+pub fn HTMLCanvasElement::stream_replace_with_html(
+  self : HTMLCanvasElement,
+  sanitizer? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_stream_replace_with_html(
+          self,
+          @JsRuntime.from_option_undef(sanitizer),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_before_html_unsafe(htmlcanvaselement_self : HTMLCanvasElement, html : String, options : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_before_html_unsafe(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  html : String,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, html, options) => htmlcanvaselement_self.beforeHTMLUnsafe(html, options)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.beforeHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/beforeHTMLUnsafe
-pub fn HTMLCanvasElement::before_html_unsafe(self : HTMLCanvasElement, html : String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_before_html_unsafe(self, html, @JsRuntime.from_option_undef(options))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::before_html_unsafe(
+  self : HTMLCanvasElement,
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_before_html_unsafe(
+        self,
+        html,
+        @JsRuntime.from_option_undef(options),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_after_html_unsafe(htmlcanvaselement_self : HTMLCanvasElement, html : String, options : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_after_html_unsafe(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  html : String,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, html, options) => htmlcanvaselement_self.afterHTMLUnsafe(html, options)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.afterHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/afterHTMLUnsafe
-pub fn HTMLCanvasElement::after_html_unsafe(self : HTMLCanvasElement, html : String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_after_html_unsafe(self, html, @JsRuntime.from_option_undef(options))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::after_html_unsafe(
+  self : HTMLCanvasElement,
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_after_html_unsafe(
+        self,
+        html,
+        @JsRuntime.from_option_undef(options),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_replace_with_html_unsafe(htmlcanvaselement_self : HTMLCanvasElement, html : String, options : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_replace_with_html_unsafe(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  html : String,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, html, options) => htmlcanvaselement_self.replaceWithHTMLUnsafe(html, options)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.replaceWithHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/replaceWithHTMLUnsafe
-pub fn HTMLCanvasElement::replace_with_html_unsafe(self : HTMLCanvasElement, html : String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_replace_with_html_unsafe(self, html, @JsRuntime.from_option_undef(options))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::replace_with_html_unsafe(
+  self : HTMLCanvasElement,
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_replace_with_html_unsafe(
+        self,
+        html,
+        @JsRuntime.from_option_undef(options),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_stream_before_html_unsafe(htmlcanvaselement_self : HTMLCanvasElement, options : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn canvas_htmlcanvaselement_stream_before_html_unsafe(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  options : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (htmlcanvaselement_self, options) => htmlcanvaselement_self.streamBeforeHTMLUnsafe(options)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.streamBeforeHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/streamBeforeHTMLUnsafe
-pub fn HTMLCanvasElement::stream_before_html_unsafe(self : HTMLCanvasElement, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_stream_before_html_unsafe(self, @JsRuntime.from_option_undef(options))) }))
+pub fn HTMLCanvasElement::stream_before_html_unsafe(
+  self : HTMLCanvasElement,
+  options? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_stream_before_html_unsafe(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_stream_after_html_unsafe(htmlcanvaselement_self : HTMLCanvasElement, options : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn canvas_htmlcanvaselement_stream_after_html_unsafe(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  options : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (htmlcanvaselement_self, options) => htmlcanvaselement_self.streamAfterHTMLUnsafe(options)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.streamAfterHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/streamAfterHTMLUnsafe
-pub fn HTMLCanvasElement::stream_after_html_unsafe(self : HTMLCanvasElement, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_stream_after_html_unsafe(self, @JsRuntime.from_option_undef(options))) }))
+pub fn HTMLCanvasElement::stream_after_html_unsafe(
+  self : HTMLCanvasElement,
+  options? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_stream_after_html_unsafe(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_stream_replace_with_html_unsafe(htmlcanvaselement_self : HTMLCanvasElement, options : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn canvas_htmlcanvaselement_stream_replace_with_html_unsafe(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  options : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (htmlcanvaselement_self, options) => htmlcanvaselement_self.streamReplaceWithHTMLUnsafe(options)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.streamReplaceWithHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/streamReplaceWithHTMLUnsafe
-pub fn HTMLCanvasElement::stream_replace_with_html_unsafe(self : HTMLCanvasElement, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_stream_replace_with_html_unsafe(self, @JsRuntime.from_option_undef(options))) }))
+pub fn HTMLCanvasElement::stream_replace_with_html_unsafe(
+  self : HTMLCanvasElement,
+  options? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_stream_replace_with_html_unsafe(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_before(htmlcanvaselement_self : HTMLCanvasElement, nodes : FixedArray[@Dom.RawDomNode]) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_before(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  nodes : FixedArray[@Dom.RawDomNode],
+) -> Unit =
   #| (htmlcanvaselement_self, nodes) => htmlcanvaselement_self.before(...nodes)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.before()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/before
-pub fn HTMLCanvasElement::before(self : HTMLCanvasElement, nodes : ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_before(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::before(
+  self : HTMLCanvasElement,
+  nodes : ArrayView[@Dom.DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_before(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_after(htmlcanvaselement_self : HTMLCanvasElement, nodes : FixedArray[@Dom.RawDomNode]) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_after(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  nodes : FixedArray[@Dom.RawDomNode],
+) -> Unit =
   #| (htmlcanvaselement_self, nodes) => htmlcanvaselement_self.after(...nodes)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.after()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/after
-pub fn HTMLCanvasElement::after(self : HTMLCanvasElement, nodes : ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_after(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::after(
+  self : HTMLCanvasElement,
+  nodes : ArrayView[@Dom.DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_after(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_replace_with(htmlcanvaselement_self : HTMLCanvasElement, nodes : FixedArray[@Dom.RawDomNode]) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_replace_with(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  nodes : FixedArray[@Dom.RawDomNode],
+) -> Unit =
   #| (htmlcanvaselement_self, nodes) => htmlcanvaselement_self.replaceWith(...nodes)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.replaceWith()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/replaceWith
-pub fn HTMLCanvasElement::replace_with(self : HTMLCanvasElement, nodes : ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_replace_with(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::replace_with(
+  self : HTMLCanvasElement,
+  nodes : ArrayView[@Dom.DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_replace_with(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_remove(htmlcanvaselement_self : HTMLCanvasElement) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_remove(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> Unit =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.remove()
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.remove()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/remove
-pub fn HTMLCanvasElement::remove(self : HTMLCanvasElement) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_remove(self)
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::remove(
+  self : HTMLCanvasElement,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_remove(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_assigned_slot(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_assigned_slot(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.assignedSlot
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.assignedSlot`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/assignedSlot
-pub fn HTMLCanvasElement::assigned_slot(self : HTMLCanvasElement) -> @Html.HTMLSlotElement? {
+pub fn HTMLCanvasElement::assigned_slot(
+  self : HTMLCanvasElement,
+) -> @Html.HTMLSlotElement? {
   @JsRuntime.identity_option(canvas_htmlcanvaselement_get_assigned_slot(self))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_box_quads(htmlcanvaselement_self : HTMLCanvasElement, box : @JsRuntime.Any, relative_to : @JsRuntime.Any) -> FixedArray[@Geometry.DOMQuad] =
+extern "js" fn canvas_htmlcanvaselement_get_box_quads(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  box : @JsRuntime.Any,
+  relative_to : @JsRuntime.Any,
+) -> FixedArray[@Geometry.DOMQuad] =
   #| (htmlcanvaselement_self, box, relative_to) => {
   #|   let _i;
   #|   if (box !== undefined) (_i || (_i = {})).box = box;
@@ -5231,12 +7910,37 @@ extern "js" fn canvas_htmlcanvaselement_get_box_quads(htmlcanvaselement_self : H
 ///|
 /// Calls `HTMLCanvasElement.prototype.getBoxQuads()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/getBoxQuads
-pub fn HTMLCanvasElement::get_box_quads(self : HTMLCanvasElement, box? : @Dom.CSSBoxType, relative_to? : @Dom.Node) -> Array[@Geometry.DOMQuad] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_get_box_quads(self, @JsRuntime.from_option_undef(box.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(relative_to))) })))
+pub fn HTMLCanvasElement::get_box_quads(
+  self : HTMLCanvasElement,
+  box? : @Dom.CSSBoxType,
+  relative_to? : @Dom.Node,
+) -> Array[@Geometry.DOMQuad] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          canvas_htmlcanvaselement_get_box_quads(
+            self,
+            @JsRuntime.from_option_undef(box.map(fn(v) { v.to_string() })),
+            @JsRuntime.from_option_undef(relative_to),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_convert_quad_from_node(htmlcanvaselement_self : HTMLCanvasElement, p1 : @JsRuntime.Any, p2 : @JsRuntime.Any, p3 : @JsRuntime.Any, p4 : @JsRuntime.Any, from : @Dom.Node, from_box : @JsRuntime.Any, to_box : @JsRuntime.Any) -> @Geometry.DOMQuad =
+extern "js" fn canvas_htmlcanvaselement_convert_quad_from_node(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  p1 : @JsRuntime.Any,
+  p2 : @JsRuntime.Any,
+  p3 : @JsRuntime.Any,
+  p4 : @JsRuntime.Any,
+  from : @Dom.Node,
+  from_box : @JsRuntime.Any,
+  to_box : @JsRuntime.Any,
+) -> @Geometry.DOMQuad =
   #| (htmlcanvaselement_self, p1, p2, p3, p4, from, from_box, to_box) => {
   #|   let _i;
   #|   if (p1 !== undefined) (_i || (_i = {})).p1 = p1;
@@ -5252,12 +7956,42 @@ extern "js" fn canvas_htmlcanvaselement_convert_quad_from_node(htmlcanvaselement
 ///|
 /// Calls `HTMLCanvasElement.prototype.convertQuadFromNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/convertQuadFromNode
-pub fn HTMLCanvasElement::convert_quad_from_node(self : HTMLCanvasElement, p1? : @JsRuntime.Any, p2? : @JsRuntime.Any, p3? : @JsRuntime.Any, p4? : @JsRuntime.Any, from : @Dom.Node, from_box? : @Dom.CSSBoxType, to_box? : @Dom.CSSBoxType) -> @Geometry.DOMQuad raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_convert_quad_from_node(self, @JsRuntime.from_option_undef(p1), @JsRuntime.from_option_undef(p2), @JsRuntime.from_option_undef(p3), @JsRuntime.from_option_undef(p4), from, @JsRuntime.from_option_undef(from_box.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(to_box.map(fn(v) { v.to_string() })))) }))
+pub fn HTMLCanvasElement::convert_quad_from_node(
+  self : HTMLCanvasElement,
+  p1? : @JsRuntime.Any,
+  p2? : @JsRuntime.Any,
+  p3? : @JsRuntime.Any,
+  p4? : @JsRuntime.Any,
+  from : @Dom.Node,
+  from_box? : @Dom.CSSBoxType,
+  to_box? : @Dom.CSSBoxType,
+) -> @Geometry.DOMQuad raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_convert_quad_from_node(
+          self,
+          @JsRuntime.from_option_undef(p1),
+          @JsRuntime.from_option_undef(p2),
+          @JsRuntime.from_option_undef(p3),
+          @JsRuntime.from_option_undef(p4),
+          from,
+          @JsRuntime.from_option_undef(from_box.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(to_box.map(fn(v) { v.to_string() })),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_convert_rect_from_node(htmlcanvaselement_self : HTMLCanvasElement, rect : @Geometry.DOMRectReadOnly, from : @Dom.Node, from_box : @JsRuntime.Any, to_box : @JsRuntime.Any) -> @Geometry.DOMQuad =
+extern "js" fn canvas_htmlcanvaselement_convert_rect_from_node(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  rect : @Geometry.DOMRectReadOnly,
+  from : @Dom.Node,
+  from_box : @JsRuntime.Any,
+  to_box : @JsRuntime.Any,
+) -> @Geometry.DOMQuad =
   #| (htmlcanvaselement_self, rect, from, from_box, to_box) => {
   #|   let _i;
   #|   if (from_box !== undefined) (_i || (_i = {})).fromBox = from_box;
@@ -5268,12 +8002,39 @@ extern "js" fn canvas_htmlcanvaselement_convert_rect_from_node(htmlcanvaselement
 ///|
 /// Calls `HTMLCanvasElement.prototype.convertRectFromNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/convertRectFromNode
-pub fn HTMLCanvasElement::convert_rect_from_node(self : HTMLCanvasElement, rect : @Geometry.DOMRectReadOnly, from : @Dom.Node, from_box? : @Dom.CSSBoxType, to_box? : @Dom.CSSBoxType) -> @Geometry.DOMQuad raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_convert_rect_from_node(self, rect, from, @JsRuntime.from_option_undef(from_box.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(to_box.map(fn(v) { v.to_string() })))) }))
+pub fn HTMLCanvasElement::convert_rect_from_node(
+  self : HTMLCanvasElement,
+  rect : @Geometry.DOMRectReadOnly,
+  from : @Dom.Node,
+  from_box? : @Dom.CSSBoxType,
+  to_box? : @Dom.CSSBoxType,
+) -> @Geometry.DOMQuad raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_convert_rect_from_node(
+          self,
+          rect,
+          from,
+          @JsRuntime.from_option_undef(from_box.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(to_box.map(fn(v) { v.to_string() })),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_convert_point_from_node(htmlcanvaselement_self : HTMLCanvasElement, x : @JsRuntime.Any, y : @JsRuntime.Any, z : @JsRuntime.Any, w : @JsRuntime.Any, from : @Dom.Node, from_box : @JsRuntime.Any, to_box : @JsRuntime.Any) -> @Geometry.DOMPoint =
+extern "js" fn canvas_htmlcanvaselement_convert_point_from_node(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  x : @JsRuntime.Any,
+  y : @JsRuntime.Any,
+  z : @JsRuntime.Any,
+  w : @JsRuntime.Any,
+  from : @Dom.Node,
+  from_box : @JsRuntime.Any,
+  to_box : @JsRuntime.Any,
+) -> @Geometry.DOMPoint =
   #| (htmlcanvaselement_self, x, y, z, w, from, from_box, to_box) => {
   #|   let _i;
   #|   if (x !== undefined) (_i || (_i = {})).x = x;
@@ -5289,23 +8050,69 @@ extern "js" fn canvas_htmlcanvaselement_convert_point_from_node(htmlcanvaselemen
 ///|
 /// Calls `HTMLCanvasElement.prototype.convertPointFromNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/convertPointFromNode
-pub fn HTMLCanvasElement::convert_point_from_node(self : HTMLCanvasElement, x? : Double, y? : Double, z? : Double, w? : Double, from : @Dom.Node, from_box? : @Dom.CSSBoxType, to_box? : @Dom.CSSBoxType) -> @Geometry.DOMPoint raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_convert_point_from_node(self, @JsRuntime.from_option_undef(x), @JsRuntime.from_option_undef(y), @JsRuntime.from_option_undef(z), @JsRuntime.from_option_undef(w), from, @JsRuntime.from_option_undef(from_box.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(to_box.map(fn(v) { v.to_string() })))) }))
+pub fn HTMLCanvasElement::convert_point_from_node(
+  self : HTMLCanvasElement,
+  x? : Double,
+  y? : Double,
+  z? : Double,
+  w? : Double,
+  from : @Dom.Node,
+  from_box? : @Dom.CSSBoxType,
+  to_box? : @Dom.CSSBoxType,
+) -> @Geometry.DOMPoint raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_convert_point_from_node(
+          self,
+          @JsRuntime.from_option_undef(x),
+          @JsRuntime.from_option_undef(y),
+          @JsRuntime.from_option_undef(z),
+          @JsRuntime.from_option_undef(w),
+          from,
+          @JsRuntime.from_option_undef(from_box.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(to_box.map(fn(v) { v.to_string() })),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_animate(htmlcanvaselement_self : HTMLCanvasElement, keyframes : @JsRuntime.Any, options : @JsRuntime.Any) -> @Animation.Animation =
+extern "js" fn canvas_htmlcanvaselement_animate(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  keyframes : @JsRuntime.Any,
+  options : @JsRuntime.Any,
+) -> @Animation.Animation =
   #| (htmlcanvaselement_self, keyframes, options) => htmlcanvaselement_self.animate(keyframes, options)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.animate()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/animate
-pub fn HTMLCanvasElement::animate(self : HTMLCanvasElement, keyframes : @JsRuntime.Any, options? : @JsRuntime.Any) -> @Animation.Animation raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_animate(self, keyframes, @JsRuntime.from_option_undef(options))) }))
+pub fn HTMLCanvasElement::animate(
+  self : HTMLCanvasElement,
+  keyframes : @JsRuntime.Any,
+  options? : @JsRuntime.Any,
+) -> @Animation.Animation raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_animate(
+          self,
+          keyframes,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_animations(htmlcanvaselement_self : HTMLCanvasElement, subtree : @JsRuntime.Any, pseudo_element : @JsRuntime.Any) -> FixedArray[@Animation.Animation] =
+extern "js" fn canvas_htmlcanvaselement_get_animations(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  subtree : @JsRuntime.Any,
+  pseudo_element : @JsRuntime.Any,
+) -> FixedArray[@Animation.Animation] =
   #| (htmlcanvaselement_self, subtree, pseudo_element) => {
   #|   let _i;
   #|   if (subtree !== undefined) (_i || (_i = {})).subtree = subtree;
@@ -5316,12 +8123,30 @@ extern "js" fn canvas_htmlcanvaselement_get_animations(htmlcanvaselement_self : 
 ///|
 /// Calls `HTMLCanvasElement.prototype.getAnimations()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/getAnimations
-pub fn HTMLCanvasElement::get_animations(self : HTMLCanvasElement, subtree? : Bool, pseudo_element? : String) -> Array[@Animation.Animation] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_get_animations(self, @JsRuntime.from_option_undef(subtree), @JsRuntime.from_option_undef(pseudo_element))) })))
+pub fn HTMLCanvasElement::get_animations(
+  self : HTMLCanvasElement,
+  subtree? : Bool,
+  pseudo_element? : String,
+) -> Array[@Animation.Animation] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          canvas_htmlcanvaselement_get_animations(
+            self,
+            @JsRuntime.from_option_undef(subtree),
+            @JsRuntime.from_option_undef(pseudo_element),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_role(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_role(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.role
 
 ///|
@@ -5332,40 +8157,60 @@ pub fn HTMLCanvasElement::role(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_role(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_role(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.role = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.role`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/role
-pub fn HTMLCanvasElement::set_role(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_role(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_role(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_active_descendant_element(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_active_descendant_element(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaActiveDescendantElement
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.ariaActiveDescendantElement`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaActiveDescendantElement
-pub fn HTMLCanvasElement::aria_active_descendant_element(self : HTMLCanvasElement) -> @Dom.Element? {
-  @JsRuntime.identity_option(canvas_htmlcanvaselement_get_aria_active_descendant_element(self))
+pub fn HTMLCanvasElement::aria_active_descendant_element(
+  self : HTMLCanvasElement,
+) -> @Dom.Element? {
+  @JsRuntime.identity_option(
+    canvas_htmlcanvaselement_get_aria_active_descendant_element(self),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_active_descendant_element(htmlcanvaselement_self : HTMLCanvasElement, value : @Dom.Element) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_active_descendant_element(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : @Dom.Element,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaActiveDescendantElement = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaActiveDescendantElement`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaActiveDescendantElement
-pub fn HTMLCanvasElement::set_aria_active_descendant_element(self : HTMLCanvasElement, value : @Dom.Element) -> Unit {
+pub fn HTMLCanvasElement::set_aria_active_descendant_element(
+  self : HTMLCanvasElement,
+  value : @Dom.Element,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_active_descendant_element(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_atomic(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_atomic(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaAtomic
 
 ///|
@@ -5376,84 +8221,128 @@ pub fn HTMLCanvasElement::aria_atomic(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_atomic(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_atomic(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaAtomic = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaAtomic`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaAtomic
-pub fn HTMLCanvasElement::set_aria_atomic(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_atomic(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_atomic(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_auto_complete(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_auto_complete(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaAutoComplete
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.ariaAutoComplete`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaAutoComplete
-pub fn HTMLCanvasElement::aria_auto_complete(self : HTMLCanvasElement) -> String? {
-  @JsRuntime.identity_option(canvas_htmlcanvaselement_get_aria_auto_complete(self))
+pub fn HTMLCanvasElement::aria_auto_complete(
+  self : HTMLCanvasElement,
+) -> String? {
+  @JsRuntime.identity_option(
+    canvas_htmlcanvaselement_get_aria_auto_complete(self),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_auto_complete(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_auto_complete(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaAutoComplete = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaAutoComplete`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaAutoComplete
-pub fn HTMLCanvasElement::set_aria_auto_complete(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_auto_complete(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_auto_complete(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_braille_label(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_braille_label(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaBrailleLabel
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.ariaBrailleLabel`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaBrailleLabel
-pub fn HTMLCanvasElement::aria_braille_label(self : HTMLCanvasElement) -> String? {
-  @JsRuntime.identity_option(canvas_htmlcanvaselement_get_aria_braille_label(self))
+pub fn HTMLCanvasElement::aria_braille_label(
+  self : HTMLCanvasElement,
+) -> String? {
+  @JsRuntime.identity_option(
+    canvas_htmlcanvaselement_get_aria_braille_label(self),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_braille_label(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_braille_label(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaBrailleLabel = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaBrailleLabel`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaBrailleLabel
-pub fn HTMLCanvasElement::set_aria_braille_label(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_braille_label(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_braille_label(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_braille_role_description(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_braille_role_description(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaBrailleRoleDescription
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.ariaBrailleRoleDescription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaBrailleRoleDescription
-pub fn HTMLCanvasElement::aria_braille_role_description(self : HTMLCanvasElement) -> String? {
-  @JsRuntime.identity_option(canvas_htmlcanvaselement_get_aria_braille_role_description(self))
+pub fn HTMLCanvasElement::aria_braille_role_description(
+  self : HTMLCanvasElement,
+) -> String? {
+  @JsRuntime.identity_option(
+    canvas_htmlcanvaselement_get_aria_braille_role_description(self),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_braille_role_description(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_braille_role_description(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaBrailleRoleDescription = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaBrailleRoleDescription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaBrailleRoleDescription
-pub fn HTMLCanvasElement::set_aria_braille_role_description(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_braille_role_description(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_braille_role_description(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_busy(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_busy(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaBusy
 
 ///|
@@ -5464,18 +8353,26 @@ pub fn HTMLCanvasElement::aria_busy(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_busy(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_busy(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaBusy = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaBusy`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaBusy
-pub fn HTMLCanvasElement::set_aria_busy(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_busy(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_busy(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_checked(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_checked(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaChecked
 
 ///|
@@ -5486,18 +8383,26 @@ pub fn HTMLCanvasElement::aria_checked(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_checked(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_checked(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaChecked = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaChecked`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaChecked
-pub fn HTMLCanvasElement::set_aria_checked(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_checked(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_checked(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_col_count(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_col_count(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaColCount
 
 ///|
@@ -5508,18 +8413,26 @@ pub fn HTMLCanvasElement::aria_col_count(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_col_count(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_col_count(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaColCount = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaColCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaColCount
-pub fn HTMLCanvasElement::set_aria_col_count(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_col_count(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_col_count(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_col_index(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_col_index(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaColIndex
 
 ///|
@@ -5530,40 +8443,60 @@ pub fn HTMLCanvasElement::aria_col_index(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_col_index(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_col_index(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaColIndex = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaColIndex`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaColIndex
-pub fn HTMLCanvasElement::set_aria_col_index(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_col_index(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_col_index(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_col_index_text(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_col_index_text(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaColIndexText
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.ariaColIndexText`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaColIndexText
-pub fn HTMLCanvasElement::aria_col_index_text(self : HTMLCanvasElement) -> String? {
-  @JsRuntime.identity_option(canvas_htmlcanvaselement_get_aria_col_index_text(self))
+pub fn HTMLCanvasElement::aria_col_index_text(
+  self : HTMLCanvasElement,
+) -> String? {
+  @JsRuntime.identity_option(
+    canvas_htmlcanvaselement_get_aria_col_index_text(self),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_col_index_text(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_col_index_text(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaColIndexText = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaColIndexText`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaColIndexText
-pub fn HTMLCanvasElement::set_aria_col_index_text(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_col_index_text(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_col_index_text(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_col_span(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_col_span(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaColSpan
 
 ///|
@@ -5574,40 +8507,68 @@ pub fn HTMLCanvasElement::aria_col_span(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_col_span(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_col_span(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaColSpan = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaColSpan`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaColSpan
-pub fn HTMLCanvasElement::set_aria_col_span(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_col_span(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_col_span(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_controls_elements(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_controls_elements(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaControlsElements
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.ariaControlsElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaControlsElements
-pub fn HTMLCanvasElement::aria_controls_elements(self : HTMLCanvasElement) -> Array[@Dom.Element]? {
-  (match (@JsRuntime.identity_option(canvas_htmlcanvaselement_get_aria_controls_elements(self)) : FixedArray[@Dom.Element]?) { None => None; Some(fa) => Some(Array::from_fixed_array(fa)) })
+pub fn HTMLCanvasElement::aria_controls_elements(
+  self : HTMLCanvasElement,
+) -> Array[@Dom.Element]? {
+  match
+    (
+      @JsRuntime.identity_option(
+        canvas_htmlcanvaselement_get_aria_controls_elements(self),
+      ) : FixedArray[@Dom.Element]?) {
+    None => None
+    Some(fa) => Some(Array::from_fixed_array(fa))
+  }
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_controls_elements(htmlcanvaselement_self : HTMLCanvasElement, value : FixedArray[@Dom.Element]) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_controls_elements(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : FixedArray[@Dom.Element],
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaControlsElements = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaControlsElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaControlsElements
-pub fn HTMLCanvasElement::set_aria_controls_elements(self : HTMLCanvasElement, value : ArrayView[@Dom.Element]) -> Unit {
-  canvas_htmlcanvaselement_set_aria_controls_elements(self, FixedArray::from_array(value))
+pub fn HTMLCanvasElement::set_aria_controls_elements(
+  self : HTMLCanvasElement,
+  value : ArrayView[@Dom.Element],
+) -> Unit {
+  canvas_htmlcanvaselement_set_aria_controls_elements(
+    self,
+    FixedArray::from_array(value),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_current(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_current(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaCurrent
 
 ///|
@@ -5618,84 +8579,142 @@ pub fn HTMLCanvasElement::aria_current(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_current(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_current(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaCurrent = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaCurrent`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaCurrent
-pub fn HTMLCanvasElement::set_aria_current(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_current(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_current(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_described_by_elements(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_described_by_elements(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaDescribedByElements
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.ariaDescribedByElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaDescribedByElements
-pub fn HTMLCanvasElement::aria_described_by_elements(self : HTMLCanvasElement) -> Array[@Dom.Element]? {
-  (match (@JsRuntime.identity_option(canvas_htmlcanvaselement_get_aria_described_by_elements(self)) : FixedArray[@Dom.Element]?) { None => None; Some(fa) => Some(Array::from_fixed_array(fa)) })
+pub fn HTMLCanvasElement::aria_described_by_elements(
+  self : HTMLCanvasElement,
+) -> Array[@Dom.Element]? {
+  match
+    (
+      @JsRuntime.identity_option(
+        canvas_htmlcanvaselement_get_aria_described_by_elements(self),
+      ) : FixedArray[@Dom.Element]?) {
+    None => None
+    Some(fa) => Some(Array::from_fixed_array(fa))
+  }
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_described_by_elements(htmlcanvaselement_self : HTMLCanvasElement, value : FixedArray[@Dom.Element]) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_described_by_elements(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : FixedArray[@Dom.Element],
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaDescribedByElements = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaDescribedByElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaDescribedByElements
-pub fn HTMLCanvasElement::set_aria_described_by_elements(self : HTMLCanvasElement, value : ArrayView[@Dom.Element]) -> Unit {
-  canvas_htmlcanvaselement_set_aria_described_by_elements(self, FixedArray::from_array(value))
+pub fn HTMLCanvasElement::set_aria_described_by_elements(
+  self : HTMLCanvasElement,
+  value : ArrayView[@Dom.Element],
+) -> Unit {
+  canvas_htmlcanvaselement_set_aria_described_by_elements(
+    self,
+    FixedArray::from_array(value),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_description(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_description(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaDescription
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.ariaDescription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaDescription
 pub fn HTMLCanvasElement::aria_description(self : HTMLCanvasElement) -> String? {
-  @JsRuntime.identity_option(canvas_htmlcanvaselement_get_aria_description(self))
+  @JsRuntime.identity_option(
+    canvas_htmlcanvaselement_get_aria_description(self),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_description(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_description(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaDescription = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaDescription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaDescription
-pub fn HTMLCanvasElement::set_aria_description(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_description(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_description(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_details_elements(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_details_elements(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaDetailsElements
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.ariaDetailsElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaDetailsElements
-pub fn HTMLCanvasElement::aria_details_elements(self : HTMLCanvasElement) -> Array[@Dom.Element]? {
-  (match (@JsRuntime.identity_option(canvas_htmlcanvaselement_get_aria_details_elements(self)) : FixedArray[@Dom.Element]?) { None => None; Some(fa) => Some(Array::from_fixed_array(fa)) })
+pub fn HTMLCanvasElement::aria_details_elements(
+  self : HTMLCanvasElement,
+) -> Array[@Dom.Element]? {
+  match
+    (
+      @JsRuntime.identity_option(
+        canvas_htmlcanvaselement_get_aria_details_elements(self),
+      ) : FixedArray[@Dom.Element]?) {
+    None => None
+    Some(fa) => Some(Array::from_fixed_array(fa))
+  }
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_details_elements(htmlcanvaselement_self : HTMLCanvasElement, value : FixedArray[@Dom.Element]) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_details_elements(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : FixedArray[@Dom.Element],
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaDetailsElements = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaDetailsElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaDetailsElements
-pub fn HTMLCanvasElement::set_aria_details_elements(self : HTMLCanvasElement, value : ArrayView[@Dom.Element]) -> Unit {
-  canvas_htmlcanvaselement_set_aria_details_elements(self, FixedArray::from_array(value))
+pub fn HTMLCanvasElement::set_aria_details_elements(
+  self : HTMLCanvasElement,
+  value : ArrayView[@Dom.Element],
+) -> Unit {
+  canvas_htmlcanvaselement_set_aria_details_elements(
+    self,
+    FixedArray::from_array(value),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_disabled(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_disabled(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaDisabled
 
 ///|
@@ -5706,40 +8725,68 @@ pub fn HTMLCanvasElement::aria_disabled(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_disabled(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_disabled(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaDisabled = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaDisabled`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaDisabled
-pub fn HTMLCanvasElement::set_aria_disabled(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_disabled(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_disabled(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_error_message_elements(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_error_message_elements(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaErrorMessageElements
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.ariaErrorMessageElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaErrorMessageElements
-pub fn HTMLCanvasElement::aria_error_message_elements(self : HTMLCanvasElement) -> Array[@Dom.Element]? {
-  (match (@JsRuntime.identity_option(canvas_htmlcanvaselement_get_aria_error_message_elements(self)) : FixedArray[@Dom.Element]?) { None => None; Some(fa) => Some(Array::from_fixed_array(fa)) })
+pub fn HTMLCanvasElement::aria_error_message_elements(
+  self : HTMLCanvasElement,
+) -> Array[@Dom.Element]? {
+  match
+    (
+      @JsRuntime.identity_option(
+        canvas_htmlcanvaselement_get_aria_error_message_elements(self),
+      ) : FixedArray[@Dom.Element]?) {
+    None => None
+    Some(fa) => Some(Array::from_fixed_array(fa))
+  }
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_error_message_elements(htmlcanvaselement_self : HTMLCanvasElement, value : FixedArray[@Dom.Element]) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_error_message_elements(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : FixedArray[@Dom.Element],
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaErrorMessageElements = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaErrorMessageElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaErrorMessageElements
-pub fn HTMLCanvasElement::set_aria_error_message_elements(self : HTMLCanvasElement, value : ArrayView[@Dom.Element]) -> Unit {
-  canvas_htmlcanvaselement_set_aria_error_message_elements(self, FixedArray::from_array(value))
+pub fn HTMLCanvasElement::set_aria_error_message_elements(
+  self : HTMLCanvasElement,
+  value : ArrayView[@Dom.Element],
+) -> Unit {
+  canvas_htmlcanvaselement_set_aria_error_message_elements(
+    self,
+    FixedArray::from_array(value),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_expanded(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_expanded(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaExpanded
 
 ///|
@@ -5750,40 +8797,68 @@ pub fn HTMLCanvasElement::aria_expanded(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_expanded(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_expanded(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaExpanded = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaExpanded`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaExpanded
-pub fn HTMLCanvasElement::set_aria_expanded(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_expanded(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_expanded(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_flow_to_elements(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_flow_to_elements(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaFlowToElements
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.ariaFlowToElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaFlowToElements
-pub fn HTMLCanvasElement::aria_flow_to_elements(self : HTMLCanvasElement) -> Array[@Dom.Element]? {
-  (match (@JsRuntime.identity_option(canvas_htmlcanvaselement_get_aria_flow_to_elements(self)) : FixedArray[@Dom.Element]?) { None => None; Some(fa) => Some(Array::from_fixed_array(fa)) })
+pub fn HTMLCanvasElement::aria_flow_to_elements(
+  self : HTMLCanvasElement,
+) -> Array[@Dom.Element]? {
+  match
+    (
+      @JsRuntime.identity_option(
+        canvas_htmlcanvaselement_get_aria_flow_to_elements(self),
+      ) : FixedArray[@Dom.Element]?) {
+    None => None
+    Some(fa) => Some(Array::from_fixed_array(fa))
+  }
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_flow_to_elements(htmlcanvaselement_self : HTMLCanvasElement, value : FixedArray[@Dom.Element]) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_flow_to_elements(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : FixedArray[@Dom.Element],
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaFlowToElements = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaFlowToElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaFlowToElements
-pub fn HTMLCanvasElement::set_aria_flow_to_elements(self : HTMLCanvasElement, value : ArrayView[@Dom.Element]) -> Unit {
-  canvas_htmlcanvaselement_set_aria_flow_to_elements(self, FixedArray::from_array(value))
+pub fn HTMLCanvasElement::set_aria_flow_to_elements(
+  self : HTMLCanvasElement,
+  value : ArrayView[@Dom.Element],
+) -> Unit {
+  canvas_htmlcanvaselement_set_aria_flow_to_elements(
+    self,
+    FixedArray::from_array(value),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_has_popup(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_has_popup(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaHasPopup
 
 ///|
@@ -5794,18 +8869,26 @@ pub fn HTMLCanvasElement::aria_has_popup(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_has_popup(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_has_popup(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaHasPopup = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaHasPopup`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaHasPopup
-pub fn HTMLCanvasElement::set_aria_has_popup(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_has_popup(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_has_popup(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_hidden(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_hidden(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaHidden
 
 ///|
@@ -5816,18 +8899,26 @@ pub fn HTMLCanvasElement::aria_hidden(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_hidden(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_hidden(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaHidden = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaHidden`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaHidden
-pub fn HTMLCanvasElement::set_aria_hidden(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_hidden(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_hidden(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_invalid(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_invalid(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaInvalid
 
 ///|
@@ -5838,40 +8929,60 @@ pub fn HTMLCanvasElement::aria_invalid(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_invalid(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_invalid(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaInvalid = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaInvalid`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaInvalid
-pub fn HTMLCanvasElement::set_aria_invalid(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_invalid(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_invalid(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_key_shortcuts(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_key_shortcuts(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaKeyShortcuts
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.ariaKeyShortcuts`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaKeyShortcuts
-pub fn HTMLCanvasElement::aria_key_shortcuts(self : HTMLCanvasElement) -> String? {
-  @JsRuntime.identity_option(canvas_htmlcanvaselement_get_aria_key_shortcuts(self))
+pub fn HTMLCanvasElement::aria_key_shortcuts(
+  self : HTMLCanvasElement,
+) -> String? {
+  @JsRuntime.identity_option(
+    canvas_htmlcanvaselement_get_aria_key_shortcuts(self),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_key_shortcuts(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_key_shortcuts(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaKeyShortcuts = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaKeyShortcuts`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaKeyShortcuts
-pub fn HTMLCanvasElement::set_aria_key_shortcuts(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_key_shortcuts(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_key_shortcuts(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_label(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_label(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaLabel
 
 ///|
@@ -5882,40 +8993,68 @@ pub fn HTMLCanvasElement::aria_label(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_label(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_label(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaLabel = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaLabel`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaLabel
-pub fn HTMLCanvasElement::set_aria_label(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_label(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_label(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_labelled_by_elements(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_labelled_by_elements(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaLabelledByElements
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.ariaLabelledByElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaLabelledByElements
-pub fn HTMLCanvasElement::aria_labelled_by_elements(self : HTMLCanvasElement) -> Array[@Dom.Element]? {
-  (match (@JsRuntime.identity_option(canvas_htmlcanvaselement_get_aria_labelled_by_elements(self)) : FixedArray[@Dom.Element]?) { None => None; Some(fa) => Some(Array::from_fixed_array(fa)) })
+pub fn HTMLCanvasElement::aria_labelled_by_elements(
+  self : HTMLCanvasElement,
+) -> Array[@Dom.Element]? {
+  match
+    (
+      @JsRuntime.identity_option(
+        canvas_htmlcanvaselement_get_aria_labelled_by_elements(self),
+      ) : FixedArray[@Dom.Element]?) {
+    None => None
+    Some(fa) => Some(Array::from_fixed_array(fa))
+  }
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_labelled_by_elements(htmlcanvaselement_self : HTMLCanvasElement, value : FixedArray[@Dom.Element]) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_labelled_by_elements(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : FixedArray[@Dom.Element],
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaLabelledByElements = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaLabelledByElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaLabelledByElements
-pub fn HTMLCanvasElement::set_aria_labelled_by_elements(self : HTMLCanvasElement, value : ArrayView[@Dom.Element]) -> Unit {
-  canvas_htmlcanvaselement_set_aria_labelled_by_elements(self, FixedArray::from_array(value))
+pub fn HTMLCanvasElement::set_aria_labelled_by_elements(
+  self : HTMLCanvasElement,
+  value : ArrayView[@Dom.Element],
+) -> Unit {
+  canvas_htmlcanvaselement_set_aria_labelled_by_elements(
+    self,
+    FixedArray::from_array(value),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_level(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_level(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaLevel
 
 ///|
@@ -5926,18 +9065,26 @@ pub fn HTMLCanvasElement::aria_level(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_level(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_level(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaLevel = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaLevel`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaLevel
-pub fn HTMLCanvasElement::set_aria_level(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_level(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_level(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_live(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_live(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaLive
 
 ///|
@@ -5948,18 +9095,26 @@ pub fn HTMLCanvasElement::aria_live(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_live(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_live(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaLive = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaLive`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaLive
-pub fn HTMLCanvasElement::set_aria_live(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_live(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_live(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_modal(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_modal(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaModal
 
 ///|
@@ -5970,18 +9125,26 @@ pub fn HTMLCanvasElement::aria_modal(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_modal(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_modal(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaModal = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaModal`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaModal
-pub fn HTMLCanvasElement::set_aria_modal(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_modal(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_modal(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_multi_line(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_multi_line(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaMultiLine
 
 ///|
@@ -5992,106 +9155,166 @@ pub fn HTMLCanvasElement::aria_multi_line(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_multi_line(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_multi_line(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaMultiLine = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaMultiLine`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaMultiLine
-pub fn HTMLCanvasElement::set_aria_multi_line(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_multi_line(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_multi_line(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_multi_selectable(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_multi_selectable(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaMultiSelectable
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.ariaMultiSelectable`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaMultiSelectable
-pub fn HTMLCanvasElement::aria_multi_selectable(self : HTMLCanvasElement) -> String? {
-  @JsRuntime.identity_option(canvas_htmlcanvaselement_get_aria_multi_selectable(self))
+pub fn HTMLCanvasElement::aria_multi_selectable(
+  self : HTMLCanvasElement,
+) -> String? {
+  @JsRuntime.identity_option(
+    canvas_htmlcanvaselement_get_aria_multi_selectable(self),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_multi_selectable(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_multi_selectable(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaMultiSelectable = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaMultiSelectable`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaMultiSelectable
-pub fn HTMLCanvasElement::set_aria_multi_selectable(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_multi_selectable(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_multi_selectable(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_orientation(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_orientation(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaOrientation
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.ariaOrientation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaOrientation
 pub fn HTMLCanvasElement::aria_orientation(self : HTMLCanvasElement) -> String? {
-  @JsRuntime.identity_option(canvas_htmlcanvaselement_get_aria_orientation(self))
+  @JsRuntime.identity_option(
+    canvas_htmlcanvaselement_get_aria_orientation(self),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_orientation(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_orientation(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaOrientation = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaOrientation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaOrientation
-pub fn HTMLCanvasElement::set_aria_orientation(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_orientation(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_orientation(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_owns_elements(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_owns_elements(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaOwnsElements
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.ariaOwnsElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaOwnsElements
-pub fn HTMLCanvasElement::aria_owns_elements(self : HTMLCanvasElement) -> Array[@Dom.Element]? {
-  (match (@JsRuntime.identity_option(canvas_htmlcanvaselement_get_aria_owns_elements(self)) : FixedArray[@Dom.Element]?) { None => None; Some(fa) => Some(Array::from_fixed_array(fa)) })
+pub fn HTMLCanvasElement::aria_owns_elements(
+  self : HTMLCanvasElement,
+) -> Array[@Dom.Element]? {
+  match
+    (
+      @JsRuntime.identity_option(
+        canvas_htmlcanvaselement_get_aria_owns_elements(self),
+      ) : FixedArray[@Dom.Element]?) {
+    None => None
+    Some(fa) => Some(Array::from_fixed_array(fa))
+  }
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_owns_elements(htmlcanvaselement_self : HTMLCanvasElement, value : FixedArray[@Dom.Element]) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_owns_elements(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : FixedArray[@Dom.Element],
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaOwnsElements = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaOwnsElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaOwnsElements
-pub fn HTMLCanvasElement::set_aria_owns_elements(self : HTMLCanvasElement, value : ArrayView[@Dom.Element]) -> Unit {
-  canvas_htmlcanvaselement_set_aria_owns_elements(self, FixedArray::from_array(value))
+pub fn HTMLCanvasElement::set_aria_owns_elements(
+  self : HTMLCanvasElement,
+  value : ArrayView[@Dom.Element],
+) -> Unit {
+  canvas_htmlcanvaselement_set_aria_owns_elements(
+    self,
+    FixedArray::from_array(value),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_placeholder(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_placeholder(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaPlaceholder
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.ariaPlaceholder`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaPlaceholder
 pub fn HTMLCanvasElement::aria_placeholder(self : HTMLCanvasElement) -> String? {
-  @JsRuntime.identity_option(canvas_htmlcanvaselement_get_aria_placeholder(self))
+  @JsRuntime.identity_option(
+    canvas_htmlcanvaselement_get_aria_placeholder(self),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_placeholder(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_placeholder(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaPlaceholder = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaPlaceholder`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaPlaceholder
-pub fn HTMLCanvasElement::set_aria_placeholder(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_placeholder(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_placeholder(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_pos_in_set(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_pos_in_set(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaPosInSet
 
 ///|
@@ -6102,18 +9325,26 @@ pub fn HTMLCanvasElement::aria_pos_in_set(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_pos_in_set(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_pos_in_set(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaPosInSet = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaPosInSet`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaPosInSet
-pub fn HTMLCanvasElement::set_aria_pos_in_set(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_pos_in_set(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_pos_in_set(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_pressed(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_pressed(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaPressed
 
 ///|
@@ -6124,18 +9355,26 @@ pub fn HTMLCanvasElement::aria_pressed(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_pressed(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_pressed(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaPressed = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaPressed`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaPressed
-pub fn HTMLCanvasElement::set_aria_pressed(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_pressed(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_pressed(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_read_only(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_read_only(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaReadOnly
 
 ///|
@@ -6146,18 +9385,26 @@ pub fn HTMLCanvasElement::aria_read_only(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_read_only(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_read_only(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaReadOnly = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaReadOnly`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaReadOnly
-pub fn HTMLCanvasElement::set_aria_read_only(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_read_only(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_read_only(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_relevant(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_relevant(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaRelevant
 
 ///|
@@ -6168,18 +9415,26 @@ pub fn HTMLCanvasElement::aria_relevant(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_relevant(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_relevant(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaRelevant = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaRelevant`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaRelevant
-pub fn HTMLCanvasElement::set_aria_relevant(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_relevant(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_relevant(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_required(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_required(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaRequired
 
 ///|
@@ -6190,40 +9445,60 @@ pub fn HTMLCanvasElement::aria_required(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_required(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_required(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaRequired = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaRequired`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaRequired
-pub fn HTMLCanvasElement::set_aria_required(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_required(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_required(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_role_description(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_role_description(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaRoleDescription
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.ariaRoleDescription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaRoleDescription
-pub fn HTMLCanvasElement::aria_role_description(self : HTMLCanvasElement) -> String? {
-  @JsRuntime.identity_option(canvas_htmlcanvaselement_get_aria_role_description(self))
+pub fn HTMLCanvasElement::aria_role_description(
+  self : HTMLCanvasElement,
+) -> String? {
+  @JsRuntime.identity_option(
+    canvas_htmlcanvaselement_get_aria_role_description(self),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_role_description(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_role_description(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaRoleDescription = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaRoleDescription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaRoleDescription
-pub fn HTMLCanvasElement::set_aria_role_description(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_role_description(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_role_description(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_row_count(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_row_count(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaRowCount
 
 ///|
@@ -6234,18 +9509,26 @@ pub fn HTMLCanvasElement::aria_row_count(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_row_count(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_row_count(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaRowCount = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaRowCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaRowCount
-pub fn HTMLCanvasElement::set_aria_row_count(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_row_count(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_row_count(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_row_index(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_row_index(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaRowIndex
 
 ///|
@@ -6256,40 +9539,60 @@ pub fn HTMLCanvasElement::aria_row_index(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_row_index(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_row_index(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaRowIndex = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaRowIndex`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaRowIndex
-pub fn HTMLCanvasElement::set_aria_row_index(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_row_index(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_row_index(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_row_index_text(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_row_index_text(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaRowIndexText
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.ariaRowIndexText`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaRowIndexText
-pub fn HTMLCanvasElement::aria_row_index_text(self : HTMLCanvasElement) -> String? {
-  @JsRuntime.identity_option(canvas_htmlcanvaselement_get_aria_row_index_text(self))
+pub fn HTMLCanvasElement::aria_row_index_text(
+  self : HTMLCanvasElement,
+) -> String? {
+  @JsRuntime.identity_option(
+    canvas_htmlcanvaselement_get_aria_row_index_text(self),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_row_index_text(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_row_index_text(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaRowIndexText = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaRowIndexText`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaRowIndexText
-pub fn HTMLCanvasElement::set_aria_row_index_text(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_row_index_text(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_row_index_text(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_row_span(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_row_span(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaRowSpan
 
 ///|
@@ -6300,18 +9603,26 @@ pub fn HTMLCanvasElement::aria_row_span(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_row_span(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_row_span(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaRowSpan = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaRowSpan`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaRowSpan
-pub fn HTMLCanvasElement::set_aria_row_span(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_row_span(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_row_span(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_selected(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_selected(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaSelected
 
 ///|
@@ -6322,18 +9633,26 @@ pub fn HTMLCanvasElement::aria_selected(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_selected(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_selected(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaSelected = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaSelected`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaSelected
-pub fn HTMLCanvasElement::set_aria_selected(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_selected(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_selected(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_set_size(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_set_size(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaSetSize
 
 ///|
@@ -6344,18 +9663,26 @@ pub fn HTMLCanvasElement::aria_set_size(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_set_size(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_set_size(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaSetSize = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaSetSize`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaSetSize
-pub fn HTMLCanvasElement::set_aria_set_size(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_set_size(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_set_size(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_sort(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_sort(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaSort
 
 ///|
@@ -6366,18 +9693,26 @@ pub fn HTMLCanvasElement::aria_sort(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_sort(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_sort(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaSort = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaSort`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaSort
-pub fn HTMLCanvasElement::set_aria_sort(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_sort(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_sort(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_value_max(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_value_max(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaValueMax
 
 ///|
@@ -6388,18 +9723,26 @@ pub fn HTMLCanvasElement::aria_value_max(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_value_max(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_value_max(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaValueMax = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaValueMax`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaValueMax
-pub fn HTMLCanvasElement::set_aria_value_max(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_value_max(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_value_max(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_value_min(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_value_min(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaValueMin
 
 ///|
@@ -6410,18 +9753,26 @@ pub fn HTMLCanvasElement::aria_value_min(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_value_min(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_value_min(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaValueMin = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaValueMin`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaValueMin
-pub fn HTMLCanvasElement::set_aria_value_min(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_value_min(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_value_min(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_value_now(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_value_now(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaValueNow
 
 ///|
@@ -6432,18 +9783,26 @@ pub fn HTMLCanvasElement::aria_value_now(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_value_now(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_value_now(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaValueNow = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaValueNow`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaValueNow
-pub fn HTMLCanvasElement::set_aria_value_now(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_value_now(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_value_now(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_aria_value_text(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_aria_value_text(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ariaValueText
 
 ///|
@@ -6454,18 +9813,28 @@ pub fn HTMLCanvasElement::aria_value_text(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_aria_value_text(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_aria_value_text(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.ariaValueText = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.ariaValueText`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaValueText
-pub fn HTMLCanvasElement::set_aria_value_text(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_aria_value_text(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_aria_value_text(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_aria_notify(htmlcanvaselement_self : HTMLCanvasElement, announcement : String, priority : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_aria_notify(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  announcement : String,
+  priority : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, announcement, priority) => {
   #|   let _i;
   #|   if (priority !== undefined) (_i || (_i = {})).priority = priority;
@@ -6475,26 +9844,40 @@ extern "js" fn canvas_htmlcanvaselement_aria_notify(htmlcanvaselement_self : HTM
 ///|
 /// Calls `HTMLCanvasElement.prototype.ariaNotify()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ariaNotify
-pub fn HTMLCanvasElement::aria_notify(self : HTMLCanvasElement, announcement : String, priority? : @Dom.AriaNotifyPriority) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_aria_notify(self, announcement, @JsRuntime.from_option_undef(priority.map(fn(v) { v.to_string() })))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::aria_notify(
+  self : HTMLCanvasElement,
+  announcement : String,
+  priority? : @Dom.AriaNotifyPriority,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_aria_notify(
+        self,
+        announcement,
+        @JsRuntime.from_option_undef(priority.map(fn(v) { v.to_string() })),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_node_type(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_node_type(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => ((htmlcanvaselement_self.nodeType) | 0)
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.nodeType`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/nodeType
-pub fn HTMLCanvasElement::node_type(self : HTMLCanvasElement) -> Int {
+pub fn HTMLCanvasElement::node_type(self : HTMLCanvasElement) -> Int32 {
   @JsRuntime.to_int32(canvas_htmlcanvaselement_get_node_type(self))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_node_name(htmlcanvaselement_self : HTMLCanvasElement) -> String =
+extern "js" fn canvas_htmlcanvaselement_get_node_name(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> String =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.nodeName
 
 ///|
@@ -6505,7 +9888,9 @@ pub fn HTMLCanvasElement::node_name(self : HTMLCanvasElement) -> String {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_base_uri(htmlcanvaselement_self : HTMLCanvasElement) -> String =
+extern "js" fn canvas_htmlcanvaselement_get_base_uri(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> String =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.baseURI
 
 ///|
@@ -6516,7 +9901,9 @@ pub fn HTMLCanvasElement::base_uri(self : HTMLCanvasElement) -> String {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_is_connected(htmlcanvaselement_self : HTMLCanvasElement) -> Bool =
+extern "js" fn canvas_htmlcanvaselement_get_is_connected(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> Bool =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.isConnected
 
 ///|
@@ -6527,18 +9914,25 @@ pub fn HTMLCanvasElement::is_connected(self : HTMLCanvasElement) -> Bool {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_owner_document(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_owner_document(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.ownerDocument
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.ownerDocument`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/ownerDocument
-pub fn HTMLCanvasElement::owner_document(self : HTMLCanvasElement) -> @Dom.Document? {
+pub fn HTMLCanvasElement::owner_document(
+  self : HTMLCanvasElement,
+) -> @Dom.Document? {
   @JsRuntime.identity_option(canvas_htmlcanvaselement_get_owner_document(self))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_root_node(htmlcanvaselement_self : HTMLCanvasElement, composed : @JsRuntime.Any) -> @Dom.Node =
+extern "js" fn canvas_htmlcanvaselement_get_root_node(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  composed : @JsRuntime.Any,
+) -> @Dom.Node =
   #| (htmlcanvaselement_self, composed) => {
   #|   let _i;
   #|   if (composed !== undefined) (_i || (_i = {})).composed = composed;
@@ -6548,12 +9942,26 @@ extern "js" fn canvas_htmlcanvaselement_get_root_node(htmlcanvaselement_self : H
 ///|
 /// Calls `HTMLCanvasElement.prototype.getRootNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/getRootNode
-pub fn HTMLCanvasElement::get_root_node(self : HTMLCanvasElement, composed? : Bool) -> @Dom.Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_get_root_node(self, @JsRuntime.from_option_undef(composed))) }))
+pub fn HTMLCanvasElement::get_root_node(
+  self : HTMLCanvasElement,
+  composed? : Bool,
+) -> @Dom.Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_get_root_node(
+          self,
+          @JsRuntime.from_option_undef(composed),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_parent_node(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_parent_node(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.parentNode
 
 ///|
@@ -6564,40 +9972,58 @@ pub fn HTMLCanvasElement::parent_node(self : HTMLCanvasElement) -> @Dom.Node? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_parent_element(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_parent_element(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.parentElement
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.parentElement`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/parentElement
-pub fn HTMLCanvasElement::parent_element(self : HTMLCanvasElement) -> @Dom.Element? {
+pub fn HTMLCanvasElement::parent_element(
+  self : HTMLCanvasElement,
+) -> @Dom.Element? {
   @JsRuntime.identity_option(canvas_htmlcanvaselement_get_parent_element(self))
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_has_child_nodes(htmlcanvaselement_self : HTMLCanvasElement) -> Bool =
+extern "js" fn canvas_htmlcanvaselement_has_child_nodes(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> Bool =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.hasChildNodes()
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.hasChildNodes()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/hasChildNodes
-pub fn HTMLCanvasElement::has_child_nodes(self : HTMLCanvasElement) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_has_child_nodes(self)) }))
+pub fn HTMLCanvasElement::has_child_nodes(
+  self : HTMLCanvasElement,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(canvas_htmlcanvaselement_has_child_nodes(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_child_nodes(htmlcanvaselement_self : HTMLCanvasElement) -> @Dom.NodeList =
+extern "js" fn canvas_htmlcanvaselement_get_child_nodes(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @Dom.NodeList =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.childNodes
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.childNodes`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/childNodes
-pub fn HTMLCanvasElement::child_nodes(self : HTMLCanvasElement) -> @Dom.NodeList {
+pub fn HTMLCanvasElement::child_nodes(
+  self : HTMLCanvasElement,
+) -> @Dom.NodeList {
   canvas_htmlcanvaselement_get_child_nodes(self)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_first_child(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_first_child(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.firstChild
 
 ///|
@@ -6608,7 +10034,9 @@ pub fn HTMLCanvasElement::first_child(self : HTMLCanvasElement) -> @Dom.Node? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_last_child(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_last_child(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.lastChild
 
 ///|
@@ -6619,18 +10047,26 @@ pub fn HTMLCanvasElement::last_child(self : HTMLCanvasElement) -> @Dom.Node? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_previous_sibling(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_previous_sibling(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.previousSibling
 
 ///|
 /// Reads `HTMLCanvasElement.prototype.previousSibling`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/previousSibling
-pub fn HTMLCanvasElement::previous_sibling(self : HTMLCanvasElement) -> @Dom.Node? {
-  @JsRuntime.identity_option(canvas_htmlcanvaselement_get_previous_sibling(self))
+pub fn HTMLCanvasElement::previous_sibling(
+  self : HTMLCanvasElement,
+) -> @Dom.Node? {
+  @JsRuntime.identity_option(
+    canvas_htmlcanvaselement_get_previous_sibling(self),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_next_sibling(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_next_sibling(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.nextSibling
 
 ///|
@@ -6641,7 +10077,9 @@ pub fn HTMLCanvasElement::next_sibling(self : HTMLCanvasElement) -> @Dom.Node? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_node_value(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_node_value(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.nodeValue
 
 ///|
@@ -6652,18 +10090,26 @@ pub fn HTMLCanvasElement::node_value(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_node_value(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_node_value(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.nodeValue = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.nodeValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/nodeValue
-pub fn HTMLCanvasElement::set_node_value(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_node_value(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_node_value(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_get_text_content(htmlcanvaselement_self : HTMLCanvasElement) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_get_text_content(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.textContent
 
 ///|
@@ -6674,164 +10120,333 @@ pub fn HTMLCanvasElement::text_content(self : HTMLCanvasElement) -> String? {
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_set_text_content(htmlcanvaselement_self : HTMLCanvasElement, value : String) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_set_text_content(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  value : String,
+) -> Unit =
   #| (htmlcanvaselement_self, value) => { htmlcanvaselement_self.textContent = value; }
 
 ///|
 /// Sets `HTMLCanvasElement.prototype.textContent`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/textContent
-pub fn HTMLCanvasElement::set_text_content(self : HTMLCanvasElement, value : String) -> Unit {
+pub fn HTMLCanvasElement::set_text_content(
+  self : HTMLCanvasElement,
+  value : String,
+) -> Unit {
   canvas_htmlcanvaselement_set_text_content(self, value)
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_normalize(htmlcanvaselement_self : HTMLCanvasElement) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_normalize(
+  htmlcanvaselement_self : HTMLCanvasElement,
+) -> Unit =
   #| (htmlcanvaselement_self) => htmlcanvaselement_self.normalize()
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.normalize()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/normalize
-pub fn HTMLCanvasElement::normalize(self : HTMLCanvasElement) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_normalize(self)
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::normalize(
+  self : HTMLCanvasElement,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_normalize(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_clone_node(htmlcanvaselement_self : HTMLCanvasElement, subtree : @JsRuntime.Any) -> @Dom.Node =
+extern "js" fn canvas_htmlcanvaselement_clone_node(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  subtree : @JsRuntime.Any,
+) -> @Dom.Node =
   #| (htmlcanvaselement_self, subtree) => htmlcanvaselement_self.cloneNode(subtree)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.cloneNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/cloneNode
-pub fn HTMLCanvasElement::clone_node(self : HTMLCanvasElement, subtree? : Bool) -> @Dom.Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_clone_node(self, @JsRuntime.from_option_undef(subtree))) }))
+pub fn HTMLCanvasElement::clone_node(
+  self : HTMLCanvasElement,
+  subtree? : Bool,
+) -> @Dom.Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_clone_node(
+          self,
+          @JsRuntime.from_option_undef(subtree),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_is_equal_node(htmlcanvaselement_self : HTMLCanvasElement, other_node : @Dom.Node) -> Bool =
+extern "js" fn canvas_htmlcanvaselement_is_equal_node(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  other_node : @Dom.Node,
+) -> Bool =
   #| (htmlcanvaselement_self, other_node) => htmlcanvaselement_self.isEqualNode(other_node)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.isEqualNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/isEqualNode
-pub fn HTMLCanvasElement::is_equal_node(self : HTMLCanvasElement, other_node : @Dom.Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_is_equal_node(self, other_node)) }))
+pub fn HTMLCanvasElement::is_equal_node(
+  self : HTMLCanvasElement,
+  other_node : @Dom.Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_is_equal_node(self, other_node),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_is_same_node(htmlcanvaselement_self : HTMLCanvasElement, other_node : @Dom.Node) -> Bool =
+extern "js" fn canvas_htmlcanvaselement_is_same_node(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  other_node : @Dom.Node,
+) -> Bool =
   #| (htmlcanvaselement_self, other_node) => htmlcanvaselement_self.isSameNode(other_node)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.isSameNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/isSameNode
-pub fn HTMLCanvasElement::is_same_node(self : HTMLCanvasElement, other_node : @Dom.Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_is_same_node(self, other_node)) }))
+pub fn HTMLCanvasElement::is_same_node(
+  self : HTMLCanvasElement,
+  other_node : @Dom.Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(canvas_htmlcanvaselement_is_same_node(self, other_node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_compare_document_position(htmlcanvaselement_self : HTMLCanvasElement, other : @Dom.Node) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_compare_document_position(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  other : @Dom.Node,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self, other) => ((htmlcanvaselement_self.compareDocumentPosition(other)) | 0)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.compareDocumentPosition()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/compareDocumentPosition
-pub fn HTMLCanvasElement::compare_document_position(self : HTMLCanvasElement, other : @Dom.Node) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_compare_document_position(self, other)) })))
+pub fn HTMLCanvasElement::compare_document_position(
+  self : HTMLCanvasElement,
+  other : @Dom.Node,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          canvas_htmlcanvaselement_compare_document_position(self, other),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_contains(htmlcanvaselement_self : HTMLCanvasElement, other : @Dom.Node) -> Bool =
+extern "js" fn canvas_htmlcanvaselement_contains(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  other : @Dom.Node,
+) -> Bool =
   #| (htmlcanvaselement_self, other) => htmlcanvaselement_self.contains(other)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.contains()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/contains
-pub fn HTMLCanvasElement::contains(self : HTMLCanvasElement, other : @Dom.Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_contains(self, other)) }))
+pub fn HTMLCanvasElement::contains(
+  self : HTMLCanvasElement,
+  other : @Dom.Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(canvas_htmlcanvaselement_contains(self, other))
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_lookup_prefix(htmlcanvaselement_self : HTMLCanvasElement, namespace_ : String) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_lookup_prefix(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  namespace_ : String,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self, namespace_) => htmlcanvaselement_self.lookupPrefix(namespace_)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.lookupPrefix()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/lookupPrefix
-pub fn HTMLCanvasElement::lookup_prefix(self : HTMLCanvasElement, namespace_ : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_lookup_prefix(self, namespace_)) })))
+pub fn HTMLCanvasElement::lookup_prefix(
+  self : HTMLCanvasElement,
+  namespace_ : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          canvas_htmlcanvaselement_lookup_prefix(self, namespace_),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_lookup_namespace_uri(htmlcanvaselement_self : HTMLCanvasElement, prefix : String) -> @JsRuntime.Any =
+extern "js" fn canvas_htmlcanvaselement_lookup_namespace_uri(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  prefix : String,
+) -> @JsRuntime.Any =
   #| (htmlcanvaselement_self, prefix) => htmlcanvaselement_self.lookupNamespaceURI(prefix)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.lookupNamespaceURI()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/lookupNamespaceURI
-pub fn HTMLCanvasElement::lookup_namespace_uri(self : HTMLCanvasElement, prefix : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_lookup_namespace_uri(self, prefix)) })))
+pub fn HTMLCanvasElement::lookup_namespace_uri(
+  self : HTMLCanvasElement,
+  prefix : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          canvas_htmlcanvaselement_lookup_namespace_uri(self, prefix),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_is_default_namespace(htmlcanvaselement_self : HTMLCanvasElement, namespace_ : String) -> Bool =
+extern "js" fn canvas_htmlcanvaselement_is_default_namespace(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  namespace_ : String,
+) -> Bool =
   #| (htmlcanvaselement_self, namespace_) => htmlcanvaselement_self.isDefaultNamespace(namespace_)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.isDefaultNamespace()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/isDefaultNamespace
-pub fn HTMLCanvasElement::is_default_namespace(self : HTMLCanvasElement, namespace_ : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_is_default_namespace(self, namespace_)) }))
+pub fn HTMLCanvasElement::is_default_namespace(
+  self : HTMLCanvasElement,
+  namespace_ : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_is_default_namespace(self, namespace_),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_insert_before(htmlcanvaselement_self : HTMLCanvasElement, node : @Dom.Node, child : @Dom.Node) -> @Dom.Node =
+extern "js" fn canvas_htmlcanvaselement_insert_before(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  node : @Dom.Node,
+  child : @Dom.Node,
+) -> @Dom.Node =
   #| (htmlcanvaselement_self, node, child) => htmlcanvaselement_self.insertBefore(node, child)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.insertBefore()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/insertBefore
-pub fn HTMLCanvasElement::insert_before(self : HTMLCanvasElement, node : @Dom.Node, child : @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_insert_before(self, node, child)) }))
+pub fn HTMLCanvasElement::insert_before(
+  self : HTMLCanvasElement,
+  node : @Dom.Node,
+  child : @Dom.Node,
+) -> @Dom.Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_insert_before(self, node, child),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_append_child(htmlcanvaselement_self : HTMLCanvasElement, node : @Dom.Node) -> @Dom.Node =
+extern "js" fn canvas_htmlcanvaselement_append_child(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  node : @Dom.Node,
+) -> @Dom.Node =
   #| (htmlcanvaselement_self, node) => htmlcanvaselement_self.appendChild(node)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.appendChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/appendChild
-pub fn HTMLCanvasElement::append_child(self : HTMLCanvasElement, node : @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_append_child(self, node)) }))
+pub fn HTMLCanvasElement::append_child(
+  self : HTMLCanvasElement,
+  node : @Dom.Node,
+) -> @Dom.Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(canvas_htmlcanvaselement_append_child(self, node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_replace_child(htmlcanvaselement_self : HTMLCanvasElement, node : @Dom.Node, child : @Dom.Node) -> @Dom.Node =
+extern "js" fn canvas_htmlcanvaselement_replace_child(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  node : @Dom.Node,
+  child : @Dom.Node,
+) -> @Dom.Node =
   #| (htmlcanvaselement_self, node, child) => htmlcanvaselement_self.replaceChild(node, child)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.replaceChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/replaceChild
-pub fn HTMLCanvasElement::replace_child(self : HTMLCanvasElement, node : @Dom.Node, child : @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_replace_child(self, node, child)) }))
+pub fn HTMLCanvasElement::replace_child(
+  self : HTMLCanvasElement,
+  node : @Dom.Node,
+  child : @Dom.Node,
+) -> @Dom.Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_htmlcanvaselement_replace_child(self, node, child),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_remove_child(htmlcanvaselement_self : HTMLCanvasElement, child : @Dom.Node) -> @Dom.Node =
+extern "js" fn canvas_htmlcanvaselement_remove_child(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  child : @Dom.Node,
+) -> @Dom.Node =
   #| (htmlcanvaselement_self, child) => htmlcanvaselement_self.removeChild(child)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.removeChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/removeChild
-pub fn HTMLCanvasElement::remove_child(self : HTMLCanvasElement, child : @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_remove_child(self, child)) }))
+pub fn HTMLCanvasElement::remove_child(
+  self : HTMLCanvasElement,
+  child : @Dom.Node,
+) -> @Dom.Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(canvas_htmlcanvaselement_remove_child(self, child))
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_add_event_listener(htmlcanvaselement_self : HTMLCanvasElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_add_event_listener(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -6844,15 +10459,38 @@ extern "js" fn canvas_htmlcanvaselement_add_event_listener(htmlcanvaselement_sel
 ///|
 /// Calls `HTMLCanvasElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/addEventListener
-pub fn HTMLCanvasElement::add_event_listener(self : HTMLCanvasElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::add_event_listener(
+  self : HTMLCanvasElement,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_remove_event_listener(htmlcanvaselement_self : HTMLCanvasElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_remove_event_listener(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (htmlcanvaselement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -6862,22 +10500,44 @@ extern "js" fn canvas_htmlcanvaselement_remove_event_listener(htmlcanvaselement_
 ///|
 /// Calls `HTMLCanvasElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/removeEventListener
-pub fn HTMLCanvasElement::remove_event_listener(self : HTMLCanvasElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_htmlcanvaselement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn HTMLCanvasElement::remove_event_listener(
+  self : HTMLCanvasElement,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_htmlcanvaselement_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_dispatch_event(htmlcanvaselement_self : HTMLCanvasElement, event : @Event.Event) -> Bool =
+extern "js" fn canvas_htmlcanvaselement_dispatch_event(
+  htmlcanvaselement_self : HTMLCanvasElement,
+  event : @Event.Event,
+) -> Bool =
   #| (htmlcanvaselement_self, event) => htmlcanvaselement_self.dispatchEvent(event)
 
 ///|
 /// Calls `HTMLCanvasElement.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/dispatchEvent
-pub fn HTMLCanvasElement::dispatch_event(self : HTMLCanvasElement, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_htmlcanvaselement_dispatch_event(self, event)) }))
+pub fn HTMLCanvasElement::dispatch_event(
+  self : HTMLCanvasElement,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(canvas_htmlcanvaselement_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -6889,12 +10549,16 @@ pub type CanvasRenderingContext2D
 ///|
 /// View this `CanvasRenderingContext2D` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D
-pub fn CanvasRenderingContext2D::as_any(self : CanvasRenderingContext2D) -> @JsRuntime.Any = "%identity"
+pub fn CanvasRenderingContext2D::as_any(
+  self : CanvasRenderingContext2D,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `CanvasRenderingContext2D` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D
-pub impl @JsRuntime.JsValue for CanvasRenderingContext2D with as_any(self : CanvasRenderingContext2D) {
+pub impl @JsRuntime.JsValue for CanvasRenderingContext2D with fn as_any(
+  self : CanvasRenderingContext2D,
+) {
   self.as_any()
 }
 
@@ -6905,7 +10569,9 @@ extern "js" fn canvas_canvasrenderingcontext2d_cast(v : @JsRuntime.Any) -> Bool 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof CanvasRenderingContext2D` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D
-pub fn[S : @JsRuntime.JsValue] CanvasRenderingContext2D::cast(value : S) -> CanvasRenderingContext2D? {
+pub fn[S : @JsRuntime.JsValue] CanvasRenderingContext2D::cast(
+  value : S,
+) -> CanvasRenderingContext2D? {
   let raw = value.as_any()
   if canvas_canvasrenderingcontext2d_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -6915,163 +10581,289 @@ pub fn[S : @JsRuntime.JsValue] CanvasRenderingContext2D::cast(value : S) -> Canv
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_canvas(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> HTMLCanvasElement =
+extern "js" fn canvas_canvasrenderingcontext2d_get_canvas(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> HTMLCanvasElement =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.canvas
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.canvas`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/canvas
-pub fn CanvasRenderingContext2D::canvas(self : CanvasRenderingContext2D) -> HTMLCanvasElement {
+pub fn CanvasRenderingContext2D::canvas(
+  self : CanvasRenderingContext2D,
+) -> HTMLCanvasElement {
   canvas_canvasrenderingcontext2d_get_canvas(self)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_context_attributes(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> @JsRuntime.Any =
+extern "js" fn canvas_canvasrenderingcontext2d_get_context_attributes(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> @JsRuntime.Any =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.getContextAttributes()
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.getContextAttributes()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/getContextAttributes
-pub fn CanvasRenderingContext2D::get_context_attributes(self : CanvasRenderingContext2D) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_canvasrenderingcontext2d_get_context_attributes(self)) }))
+pub fn CanvasRenderingContext2D::get_context_attributes(
+  self : CanvasRenderingContext2D,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_canvasrenderingcontext2d_get_context_attributes(self),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_save(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_save(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> Unit =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.save()
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.save()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/save
-pub fn CanvasRenderingContext2D::save(self : CanvasRenderingContext2D) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_save(self)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::save(
+  self : CanvasRenderingContext2D,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_save(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_restore(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_restore(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> Unit =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.restore()
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.restore()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/restore
-pub fn CanvasRenderingContext2D::restore(self : CanvasRenderingContext2D) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_restore(self)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::restore(
+  self : CanvasRenderingContext2D,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_restore(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_reset(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_reset(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> Unit =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.reset()
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.reset()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/reset
-pub fn CanvasRenderingContext2D::reset(self : CanvasRenderingContext2D) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_reset(self)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::reset(
+  self : CanvasRenderingContext2D,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_reset(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_is_context_lost(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> Bool =
+extern "js" fn canvas_canvasrenderingcontext2d_is_context_lost(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> Bool =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.isContextLost()
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.isContextLost()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/isContextLost
-pub fn CanvasRenderingContext2D::is_context_lost(self : CanvasRenderingContext2D) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_canvasrenderingcontext2d_is_context_lost(self)) }))
+pub fn CanvasRenderingContext2D::is_context_lost(
+  self : CanvasRenderingContext2D,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(canvas_canvasrenderingcontext2d_is_context_lost(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_scale(canvasrenderingcontext2d_self : CanvasRenderingContext2D, x : Double, y : Double) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_scale(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, x, y) => canvasrenderingcontext2d_self.scale(x, y)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.scale()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/scale
-pub fn CanvasRenderingContext2D::scale(self : CanvasRenderingContext2D, x : Double, y : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_scale(self, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::scale(
+  self : CanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_scale(self, x, y)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_rotate(canvasrenderingcontext2d_self : CanvasRenderingContext2D, angle : Double) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_rotate(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  angle : Double,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, angle) => canvasrenderingcontext2d_self.rotate(angle)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.rotate()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/rotate
-pub fn CanvasRenderingContext2D::rotate(self : CanvasRenderingContext2D, angle : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_rotate(self, angle)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::rotate(
+  self : CanvasRenderingContext2D,
+  angle : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_rotate(self, angle)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_translate(canvasrenderingcontext2d_self : CanvasRenderingContext2D, x : Double, y : Double) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_translate(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, x, y) => canvasrenderingcontext2d_self.translate(x, y)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.translate()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/translate
-pub fn CanvasRenderingContext2D::translate(self : CanvasRenderingContext2D, x : Double, y : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_translate(self, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::translate(
+  self : CanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_translate(self, x, y)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_transform(canvasrenderingcontext2d_self : CanvasRenderingContext2D, a : Double, b : Double, c : Double, d : Double, e : Double, f : Double) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_transform(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  a : Double,
+  b : Double,
+  c : Double,
+  d : Double,
+  e : Double,
+  f : Double,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, a, b, c, d, e, f) => canvasrenderingcontext2d_self.transform(a, b, c, d, e, f)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.transform()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/transform
-pub fn CanvasRenderingContext2D::transform(self : CanvasRenderingContext2D, a : Double, b : Double, c : Double, d : Double, e : Double, f : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_transform(self, a, b, c, d, e, f)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::transform(
+  self : CanvasRenderingContext2D,
+  a : Double,
+  b : Double,
+  c : Double,
+  d : Double,
+  e : Double,
+  f : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_transform(self, a, b, c, d, e, f)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_transform(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> @Geometry.DOMMatrix =
+extern "js" fn canvas_canvasrenderingcontext2d_get_transform(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> @Geometry.DOMMatrix =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.getTransform()
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.getTransform()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/getTransform
-pub fn CanvasRenderingContext2D::get_transform(self : CanvasRenderingContext2D) -> @Geometry.DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_canvasrenderingcontext2d_get_transform(self)) }))
+pub fn CanvasRenderingContext2D::get_transform(
+  self : CanvasRenderingContext2D,
+) -> @Geometry.DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(canvas_canvasrenderingcontext2d_get_transform(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_transform(canvasrenderingcontext2d_self : CanvasRenderingContext2D, a : Double, b : Double, c : Double, d : Double, e : Double, f : Double) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_transform(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  a : Double,
+  b : Double,
+  c : Double,
+  d : Double,
+  e : Double,
+  f : Double,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, a, b, c, d, e, f) => canvasrenderingcontext2d_self.setTransform(a, b, c, d, e, f)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.setTransform()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/setTransform
-pub fn CanvasRenderingContext2D::set_transform(self : CanvasRenderingContext2D, a : Double, b : Double, c : Double, d : Double, e : Double, f : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_set_transform(self, a, b, c, d, e, f)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::set_transform(
+  self : CanvasRenderingContext2D,
+  a : Double,
+  b : Double,
+  c : Double,
+  d : Double,
+  e : Double,
+  f : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_set_transform(self, a, b, c, d, e, f)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_transform_with_options(canvasrenderingcontext2d_self : CanvasRenderingContext2D, a : @JsRuntime.Any, b : @JsRuntime.Any, c : @JsRuntime.Any, d : @JsRuntime.Any, e : @JsRuntime.Any, f : @JsRuntime.Any, m11 : @JsRuntime.Any, m12 : @JsRuntime.Any, m21 : @JsRuntime.Any, m22 : @JsRuntime.Any, m41 : @JsRuntime.Any, m42 : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_transform_with_options(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  a : @JsRuntime.Any,
+  b : @JsRuntime.Any,
+  c : @JsRuntime.Any,
+  d : @JsRuntime.Any,
+  e : @JsRuntime.Any,
+  f : @JsRuntime.Any,
+  m11 : @JsRuntime.Any,
+  m12 : @JsRuntime.Any,
+  m21 : @JsRuntime.Any,
+  m22 : @JsRuntime.Any,
+  m41 : @JsRuntime.Any,
+  m42 : @JsRuntime.Any,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, a, b, c, d, e, f, m11, m12, m21, m22, m41, m42) => {
   #|   let _i;
   #|   if (a !== undefined) (_i || (_i = {})).a = a;
@@ -7092,608 +10884,1166 @@ extern "js" fn canvas_canvasrenderingcontext2d_set_transform_with_options(canvas
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.setTransform()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/setTransform
-pub fn CanvasRenderingContext2D::set_transform_with_options(self : CanvasRenderingContext2D, a? : Double, b? : Double, c? : Double, d? : Double, e? : Double, f? : Double, m11? : Double, m12? : Double, m21? : Double, m22? : Double, m41? : Double, m42? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_set_transform_with_options(self, @JsRuntime.from_option_undef(a), @JsRuntime.from_option_undef(b), @JsRuntime.from_option_undef(c), @JsRuntime.from_option_undef(d), @JsRuntime.from_option_undef(e), @JsRuntime.from_option_undef(f), @JsRuntime.from_option_undef(m11), @JsRuntime.from_option_undef(m12), @JsRuntime.from_option_undef(m21), @JsRuntime.from_option_undef(m22), @JsRuntime.from_option_undef(m41), @JsRuntime.from_option_undef(m42))
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::set_transform_with_options(
+  self : CanvasRenderingContext2D,
+  a? : Double,
+  b? : Double,
+  c? : Double,
+  d? : Double,
+  e? : Double,
+  f? : Double,
+  m11? : Double,
+  m12? : Double,
+  m21? : Double,
+  m22? : Double,
+  m41? : Double,
+  m42? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_set_transform_with_options(
+        self,
+        @JsRuntime.from_option_undef(a),
+        @JsRuntime.from_option_undef(b),
+        @JsRuntime.from_option_undef(c),
+        @JsRuntime.from_option_undef(d),
+        @JsRuntime.from_option_undef(e),
+        @JsRuntime.from_option_undef(f),
+        @JsRuntime.from_option_undef(m11),
+        @JsRuntime.from_option_undef(m12),
+        @JsRuntime.from_option_undef(m21),
+        @JsRuntime.from_option_undef(m22),
+        @JsRuntime.from_option_undef(m41),
+        @JsRuntime.from_option_undef(m42),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_reset_transform(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_reset_transform(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> Unit =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.resetTransform()
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.resetTransform()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/resetTransform
-pub fn CanvasRenderingContext2D::reset_transform(self : CanvasRenderingContext2D) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_reset_transform(self)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::reset_transform(
+  self : CanvasRenderingContext2D,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_reset_transform(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_global_alpha(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> Double =
+extern "js" fn canvas_canvasrenderingcontext2d_get_global_alpha(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> Double =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.globalAlpha
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.globalAlpha`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/globalAlpha
-pub fn CanvasRenderingContext2D::global_alpha(self : CanvasRenderingContext2D) -> Double {
+pub fn CanvasRenderingContext2D::global_alpha(
+  self : CanvasRenderingContext2D,
+) -> Double {
   canvas_canvasrenderingcontext2d_get_global_alpha(self)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_global_alpha(canvasrenderingcontext2d_self : CanvasRenderingContext2D, value : Double) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_global_alpha(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  value : Double,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, value) => { canvasrenderingcontext2d_self.globalAlpha = value; }
 
 ///|
 /// Sets `CanvasRenderingContext2D.prototype.globalAlpha`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/globalAlpha
-pub fn CanvasRenderingContext2D::set_global_alpha(self : CanvasRenderingContext2D, value : Double) -> Unit {
+pub fn CanvasRenderingContext2D::set_global_alpha(
+  self : CanvasRenderingContext2D,
+  value : Double,
+) -> Unit {
   canvas_canvasrenderingcontext2d_set_global_alpha(self, value)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_global_composite_operation(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> String =
+extern "js" fn canvas_canvasrenderingcontext2d_get_global_composite_operation(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> String =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.globalCompositeOperation
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.globalCompositeOperation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/globalCompositeOperation
-pub fn CanvasRenderingContext2D::global_composite_operation(self : CanvasRenderingContext2D) -> String {
+pub fn CanvasRenderingContext2D::global_composite_operation(
+  self : CanvasRenderingContext2D,
+) -> String {
   canvas_canvasrenderingcontext2d_get_global_composite_operation(self)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_global_composite_operation(canvasrenderingcontext2d_self : CanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_global_composite_operation(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, value) => { canvasrenderingcontext2d_self.globalCompositeOperation = value; }
 
 ///|
 /// Sets `CanvasRenderingContext2D.prototype.globalCompositeOperation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/globalCompositeOperation
-pub fn CanvasRenderingContext2D::set_global_composite_operation(self : CanvasRenderingContext2D, value : String) -> Unit {
+pub fn CanvasRenderingContext2D::set_global_composite_operation(
+  self : CanvasRenderingContext2D,
+  value : String,
+) -> Unit {
   canvas_canvasrenderingcontext2d_set_global_composite_operation(self, value)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_image_smoothing_enabled(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> Bool =
+extern "js" fn canvas_canvasrenderingcontext2d_get_image_smoothing_enabled(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> Bool =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.imageSmoothingEnabled
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.imageSmoothingEnabled`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/imageSmoothingEnabled
-pub fn CanvasRenderingContext2D::image_smoothing_enabled(self : CanvasRenderingContext2D) -> Bool {
+pub fn CanvasRenderingContext2D::image_smoothing_enabled(
+  self : CanvasRenderingContext2D,
+) -> Bool {
   canvas_canvasrenderingcontext2d_get_image_smoothing_enabled(self)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_image_smoothing_enabled(canvasrenderingcontext2d_self : CanvasRenderingContext2D, value : Bool) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_image_smoothing_enabled(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  value : Bool,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, value) => { canvasrenderingcontext2d_self.imageSmoothingEnabled = value; }
 
 ///|
 /// Sets `CanvasRenderingContext2D.prototype.imageSmoothingEnabled`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/imageSmoothingEnabled
-pub fn CanvasRenderingContext2D::set_image_smoothing_enabled(self : CanvasRenderingContext2D, value : Bool) -> Unit {
+pub fn CanvasRenderingContext2D::set_image_smoothing_enabled(
+  self : CanvasRenderingContext2D,
+  value : Bool,
+) -> Unit {
   canvas_canvasrenderingcontext2d_set_image_smoothing_enabled(self, value)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_image_smoothing_quality(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> String =
+extern "js" fn canvas_canvasrenderingcontext2d_get_image_smoothing_quality(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> String =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.imageSmoothingQuality
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.imageSmoothingQuality`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/imageSmoothingQuality
-pub fn CanvasRenderingContext2D::image_smoothing_quality(self : CanvasRenderingContext2D) -> ImageSmoothingQuality {
-  (match ImageSmoothingQuality::from_string(canvas_canvasrenderingcontext2d_get_image_smoothing_quality(self)) { Some(v) => v; None => abort("unexpected ImageSmoothingQuality") })
+pub fn CanvasRenderingContext2D::image_smoothing_quality(
+  self : CanvasRenderingContext2D,
+) -> ImageSmoothingQuality {
+  match
+    ImageSmoothingQuality::from_string(
+      canvas_canvasrenderingcontext2d_get_image_smoothing_quality(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ImageSmoothingQuality")
+  }
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_image_smoothing_quality(canvasrenderingcontext2d_self : CanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_image_smoothing_quality(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, value) => { canvasrenderingcontext2d_self.imageSmoothingQuality = value; }
 
 ///|
 /// Sets `CanvasRenderingContext2D.prototype.imageSmoothingQuality`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/imageSmoothingQuality
-pub fn CanvasRenderingContext2D::set_image_smoothing_quality(self : CanvasRenderingContext2D, value : ImageSmoothingQuality) -> Unit {
-  canvas_canvasrenderingcontext2d_set_image_smoothing_quality(self, value.to_string())
+pub fn CanvasRenderingContext2D::set_image_smoothing_quality(
+  self : CanvasRenderingContext2D,
+  value : ImageSmoothingQuality,
+) -> Unit {
+  canvas_canvasrenderingcontext2d_set_image_smoothing_quality(
+    self,
+    value.to_string(),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_stroke_style(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> @JsRuntime.Any =
+extern "js" fn canvas_canvasrenderingcontext2d_get_stroke_style(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> @JsRuntime.Any =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.strokeStyle
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.strokeStyle`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/strokeStyle
-pub fn CanvasRenderingContext2D::stroke_style(self : CanvasRenderingContext2D) -> @JsRuntime.Any {
+pub fn CanvasRenderingContext2D::stroke_style(
+  self : CanvasRenderingContext2D,
+) -> @JsRuntime.Any {
   canvas_canvasrenderingcontext2d_get_stroke_style(self)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_stroke_style(canvasrenderingcontext2d_self : CanvasRenderingContext2D, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_stroke_style(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, value) => { canvasrenderingcontext2d_self.strokeStyle = value; }
 
 ///|
 /// Sets `CanvasRenderingContext2D.prototype.strokeStyle`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/strokeStyle
-pub fn CanvasRenderingContext2D::set_stroke_style(self : CanvasRenderingContext2D, value : @JsRuntime.Any) -> Unit {
+pub fn CanvasRenderingContext2D::set_stroke_style(
+  self : CanvasRenderingContext2D,
+  value : @JsRuntime.Any,
+) -> Unit {
   canvas_canvasrenderingcontext2d_set_stroke_style(self, value)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_fill_style(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> @JsRuntime.Any =
+extern "js" fn canvas_canvasrenderingcontext2d_get_fill_style(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> @JsRuntime.Any =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.fillStyle
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.fillStyle`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/fillStyle
-pub fn CanvasRenderingContext2D::fill_style(self : CanvasRenderingContext2D) -> @JsRuntime.Any {
+pub fn CanvasRenderingContext2D::fill_style(
+  self : CanvasRenderingContext2D,
+) -> @JsRuntime.Any {
   canvas_canvasrenderingcontext2d_get_fill_style(self)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_fill_style(canvasrenderingcontext2d_self : CanvasRenderingContext2D, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_fill_style(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, value) => { canvasrenderingcontext2d_self.fillStyle = value; }
 
 ///|
 /// Sets `CanvasRenderingContext2D.prototype.fillStyle`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/fillStyle
-pub fn CanvasRenderingContext2D::set_fill_style(self : CanvasRenderingContext2D, value : @JsRuntime.Any) -> Unit {
+pub fn CanvasRenderingContext2D::set_fill_style(
+  self : CanvasRenderingContext2D,
+  value : @JsRuntime.Any,
+) -> Unit {
   canvas_canvasrenderingcontext2d_set_fill_style(self, value)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_create_linear_gradient(canvasrenderingcontext2d_self : CanvasRenderingContext2D, x0 : Double, y0 : Double, x1 : Double, y1 : Double) -> CanvasGradient =
+extern "js" fn canvas_canvasrenderingcontext2d_create_linear_gradient(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  x0 : Double,
+  y0 : Double,
+  x1 : Double,
+  y1 : Double,
+) -> CanvasGradient =
   #| (canvasrenderingcontext2d_self, x0, y0, x1, y1) => canvasrenderingcontext2d_self.createLinearGradient(x0, y0, x1, y1)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.createLinearGradient()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/createLinearGradient
-pub fn CanvasRenderingContext2D::create_linear_gradient(self : CanvasRenderingContext2D, x0 : Double, y0 : Double, x1 : Double, y1 : Double) -> CanvasGradient raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_canvasrenderingcontext2d_create_linear_gradient(self, x0, y0, x1, y1)) }))
+pub fn CanvasRenderingContext2D::create_linear_gradient(
+  self : CanvasRenderingContext2D,
+  x0 : Double,
+  y0 : Double,
+  x1 : Double,
+  y1 : Double,
+) -> CanvasGradient raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_canvasrenderingcontext2d_create_linear_gradient(
+          self, x0, y0, x1, y1,
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_create_radial_gradient(canvasrenderingcontext2d_self : CanvasRenderingContext2D, x0 : Double, y0 : Double, r0 : Double, x1 : Double, y1 : Double, r1 : Double) -> CanvasGradient =
+extern "js" fn canvas_canvasrenderingcontext2d_create_radial_gradient(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  x0 : Double,
+  y0 : Double,
+  r0 : Double,
+  x1 : Double,
+  y1 : Double,
+  r1 : Double,
+) -> CanvasGradient =
   #| (canvasrenderingcontext2d_self, x0, y0, r0, x1, y1, r1) => canvasrenderingcontext2d_self.createRadialGradient(x0, y0, r0, x1, y1, r1)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.createRadialGradient()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/createRadialGradient
-pub fn CanvasRenderingContext2D::create_radial_gradient(self : CanvasRenderingContext2D, x0 : Double, y0 : Double, r0 : Double, x1 : Double, y1 : Double, r1 : Double) -> CanvasGradient raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_canvasrenderingcontext2d_create_radial_gradient(self, x0, y0, r0, x1, y1, r1)) }))
+pub fn CanvasRenderingContext2D::create_radial_gradient(
+  self : CanvasRenderingContext2D,
+  x0 : Double,
+  y0 : Double,
+  r0 : Double,
+  x1 : Double,
+  y1 : Double,
+  r1 : Double,
+) -> CanvasGradient raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_canvasrenderingcontext2d_create_radial_gradient(
+          self, x0, y0, r0, x1, y1, r1,
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_create_conic_gradient(canvasrenderingcontext2d_self : CanvasRenderingContext2D, start_angle : Double, x : Double, y : Double) -> CanvasGradient =
+extern "js" fn canvas_canvasrenderingcontext2d_create_conic_gradient(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  start_angle : Double,
+  x : Double,
+  y : Double,
+) -> CanvasGradient =
   #| (canvasrenderingcontext2d_self, start_angle, x, y) => canvasrenderingcontext2d_self.createConicGradient(start_angle, x, y)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.createConicGradient()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/createConicGradient
-pub fn CanvasRenderingContext2D::create_conic_gradient(self : CanvasRenderingContext2D, start_angle : Double, x : Double, y : Double) -> CanvasGradient raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_canvasrenderingcontext2d_create_conic_gradient(self, start_angle, x, y)) }))
+pub fn CanvasRenderingContext2D::create_conic_gradient(
+  self : CanvasRenderingContext2D,
+  start_angle : Double,
+  x : Double,
+  y : Double,
+) -> CanvasGradient raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_canvasrenderingcontext2d_create_conic_gradient(
+          self, start_angle, x, y,
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_create_pattern(canvasrenderingcontext2d_self : CanvasRenderingContext2D, image : @JsRuntime.Any, repetition : String) -> @JsRuntime.Any =
+extern "js" fn canvas_canvasrenderingcontext2d_create_pattern(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  image : @JsRuntime.Any,
+  repetition : String,
+) -> @JsRuntime.Any =
   #| (canvasrenderingcontext2d_self, image, repetition) => canvasrenderingcontext2d_self.createPattern(image, repetition)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.createPattern()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/createPattern
-pub fn CanvasRenderingContext2D::create_pattern(self : CanvasRenderingContext2D, image : @JsRuntime.Any, repetition : String) -> CanvasPattern? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_canvasrenderingcontext2d_create_pattern(self, image, repetition)) })))
+pub fn CanvasRenderingContext2D::create_pattern(
+  self : CanvasRenderingContext2D,
+  image : @JsRuntime.Any,
+  repetition : String,
+) -> CanvasPattern? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          canvas_canvasrenderingcontext2d_create_pattern(
+            self, image, repetition,
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_shadow_offset_x(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> Double =
+extern "js" fn canvas_canvasrenderingcontext2d_get_shadow_offset_x(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> Double =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.shadowOffsetX
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.shadowOffsetX`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/shadowOffsetX
-pub fn CanvasRenderingContext2D::shadow_offset_x(self : CanvasRenderingContext2D) -> Double {
+pub fn CanvasRenderingContext2D::shadow_offset_x(
+  self : CanvasRenderingContext2D,
+) -> Double {
   canvas_canvasrenderingcontext2d_get_shadow_offset_x(self)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_shadow_offset_x(canvasrenderingcontext2d_self : CanvasRenderingContext2D, value : Double) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_shadow_offset_x(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  value : Double,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, value) => { canvasrenderingcontext2d_self.shadowOffsetX = value; }
 
 ///|
 /// Sets `CanvasRenderingContext2D.prototype.shadowOffsetX`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/shadowOffsetX
-pub fn CanvasRenderingContext2D::set_shadow_offset_x(self : CanvasRenderingContext2D, value : Double) -> Unit {
+pub fn CanvasRenderingContext2D::set_shadow_offset_x(
+  self : CanvasRenderingContext2D,
+  value : Double,
+) -> Unit {
   canvas_canvasrenderingcontext2d_set_shadow_offset_x(self, value)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_shadow_offset_y(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> Double =
+extern "js" fn canvas_canvasrenderingcontext2d_get_shadow_offset_y(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> Double =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.shadowOffsetY
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.shadowOffsetY`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/shadowOffsetY
-pub fn CanvasRenderingContext2D::shadow_offset_y(self : CanvasRenderingContext2D) -> Double {
+pub fn CanvasRenderingContext2D::shadow_offset_y(
+  self : CanvasRenderingContext2D,
+) -> Double {
   canvas_canvasrenderingcontext2d_get_shadow_offset_y(self)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_shadow_offset_y(canvasrenderingcontext2d_self : CanvasRenderingContext2D, value : Double) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_shadow_offset_y(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  value : Double,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, value) => { canvasrenderingcontext2d_self.shadowOffsetY = value; }
 
 ///|
 /// Sets `CanvasRenderingContext2D.prototype.shadowOffsetY`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/shadowOffsetY
-pub fn CanvasRenderingContext2D::set_shadow_offset_y(self : CanvasRenderingContext2D, value : Double) -> Unit {
+pub fn CanvasRenderingContext2D::set_shadow_offset_y(
+  self : CanvasRenderingContext2D,
+  value : Double,
+) -> Unit {
   canvas_canvasrenderingcontext2d_set_shadow_offset_y(self, value)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_shadow_blur(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> Double =
+extern "js" fn canvas_canvasrenderingcontext2d_get_shadow_blur(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> Double =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.shadowBlur
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.shadowBlur`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/shadowBlur
-pub fn CanvasRenderingContext2D::shadow_blur(self : CanvasRenderingContext2D) -> Double {
+pub fn CanvasRenderingContext2D::shadow_blur(
+  self : CanvasRenderingContext2D,
+) -> Double {
   canvas_canvasrenderingcontext2d_get_shadow_blur(self)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_shadow_blur(canvasrenderingcontext2d_self : CanvasRenderingContext2D, value : Double) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_shadow_blur(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  value : Double,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, value) => { canvasrenderingcontext2d_self.shadowBlur = value; }
 
 ///|
 /// Sets `CanvasRenderingContext2D.prototype.shadowBlur`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/shadowBlur
-pub fn CanvasRenderingContext2D::set_shadow_blur(self : CanvasRenderingContext2D, value : Double) -> Unit {
+pub fn CanvasRenderingContext2D::set_shadow_blur(
+  self : CanvasRenderingContext2D,
+  value : Double,
+) -> Unit {
   canvas_canvasrenderingcontext2d_set_shadow_blur(self, value)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_shadow_color(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> String =
+extern "js" fn canvas_canvasrenderingcontext2d_get_shadow_color(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> String =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.shadowColor
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.shadowColor`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/shadowColor
-pub fn CanvasRenderingContext2D::shadow_color(self : CanvasRenderingContext2D) -> String {
+pub fn CanvasRenderingContext2D::shadow_color(
+  self : CanvasRenderingContext2D,
+) -> String {
   canvas_canvasrenderingcontext2d_get_shadow_color(self)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_shadow_color(canvasrenderingcontext2d_self : CanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_shadow_color(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, value) => { canvasrenderingcontext2d_self.shadowColor = value; }
 
 ///|
 /// Sets `CanvasRenderingContext2D.prototype.shadowColor`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/shadowColor
-pub fn CanvasRenderingContext2D::set_shadow_color(self : CanvasRenderingContext2D, value : String) -> Unit {
+pub fn CanvasRenderingContext2D::set_shadow_color(
+  self : CanvasRenderingContext2D,
+  value : String,
+) -> Unit {
   canvas_canvasrenderingcontext2d_set_shadow_color(self, value)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_filter(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> String =
+extern "js" fn canvas_canvasrenderingcontext2d_get_filter(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> String =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.filter
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.filter`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/filter
-pub fn CanvasRenderingContext2D::filter(self : CanvasRenderingContext2D) -> String {
+pub fn CanvasRenderingContext2D::filter(
+  self : CanvasRenderingContext2D,
+) -> String {
   canvas_canvasrenderingcontext2d_get_filter(self)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_filter(canvasrenderingcontext2d_self : CanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_filter(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, value) => { canvasrenderingcontext2d_self.filter = value; }
 
 ///|
 /// Sets `CanvasRenderingContext2D.prototype.filter`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/filter
-pub fn CanvasRenderingContext2D::set_filter(self : CanvasRenderingContext2D, value : String) -> Unit {
+pub fn CanvasRenderingContext2D::set_filter(
+  self : CanvasRenderingContext2D,
+  value : String,
+) -> Unit {
   canvas_canvasrenderingcontext2d_set_filter(self, value)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_clear_rect(canvasrenderingcontext2d_self : CanvasRenderingContext2D, x : Double, y : Double, w : Double, h : Double) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_clear_rect(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, x, y, w, h) => canvasrenderingcontext2d_self.clearRect(x, y, w, h)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.clearRect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/clearRect
-pub fn CanvasRenderingContext2D::clear_rect(self : CanvasRenderingContext2D, x : Double, y : Double, w : Double, h : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_clear_rect(self, x, y, w, h)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::clear_rect(
+  self : CanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_clear_rect(self, x, y, w, h)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_fill_rect(canvasrenderingcontext2d_self : CanvasRenderingContext2D, x : Double, y : Double, w : Double, h : Double) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_fill_rect(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, x, y, w, h) => canvasrenderingcontext2d_self.fillRect(x, y, w, h)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.fillRect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/fillRect
-pub fn CanvasRenderingContext2D::fill_rect(self : CanvasRenderingContext2D, x : Double, y : Double, w : Double, h : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_fill_rect(self, x, y, w, h)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::fill_rect(
+  self : CanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_fill_rect(self, x, y, w, h)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_stroke_rect(canvasrenderingcontext2d_self : CanvasRenderingContext2D, x : Double, y : Double, w : Double, h : Double) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_stroke_rect(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, x, y, w, h) => canvasrenderingcontext2d_self.strokeRect(x, y, w, h)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.strokeRect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/strokeRect
-pub fn CanvasRenderingContext2D::stroke_rect(self : CanvasRenderingContext2D, x : Double, y : Double, w : Double, h : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_stroke_rect(self, x, y, w, h)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::stroke_rect(
+  self : CanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_stroke_rect(self, x, y, w, h)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_begin_path(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_begin_path(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> Unit =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.beginPath()
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.beginPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/beginPath
-pub fn CanvasRenderingContext2D::begin_path(self : CanvasRenderingContext2D) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_begin_path(self)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::begin_path(
+  self : CanvasRenderingContext2D,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_begin_path(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_fill(canvasrenderingcontext2d_self : CanvasRenderingContext2D, fill_rule : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_fill(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  fill_rule : @JsRuntime.Any,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, fill_rule) => canvasrenderingcontext2d_self.fill(fill_rule)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.fill()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/fill
-pub fn CanvasRenderingContext2D::fill(self : CanvasRenderingContext2D, fill_rule? : CanvasFillRule) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_fill(self, @JsRuntime.from_option_undef(fill_rule.map(fn(v) { v.to_string() })))
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::fill(
+  self : CanvasRenderingContext2D,
+  fill_rule? : CanvasFillRule,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_fill(
+        self,
+        @JsRuntime.from_option_undef(fill_rule.map(fn(v) { v.to_string() })),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_fill_path2d(canvasrenderingcontext2d_self : CanvasRenderingContext2D, path : Path2D, fill_rule : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_fill_path2d(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  path : Path2D,
+  fill_rule : @JsRuntime.Any,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, path, fill_rule) => canvasrenderingcontext2d_self.fill(path, fill_rule)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.fill()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/fill
-pub fn CanvasRenderingContext2D::fill_path2d(self : CanvasRenderingContext2D, path : Path2D, fill_rule? : CanvasFillRule) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_fill_path2d(self, path, @JsRuntime.from_option_undef(fill_rule.map(fn(v) { v.to_string() })))
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::fill_path2d(
+  self : CanvasRenderingContext2D,
+  path : Path2D,
+  fill_rule? : CanvasFillRule,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_fill_path2d(
+        self,
+        path,
+        @JsRuntime.from_option_undef(fill_rule.map(fn(v) { v.to_string() })),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_stroke(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_stroke(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> Unit =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.stroke()
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.stroke()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/stroke
-pub fn CanvasRenderingContext2D::stroke(self : CanvasRenderingContext2D) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_stroke(self)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::stroke(
+  self : CanvasRenderingContext2D,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_stroke(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_stroke_path2d(canvasrenderingcontext2d_self : CanvasRenderingContext2D, path : Path2D) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_stroke_path2d(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  path : Path2D,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, path) => canvasrenderingcontext2d_self.stroke(path)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.stroke()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/stroke
-pub fn CanvasRenderingContext2D::stroke_path2d(self : CanvasRenderingContext2D, path : Path2D) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_stroke_path2d(self, path)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::stroke_path2d(
+  self : CanvasRenderingContext2D,
+  path : Path2D,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_stroke_path2d(self, path)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_clip(canvasrenderingcontext2d_self : CanvasRenderingContext2D, fill_rule : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_clip(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  fill_rule : @JsRuntime.Any,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, fill_rule) => canvasrenderingcontext2d_self.clip(fill_rule)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.clip()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/clip
-pub fn CanvasRenderingContext2D::clip(self : CanvasRenderingContext2D, fill_rule? : CanvasFillRule) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_clip(self, @JsRuntime.from_option_undef(fill_rule.map(fn(v) { v.to_string() })))
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::clip(
+  self : CanvasRenderingContext2D,
+  fill_rule? : CanvasFillRule,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_clip(
+        self,
+        @JsRuntime.from_option_undef(fill_rule.map(fn(v) { v.to_string() })),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_clip_path2d(canvasrenderingcontext2d_self : CanvasRenderingContext2D, path : Path2D, fill_rule : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_clip_path2d(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  path : Path2D,
+  fill_rule : @JsRuntime.Any,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, path, fill_rule) => canvasrenderingcontext2d_self.clip(path, fill_rule)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.clip()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/clip
-pub fn CanvasRenderingContext2D::clip_path2d(self : CanvasRenderingContext2D, path : Path2D, fill_rule? : CanvasFillRule) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_clip_path2d(self, path, @JsRuntime.from_option_undef(fill_rule.map(fn(v) { v.to_string() })))
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::clip_path2d(
+  self : CanvasRenderingContext2D,
+  path : Path2D,
+  fill_rule? : CanvasFillRule,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_clip_path2d(
+        self,
+        path,
+        @JsRuntime.from_option_undef(fill_rule.map(fn(v) { v.to_string() })),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_is_point_in_path(canvasrenderingcontext2d_self : CanvasRenderingContext2D, x : Double, y : Double, fill_rule : @JsRuntime.Any) -> Bool =
+extern "js" fn canvas_canvasrenderingcontext2d_is_point_in_path(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  fill_rule : @JsRuntime.Any,
+) -> Bool =
   #| (canvasrenderingcontext2d_self, x, y, fill_rule) => canvasrenderingcontext2d_self.isPointInPath(x, y, fill_rule)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.isPointInPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/isPointInPath
-pub fn CanvasRenderingContext2D::is_point_in_path(self : CanvasRenderingContext2D, x : Double, y : Double, fill_rule? : CanvasFillRule) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_canvasrenderingcontext2d_is_point_in_path(self, x, y, @JsRuntime.from_option_undef(fill_rule.map(fn(v) { v.to_string() })))) }))
+pub fn CanvasRenderingContext2D::is_point_in_path(
+  self : CanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  fill_rule? : CanvasFillRule,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_canvasrenderingcontext2d_is_point_in_path(
+          self,
+          x,
+          y,
+          @JsRuntime.from_option_undef(fill_rule.map(fn(v) { v.to_string() })),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_is_point_in_path_path2d(canvasrenderingcontext2d_self : CanvasRenderingContext2D, path : Path2D, x : Double, y : Double, fill_rule : @JsRuntime.Any) -> Bool =
+extern "js" fn canvas_canvasrenderingcontext2d_is_point_in_path_path2d(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  path : Path2D,
+  x : Double,
+  y : Double,
+  fill_rule : @JsRuntime.Any,
+) -> Bool =
   #| (canvasrenderingcontext2d_self, path, x, y, fill_rule) => canvasrenderingcontext2d_self.isPointInPath(path, x, y, fill_rule)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.isPointInPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/isPointInPath
-pub fn CanvasRenderingContext2D::is_point_in_path_path2d(self : CanvasRenderingContext2D, path : Path2D, x : Double, y : Double, fill_rule? : CanvasFillRule) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_canvasrenderingcontext2d_is_point_in_path_path2d(self, path, x, y, @JsRuntime.from_option_undef(fill_rule.map(fn(v) { v.to_string() })))) }))
+pub fn CanvasRenderingContext2D::is_point_in_path_path2d(
+  self : CanvasRenderingContext2D,
+  path : Path2D,
+  x : Double,
+  y : Double,
+  fill_rule? : CanvasFillRule,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_canvasrenderingcontext2d_is_point_in_path_path2d(
+          self,
+          path,
+          x,
+          y,
+          @JsRuntime.from_option_undef(fill_rule.map(fn(v) { v.to_string() })),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_is_point_in_stroke(canvasrenderingcontext2d_self : CanvasRenderingContext2D, x : Double, y : Double) -> Bool =
+extern "js" fn canvas_canvasrenderingcontext2d_is_point_in_stroke(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+) -> Bool =
   #| (canvasrenderingcontext2d_self, x, y) => canvasrenderingcontext2d_self.isPointInStroke(x, y)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.isPointInStroke()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/isPointInStroke
-pub fn CanvasRenderingContext2D::is_point_in_stroke(self : CanvasRenderingContext2D, x : Double, y : Double) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_canvasrenderingcontext2d_is_point_in_stroke(self, x, y)) }))
+pub fn CanvasRenderingContext2D::is_point_in_stroke(
+  self : CanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_canvasrenderingcontext2d_is_point_in_stroke(self, x, y),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_is_point_in_stroke_path2d(canvasrenderingcontext2d_self : CanvasRenderingContext2D, path : Path2D, x : Double, y : Double) -> Bool =
+extern "js" fn canvas_canvasrenderingcontext2d_is_point_in_stroke_path2d(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  path : Path2D,
+  x : Double,
+  y : Double,
+) -> Bool =
   #| (canvasrenderingcontext2d_self, path, x, y) => canvasrenderingcontext2d_self.isPointInStroke(path, x, y)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.isPointInStroke()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/isPointInStroke
-pub fn CanvasRenderingContext2D::is_point_in_stroke_path2d(self : CanvasRenderingContext2D, path : Path2D, x : Double, y : Double) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_canvasrenderingcontext2d_is_point_in_stroke_path2d(self, path, x, y)) }))
+pub fn CanvasRenderingContext2D::is_point_in_stroke_path2d(
+  self : CanvasRenderingContext2D,
+  path : Path2D,
+  x : Double,
+  y : Double,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_canvasrenderingcontext2d_is_point_in_stroke_path2d(
+          self, path, x, y,
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_draw_focus_if_needed(canvasrenderingcontext2d_self : CanvasRenderingContext2D, element : @Dom.Element) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_draw_focus_if_needed(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  element : @Dom.Element,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, element) => canvasrenderingcontext2d_self.drawFocusIfNeeded(element)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.drawFocusIfNeeded()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawFocusIfNeeded
-pub fn CanvasRenderingContext2D::draw_focus_if_needed(self : CanvasRenderingContext2D, element : @Dom.Element) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_draw_focus_if_needed(self, element)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::draw_focus_if_needed(
+  self : CanvasRenderingContext2D,
+  element : @Dom.Element,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_draw_focus_if_needed(self, element)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_draw_focus_if_needed_path2d(canvasrenderingcontext2d_self : CanvasRenderingContext2D, path : Path2D, element : @Dom.Element) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_draw_focus_if_needed_path2d(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  path : Path2D,
+  element : @Dom.Element,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, path, element) => canvasrenderingcontext2d_self.drawFocusIfNeeded(path, element)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.drawFocusIfNeeded()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawFocusIfNeeded
-pub fn CanvasRenderingContext2D::draw_focus_if_needed_path2d(self : CanvasRenderingContext2D, path : Path2D, element : @Dom.Element) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_draw_focus_if_needed_path2d(self, path, element)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::draw_focus_if_needed_path2d(
+  self : CanvasRenderingContext2D,
+  path : Path2D,
+  element : @Dom.Element,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_draw_focus_if_needed_path2d(
+        self, path, element,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_fill_text(canvasrenderingcontext2d_self : CanvasRenderingContext2D, text : String, x : Double, y : Double, max_width : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_fill_text(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  text : String,
+  x : Double,
+  y : Double,
+  max_width : @JsRuntime.Any,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, text, x, y, max_width) => canvasrenderingcontext2d_self.fillText(text, x, y, max_width)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.fillText()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/fillText
-pub fn CanvasRenderingContext2D::fill_text(self : CanvasRenderingContext2D, text : String, x : Double, y : Double, max_width? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_fill_text(self, text, x, y, @JsRuntime.from_option_undef(max_width))
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::fill_text(
+  self : CanvasRenderingContext2D,
+  text : String,
+  x : Double,
+  y : Double,
+  max_width? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_fill_text(
+        self,
+        text,
+        x,
+        y,
+        @JsRuntime.from_option_undef(max_width),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_stroke_text(canvasrenderingcontext2d_self : CanvasRenderingContext2D, text : String, x : Double, y : Double, max_width : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_stroke_text(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  text : String,
+  x : Double,
+  y : Double,
+  max_width : @JsRuntime.Any,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, text, x, y, max_width) => canvasrenderingcontext2d_self.strokeText(text, x, y, max_width)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.strokeText()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/strokeText
-pub fn CanvasRenderingContext2D::stroke_text(self : CanvasRenderingContext2D, text : String, x : Double, y : Double, max_width? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_stroke_text(self, text, x, y, @JsRuntime.from_option_undef(max_width))
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::stroke_text(
+  self : CanvasRenderingContext2D,
+  text : String,
+  x : Double,
+  y : Double,
+  max_width? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_stroke_text(
+        self,
+        text,
+        x,
+        y,
+        @JsRuntime.from_option_undef(max_width),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_measure_text(canvasrenderingcontext2d_self : CanvasRenderingContext2D, text : String) -> TextMetrics =
+extern "js" fn canvas_canvasrenderingcontext2d_measure_text(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  text : String,
+) -> TextMetrics =
   #| (canvasrenderingcontext2d_self, text) => canvasrenderingcontext2d_self.measureText(text)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.measureText()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/measureText
-pub fn CanvasRenderingContext2D::measure_text(self : CanvasRenderingContext2D, text : String) -> TextMetrics raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_canvasrenderingcontext2d_measure_text(self, text)) }))
+pub fn CanvasRenderingContext2D::measure_text(
+  self : CanvasRenderingContext2D,
+  text : String,
+) -> TextMetrics raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_canvasrenderingcontext2d_measure_text(self, text),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_draw_image(canvasrenderingcontext2d_self : CanvasRenderingContext2D, image : @JsRuntime.Any, dx : Double, dy : Double) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_draw_image(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  image : @JsRuntime.Any,
+  dx : Double,
+  dy : Double,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, image, dx, dy) => canvasrenderingcontext2d_self.drawImage(image, dx, dy)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.drawImage()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage
-pub fn CanvasRenderingContext2D::draw_image(self : CanvasRenderingContext2D, image : @JsRuntime.Any, dx : Double, dy : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_draw_image(self, image, dx, dy)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::draw_image(
+  self : CanvasRenderingContext2D,
+  image : @JsRuntime.Any,
+  dx : Double,
+  dy : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_draw_image(self, image, dx, dy)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_draw_image_double(canvasrenderingcontext2d_self : CanvasRenderingContext2D, image : @JsRuntime.Any, dx : Double, dy : Double, dw : Double, dh : Double) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_draw_image_double(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  image : @JsRuntime.Any,
+  dx : Double,
+  dy : Double,
+  dw : Double,
+  dh : Double,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, image, dx, dy, dw, dh) => canvasrenderingcontext2d_self.drawImage(image, dx, dy, dw, dh)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.drawImage()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage
-pub fn CanvasRenderingContext2D::draw_image_double(self : CanvasRenderingContext2D, image : @JsRuntime.Any, dx : Double, dy : Double, dw : Double, dh : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_draw_image_double(self, image, dx, dy, dw, dh)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::draw_image_double(
+  self : CanvasRenderingContext2D,
+  image : @JsRuntime.Any,
+  dx : Double,
+  dy : Double,
+  dw : Double,
+  dh : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_draw_image_double(
+        self, image, dx, dy, dw, dh,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_draw_image_double_sx(canvasrenderingcontext2d_self : CanvasRenderingContext2D, image : @JsRuntime.Any, sx : Double, sy : Double, sw : Double, sh : Double, dx : Double, dy : Double, dw : Double, dh : Double) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_draw_image_double_sx(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  image : @JsRuntime.Any,
+  sx : Double,
+  sy : Double,
+  sw : Double,
+  sh : Double,
+  dx : Double,
+  dy : Double,
+  dw : Double,
+  dh : Double,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, image, sx, sy, sw, sh, dx, dy, dw, dh) => canvasrenderingcontext2d_self.drawImage(image, sx, sy, sw, sh, dx, dy, dw, dh)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.drawImage()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage
-pub fn CanvasRenderingContext2D::draw_image_double_sx(self : CanvasRenderingContext2D, image : @JsRuntime.Any, sx : Double, sy : Double, sw : Double, sh : Double, dx : Double, dy : Double, dw : Double, dh : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_draw_image_double_sx(self, image, sx, sy, sw, sh, dx, dy, dw, dh)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::draw_image_double_sx(
+  self : CanvasRenderingContext2D,
+  image : @JsRuntime.Any,
+  sx : Double,
+  sy : Double,
+  sw : Double,
+  sh : Double,
+  dx : Double,
+  dy : Double,
+  dw : Double,
+  dh : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_draw_image_double_sx(
+        self, image, sx, sy, sw, sh, dx, dy, dw, dh,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_create_image_data(canvasrenderingcontext2d_self : CanvasRenderingContext2D, sw : Int, sh : Int, color_space : @JsRuntime.Any, pixel_format : @JsRuntime.Any) -> ImageData =
+extern "js" fn canvas_canvasrenderingcontext2d_create_image_data(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  sw : Int32,
+  sh : Int32,
+  color_space : @JsRuntime.Any,
+  pixel_format : @JsRuntime.Any,
+) -> ImageData =
   #| (canvasrenderingcontext2d_self, sw, sh, color_space, pixel_format) => {
   #|   let _i;
   #|   if (color_space !== undefined) (_i || (_i = {})).colorSpace = color_space;
@@ -7704,23 +12054,65 @@ extern "js" fn canvas_canvasrenderingcontext2d_create_image_data(canvasrendering
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.createImageData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/createImageData
-pub fn CanvasRenderingContext2D::create_image_data(self : CanvasRenderingContext2D, sw : Int, sh : Int, color_space? : PredefinedColorSpace, pixel_format? : ImageDataPixelFormat) -> ImageData raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_canvasrenderingcontext2d_create_image_data(self, sw, sh, @JsRuntime.from_option_undef(color_space.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(pixel_format.map(fn(v) { v.to_string() })))) }))
+pub fn CanvasRenderingContext2D::create_image_data(
+  self : CanvasRenderingContext2D,
+  sw : Int32,
+  sh : Int32,
+  color_space? : PredefinedColorSpace,
+  pixel_format? : ImageDataPixelFormat,
+) -> ImageData raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_canvasrenderingcontext2d_create_image_data(
+          self,
+          sw,
+          sh,
+          @JsRuntime.from_option_undef(color_space.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(
+            pixel_format.map(fn(v) { v.to_string() }),
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_create_image_data_image_data(canvasrenderingcontext2d_self : CanvasRenderingContext2D, image_data : ImageData) -> ImageData =
+extern "js" fn canvas_canvasrenderingcontext2d_create_image_data_image_data(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  image_data : ImageData,
+) -> ImageData =
   #| (canvasrenderingcontext2d_self, image_data) => canvasrenderingcontext2d_self.createImageData(image_data)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.createImageData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/createImageData
-pub fn CanvasRenderingContext2D::create_image_data_image_data(self : CanvasRenderingContext2D, image_data : ImageData) -> ImageData raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_canvasrenderingcontext2d_create_image_data_image_data(self, image_data)) }))
+pub fn CanvasRenderingContext2D::create_image_data_image_data(
+  self : CanvasRenderingContext2D,
+  image_data : ImageData,
+) -> ImageData raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_canvasrenderingcontext2d_create_image_data_image_data(
+          self, image_data,
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_image_data(canvasrenderingcontext2d_self : CanvasRenderingContext2D, sx : Int, sy : Int, sw : Int, sh : Int, color_space : @JsRuntime.Any, pixel_format : @JsRuntime.Any) -> ImageData =
+extern "js" fn canvas_canvasrenderingcontext2d_get_image_data(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  sx : Int32,
+  sy : Int32,
+  sw : Int32,
+  sh : Int32,
+  color_space : @JsRuntime.Any,
+  pixel_format : @JsRuntime.Any,
+) -> ImageData =
   #| (canvasrenderingcontext2d_self, sx, sy, sw, sh, color_space, pixel_format) => {
   #|   let _i;
   #|   if (color_space !== undefined) (_i || (_i = {})).colorSpace = color_space;
@@ -7731,553 +12123,1017 @@ extern "js" fn canvas_canvasrenderingcontext2d_get_image_data(canvasrenderingcon
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.getImageData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/getImageData
-pub fn CanvasRenderingContext2D::get_image_data(self : CanvasRenderingContext2D, sx : Int, sy : Int, sw : Int, sh : Int, color_space? : PredefinedColorSpace, pixel_format? : ImageDataPixelFormat) -> ImageData raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_canvasrenderingcontext2d_get_image_data(self, sx, sy, sw, sh, @JsRuntime.from_option_undef(color_space.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(pixel_format.map(fn(v) { v.to_string() })))) }))
+pub fn CanvasRenderingContext2D::get_image_data(
+  self : CanvasRenderingContext2D,
+  sx : Int32,
+  sy : Int32,
+  sw : Int32,
+  sh : Int32,
+  color_space? : PredefinedColorSpace,
+  pixel_format? : ImageDataPixelFormat,
+) -> ImageData raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_canvasrenderingcontext2d_get_image_data(
+          self,
+          sx,
+          sy,
+          sw,
+          sh,
+          @JsRuntime.from_option_undef(color_space.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(
+            pixel_format.map(fn(v) { v.to_string() }),
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_put_image_data(canvasrenderingcontext2d_self : CanvasRenderingContext2D, image_data : ImageData, dx : Int, dy : Int) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_put_image_data(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  image_data : ImageData,
+  dx : Int32,
+  dy : Int32,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, image_data, dx, dy) => canvasrenderingcontext2d_self.putImageData(image_data, dx, dy)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.putImageData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/putImageData
-pub fn CanvasRenderingContext2D::put_image_data(self : CanvasRenderingContext2D, image_data : ImageData, dx : Int, dy : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_put_image_data(self, image_data, dx, dy)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::put_image_data(
+  self : CanvasRenderingContext2D,
+  image_data : ImageData,
+  dx : Int32,
+  dy : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_put_image_data(self, image_data, dx, dy)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_put_image_data_int(canvasrenderingcontext2d_self : CanvasRenderingContext2D, image_data : ImageData, dx : Int, dy : Int, dirty_x : Int, dirty_y : Int, dirty_width : Int, dirty_height : Int) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_put_image_data_int(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  image_data : ImageData,
+  dx : Int32,
+  dy : Int32,
+  dirty_x : Int32,
+  dirty_y : Int32,
+  dirty_width : Int32,
+  dirty_height : Int32,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, image_data, dx, dy, dirty_x, dirty_y, dirty_width, dirty_height) => canvasrenderingcontext2d_self.putImageData(image_data, dx, dy, dirty_x, dirty_y, dirty_width, dirty_height)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.putImageData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/putImageData
-pub fn CanvasRenderingContext2D::put_image_data_int(self : CanvasRenderingContext2D, image_data : ImageData, dx : Int, dy : Int, dirty_x : Int, dirty_y : Int, dirty_width : Int, dirty_height : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_put_image_data_int(self, image_data, dx, dy, dirty_x, dirty_y, dirty_width, dirty_height)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::put_image_data_int(
+  self : CanvasRenderingContext2D,
+  image_data : ImageData,
+  dx : Int32,
+  dy : Int32,
+  dirty_x : Int32,
+  dirty_y : Int32,
+  dirty_width : Int32,
+  dirty_height : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_put_image_data_int(
+        self, image_data, dx, dy, dirty_x, dirty_y, dirty_width, dirty_height,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_line_width(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> Double =
+extern "js" fn canvas_canvasrenderingcontext2d_get_line_width(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> Double =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.lineWidth
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.lineWidth`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineWidth
-pub fn CanvasRenderingContext2D::line_width(self : CanvasRenderingContext2D) -> Double {
+pub fn CanvasRenderingContext2D::line_width(
+  self : CanvasRenderingContext2D,
+) -> Double {
   canvas_canvasrenderingcontext2d_get_line_width(self)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_line_width(canvasrenderingcontext2d_self : CanvasRenderingContext2D, value : Double) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_line_width(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  value : Double,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, value) => { canvasrenderingcontext2d_self.lineWidth = value; }
 
 ///|
 /// Sets `CanvasRenderingContext2D.prototype.lineWidth`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineWidth
-pub fn CanvasRenderingContext2D::set_line_width(self : CanvasRenderingContext2D, value : Double) -> Unit {
+pub fn CanvasRenderingContext2D::set_line_width(
+  self : CanvasRenderingContext2D,
+  value : Double,
+) -> Unit {
   canvas_canvasrenderingcontext2d_set_line_width(self, value)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_line_cap(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> String =
+extern "js" fn canvas_canvasrenderingcontext2d_get_line_cap(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> String =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.lineCap
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.lineCap`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineCap
-pub fn CanvasRenderingContext2D::line_cap(self : CanvasRenderingContext2D) -> CanvasLineCap {
-  (match CanvasLineCap::from_string(canvas_canvasrenderingcontext2d_get_line_cap(self)) { Some(v) => v; None => abort("unexpected CanvasLineCap") })
+pub fn CanvasRenderingContext2D::line_cap(
+  self : CanvasRenderingContext2D,
+) -> CanvasLineCap {
+  match
+    CanvasLineCap::from_string(
+      canvas_canvasrenderingcontext2d_get_line_cap(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected CanvasLineCap")
+  }
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_line_cap(canvasrenderingcontext2d_self : CanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_line_cap(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, value) => { canvasrenderingcontext2d_self.lineCap = value; }
 
 ///|
 /// Sets `CanvasRenderingContext2D.prototype.lineCap`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineCap
-pub fn CanvasRenderingContext2D::set_line_cap(self : CanvasRenderingContext2D, value : CanvasLineCap) -> Unit {
+pub fn CanvasRenderingContext2D::set_line_cap(
+  self : CanvasRenderingContext2D,
+  value : CanvasLineCap,
+) -> Unit {
   canvas_canvasrenderingcontext2d_set_line_cap(self, value.to_string())
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_line_join(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> String =
+extern "js" fn canvas_canvasrenderingcontext2d_get_line_join(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> String =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.lineJoin
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.lineJoin`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineJoin
-pub fn CanvasRenderingContext2D::line_join(self : CanvasRenderingContext2D) -> CanvasLineJoin {
-  (match CanvasLineJoin::from_string(canvas_canvasrenderingcontext2d_get_line_join(self)) { Some(v) => v; None => abort("unexpected CanvasLineJoin") })
+pub fn CanvasRenderingContext2D::line_join(
+  self : CanvasRenderingContext2D,
+) -> CanvasLineJoin {
+  match
+    CanvasLineJoin::from_string(
+      canvas_canvasrenderingcontext2d_get_line_join(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected CanvasLineJoin")
+  }
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_line_join(canvasrenderingcontext2d_self : CanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_line_join(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, value) => { canvasrenderingcontext2d_self.lineJoin = value; }
 
 ///|
 /// Sets `CanvasRenderingContext2D.prototype.lineJoin`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineJoin
-pub fn CanvasRenderingContext2D::set_line_join(self : CanvasRenderingContext2D, value : CanvasLineJoin) -> Unit {
+pub fn CanvasRenderingContext2D::set_line_join(
+  self : CanvasRenderingContext2D,
+  value : CanvasLineJoin,
+) -> Unit {
   canvas_canvasrenderingcontext2d_set_line_join(self, value.to_string())
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_miter_limit(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> Double =
+extern "js" fn canvas_canvasrenderingcontext2d_get_miter_limit(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> Double =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.miterLimit
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.miterLimit`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/miterLimit
-pub fn CanvasRenderingContext2D::miter_limit(self : CanvasRenderingContext2D) -> Double {
+pub fn CanvasRenderingContext2D::miter_limit(
+  self : CanvasRenderingContext2D,
+) -> Double {
   canvas_canvasrenderingcontext2d_get_miter_limit(self)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_miter_limit(canvasrenderingcontext2d_self : CanvasRenderingContext2D, value : Double) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_miter_limit(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  value : Double,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, value) => { canvasrenderingcontext2d_self.miterLimit = value; }
 
 ///|
 /// Sets `CanvasRenderingContext2D.prototype.miterLimit`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/miterLimit
-pub fn CanvasRenderingContext2D::set_miter_limit(self : CanvasRenderingContext2D, value : Double) -> Unit {
+pub fn CanvasRenderingContext2D::set_miter_limit(
+  self : CanvasRenderingContext2D,
+  value : Double,
+) -> Unit {
   canvas_canvasrenderingcontext2d_set_miter_limit(self, value)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_line_dash(canvasrenderingcontext2d_self : CanvasRenderingContext2D, segments : FixedArray[Double]) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_line_dash(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  segments : FixedArray[Double],
+) -> Unit =
   #| (canvasrenderingcontext2d_self, segments) => canvasrenderingcontext2d_self.setLineDash(segments)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.setLineDash()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/setLineDash
-pub fn CanvasRenderingContext2D::set_line_dash(self : CanvasRenderingContext2D, segments : ArrayView[Double]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_set_line_dash(self, FixedArray::from_array(segments))
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::set_line_dash(
+  self : CanvasRenderingContext2D,
+  segments : ArrayView[Double],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_set_line_dash(
+        self,
+        FixedArray::from_array(segments),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_line_dash(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> FixedArray[Double] =
+extern "js" fn canvas_canvasrenderingcontext2d_get_line_dash(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> FixedArray[Double] =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.getLineDash()
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.getLineDash()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/getLineDash
-pub fn CanvasRenderingContext2D::get_line_dash(self : CanvasRenderingContext2D) -> Array[Double] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_canvasrenderingcontext2d_get_line_dash(self)) })))
+pub fn CanvasRenderingContext2D::get_line_dash(
+  self : CanvasRenderingContext2D,
+) -> Array[Double] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(canvas_canvasrenderingcontext2d_get_line_dash(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_line_dash_offset(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> Double =
+extern "js" fn canvas_canvasrenderingcontext2d_get_line_dash_offset(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> Double =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.lineDashOffset
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.lineDashOffset`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineDashOffset
-pub fn CanvasRenderingContext2D::line_dash_offset(self : CanvasRenderingContext2D) -> Double {
+pub fn CanvasRenderingContext2D::line_dash_offset(
+  self : CanvasRenderingContext2D,
+) -> Double {
   canvas_canvasrenderingcontext2d_get_line_dash_offset(self)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_line_dash_offset(canvasrenderingcontext2d_self : CanvasRenderingContext2D, value : Double) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_line_dash_offset(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  value : Double,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, value) => { canvasrenderingcontext2d_self.lineDashOffset = value; }
 
 ///|
 /// Sets `CanvasRenderingContext2D.prototype.lineDashOffset`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineDashOffset
-pub fn CanvasRenderingContext2D::set_line_dash_offset(self : CanvasRenderingContext2D, value : Double) -> Unit {
+pub fn CanvasRenderingContext2D::set_line_dash_offset(
+  self : CanvasRenderingContext2D,
+  value : Double,
+) -> Unit {
   canvas_canvasrenderingcontext2d_set_line_dash_offset(self, value)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_lang(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> String =
+extern "js" fn canvas_canvasrenderingcontext2d_get_lang(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> String =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.lang
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.lang`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lang
-pub fn CanvasRenderingContext2D::lang(self : CanvasRenderingContext2D) -> String {
+pub fn CanvasRenderingContext2D::lang(
+  self : CanvasRenderingContext2D,
+) -> String {
   canvas_canvasrenderingcontext2d_get_lang(self)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_lang(canvasrenderingcontext2d_self : CanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_lang(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, value) => { canvasrenderingcontext2d_self.lang = value; }
 
 ///|
 /// Sets `CanvasRenderingContext2D.prototype.lang`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lang
-pub fn CanvasRenderingContext2D::set_lang(self : CanvasRenderingContext2D, value : String) -> Unit {
+pub fn CanvasRenderingContext2D::set_lang(
+  self : CanvasRenderingContext2D,
+  value : String,
+) -> Unit {
   canvas_canvasrenderingcontext2d_set_lang(self, value)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_font(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> String =
+extern "js" fn canvas_canvasrenderingcontext2d_get_font(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> String =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.font
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.font`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/font
-pub fn CanvasRenderingContext2D::font(self : CanvasRenderingContext2D) -> String {
+pub fn CanvasRenderingContext2D::font(
+  self : CanvasRenderingContext2D,
+) -> String {
   canvas_canvasrenderingcontext2d_get_font(self)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_font(canvasrenderingcontext2d_self : CanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_font(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, value) => { canvasrenderingcontext2d_self.font = value; }
 
 ///|
 /// Sets `CanvasRenderingContext2D.prototype.font`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/font
-pub fn CanvasRenderingContext2D::set_font(self : CanvasRenderingContext2D, value : String) -> Unit {
+pub fn CanvasRenderingContext2D::set_font(
+  self : CanvasRenderingContext2D,
+  value : String,
+) -> Unit {
   canvas_canvasrenderingcontext2d_set_font(self, value)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_text_align(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> String =
+extern "js" fn canvas_canvasrenderingcontext2d_get_text_align(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> String =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.textAlign
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.textAlign`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/textAlign
-pub fn CanvasRenderingContext2D::text_align(self : CanvasRenderingContext2D) -> CanvasTextAlign {
-  (match CanvasTextAlign::from_string(canvas_canvasrenderingcontext2d_get_text_align(self)) { Some(v) => v; None => abort("unexpected CanvasTextAlign") })
+pub fn CanvasRenderingContext2D::text_align(
+  self : CanvasRenderingContext2D,
+) -> CanvasTextAlign {
+  match
+    CanvasTextAlign::from_string(
+      canvas_canvasrenderingcontext2d_get_text_align(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected CanvasTextAlign")
+  }
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_text_align(canvasrenderingcontext2d_self : CanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_text_align(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, value) => { canvasrenderingcontext2d_self.textAlign = value; }
 
 ///|
 /// Sets `CanvasRenderingContext2D.prototype.textAlign`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/textAlign
-pub fn CanvasRenderingContext2D::set_text_align(self : CanvasRenderingContext2D, value : CanvasTextAlign) -> Unit {
+pub fn CanvasRenderingContext2D::set_text_align(
+  self : CanvasRenderingContext2D,
+  value : CanvasTextAlign,
+) -> Unit {
   canvas_canvasrenderingcontext2d_set_text_align(self, value.to_string())
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_text_baseline(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> String =
+extern "js" fn canvas_canvasrenderingcontext2d_get_text_baseline(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> String =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.textBaseline
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.textBaseline`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/textBaseline
-pub fn CanvasRenderingContext2D::text_baseline(self : CanvasRenderingContext2D) -> CanvasTextBaseline {
-  (match CanvasTextBaseline::from_string(canvas_canvasrenderingcontext2d_get_text_baseline(self)) { Some(v) => v; None => abort("unexpected CanvasTextBaseline") })
+pub fn CanvasRenderingContext2D::text_baseline(
+  self : CanvasRenderingContext2D,
+) -> CanvasTextBaseline {
+  match
+    CanvasTextBaseline::from_string(
+      canvas_canvasrenderingcontext2d_get_text_baseline(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected CanvasTextBaseline")
+  }
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_text_baseline(canvasrenderingcontext2d_self : CanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_text_baseline(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, value) => { canvasrenderingcontext2d_self.textBaseline = value; }
 
 ///|
 /// Sets `CanvasRenderingContext2D.prototype.textBaseline`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/textBaseline
-pub fn CanvasRenderingContext2D::set_text_baseline(self : CanvasRenderingContext2D, value : CanvasTextBaseline) -> Unit {
+pub fn CanvasRenderingContext2D::set_text_baseline(
+  self : CanvasRenderingContext2D,
+  value : CanvasTextBaseline,
+) -> Unit {
   canvas_canvasrenderingcontext2d_set_text_baseline(self, value.to_string())
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_direction(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> String =
+extern "js" fn canvas_canvasrenderingcontext2d_get_direction(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> String =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.direction
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.direction`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/direction
-pub fn CanvasRenderingContext2D::direction(self : CanvasRenderingContext2D) -> CanvasDirection {
-  (match CanvasDirection::from_string(canvas_canvasrenderingcontext2d_get_direction(self)) { Some(v) => v; None => abort("unexpected CanvasDirection") })
+pub fn CanvasRenderingContext2D::direction(
+  self : CanvasRenderingContext2D,
+) -> CanvasDirection {
+  match
+    CanvasDirection::from_string(
+      canvas_canvasrenderingcontext2d_get_direction(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected CanvasDirection")
+  }
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_direction(canvasrenderingcontext2d_self : CanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_direction(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, value) => { canvasrenderingcontext2d_self.direction = value; }
 
 ///|
 /// Sets `CanvasRenderingContext2D.prototype.direction`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/direction
-pub fn CanvasRenderingContext2D::set_direction(self : CanvasRenderingContext2D, value : CanvasDirection) -> Unit {
+pub fn CanvasRenderingContext2D::set_direction(
+  self : CanvasRenderingContext2D,
+  value : CanvasDirection,
+) -> Unit {
   canvas_canvasrenderingcontext2d_set_direction(self, value.to_string())
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_letter_spacing(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> String =
+extern "js" fn canvas_canvasrenderingcontext2d_get_letter_spacing(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> String =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.letterSpacing
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.letterSpacing`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/letterSpacing
-pub fn CanvasRenderingContext2D::letter_spacing(self : CanvasRenderingContext2D) -> String {
+pub fn CanvasRenderingContext2D::letter_spacing(
+  self : CanvasRenderingContext2D,
+) -> String {
   canvas_canvasrenderingcontext2d_get_letter_spacing(self)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_letter_spacing(canvasrenderingcontext2d_self : CanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_letter_spacing(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, value) => { canvasrenderingcontext2d_self.letterSpacing = value; }
 
 ///|
 /// Sets `CanvasRenderingContext2D.prototype.letterSpacing`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/letterSpacing
-pub fn CanvasRenderingContext2D::set_letter_spacing(self : CanvasRenderingContext2D, value : String) -> Unit {
+pub fn CanvasRenderingContext2D::set_letter_spacing(
+  self : CanvasRenderingContext2D,
+  value : String,
+) -> Unit {
   canvas_canvasrenderingcontext2d_set_letter_spacing(self, value)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_font_kerning(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> String =
+extern "js" fn canvas_canvasrenderingcontext2d_get_font_kerning(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> String =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.fontKerning
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.fontKerning`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/fontKerning
-pub fn CanvasRenderingContext2D::font_kerning(self : CanvasRenderingContext2D) -> CanvasFontKerning {
-  (match CanvasFontKerning::from_string(canvas_canvasrenderingcontext2d_get_font_kerning(self)) { Some(v) => v; None => abort("unexpected CanvasFontKerning") })
+pub fn CanvasRenderingContext2D::font_kerning(
+  self : CanvasRenderingContext2D,
+) -> CanvasFontKerning {
+  match
+    CanvasFontKerning::from_string(
+      canvas_canvasrenderingcontext2d_get_font_kerning(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected CanvasFontKerning")
+  }
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_font_kerning(canvasrenderingcontext2d_self : CanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_font_kerning(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, value) => { canvasrenderingcontext2d_self.fontKerning = value; }
 
 ///|
 /// Sets `CanvasRenderingContext2D.prototype.fontKerning`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/fontKerning
-pub fn CanvasRenderingContext2D::set_font_kerning(self : CanvasRenderingContext2D, value : CanvasFontKerning) -> Unit {
+pub fn CanvasRenderingContext2D::set_font_kerning(
+  self : CanvasRenderingContext2D,
+  value : CanvasFontKerning,
+) -> Unit {
   canvas_canvasrenderingcontext2d_set_font_kerning(self, value.to_string())
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_font_stretch(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> String =
+extern "js" fn canvas_canvasrenderingcontext2d_get_font_stretch(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> String =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.fontStretch
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.fontStretch`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/fontStretch
-pub fn CanvasRenderingContext2D::font_stretch(self : CanvasRenderingContext2D) -> CanvasFontStretch {
-  (match CanvasFontStretch::from_string(canvas_canvasrenderingcontext2d_get_font_stretch(self)) { Some(v) => v; None => abort("unexpected CanvasFontStretch") })
+pub fn CanvasRenderingContext2D::font_stretch(
+  self : CanvasRenderingContext2D,
+) -> CanvasFontStretch {
+  match
+    CanvasFontStretch::from_string(
+      canvas_canvasrenderingcontext2d_get_font_stretch(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected CanvasFontStretch")
+  }
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_font_stretch(canvasrenderingcontext2d_self : CanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_font_stretch(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, value) => { canvasrenderingcontext2d_self.fontStretch = value; }
 
 ///|
 /// Sets `CanvasRenderingContext2D.prototype.fontStretch`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/fontStretch
-pub fn CanvasRenderingContext2D::set_font_stretch(self : CanvasRenderingContext2D, value : CanvasFontStretch) -> Unit {
+pub fn CanvasRenderingContext2D::set_font_stretch(
+  self : CanvasRenderingContext2D,
+  value : CanvasFontStretch,
+) -> Unit {
   canvas_canvasrenderingcontext2d_set_font_stretch(self, value.to_string())
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_font_variant_caps(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> String =
+extern "js" fn canvas_canvasrenderingcontext2d_get_font_variant_caps(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> String =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.fontVariantCaps
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.fontVariantCaps`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/fontVariantCaps
-pub fn CanvasRenderingContext2D::font_variant_caps(self : CanvasRenderingContext2D) -> CanvasFontVariantCaps {
-  (match CanvasFontVariantCaps::from_string(canvas_canvasrenderingcontext2d_get_font_variant_caps(self)) { Some(v) => v; None => abort("unexpected CanvasFontVariantCaps") })
+pub fn CanvasRenderingContext2D::font_variant_caps(
+  self : CanvasRenderingContext2D,
+) -> CanvasFontVariantCaps {
+  match
+    CanvasFontVariantCaps::from_string(
+      canvas_canvasrenderingcontext2d_get_font_variant_caps(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected CanvasFontVariantCaps")
+  }
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_font_variant_caps(canvasrenderingcontext2d_self : CanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_font_variant_caps(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, value) => { canvasrenderingcontext2d_self.fontVariantCaps = value; }
 
 ///|
 /// Sets `CanvasRenderingContext2D.prototype.fontVariantCaps`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/fontVariantCaps
-pub fn CanvasRenderingContext2D::set_font_variant_caps(self : CanvasRenderingContext2D, value : CanvasFontVariantCaps) -> Unit {
+pub fn CanvasRenderingContext2D::set_font_variant_caps(
+  self : CanvasRenderingContext2D,
+  value : CanvasFontVariantCaps,
+) -> Unit {
   canvas_canvasrenderingcontext2d_set_font_variant_caps(self, value.to_string())
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_text_rendering(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> String =
+extern "js" fn canvas_canvasrenderingcontext2d_get_text_rendering(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> String =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.textRendering
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.textRendering`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/textRendering
-pub fn CanvasRenderingContext2D::text_rendering(self : CanvasRenderingContext2D) -> CanvasTextRendering {
-  (match CanvasTextRendering::from_string(canvas_canvasrenderingcontext2d_get_text_rendering(self)) { Some(v) => v; None => abort("unexpected CanvasTextRendering") })
+pub fn CanvasRenderingContext2D::text_rendering(
+  self : CanvasRenderingContext2D,
+) -> CanvasTextRendering {
+  match
+    CanvasTextRendering::from_string(
+      canvas_canvasrenderingcontext2d_get_text_rendering(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected CanvasTextRendering")
+  }
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_text_rendering(canvasrenderingcontext2d_self : CanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_text_rendering(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, value) => { canvasrenderingcontext2d_self.textRendering = value; }
 
 ///|
 /// Sets `CanvasRenderingContext2D.prototype.textRendering`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/textRendering
-pub fn CanvasRenderingContext2D::set_text_rendering(self : CanvasRenderingContext2D, value : CanvasTextRendering) -> Unit {
+pub fn CanvasRenderingContext2D::set_text_rendering(
+  self : CanvasRenderingContext2D,
+  value : CanvasTextRendering,
+) -> Unit {
   canvas_canvasrenderingcontext2d_set_text_rendering(self, value.to_string())
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_get_word_spacing(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> String =
+extern "js" fn canvas_canvasrenderingcontext2d_get_word_spacing(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> String =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.wordSpacing
 
 ///|
 /// Reads `CanvasRenderingContext2D.prototype.wordSpacing`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/wordSpacing
-pub fn CanvasRenderingContext2D::word_spacing(self : CanvasRenderingContext2D) -> String {
+pub fn CanvasRenderingContext2D::word_spacing(
+  self : CanvasRenderingContext2D,
+) -> String {
   canvas_canvasrenderingcontext2d_get_word_spacing(self)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_set_word_spacing(canvasrenderingcontext2d_self : CanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_set_word_spacing(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, value) => { canvasrenderingcontext2d_self.wordSpacing = value; }
 
 ///|
 /// Sets `CanvasRenderingContext2D.prototype.wordSpacing`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/wordSpacing
-pub fn CanvasRenderingContext2D::set_word_spacing(self : CanvasRenderingContext2D, value : String) -> Unit {
+pub fn CanvasRenderingContext2D::set_word_spacing(
+  self : CanvasRenderingContext2D,
+  value : String,
+) -> Unit {
   canvas_canvasrenderingcontext2d_set_word_spacing(self, value)
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_close_path(canvasrenderingcontext2d_self : CanvasRenderingContext2D) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_close_path(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+) -> Unit =
   #| (canvasrenderingcontext2d_self) => canvasrenderingcontext2d_self.closePath()
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.closePath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/closePath
-pub fn CanvasRenderingContext2D::close_path(self : CanvasRenderingContext2D) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_close_path(self)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::close_path(
+  self : CanvasRenderingContext2D,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_close_path(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_move_to(canvasrenderingcontext2d_self : CanvasRenderingContext2D, x : Double, y : Double) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_move_to(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, x, y) => canvasrenderingcontext2d_self.moveTo(x, y)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.moveTo()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/moveTo
-pub fn CanvasRenderingContext2D::move_to(self : CanvasRenderingContext2D, x : Double, y : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_move_to(self, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::move_to(
+  self : CanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_move_to(self, x, y)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_line_to(canvasrenderingcontext2d_self : CanvasRenderingContext2D, x : Double, y : Double) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_line_to(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, x, y) => canvasrenderingcontext2d_self.lineTo(x, y)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.lineTo()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineTo
-pub fn CanvasRenderingContext2D::line_to(self : CanvasRenderingContext2D, x : Double, y : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_line_to(self, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::line_to(
+  self : CanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_line_to(self, x, y)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_quadratic_curve_to(canvasrenderingcontext2d_self : CanvasRenderingContext2D, cpx : Double, cpy : Double, x : Double, y : Double) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_quadratic_curve_to(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  cpx : Double,
+  cpy : Double,
+  x : Double,
+  y : Double,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, cpx, cpy, x, y) => canvasrenderingcontext2d_self.quadraticCurveTo(cpx, cpy, x, y)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.quadraticCurveTo()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/quadraticCurveTo
-pub fn CanvasRenderingContext2D::quadratic_curve_to(self : CanvasRenderingContext2D, cpx : Double, cpy : Double, x : Double, y : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_quadratic_curve_to(self, cpx, cpy, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::quadratic_curve_to(
+  self : CanvasRenderingContext2D,
+  cpx : Double,
+  cpy : Double,
+  x : Double,
+  y : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_quadratic_curve_to(self, cpx, cpy, x, y)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_bezier_curve_to(canvasrenderingcontext2d_self : CanvasRenderingContext2D, cp1x : Double, cp1y : Double, cp2x : Double, cp2y : Double, x : Double, y : Double) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_bezier_curve_to(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  cp1x : Double,
+  cp1y : Double,
+  cp2x : Double,
+  cp2y : Double,
+  x : Double,
+  y : Double,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, cp1x, cp1y, cp2x, cp2y, x, y) => canvasrenderingcontext2d_self.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, x, y)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.bezierCurveTo()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/bezierCurveTo
-pub fn CanvasRenderingContext2D::bezier_curve_to(self : CanvasRenderingContext2D, cp1x : Double, cp1y : Double, cp2x : Double, cp2y : Double, x : Double, y : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_bezier_curve_to(self, cp1x, cp1y, cp2x, cp2y, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::bezier_curve_to(
+  self : CanvasRenderingContext2D,
+  cp1x : Double,
+  cp1y : Double,
+  cp2x : Double,
+  cp2y : Double,
+  x : Double,
+  y : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_bezier_curve_to(
+        self, cp1x, cp1y, cp2x, cp2y, x, y,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_arc_to(canvasrenderingcontext2d_self : CanvasRenderingContext2D, x1 : Double, y1 : Double, x2 : Double, y2 : Double, radius : Double) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_arc_to(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  x1 : Double,
+  y1 : Double,
+  x2 : Double,
+  y2 : Double,
+  radius : Double,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, x1, y1, x2, y2, radius) => canvasrenderingcontext2d_self.arcTo(x1, y1, x2, y2, radius)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.arcTo()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/arcTo
-pub fn CanvasRenderingContext2D::arc_to(self : CanvasRenderingContext2D, x1 : Double, y1 : Double, x2 : Double, y2 : Double, radius : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_arc_to(self, x1, y1, x2, y2, radius)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::arc_to(
+  self : CanvasRenderingContext2D,
+  x1 : Double,
+  y1 : Double,
+  x2 : Double,
+  y2 : Double,
+  radius : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_arc_to(self, x1, y1, x2, y2, radius)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_rect(canvasrenderingcontext2d_self : CanvasRenderingContext2D, x : Double, y : Double, w : Double, h : Double) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_rect(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, x, y, w, h) => canvasrenderingcontext2d_self.rect(x, y, w, h)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.rect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/rect
-pub fn CanvasRenderingContext2D::rect(self : CanvasRenderingContext2D, x : Double, y : Double, w : Double, h : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_rect(self, x, y, w, h)
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::rect(
+  self : CanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_rect(self, x, y, w, h)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_round_rect(canvasrenderingcontext2d_self : CanvasRenderingContext2D, x : Double, y : Double, w : Double, h : Double, radii : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_round_rect(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+  radii : @JsRuntime.Any,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, x, y, w, h, radii) => canvasrenderingcontext2d_self.roundRect(x, y, w, h, radii)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.roundRect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/roundRect
-pub fn CanvasRenderingContext2D::round_rect(self : CanvasRenderingContext2D, x : Double, y : Double, w : Double, h : Double, radii? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_round_rect(self, x, y, w, h, @JsRuntime.from_option_undef(radii))
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::round_rect(
+  self : CanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+  radii? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_round_rect(
+        self,
+        x,
+        y,
+        w,
+        h,
+        @JsRuntime.from_option_undef(radii),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_arc(canvasrenderingcontext2d_self : CanvasRenderingContext2D, x : Double, y : Double, radius : Double, start_angle : Double, end_angle : Double, counterclockwise : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_arc(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  radius : Double,
+  start_angle : Double,
+  end_angle : Double,
+  counterclockwise : @JsRuntime.Any,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, x, y, radius, start_angle, end_angle, counterclockwise) => canvasrenderingcontext2d_self.arc(x, y, radius, start_angle, end_angle, counterclockwise)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.arc()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/arc
-pub fn CanvasRenderingContext2D::arc(self : CanvasRenderingContext2D, x : Double, y : Double, radius : Double, start_angle : Double, end_angle : Double, counterclockwise? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_arc(self, x, y, radius, start_angle, end_angle, @JsRuntime.from_option_undef(counterclockwise))
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::arc(
+  self : CanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  radius : Double,
+  start_angle : Double,
+  end_angle : Double,
+  counterclockwise? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_arc(
+        self,
+        x,
+        y,
+        radius,
+        start_angle,
+        end_angle,
+        @JsRuntime.from_option_undef(counterclockwise),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_canvasrenderingcontext2d_ellipse(canvasrenderingcontext2d_self : CanvasRenderingContext2D, x : Double, y : Double, radius_x : Double, radius_y : Double, rotation : Double, start_angle : Double, end_angle : Double, counterclockwise : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_canvasrenderingcontext2d_ellipse(
+  canvasrenderingcontext2d_self : CanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  radius_x : Double,
+  radius_y : Double,
+  rotation : Double,
+  start_angle : Double,
+  end_angle : Double,
+  counterclockwise : @JsRuntime.Any,
+) -> Unit =
   #| (canvasrenderingcontext2d_self, x, y, radius_x, radius_y, rotation, start_angle, end_angle, counterclockwise) => canvasrenderingcontext2d_self.ellipse(x, y, radius_x, radius_y, rotation, start_angle, end_angle, counterclockwise)
 
 ///|
 /// Calls `CanvasRenderingContext2D.prototype.ellipse()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/ellipse
-pub fn CanvasRenderingContext2D::ellipse(self : CanvasRenderingContext2D, x : Double, y : Double, radius_x : Double, radius_y : Double, rotation : Double, start_angle : Double, end_angle : Double, counterclockwise? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_canvasrenderingcontext2d_ellipse(self, x, y, radius_x, radius_y, rotation, start_angle, end_angle, @JsRuntime.from_option_undef(counterclockwise))
-    @JsRuntime.undefined()
-  }))
+pub fn CanvasRenderingContext2D::ellipse(
+  self : CanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  radius_x : Double,
+  radius_y : Double,
+  rotation : Double,
+  start_angle : Double,
+  end_angle : Double,
+  counterclockwise? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_canvasrenderingcontext2d_ellipse(
+        self,
+        x,
+        y,
+        radius_x,
+        radius_y,
+        rotation,
+        start_angle,
+        end_angle,
+        @JsRuntime.from_option_undef(counterclockwise),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -8289,23 +13145,31 @@ pub type ImageBitmapRenderingContext
 ///|
 /// View this `ImageBitmapRenderingContext` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ImageBitmapRenderingContext
-pub fn ImageBitmapRenderingContext::as_any(self : ImageBitmapRenderingContext) -> @JsRuntime.Any = "%identity"
+pub fn ImageBitmapRenderingContext::as_any(
+  self : ImageBitmapRenderingContext,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `ImageBitmapRenderingContext` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ImageBitmapRenderingContext
-pub impl @JsRuntime.JsValue for ImageBitmapRenderingContext with as_any(self : ImageBitmapRenderingContext) {
+pub impl @JsRuntime.JsValue for ImageBitmapRenderingContext with fn as_any(
+  self : ImageBitmapRenderingContext,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn canvas_imagebitmaprenderingcontext_cast(v : @JsRuntime.Any) -> Bool =
+extern "js" fn canvas_imagebitmaprenderingcontext_cast(
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (v) => { try { const C = globalThis.ImageBitmapRenderingContext; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof ImageBitmapRenderingContext` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ImageBitmapRenderingContext
-pub fn[S : @JsRuntime.JsValue] ImageBitmapRenderingContext::cast(value : S) -> ImageBitmapRenderingContext? {
+pub fn[S : @JsRuntime.JsValue] ImageBitmapRenderingContext::cast(
+  value : S,
+) -> ImageBitmapRenderingContext? {
   let raw = value.as_any()
   if canvas_imagebitmaprenderingcontext_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -8315,28 +13179,42 @@ pub fn[S : @JsRuntime.JsValue] ImageBitmapRenderingContext::cast(value : S) -> I
 }
 
 ///|
-extern "js" fn canvas_imagebitmaprenderingcontext_get_canvas(imagebitmaprenderingcontext_self : ImageBitmapRenderingContext) -> @JsRuntime.Any =
+extern "js" fn canvas_imagebitmaprenderingcontext_get_canvas(
+  imagebitmaprenderingcontext_self : ImageBitmapRenderingContext,
+) -> @JsRuntime.Any =
   #| (imagebitmaprenderingcontext_self) => imagebitmaprenderingcontext_self.canvas
 
 ///|
 /// Reads `ImageBitmapRenderingContext.prototype.canvas`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ImageBitmapRenderingContext/canvas
-pub fn ImageBitmapRenderingContext::canvas(self : ImageBitmapRenderingContext) -> @JsRuntime.Any {
+pub fn ImageBitmapRenderingContext::canvas(
+  self : ImageBitmapRenderingContext,
+) -> @JsRuntime.Any {
   canvas_imagebitmaprenderingcontext_get_canvas(self)
 }
 
 ///|
-extern "js" fn canvas_imagebitmaprenderingcontext_transfer_from_image_bitmap(imagebitmaprenderingcontext_self : ImageBitmapRenderingContext, bitmap : ImageBitmap) -> Unit =
+extern "js" fn canvas_imagebitmaprenderingcontext_transfer_from_image_bitmap(
+  imagebitmaprenderingcontext_self : ImageBitmapRenderingContext,
+  bitmap : ImageBitmap,
+) -> Unit =
   #| (imagebitmaprenderingcontext_self, bitmap) => imagebitmaprenderingcontext_self.transferFromImageBitmap(bitmap)
 
 ///|
 /// Calls `ImageBitmapRenderingContext.prototype.transferFromImageBitmap()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ImageBitmapRenderingContext/transferFromImageBitmap
-pub fn ImageBitmapRenderingContext::transfer_from_image_bitmap(self : ImageBitmapRenderingContext, bitmap : ImageBitmap) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_imagebitmaprenderingcontext_transfer_from_image_bitmap(self, bitmap)
-    @JsRuntime.undefined()
-  }))
+pub fn ImageBitmapRenderingContext::transfer_from_image_bitmap(
+  self : ImageBitmapRenderingContext,
+  bitmap : ImageBitmap,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_imagebitmaprenderingcontext_transfer_from_image_bitmap(
+        self, bitmap,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -8348,23 +13226,31 @@ pub type OffscreenCanvasRenderingContext2D
 ///|
 /// View this `OffscreenCanvasRenderingContext2D` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D
-pub fn OffscreenCanvasRenderingContext2D::as_any(self : OffscreenCanvasRenderingContext2D) -> @JsRuntime.Any = "%identity"
+pub fn OffscreenCanvasRenderingContext2D::as_any(
+  self : OffscreenCanvasRenderingContext2D,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `OffscreenCanvasRenderingContext2D` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D
-pub impl @JsRuntime.JsValue for OffscreenCanvasRenderingContext2D with as_any(self : OffscreenCanvasRenderingContext2D) {
+pub impl @JsRuntime.JsValue for OffscreenCanvasRenderingContext2D with fn as_any(
+  self : OffscreenCanvasRenderingContext2D,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_cast(v : @JsRuntime.Any) -> Bool =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_cast(
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (v) => { try { const C = globalThis.OffscreenCanvasRenderingContext2D; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof OffscreenCanvasRenderingContext2D` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D
-pub fn[S : @JsRuntime.JsValue] OffscreenCanvasRenderingContext2D::cast(value : S) -> OffscreenCanvasRenderingContext2D? {
+pub fn[S : @JsRuntime.JsValue] OffscreenCanvasRenderingContext2D::cast(
+  value : S,
+) -> OffscreenCanvasRenderingContext2D? {
   let raw = value.as_any()
   if canvas_offscreencanvasrenderingcontext2d_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -8374,163 +13260,295 @@ pub fn[S : @JsRuntime.JsValue] OffscreenCanvasRenderingContext2D::cast(value : S
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_canvas(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> OffscreenCanvas =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_canvas(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> OffscreenCanvas =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.canvas
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.canvas`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/canvas
-pub fn OffscreenCanvasRenderingContext2D::canvas(self : OffscreenCanvasRenderingContext2D) -> OffscreenCanvas {
+pub fn OffscreenCanvasRenderingContext2D::canvas(
+  self : OffscreenCanvasRenderingContext2D,
+) -> OffscreenCanvas {
   canvas_offscreencanvasrenderingcontext2d_get_canvas(self)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_context_attributes(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> @JsRuntime.Any =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_context_attributes(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> @JsRuntime.Any =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.getContextAttributes()
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.getContextAttributes()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/getContextAttributes
-pub fn OffscreenCanvasRenderingContext2D::get_context_attributes(self : OffscreenCanvasRenderingContext2D) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_offscreencanvasrenderingcontext2d_get_context_attributes(self)) }))
+pub fn OffscreenCanvasRenderingContext2D::get_context_attributes(
+  self : OffscreenCanvasRenderingContext2D,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_offscreencanvasrenderingcontext2d_get_context_attributes(self),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_save(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_save(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.save()
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.save()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/save
-pub fn OffscreenCanvasRenderingContext2D::save(self : OffscreenCanvasRenderingContext2D) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_save(self)
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::save(
+  self : OffscreenCanvasRenderingContext2D,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_save(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_restore(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_restore(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.restore()
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.restore()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/restore
-pub fn OffscreenCanvasRenderingContext2D::restore(self : OffscreenCanvasRenderingContext2D) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_restore(self)
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::restore(
+  self : OffscreenCanvasRenderingContext2D,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_restore(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_reset(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_reset(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.reset()
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.reset()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/reset
-pub fn OffscreenCanvasRenderingContext2D::reset(self : OffscreenCanvasRenderingContext2D) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_reset(self)
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::reset(
+  self : OffscreenCanvasRenderingContext2D,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_reset(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_is_context_lost(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> Bool =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_is_context_lost(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> Bool =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.isContextLost()
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.isContextLost()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/isContextLost
-pub fn OffscreenCanvasRenderingContext2D::is_context_lost(self : OffscreenCanvasRenderingContext2D) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_offscreencanvasrenderingcontext2d_is_context_lost(self)) }))
+pub fn OffscreenCanvasRenderingContext2D::is_context_lost(
+  self : OffscreenCanvasRenderingContext2D,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_offscreencanvasrenderingcontext2d_is_context_lost(self),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_scale(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, x : Double, y : Double) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_scale(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, x, y) => offscreencanvasrenderingcontext2d_self.scale(x, y)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.scale()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/scale
-pub fn OffscreenCanvasRenderingContext2D::scale(self : OffscreenCanvasRenderingContext2D, x : Double, y : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_scale(self, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::scale(
+  self : OffscreenCanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_scale(self, x, y)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_rotate(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, angle : Double) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_rotate(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  angle : Double,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, angle) => offscreencanvasrenderingcontext2d_self.rotate(angle)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.rotate()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/rotate
-pub fn OffscreenCanvasRenderingContext2D::rotate(self : OffscreenCanvasRenderingContext2D, angle : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_rotate(self, angle)
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::rotate(
+  self : OffscreenCanvasRenderingContext2D,
+  angle : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_rotate(self, angle)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_translate(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, x : Double, y : Double) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_translate(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, x, y) => offscreencanvasrenderingcontext2d_self.translate(x, y)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.translate()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/translate
-pub fn OffscreenCanvasRenderingContext2D::translate(self : OffscreenCanvasRenderingContext2D, x : Double, y : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_translate(self, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::translate(
+  self : OffscreenCanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_translate(self, x, y)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_transform(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, a : Double, b : Double, c : Double, d : Double, e : Double, f : Double) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_transform(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  a : Double,
+  b : Double,
+  c : Double,
+  d : Double,
+  e : Double,
+  f : Double,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, a, b, c, d, e, f) => offscreencanvasrenderingcontext2d_self.transform(a, b, c, d, e, f)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.transform()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/transform
-pub fn OffscreenCanvasRenderingContext2D::transform(self : OffscreenCanvasRenderingContext2D, a : Double, b : Double, c : Double, d : Double, e : Double, f : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_transform(self, a, b, c, d, e, f)
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::transform(
+  self : OffscreenCanvasRenderingContext2D,
+  a : Double,
+  b : Double,
+  c : Double,
+  d : Double,
+  e : Double,
+  f : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_transform(self, a, b, c, d, e, f)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_transform(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> @Geometry.DOMMatrix =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_transform(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> @Geometry.DOMMatrix =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.getTransform()
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.getTransform()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/getTransform
-pub fn OffscreenCanvasRenderingContext2D::get_transform(self : OffscreenCanvasRenderingContext2D) -> @Geometry.DOMMatrix raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_offscreencanvasrenderingcontext2d_get_transform(self)) }))
+pub fn OffscreenCanvasRenderingContext2D::get_transform(
+  self : OffscreenCanvasRenderingContext2D,
+) -> @Geometry.DOMMatrix raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_offscreencanvasrenderingcontext2d_get_transform(self),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_transform(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, a : Double, b : Double, c : Double, d : Double, e : Double, f : Double) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_transform(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  a : Double,
+  b : Double,
+  c : Double,
+  d : Double,
+  e : Double,
+  f : Double,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, a, b, c, d, e, f) => offscreencanvasrenderingcontext2d_self.setTransform(a, b, c, d, e, f)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.setTransform()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/setTransform
-pub fn OffscreenCanvasRenderingContext2D::set_transform(self : OffscreenCanvasRenderingContext2D, a : Double, b : Double, c : Double, d : Double, e : Double, f : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_set_transform(self, a, b, c, d, e, f)
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::set_transform(
+  self : OffscreenCanvasRenderingContext2D,
+  a : Double,
+  b : Double,
+  c : Double,
+  d : Double,
+  e : Double,
+  f : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_set_transform(
+        self, a, b, c, d, e, f,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_transform_with_options(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, a : @JsRuntime.Any, b : @JsRuntime.Any, c : @JsRuntime.Any, d : @JsRuntime.Any, e : @JsRuntime.Any, f : @JsRuntime.Any, m11 : @JsRuntime.Any, m12 : @JsRuntime.Any, m21 : @JsRuntime.Any, m22 : @JsRuntime.Any, m41 : @JsRuntime.Any, m42 : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_transform_with_options(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  a : @JsRuntime.Any,
+  b : @JsRuntime.Any,
+  c : @JsRuntime.Any,
+  d : @JsRuntime.Any,
+  e : @JsRuntime.Any,
+  f : @JsRuntime.Any,
+  m11 : @JsRuntime.Any,
+  m12 : @JsRuntime.Any,
+  m21 : @JsRuntime.Any,
+  m22 : @JsRuntime.Any,
+  m41 : @JsRuntime.Any,
+  m42 : @JsRuntime.Any,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, a, b, c, d, e, f, m11, m12, m21, m22, m41, m42) => {
   #|   let _i;
   #|   if (a !== undefined) (_i || (_i = {})).a = a;
@@ -8551,580 +13569,1122 @@ extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_transform_with_optio
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.setTransform()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/setTransform
-pub fn OffscreenCanvasRenderingContext2D::set_transform_with_options(self : OffscreenCanvasRenderingContext2D, a? : Double, b? : Double, c? : Double, d? : Double, e? : Double, f? : Double, m11? : Double, m12? : Double, m21? : Double, m22? : Double, m41? : Double, m42? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_set_transform_with_options(self, @JsRuntime.from_option_undef(a), @JsRuntime.from_option_undef(b), @JsRuntime.from_option_undef(c), @JsRuntime.from_option_undef(d), @JsRuntime.from_option_undef(e), @JsRuntime.from_option_undef(f), @JsRuntime.from_option_undef(m11), @JsRuntime.from_option_undef(m12), @JsRuntime.from_option_undef(m21), @JsRuntime.from_option_undef(m22), @JsRuntime.from_option_undef(m41), @JsRuntime.from_option_undef(m42))
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::set_transform_with_options(
+  self : OffscreenCanvasRenderingContext2D,
+  a? : Double,
+  b? : Double,
+  c? : Double,
+  d? : Double,
+  e? : Double,
+  f? : Double,
+  m11? : Double,
+  m12? : Double,
+  m21? : Double,
+  m22? : Double,
+  m41? : Double,
+  m42? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_set_transform_with_options(
+        self,
+        @JsRuntime.from_option_undef(a),
+        @JsRuntime.from_option_undef(b),
+        @JsRuntime.from_option_undef(c),
+        @JsRuntime.from_option_undef(d),
+        @JsRuntime.from_option_undef(e),
+        @JsRuntime.from_option_undef(f),
+        @JsRuntime.from_option_undef(m11),
+        @JsRuntime.from_option_undef(m12),
+        @JsRuntime.from_option_undef(m21),
+        @JsRuntime.from_option_undef(m22),
+        @JsRuntime.from_option_undef(m41),
+        @JsRuntime.from_option_undef(m42),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_reset_transform(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_reset_transform(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.resetTransform()
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.resetTransform()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/resetTransform
-pub fn OffscreenCanvasRenderingContext2D::reset_transform(self : OffscreenCanvasRenderingContext2D) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_reset_transform(self)
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::reset_transform(
+  self : OffscreenCanvasRenderingContext2D,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_reset_transform(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_global_alpha(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> Double =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_global_alpha(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> Double =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.globalAlpha
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.globalAlpha`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/globalAlpha
-pub fn OffscreenCanvasRenderingContext2D::global_alpha(self : OffscreenCanvasRenderingContext2D) -> Double {
+pub fn OffscreenCanvasRenderingContext2D::global_alpha(
+  self : OffscreenCanvasRenderingContext2D,
+) -> Double {
   canvas_offscreencanvasrenderingcontext2d_get_global_alpha(self)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_global_alpha(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, value : Double) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_global_alpha(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  value : Double,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, value) => { offscreencanvasrenderingcontext2d_self.globalAlpha = value; }
 
 ///|
 /// Sets `OffscreenCanvasRenderingContext2D.prototype.globalAlpha`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/globalAlpha
-pub fn OffscreenCanvasRenderingContext2D::set_global_alpha(self : OffscreenCanvasRenderingContext2D, value : Double) -> Unit {
+pub fn OffscreenCanvasRenderingContext2D::set_global_alpha(
+  self : OffscreenCanvasRenderingContext2D,
+  value : Double,
+) -> Unit {
   canvas_offscreencanvasrenderingcontext2d_set_global_alpha(self, value)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_global_composite_operation(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> String =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_global_composite_operation(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> String =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.globalCompositeOperation
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.globalCompositeOperation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/globalCompositeOperation
-pub fn OffscreenCanvasRenderingContext2D::global_composite_operation(self : OffscreenCanvasRenderingContext2D) -> String {
+pub fn OffscreenCanvasRenderingContext2D::global_composite_operation(
+  self : OffscreenCanvasRenderingContext2D,
+) -> String {
   canvas_offscreencanvasrenderingcontext2d_get_global_composite_operation(self)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_global_composite_operation(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_global_composite_operation(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, value) => { offscreencanvasrenderingcontext2d_self.globalCompositeOperation = value; }
 
 ///|
 /// Sets `OffscreenCanvasRenderingContext2D.prototype.globalCompositeOperation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/globalCompositeOperation
-pub fn OffscreenCanvasRenderingContext2D::set_global_composite_operation(self : OffscreenCanvasRenderingContext2D, value : String) -> Unit {
-  canvas_offscreencanvasrenderingcontext2d_set_global_composite_operation(self, value)
+pub fn OffscreenCanvasRenderingContext2D::set_global_composite_operation(
+  self : OffscreenCanvasRenderingContext2D,
+  value : String,
+) -> Unit {
+  canvas_offscreencanvasrenderingcontext2d_set_global_composite_operation(
+    self, value,
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_image_smoothing_enabled(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> Bool =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_image_smoothing_enabled(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> Bool =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.imageSmoothingEnabled
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.imageSmoothingEnabled`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/imageSmoothingEnabled
-pub fn OffscreenCanvasRenderingContext2D::image_smoothing_enabled(self : OffscreenCanvasRenderingContext2D) -> Bool {
+pub fn OffscreenCanvasRenderingContext2D::image_smoothing_enabled(
+  self : OffscreenCanvasRenderingContext2D,
+) -> Bool {
   canvas_offscreencanvasrenderingcontext2d_get_image_smoothing_enabled(self)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_image_smoothing_enabled(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, value : Bool) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_image_smoothing_enabled(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  value : Bool,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, value) => { offscreencanvasrenderingcontext2d_self.imageSmoothingEnabled = value; }
 
 ///|
 /// Sets `OffscreenCanvasRenderingContext2D.prototype.imageSmoothingEnabled`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/imageSmoothingEnabled
-pub fn OffscreenCanvasRenderingContext2D::set_image_smoothing_enabled(self : OffscreenCanvasRenderingContext2D, value : Bool) -> Unit {
-  canvas_offscreencanvasrenderingcontext2d_set_image_smoothing_enabled(self, value)
+pub fn OffscreenCanvasRenderingContext2D::set_image_smoothing_enabled(
+  self : OffscreenCanvasRenderingContext2D,
+  value : Bool,
+) -> Unit {
+  canvas_offscreencanvasrenderingcontext2d_set_image_smoothing_enabled(
+    self, value,
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_image_smoothing_quality(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> String =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_image_smoothing_quality(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> String =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.imageSmoothingQuality
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.imageSmoothingQuality`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/imageSmoothingQuality
-pub fn OffscreenCanvasRenderingContext2D::image_smoothing_quality(self : OffscreenCanvasRenderingContext2D) -> ImageSmoothingQuality {
-  (match ImageSmoothingQuality::from_string(canvas_offscreencanvasrenderingcontext2d_get_image_smoothing_quality(self)) { Some(v) => v; None => abort("unexpected ImageSmoothingQuality") })
+pub fn OffscreenCanvasRenderingContext2D::image_smoothing_quality(
+  self : OffscreenCanvasRenderingContext2D,
+) -> ImageSmoothingQuality {
+  match
+    ImageSmoothingQuality::from_string(
+      canvas_offscreencanvasrenderingcontext2d_get_image_smoothing_quality(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected ImageSmoothingQuality")
+  }
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_image_smoothing_quality(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_image_smoothing_quality(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, value) => { offscreencanvasrenderingcontext2d_self.imageSmoothingQuality = value; }
 
 ///|
 /// Sets `OffscreenCanvasRenderingContext2D.prototype.imageSmoothingQuality`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/imageSmoothingQuality
-pub fn OffscreenCanvasRenderingContext2D::set_image_smoothing_quality(self : OffscreenCanvasRenderingContext2D, value : ImageSmoothingQuality) -> Unit {
-  canvas_offscreencanvasrenderingcontext2d_set_image_smoothing_quality(self, value.to_string())
+pub fn OffscreenCanvasRenderingContext2D::set_image_smoothing_quality(
+  self : OffscreenCanvasRenderingContext2D,
+  value : ImageSmoothingQuality,
+) -> Unit {
+  canvas_offscreencanvasrenderingcontext2d_set_image_smoothing_quality(
+    self,
+    value.to_string(),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_stroke_style(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> @JsRuntime.Any =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_stroke_style(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> @JsRuntime.Any =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.strokeStyle
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.strokeStyle`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/strokeStyle
-pub fn OffscreenCanvasRenderingContext2D::stroke_style(self : OffscreenCanvasRenderingContext2D) -> @JsRuntime.Any {
+pub fn OffscreenCanvasRenderingContext2D::stroke_style(
+  self : OffscreenCanvasRenderingContext2D,
+) -> @JsRuntime.Any {
   canvas_offscreencanvasrenderingcontext2d_get_stroke_style(self)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_stroke_style(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_stroke_style(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, value) => { offscreencanvasrenderingcontext2d_self.strokeStyle = value; }
 
 ///|
 /// Sets `OffscreenCanvasRenderingContext2D.prototype.strokeStyle`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/strokeStyle
-pub fn OffscreenCanvasRenderingContext2D::set_stroke_style(self : OffscreenCanvasRenderingContext2D, value : @JsRuntime.Any) -> Unit {
+pub fn OffscreenCanvasRenderingContext2D::set_stroke_style(
+  self : OffscreenCanvasRenderingContext2D,
+  value : @JsRuntime.Any,
+) -> Unit {
   canvas_offscreencanvasrenderingcontext2d_set_stroke_style(self, value)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_fill_style(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> @JsRuntime.Any =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_fill_style(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> @JsRuntime.Any =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.fillStyle
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.fillStyle`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/fillStyle
-pub fn OffscreenCanvasRenderingContext2D::fill_style(self : OffscreenCanvasRenderingContext2D) -> @JsRuntime.Any {
+pub fn OffscreenCanvasRenderingContext2D::fill_style(
+  self : OffscreenCanvasRenderingContext2D,
+) -> @JsRuntime.Any {
   canvas_offscreencanvasrenderingcontext2d_get_fill_style(self)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_fill_style(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, value : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_fill_style(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, value) => { offscreencanvasrenderingcontext2d_self.fillStyle = value; }
 
 ///|
 /// Sets `OffscreenCanvasRenderingContext2D.prototype.fillStyle`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/fillStyle
-pub fn OffscreenCanvasRenderingContext2D::set_fill_style(self : OffscreenCanvasRenderingContext2D, value : @JsRuntime.Any) -> Unit {
+pub fn OffscreenCanvasRenderingContext2D::set_fill_style(
+  self : OffscreenCanvasRenderingContext2D,
+  value : @JsRuntime.Any,
+) -> Unit {
   canvas_offscreencanvasrenderingcontext2d_set_fill_style(self, value)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_create_linear_gradient(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, x0 : Double, y0 : Double, x1 : Double, y1 : Double) -> CanvasGradient =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_create_linear_gradient(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  x0 : Double,
+  y0 : Double,
+  x1 : Double,
+  y1 : Double,
+) -> CanvasGradient =
   #| (offscreencanvasrenderingcontext2d_self, x0, y0, x1, y1) => offscreencanvasrenderingcontext2d_self.createLinearGradient(x0, y0, x1, y1)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.createLinearGradient()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/createLinearGradient
-pub fn OffscreenCanvasRenderingContext2D::create_linear_gradient(self : OffscreenCanvasRenderingContext2D, x0 : Double, y0 : Double, x1 : Double, y1 : Double) -> CanvasGradient raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_offscreencanvasrenderingcontext2d_create_linear_gradient(self, x0, y0, x1, y1)) }))
+pub fn OffscreenCanvasRenderingContext2D::create_linear_gradient(
+  self : OffscreenCanvasRenderingContext2D,
+  x0 : Double,
+  y0 : Double,
+  x1 : Double,
+  y1 : Double,
+) -> CanvasGradient raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_offscreencanvasrenderingcontext2d_create_linear_gradient(
+          self, x0, y0, x1, y1,
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_create_radial_gradient(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, x0 : Double, y0 : Double, r0 : Double, x1 : Double, y1 : Double, r1 : Double) -> CanvasGradient =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_create_radial_gradient(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  x0 : Double,
+  y0 : Double,
+  r0 : Double,
+  x1 : Double,
+  y1 : Double,
+  r1 : Double,
+) -> CanvasGradient =
   #| (offscreencanvasrenderingcontext2d_self, x0, y0, r0, x1, y1, r1) => offscreencanvasrenderingcontext2d_self.createRadialGradient(x0, y0, r0, x1, y1, r1)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.createRadialGradient()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/createRadialGradient
-pub fn OffscreenCanvasRenderingContext2D::create_radial_gradient(self : OffscreenCanvasRenderingContext2D, x0 : Double, y0 : Double, r0 : Double, x1 : Double, y1 : Double, r1 : Double) -> CanvasGradient raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_offscreencanvasrenderingcontext2d_create_radial_gradient(self, x0, y0, r0, x1, y1, r1)) }))
+pub fn OffscreenCanvasRenderingContext2D::create_radial_gradient(
+  self : OffscreenCanvasRenderingContext2D,
+  x0 : Double,
+  y0 : Double,
+  r0 : Double,
+  x1 : Double,
+  y1 : Double,
+  r1 : Double,
+) -> CanvasGradient raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_offscreencanvasrenderingcontext2d_create_radial_gradient(
+          self, x0, y0, r0, x1, y1, r1,
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_create_conic_gradient(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, start_angle : Double, x : Double, y : Double) -> CanvasGradient =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_create_conic_gradient(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  start_angle : Double,
+  x : Double,
+  y : Double,
+) -> CanvasGradient =
   #| (offscreencanvasrenderingcontext2d_self, start_angle, x, y) => offscreencanvasrenderingcontext2d_self.createConicGradient(start_angle, x, y)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.createConicGradient()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/createConicGradient
-pub fn OffscreenCanvasRenderingContext2D::create_conic_gradient(self : OffscreenCanvasRenderingContext2D, start_angle : Double, x : Double, y : Double) -> CanvasGradient raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_offscreencanvasrenderingcontext2d_create_conic_gradient(self, start_angle, x, y)) }))
+pub fn OffscreenCanvasRenderingContext2D::create_conic_gradient(
+  self : OffscreenCanvasRenderingContext2D,
+  start_angle : Double,
+  x : Double,
+  y : Double,
+) -> CanvasGradient raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_offscreencanvasrenderingcontext2d_create_conic_gradient(
+          self, start_angle, x, y,
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_create_pattern(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, image : @JsRuntime.Any, repetition : String) -> @JsRuntime.Any =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_create_pattern(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  image : @JsRuntime.Any,
+  repetition : String,
+) -> @JsRuntime.Any =
   #| (offscreencanvasrenderingcontext2d_self, image, repetition) => offscreencanvasrenderingcontext2d_self.createPattern(image, repetition)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.createPattern()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/createPattern
-pub fn OffscreenCanvasRenderingContext2D::create_pattern(self : OffscreenCanvasRenderingContext2D, image : @JsRuntime.Any, repetition : String) -> CanvasPattern? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_offscreencanvasrenderingcontext2d_create_pattern(self, image, repetition)) })))
+pub fn OffscreenCanvasRenderingContext2D::create_pattern(
+  self : OffscreenCanvasRenderingContext2D,
+  image : @JsRuntime.Any,
+  repetition : String,
+) -> CanvasPattern? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          canvas_offscreencanvasrenderingcontext2d_create_pattern(
+            self, image, repetition,
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_shadow_offset_x(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> Double =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_shadow_offset_x(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> Double =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.shadowOffsetX
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.shadowOffsetX`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/shadowOffsetX
-pub fn OffscreenCanvasRenderingContext2D::shadow_offset_x(self : OffscreenCanvasRenderingContext2D) -> Double {
+pub fn OffscreenCanvasRenderingContext2D::shadow_offset_x(
+  self : OffscreenCanvasRenderingContext2D,
+) -> Double {
   canvas_offscreencanvasrenderingcontext2d_get_shadow_offset_x(self)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_shadow_offset_x(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, value : Double) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_shadow_offset_x(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  value : Double,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, value) => { offscreencanvasrenderingcontext2d_self.shadowOffsetX = value; }
 
 ///|
 /// Sets `OffscreenCanvasRenderingContext2D.prototype.shadowOffsetX`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/shadowOffsetX
-pub fn OffscreenCanvasRenderingContext2D::set_shadow_offset_x(self : OffscreenCanvasRenderingContext2D, value : Double) -> Unit {
+pub fn OffscreenCanvasRenderingContext2D::set_shadow_offset_x(
+  self : OffscreenCanvasRenderingContext2D,
+  value : Double,
+) -> Unit {
   canvas_offscreencanvasrenderingcontext2d_set_shadow_offset_x(self, value)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_shadow_offset_y(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> Double =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_shadow_offset_y(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> Double =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.shadowOffsetY
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.shadowOffsetY`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/shadowOffsetY
-pub fn OffscreenCanvasRenderingContext2D::shadow_offset_y(self : OffscreenCanvasRenderingContext2D) -> Double {
+pub fn OffscreenCanvasRenderingContext2D::shadow_offset_y(
+  self : OffscreenCanvasRenderingContext2D,
+) -> Double {
   canvas_offscreencanvasrenderingcontext2d_get_shadow_offset_y(self)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_shadow_offset_y(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, value : Double) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_shadow_offset_y(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  value : Double,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, value) => { offscreencanvasrenderingcontext2d_self.shadowOffsetY = value; }
 
 ///|
 /// Sets `OffscreenCanvasRenderingContext2D.prototype.shadowOffsetY`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/shadowOffsetY
-pub fn OffscreenCanvasRenderingContext2D::set_shadow_offset_y(self : OffscreenCanvasRenderingContext2D, value : Double) -> Unit {
+pub fn OffscreenCanvasRenderingContext2D::set_shadow_offset_y(
+  self : OffscreenCanvasRenderingContext2D,
+  value : Double,
+) -> Unit {
   canvas_offscreencanvasrenderingcontext2d_set_shadow_offset_y(self, value)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_shadow_blur(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> Double =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_shadow_blur(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> Double =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.shadowBlur
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.shadowBlur`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/shadowBlur
-pub fn OffscreenCanvasRenderingContext2D::shadow_blur(self : OffscreenCanvasRenderingContext2D) -> Double {
+pub fn OffscreenCanvasRenderingContext2D::shadow_blur(
+  self : OffscreenCanvasRenderingContext2D,
+) -> Double {
   canvas_offscreencanvasrenderingcontext2d_get_shadow_blur(self)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_shadow_blur(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, value : Double) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_shadow_blur(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  value : Double,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, value) => { offscreencanvasrenderingcontext2d_self.shadowBlur = value; }
 
 ///|
 /// Sets `OffscreenCanvasRenderingContext2D.prototype.shadowBlur`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/shadowBlur
-pub fn OffscreenCanvasRenderingContext2D::set_shadow_blur(self : OffscreenCanvasRenderingContext2D, value : Double) -> Unit {
+pub fn OffscreenCanvasRenderingContext2D::set_shadow_blur(
+  self : OffscreenCanvasRenderingContext2D,
+  value : Double,
+) -> Unit {
   canvas_offscreencanvasrenderingcontext2d_set_shadow_blur(self, value)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_shadow_color(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> String =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_shadow_color(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> String =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.shadowColor
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.shadowColor`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/shadowColor
-pub fn OffscreenCanvasRenderingContext2D::shadow_color(self : OffscreenCanvasRenderingContext2D) -> String {
+pub fn OffscreenCanvasRenderingContext2D::shadow_color(
+  self : OffscreenCanvasRenderingContext2D,
+) -> String {
   canvas_offscreencanvasrenderingcontext2d_get_shadow_color(self)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_shadow_color(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_shadow_color(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, value) => { offscreencanvasrenderingcontext2d_self.shadowColor = value; }
 
 ///|
 /// Sets `OffscreenCanvasRenderingContext2D.prototype.shadowColor`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/shadowColor
-pub fn OffscreenCanvasRenderingContext2D::set_shadow_color(self : OffscreenCanvasRenderingContext2D, value : String) -> Unit {
+pub fn OffscreenCanvasRenderingContext2D::set_shadow_color(
+  self : OffscreenCanvasRenderingContext2D,
+  value : String,
+) -> Unit {
   canvas_offscreencanvasrenderingcontext2d_set_shadow_color(self, value)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_filter(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> String =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_filter(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> String =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.filter
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.filter`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/filter
-pub fn OffscreenCanvasRenderingContext2D::filter(self : OffscreenCanvasRenderingContext2D) -> String {
+pub fn OffscreenCanvasRenderingContext2D::filter(
+  self : OffscreenCanvasRenderingContext2D,
+) -> String {
   canvas_offscreencanvasrenderingcontext2d_get_filter(self)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_filter(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_filter(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, value) => { offscreencanvasrenderingcontext2d_self.filter = value; }
 
 ///|
 /// Sets `OffscreenCanvasRenderingContext2D.prototype.filter`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/filter
-pub fn OffscreenCanvasRenderingContext2D::set_filter(self : OffscreenCanvasRenderingContext2D, value : String) -> Unit {
+pub fn OffscreenCanvasRenderingContext2D::set_filter(
+  self : OffscreenCanvasRenderingContext2D,
+  value : String,
+) -> Unit {
   canvas_offscreencanvasrenderingcontext2d_set_filter(self, value)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_clear_rect(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, x : Double, y : Double, w : Double, h : Double) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_clear_rect(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, x, y, w, h) => offscreencanvasrenderingcontext2d_self.clearRect(x, y, w, h)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.clearRect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/clearRect
-pub fn OffscreenCanvasRenderingContext2D::clear_rect(self : OffscreenCanvasRenderingContext2D, x : Double, y : Double, w : Double, h : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_clear_rect(self, x, y, w, h)
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::clear_rect(
+  self : OffscreenCanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_clear_rect(self, x, y, w, h)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_fill_rect(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, x : Double, y : Double, w : Double, h : Double) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_fill_rect(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, x, y, w, h) => offscreencanvasrenderingcontext2d_self.fillRect(x, y, w, h)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.fillRect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/fillRect
-pub fn OffscreenCanvasRenderingContext2D::fill_rect(self : OffscreenCanvasRenderingContext2D, x : Double, y : Double, w : Double, h : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_fill_rect(self, x, y, w, h)
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::fill_rect(
+  self : OffscreenCanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_fill_rect(self, x, y, w, h)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_stroke_rect(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, x : Double, y : Double, w : Double, h : Double) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_stroke_rect(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, x, y, w, h) => offscreencanvasrenderingcontext2d_self.strokeRect(x, y, w, h)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.strokeRect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/strokeRect
-pub fn OffscreenCanvasRenderingContext2D::stroke_rect(self : OffscreenCanvasRenderingContext2D, x : Double, y : Double, w : Double, h : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_stroke_rect(self, x, y, w, h)
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::stroke_rect(
+  self : OffscreenCanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_stroke_rect(self, x, y, w, h)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_begin_path(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_begin_path(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.beginPath()
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.beginPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/beginPath
-pub fn OffscreenCanvasRenderingContext2D::begin_path(self : OffscreenCanvasRenderingContext2D) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_begin_path(self)
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::begin_path(
+  self : OffscreenCanvasRenderingContext2D,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_begin_path(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_fill(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, fill_rule : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_fill(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  fill_rule : @JsRuntime.Any,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, fill_rule) => offscreencanvasrenderingcontext2d_self.fill(fill_rule)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.fill()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/fill
-pub fn OffscreenCanvasRenderingContext2D::fill(self : OffscreenCanvasRenderingContext2D, fill_rule? : CanvasFillRule) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_fill(self, @JsRuntime.from_option_undef(fill_rule.map(fn(v) { v.to_string() })))
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::fill(
+  self : OffscreenCanvasRenderingContext2D,
+  fill_rule? : CanvasFillRule,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_fill(
+        self,
+        @JsRuntime.from_option_undef(fill_rule.map(fn(v) { v.to_string() })),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_fill_path2d(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, path : Path2D, fill_rule : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_fill_path2d(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  path : Path2D,
+  fill_rule : @JsRuntime.Any,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, path, fill_rule) => offscreencanvasrenderingcontext2d_self.fill(path, fill_rule)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.fill()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/fill
-pub fn OffscreenCanvasRenderingContext2D::fill_path2d(self : OffscreenCanvasRenderingContext2D, path : Path2D, fill_rule? : CanvasFillRule) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_fill_path2d(self, path, @JsRuntime.from_option_undef(fill_rule.map(fn(v) { v.to_string() })))
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::fill_path2d(
+  self : OffscreenCanvasRenderingContext2D,
+  path : Path2D,
+  fill_rule? : CanvasFillRule,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_fill_path2d(
+        self,
+        path,
+        @JsRuntime.from_option_undef(fill_rule.map(fn(v) { v.to_string() })),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_stroke(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_stroke(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.stroke()
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.stroke()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/stroke
-pub fn OffscreenCanvasRenderingContext2D::stroke(self : OffscreenCanvasRenderingContext2D) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_stroke(self)
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::stroke(
+  self : OffscreenCanvasRenderingContext2D,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_stroke(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_stroke_path2d(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, path : Path2D) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_stroke_path2d(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  path : Path2D,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, path) => offscreencanvasrenderingcontext2d_self.stroke(path)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.stroke()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/stroke
-pub fn OffscreenCanvasRenderingContext2D::stroke_path2d(self : OffscreenCanvasRenderingContext2D, path : Path2D) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_stroke_path2d(self, path)
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::stroke_path2d(
+  self : OffscreenCanvasRenderingContext2D,
+  path : Path2D,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_stroke_path2d(self, path)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_clip(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, fill_rule : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_clip(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  fill_rule : @JsRuntime.Any,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, fill_rule) => offscreencanvasrenderingcontext2d_self.clip(fill_rule)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.clip()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/clip
-pub fn OffscreenCanvasRenderingContext2D::clip(self : OffscreenCanvasRenderingContext2D, fill_rule? : CanvasFillRule) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_clip(self, @JsRuntime.from_option_undef(fill_rule.map(fn(v) { v.to_string() })))
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::clip(
+  self : OffscreenCanvasRenderingContext2D,
+  fill_rule? : CanvasFillRule,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_clip(
+        self,
+        @JsRuntime.from_option_undef(fill_rule.map(fn(v) { v.to_string() })),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_clip_path2d(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, path : Path2D, fill_rule : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_clip_path2d(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  path : Path2D,
+  fill_rule : @JsRuntime.Any,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, path, fill_rule) => offscreencanvasrenderingcontext2d_self.clip(path, fill_rule)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.clip()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/clip
-pub fn OffscreenCanvasRenderingContext2D::clip_path2d(self : OffscreenCanvasRenderingContext2D, path : Path2D, fill_rule? : CanvasFillRule) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_clip_path2d(self, path, @JsRuntime.from_option_undef(fill_rule.map(fn(v) { v.to_string() })))
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::clip_path2d(
+  self : OffscreenCanvasRenderingContext2D,
+  path : Path2D,
+  fill_rule? : CanvasFillRule,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_clip_path2d(
+        self,
+        path,
+        @JsRuntime.from_option_undef(fill_rule.map(fn(v) { v.to_string() })),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_is_point_in_path(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, x : Double, y : Double, fill_rule : @JsRuntime.Any) -> Bool =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_is_point_in_path(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  fill_rule : @JsRuntime.Any,
+) -> Bool =
   #| (offscreencanvasrenderingcontext2d_self, x, y, fill_rule) => offscreencanvasrenderingcontext2d_self.isPointInPath(x, y, fill_rule)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.isPointInPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/isPointInPath
-pub fn OffscreenCanvasRenderingContext2D::is_point_in_path(self : OffscreenCanvasRenderingContext2D, x : Double, y : Double, fill_rule? : CanvasFillRule) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_offscreencanvasrenderingcontext2d_is_point_in_path(self, x, y, @JsRuntime.from_option_undef(fill_rule.map(fn(v) { v.to_string() })))) }))
+pub fn OffscreenCanvasRenderingContext2D::is_point_in_path(
+  self : OffscreenCanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  fill_rule? : CanvasFillRule,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_offscreencanvasrenderingcontext2d_is_point_in_path(
+          self,
+          x,
+          y,
+          @JsRuntime.from_option_undef(fill_rule.map(fn(v) { v.to_string() })),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_is_point_in_path_path2d(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, path : Path2D, x : Double, y : Double, fill_rule : @JsRuntime.Any) -> Bool =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_is_point_in_path_path2d(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  path : Path2D,
+  x : Double,
+  y : Double,
+  fill_rule : @JsRuntime.Any,
+) -> Bool =
   #| (offscreencanvasrenderingcontext2d_self, path, x, y, fill_rule) => offscreencanvasrenderingcontext2d_self.isPointInPath(path, x, y, fill_rule)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.isPointInPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/isPointInPath
-pub fn OffscreenCanvasRenderingContext2D::is_point_in_path_path2d(self : OffscreenCanvasRenderingContext2D, path : Path2D, x : Double, y : Double, fill_rule? : CanvasFillRule) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_offscreencanvasrenderingcontext2d_is_point_in_path_path2d(self, path, x, y, @JsRuntime.from_option_undef(fill_rule.map(fn(v) { v.to_string() })))) }))
+pub fn OffscreenCanvasRenderingContext2D::is_point_in_path_path2d(
+  self : OffscreenCanvasRenderingContext2D,
+  path : Path2D,
+  x : Double,
+  y : Double,
+  fill_rule? : CanvasFillRule,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_offscreencanvasrenderingcontext2d_is_point_in_path_path2d(
+          self,
+          path,
+          x,
+          y,
+          @JsRuntime.from_option_undef(fill_rule.map(fn(v) { v.to_string() })),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_is_point_in_stroke(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, x : Double, y : Double) -> Bool =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_is_point_in_stroke(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+) -> Bool =
   #| (offscreencanvasrenderingcontext2d_self, x, y) => offscreencanvasrenderingcontext2d_self.isPointInStroke(x, y)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.isPointInStroke()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/isPointInStroke
-pub fn OffscreenCanvasRenderingContext2D::is_point_in_stroke(self : OffscreenCanvasRenderingContext2D, x : Double, y : Double) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_offscreencanvasrenderingcontext2d_is_point_in_stroke(self, x, y)) }))
+pub fn OffscreenCanvasRenderingContext2D::is_point_in_stroke(
+  self : OffscreenCanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_offscreencanvasrenderingcontext2d_is_point_in_stroke(self, x, y),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_is_point_in_stroke_path2d(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, path : Path2D, x : Double, y : Double) -> Bool =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_is_point_in_stroke_path2d(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  path : Path2D,
+  x : Double,
+  y : Double,
+) -> Bool =
   #| (offscreencanvasrenderingcontext2d_self, path, x, y) => offscreencanvasrenderingcontext2d_self.isPointInStroke(path, x, y)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.isPointInStroke()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/isPointInStroke
-pub fn OffscreenCanvasRenderingContext2D::is_point_in_stroke_path2d(self : OffscreenCanvasRenderingContext2D, path : Path2D, x : Double, y : Double) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_offscreencanvasrenderingcontext2d_is_point_in_stroke_path2d(self, path, x, y)) }))
+pub fn OffscreenCanvasRenderingContext2D::is_point_in_stroke_path2d(
+  self : OffscreenCanvasRenderingContext2D,
+  path : Path2D,
+  x : Double,
+  y : Double,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_offscreencanvasrenderingcontext2d_is_point_in_stroke_path2d(
+          self, path, x, y,
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_fill_text(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, text : String, x : Double, y : Double, max_width : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_fill_text(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  text : String,
+  x : Double,
+  y : Double,
+  max_width : @JsRuntime.Any,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, text, x, y, max_width) => offscreencanvasrenderingcontext2d_self.fillText(text, x, y, max_width)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.fillText()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/fillText
-pub fn OffscreenCanvasRenderingContext2D::fill_text(self : OffscreenCanvasRenderingContext2D, text : String, x : Double, y : Double, max_width? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_fill_text(self, text, x, y, @JsRuntime.from_option_undef(max_width))
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::fill_text(
+  self : OffscreenCanvasRenderingContext2D,
+  text : String,
+  x : Double,
+  y : Double,
+  max_width? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_fill_text(
+        self,
+        text,
+        x,
+        y,
+        @JsRuntime.from_option_undef(max_width),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_stroke_text(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, text : String, x : Double, y : Double, max_width : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_stroke_text(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  text : String,
+  x : Double,
+  y : Double,
+  max_width : @JsRuntime.Any,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, text, x, y, max_width) => offscreencanvasrenderingcontext2d_self.strokeText(text, x, y, max_width)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.strokeText()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/strokeText
-pub fn OffscreenCanvasRenderingContext2D::stroke_text(self : OffscreenCanvasRenderingContext2D, text : String, x : Double, y : Double, max_width? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_stroke_text(self, text, x, y, @JsRuntime.from_option_undef(max_width))
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::stroke_text(
+  self : OffscreenCanvasRenderingContext2D,
+  text : String,
+  x : Double,
+  y : Double,
+  max_width? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_stroke_text(
+        self,
+        text,
+        x,
+        y,
+        @JsRuntime.from_option_undef(max_width),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_measure_text(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, text : String) -> TextMetrics =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_measure_text(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  text : String,
+) -> TextMetrics =
   #| (offscreencanvasrenderingcontext2d_self, text) => offscreencanvasrenderingcontext2d_self.measureText(text)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.measureText()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/measureText
-pub fn OffscreenCanvasRenderingContext2D::measure_text(self : OffscreenCanvasRenderingContext2D, text : String) -> TextMetrics raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_offscreencanvasrenderingcontext2d_measure_text(self, text)) }))
+pub fn OffscreenCanvasRenderingContext2D::measure_text(
+  self : OffscreenCanvasRenderingContext2D,
+  text : String,
+) -> TextMetrics raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_offscreencanvasrenderingcontext2d_measure_text(self, text),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_draw_image(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, image : @JsRuntime.Any, dx : Double, dy : Double) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_draw_image(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  image : @JsRuntime.Any,
+  dx : Double,
+  dy : Double,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, image, dx, dy) => offscreencanvasrenderingcontext2d_self.drawImage(image, dx, dy)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.drawImage()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/drawImage
-pub fn OffscreenCanvasRenderingContext2D::draw_image(self : OffscreenCanvasRenderingContext2D, image : @JsRuntime.Any, dx : Double, dy : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_draw_image(self, image, dx, dy)
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::draw_image(
+  self : OffscreenCanvasRenderingContext2D,
+  image : @JsRuntime.Any,
+  dx : Double,
+  dy : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_draw_image(self, image, dx, dy)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_draw_image_double(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, image : @JsRuntime.Any, dx : Double, dy : Double, dw : Double, dh : Double) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_draw_image_double(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  image : @JsRuntime.Any,
+  dx : Double,
+  dy : Double,
+  dw : Double,
+  dh : Double,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, image, dx, dy, dw, dh) => offscreencanvasrenderingcontext2d_self.drawImage(image, dx, dy, dw, dh)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.drawImage()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/drawImage
-pub fn OffscreenCanvasRenderingContext2D::draw_image_double(self : OffscreenCanvasRenderingContext2D, image : @JsRuntime.Any, dx : Double, dy : Double, dw : Double, dh : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_draw_image_double(self, image, dx, dy, dw, dh)
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::draw_image_double(
+  self : OffscreenCanvasRenderingContext2D,
+  image : @JsRuntime.Any,
+  dx : Double,
+  dy : Double,
+  dw : Double,
+  dh : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_draw_image_double(
+        self, image, dx, dy, dw, dh,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_draw_image_double_sx(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, image : @JsRuntime.Any, sx : Double, sy : Double, sw : Double, sh : Double, dx : Double, dy : Double, dw : Double, dh : Double) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_draw_image_double_sx(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  image : @JsRuntime.Any,
+  sx : Double,
+  sy : Double,
+  sw : Double,
+  sh : Double,
+  dx : Double,
+  dy : Double,
+  dw : Double,
+  dh : Double,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, image, sx, sy, sw, sh, dx, dy, dw, dh) => offscreencanvasrenderingcontext2d_self.drawImage(image, sx, sy, sw, sh, dx, dy, dw, dh)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.drawImage()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/drawImage
-pub fn OffscreenCanvasRenderingContext2D::draw_image_double_sx(self : OffscreenCanvasRenderingContext2D, image : @JsRuntime.Any, sx : Double, sy : Double, sw : Double, sh : Double, dx : Double, dy : Double, dw : Double, dh : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_draw_image_double_sx(self, image, sx, sy, sw, sh, dx, dy, dw, dh)
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::draw_image_double_sx(
+  self : OffscreenCanvasRenderingContext2D,
+  image : @JsRuntime.Any,
+  sx : Double,
+  sy : Double,
+  sw : Double,
+  sh : Double,
+  dx : Double,
+  dy : Double,
+  dw : Double,
+  dh : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_draw_image_double_sx(
+        self, image, sx, sy, sw, sh, dx, dy, dw, dh,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_create_image_data(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, sw : Int, sh : Int, color_space : @JsRuntime.Any, pixel_format : @JsRuntime.Any) -> ImageData =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_create_image_data(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  sw : Int32,
+  sh : Int32,
+  color_space : @JsRuntime.Any,
+  pixel_format : @JsRuntime.Any,
+) -> ImageData =
   #| (offscreencanvasrenderingcontext2d_self, sw, sh, color_space, pixel_format) => {
   #|   let _i;
   #|   if (color_space !== undefined) (_i || (_i = {})).colorSpace = color_space;
@@ -9135,23 +14695,65 @@ extern "js" fn canvas_offscreencanvasrenderingcontext2d_create_image_data(offscr
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.createImageData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/createImageData
-pub fn OffscreenCanvasRenderingContext2D::create_image_data(self : OffscreenCanvasRenderingContext2D, sw : Int, sh : Int, color_space? : PredefinedColorSpace, pixel_format? : ImageDataPixelFormat) -> ImageData raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_offscreencanvasrenderingcontext2d_create_image_data(self, sw, sh, @JsRuntime.from_option_undef(color_space.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(pixel_format.map(fn(v) { v.to_string() })))) }))
+pub fn OffscreenCanvasRenderingContext2D::create_image_data(
+  self : OffscreenCanvasRenderingContext2D,
+  sw : Int32,
+  sh : Int32,
+  color_space? : PredefinedColorSpace,
+  pixel_format? : ImageDataPixelFormat,
+) -> ImageData raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_offscreencanvasrenderingcontext2d_create_image_data(
+          self,
+          sw,
+          sh,
+          @JsRuntime.from_option_undef(color_space.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(
+            pixel_format.map(fn(v) { v.to_string() }),
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_create_image_data_image_data(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, image_data : ImageData) -> ImageData =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_create_image_data_image_data(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  image_data : ImageData,
+) -> ImageData =
   #| (offscreencanvasrenderingcontext2d_self, image_data) => offscreencanvasrenderingcontext2d_self.createImageData(image_data)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.createImageData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/createImageData
-pub fn OffscreenCanvasRenderingContext2D::create_image_data_image_data(self : OffscreenCanvasRenderingContext2D, image_data : ImageData) -> ImageData raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_offscreencanvasrenderingcontext2d_create_image_data_image_data(self, image_data)) }))
+pub fn OffscreenCanvasRenderingContext2D::create_image_data_image_data(
+  self : OffscreenCanvasRenderingContext2D,
+  image_data : ImageData,
+) -> ImageData raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_offscreencanvasrenderingcontext2d_create_image_data_image_data(
+          self, image_data,
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_image_data(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, sx : Int, sy : Int, sw : Int, sh : Int, color_space : @JsRuntime.Any, pixel_format : @JsRuntime.Any) -> ImageData =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_image_data(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  sx : Int32,
+  sy : Int32,
+  sw : Int32,
+  sh : Int32,
+  color_space : @JsRuntime.Any,
+  pixel_format : @JsRuntime.Any,
+) -> ImageData =
   #| (offscreencanvasrenderingcontext2d_self, sx, sy, sw, sh, color_space, pixel_format) => {
   #|   let _i;
   #|   if (color_space !== undefined) (_i || (_i = {})).colorSpace = color_space;
@@ -9162,553 +14764,1049 @@ extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_image_data(offscreen
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.getImageData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/getImageData
-pub fn OffscreenCanvasRenderingContext2D::get_image_data(self : OffscreenCanvasRenderingContext2D, sx : Int, sy : Int, sw : Int, sh : Int, color_space? : PredefinedColorSpace, pixel_format? : ImageDataPixelFormat) -> ImageData raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_offscreencanvasrenderingcontext2d_get_image_data(self, sx, sy, sw, sh, @JsRuntime.from_option_undef(color_space.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(pixel_format.map(fn(v) { v.to_string() })))) }))
+pub fn OffscreenCanvasRenderingContext2D::get_image_data(
+  self : OffscreenCanvasRenderingContext2D,
+  sx : Int32,
+  sy : Int32,
+  sw : Int32,
+  sh : Int32,
+  color_space? : PredefinedColorSpace,
+  pixel_format? : ImageDataPixelFormat,
+) -> ImageData raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        canvas_offscreencanvasrenderingcontext2d_get_image_data(
+          self,
+          sx,
+          sy,
+          sw,
+          sh,
+          @JsRuntime.from_option_undef(color_space.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(
+            pixel_format.map(fn(v) { v.to_string() }),
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_put_image_data(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, image_data : ImageData, dx : Int, dy : Int) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_put_image_data(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  image_data : ImageData,
+  dx : Int32,
+  dy : Int32,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, image_data, dx, dy) => offscreencanvasrenderingcontext2d_self.putImageData(image_data, dx, dy)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.putImageData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/putImageData
-pub fn OffscreenCanvasRenderingContext2D::put_image_data(self : OffscreenCanvasRenderingContext2D, image_data : ImageData, dx : Int, dy : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_put_image_data(self, image_data, dx, dy)
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::put_image_data(
+  self : OffscreenCanvasRenderingContext2D,
+  image_data : ImageData,
+  dx : Int32,
+  dy : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_put_image_data(
+        self, image_data, dx, dy,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_put_image_data_int(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, image_data : ImageData, dx : Int, dy : Int, dirty_x : Int, dirty_y : Int, dirty_width : Int, dirty_height : Int) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_put_image_data_int(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  image_data : ImageData,
+  dx : Int32,
+  dy : Int32,
+  dirty_x : Int32,
+  dirty_y : Int32,
+  dirty_width : Int32,
+  dirty_height : Int32,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, image_data, dx, dy, dirty_x, dirty_y, dirty_width, dirty_height) => offscreencanvasrenderingcontext2d_self.putImageData(image_data, dx, dy, dirty_x, dirty_y, dirty_width, dirty_height)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.putImageData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/putImageData
-pub fn OffscreenCanvasRenderingContext2D::put_image_data_int(self : OffscreenCanvasRenderingContext2D, image_data : ImageData, dx : Int, dy : Int, dirty_x : Int, dirty_y : Int, dirty_width : Int, dirty_height : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_put_image_data_int(self, image_data, dx, dy, dirty_x, dirty_y, dirty_width, dirty_height)
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::put_image_data_int(
+  self : OffscreenCanvasRenderingContext2D,
+  image_data : ImageData,
+  dx : Int32,
+  dy : Int32,
+  dirty_x : Int32,
+  dirty_y : Int32,
+  dirty_width : Int32,
+  dirty_height : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_put_image_data_int(
+        self, image_data, dx, dy, dirty_x, dirty_y, dirty_width, dirty_height,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_line_width(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> Double =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_line_width(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> Double =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.lineWidth
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.lineWidth`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/lineWidth
-pub fn OffscreenCanvasRenderingContext2D::line_width(self : OffscreenCanvasRenderingContext2D) -> Double {
+pub fn OffscreenCanvasRenderingContext2D::line_width(
+  self : OffscreenCanvasRenderingContext2D,
+) -> Double {
   canvas_offscreencanvasrenderingcontext2d_get_line_width(self)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_line_width(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, value : Double) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_line_width(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  value : Double,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, value) => { offscreencanvasrenderingcontext2d_self.lineWidth = value; }
 
 ///|
 /// Sets `OffscreenCanvasRenderingContext2D.prototype.lineWidth`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/lineWidth
-pub fn OffscreenCanvasRenderingContext2D::set_line_width(self : OffscreenCanvasRenderingContext2D, value : Double) -> Unit {
+pub fn OffscreenCanvasRenderingContext2D::set_line_width(
+  self : OffscreenCanvasRenderingContext2D,
+  value : Double,
+) -> Unit {
   canvas_offscreencanvasrenderingcontext2d_set_line_width(self, value)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_line_cap(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> String =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_line_cap(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> String =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.lineCap
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.lineCap`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/lineCap
-pub fn OffscreenCanvasRenderingContext2D::line_cap(self : OffscreenCanvasRenderingContext2D) -> CanvasLineCap {
-  (match CanvasLineCap::from_string(canvas_offscreencanvasrenderingcontext2d_get_line_cap(self)) { Some(v) => v; None => abort("unexpected CanvasLineCap") })
+pub fn OffscreenCanvasRenderingContext2D::line_cap(
+  self : OffscreenCanvasRenderingContext2D,
+) -> CanvasLineCap {
+  match
+    CanvasLineCap::from_string(
+      canvas_offscreencanvasrenderingcontext2d_get_line_cap(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected CanvasLineCap")
+  }
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_line_cap(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_line_cap(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, value) => { offscreencanvasrenderingcontext2d_self.lineCap = value; }
 
 ///|
 /// Sets `OffscreenCanvasRenderingContext2D.prototype.lineCap`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/lineCap
-pub fn OffscreenCanvasRenderingContext2D::set_line_cap(self : OffscreenCanvasRenderingContext2D, value : CanvasLineCap) -> Unit {
+pub fn OffscreenCanvasRenderingContext2D::set_line_cap(
+  self : OffscreenCanvasRenderingContext2D,
+  value : CanvasLineCap,
+) -> Unit {
   canvas_offscreencanvasrenderingcontext2d_set_line_cap(self, value.to_string())
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_line_join(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> String =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_line_join(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> String =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.lineJoin
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.lineJoin`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/lineJoin
-pub fn OffscreenCanvasRenderingContext2D::line_join(self : OffscreenCanvasRenderingContext2D) -> CanvasLineJoin {
-  (match CanvasLineJoin::from_string(canvas_offscreencanvasrenderingcontext2d_get_line_join(self)) { Some(v) => v; None => abort("unexpected CanvasLineJoin") })
+pub fn OffscreenCanvasRenderingContext2D::line_join(
+  self : OffscreenCanvasRenderingContext2D,
+) -> CanvasLineJoin {
+  match
+    CanvasLineJoin::from_string(
+      canvas_offscreencanvasrenderingcontext2d_get_line_join(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected CanvasLineJoin")
+  }
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_line_join(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_line_join(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, value) => { offscreencanvasrenderingcontext2d_self.lineJoin = value; }
 
 ///|
 /// Sets `OffscreenCanvasRenderingContext2D.prototype.lineJoin`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/lineJoin
-pub fn OffscreenCanvasRenderingContext2D::set_line_join(self : OffscreenCanvasRenderingContext2D, value : CanvasLineJoin) -> Unit {
-  canvas_offscreencanvasrenderingcontext2d_set_line_join(self, value.to_string())
+pub fn OffscreenCanvasRenderingContext2D::set_line_join(
+  self : OffscreenCanvasRenderingContext2D,
+  value : CanvasLineJoin,
+) -> Unit {
+  canvas_offscreencanvasrenderingcontext2d_set_line_join(
+    self,
+    value.to_string(),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_miter_limit(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> Double =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_miter_limit(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> Double =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.miterLimit
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.miterLimit`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/miterLimit
-pub fn OffscreenCanvasRenderingContext2D::miter_limit(self : OffscreenCanvasRenderingContext2D) -> Double {
+pub fn OffscreenCanvasRenderingContext2D::miter_limit(
+  self : OffscreenCanvasRenderingContext2D,
+) -> Double {
   canvas_offscreencanvasrenderingcontext2d_get_miter_limit(self)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_miter_limit(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, value : Double) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_miter_limit(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  value : Double,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, value) => { offscreencanvasrenderingcontext2d_self.miterLimit = value; }
 
 ///|
 /// Sets `OffscreenCanvasRenderingContext2D.prototype.miterLimit`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/miterLimit
-pub fn OffscreenCanvasRenderingContext2D::set_miter_limit(self : OffscreenCanvasRenderingContext2D, value : Double) -> Unit {
+pub fn OffscreenCanvasRenderingContext2D::set_miter_limit(
+  self : OffscreenCanvasRenderingContext2D,
+  value : Double,
+) -> Unit {
   canvas_offscreencanvasrenderingcontext2d_set_miter_limit(self, value)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_line_dash(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, segments : FixedArray[Double]) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_line_dash(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  segments : FixedArray[Double],
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, segments) => offscreencanvasrenderingcontext2d_self.setLineDash(segments)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.setLineDash()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/setLineDash
-pub fn OffscreenCanvasRenderingContext2D::set_line_dash(self : OffscreenCanvasRenderingContext2D, segments : ArrayView[Double]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_set_line_dash(self, FixedArray::from_array(segments))
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::set_line_dash(
+  self : OffscreenCanvasRenderingContext2D,
+  segments : ArrayView[Double],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_set_line_dash(
+        self,
+        FixedArray::from_array(segments),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_line_dash(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> FixedArray[Double] =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_line_dash(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> FixedArray[Double] =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.getLineDash()
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.getLineDash()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/getLineDash
-pub fn OffscreenCanvasRenderingContext2D::get_line_dash(self : OffscreenCanvasRenderingContext2D) -> Array[Double] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(canvas_offscreencanvasrenderingcontext2d_get_line_dash(self)) })))
+pub fn OffscreenCanvasRenderingContext2D::get_line_dash(
+  self : OffscreenCanvasRenderingContext2D,
+) -> Array[Double] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          canvas_offscreencanvasrenderingcontext2d_get_line_dash(self),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_line_dash_offset(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> Double =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_line_dash_offset(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> Double =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.lineDashOffset
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.lineDashOffset`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/lineDashOffset
-pub fn OffscreenCanvasRenderingContext2D::line_dash_offset(self : OffscreenCanvasRenderingContext2D) -> Double {
+pub fn OffscreenCanvasRenderingContext2D::line_dash_offset(
+  self : OffscreenCanvasRenderingContext2D,
+) -> Double {
   canvas_offscreencanvasrenderingcontext2d_get_line_dash_offset(self)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_line_dash_offset(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, value : Double) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_line_dash_offset(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  value : Double,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, value) => { offscreencanvasrenderingcontext2d_self.lineDashOffset = value; }
 
 ///|
 /// Sets `OffscreenCanvasRenderingContext2D.prototype.lineDashOffset`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/lineDashOffset
-pub fn OffscreenCanvasRenderingContext2D::set_line_dash_offset(self : OffscreenCanvasRenderingContext2D, value : Double) -> Unit {
+pub fn OffscreenCanvasRenderingContext2D::set_line_dash_offset(
+  self : OffscreenCanvasRenderingContext2D,
+  value : Double,
+) -> Unit {
   canvas_offscreencanvasrenderingcontext2d_set_line_dash_offset(self, value)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_lang(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> String =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_lang(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> String =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.lang
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.lang`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/lang
-pub fn OffscreenCanvasRenderingContext2D::lang(self : OffscreenCanvasRenderingContext2D) -> String {
+pub fn OffscreenCanvasRenderingContext2D::lang(
+  self : OffscreenCanvasRenderingContext2D,
+) -> String {
   canvas_offscreencanvasrenderingcontext2d_get_lang(self)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_lang(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_lang(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, value) => { offscreencanvasrenderingcontext2d_self.lang = value; }
 
 ///|
 /// Sets `OffscreenCanvasRenderingContext2D.prototype.lang`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/lang
-pub fn OffscreenCanvasRenderingContext2D::set_lang(self : OffscreenCanvasRenderingContext2D, value : String) -> Unit {
+pub fn OffscreenCanvasRenderingContext2D::set_lang(
+  self : OffscreenCanvasRenderingContext2D,
+  value : String,
+) -> Unit {
   canvas_offscreencanvasrenderingcontext2d_set_lang(self, value)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_font(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> String =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_font(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> String =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.font
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.font`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/font
-pub fn OffscreenCanvasRenderingContext2D::font(self : OffscreenCanvasRenderingContext2D) -> String {
+pub fn OffscreenCanvasRenderingContext2D::font(
+  self : OffscreenCanvasRenderingContext2D,
+) -> String {
   canvas_offscreencanvasrenderingcontext2d_get_font(self)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_font(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_font(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, value) => { offscreencanvasrenderingcontext2d_self.font = value; }
 
 ///|
 /// Sets `OffscreenCanvasRenderingContext2D.prototype.font`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/font
-pub fn OffscreenCanvasRenderingContext2D::set_font(self : OffscreenCanvasRenderingContext2D, value : String) -> Unit {
+pub fn OffscreenCanvasRenderingContext2D::set_font(
+  self : OffscreenCanvasRenderingContext2D,
+  value : String,
+) -> Unit {
   canvas_offscreencanvasrenderingcontext2d_set_font(self, value)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_text_align(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> String =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_text_align(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> String =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.textAlign
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.textAlign`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/textAlign
-pub fn OffscreenCanvasRenderingContext2D::text_align(self : OffscreenCanvasRenderingContext2D) -> CanvasTextAlign {
-  (match CanvasTextAlign::from_string(canvas_offscreencanvasrenderingcontext2d_get_text_align(self)) { Some(v) => v; None => abort("unexpected CanvasTextAlign") })
+pub fn OffscreenCanvasRenderingContext2D::text_align(
+  self : OffscreenCanvasRenderingContext2D,
+) -> CanvasTextAlign {
+  match
+    CanvasTextAlign::from_string(
+      canvas_offscreencanvasrenderingcontext2d_get_text_align(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected CanvasTextAlign")
+  }
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_text_align(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_text_align(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, value) => { offscreencanvasrenderingcontext2d_self.textAlign = value; }
 
 ///|
 /// Sets `OffscreenCanvasRenderingContext2D.prototype.textAlign`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/textAlign
-pub fn OffscreenCanvasRenderingContext2D::set_text_align(self : OffscreenCanvasRenderingContext2D, value : CanvasTextAlign) -> Unit {
-  canvas_offscreencanvasrenderingcontext2d_set_text_align(self, value.to_string())
+pub fn OffscreenCanvasRenderingContext2D::set_text_align(
+  self : OffscreenCanvasRenderingContext2D,
+  value : CanvasTextAlign,
+) -> Unit {
+  canvas_offscreencanvasrenderingcontext2d_set_text_align(
+    self,
+    value.to_string(),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_text_baseline(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> String =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_text_baseline(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> String =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.textBaseline
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.textBaseline`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/textBaseline
-pub fn OffscreenCanvasRenderingContext2D::text_baseline(self : OffscreenCanvasRenderingContext2D) -> CanvasTextBaseline {
-  (match CanvasTextBaseline::from_string(canvas_offscreencanvasrenderingcontext2d_get_text_baseline(self)) { Some(v) => v; None => abort("unexpected CanvasTextBaseline") })
+pub fn OffscreenCanvasRenderingContext2D::text_baseline(
+  self : OffscreenCanvasRenderingContext2D,
+) -> CanvasTextBaseline {
+  match
+    CanvasTextBaseline::from_string(
+      canvas_offscreencanvasrenderingcontext2d_get_text_baseline(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected CanvasTextBaseline")
+  }
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_text_baseline(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_text_baseline(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, value) => { offscreencanvasrenderingcontext2d_self.textBaseline = value; }
 
 ///|
 /// Sets `OffscreenCanvasRenderingContext2D.prototype.textBaseline`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/textBaseline
-pub fn OffscreenCanvasRenderingContext2D::set_text_baseline(self : OffscreenCanvasRenderingContext2D, value : CanvasTextBaseline) -> Unit {
-  canvas_offscreencanvasrenderingcontext2d_set_text_baseline(self, value.to_string())
+pub fn OffscreenCanvasRenderingContext2D::set_text_baseline(
+  self : OffscreenCanvasRenderingContext2D,
+  value : CanvasTextBaseline,
+) -> Unit {
+  canvas_offscreencanvasrenderingcontext2d_set_text_baseline(
+    self,
+    value.to_string(),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_direction(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> String =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_direction(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> String =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.direction
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.direction`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/direction
-pub fn OffscreenCanvasRenderingContext2D::direction(self : OffscreenCanvasRenderingContext2D) -> CanvasDirection {
-  (match CanvasDirection::from_string(canvas_offscreencanvasrenderingcontext2d_get_direction(self)) { Some(v) => v; None => abort("unexpected CanvasDirection") })
+pub fn OffscreenCanvasRenderingContext2D::direction(
+  self : OffscreenCanvasRenderingContext2D,
+) -> CanvasDirection {
+  match
+    CanvasDirection::from_string(
+      canvas_offscreencanvasrenderingcontext2d_get_direction(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected CanvasDirection")
+  }
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_direction(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_direction(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, value) => { offscreencanvasrenderingcontext2d_self.direction = value; }
 
 ///|
 /// Sets `OffscreenCanvasRenderingContext2D.prototype.direction`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/direction
-pub fn OffscreenCanvasRenderingContext2D::set_direction(self : OffscreenCanvasRenderingContext2D, value : CanvasDirection) -> Unit {
-  canvas_offscreencanvasrenderingcontext2d_set_direction(self, value.to_string())
+pub fn OffscreenCanvasRenderingContext2D::set_direction(
+  self : OffscreenCanvasRenderingContext2D,
+  value : CanvasDirection,
+) -> Unit {
+  canvas_offscreencanvasrenderingcontext2d_set_direction(
+    self,
+    value.to_string(),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_letter_spacing(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> String =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_letter_spacing(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> String =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.letterSpacing
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.letterSpacing`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/letterSpacing
-pub fn OffscreenCanvasRenderingContext2D::letter_spacing(self : OffscreenCanvasRenderingContext2D) -> String {
+pub fn OffscreenCanvasRenderingContext2D::letter_spacing(
+  self : OffscreenCanvasRenderingContext2D,
+) -> String {
   canvas_offscreencanvasrenderingcontext2d_get_letter_spacing(self)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_letter_spacing(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_letter_spacing(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, value) => { offscreencanvasrenderingcontext2d_self.letterSpacing = value; }
 
 ///|
 /// Sets `OffscreenCanvasRenderingContext2D.prototype.letterSpacing`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/letterSpacing
-pub fn OffscreenCanvasRenderingContext2D::set_letter_spacing(self : OffscreenCanvasRenderingContext2D, value : String) -> Unit {
+pub fn OffscreenCanvasRenderingContext2D::set_letter_spacing(
+  self : OffscreenCanvasRenderingContext2D,
+  value : String,
+) -> Unit {
   canvas_offscreencanvasrenderingcontext2d_set_letter_spacing(self, value)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_font_kerning(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> String =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_font_kerning(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> String =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.fontKerning
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.fontKerning`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/fontKerning
-pub fn OffscreenCanvasRenderingContext2D::font_kerning(self : OffscreenCanvasRenderingContext2D) -> CanvasFontKerning {
-  (match CanvasFontKerning::from_string(canvas_offscreencanvasrenderingcontext2d_get_font_kerning(self)) { Some(v) => v; None => abort("unexpected CanvasFontKerning") })
+pub fn OffscreenCanvasRenderingContext2D::font_kerning(
+  self : OffscreenCanvasRenderingContext2D,
+) -> CanvasFontKerning {
+  match
+    CanvasFontKerning::from_string(
+      canvas_offscreencanvasrenderingcontext2d_get_font_kerning(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected CanvasFontKerning")
+  }
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_font_kerning(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_font_kerning(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, value) => { offscreencanvasrenderingcontext2d_self.fontKerning = value; }
 
 ///|
 /// Sets `OffscreenCanvasRenderingContext2D.prototype.fontKerning`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/fontKerning
-pub fn OffscreenCanvasRenderingContext2D::set_font_kerning(self : OffscreenCanvasRenderingContext2D, value : CanvasFontKerning) -> Unit {
-  canvas_offscreencanvasrenderingcontext2d_set_font_kerning(self, value.to_string())
+pub fn OffscreenCanvasRenderingContext2D::set_font_kerning(
+  self : OffscreenCanvasRenderingContext2D,
+  value : CanvasFontKerning,
+) -> Unit {
+  canvas_offscreencanvasrenderingcontext2d_set_font_kerning(
+    self,
+    value.to_string(),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_font_stretch(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> String =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_font_stretch(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> String =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.fontStretch
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.fontStretch`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/fontStretch
-pub fn OffscreenCanvasRenderingContext2D::font_stretch(self : OffscreenCanvasRenderingContext2D) -> CanvasFontStretch {
-  (match CanvasFontStretch::from_string(canvas_offscreencanvasrenderingcontext2d_get_font_stretch(self)) { Some(v) => v; None => abort("unexpected CanvasFontStretch") })
+pub fn OffscreenCanvasRenderingContext2D::font_stretch(
+  self : OffscreenCanvasRenderingContext2D,
+) -> CanvasFontStretch {
+  match
+    CanvasFontStretch::from_string(
+      canvas_offscreencanvasrenderingcontext2d_get_font_stretch(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected CanvasFontStretch")
+  }
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_font_stretch(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_font_stretch(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, value) => { offscreencanvasrenderingcontext2d_self.fontStretch = value; }
 
 ///|
 /// Sets `OffscreenCanvasRenderingContext2D.prototype.fontStretch`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/fontStretch
-pub fn OffscreenCanvasRenderingContext2D::set_font_stretch(self : OffscreenCanvasRenderingContext2D, value : CanvasFontStretch) -> Unit {
-  canvas_offscreencanvasrenderingcontext2d_set_font_stretch(self, value.to_string())
+pub fn OffscreenCanvasRenderingContext2D::set_font_stretch(
+  self : OffscreenCanvasRenderingContext2D,
+  value : CanvasFontStretch,
+) -> Unit {
+  canvas_offscreencanvasrenderingcontext2d_set_font_stretch(
+    self,
+    value.to_string(),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_font_variant_caps(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> String =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_font_variant_caps(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> String =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.fontVariantCaps
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.fontVariantCaps`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/fontVariantCaps
-pub fn OffscreenCanvasRenderingContext2D::font_variant_caps(self : OffscreenCanvasRenderingContext2D) -> CanvasFontVariantCaps {
-  (match CanvasFontVariantCaps::from_string(canvas_offscreencanvasrenderingcontext2d_get_font_variant_caps(self)) { Some(v) => v; None => abort("unexpected CanvasFontVariantCaps") })
+pub fn OffscreenCanvasRenderingContext2D::font_variant_caps(
+  self : OffscreenCanvasRenderingContext2D,
+) -> CanvasFontVariantCaps {
+  match
+    CanvasFontVariantCaps::from_string(
+      canvas_offscreencanvasrenderingcontext2d_get_font_variant_caps(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected CanvasFontVariantCaps")
+  }
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_font_variant_caps(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_font_variant_caps(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, value) => { offscreencanvasrenderingcontext2d_self.fontVariantCaps = value; }
 
 ///|
 /// Sets `OffscreenCanvasRenderingContext2D.prototype.fontVariantCaps`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/fontVariantCaps
-pub fn OffscreenCanvasRenderingContext2D::set_font_variant_caps(self : OffscreenCanvasRenderingContext2D, value : CanvasFontVariantCaps) -> Unit {
-  canvas_offscreencanvasrenderingcontext2d_set_font_variant_caps(self, value.to_string())
+pub fn OffscreenCanvasRenderingContext2D::set_font_variant_caps(
+  self : OffscreenCanvasRenderingContext2D,
+  value : CanvasFontVariantCaps,
+) -> Unit {
+  canvas_offscreencanvasrenderingcontext2d_set_font_variant_caps(
+    self,
+    value.to_string(),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_text_rendering(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> String =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_text_rendering(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> String =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.textRendering
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.textRendering`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/textRendering
-pub fn OffscreenCanvasRenderingContext2D::text_rendering(self : OffscreenCanvasRenderingContext2D) -> CanvasTextRendering {
-  (match CanvasTextRendering::from_string(canvas_offscreencanvasrenderingcontext2d_get_text_rendering(self)) { Some(v) => v; None => abort("unexpected CanvasTextRendering") })
+pub fn OffscreenCanvasRenderingContext2D::text_rendering(
+  self : OffscreenCanvasRenderingContext2D,
+) -> CanvasTextRendering {
+  match
+    CanvasTextRendering::from_string(
+      canvas_offscreencanvasrenderingcontext2d_get_text_rendering(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected CanvasTextRendering")
+  }
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_text_rendering(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_text_rendering(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, value) => { offscreencanvasrenderingcontext2d_self.textRendering = value; }
 
 ///|
 /// Sets `OffscreenCanvasRenderingContext2D.prototype.textRendering`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/textRendering
-pub fn OffscreenCanvasRenderingContext2D::set_text_rendering(self : OffscreenCanvasRenderingContext2D, value : CanvasTextRendering) -> Unit {
-  canvas_offscreencanvasrenderingcontext2d_set_text_rendering(self, value.to_string())
+pub fn OffscreenCanvasRenderingContext2D::set_text_rendering(
+  self : OffscreenCanvasRenderingContext2D,
+  value : CanvasTextRendering,
+) -> Unit {
+  canvas_offscreencanvasrenderingcontext2d_set_text_rendering(
+    self,
+    value.to_string(),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_word_spacing(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> String =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_get_word_spacing(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> String =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.wordSpacing
 
 ///|
 /// Reads `OffscreenCanvasRenderingContext2D.prototype.wordSpacing`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/wordSpacing
-pub fn OffscreenCanvasRenderingContext2D::word_spacing(self : OffscreenCanvasRenderingContext2D) -> String {
+pub fn OffscreenCanvasRenderingContext2D::word_spacing(
+  self : OffscreenCanvasRenderingContext2D,
+) -> String {
   canvas_offscreencanvasrenderingcontext2d_get_word_spacing(self)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_word_spacing(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, value : String) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_set_word_spacing(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  value : String,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, value) => { offscreencanvasrenderingcontext2d_self.wordSpacing = value; }
 
 ///|
 /// Sets `OffscreenCanvasRenderingContext2D.prototype.wordSpacing`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/wordSpacing
-pub fn OffscreenCanvasRenderingContext2D::set_word_spacing(self : OffscreenCanvasRenderingContext2D, value : String) -> Unit {
+pub fn OffscreenCanvasRenderingContext2D::set_word_spacing(
+  self : OffscreenCanvasRenderingContext2D,
+  value : String,
+) -> Unit {
   canvas_offscreencanvasrenderingcontext2d_set_word_spacing(self, value)
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_close_path(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_close_path(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self) => offscreencanvasrenderingcontext2d_self.closePath()
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.closePath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/closePath
-pub fn OffscreenCanvasRenderingContext2D::close_path(self : OffscreenCanvasRenderingContext2D) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_close_path(self)
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::close_path(
+  self : OffscreenCanvasRenderingContext2D,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_close_path(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_move_to(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, x : Double, y : Double) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_move_to(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, x, y) => offscreencanvasrenderingcontext2d_self.moveTo(x, y)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.moveTo()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/moveTo
-pub fn OffscreenCanvasRenderingContext2D::move_to(self : OffscreenCanvasRenderingContext2D, x : Double, y : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_move_to(self, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::move_to(
+  self : OffscreenCanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_move_to(self, x, y)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_line_to(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, x : Double, y : Double) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_line_to(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, x, y) => offscreencanvasrenderingcontext2d_self.lineTo(x, y)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.lineTo()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/lineTo
-pub fn OffscreenCanvasRenderingContext2D::line_to(self : OffscreenCanvasRenderingContext2D, x : Double, y : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_line_to(self, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::line_to(
+  self : OffscreenCanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_line_to(self, x, y)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_quadratic_curve_to(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, cpx : Double, cpy : Double, x : Double, y : Double) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_quadratic_curve_to(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  cpx : Double,
+  cpy : Double,
+  x : Double,
+  y : Double,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, cpx, cpy, x, y) => offscreencanvasrenderingcontext2d_self.quadraticCurveTo(cpx, cpy, x, y)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.quadraticCurveTo()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/quadraticCurveTo
-pub fn OffscreenCanvasRenderingContext2D::quadratic_curve_to(self : OffscreenCanvasRenderingContext2D, cpx : Double, cpy : Double, x : Double, y : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_quadratic_curve_to(self, cpx, cpy, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::quadratic_curve_to(
+  self : OffscreenCanvasRenderingContext2D,
+  cpx : Double,
+  cpy : Double,
+  x : Double,
+  y : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_quadratic_curve_to(
+        self, cpx, cpy, x, y,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_bezier_curve_to(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, cp1x : Double, cp1y : Double, cp2x : Double, cp2y : Double, x : Double, y : Double) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_bezier_curve_to(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  cp1x : Double,
+  cp1y : Double,
+  cp2x : Double,
+  cp2y : Double,
+  x : Double,
+  y : Double,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, cp1x, cp1y, cp2x, cp2y, x, y) => offscreencanvasrenderingcontext2d_self.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, x, y)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.bezierCurveTo()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/bezierCurveTo
-pub fn OffscreenCanvasRenderingContext2D::bezier_curve_to(self : OffscreenCanvasRenderingContext2D, cp1x : Double, cp1y : Double, cp2x : Double, cp2y : Double, x : Double, y : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_bezier_curve_to(self, cp1x, cp1y, cp2x, cp2y, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::bezier_curve_to(
+  self : OffscreenCanvasRenderingContext2D,
+  cp1x : Double,
+  cp1y : Double,
+  cp2x : Double,
+  cp2y : Double,
+  x : Double,
+  y : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_bezier_curve_to(
+        self, cp1x, cp1y, cp2x, cp2y, x, y,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_arc_to(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, x1 : Double, y1 : Double, x2 : Double, y2 : Double, radius : Double) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_arc_to(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  x1 : Double,
+  y1 : Double,
+  x2 : Double,
+  y2 : Double,
+  radius : Double,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, x1, y1, x2, y2, radius) => offscreencanvasrenderingcontext2d_self.arcTo(x1, y1, x2, y2, radius)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.arcTo()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/arcTo
-pub fn OffscreenCanvasRenderingContext2D::arc_to(self : OffscreenCanvasRenderingContext2D, x1 : Double, y1 : Double, x2 : Double, y2 : Double, radius : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_arc_to(self, x1, y1, x2, y2, radius)
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::arc_to(
+  self : OffscreenCanvasRenderingContext2D,
+  x1 : Double,
+  y1 : Double,
+  x2 : Double,
+  y2 : Double,
+  radius : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_arc_to(
+        self, x1, y1, x2, y2, radius,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_rect(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, x : Double, y : Double, w : Double, h : Double) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_rect(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, x, y, w, h) => offscreencanvasrenderingcontext2d_self.rect(x, y, w, h)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.rect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/rect
-pub fn OffscreenCanvasRenderingContext2D::rect(self : OffscreenCanvasRenderingContext2D, x : Double, y : Double, w : Double, h : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_rect(self, x, y, w, h)
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::rect(
+  self : OffscreenCanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_rect(self, x, y, w, h)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_round_rect(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, x : Double, y : Double, w : Double, h : Double, radii : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_round_rect(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+  radii : @JsRuntime.Any,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, x, y, w, h, radii) => offscreencanvasrenderingcontext2d_self.roundRect(x, y, w, h, radii)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.roundRect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/roundRect
-pub fn OffscreenCanvasRenderingContext2D::round_rect(self : OffscreenCanvasRenderingContext2D, x : Double, y : Double, w : Double, h : Double, radii? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_round_rect(self, x, y, w, h, @JsRuntime.from_option_undef(radii))
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::round_rect(
+  self : OffscreenCanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  w : Double,
+  h : Double,
+  radii? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_round_rect(
+        self,
+        x,
+        y,
+        w,
+        h,
+        @JsRuntime.from_option_undef(radii),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_arc(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, x : Double, y : Double, radius : Double, start_angle : Double, end_angle : Double, counterclockwise : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_arc(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  radius : Double,
+  start_angle : Double,
+  end_angle : Double,
+  counterclockwise : @JsRuntime.Any,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, x, y, radius, start_angle, end_angle, counterclockwise) => offscreencanvasrenderingcontext2d_self.arc(x, y, radius, start_angle, end_angle, counterclockwise)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.arc()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/arc
-pub fn OffscreenCanvasRenderingContext2D::arc(self : OffscreenCanvasRenderingContext2D, x : Double, y : Double, radius : Double, start_angle : Double, end_angle : Double, counterclockwise? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_arc(self, x, y, radius, start_angle, end_angle, @JsRuntime.from_option_undef(counterclockwise))
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::arc(
+  self : OffscreenCanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  radius : Double,
+  start_angle : Double,
+  end_angle : Double,
+  counterclockwise? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_arc(
+        self,
+        x,
+        y,
+        radius,
+        start_angle,
+        end_angle,
+        @JsRuntime.from_option_undef(counterclockwise),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn canvas_offscreencanvasrenderingcontext2d_ellipse(offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D, x : Double, y : Double, radius_x : Double, radius_y : Double, rotation : Double, start_angle : Double, end_angle : Double, counterclockwise : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_offscreencanvasrenderingcontext2d_ellipse(
+  offscreencanvasrenderingcontext2d_self : OffscreenCanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  radius_x : Double,
+  radius_y : Double,
+  rotation : Double,
+  start_angle : Double,
+  end_angle : Double,
+  counterclockwise : @JsRuntime.Any,
+) -> Unit =
   #| (offscreencanvasrenderingcontext2d_self, x, y, radius_x, radius_y, rotation, start_angle, end_angle, counterclockwise) => offscreencanvasrenderingcontext2d_self.ellipse(x, y, radius_x, radius_y, rotation, start_angle, end_angle, counterclockwise)
 
 ///|
 /// Calls `OffscreenCanvasRenderingContext2D.prototype.ellipse()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D/ellipse
-pub fn OffscreenCanvasRenderingContext2D::ellipse(self : OffscreenCanvasRenderingContext2D, x : Double, y : Double, radius_x : Double, radius_y : Double, rotation : Double, start_angle : Double, end_angle : Double, counterclockwise? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    canvas_offscreencanvasrenderingcontext2d_ellipse(self, x, y, radius_x, radius_y, rotation, start_angle, end_angle, @JsRuntime.from_option_undef(counterclockwise))
-    @JsRuntime.undefined()
-  }))
+pub fn OffscreenCanvasRenderingContext2D::ellipse(
+  self : OffscreenCanvasRenderingContext2D,
+  x : Double,
+  y : Double,
+  radius_x : Double,
+  radius_y : Double,
+  rotation : Double,
+  start_angle : Double,
+  end_angle : Double,
+  counterclockwise? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      canvas_offscreencanvasrenderingcontext2d_ellipse(
+        self,
+        x,
+        y,
+        radius_x,
+        radius_y,
+        rotation,
+        start_angle,
+        end_angle,
+        @JsRuntime.from_option_undef(counterclockwise),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -9728,9 +15826,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_probe() {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "Canvas is not available on this JavaScript host",
+      "NotSupportedError", "Canvas is not available on this JavaScript host",
     )
   }
 }
-

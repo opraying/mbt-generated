@@ -14,7 +14,9 @@ pub fn EventListener::as_any(self : EventListener) -> @JsRuntime.Any = "%identit
 ///|
 /// `EventListener` implements `@JsRuntime.JsValue`.
 /// Docs: https://dom.spec.whatwg.org/#events
-pub impl @JsRuntime.JsValue for EventListener with as_any(self : EventListener) {
+pub impl @JsRuntime.JsValue for EventListener with fn as_any(
+  self : EventListener,
+) {
   self.as_any()
 }
 
@@ -41,7 +43,7 @@ pub fn EventListener::from_raw(raw : @JsRuntime.Any) -> EventListener = "%identi
 /// Implemented by `Event` and every interface inheriting from it.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Event
 pub(open) trait IsEvent {
-  as_event(Self) -> Event
+  fn as_event(Self) -> Event
 }
 
 ///|
@@ -54,7 +56,7 @@ pub fn Event::as_event(self : Event) -> Event {
 ///|
 /// `Event` is its own `IsEvent`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Event
-pub impl IsEvent for Event with as_event(self : Event) {
+pub impl IsEvent for Event with fn as_event(self : Event) {
   self
 }
 
@@ -72,7 +74,7 @@ pub fn Event::as_any(self : Event) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Event` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Event
-pub impl @JsRuntime.JsValue for Event with as_any(self : Event) {
+pub impl @JsRuntime.JsValue for Event with fn as_any(self : Event) {
   self.as_any()
 }
 
@@ -93,7 +95,12 @@ pub fn[S : @JsRuntime.JsValue] Event::cast(value : S) -> Event? {
 }
 
 ///|
-extern "js" fn event_event_new(type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, composed : @JsRuntime.Any) -> Event =
+extern "js" fn event_event_new(
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  composed : @JsRuntime.Any,
+) -> Event =
   #| (type_, bubbles, cancelable, composed) => {
   #|   let _i;
   #|   if (bubbles !== undefined) (_i || (_i = {})).bubbles = bubbles;
@@ -105,8 +112,24 @@ extern "js" fn event_event_new(type_ : String, bubbles : @JsRuntime.Any, cancela
 ///|
 /// Creates a `Event` (`new Event(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Event/Event
-pub fn Event::new(type_ : String, bubbles? : Bool, cancelable? : Bool, composed? : Bool) -> Event raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(event_event_new(type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(composed))) }))
+pub fn Event::new(
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  composed? : Bool,
+) -> Event raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        event_event_new(
+          type_,
+          @JsRuntime.from_option_undef(bubbles),
+          @JsRuntime.from_option_undef(cancelable),
+          @JsRuntime.from_option_undef(composed),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -132,7 +155,9 @@ pub fn Event::target(self : Event) -> EventTarget? {
 }
 
 ///|
-extern "js" fn event_event_get_source_element(event_self : Event) -> @JsRuntime.Any =
+extern "js" fn event_event_get_source_element(
+  event_self : Event,
+) -> @JsRuntime.Any =
   #| (event_self) => event_self.srcElement
 
 ///|
@@ -143,7 +168,9 @@ pub fn Event::source_element(self : Event) -> EventTarget? {
 }
 
 ///|
-extern "js" fn event_event_get_current_target(event_self : Event) -> @JsRuntime.Any =
+extern "js" fn event_event_get_current_target(
+  event_self : Event,
+) -> @JsRuntime.Any =
   #| (event_self) => event_self.currentTarget
 
 ///|
@@ -154,14 +181,24 @@ pub fn Event::current_target(self : Event) -> EventTarget? {
 }
 
 ///|
-extern "js" fn event_event_composed_path(event_self : Event) -> FixedArray[EventTarget] =
+extern "js" fn event_event_composed_path(
+  event_self : Event,
+) -> FixedArray[EventTarget] =
   #| (event_self) => event_self.composedPath()
 
 ///|
 /// Calls `Event.prototype.composedPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Event/composedPath
-pub fn Event::composed_path(self : Event) -> Array[EventTarget] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(event_event_composed_path(self)) })))
+pub fn Event::composed_path(
+  self : Event,
+) -> Array[EventTarget] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(event_event_composed_path(self))
+      }),
+    ),
+  )
 }
 
 ///|
@@ -171,7 +208,7 @@ extern "js" fn event_event_const_none() -> @JsRuntime.Any =
 ///|
 /// The constant `Event.NONE`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Event
-pub fn Event::none() -> Int {
+pub fn Event::none() -> Int32 {
   @JsRuntime.to_int32(event_event_const_none())
 }
 
@@ -182,7 +219,7 @@ extern "js" fn event_event_const_capturing_phase() -> @JsRuntime.Any =
 ///|
 /// The constant `Event.CAPTURING_PHASE`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Event
-pub fn Event::capturing_phase() -> Int {
+pub fn Event::capturing_phase() -> Int32 {
   @JsRuntime.to_int32(event_event_const_capturing_phase())
 }
 
@@ -193,7 +230,7 @@ extern "js" fn event_event_const_at_target() -> @JsRuntime.Any =
 ///|
 /// The constant `Event.AT_TARGET`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Event
-pub fn Event::at_target() -> Int {
+pub fn Event::at_target() -> Int32 {
   @JsRuntime.to_int32(event_event_const_at_target())
 }
 
@@ -204,18 +241,20 @@ extern "js" fn event_event_const_bubbling_phase() -> @JsRuntime.Any =
 ///|
 /// The constant `Event.BUBBLING_PHASE`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Event
-pub fn Event::bubbling_phase() -> Int {
+pub fn Event::bubbling_phase() -> Int32 {
   @JsRuntime.to_int32(event_event_const_bubbling_phase())
 }
 
 ///|
-extern "js" fn event_event_get_event_phase(event_self : Event) -> @JsRuntime.Any =
+extern "js" fn event_event_get_event_phase(
+  event_self : Event,
+) -> @JsRuntime.Any =
   #| (event_self) => ((event_self.eventPhase) | 0)
 
 ///|
 /// Reads `Event.prototype.eventPhase`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Event/eventPhase
-pub fn Event::event_phase(self : Event) -> Int {
+pub fn Event::event_phase(self : Event) -> Int32 {
   @JsRuntime.to_int32(event_event_get_event_phase(self))
 }
 
@@ -227,10 +266,12 @@ extern "js" fn event_event_stop_propagation(event_self : Event) -> Unit =
 /// Calls `Event.prototype.stopPropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Event/stopPropagation
 pub fn Event::stop_propagation(self : Event) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    event_event_stop_propagation(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      event_event_stop_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -245,7 +286,10 @@ pub fn Event::cancel_bubble(self : Event) -> Bool {
 }
 
 ///|
-extern "js" fn event_event_set_cancel_bubble(event_self : Event, value : Bool) -> Unit =
+extern "js" fn event_event_set_cancel_bubble(
+  event_self : Event,
+  value : Bool,
+) -> Unit =
   #| (event_self, value) => { event_self.cancelBubble = value; }
 
 ///|
@@ -256,17 +300,23 @@ pub fn Event::set_cancel_bubble(self : Event, value : Bool) -> Unit {
 }
 
 ///|
-extern "js" fn event_event_stop_immediate_propagation(event_self : Event) -> Unit =
+extern "js" fn event_event_stop_immediate_propagation(
+  event_self : Event,
+) -> Unit =
   #| (event_self) => event_self.stopImmediatePropagation()
 
 ///|
 /// Calls `Event.prototype.stopImmediatePropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Event/stopImmediatePropagation
-pub fn Event::stop_immediate_propagation(self : Event) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    event_event_stop_immediate_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn Event::stop_immediate_propagation(
+  self : Event,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      event_event_stop_immediate_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -303,7 +353,10 @@ pub fn Event::return_value(self : Event) -> Bool {
 }
 
 ///|
-extern "js" fn event_event_set_return_value(event_self : Event, value : Bool) -> Unit =
+extern "js" fn event_event_set_return_value(
+  event_self : Event,
+  value : Bool,
+) -> Unit =
   #| (event_self, value) => { event_self.returnValue = value; }
 
 ///|
@@ -321,10 +374,12 @@ extern "js" fn event_event_prevent_default(event_self : Event) -> Unit =
 /// Calls `Event.prototype.preventDefault()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault
 pub fn Event::prevent_default(self : Event) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    event_event_prevent_default(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      event_event_prevent_default(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -372,17 +427,34 @@ pub fn Event::time_stamp(self : Event) -> Double {
 }
 
 ///|
-extern "js" fn event_event_init_event(event_self : Event, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any) -> Unit =
+extern "js" fn event_event_init_event(
+  event_self : Event,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+) -> Unit =
   #| (event_self, type_, bubbles, cancelable) => event_self.initEvent(type_, bubbles, cancelable)
 
 ///|
 /// Calls `Event.prototype.initEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Event/initEvent
-pub fn Event::init_event(self : Event, type_ : String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    event_event_init_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable))
-    @JsRuntime.undefined()
-  }))
+pub fn Event::init_event(
+  self : Event,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      event_event_init_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -399,7 +471,7 @@ pub fn ErrorEvent::as_any(self : ErrorEvent) -> @JsRuntime.Any = "%identity"
 ///|
 /// `ErrorEvent` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ErrorEvent
-pub impl @JsRuntime.JsValue for ErrorEvent with as_any(self : ErrorEvent) {
+pub impl @JsRuntime.JsValue for ErrorEvent with fn as_any(self : ErrorEvent) {
   self.as_any()
 }
 
@@ -411,7 +483,7 @@ pub fn ErrorEvent::as_event(self : ErrorEvent) -> Event = "%identity"
 ///|
 /// `ErrorEvent` inherits from `Event`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ErrorEvent
-pub impl IsEvent for ErrorEvent with as_event(self : ErrorEvent) {
+pub impl IsEvent for ErrorEvent with fn as_event(self : ErrorEvent) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -432,7 +504,17 @@ pub fn[S : @JsRuntime.JsValue] ErrorEvent::cast(value : S) -> ErrorEvent? {
 }
 
 ///|
-extern "js" fn event_errorevent_new(type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, composed : @JsRuntime.Any, message : @JsRuntime.Any, filename : @JsRuntime.Any, lineno : @JsRuntime.Any, colno : @JsRuntime.Any, error : @JsRuntime.Any) -> ErrorEvent =
+extern "js" fn event_errorevent_new(
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  composed : @JsRuntime.Any,
+  message : @JsRuntime.Any,
+  filename : @JsRuntime.Any,
+  lineno : @JsRuntime.Any,
+  colno : @JsRuntime.Any,
+  error : @JsRuntime.Any,
+) -> ErrorEvent =
   #| (type_, bubbles, cancelable, composed, message, filename, lineno, colno, error) => {
   #|   let _i;
   #|   if (bubbles !== undefined) (_i || (_i = {})).bubbles = bubbles;
@@ -449,12 +531,40 @@ extern "js" fn event_errorevent_new(type_ : String, bubbles : @JsRuntime.Any, ca
 ///|
 /// Creates a `ErrorEvent` (`new ErrorEvent(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ErrorEvent/ErrorEvent
-pub fn ErrorEvent::new(type_ : String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, message? : String, filename? : String, lineno? : Int, colno? : Int, error? : @JsRuntime.Any) -> ErrorEvent raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(event_errorevent_new(type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(composed), @JsRuntime.from_option_undef(message), @JsRuntime.from_option_undef(filename), @JsRuntime.from_option_undef(lineno), @JsRuntime.from_option_undef(colno), @JsRuntime.from_option_undef(error))) }))
+pub fn ErrorEvent::new(
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  composed? : Bool,
+  message? : String,
+  filename? : String,
+  lineno? : Int32,
+  colno? : Int32,
+  error? : @JsRuntime.Any,
+) -> ErrorEvent raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        event_errorevent_new(
+          type_,
+          @JsRuntime.from_option_undef(bubbles),
+          @JsRuntime.from_option_undef(cancelable),
+          @JsRuntime.from_option_undef(composed),
+          @JsRuntime.from_option_undef(message),
+          @JsRuntime.from_option_undef(filename),
+          @JsRuntime.from_option_undef(lineno),
+          @JsRuntime.from_option_undef(colno),
+          @JsRuntime.from_option_undef(error),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn event_errorevent_get_message(errorevent_self : ErrorEvent) -> String =
+extern "js" fn event_errorevent_get_message(
+  errorevent_self : ErrorEvent,
+) -> String =
   #| (errorevent_self) => errorevent_self.message
 
 ///|
@@ -465,7 +575,9 @@ pub fn ErrorEvent::message(self : ErrorEvent) -> String {
 }
 
 ///|
-extern "js" fn event_errorevent_get_filename(errorevent_self : ErrorEvent) -> String =
+extern "js" fn event_errorevent_get_filename(
+  errorevent_self : ErrorEvent,
+) -> String =
   #| (errorevent_self) => errorevent_self.filename
 
 ///|
@@ -476,29 +588,35 @@ pub fn ErrorEvent::filename(self : ErrorEvent) -> String {
 }
 
 ///|
-extern "js" fn event_errorevent_get_lineno(errorevent_self : ErrorEvent) -> @JsRuntime.Any =
+extern "js" fn event_errorevent_get_lineno(
+  errorevent_self : ErrorEvent,
+) -> @JsRuntime.Any =
   #| (errorevent_self) => ((errorevent_self.lineno) | 0)
 
 ///|
 /// Reads `ErrorEvent.prototype.lineno`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ErrorEvent/lineno
-pub fn ErrorEvent::lineno(self : ErrorEvent) -> Int {
+pub fn ErrorEvent::lineno(self : ErrorEvent) -> Int32 {
   @JsRuntime.to_int32(event_errorevent_get_lineno(self))
 }
 
 ///|
-extern "js" fn event_errorevent_get_colno(errorevent_self : ErrorEvent) -> @JsRuntime.Any =
+extern "js" fn event_errorevent_get_colno(
+  errorevent_self : ErrorEvent,
+) -> @JsRuntime.Any =
   #| (errorevent_self) => ((errorevent_self.colno) | 0)
 
 ///|
 /// Reads `ErrorEvent.prototype.colno`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ErrorEvent/colno
-pub fn ErrorEvent::colno(self : ErrorEvent) -> Int {
+pub fn ErrorEvent::colno(self : ErrorEvent) -> Int32 {
   @JsRuntime.to_int32(event_errorevent_get_colno(self))
 }
 
 ///|
-extern "js" fn event_errorevent_get_error(errorevent_self : ErrorEvent) -> @JsRuntime.Any =
+extern "js" fn event_errorevent_get_error(
+  errorevent_self : ErrorEvent,
+) -> @JsRuntime.Any =
   #| (errorevent_self) => errorevent_self.error
 
 ///|
@@ -509,7 +627,9 @@ pub fn ErrorEvent::error(self : ErrorEvent) -> @JsRuntime.Any {
 }
 
 ///|
-extern "js" fn event_errorevent_get_type_(errorevent_self : ErrorEvent) -> String =
+extern "js" fn event_errorevent_get_type_(
+  errorevent_self : ErrorEvent,
+) -> String =
   #| (errorevent_self) => errorevent_self.type
 
 ///|
@@ -520,7 +640,9 @@ pub fn ErrorEvent::type_(self : ErrorEvent) -> String {
 }
 
 ///|
-extern "js" fn event_errorevent_get_target(errorevent_self : ErrorEvent) -> @JsRuntime.Any =
+extern "js" fn event_errorevent_get_target(
+  errorevent_self : ErrorEvent,
+) -> @JsRuntime.Any =
   #| (errorevent_self) => errorevent_self.target
 
 ///|
@@ -531,7 +653,9 @@ pub fn ErrorEvent::target(self : ErrorEvent) -> EventTarget? {
 }
 
 ///|
-extern "js" fn event_errorevent_get_source_element(errorevent_self : ErrorEvent) -> @JsRuntime.Any =
+extern "js" fn event_errorevent_get_source_element(
+  errorevent_self : ErrorEvent,
+) -> @JsRuntime.Any =
   #| (errorevent_self) => errorevent_self.srcElement
 
 ///|
@@ -542,7 +666,9 @@ pub fn ErrorEvent::source_element(self : ErrorEvent) -> EventTarget? {
 }
 
 ///|
-extern "js" fn event_errorevent_get_current_target(errorevent_self : ErrorEvent) -> @JsRuntime.Any =
+extern "js" fn event_errorevent_get_current_target(
+  errorevent_self : ErrorEvent,
+) -> @JsRuntime.Any =
   #| (errorevent_self) => errorevent_self.currentTarget
 
 ///|
@@ -553,43 +679,63 @@ pub fn ErrorEvent::current_target(self : ErrorEvent) -> EventTarget? {
 }
 
 ///|
-extern "js" fn event_errorevent_composed_path(errorevent_self : ErrorEvent) -> FixedArray[EventTarget] =
+extern "js" fn event_errorevent_composed_path(
+  errorevent_self : ErrorEvent,
+) -> FixedArray[EventTarget] =
   #| (errorevent_self) => errorevent_self.composedPath()
 
 ///|
 /// Calls `ErrorEvent.prototype.composedPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ErrorEvent/composedPath
-pub fn ErrorEvent::composed_path(self : ErrorEvent) -> Array[EventTarget] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(event_errorevent_composed_path(self)) })))
+pub fn ErrorEvent::composed_path(
+  self : ErrorEvent,
+) -> Array[EventTarget] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(event_errorevent_composed_path(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn event_errorevent_get_event_phase(errorevent_self : ErrorEvent) -> @JsRuntime.Any =
+extern "js" fn event_errorevent_get_event_phase(
+  errorevent_self : ErrorEvent,
+) -> @JsRuntime.Any =
   #| (errorevent_self) => ((errorevent_self.eventPhase) | 0)
 
 ///|
 /// Reads `ErrorEvent.prototype.eventPhase`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ErrorEvent/eventPhase
-pub fn ErrorEvent::event_phase(self : ErrorEvent) -> Int {
+pub fn ErrorEvent::event_phase(self : ErrorEvent) -> Int32 {
   @JsRuntime.to_int32(event_errorevent_get_event_phase(self))
 }
 
 ///|
-extern "js" fn event_errorevent_stop_propagation(errorevent_self : ErrorEvent) -> Unit =
+extern "js" fn event_errorevent_stop_propagation(
+  errorevent_self : ErrorEvent,
+) -> Unit =
   #| (errorevent_self) => errorevent_self.stopPropagation()
 
 ///|
 /// Calls `ErrorEvent.prototype.stopPropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ErrorEvent/stopPropagation
-pub fn ErrorEvent::stop_propagation(self : ErrorEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    event_errorevent_stop_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn ErrorEvent::stop_propagation(
+  self : ErrorEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      event_errorevent_stop_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn event_errorevent_get_cancel_bubble(errorevent_self : ErrorEvent) -> Bool =
+extern "js" fn event_errorevent_get_cancel_bubble(
+  errorevent_self : ErrorEvent,
+) -> Bool =
   #| (errorevent_self) => errorevent_self.cancelBubble
 
 ///|
@@ -600,7 +746,10 @@ pub fn ErrorEvent::cancel_bubble(self : ErrorEvent) -> Bool {
 }
 
 ///|
-extern "js" fn event_errorevent_set_cancel_bubble(errorevent_self : ErrorEvent, value : Bool) -> Unit =
+extern "js" fn event_errorevent_set_cancel_bubble(
+  errorevent_self : ErrorEvent,
+  value : Bool,
+) -> Unit =
   #| (errorevent_self, value) => { errorevent_self.cancelBubble = value; }
 
 ///|
@@ -611,21 +760,29 @@ pub fn ErrorEvent::set_cancel_bubble(self : ErrorEvent, value : Bool) -> Unit {
 }
 
 ///|
-extern "js" fn event_errorevent_stop_immediate_propagation(errorevent_self : ErrorEvent) -> Unit =
+extern "js" fn event_errorevent_stop_immediate_propagation(
+  errorevent_self : ErrorEvent,
+) -> Unit =
   #| (errorevent_self) => errorevent_self.stopImmediatePropagation()
 
 ///|
 /// Calls `ErrorEvent.prototype.stopImmediatePropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ErrorEvent/stopImmediatePropagation
-pub fn ErrorEvent::stop_immediate_propagation(self : ErrorEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    event_errorevent_stop_immediate_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn ErrorEvent::stop_immediate_propagation(
+  self : ErrorEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      event_errorevent_stop_immediate_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn event_errorevent_get_bubbles(errorevent_self : ErrorEvent) -> Bool =
+extern "js" fn event_errorevent_get_bubbles(
+  errorevent_self : ErrorEvent,
+) -> Bool =
   #| (errorevent_self) => errorevent_self.bubbles
 
 ///|
@@ -636,7 +793,9 @@ pub fn ErrorEvent::bubbles(self : ErrorEvent) -> Bool {
 }
 
 ///|
-extern "js" fn event_errorevent_get_cancelable(errorevent_self : ErrorEvent) -> Bool =
+extern "js" fn event_errorevent_get_cancelable(
+  errorevent_self : ErrorEvent,
+) -> Bool =
   #| (errorevent_self) => errorevent_self.cancelable
 
 ///|
@@ -647,7 +806,9 @@ pub fn ErrorEvent::cancelable(self : ErrorEvent) -> Bool {
 }
 
 ///|
-extern "js" fn event_errorevent_get_return_value(errorevent_self : ErrorEvent) -> Bool =
+extern "js" fn event_errorevent_get_return_value(
+  errorevent_self : ErrorEvent,
+) -> Bool =
   #| (errorevent_self) => errorevent_self.returnValue
 
 ///|
@@ -658,7 +819,10 @@ pub fn ErrorEvent::return_value(self : ErrorEvent) -> Bool {
 }
 
 ///|
-extern "js" fn event_errorevent_set_return_value(errorevent_self : ErrorEvent, value : Bool) -> Unit =
+extern "js" fn event_errorevent_set_return_value(
+  errorevent_self : ErrorEvent,
+  value : Bool,
+) -> Unit =
   #| (errorevent_self, value) => { errorevent_self.returnValue = value; }
 
 ///|
@@ -669,21 +833,29 @@ pub fn ErrorEvent::set_return_value(self : ErrorEvent, value : Bool) -> Unit {
 }
 
 ///|
-extern "js" fn event_errorevent_prevent_default(errorevent_self : ErrorEvent) -> Unit =
+extern "js" fn event_errorevent_prevent_default(
+  errorevent_self : ErrorEvent,
+) -> Unit =
   #| (errorevent_self) => errorevent_self.preventDefault()
 
 ///|
 /// Calls `ErrorEvent.prototype.preventDefault()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ErrorEvent/preventDefault
-pub fn ErrorEvent::prevent_default(self : ErrorEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    event_errorevent_prevent_default(self)
-    @JsRuntime.undefined()
-  }))
+pub fn ErrorEvent::prevent_default(
+  self : ErrorEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      event_errorevent_prevent_default(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn event_errorevent_get_default_prevented(errorevent_self : ErrorEvent) -> Bool =
+extern "js" fn event_errorevent_get_default_prevented(
+  errorevent_self : ErrorEvent,
+) -> Bool =
   #| (errorevent_self) => errorevent_self.defaultPrevented
 
 ///|
@@ -694,7 +866,9 @@ pub fn ErrorEvent::default_prevented(self : ErrorEvent) -> Bool {
 }
 
 ///|
-extern "js" fn event_errorevent_get_composed(errorevent_self : ErrorEvent) -> Bool =
+extern "js" fn event_errorevent_get_composed(
+  errorevent_self : ErrorEvent,
+) -> Bool =
   #| (errorevent_self) => errorevent_self.composed
 
 ///|
@@ -705,7 +879,9 @@ pub fn ErrorEvent::composed(self : ErrorEvent) -> Bool {
 }
 
 ///|
-extern "js" fn event_errorevent_get_is_trusted(errorevent_self : ErrorEvent) -> Bool =
+extern "js" fn event_errorevent_get_is_trusted(
+  errorevent_self : ErrorEvent,
+) -> Bool =
   #| (errorevent_self) => errorevent_self.isTrusted
 
 ///|
@@ -716,7 +892,9 @@ pub fn ErrorEvent::is_trusted(self : ErrorEvent) -> Bool {
 }
 
 ///|
-extern "js" fn event_errorevent_get_time_stamp(errorevent_self : ErrorEvent) -> Double =
+extern "js" fn event_errorevent_get_time_stamp(
+  errorevent_self : ErrorEvent,
+) -> Double =
   #| (errorevent_self) => errorevent_self.timeStamp
 
 ///|
@@ -727,17 +905,34 @@ pub fn ErrorEvent::time_stamp(self : ErrorEvent) -> Double {
 }
 
 ///|
-extern "js" fn event_errorevent_init_event(errorevent_self : ErrorEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any) -> Unit =
+extern "js" fn event_errorevent_init_event(
+  errorevent_self : ErrorEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+) -> Unit =
   #| (errorevent_self, type_, bubbles, cancelable) => errorevent_self.initEvent(type_, bubbles, cancelable)
 
 ///|
 /// Calls `ErrorEvent.prototype.initEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ErrorEvent/initEvent
-pub fn ErrorEvent::init_event(self : ErrorEvent, type_ : String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    event_errorevent_init_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable))
-    @JsRuntime.undefined()
-  }))
+pub fn ErrorEvent::init_event(
+  self : ErrorEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      event_errorevent_init_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -754,7 +949,7 @@ pub fn CustomEvent::as_any(self : CustomEvent) -> @JsRuntime.Any = "%identity"
 ///|
 /// `CustomEvent` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent
-pub impl @JsRuntime.JsValue for CustomEvent with as_any(self : CustomEvent) {
+pub impl @JsRuntime.JsValue for CustomEvent with fn as_any(self : CustomEvent) {
   self.as_any()
 }
 
@@ -766,7 +961,7 @@ pub fn CustomEvent::as_event(self : CustomEvent) -> Event = "%identity"
 ///|
 /// `CustomEvent` inherits from `Event`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent
-pub impl IsEvent for CustomEvent with as_event(self : CustomEvent) {
+pub impl IsEvent for CustomEvent with fn as_event(self : CustomEvent) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -787,7 +982,13 @@ pub fn[S : @JsRuntime.JsValue] CustomEvent::cast(value : S) -> CustomEvent? {
 }
 
 ///|
-extern "js" fn event_customevent_new(type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, composed : @JsRuntime.Any, detail : @JsRuntime.Any) -> CustomEvent =
+extern "js" fn event_customevent_new(
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  composed : @JsRuntime.Any,
+  detail : @JsRuntime.Any,
+) -> CustomEvent =
   #| (type_, bubbles, cancelable, composed, detail) => {
   #|   let _i;
   #|   if (bubbles !== undefined) (_i || (_i = {})).bubbles = bubbles;
@@ -800,12 +1001,32 @@ extern "js" fn event_customevent_new(type_ : String, bubbles : @JsRuntime.Any, c
 ///|
 /// Creates a `CustomEvent` (`new CustomEvent(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent/CustomEvent
-pub fn CustomEvent::new(type_ : String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, detail? : @JsRuntime.Any) -> CustomEvent raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(event_customevent_new(type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(composed), @JsRuntime.from_option_undef(detail))) }))
+pub fn CustomEvent::new(
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  composed? : Bool,
+  detail? : @JsRuntime.Any,
+) -> CustomEvent raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        event_customevent_new(
+          type_,
+          @JsRuntime.from_option_undef(bubbles),
+          @JsRuntime.from_option_undef(cancelable),
+          @JsRuntime.from_option_undef(composed),
+          @JsRuntime.from_option_undef(detail),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn event_customevent_get_detail(customevent_self : CustomEvent) -> @JsRuntime.Any =
+extern "js" fn event_customevent_get_detail(
+  customevent_self : CustomEvent,
+) -> @JsRuntime.Any =
   #| (customevent_self) => customevent_self.detail
 
 ///|
@@ -816,21 +1037,43 @@ pub fn CustomEvent::detail(self : CustomEvent) -> @JsRuntime.Any {
 }
 
 ///|
-extern "js" fn event_customevent_init_custom_event(customevent_self : CustomEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, detail : @JsRuntime.Any) -> Unit =
+extern "js" fn event_customevent_init_custom_event(
+  customevent_self : CustomEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  detail : @JsRuntime.Any,
+) -> Unit =
   #| (customevent_self, type_, bubbles, cancelable, detail) => customevent_self.initCustomEvent(type_, bubbles, cancelable, detail)
 
 ///|
 /// Calls `CustomEvent.prototype.initCustomEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent/initCustomEvent
-pub fn CustomEvent::init_custom_event(self : CustomEvent, type_ : String, bubbles? : Bool, cancelable? : Bool, detail? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    event_customevent_init_custom_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(detail))
-    @JsRuntime.undefined()
-  }))
+pub fn CustomEvent::init_custom_event(
+  self : CustomEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  detail? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      event_customevent_init_custom_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+        @JsRuntime.from_option_undef(detail),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn event_customevent_get_type_(customevent_self : CustomEvent) -> String =
+extern "js" fn event_customevent_get_type_(
+  customevent_self : CustomEvent,
+) -> String =
   #| (customevent_self) => customevent_self.type
 
 ///|
@@ -841,7 +1084,9 @@ pub fn CustomEvent::type_(self : CustomEvent) -> String {
 }
 
 ///|
-extern "js" fn event_customevent_get_target(customevent_self : CustomEvent) -> @JsRuntime.Any =
+extern "js" fn event_customevent_get_target(
+  customevent_self : CustomEvent,
+) -> @JsRuntime.Any =
   #| (customevent_self) => customevent_self.target
 
 ///|
@@ -852,7 +1097,9 @@ pub fn CustomEvent::target(self : CustomEvent) -> EventTarget? {
 }
 
 ///|
-extern "js" fn event_customevent_get_source_element(customevent_self : CustomEvent) -> @JsRuntime.Any =
+extern "js" fn event_customevent_get_source_element(
+  customevent_self : CustomEvent,
+) -> @JsRuntime.Any =
   #| (customevent_self) => customevent_self.srcElement
 
 ///|
@@ -863,7 +1110,9 @@ pub fn CustomEvent::source_element(self : CustomEvent) -> EventTarget? {
 }
 
 ///|
-extern "js" fn event_customevent_get_current_target(customevent_self : CustomEvent) -> @JsRuntime.Any =
+extern "js" fn event_customevent_get_current_target(
+  customevent_self : CustomEvent,
+) -> @JsRuntime.Any =
   #| (customevent_self) => customevent_self.currentTarget
 
 ///|
@@ -874,43 +1123,63 @@ pub fn CustomEvent::current_target(self : CustomEvent) -> EventTarget? {
 }
 
 ///|
-extern "js" fn event_customevent_composed_path(customevent_self : CustomEvent) -> FixedArray[EventTarget] =
+extern "js" fn event_customevent_composed_path(
+  customevent_self : CustomEvent,
+) -> FixedArray[EventTarget] =
   #| (customevent_self) => customevent_self.composedPath()
 
 ///|
 /// Calls `CustomEvent.prototype.composedPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent/composedPath
-pub fn CustomEvent::composed_path(self : CustomEvent) -> Array[EventTarget] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(event_customevent_composed_path(self)) })))
+pub fn CustomEvent::composed_path(
+  self : CustomEvent,
+) -> Array[EventTarget] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(event_customevent_composed_path(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn event_customevent_get_event_phase(customevent_self : CustomEvent) -> @JsRuntime.Any =
+extern "js" fn event_customevent_get_event_phase(
+  customevent_self : CustomEvent,
+) -> @JsRuntime.Any =
   #| (customevent_self) => ((customevent_self.eventPhase) | 0)
 
 ///|
 /// Reads `CustomEvent.prototype.eventPhase`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent/eventPhase
-pub fn CustomEvent::event_phase(self : CustomEvent) -> Int {
+pub fn CustomEvent::event_phase(self : CustomEvent) -> Int32 {
   @JsRuntime.to_int32(event_customevent_get_event_phase(self))
 }
 
 ///|
-extern "js" fn event_customevent_stop_propagation(customevent_self : CustomEvent) -> Unit =
+extern "js" fn event_customevent_stop_propagation(
+  customevent_self : CustomEvent,
+) -> Unit =
   #| (customevent_self) => customevent_self.stopPropagation()
 
 ///|
 /// Calls `CustomEvent.prototype.stopPropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent/stopPropagation
-pub fn CustomEvent::stop_propagation(self : CustomEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    event_customevent_stop_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn CustomEvent::stop_propagation(
+  self : CustomEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      event_customevent_stop_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn event_customevent_get_cancel_bubble(customevent_self : CustomEvent) -> Bool =
+extern "js" fn event_customevent_get_cancel_bubble(
+  customevent_self : CustomEvent,
+) -> Bool =
   #| (customevent_self) => customevent_self.cancelBubble
 
 ///|
@@ -921,7 +1190,10 @@ pub fn CustomEvent::cancel_bubble(self : CustomEvent) -> Bool {
 }
 
 ///|
-extern "js" fn event_customevent_set_cancel_bubble(customevent_self : CustomEvent, value : Bool) -> Unit =
+extern "js" fn event_customevent_set_cancel_bubble(
+  customevent_self : CustomEvent,
+  value : Bool,
+) -> Unit =
   #| (customevent_self, value) => { customevent_self.cancelBubble = value; }
 
 ///|
@@ -932,21 +1204,29 @@ pub fn CustomEvent::set_cancel_bubble(self : CustomEvent, value : Bool) -> Unit 
 }
 
 ///|
-extern "js" fn event_customevent_stop_immediate_propagation(customevent_self : CustomEvent) -> Unit =
+extern "js" fn event_customevent_stop_immediate_propagation(
+  customevent_self : CustomEvent,
+) -> Unit =
   #| (customevent_self) => customevent_self.stopImmediatePropagation()
 
 ///|
 /// Calls `CustomEvent.prototype.stopImmediatePropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent/stopImmediatePropagation
-pub fn CustomEvent::stop_immediate_propagation(self : CustomEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    event_customevent_stop_immediate_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn CustomEvent::stop_immediate_propagation(
+  self : CustomEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      event_customevent_stop_immediate_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn event_customevent_get_bubbles(customevent_self : CustomEvent) -> Bool =
+extern "js" fn event_customevent_get_bubbles(
+  customevent_self : CustomEvent,
+) -> Bool =
   #| (customevent_self) => customevent_self.bubbles
 
 ///|
@@ -957,7 +1237,9 @@ pub fn CustomEvent::bubbles(self : CustomEvent) -> Bool {
 }
 
 ///|
-extern "js" fn event_customevent_get_cancelable(customevent_self : CustomEvent) -> Bool =
+extern "js" fn event_customevent_get_cancelable(
+  customevent_self : CustomEvent,
+) -> Bool =
   #| (customevent_self) => customevent_self.cancelable
 
 ///|
@@ -968,7 +1250,9 @@ pub fn CustomEvent::cancelable(self : CustomEvent) -> Bool {
 }
 
 ///|
-extern "js" fn event_customevent_get_return_value(customevent_self : CustomEvent) -> Bool =
+extern "js" fn event_customevent_get_return_value(
+  customevent_self : CustomEvent,
+) -> Bool =
   #| (customevent_self) => customevent_self.returnValue
 
 ///|
@@ -979,7 +1263,10 @@ pub fn CustomEvent::return_value(self : CustomEvent) -> Bool {
 }
 
 ///|
-extern "js" fn event_customevent_set_return_value(customevent_self : CustomEvent, value : Bool) -> Unit =
+extern "js" fn event_customevent_set_return_value(
+  customevent_self : CustomEvent,
+  value : Bool,
+) -> Unit =
   #| (customevent_self, value) => { customevent_self.returnValue = value; }
 
 ///|
@@ -990,21 +1277,29 @@ pub fn CustomEvent::set_return_value(self : CustomEvent, value : Bool) -> Unit {
 }
 
 ///|
-extern "js" fn event_customevent_prevent_default(customevent_self : CustomEvent) -> Unit =
+extern "js" fn event_customevent_prevent_default(
+  customevent_self : CustomEvent,
+) -> Unit =
   #| (customevent_self) => customevent_self.preventDefault()
 
 ///|
 /// Calls `CustomEvent.prototype.preventDefault()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent/preventDefault
-pub fn CustomEvent::prevent_default(self : CustomEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    event_customevent_prevent_default(self)
-    @JsRuntime.undefined()
-  }))
+pub fn CustomEvent::prevent_default(
+  self : CustomEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      event_customevent_prevent_default(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn event_customevent_get_default_prevented(customevent_self : CustomEvent) -> Bool =
+extern "js" fn event_customevent_get_default_prevented(
+  customevent_self : CustomEvent,
+) -> Bool =
   #| (customevent_self) => customevent_self.defaultPrevented
 
 ///|
@@ -1015,7 +1310,9 @@ pub fn CustomEvent::default_prevented(self : CustomEvent) -> Bool {
 }
 
 ///|
-extern "js" fn event_customevent_get_composed(customevent_self : CustomEvent) -> Bool =
+extern "js" fn event_customevent_get_composed(
+  customevent_self : CustomEvent,
+) -> Bool =
   #| (customevent_self) => customevent_self.composed
 
 ///|
@@ -1026,7 +1323,9 @@ pub fn CustomEvent::composed(self : CustomEvent) -> Bool {
 }
 
 ///|
-extern "js" fn event_customevent_get_is_trusted(customevent_self : CustomEvent) -> Bool =
+extern "js" fn event_customevent_get_is_trusted(
+  customevent_self : CustomEvent,
+) -> Bool =
   #| (customevent_self) => customevent_self.isTrusted
 
 ///|
@@ -1037,7 +1336,9 @@ pub fn CustomEvent::is_trusted(self : CustomEvent) -> Bool {
 }
 
 ///|
-extern "js" fn event_customevent_get_time_stamp(customevent_self : CustomEvent) -> Double =
+extern "js" fn event_customevent_get_time_stamp(
+  customevent_self : CustomEvent,
+) -> Double =
   #| (customevent_self) => customevent_self.timeStamp
 
 ///|
@@ -1048,17 +1349,34 @@ pub fn CustomEvent::time_stamp(self : CustomEvent) -> Double {
 }
 
 ///|
-extern "js" fn event_customevent_init_event(customevent_self : CustomEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any) -> Unit =
+extern "js" fn event_customevent_init_event(
+  customevent_self : CustomEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+) -> Unit =
   #| (customevent_self, type_, bubbles, cancelable) => customevent_self.initEvent(type_, bubbles, cancelable)
 
 ///|
 /// Calls `CustomEvent.prototype.initEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent/initEvent
-pub fn CustomEvent::init_event(self : CustomEvent, type_ : String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    event_customevent_init_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable))
-    @JsRuntime.undefined()
-  }))
+pub fn CustomEvent::init_event(
+  self : CustomEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      event_customevent_init_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1075,7 +1393,7 @@ pub fn EventTarget::as_any(self : EventTarget) -> @JsRuntime.Any = "%identity"
 ///|
 /// `EventTarget` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventTarget
-pub impl @JsRuntime.JsValue for EventTarget with as_any(self : EventTarget) {
+pub impl @JsRuntime.JsValue for EventTarget with fn as_any(self : EventTarget) {
   self.as_any()
 }
 
@@ -1103,11 +1421,21 @@ extern "js" fn event_eventtarget_new() -> EventTarget =
 /// Creates a `EventTarget` (`new EventTarget(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/EventTarget
 pub fn EventTarget::new() -> EventTarget raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(event_eventtarget_new()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(event_eventtarget_new()) }),
+  )
 }
 
 ///|
-extern "js" fn event_eventtarget_add_event_listener(eventtarget_self : EventTarget, type_ : String, callback : EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn event_eventtarget_add_event_listener(
+  eventtarget_self : EventTarget,
+  type_ : String,
+  callback : EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (eventtarget_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1120,15 +1448,38 @@ extern "js" fn event_eventtarget_add_event_listener(eventtarget_self : EventTarg
 ///|
 /// Calls `EventTarget.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener
-pub fn EventTarget::add_event_listener(self : EventTarget, type_ : String, callback : EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    event_eventtarget_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn EventTarget::add_event_listener(
+  self : EventTarget,
+  type_ : String,
+  callback : EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      event_eventtarget_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn event_eventtarget_remove_event_listener(eventtarget_self : EventTarget, type_ : String, callback : EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn event_eventtarget_remove_event_listener(
+  eventtarget_self : EventTarget,
+  type_ : String,
+  callback : EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (eventtarget_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1138,22 +1489,44 @@ extern "js" fn event_eventtarget_remove_event_listener(eventtarget_self : EventT
 ///|
 /// Calls `EventTarget.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/removeEventListener
-pub fn EventTarget::remove_event_listener(self : EventTarget, type_ : String, callback : EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    event_eventtarget_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn EventTarget::remove_event_listener(
+  self : EventTarget,
+  type_ : String,
+  callback : EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      event_eventtarget_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn event_eventtarget_dispatch_event(eventtarget_self : EventTarget, event : Event) -> Bool =
+extern "js" fn event_eventtarget_dispatch_event(
+  eventtarget_self : EventTarget,
+  event : Event,
+) -> Bool =
   #| (eventtarget_self, event) => eventtarget_self.dispatchEvent(event)
 
 ///|
 /// Calls `EventTarget.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/dispatchEvent
-pub fn EventTarget::dispatch_event(self : EventTarget, event : Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(event_eventtarget_dispatch_event(self, event)) }))
+pub fn EventTarget::dispatch_event(
+  self : EventTarget,
+  event : Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(event_eventtarget_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -1170,7 +1543,7 @@ pub fn MessageEvent::as_any(self : MessageEvent) -> @JsRuntime.Any = "%identity"
 ///|
 /// `MessageEvent` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MessageEvent
-pub impl @JsRuntime.JsValue for MessageEvent with as_any(self : MessageEvent) {
+pub impl @JsRuntime.JsValue for MessageEvent with fn as_any(self : MessageEvent) {
   self.as_any()
 }
 
@@ -1182,7 +1555,7 @@ pub fn MessageEvent::as_event(self : MessageEvent) -> Event = "%identity"
 ///|
 /// `MessageEvent` inherits from `Event`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MessageEvent
-pub impl IsEvent for MessageEvent with as_event(self : MessageEvent) {
+pub impl IsEvent for MessageEvent with fn as_event(self : MessageEvent) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -1203,7 +1576,17 @@ pub fn[S : @JsRuntime.JsValue] MessageEvent::cast(value : S) -> MessageEvent? {
 }
 
 ///|
-extern "js" fn event_messageevent_new(type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, composed : @JsRuntime.Any, data : @JsRuntime.Any, origin : @JsRuntime.Any, last_event_id : @JsRuntime.Any, source : @JsRuntime.Any, ports : @JsRuntime.Any) -> MessageEvent =
+extern "js" fn event_messageevent_new(
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  composed : @JsRuntime.Any,
+  data : @JsRuntime.Any,
+  origin : @JsRuntime.Any,
+  last_event_id : @JsRuntime.Any,
+  source : @JsRuntime.Any,
+  ports : @JsRuntime.Any,
+) -> MessageEvent =
   #| (type_, bubbles, cancelable, composed, data, origin, last_event_id, source, ports) => {
   #|   let _i;
   #|   if (bubbles !== undefined) (_i || (_i = {})).bubbles = bubbles;
@@ -1220,12 +1603,45 @@ extern "js" fn event_messageevent_new(type_ : String, bubbles : @JsRuntime.Any, 
 ///|
 /// Creates a `MessageEvent` (`new MessageEvent(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MessageEvent/MessageEvent
-pub fn MessageEvent::new(type_ : String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, data? : @JsRuntime.Any, origin? : String, last_event_id? : String, source? : @JsRuntime.Any, ports? : ArrayView[@Message.MessagePort]) -> MessageEvent raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(event_messageevent_new(type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(composed), @JsRuntime.from_option_undef(data), @JsRuntime.from_option_undef(origin), @JsRuntime.from_option_undef(last_event_id), @JsRuntime.from_option_undef(source), @JsRuntime.from_option_undef((match ports { None => None; Some(a) => Some(FixedArray::from_array(a)) })))) }))
+pub fn MessageEvent::new(
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  composed? : Bool,
+  data? : @JsRuntime.Any,
+  origin? : String,
+  last_event_id? : String,
+  source? : @JsRuntime.Any,
+  ports? : ArrayView[@Message.MessagePort],
+) -> MessageEvent raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        event_messageevent_new(
+          type_,
+          @JsRuntime.from_option_undef(bubbles),
+          @JsRuntime.from_option_undef(cancelable),
+          @JsRuntime.from_option_undef(composed),
+          @JsRuntime.from_option_undef(data),
+          @JsRuntime.from_option_undef(origin),
+          @JsRuntime.from_option_undef(last_event_id),
+          @JsRuntime.from_option_undef(source),
+          @JsRuntime.from_option_undef(
+            match ports {
+              None => None
+              Some(a) => Some(FixedArray::from_array(a))
+            },
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn event_messageevent_get_data(messageevent_self : MessageEvent) -> @JsRuntime.Any =
+extern "js" fn event_messageevent_get_data(
+  messageevent_self : MessageEvent,
+) -> @JsRuntime.Any =
   #| (messageevent_self) => messageevent_self.data
 
 ///|
@@ -1236,7 +1652,9 @@ pub fn MessageEvent::data(self : MessageEvent) -> @JsRuntime.Any {
 }
 
 ///|
-extern "js" fn event_messageevent_get_origin(messageevent_self : MessageEvent) -> String =
+extern "js" fn event_messageevent_get_origin(
+  messageevent_self : MessageEvent,
+) -> String =
   #| (messageevent_self) => messageevent_self.origin
 
 ///|
@@ -1247,7 +1665,9 @@ pub fn MessageEvent::origin(self : MessageEvent) -> String {
 }
 
 ///|
-extern "js" fn event_messageevent_get_last_event_id(messageevent_self : MessageEvent) -> String =
+extern "js" fn event_messageevent_get_last_event_id(
+  messageevent_self : MessageEvent,
+) -> String =
   #| (messageevent_self) => messageevent_self.lastEventId
 
 ///|
@@ -1258,7 +1678,9 @@ pub fn MessageEvent::last_event_id(self : MessageEvent) -> String {
 }
 
 ///|
-extern "js" fn event_messageevent_get_source(messageevent_self : MessageEvent) -> @JsRuntime.Any =
+extern "js" fn event_messageevent_get_source(
+  messageevent_self : MessageEvent,
+) -> @JsRuntime.Any =
   #| (messageevent_self) => messageevent_self.source
 
 ///|
@@ -1269,7 +1691,9 @@ pub fn MessageEvent::source(self : MessageEvent) -> @JsRuntime.Any? {
 }
 
 ///|
-extern "js" fn event_messageevent_get_ports(messageevent_self : MessageEvent) -> FixedArray[@Message.MessagePort] =
+extern "js" fn event_messageevent_get_ports(
+  messageevent_self : MessageEvent,
+) -> FixedArray[@Message.MessagePort] =
   #| (messageevent_self) => messageevent_self.ports
 
 ///|
@@ -1280,21 +1704,60 @@ pub fn MessageEvent::ports(self : MessageEvent) -> Array[@Message.MessagePort] {
 }
 
 ///|
-extern "js" fn event_messageevent_init_message_event(messageevent_self : MessageEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, data : @JsRuntime.Any, origin : @JsRuntime.Any, last_event_id : @JsRuntime.Any, source : @JsRuntime.Any, ports : @JsRuntime.Any) -> Unit =
+extern "js" fn event_messageevent_init_message_event(
+  messageevent_self : MessageEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  data : @JsRuntime.Any,
+  origin : @JsRuntime.Any,
+  last_event_id : @JsRuntime.Any,
+  source : @JsRuntime.Any,
+  ports : @JsRuntime.Any,
+) -> Unit =
   #| (messageevent_self, type_, bubbles, cancelable, data, origin, last_event_id, source, ports) => messageevent_self.initMessageEvent(type_, bubbles, cancelable, data, origin, last_event_id, source, ports)
 
 ///|
 /// Calls `MessageEvent.prototype.initMessageEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MessageEvent/initMessageEvent
-pub fn MessageEvent::init_message_event(self : MessageEvent, type_ : String, bubbles? : Bool, cancelable? : Bool, data? : @JsRuntime.Any, origin? : String, last_event_id? : String, source? : @JsRuntime.Any, ports? : ArrayView[@Message.MessagePort]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    event_messageevent_init_message_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(data), @JsRuntime.from_option_undef(origin), @JsRuntime.from_option_undef(last_event_id), @JsRuntime.from_option_undef(source), @JsRuntime.from_option_undef((match ports { None => None; Some(a) => Some(FixedArray::from_array(a)) })))
-    @JsRuntime.undefined()
-  }))
+pub fn MessageEvent::init_message_event(
+  self : MessageEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  data? : @JsRuntime.Any,
+  origin? : String,
+  last_event_id? : String,
+  source? : @JsRuntime.Any,
+  ports? : ArrayView[@Message.MessagePort],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      event_messageevent_init_message_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+        @JsRuntime.from_option_undef(data),
+        @JsRuntime.from_option_undef(origin),
+        @JsRuntime.from_option_undef(last_event_id),
+        @JsRuntime.from_option_undef(source),
+        @JsRuntime.from_option_undef(
+          match ports {
+            None => None
+            Some(a) => Some(FixedArray::from_array(a))
+          },
+        ),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn event_messageevent_get_type_(messageevent_self : MessageEvent) -> String =
+extern "js" fn event_messageevent_get_type_(
+  messageevent_self : MessageEvent,
+) -> String =
   #| (messageevent_self) => messageevent_self.type
 
 ///|
@@ -1305,7 +1768,9 @@ pub fn MessageEvent::type_(self : MessageEvent) -> String {
 }
 
 ///|
-extern "js" fn event_messageevent_get_target(messageevent_self : MessageEvent) -> @JsRuntime.Any =
+extern "js" fn event_messageevent_get_target(
+  messageevent_self : MessageEvent,
+) -> @JsRuntime.Any =
   #| (messageevent_self) => messageevent_self.target
 
 ///|
@@ -1316,7 +1781,9 @@ pub fn MessageEvent::target(self : MessageEvent) -> EventTarget? {
 }
 
 ///|
-extern "js" fn event_messageevent_get_source_element(messageevent_self : MessageEvent) -> @JsRuntime.Any =
+extern "js" fn event_messageevent_get_source_element(
+  messageevent_self : MessageEvent,
+) -> @JsRuntime.Any =
   #| (messageevent_self) => messageevent_self.srcElement
 
 ///|
@@ -1327,7 +1794,9 @@ pub fn MessageEvent::source_element(self : MessageEvent) -> EventTarget? {
 }
 
 ///|
-extern "js" fn event_messageevent_get_current_target(messageevent_self : MessageEvent) -> @JsRuntime.Any =
+extern "js" fn event_messageevent_get_current_target(
+  messageevent_self : MessageEvent,
+) -> @JsRuntime.Any =
   #| (messageevent_self) => messageevent_self.currentTarget
 
 ///|
@@ -1338,43 +1807,63 @@ pub fn MessageEvent::current_target(self : MessageEvent) -> EventTarget? {
 }
 
 ///|
-extern "js" fn event_messageevent_composed_path(messageevent_self : MessageEvent) -> FixedArray[EventTarget] =
+extern "js" fn event_messageevent_composed_path(
+  messageevent_self : MessageEvent,
+) -> FixedArray[EventTarget] =
   #| (messageevent_self) => messageevent_self.composedPath()
 
 ///|
 /// Calls `MessageEvent.prototype.composedPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MessageEvent/composedPath
-pub fn MessageEvent::composed_path(self : MessageEvent) -> Array[EventTarget] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(event_messageevent_composed_path(self)) })))
+pub fn MessageEvent::composed_path(
+  self : MessageEvent,
+) -> Array[EventTarget] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(event_messageevent_composed_path(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn event_messageevent_get_event_phase(messageevent_self : MessageEvent) -> @JsRuntime.Any =
+extern "js" fn event_messageevent_get_event_phase(
+  messageevent_self : MessageEvent,
+) -> @JsRuntime.Any =
   #| (messageevent_self) => ((messageevent_self.eventPhase) | 0)
 
 ///|
 /// Reads `MessageEvent.prototype.eventPhase`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MessageEvent/eventPhase
-pub fn MessageEvent::event_phase(self : MessageEvent) -> Int {
+pub fn MessageEvent::event_phase(self : MessageEvent) -> Int32 {
   @JsRuntime.to_int32(event_messageevent_get_event_phase(self))
 }
 
 ///|
-extern "js" fn event_messageevent_stop_propagation(messageevent_self : MessageEvent) -> Unit =
+extern "js" fn event_messageevent_stop_propagation(
+  messageevent_self : MessageEvent,
+) -> Unit =
   #| (messageevent_self) => messageevent_self.stopPropagation()
 
 ///|
 /// Calls `MessageEvent.prototype.stopPropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MessageEvent/stopPropagation
-pub fn MessageEvent::stop_propagation(self : MessageEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    event_messageevent_stop_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn MessageEvent::stop_propagation(
+  self : MessageEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      event_messageevent_stop_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn event_messageevent_get_cancel_bubble(messageevent_self : MessageEvent) -> Bool =
+extern "js" fn event_messageevent_get_cancel_bubble(
+  messageevent_self : MessageEvent,
+) -> Bool =
   #| (messageevent_self) => messageevent_self.cancelBubble
 
 ///|
@@ -1385,32 +1874,46 @@ pub fn MessageEvent::cancel_bubble(self : MessageEvent) -> Bool {
 }
 
 ///|
-extern "js" fn event_messageevent_set_cancel_bubble(messageevent_self : MessageEvent, value : Bool) -> Unit =
+extern "js" fn event_messageevent_set_cancel_bubble(
+  messageevent_self : MessageEvent,
+  value : Bool,
+) -> Unit =
   #| (messageevent_self, value) => { messageevent_self.cancelBubble = value; }
 
 ///|
 /// Sets `MessageEvent.prototype.cancelBubble`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MessageEvent/cancelBubble
-pub fn MessageEvent::set_cancel_bubble(self : MessageEvent, value : Bool) -> Unit {
+pub fn MessageEvent::set_cancel_bubble(
+  self : MessageEvent,
+  value : Bool,
+) -> Unit {
   event_messageevent_set_cancel_bubble(self, value)
 }
 
 ///|
-extern "js" fn event_messageevent_stop_immediate_propagation(messageevent_self : MessageEvent) -> Unit =
+extern "js" fn event_messageevent_stop_immediate_propagation(
+  messageevent_self : MessageEvent,
+) -> Unit =
   #| (messageevent_self) => messageevent_self.stopImmediatePropagation()
 
 ///|
 /// Calls `MessageEvent.prototype.stopImmediatePropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MessageEvent/stopImmediatePropagation
-pub fn MessageEvent::stop_immediate_propagation(self : MessageEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    event_messageevent_stop_immediate_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn MessageEvent::stop_immediate_propagation(
+  self : MessageEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      event_messageevent_stop_immediate_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn event_messageevent_get_bubbles(messageevent_self : MessageEvent) -> Bool =
+extern "js" fn event_messageevent_get_bubbles(
+  messageevent_self : MessageEvent,
+) -> Bool =
   #| (messageevent_self) => messageevent_self.bubbles
 
 ///|
@@ -1421,7 +1924,9 @@ pub fn MessageEvent::bubbles(self : MessageEvent) -> Bool {
 }
 
 ///|
-extern "js" fn event_messageevent_get_cancelable(messageevent_self : MessageEvent) -> Bool =
+extern "js" fn event_messageevent_get_cancelable(
+  messageevent_self : MessageEvent,
+) -> Bool =
   #| (messageevent_self) => messageevent_self.cancelable
 
 ///|
@@ -1432,7 +1937,9 @@ pub fn MessageEvent::cancelable(self : MessageEvent) -> Bool {
 }
 
 ///|
-extern "js" fn event_messageevent_get_return_value(messageevent_self : MessageEvent) -> Bool =
+extern "js" fn event_messageevent_get_return_value(
+  messageevent_self : MessageEvent,
+) -> Bool =
   #| (messageevent_self) => messageevent_self.returnValue
 
 ///|
@@ -1443,32 +1950,46 @@ pub fn MessageEvent::return_value(self : MessageEvent) -> Bool {
 }
 
 ///|
-extern "js" fn event_messageevent_set_return_value(messageevent_self : MessageEvent, value : Bool) -> Unit =
+extern "js" fn event_messageevent_set_return_value(
+  messageevent_self : MessageEvent,
+  value : Bool,
+) -> Unit =
   #| (messageevent_self, value) => { messageevent_self.returnValue = value; }
 
 ///|
 /// Sets `MessageEvent.prototype.returnValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MessageEvent/returnValue
-pub fn MessageEvent::set_return_value(self : MessageEvent, value : Bool) -> Unit {
+pub fn MessageEvent::set_return_value(
+  self : MessageEvent,
+  value : Bool,
+) -> Unit {
   event_messageevent_set_return_value(self, value)
 }
 
 ///|
-extern "js" fn event_messageevent_prevent_default(messageevent_self : MessageEvent) -> Unit =
+extern "js" fn event_messageevent_prevent_default(
+  messageevent_self : MessageEvent,
+) -> Unit =
   #| (messageevent_self) => messageevent_self.preventDefault()
 
 ///|
 /// Calls `MessageEvent.prototype.preventDefault()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MessageEvent/preventDefault
-pub fn MessageEvent::prevent_default(self : MessageEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    event_messageevent_prevent_default(self)
-    @JsRuntime.undefined()
-  }))
+pub fn MessageEvent::prevent_default(
+  self : MessageEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      event_messageevent_prevent_default(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn event_messageevent_get_default_prevented(messageevent_self : MessageEvent) -> Bool =
+extern "js" fn event_messageevent_get_default_prevented(
+  messageevent_self : MessageEvent,
+) -> Bool =
   #| (messageevent_self) => messageevent_self.defaultPrevented
 
 ///|
@@ -1479,7 +2000,9 @@ pub fn MessageEvent::default_prevented(self : MessageEvent) -> Bool {
 }
 
 ///|
-extern "js" fn event_messageevent_get_composed(messageevent_self : MessageEvent) -> Bool =
+extern "js" fn event_messageevent_get_composed(
+  messageevent_self : MessageEvent,
+) -> Bool =
   #| (messageevent_self) => messageevent_self.composed
 
 ///|
@@ -1490,7 +2013,9 @@ pub fn MessageEvent::composed(self : MessageEvent) -> Bool {
 }
 
 ///|
-extern "js" fn event_messageevent_get_is_trusted(messageevent_self : MessageEvent) -> Bool =
+extern "js" fn event_messageevent_get_is_trusted(
+  messageevent_self : MessageEvent,
+) -> Bool =
   #| (messageevent_self) => messageevent_self.isTrusted
 
 ///|
@@ -1501,7 +2026,9 @@ pub fn MessageEvent::is_trusted(self : MessageEvent) -> Bool {
 }
 
 ///|
-extern "js" fn event_messageevent_get_time_stamp(messageevent_self : MessageEvent) -> Double =
+extern "js" fn event_messageevent_get_time_stamp(
+  messageevent_self : MessageEvent,
+) -> Double =
   #| (messageevent_self) => messageevent_self.timeStamp
 
 ///|
@@ -1512,17 +2039,34 @@ pub fn MessageEvent::time_stamp(self : MessageEvent) -> Double {
 }
 
 ///|
-extern "js" fn event_messageevent_init_event(messageevent_self : MessageEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any) -> Unit =
+extern "js" fn event_messageevent_init_event(
+  messageevent_self : MessageEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+) -> Unit =
   #| (messageevent_self, type_, bubbles, cancelable) => messageevent_self.initEvent(type_, bubbles, cancelable)
 
 ///|
 /// Calls `MessageEvent.prototype.initEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MessageEvent/initEvent
-pub fn MessageEvent::init_event(self : MessageEvent, type_ : String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    event_messageevent_init_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable))
-    @JsRuntime.undefined()
-  }))
+pub fn MessageEvent::init_event(
+  self : MessageEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      event_messageevent_init_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1534,12 +2078,16 @@ pub type PromiseRejectionEvent
 ///|
 /// View this `PromiseRejectionEvent` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PromiseRejectionEvent
-pub fn PromiseRejectionEvent::as_any(self : PromiseRejectionEvent) -> @JsRuntime.Any = "%identity"
+pub fn PromiseRejectionEvent::as_any(
+  self : PromiseRejectionEvent,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `PromiseRejectionEvent` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PromiseRejectionEvent
-pub impl @JsRuntime.JsValue for PromiseRejectionEvent with as_any(self : PromiseRejectionEvent) {
+pub impl @JsRuntime.JsValue for PromiseRejectionEvent with fn as_any(
+  self : PromiseRejectionEvent,
+) {
   self.as_any()
 }
 
@@ -1551,7 +2099,9 @@ pub fn PromiseRejectionEvent::as_event(self : PromiseRejectionEvent) -> Event = 
 ///|
 /// `PromiseRejectionEvent` inherits from `Event`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PromiseRejectionEvent
-pub impl IsEvent for PromiseRejectionEvent with as_event(self : PromiseRejectionEvent) {
+pub impl IsEvent for PromiseRejectionEvent with fn as_event(
+  self : PromiseRejectionEvent,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -1562,7 +2112,9 @@ extern "js" fn event_promiserejectionevent_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof PromiseRejectionEvent` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PromiseRejectionEvent
-pub fn[S : @JsRuntime.JsValue] PromiseRejectionEvent::cast(value : S) -> PromiseRejectionEvent? {
+pub fn[S : @JsRuntime.JsValue] PromiseRejectionEvent::cast(
+  value : S,
+) -> PromiseRejectionEvent? {
   let raw = value.as_any()
   if event_promiserejectionevent_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -1572,7 +2124,14 @@ pub fn[S : @JsRuntime.JsValue] PromiseRejectionEvent::cast(value : S) -> Promise
 }
 
 ///|
-extern "js" fn event_promiserejectionevent_new(type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, composed : @JsRuntime.Any, promise : @JsRuntime.Any, reason : @JsRuntime.Any) -> PromiseRejectionEvent =
+extern "js" fn event_promiserejectionevent_new(
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  composed : @JsRuntime.Any,
+  promise : @JsRuntime.Any,
+  reason : @JsRuntime.Any,
+) -> PromiseRejectionEvent =
   #| (type_, bubbles, cancelable, composed, promise, reason) => {
   #|   const _i = {};
   #|   if (bubbles !== undefined) _i.bubbles = bubbles;
@@ -1586,34 +2145,64 @@ extern "js" fn event_promiserejectionevent_new(type_ : String, bubbles : @JsRunt
 ///|
 /// Creates a `PromiseRejectionEvent` (`new PromiseRejectionEvent(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PromiseRejectionEvent/PromiseRejectionEvent
-pub fn PromiseRejectionEvent::new(type_ : String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, promise~ : @JsRuntime.Any, reason? : @JsRuntime.Any) -> PromiseRejectionEvent raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(event_promiserejectionevent_new(type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(composed), promise, @JsRuntime.from_option_undef(reason))) }))
+pub fn PromiseRejectionEvent::new(
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  composed? : Bool,
+  promise~ : @JsRuntime.Any,
+  reason? : @JsRuntime.Any,
+) -> PromiseRejectionEvent raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        event_promiserejectionevent_new(
+          type_,
+          @JsRuntime.from_option_undef(bubbles),
+          @JsRuntime.from_option_undef(cancelable),
+          @JsRuntime.from_option_undef(composed),
+          promise,
+          @JsRuntime.from_option_undef(reason),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn event_promiserejectionevent_get_promise(promiserejectionevent_self : PromiseRejectionEvent) -> @JsRuntime.Any =
+extern "js" fn event_promiserejectionevent_get_promise(
+  promiserejectionevent_self : PromiseRejectionEvent,
+) -> @JsRuntime.Any =
   #| (promiserejectionevent_self) => promiserejectionevent_self.promise
 
 ///|
 /// Reads `PromiseRejectionEvent.prototype.promise`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PromiseRejectionEvent/promise
-pub fn PromiseRejectionEvent::promise(self : PromiseRejectionEvent) -> @JsRuntime.Any {
+pub fn PromiseRejectionEvent::promise(
+  self : PromiseRejectionEvent,
+) -> @JsRuntime.Any {
   event_promiserejectionevent_get_promise(self)
 }
 
 ///|
-extern "js" fn event_promiserejectionevent_get_reason(promiserejectionevent_self : PromiseRejectionEvent) -> @JsRuntime.Any =
+extern "js" fn event_promiserejectionevent_get_reason(
+  promiserejectionevent_self : PromiseRejectionEvent,
+) -> @JsRuntime.Any =
   #| (promiserejectionevent_self) => promiserejectionevent_self.reason
 
 ///|
 /// Reads `PromiseRejectionEvent.prototype.reason`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PromiseRejectionEvent/reason
-pub fn PromiseRejectionEvent::reason(self : PromiseRejectionEvent) -> @JsRuntime.Any {
+pub fn PromiseRejectionEvent::reason(
+  self : PromiseRejectionEvent,
+) -> @JsRuntime.Any {
   event_promiserejectionevent_get_reason(self)
 }
 
 ///|
-extern "js" fn event_promiserejectionevent_get_type_(promiserejectionevent_self : PromiseRejectionEvent) -> String =
+extern "js" fn event_promiserejectionevent_get_type_(
+  promiserejectionevent_self : PromiseRejectionEvent,
+) -> String =
   #| (promiserejectionevent_self) => promiserejectionevent_self.type
 
 ///|
@@ -1624,112 +2213,166 @@ pub fn PromiseRejectionEvent::type_(self : PromiseRejectionEvent) -> String {
 }
 
 ///|
-extern "js" fn event_promiserejectionevent_get_target(promiserejectionevent_self : PromiseRejectionEvent) -> @JsRuntime.Any =
+extern "js" fn event_promiserejectionevent_get_target(
+  promiserejectionevent_self : PromiseRejectionEvent,
+) -> @JsRuntime.Any =
   #| (promiserejectionevent_self) => promiserejectionevent_self.target
 
 ///|
 /// Reads `PromiseRejectionEvent.prototype.target`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PromiseRejectionEvent/target
-pub fn PromiseRejectionEvent::target(self : PromiseRejectionEvent) -> EventTarget? {
+pub fn PromiseRejectionEvent::target(
+  self : PromiseRejectionEvent,
+) -> EventTarget? {
   @JsRuntime.identity_option(event_promiserejectionevent_get_target(self))
 }
 
 ///|
-extern "js" fn event_promiserejectionevent_get_source_element(promiserejectionevent_self : PromiseRejectionEvent) -> @JsRuntime.Any =
+extern "js" fn event_promiserejectionevent_get_source_element(
+  promiserejectionevent_self : PromiseRejectionEvent,
+) -> @JsRuntime.Any =
   #| (promiserejectionevent_self) => promiserejectionevent_self.srcElement
 
 ///|
 /// Reads `PromiseRejectionEvent.prototype.srcElement`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PromiseRejectionEvent/srcElement
-pub fn PromiseRejectionEvent::source_element(self : PromiseRejectionEvent) -> EventTarget? {
-  @JsRuntime.identity_option(event_promiserejectionevent_get_source_element(self))
+pub fn PromiseRejectionEvent::source_element(
+  self : PromiseRejectionEvent,
+) -> EventTarget? {
+  @JsRuntime.identity_option(
+    event_promiserejectionevent_get_source_element(self),
+  )
 }
 
 ///|
-extern "js" fn event_promiserejectionevent_get_current_target(promiserejectionevent_self : PromiseRejectionEvent) -> @JsRuntime.Any =
+extern "js" fn event_promiserejectionevent_get_current_target(
+  promiserejectionevent_self : PromiseRejectionEvent,
+) -> @JsRuntime.Any =
   #| (promiserejectionevent_self) => promiserejectionevent_self.currentTarget
 
 ///|
 /// Reads `PromiseRejectionEvent.prototype.currentTarget`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PromiseRejectionEvent/currentTarget
-pub fn PromiseRejectionEvent::current_target(self : PromiseRejectionEvent) -> EventTarget? {
-  @JsRuntime.identity_option(event_promiserejectionevent_get_current_target(self))
+pub fn PromiseRejectionEvent::current_target(
+  self : PromiseRejectionEvent,
+) -> EventTarget? {
+  @JsRuntime.identity_option(
+    event_promiserejectionevent_get_current_target(self),
+  )
 }
 
 ///|
-extern "js" fn event_promiserejectionevent_composed_path(promiserejectionevent_self : PromiseRejectionEvent) -> FixedArray[EventTarget] =
+extern "js" fn event_promiserejectionevent_composed_path(
+  promiserejectionevent_self : PromiseRejectionEvent,
+) -> FixedArray[EventTarget] =
   #| (promiserejectionevent_self) => promiserejectionevent_self.composedPath()
 
 ///|
 /// Calls `PromiseRejectionEvent.prototype.composedPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PromiseRejectionEvent/composedPath
-pub fn PromiseRejectionEvent::composed_path(self : PromiseRejectionEvent) -> Array[EventTarget] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(event_promiserejectionevent_composed_path(self)) })))
+pub fn PromiseRejectionEvent::composed_path(
+  self : PromiseRejectionEvent,
+) -> Array[EventTarget] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(event_promiserejectionevent_composed_path(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn event_promiserejectionevent_get_event_phase(promiserejectionevent_self : PromiseRejectionEvent) -> @JsRuntime.Any =
+extern "js" fn event_promiserejectionevent_get_event_phase(
+  promiserejectionevent_self : PromiseRejectionEvent,
+) -> @JsRuntime.Any =
   #| (promiserejectionevent_self) => ((promiserejectionevent_self.eventPhase) | 0)
 
 ///|
 /// Reads `PromiseRejectionEvent.prototype.eventPhase`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PromiseRejectionEvent/eventPhase
-pub fn PromiseRejectionEvent::event_phase(self : PromiseRejectionEvent) -> Int {
+pub fn PromiseRejectionEvent::event_phase(
+  self : PromiseRejectionEvent,
+) -> Int32 {
   @JsRuntime.to_int32(event_promiserejectionevent_get_event_phase(self))
 }
 
 ///|
-extern "js" fn event_promiserejectionevent_stop_propagation(promiserejectionevent_self : PromiseRejectionEvent) -> Unit =
+extern "js" fn event_promiserejectionevent_stop_propagation(
+  promiserejectionevent_self : PromiseRejectionEvent,
+) -> Unit =
   #| (promiserejectionevent_self) => promiserejectionevent_self.stopPropagation()
 
 ///|
 /// Calls `PromiseRejectionEvent.prototype.stopPropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PromiseRejectionEvent/stopPropagation
-pub fn PromiseRejectionEvent::stop_propagation(self : PromiseRejectionEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    event_promiserejectionevent_stop_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn PromiseRejectionEvent::stop_propagation(
+  self : PromiseRejectionEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      event_promiserejectionevent_stop_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn event_promiserejectionevent_get_cancel_bubble(promiserejectionevent_self : PromiseRejectionEvent) -> Bool =
+extern "js" fn event_promiserejectionevent_get_cancel_bubble(
+  promiserejectionevent_self : PromiseRejectionEvent,
+) -> Bool =
   #| (promiserejectionevent_self) => promiserejectionevent_self.cancelBubble
 
 ///|
 /// Reads `PromiseRejectionEvent.prototype.cancelBubble`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PromiseRejectionEvent/cancelBubble
-pub fn PromiseRejectionEvent::cancel_bubble(self : PromiseRejectionEvent) -> Bool {
+pub fn PromiseRejectionEvent::cancel_bubble(
+  self : PromiseRejectionEvent,
+) -> Bool {
   event_promiserejectionevent_get_cancel_bubble(self)
 }
 
 ///|
-extern "js" fn event_promiserejectionevent_set_cancel_bubble(promiserejectionevent_self : PromiseRejectionEvent, value : Bool) -> Unit =
+extern "js" fn event_promiserejectionevent_set_cancel_bubble(
+  promiserejectionevent_self : PromiseRejectionEvent,
+  value : Bool,
+) -> Unit =
   #| (promiserejectionevent_self, value) => { promiserejectionevent_self.cancelBubble = value; }
 
 ///|
 /// Sets `PromiseRejectionEvent.prototype.cancelBubble`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PromiseRejectionEvent/cancelBubble
-pub fn PromiseRejectionEvent::set_cancel_bubble(self : PromiseRejectionEvent, value : Bool) -> Unit {
+pub fn PromiseRejectionEvent::set_cancel_bubble(
+  self : PromiseRejectionEvent,
+  value : Bool,
+) -> Unit {
   event_promiserejectionevent_set_cancel_bubble(self, value)
 }
 
 ///|
-extern "js" fn event_promiserejectionevent_stop_immediate_propagation(promiserejectionevent_self : PromiseRejectionEvent) -> Unit =
+extern "js" fn event_promiserejectionevent_stop_immediate_propagation(
+  promiserejectionevent_self : PromiseRejectionEvent,
+) -> Unit =
   #| (promiserejectionevent_self) => promiserejectionevent_self.stopImmediatePropagation()
 
 ///|
 /// Calls `PromiseRejectionEvent.prototype.stopImmediatePropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PromiseRejectionEvent/stopImmediatePropagation
-pub fn PromiseRejectionEvent::stop_immediate_propagation(self : PromiseRejectionEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    event_promiserejectionevent_stop_immediate_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn PromiseRejectionEvent::stop_immediate_propagation(
+  self : PromiseRejectionEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      event_promiserejectionevent_stop_immediate_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn event_promiserejectionevent_get_bubbles(promiserejectionevent_self : PromiseRejectionEvent) -> Bool =
+extern "js" fn event_promiserejectionevent_get_bubbles(
+  promiserejectionevent_self : PromiseRejectionEvent,
+) -> Bool =
   #| (promiserejectionevent_self) => promiserejectionevent_self.bubbles
 
 ///|
@@ -1740,7 +2383,9 @@ pub fn PromiseRejectionEvent::bubbles(self : PromiseRejectionEvent) -> Bool {
 }
 
 ///|
-extern "js" fn event_promiserejectionevent_get_cancelable(promiserejectionevent_self : PromiseRejectionEvent) -> Bool =
+extern "js" fn event_promiserejectionevent_get_cancelable(
+  promiserejectionevent_self : PromiseRejectionEvent,
+) -> Bool =
   #| (promiserejectionevent_self) => promiserejectionevent_self.cancelable
 
 ///|
@@ -1751,54 +2396,76 @@ pub fn PromiseRejectionEvent::cancelable(self : PromiseRejectionEvent) -> Bool {
 }
 
 ///|
-extern "js" fn event_promiserejectionevent_get_return_value(promiserejectionevent_self : PromiseRejectionEvent) -> Bool =
+extern "js" fn event_promiserejectionevent_get_return_value(
+  promiserejectionevent_self : PromiseRejectionEvent,
+) -> Bool =
   #| (promiserejectionevent_self) => promiserejectionevent_self.returnValue
 
 ///|
 /// Reads `PromiseRejectionEvent.prototype.returnValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PromiseRejectionEvent/returnValue
-pub fn PromiseRejectionEvent::return_value(self : PromiseRejectionEvent) -> Bool {
+pub fn PromiseRejectionEvent::return_value(
+  self : PromiseRejectionEvent,
+) -> Bool {
   event_promiserejectionevent_get_return_value(self)
 }
 
 ///|
-extern "js" fn event_promiserejectionevent_set_return_value(promiserejectionevent_self : PromiseRejectionEvent, value : Bool) -> Unit =
+extern "js" fn event_promiserejectionevent_set_return_value(
+  promiserejectionevent_self : PromiseRejectionEvent,
+  value : Bool,
+) -> Unit =
   #| (promiserejectionevent_self, value) => { promiserejectionevent_self.returnValue = value; }
 
 ///|
 /// Sets `PromiseRejectionEvent.prototype.returnValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PromiseRejectionEvent/returnValue
-pub fn PromiseRejectionEvent::set_return_value(self : PromiseRejectionEvent, value : Bool) -> Unit {
+pub fn PromiseRejectionEvent::set_return_value(
+  self : PromiseRejectionEvent,
+  value : Bool,
+) -> Unit {
   event_promiserejectionevent_set_return_value(self, value)
 }
 
 ///|
-extern "js" fn event_promiserejectionevent_prevent_default(promiserejectionevent_self : PromiseRejectionEvent) -> Unit =
+extern "js" fn event_promiserejectionevent_prevent_default(
+  promiserejectionevent_self : PromiseRejectionEvent,
+) -> Unit =
   #| (promiserejectionevent_self) => promiserejectionevent_self.preventDefault()
 
 ///|
 /// Calls `PromiseRejectionEvent.prototype.preventDefault()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PromiseRejectionEvent/preventDefault
-pub fn PromiseRejectionEvent::prevent_default(self : PromiseRejectionEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    event_promiserejectionevent_prevent_default(self)
-    @JsRuntime.undefined()
-  }))
+pub fn PromiseRejectionEvent::prevent_default(
+  self : PromiseRejectionEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      event_promiserejectionevent_prevent_default(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn event_promiserejectionevent_get_default_prevented(promiserejectionevent_self : PromiseRejectionEvent) -> Bool =
+extern "js" fn event_promiserejectionevent_get_default_prevented(
+  promiserejectionevent_self : PromiseRejectionEvent,
+) -> Bool =
   #| (promiserejectionevent_self) => promiserejectionevent_self.defaultPrevented
 
 ///|
 /// Reads `PromiseRejectionEvent.prototype.defaultPrevented`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PromiseRejectionEvent/defaultPrevented
-pub fn PromiseRejectionEvent::default_prevented(self : PromiseRejectionEvent) -> Bool {
+pub fn PromiseRejectionEvent::default_prevented(
+  self : PromiseRejectionEvent,
+) -> Bool {
   event_promiserejectionevent_get_default_prevented(self)
 }
 
 ///|
-extern "js" fn event_promiserejectionevent_get_composed(promiserejectionevent_self : PromiseRejectionEvent) -> Bool =
+extern "js" fn event_promiserejectionevent_get_composed(
+  promiserejectionevent_self : PromiseRejectionEvent,
+) -> Bool =
   #| (promiserejectionevent_self) => promiserejectionevent_self.composed
 
 ///|
@@ -1809,7 +2476,9 @@ pub fn PromiseRejectionEvent::composed(self : PromiseRejectionEvent) -> Bool {
 }
 
 ///|
-extern "js" fn event_promiserejectionevent_get_is_trusted(promiserejectionevent_self : PromiseRejectionEvent) -> Bool =
+extern "js" fn event_promiserejectionevent_get_is_trusted(
+  promiserejectionevent_self : PromiseRejectionEvent,
+) -> Bool =
   #| (promiserejectionevent_self) => promiserejectionevent_self.isTrusted
 
 ///|
@@ -1820,27 +2489,47 @@ pub fn PromiseRejectionEvent::is_trusted(self : PromiseRejectionEvent) -> Bool {
 }
 
 ///|
-extern "js" fn event_promiserejectionevent_get_time_stamp(promiserejectionevent_self : PromiseRejectionEvent) -> Double =
+extern "js" fn event_promiserejectionevent_get_time_stamp(
+  promiserejectionevent_self : PromiseRejectionEvent,
+) -> Double =
   #| (promiserejectionevent_self) => promiserejectionevent_self.timeStamp
 
 ///|
 /// Reads `PromiseRejectionEvent.prototype.timeStamp`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PromiseRejectionEvent/timeStamp
-pub fn PromiseRejectionEvent::time_stamp(self : PromiseRejectionEvent) -> Double {
+pub fn PromiseRejectionEvent::time_stamp(
+  self : PromiseRejectionEvent,
+) -> Double {
   event_promiserejectionevent_get_time_stamp(self)
 }
 
 ///|
-extern "js" fn event_promiserejectionevent_init_event(promiserejectionevent_self : PromiseRejectionEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any) -> Unit =
+extern "js" fn event_promiserejectionevent_init_event(
+  promiserejectionevent_self : PromiseRejectionEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+) -> Unit =
   #| (promiserejectionevent_self, type_, bubbles, cancelable) => promiserejectionevent_self.initEvent(type_, bubbles, cancelable)
 
 ///|
 /// Calls `PromiseRejectionEvent.prototype.initEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PromiseRejectionEvent/initEvent
-pub fn PromiseRejectionEvent::init_event(self : PromiseRejectionEvent, type_ : String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    event_promiserejectionevent_init_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable))
-    @JsRuntime.undefined()
-  }))
+pub fn PromiseRejectionEvent::init_event(
+  self : PromiseRejectionEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      event_promiserejectionevent_init_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
-

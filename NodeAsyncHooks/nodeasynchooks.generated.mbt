@@ -14,18 +14,25 @@ pub fn AsyncLocalStorage::as_any(self : AsyncLocalStorage) -> @JsRuntime.Any = "
 ///|
 /// `AsyncLocalStorage` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/async_hooks.html
-pub impl @JsRuntime.JsValue for AsyncLocalStorage with as_any(self : AsyncLocalStorage) {
+pub impl @JsRuntime.JsValue for AsyncLocalStorage with fn as_any(
+  self : AsyncLocalStorage,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn nodeasynchooks_asynclocalstorage_cast(__m : @JsRuntime.Any, v : @JsRuntime.Any) -> Bool =
+extern "js" fn nodeasynchooks_asynclocalstorage_cast(
+  __m : @JsRuntime.Any,
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (__m, v) => { try { const C = __m.AsyncLocalStorage; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof async_hooks.AsyncLocalStorage` (`None` on hosts without it).
 /// Docs: https://nodejs.org/api/async_hooks.html
-pub fn[S : @JsRuntime.JsValue] AsyncLocalStorage::cast(value : S) -> AsyncLocalStorage? {
+pub fn[S : @JsRuntime.JsValue] AsyncLocalStorage::cast(
+  value : S,
+) -> AsyncLocalStorage? {
   if !is_available() {
     return None
   }
@@ -38,7 +45,9 @@ pub fn[S : @JsRuntime.JsValue] AsyncLocalStorage::cast(value : S) -> AsyncLocalS
 }
 
 ///|
-extern "js" fn nodeasynchooks_asynclocalstorage_new(__m : @JsRuntime.Any) -> AsyncLocalStorage =
+extern "js" fn nodeasynchooks_asynclocalstorage_new(
+  __m : @JsRuntime.Any,
+) -> AsyncLocalStorage =
   #| (__m) => new (__m.AsyncLocalStorage)()
 
 ///|
@@ -47,29 +56,55 @@ extern "js" fn nodeasynchooks_asynclocalstorage_new(__m : @JsRuntime.Any) -> Asy
 /// Docs: https://nodejs.org/api/async_hooks.html
 pub fn AsyncLocalStorage::new() -> AsyncLocalStorage raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeasynchooks_asynclocalstorage_new(node_module())) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodeasynchooks_asynclocalstorage_new(node_module()))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodeasynchooks_asynclocalstorage_get_store(asynclocalstorage_self : AsyncLocalStorage) -> @JsRuntime.Any =
+extern "js" fn nodeasynchooks_asynclocalstorage_get_store(
+  asynclocalstorage_self : AsyncLocalStorage,
+) -> @JsRuntime.Any =
   #| (asynclocalstorage_self) => asynclocalstorage_self.getStore()
 
 ///|
 /// Calls `async_hooks.AsyncLocalStorage.prototype.getStore()`.
 /// Docs: https://nodejs.org/api/async_hooks.html
-pub fn AsyncLocalStorage::get_store(self : AsyncLocalStorage) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeasynchooks_asynclocalstorage_get_store(self)) }))
+pub fn AsyncLocalStorage::get_store(
+  self : AsyncLocalStorage,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodeasynchooks_asynclocalstorage_get_store(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodeasynchooks_asynclocalstorage_run(asynclocalstorage_self : AsyncLocalStorage, store : @JsRuntime.Any, callback : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn nodeasynchooks_asynclocalstorage_run(
+  asynclocalstorage_self : AsyncLocalStorage,
+  store : @JsRuntime.Any,
+  callback : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (asynclocalstorage_self, store, callback) => asynclocalstorage_self.run(store, callback)
 
 ///|
 /// Calls `async_hooks.AsyncLocalStorage.prototype.run()`.
 /// Docs: https://nodejs.org/api/async_hooks.html
-pub fn AsyncLocalStorage::run(self : AsyncLocalStorage, store : @JsRuntime.Any, callback : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeasynchooks_asynclocalstorage_run(self, store, callback)) }))
+pub fn AsyncLocalStorage::run(
+  self : AsyncLocalStorage,
+  store : @JsRuntime.Any,
+  callback : @JsRuntime.Any,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodeasynchooks_asynclocalstorage_run(self, store, callback),
+      )
+    }),
+  )
 }
 
 ///|
@@ -77,7 +112,7 @@ extern "js" fn ffi_require_node_module() -> @JsRuntime.Any =
   #| () => (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule("node:async_hooks") : (typeof require === "function" ? require("node:async_hooks") : undefined))
 
 ///|
-let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined() }
+let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined(), }
 
 ///|
 fn node_module() -> @JsRuntime.Any {
@@ -111,9 +146,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "NodeAsyncHooks is not available on this JavaScript host",
+      "NotSupportedError", "NodeAsyncHooks is not available on this JavaScript host",
     )
   }
 }
-

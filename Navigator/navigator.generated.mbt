@@ -14,7 +14,7 @@ pub fn Navigator::as_any(self : Navigator) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Navigator` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Navigator
-pub impl @JsRuntime.JsValue for Navigator with as_any(self : Navigator) {
+pub impl @JsRuntime.JsValue for Navigator with fn as_any(self : Navigator) {
   self.as_any()
 }
 
@@ -35,18 +35,28 @@ pub fn[S : @JsRuntime.JsValue] Navigator::cast(value : S) -> Navigator? {
 }
 
 ///|
-extern "js" fn navigator_navigator_taint_enabled(navigator_self : Navigator) -> Bool =
+extern "js" fn navigator_navigator_taint_enabled(
+  navigator_self : Navigator,
+) -> Bool =
   #| (navigator_self) => navigator_self.taintEnabled()
 
 ///|
 /// Calls `Navigator.prototype.taintEnabled()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Navigator/taintEnabled
-pub fn Navigator::taint_enabled(self : Navigator) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(navigator_navigator_taint_enabled(self)) }))
+pub fn Navigator::taint_enabled(
+  self : Navigator,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(navigator_navigator_taint_enabled(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn navigator_navigator_get_oscpu(navigator_self : Navigator) -> String =
+extern "js" fn navigator_navigator_get_oscpu(
+  navigator_self : Navigator,
+) -> String =
   #| (navigator_self) => navigator_self.oscpu
 
 ///|
@@ -57,7 +67,9 @@ pub fn Navigator::oscpu(self : Navigator) -> String {
 }
 
 ///|
-extern "js" fn navigator_navigator_get_language(navigator_self : Navigator) -> String =
+extern "js" fn navigator_navigator_get_language(
+  navigator_self : Navigator,
+) -> String =
   #| (navigator_self) => navigator_self.language
 
 ///|
@@ -68,7 +80,9 @@ pub fn Navigator::language(self : Navigator) -> String {
 }
 
 ///|
-extern "js" fn navigator_navigator_get_languages(navigator_self : Navigator) -> FixedArray[String] =
+extern "js" fn navigator_navigator_get_languages(
+  navigator_self : Navigator,
+) -> FixedArray[String] =
   #| (navigator_self) => navigator_self.languages
 
 ///|
@@ -79,7 +93,9 @@ pub fn Navigator::languages(self : Navigator) -> Array[String] {
 }
 
 ///|
-extern "js" fn navigator_navigator_get_on_line(navigator_self : Navigator) -> Bool =
+extern "js" fn navigator_navigator_get_on_line(
+  navigator_self : Navigator,
+) -> Bool =
   #| (navigator_self) => navigator_self.onLine
 
 ///|
@@ -90,35 +106,57 @@ pub fn Navigator::on_line(self : Navigator) -> Bool {
 }
 
 ///|
-extern "js" fn navigator_navigator_register_protocol_handler(navigator_self : Navigator, scheme : String, url : String) -> Unit =
+extern "js" fn navigator_navigator_register_protocol_handler(
+  navigator_self : Navigator,
+  scheme : String,
+  url : String,
+) -> Unit =
   #| (navigator_self, scheme, url) => navigator_self.registerProtocolHandler(scheme, url)
 
 ///|
 /// Calls `Navigator.prototype.registerProtocolHandler()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Navigator/registerProtocolHandler
-pub fn Navigator::register_protocol_handler(self : Navigator, scheme : String, url : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    navigator_navigator_register_protocol_handler(self, scheme, url)
-    @JsRuntime.undefined()
-  }))
+pub fn Navigator::register_protocol_handler(
+  self : Navigator,
+  scheme : String,
+  url : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      navigator_navigator_register_protocol_handler(self, scheme, url)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn navigator_navigator_unregister_protocol_handler(navigator_self : Navigator, scheme : String, url : String) -> Unit =
+extern "js" fn navigator_navigator_unregister_protocol_handler(
+  navigator_self : Navigator,
+  scheme : String,
+  url : String,
+) -> Unit =
   #| (navigator_self, scheme, url) => navigator_self.unregisterProtocolHandler(scheme, url)
 
 ///|
 /// Calls `Navigator.prototype.unregisterProtocolHandler()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Navigator/unregisterProtocolHandler
-pub fn Navigator::unregister_protocol_handler(self : Navigator, scheme : String, url : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    navigator_navigator_unregister_protocol_handler(self, scheme, url)
-    @JsRuntime.undefined()
-  }))
+pub fn Navigator::unregister_protocol_handler(
+  self : Navigator,
+  scheme : String,
+  url : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      navigator_navigator_unregister_protocol_handler(self, scheme, url)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn navigator_navigator_get_cookie_enabled(navigator_self : Navigator) -> Bool =
+extern "js" fn navigator_navigator_get_cookie_enabled(
+  navigator_self : Navigator,
+) -> Bool =
   #| (navigator_self) => navigator_self.cookieEnabled
 
 ///|
@@ -130,19 +168,30 @@ pub fn Navigator::cookie_enabled(self : Navigator) -> Bool {
 
 // skip Navigator.plugins: unknown interface PluginArray
 // skip Navigator.mimeTypes: unknown interface MimeTypeArray
+
 ///|
-extern "js" fn navigator_navigator_java_enabled(navigator_self : Navigator) -> Bool =
+extern "js" fn navigator_navigator_java_enabled(
+  navigator_self : Navigator,
+) -> Bool =
   #| (navigator_self) => navigator_self.javaEnabled()
 
 ///|
 /// Calls `Navigator.prototype.javaEnabled()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Navigator/javaEnabled
-pub fn Navigator::java_enabled(self : Navigator) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(navigator_navigator_java_enabled(self)) }))
+pub fn Navigator::java_enabled(
+  self : Navigator,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(navigator_navigator_java_enabled(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn navigator_navigator_get_pdf_viewer_enabled(navigator_self : Navigator) -> Bool =
+extern "js" fn navigator_navigator_get_pdf_viewer_enabled(
+  navigator_self : Navigator,
+) -> Bool =
   #| (navigator_self) => navigator_self.pdfViewerEnabled
 
 ///|
@@ -153,7 +202,9 @@ pub fn Navigator::pdf_viewer_enabled(self : Navigator) -> Bool {
 }
 
 ///|
-extern "js" fn navigator_navigator_get_hardware_concurrency(navigator_self : Navigator) -> Double =
+extern "js" fn navigator_navigator_get_hardware_concurrency(
+  navigator_self : Navigator,
+) -> Double =
   #| (navigator_self) => navigator_self.hardwareConcurrency
 
 ///|
@@ -164,7 +215,9 @@ pub fn Navigator::hardware_concurrency(self : Navigator) -> Double {
 }
 
 ///|
-extern "js" fn navigator_navigator_get_user_agent(navigator_self : Navigator) -> String =
+extern "js" fn navigator_navigator_get_user_agent(
+  navigator_self : Navigator,
+) -> String =
   #| (navigator_self) => navigator_self.userAgent
 
 ///|
@@ -175,18 +228,22 @@ pub fn Navigator::user_agent(self : Navigator) -> String {
 }
 
 ///|
-extern "js" fn navigator_navigator_get_max_touch_points(navigator_self : Navigator) -> @JsRuntime.Any =
+extern "js" fn navigator_navigator_get_max_touch_points(
+  navigator_self : Navigator,
+) -> @JsRuntime.Any =
   #| (navigator_self) => ((navigator_self.maxTouchPoints) | 0)
 
 ///|
 /// Reads `Navigator.prototype.maxTouchPoints`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Navigator/maxTouchPoints
-pub fn Navigator::max_touch_points(self : Navigator) -> Int {
+pub fn Navigator::max_touch_points(self : Navigator) -> Int32 {
   @JsRuntime.to_int32(navigator_navigator_get_max_touch_points(self))
 }
 
 ///|
-extern "js" fn navigator_navigator_get_webdriver(navigator_self : Navigator) -> Bool =
+extern "js" fn navigator_navigator_get_webdriver(
+  navigator_self : Navigator,
+) -> Bool =
   #| (navigator_self) => navigator_self.webdriver
 
 ///|
@@ -197,36 +254,74 @@ pub fn Navigator::webdriver(self : Navigator) -> Bool {
 }
 
 ///|
-extern "js" fn navigator_navigator_send_beacon(navigator_self : Navigator, url : String, data : @JsRuntime.Any) -> Bool =
+extern "js" fn navigator_navigator_send_beacon(
+  navigator_self : Navigator,
+  url : String,
+  data : @JsRuntime.Any,
+) -> Bool =
   #| (navigator_self, url, data) => navigator_self.sendBeacon(url, data)
 
 ///|
 /// Calls `Navigator.prototype.sendBeacon()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Navigator/sendBeacon
-pub fn Navigator::send_beacon(self : Navigator, url : String, data? : @JsRuntime.Any) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(navigator_navigator_send_beacon(self, url, @JsRuntime.from_option_undef(data))) }))
+pub fn Navigator::send_beacon(
+  self : Navigator,
+  url : String,
+  data? : @JsRuntime.Any,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        navigator_navigator_send_beacon(
+          self,
+          url,
+          @JsRuntime.from_option_undef(data),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn navigator_navigator_vibrate(navigator_self : Navigator, pattern : @JsRuntime.Any) -> Bool =
+extern "js" fn navigator_navigator_vibrate(
+  navigator_self : Navigator,
+  pattern : @JsRuntime.Any,
+) -> Bool =
   #| (navigator_self, pattern) => navigator_self.vibrate(pattern)
 
 ///|
 /// Calls `Navigator.prototype.vibrate()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Navigator/vibrate
-pub fn Navigator::vibrate(self : Navigator, pattern : @JsRuntime.Any) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(navigator_navigator_vibrate(self, pattern)) }))
+pub fn Navigator::vibrate(
+  self : Navigator,
+  pattern : @JsRuntime.Any,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(navigator_navigator_vibrate(self, pattern))
+    }),
+  )
 }
 
 ///|
-extern "js" fn navigator_navigator_get_gamepads(navigator_self : Navigator) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn navigator_navigator_get_gamepads(
+  navigator_self : Navigator,
+) -> FixedArray[@JsRuntime.Any] =
   #| (navigator_self) => navigator_self.getGamepads()
 
 ///|
 /// Calls `Navigator.prototype.getGamepads()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Navigator/getGamepads
-pub fn Navigator::get_gamepads(self : Navigator) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(navigator_navigator_get_gamepads(self)) })))
+pub fn Navigator::get_gamepads(
+  self : Navigator,
+) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(navigator_navigator_get_gamepads(self))
+      }),
+    ),
+  )
 }
 
 ///|
@@ -276,7 +371,7 @@ extern "js" fn navigator_ns_navigator_get_hardware_concurrency() -> @JsRuntime.A
 /// Reads `navigator.hardwareConcurrency`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/navigator/hardwareConcurrency
-pub fn hardware_concurrency() -> Int raise @JsRuntime.JsError {
+pub fn hardware_concurrency() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(navigator_ns_navigator_get_hardware_concurrency())
 }
@@ -302,7 +397,7 @@ extern "js" fn navigator_ns_navigator_get_max_touch_points() -> @JsRuntime.Any =
 /// Reads `navigator.maxTouchPoints`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/navigator/maxTouchPoints
-pub fn max_touch_points() -> Int raise @JsRuntime.JsError {
+pub fn max_touch_points() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(navigator_ns_navigator_get_max_touch_points())
 }
@@ -327,9 +422,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "Navigator is not available on this JavaScript host",
+      "NotSupportedError", "Navigator is not available on this JavaScript host",
     )
   }
 }
-

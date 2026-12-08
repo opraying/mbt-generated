@@ -23,7 +23,7 @@ pub extend WriteCommandType with @debug.Debug::{to_repr}
 ///|
 /// Format `WriteCommandType` as its WebIDL string.
 /// Docs: https://storage.spec.whatwg.org/
-pub impl Show for WriteCommandType with output(self, logger) {
+pub impl Show for WriteCommandType with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -77,7 +77,7 @@ pub extend FileSystemHandleKind with @debug.Debug::{to_repr}
 ///|
 /// Format `FileSystemHandleKind` as its WebIDL string.
 /// Docs: https://storage.spec.whatwg.org/
-pub impl Show for FileSystemHandleKind with output(self, logger) {
+pub impl Show for FileSystemHandleKind with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -129,7 +129,7 @@ pub extend FileSystemPermissionMode with @debug.Debug::{to_repr}
 ///|
 /// Format `FileSystemPermissionMode` as its WebIDL string.
 /// Docs: https://storage.spec.whatwg.org/
-pub impl Show for FileSystemPermissionMode with output(self, logger) {
+pub impl Show for FileSystemPermissionMode with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -141,7 +141,9 @@ pub extend FileSystemPermissionMode with Show::{output}
 ///|
 /// Convert `FileSystemPermissionMode` to its JavaScript string value.
 /// Docs: https://storage.spec.whatwg.org/
-pub fn FileSystemPermissionMode::to_string(self : FileSystemPermissionMode) -> String {
+pub fn FileSystemPermissionMode::to_string(
+  self : FileSystemPermissionMode,
+) -> String {
   match self {
     Read => "read"
     Readwrite => "readwrite"
@@ -151,7 +153,9 @@ pub fn FileSystemPermissionMode::to_string(self : FileSystemPermissionMode) -> S
 ///|
 /// Parse `FileSystemPermissionMode` from its JavaScript string value.
 /// Docs: https://storage.spec.whatwg.org/
-pub fn FileSystemPermissionMode::from_string(s : String) -> FileSystemPermissionMode? {
+pub fn FileSystemPermissionMode::from_string(
+  s : String,
+) -> FileSystemPermissionMode? {
   match s {
     "read" => Some(Read)
     "readwrite" => Some(Readwrite)
@@ -173,12 +177,16 @@ pub fn StorageEstimate::as_any(self : StorageEstimate) -> @JsRuntime.Any = "%ide
 ///|
 /// `StorageEstimate` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/estimate
-pub impl @JsRuntime.JsValue for StorageEstimate with as_any(self : StorageEstimate) {
+pub impl @JsRuntime.JsValue for StorageEstimate with fn as_any(
+  self : StorageEstimate,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn storagemanager_storageestimate_get_usage(bag : StorageEstimate) -> @JsRuntime.Any =
+extern "js" fn storagemanager_storageestimate_get_usage(
+  bag : StorageEstimate,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.usage)
 
 ///|
@@ -189,7 +197,9 @@ pub fn StorageEstimate::usage(self : StorageEstimate) -> Double? {
 }
 
 ///|
-extern "js" fn storagemanager_storageestimate_get_quota(bag : StorageEstimate) -> @JsRuntime.Any =
+extern "js" fn storagemanager_storageestimate_get_quota(
+  bag : StorageEstimate,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.quota)
 
 ///|
@@ -203,25 +213,31 @@ pub fn StorageEstimate::quota(self : StorageEstimate) -> Double? {
 /// Implemented by `FileSystemHandle` and every interface inheriting from it.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemHandle
 pub(open) trait IsFileSystemHandle {
-  as_file_system_handle(Self) -> FileSystemHandle
+  fn as_file_system_handle(Self) -> FileSystemHandle
 }
 
 ///|
 /// Identity upcast (see `IsFileSystemHandle`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemHandle
-pub fn FileSystemHandle::as_file_system_handle(self : FileSystemHandle) -> FileSystemHandle {
+pub fn FileSystemHandle::as_file_system_handle(
+  self : FileSystemHandle,
+) -> FileSystemHandle {
   self
 }
 
 ///|
 /// `FileSystemHandle` is its own `IsFileSystemHandle`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemHandle
-pub impl IsFileSystemHandle for FileSystemHandle with as_file_system_handle(self : FileSystemHandle) {
+pub impl IsFileSystemHandle for FileSystemHandle with fn as_file_system_handle(
+  self : FileSystemHandle,
+) {
   self
 }
 
 ///|
-extern "js" fn storagemanager_storagemanager_get_directory() -> @JsRuntime.Promise[FileSystemDirectoryHandle] =
+extern "js" fn storagemanager_storagemanager_get_directory() -> @JsRuntime.Promise[
+  FileSystemDirectoryHandle,
+] =
   #| () => navigator.storage.getDirectory()
 
 ///|
@@ -234,7 +250,9 @@ pub async fn get_directory() -> FileSystemDirectoryHandle raise @JsRuntime.JsErr
 }
 
 ///|
-extern "js" fn storagemanager_storagemanager_estimate() -> @JsRuntime.Promise[StorageEstimate] =
+extern "js" fn storagemanager_storagemanager_estimate() -> @JsRuntime.Promise[
+  StorageEstimate,
+] =
   #| () => navigator.storage.estimate()
 
 ///|
@@ -247,7 +265,9 @@ pub async fn estimate() -> StorageEstimate raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn storagemanager_storagemanager_persisted() -> @JsRuntime.Promise[Bool] =
+extern "js" fn storagemanager_storagemanager_persisted() -> @JsRuntime.Promise[
+  Bool,
+] =
   #| () => navigator.storage.persisted()
 
 ///|
@@ -260,7 +280,9 @@ pub async fn persisted() -> Bool raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn storagemanager_storagemanager_persist() -> @JsRuntime.Promise[Bool] =
+extern "js" fn storagemanager_storagemanager_persist() -> @JsRuntime.Promise[
+  Bool,
+] =
   #| () => navigator.storage.persist()
 
 ///|
@@ -286,7 +308,9 @@ pub fn FileSystemHandle::as_any(self : FileSystemHandle) -> @JsRuntime.Any = "%i
 ///|
 /// `FileSystemHandle` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemHandle
-pub impl @JsRuntime.JsValue for FileSystemHandle with as_any(self : FileSystemHandle) {
+pub impl @JsRuntime.JsValue for FileSystemHandle with fn as_any(
+  self : FileSystemHandle,
+) {
   self.as_any()
 }
 
@@ -297,7 +321,9 @@ extern "js" fn storagemanager_filesystemhandle_cast(v : @JsRuntime.Any) -> Bool 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof FileSystemHandle` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemHandle
-pub fn[S : @JsRuntime.JsValue] FileSystemHandle::cast(value : S) -> FileSystemHandle? {
+pub fn[S : @JsRuntime.JsValue] FileSystemHandle::cast(
+  value : S,
+) -> FileSystemHandle? {
   let raw = value.as_any()
   if storagemanager_filesystemhandle_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -307,7 +333,9 @@ pub fn[S : @JsRuntime.JsValue] FileSystemHandle::cast(value : S) -> FileSystemHa
 }
 
 ///|
-extern "js" fn storagemanager_filesystemhandle_get_kind(filesystemhandle_self : FileSystemHandle) -> String =
+extern "js" fn storagemanager_filesystemhandle_get_kind(
+  filesystemhandle_self : FileSystemHandle,
+) -> String =
   #| (filesystemhandle_self) => filesystemhandle_self.kind
 
 ///|
@@ -318,7 +346,9 @@ pub fn FileSystemHandle::kind(self : FileSystemHandle) -> String {
 }
 
 ///|
-extern "js" fn storagemanager_filesystemhandle_get_name(filesystemhandle_self : FileSystemHandle) -> String =
+extern "js" fn storagemanager_filesystemhandle_get_name(
+  filesystemhandle_self : FileSystemHandle,
+) -> String =
   #| (filesystemhandle_self) => filesystemhandle_self.name
 
 ///|
@@ -329,14 +359,22 @@ pub fn FileSystemHandle::name(self : FileSystemHandle) -> String {
 }
 
 ///|
-extern "js" fn storagemanager_filesystemhandle_is_same_entry(filesystemhandle_self : FileSystemHandle, other : FileSystemHandle) -> @JsRuntime.Promise[Bool] =
+extern "js" fn storagemanager_filesystemhandle_is_same_entry(
+  filesystemhandle_self : FileSystemHandle,
+  other : FileSystemHandle,
+) -> @JsRuntime.Promise[Bool] =
   #| (filesystemhandle_self, other) => filesystemhandle_self.isSameEntry(other)
 
 ///|
 /// Calls `FileSystemHandle.prototype.isSameEntry()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemHandle/isSameEntry
-pub async fn FileSystemHandle::is_same_entry(self : FileSystemHandle, other : FileSystemHandle) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { storagemanager_filesystemhandle_is_same_entry(self, other) }).wait()
+pub async fn FileSystemHandle::is_same_entry(
+  self : FileSystemHandle,
+  other : FileSystemHandle,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    storagemanager_filesystemhandle_is_same_entry(self, other)
+  }).wait()
 }
 
 ///|
@@ -348,35 +386,47 @@ pub type FileSystemFileHandle
 ///|
 /// View this `FileSystemFileHandle` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemFileHandle
-pub fn FileSystemFileHandle::as_any(self : FileSystemFileHandle) -> @JsRuntime.Any = "%identity"
+pub fn FileSystemFileHandle::as_any(
+  self : FileSystemFileHandle,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `FileSystemFileHandle` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemFileHandle
-pub impl @JsRuntime.JsValue for FileSystemFileHandle with as_any(self : FileSystemFileHandle) {
+pub impl @JsRuntime.JsValue for FileSystemFileHandle with fn as_any(
+  self : FileSystemFileHandle,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `FileSystemHandle` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemFileHandle
-pub fn FileSystemFileHandle::as_file_system_handle(self : FileSystemFileHandle) -> FileSystemHandle = "%identity"
+pub fn FileSystemFileHandle::as_file_system_handle(
+  self : FileSystemFileHandle,
+) -> FileSystemHandle = "%identity"
 
 ///|
 /// `FileSystemFileHandle` inherits from `FileSystemHandle`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemFileHandle
-pub impl IsFileSystemHandle for FileSystemFileHandle with as_file_system_handle(self : FileSystemFileHandle) {
+pub impl IsFileSystemHandle for FileSystemFileHandle with fn as_file_system_handle(
+  self : FileSystemFileHandle,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
 ///|
-extern "js" fn storagemanager_filesystemfilehandle_cast(v : @JsRuntime.Any) -> Bool =
+extern "js" fn storagemanager_filesystemfilehandle_cast(
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (v) => { try { const C = globalThis.FileSystemFileHandle; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof FileSystemFileHandle` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemFileHandle
-pub fn[S : @JsRuntime.JsValue] FileSystemFileHandle::cast(value : S) -> FileSystemFileHandle? {
+pub fn[S : @JsRuntime.JsValue] FileSystemFileHandle::cast(
+  value : S,
+) -> FileSystemFileHandle? {
   let raw = value.as_any()
   if storagemanager_filesystemfilehandle_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -386,7 +436,9 @@ pub fn[S : @JsRuntime.JsValue] FileSystemFileHandle::cast(value : S) -> FileSyst
 }
 
 ///|
-extern "js" fn storagemanager_filesystemfilehandle_get_name(filesystemfilehandle_self : FileSystemFileHandle) -> String =
+extern "js" fn storagemanager_filesystemfilehandle_get_name(
+  filesystemfilehandle_self : FileSystemFileHandle,
+) -> String =
   #| (filesystemfilehandle_self) => filesystemfilehandle_self.name
 
 ///|
@@ -397,40 +449,60 @@ pub fn FileSystemFileHandle::name(self : FileSystemFileHandle) -> String {
 }
 
 ///|
-extern "js" fn storagemanager_filesystemfilehandle_get_file(filesystemfilehandle_self : FileSystemFileHandle) -> @JsRuntime.Promise[@Blob.File] =
+extern "js" fn storagemanager_filesystemfilehandle_get_file(
+  filesystemfilehandle_self : FileSystemFileHandle,
+) -> @JsRuntime.Promise[@Blob.File] =
   #| (filesystemfilehandle_self) => filesystemfilehandle_self.getFile()
 
 ///|
 /// Calls `FileSystemFileHandle.prototype.getFile()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemFileHandle/getFile
-pub async fn FileSystemFileHandle::get_file(self : FileSystemFileHandle) -> @Blob.File raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { storagemanager_filesystemfilehandle_get_file(self) }).wait()
+pub async fn FileSystemFileHandle::get_file(
+  self : FileSystemFileHandle,
+) -> @Blob.File raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    storagemanager_filesystemfilehandle_get_file(self)
+  }).wait()
 }
 
 ///|
-extern "js" fn storagemanager_filesystemfilehandle_create_writable(filesystemfilehandle_self : FileSystemFileHandle) -> @JsRuntime.Promise[FileSystemWritableFileStream] =
+extern "js" fn storagemanager_filesystemfilehandle_create_writable(
+  filesystemfilehandle_self : FileSystemFileHandle,
+) -> @JsRuntime.Promise[FileSystemWritableFileStream] =
   #| (filesystemfilehandle_self) => filesystemfilehandle_self.createWritable()
 
 ///|
 /// Calls `FileSystemFileHandle.prototype.createWritable()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemFileHandle/createWritable
-pub async fn FileSystemFileHandle::create_writable(self : FileSystemFileHandle) -> FileSystemWritableFileStream raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { storagemanager_filesystemfilehandle_create_writable(self) }).wait()
+pub async fn FileSystemFileHandle::create_writable(
+  self : FileSystemFileHandle,
+) -> FileSystemWritableFileStream raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    storagemanager_filesystemfilehandle_create_writable(self)
+  }).wait()
 }
 
 ///|
-extern "js" fn storagemanager_filesystemfilehandle_create_sync_access_handle(filesystemfilehandle_self : FileSystemFileHandle) -> @JsRuntime.Promise[FileSystemSyncAccessHandle] =
+extern "js" fn storagemanager_filesystemfilehandle_create_sync_access_handle(
+  filesystemfilehandle_self : FileSystemFileHandle,
+) -> @JsRuntime.Promise[FileSystemSyncAccessHandle] =
   #| (filesystemfilehandle_self) => filesystemfilehandle_self.createSyncAccessHandle()
 
 ///|
 /// Calls `FileSystemFileHandle.prototype.createSyncAccessHandle()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemFileHandle/createSyncAccessHandle
-pub async fn FileSystemFileHandle::create_sync_access_handle(self : FileSystemFileHandle) -> FileSystemSyncAccessHandle raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { storagemanager_filesystemfilehandle_create_sync_access_handle(self) }).wait()
+pub async fn FileSystemFileHandle::create_sync_access_handle(
+  self : FileSystemFileHandle,
+) -> FileSystemSyncAccessHandle raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    storagemanager_filesystemfilehandle_create_sync_access_handle(self)
+  }).wait()
 }
 
 ///|
-extern "js" fn storagemanager_filesystemfilehandle_get_kind(filesystemfilehandle_self : FileSystemFileHandle) -> String =
+extern "js" fn storagemanager_filesystemfilehandle_get_kind(
+  filesystemfilehandle_self : FileSystemFileHandle,
+) -> String =
   #| (filesystemfilehandle_self) => filesystemfilehandle_self.kind
 
 ///|
@@ -441,14 +513,22 @@ pub fn FileSystemFileHandle::kind(self : FileSystemFileHandle) -> String {
 }
 
 ///|
-extern "js" fn storagemanager_filesystemfilehandle_is_same_entry(filesystemfilehandle_self : FileSystemFileHandle, other : FileSystemHandle) -> @JsRuntime.Promise[Bool] =
+extern "js" fn storagemanager_filesystemfilehandle_is_same_entry(
+  filesystemfilehandle_self : FileSystemFileHandle,
+  other : FileSystemHandle,
+) -> @JsRuntime.Promise[Bool] =
   #| (filesystemfilehandle_self, other) => filesystemfilehandle_self.isSameEntry(other)
 
 ///|
 /// Calls `FileSystemFileHandle.prototype.isSameEntry()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemFileHandle/isSameEntry
-pub async fn FileSystemFileHandle::is_same_entry(self : FileSystemFileHandle, other : FileSystemHandle) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { storagemanager_filesystemfilehandle_is_same_entry(self, other) }).wait()
+pub async fn FileSystemFileHandle::is_same_entry(
+  self : FileSystemFileHandle,
+  other : FileSystemHandle,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    storagemanager_filesystemfilehandle_is_same_entry(self, other)
+  }).wait()
 }
 
 ///|
@@ -460,35 +540,47 @@ pub type FileSystemDirectoryHandle
 ///|
 /// View this `FileSystemDirectoryHandle` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemDirectoryHandle
-pub fn FileSystemDirectoryHandle::as_any(self : FileSystemDirectoryHandle) -> @JsRuntime.Any = "%identity"
+pub fn FileSystemDirectoryHandle::as_any(
+  self : FileSystemDirectoryHandle,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `FileSystemDirectoryHandle` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemDirectoryHandle
-pub impl @JsRuntime.JsValue for FileSystemDirectoryHandle with as_any(self : FileSystemDirectoryHandle) {
+pub impl @JsRuntime.JsValue for FileSystemDirectoryHandle with fn as_any(
+  self : FileSystemDirectoryHandle,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `FileSystemHandle` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemDirectoryHandle
-pub fn FileSystemDirectoryHandle::as_file_system_handle(self : FileSystemDirectoryHandle) -> FileSystemHandle = "%identity"
+pub fn FileSystemDirectoryHandle::as_file_system_handle(
+  self : FileSystemDirectoryHandle,
+) -> FileSystemHandle = "%identity"
 
 ///|
 /// `FileSystemDirectoryHandle` inherits from `FileSystemHandle`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemDirectoryHandle
-pub impl IsFileSystemHandle for FileSystemDirectoryHandle with as_file_system_handle(self : FileSystemDirectoryHandle) {
+pub impl IsFileSystemHandle for FileSystemDirectoryHandle with fn as_file_system_handle(
+  self : FileSystemDirectoryHandle,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
 ///|
-extern "js" fn storagemanager_filesystemdirectoryhandle_cast(v : @JsRuntime.Any) -> Bool =
+extern "js" fn storagemanager_filesystemdirectoryhandle_cast(
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (v) => { try { const C = globalThis.FileSystemDirectoryHandle; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof FileSystemDirectoryHandle` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemDirectoryHandle
-pub fn[S : @JsRuntime.JsValue] FileSystemDirectoryHandle::cast(value : S) -> FileSystemDirectoryHandle? {
+pub fn[S : @JsRuntime.JsValue] FileSystemDirectoryHandle::cast(
+  value : S,
+) -> FileSystemDirectoryHandle? {
   let raw = value.as_any()
   if storagemanager_filesystemdirectoryhandle_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -498,18 +590,26 @@ pub fn[S : @JsRuntime.JsValue] FileSystemDirectoryHandle::cast(value : S) -> Fil
 }
 
 ///|
-extern "js" fn storagemanager_filesystemdirectoryhandle_get_name(filesystemdirectoryhandle_self : FileSystemDirectoryHandle) -> String =
+extern "js" fn storagemanager_filesystemdirectoryhandle_get_name(
+  filesystemdirectoryhandle_self : FileSystemDirectoryHandle,
+) -> String =
   #| (filesystemdirectoryhandle_self) => filesystemdirectoryhandle_self.name
 
 ///|
 /// Reads `FileSystemDirectoryHandle.prototype.name`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemDirectoryHandle/name
-pub fn FileSystemDirectoryHandle::name(self : FileSystemDirectoryHandle) -> String {
+pub fn FileSystemDirectoryHandle::name(
+  self : FileSystemDirectoryHandle,
+) -> String {
   storagemanager_filesystemdirectoryhandle_get_name(self)
 }
 
 ///|
-extern "js" fn storagemanager_filesystemdirectoryhandle_get_file_handle(filesystemdirectoryhandle_self : FileSystemDirectoryHandle, name : String, create : @JsRuntime.Any) -> @JsRuntime.Promise[FileSystemFileHandle] =
+extern "js" fn storagemanager_filesystemdirectoryhandle_get_file_handle(
+  filesystemdirectoryhandle_self : FileSystemDirectoryHandle,
+  name : String,
+  create : @JsRuntime.Any,
+) -> @JsRuntime.Promise[FileSystemFileHandle] =
   #| (filesystemdirectoryhandle_self, name, create) => {
   #|   let _i;
   #|   if (create !== undefined) (_i || (_i = {})).create = create;
@@ -519,12 +619,26 @@ extern "js" fn storagemanager_filesystemdirectoryhandle_get_file_handle(filesyst
 ///|
 /// Calls `FileSystemDirectoryHandle.prototype.getFileHandle()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemDirectoryHandle/getFileHandle
-pub async fn FileSystemDirectoryHandle::get_file_handle(self : FileSystemDirectoryHandle, name : String, create? : Bool) -> FileSystemFileHandle raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { storagemanager_filesystemdirectoryhandle_get_file_handle(self, name, @JsRuntime.from_option_undef(create)) }).wait()
+pub async fn FileSystemDirectoryHandle::get_file_handle(
+  self : FileSystemDirectoryHandle,
+  name : String,
+  create? : Bool,
+) -> FileSystemFileHandle raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    storagemanager_filesystemdirectoryhandle_get_file_handle(
+      self,
+      name,
+      @JsRuntime.from_option_undef(create),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn storagemanager_filesystemdirectoryhandle_get_directory_handle(filesystemdirectoryhandle_self : FileSystemDirectoryHandle, name : String, create : @JsRuntime.Any) -> @JsRuntime.Promise[FileSystemDirectoryHandle] =
+extern "js" fn storagemanager_filesystemdirectoryhandle_get_directory_handle(
+  filesystemdirectoryhandle_self : FileSystemDirectoryHandle,
+  name : String,
+  create : @JsRuntime.Any,
+) -> @JsRuntime.Promise[FileSystemDirectoryHandle] =
   #| (filesystemdirectoryhandle_self, name, create) => {
   #|   let _i;
   #|   if (create !== undefined) (_i || (_i = {})).create = create;
@@ -534,12 +648,26 @@ extern "js" fn storagemanager_filesystemdirectoryhandle_get_directory_handle(fil
 ///|
 /// Calls `FileSystemDirectoryHandle.prototype.getDirectoryHandle()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemDirectoryHandle/getDirectoryHandle
-pub async fn FileSystemDirectoryHandle::get_directory_handle(self : FileSystemDirectoryHandle, name : String, create? : Bool) -> FileSystemDirectoryHandle raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { storagemanager_filesystemdirectoryhandle_get_directory_handle(self, name, @JsRuntime.from_option_undef(create)) }).wait()
+pub async fn FileSystemDirectoryHandle::get_directory_handle(
+  self : FileSystemDirectoryHandle,
+  name : String,
+  create? : Bool,
+) -> FileSystemDirectoryHandle raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    storagemanager_filesystemdirectoryhandle_get_directory_handle(
+      self,
+      name,
+      @JsRuntime.from_option_undef(create),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn storagemanager_filesystemdirectoryhandle_remove_entry(filesystemdirectoryhandle_self : FileSystemDirectoryHandle, name : String, recursive : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn storagemanager_filesystemdirectoryhandle_remove_entry(
+  filesystemdirectoryhandle_self : FileSystemDirectoryHandle,
+  name : String,
+  recursive : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (filesystemdirectoryhandle_self, name, recursive) => {
   #|   let _i;
   #|   if (recursive !== undefined) (_i || (_i = {})).recursive = recursive;
@@ -549,41 +677,80 @@ extern "js" fn storagemanager_filesystemdirectoryhandle_remove_entry(filesystemd
 ///|
 /// Calls `FileSystemDirectoryHandle.prototype.removeEntry()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemDirectoryHandle/removeEntry
-pub async fn FileSystemDirectoryHandle::remove_entry(self : FileSystemDirectoryHandle, name : String, recursive? : Bool) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { storagemanager_filesystemdirectoryhandle_remove_entry(self, name, @JsRuntime.from_option_undef(recursive)) }).wait()
+pub async fn FileSystemDirectoryHandle::remove_entry(
+  self : FileSystemDirectoryHandle,
+  name : String,
+  recursive? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    storagemanager_filesystemdirectoryhandle_remove_entry(
+      self,
+      name,
+      @JsRuntime.from_option_undef(recursive),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn storagemanager_filesystemdirectoryhandle_resolve(filesystemdirectoryhandle_self : FileSystemDirectoryHandle, possible_descendant : @JsRuntime.Any) -> @JsRuntime.Promise[@JsRuntime.Any] =
+extern "js" fn storagemanager_filesystemdirectoryhandle_resolve(
+  filesystemdirectoryhandle_self : FileSystemDirectoryHandle,
+  possible_descendant : @JsRuntime.Any,
+) -> @JsRuntime.Promise[@JsRuntime.Any] =
   #| (filesystemdirectoryhandle_self, possible_descendant) => filesystemdirectoryhandle_self.resolve(possible_descendant)
 
 ///|
 /// Calls `FileSystemDirectoryHandle.prototype.resolve()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemDirectoryHandle/resolve
-pub async fn FileSystemDirectoryHandle::resolve(self : FileSystemDirectoryHandle, possible_descendant : @JsRuntime.Any) -> Array[String]? raise @JsRuntime.JsError {
-  (match (@JsRuntime.identity_option(@JsRuntime.try_promise(fn() { storagemanager_filesystemdirectoryhandle_resolve(self, possible_descendant) }).wait()) : FixedArray[String]?) { None => None; Some(fa) => Some(Array::from_fixed_array(fa)) })
+pub async fn FileSystemDirectoryHandle::resolve(
+  self : FileSystemDirectoryHandle,
+  possible_descendant : @JsRuntime.Any,
+) -> Array[String]? raise @JsRuntime.JsError {
+  match
+    (
+      @JsRuntime.identity_option(
+        @JsRuntime.try_promise(fn() {
+          storagemanager_filesystemdirectoryhandle_resolve(
+            self, possible_descendant,
+          )
+        }).wait(),
+      ) : FixedArray[String]?) {
+    None => None
+    Some(fa) => Some(Array::from_fixed_array(fa))
+  }
 }
 
 ///|
-extern "js" fn storagemanager_filesystemdirectoryhandle_get_kind(filesystemdirectoryhandle_self : FileSystemDirectoryHandle) -> String =
+extern "js" fn storagemanager_filesystemdirectoryhandle_get_kind(
+  filesystemdirectoryhandle_self : FileSystemDirectoryHandle,
+) -> String =
   #| (filesystemdirectoryhandle_self) => filesystemdirectoryhandle_self.kind
 
 ///|
 /// Reads `FileSystemDirectoryHandle.prototype.kind`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemDirectoryHandle/kind
-pub fn FileSystemDirectoryHandle::kind(self : FileSystemDirectoryHandle) -> String {
+pub fn FileSystemDirectoryHandle::kind(
+  self : FileSystemDirectoryHandle,
+) -> String {
   storagemanager_filesystemdirectoryhandle_get_kind(self)
 }
 
 ///|
-extern "js" fn storagemanager_filesystemdirectoryhandle_is_same_entry(filesystemdirectoryhandle_self : FileSystemDirectoryHandle, other : FileSystemHandle) -> @JsRuntime.Promise[Bool] =
+extern "js" fn storagemanager_filesystemdirectoryhandle_is_same_entry(
+  filesystemdirectoryhandle_self : FileSystemDirectoryHandle,
+  other : FileSystemHandle,
+) -> @JsRuntime.Promise[Bool] =
   #| (filesystemdirectoryhandle_self, other) => filesystemdirectoryhandle_self.isSameEntry(other)
 
 ///|
 /// Calls `FileSystemDirectoryHandle.prototype.isSameEntry()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemDirectoryHandle/isSameEntry
-pub async fn FileSystemDirectoryHandle::is_same_entry(self : FileSystemDirectoryHandle, other : FileSystemHandle) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { storagemanager_filesystemdirectoryhandle_is_same_entry(self, other) }).wait()
+pub async fn FileSystemDirectoryHandle::is_same_entry(
+  self : FileSystemDirectoryHandle,
+  other : FileSystemHandle,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    storagemanager_filesystemdirectoryhandle_is_same_entry(self, other)
+  }).wait()
 }
 
 ///|
@@ -595,23 +762,31 @@ pub type FileSystemSyncAccessHandle
 ///|
 /// View this `FileSystemSyncAccessHandle` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemSyncAccessHandle
-pub fn FileSystemSyncAccessHandle::as_any(self : FileSystemSyncAccessHandle) -> @JsRuntime.Any = "%identity"
+pub fn FileSystemSyncAccessHandle::as_any(
+  self : FileSystemSyncAccessHandle,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `FileSystemSyncAccessHandle` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemSyncAccessHandle
-pub impl @JsRuntime.JsValue for FileSystemSyncAccessHandle with as_any(self : FileSystemSyncAccessHandle) {
+pub impl @JsRuntime.JsValue for FileSystemSyncAccessHandle with fn as_any(
+  self : FileSystemSyncAccessHandle,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn storagemanager_filesystemsyncaccesshandle_cast(v : @JsRuntime.Any) -> Bool =
+extern "js" fn storagemanager_filesystemsyncaccesshandle_cast(
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (v) => { try { const C = globalThis.FileSystemSyncAccessHandle; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof FileSystemSyncAccessHandle` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemSyncAccessHandle
-pub fn[S : @JsRuntime.JsValue] FileSystemSyncAccessHandle::cast(value : S) -> FileSystemSyncAccessHandle? {
+pub fn[S : @JsRuntime.JsValue] FileSystemSyncAccessHandle::cast(
+  value : S,
+) -> FileSystemSyncAccessHandle? {
   let raw = value.as_any()
   if storagemanager_filesystemsyncaccesshandle_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -621,60 +796,94 @@ pub fn[S : @JsRuntime.JsValue] FileSystemSyncAccessHandle::cast(value : S) -> Fi
 }
 
 ///|
-extern "js" fn storagemanager_filesystemsyncaccesshandle_get_size(filesystemsyncaccesshandle_self : FileSystemSyncAccessHandle) -> Double =
+extern "js" fn storagemanager_filesystemsyncaccesshandle_get_size(
+  filesystemsyncaccesshandle_self : FileSystemSyncAccessHandle,
+) -> Double =
   #| (filesystemsyncaccesshandle_self) => filesystemsyncaccesshandle_self.getSize()
 
 ///|
 /// Calls `FileSystemSyncAccessHandle.prototype.getSize()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemSyncAccessHandle/getSize
-pub fn FileSystemSyncAccessHandle::get_size(self : FileSystemSyncAccessHandle) -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(storagemanager_filesystemsyncaccesshandle_get_size(self)) }))
+pub fn FileSystemSyncAccessHandle::get_size(
+  self : FileSystemSyncAccessHandle,
+) -> Double raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        storagemanager_filesystemsyncaccesshandle_get_size(self),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn storagemanager_filesystemsyncaccesshandle_flush(filesystemsyncaccesshandle_self : FileSystemSyncAccessHandle) -> Unit =
+extern "js" fn storagemanager_filesystemsyncaccesshandle_flush(
+  filesystemsyncaccesshandle_self : FileSystemSyncAccessHandle,
+) -> Unit =
   #| (filesystemsyncaccesshandle_self) => filesystemsyncaccesshandle_self.flush()
 
 ///|
 /// Calls `FileSystemSyncAccessHandle.prototype.flush()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemSyncAccessHandle/flush
-pub fn FileSystemSyncAccessHandle::flush(self : FileSystemSyncAccessHandle) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    storagemanager_filesystemsyncaccesshandle_flush(self)
-    @JsRuntime.undefined()
-  }))
+pub fn FileSystemSyncAccessHandle::flush(
+  self : FileSystemSyncAccessHandle,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      storagemanager_filesystemsyncaccesshandle_flush(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn storagemanager_filesystemsyncaccesshandle_close(filesystemsyncaccesshandle_self : FileSystemSyncAccessHandle) -> Unit =
+extern "js" fn storagemanager_filesystemsyncaccesshandle_close(
+  filesystemsyncaccesshandle_self : FileSystemSyncAccessHandle,
+) -> Unit =
   #| (filesystemsyncaccesshandle_self) => filesystemsyncaccesshandle_self.close()
 
 ///|
 /// Calls `FileSystemSyncAccessHandle.prototype.close()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemSyncAccessHandle/close
-pub fn FileSystemSyncAccessHandle::close(self : FileSystemSyncAccessHandle) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    storagemanager_filesystemsyncaccesshandle_close(self)
-    @JsRuntime.undefined()
-  }))
+pub fn FileSystemSyncAccessHandle::close(
+  self : FileSystemSyncAccessHandle,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      storagemanager_filesystemsyncaccesshandle_close(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn storagemanager_filesystemsyncaccesshandle_truncate(filesystemsyncaccesshandle_self : FileSystemSyncAccessHandle, size : Double) -> Unit =
+extern "js" fn storagemanager_filesystemsyncaccesshandle_truncate(
+  filesystemsyncaccesshandle_self : FileSystemSyncAccessHandle,
+  size : Double,
+) -> Unit =
   #| (filesystemsyncaccesshandle_self, size) => filesystemsyncaccesshandle_self.truncate(size)
 
 ///|
 /// Calls `FileSystemSyncAccessHandle.prototype.truncate()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemSyncAccessHandle/truncate
-pub fn FileSystemSyncAccessHandle::truncate(self : FileSystemSyncAccessHandle, size : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    storagemanager_filesystemsyncaccesshandle_truncate(self, size)
-    @JsRuntime.undefined()
-  }))
+pub fn FileSystemSyncAccessHandle::truncate(
+  self : FileSystemSyncAccessHandle,
+  size : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      storagemanager_filesystemsyncaccesshandle_truncate(self, size)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn storagemanager_filesystemsyncaccesshandle_read(filesystemsyncaccesshandle_self : FileSystemSyncAccessHandle, buffer : FixedArray[Byte], at : @JsRuntime.Any) -> Double =
+extern "js" fn storagemanager_filesystemsyncaccesshandle_read(
+  filesystemsyncaccesshandle_self : FileSystemSyncAccessHandle,
+  buffer : FixedArray[Byte],
+  at : @JsRuntime.Any,
+) -> Double =
   #| (filesystemsyncaccesshandle_self, buffer, at) => {
   #|   let _i;
   #|   if (at !== undefined) (_i || (_i = {})).at = at;
@@ -684,12 +893,30 @@ extern "js" fn storagemanager_filesystemsyncaccesshandle_read(filesystemsyncacce
 ///|
 /// Calls `FileSystemSyncAccessHandle.prototype.read()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemSyncAccessHandle/read
-pub fn FileSystemSyncAccessHandle::read(self : FileSystemSyncAccessHandle, buffer : FixedArray[Byte], at? : Double) -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(storagemanager_filesystemsyncaccesshandle_read(self, buffer, @JsRuntime.from_option_undef(at))) }))
+pub fn FileSystemSyncAccessHandle::read(
+  self : FileSystemSyncAccessHandle,
+  buffer : FixedArray[Byte],
+  at? : Double,
+) -> Double raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        storagemanager_filesystemsyncaccesshandle_read(
+          self,
+          buffer,
+          @JsRuntime.from_option_undef(at),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn storagemanager_filesystemsyncaccesshandle_write(filesystemsyncaccesshandle_self : FileSystemSyncAccessHandle, buffer : Bytes, at : @JsRuntime.Any) -> Double =
+extern "js" fn storagemanager_filesystemsyncaccesshandle_write(
+  filesystemsyncaccesshandle_self : FileSystemSyncAccessHandle,
+  buffer : Bytes,
+  at : @JsRuntime.Any,
+) -> Double =
   #| (filesystemsyncaccesshandle_self, buffer, at) => {
   #|   let _i;
   #|   if (at !== undefined) (_i || (_i = {})).at = at;
@@ -699,8 +926,22 @@ extern "js" fn storagemanager_filesystemsyncaccesshandle_write(filesystemsyncacc
 ///|
 /// Calls `FileSystemSyncAccessHandle.prototype.write()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemSyncAccessHandle/write
-pub fn FileSystemSyncAccessHandle::write(self : FileSystemSyncAccessHandle, buffer : Bytes, at? : Double) -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(storagemanager_filesystemsyncaccesshandle_write(self, buffer, @JsRuntime.from_option_undef(at))) }))
+pub fn FileSystemSyncAccessHandle::write(
+  self : FileSystemSyncAccessHandle,
+  buffer : Bytes,
+  at? : Double,
+) -> Double raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        storagemanager_filesystemsyncaccesshandle_write(
+          self,
+          buffer,
+          @JsRuntime.from_option_undef(at),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -712,23 +953,31 @@ pub type FileSystemWritableFileStream
 ///|
 /// View this `FileSystemWritableFileStream` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemWritableFileStream
-pub fn FileSystemWritableFileStream::as_any(self : FileSystemWritableFileStream) -> @JsRuntime.Any = "%identity"
+pub fn FileSystemWritableFileStream::as_any(
+  self : FileSystemWritableFileStream,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `FileSystemWritableFileStream` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemWritableFileStream
-pub impl @JsRuntime.JsValue for FileSystemWritableFileStream with as_any(self : FileSystemWritableFileStream) {
+pub impl @JsRuntime.JsValue for FileSystemWritableFileStream with fn as_any(
+  self : FileSystemWritableFileStream,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn storagemanager_filesystemwritablefilestream_cast(v : @JsRuntime.Any) -> Bool =
+extern "js" fn storagemanager_filesystemwritablefilestream_cast(
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (v) => { try { const C = globalThis.FileSystemWritableFileStream; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof FileSystemWritableFileStream` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemWritableFileStream
-pub fn[S : @JsRuntime.JsValue] FileSystemWritableFileStream::cast(value : S) -> FileSystemWritableFileStream? {
+pub fn[S : @JsRuntime.JsValue] FileSystemWritableFileStream::cast(
+  value : S,
+) -> FileSystemWritableFileStream? {
   let raw = value.as_any()
   if storagemanager_filesystemwritablefilestream_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -738,58 +987,99 @@ pub fn[S : @JsRuntime.JsValue] FileSystemWritableFileStream::cast(value : S) -> 
 }
 
 ///|
-extern "js" fn storagemanager_filesystemwritablefilestream_write(filesystemwritablefilestream_self : FileSystemWritableFileStream, data : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn storagemanager_filesystemwritablefilestream_write(
+  filesystemwritablefilestream_self : FileSystemWritableFileStream,
+  data : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (filesystemwritablefilestream_self, data) => filesystemwritablefilestream_self.write(data)
 
 ///|
 /// Calls `FileSystemWritableFileStream.prototype.write()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemWritableFileStream/write
-pub async fn FileSystemWritableFileStream::write(self : FileSystemWritableFileStream, data : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { storagemanager_filesystemwritablefilestream_write(self, data) }).wait()
+pub async fn FileSystemWritableFileStream::write(
+  self : FileSystemWritableFileStream,
+  data : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    storagemanager_filesystemwritablefilestream_write(self, data)
+  }).wait()
 }
 
 ///|
-extern "js" fn storagemanager_filesystemwritablefilestream_seek(filesystemwritablefilestream_self : FileSystemWritableFileStream, position : Double) -> @JsRuntime.Promise[Unit] =
+extern "js" fn storagemanager_filesystemwritablefilestream_seek(
+  filesystemwritablefilestream_self : FileSystemWritableFileStream,
+  position : Double,
+) -> @JsRuntime.Promise[Unit] =
   #| (filesystemwritablefilestream_self, position) => filesystemwritablefilestream_self.seek(position)
 
 ///|
 /// Calls `FileSystemWritableFileStream.prototype.seek()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemWritableFileStream/seek
-pub async fn FileSystemWritableFileStream::seek(self : FileSystemWritableFileStream, position : Double) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { storagemanager_filesystemwritablefilestream_seek(self, position) }).wait()
+pub async fn FileSystemWritableFileStream::seek(
+  self : FileSystemWritableFileStream,
+  position : Double,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    storagemanager_filesystemwritablefilestream_seek(self, position)
+  }).wait()
 }
 
 ///|
-extern "js" fn storagemanager_filesystemwritablefilestream_truncate(filesystemwritablefilestream_self : FileSystemWritableFileStream, size : Double) -> @JsRuntime.Promise[Unit] =
+extern "js" fn storagemanager_filesystemwritablefilestream_truncate(
+  filesystemwritablefilestream_self : FileSystemWritableFileStream,
+  size : Double,
+) -> @JsRuntime.Promise[Unit] =
   #| (filesystemwritablefilestream_self, size) => filesystemwritablefilestream_self.truncate(size)
 
 ///|
 /// Calls `FileSystemWritableFileStream.prototype.truncate()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemWritableFileStream/truncate
-pub async fn FileSystemWritableFileStream::truncate(self : FileSystemWritableFileStream, size : Double) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { storagemanager_filesystemwritablefilestream_truncate(self, size) }).wait()
+pub async fn FileSystemWritableFileStream::truncate(
+  self : FileSystemWritableFileStream,
+  size : Double,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    storagemanager_filesystemwritablefilestream_truncate(self, size)
+  }).wait()
 }
 
 ///|
-extern "js" fn storagemanager_filesystemwritablefilestream_abort(filesystemwritablefilestream_self : FileSystemWritableFileStream, reason : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn storagemanager_filesystemwritablefilestream_abort(
+  filesystemwritablefilestream_self : FileSystemWritableFileStream,
+  reason : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (filesystemwritablefilestream_self, reason) => filesystemwritablefilestream_self.abort(reason)
 
 ///|
 /// Calls `FileSystemWritableFileStream.prototype.abort()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemWritableFileStream/abort
-pub async fn FileSystemWritableFileStream::abort(self : FileSystemWritableFileStream, reason? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { storagemanager_filesystemwritablefilestream_abort(self, @JsRuntime.from_option_undef(reason)) }).wait()
+pub async fn FileSystemWritableFileStream::abort(
+  self : FileSystemWritableFileStream,
+  reason? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    storagemanager_filesystemwritablefilestream_abort(
+      self,
+      @JsRuntime.from_option_undef(reason),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn storagemanager_filesystemwritablefilestream_close(filesystemwritablefilestream_self : FileSystemWritableFileStream) -> @JsRuntime.Promise[Unit] =
+extern "js" fn storagemanager_filesystemwritablefilestream_close(
+  filesystemwritablefilestream_self : FileSystemWritableFileStream,
+) -> @JsRuntime.Promise[Unit] =
   #| (filesystemwritablefilestream_self) => filesystemwritablefilestream_self.close()
 
 ///|
 /// Calls `FileSystemWritableFileStream.prototype.close()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemWritableFileStream/close
-pub async fn FileSystemWritableFileStream::close(self : FileSystemWritableFileStream) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { storagemanager_filesystemwritablefilestream_close(self) }).wait()
+pub async fn FileSystemWritableFileStream::close(
+  self : FileSystemWritableFileStream,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    storagemanager_filesystemwritablefilestream_close(self)
+  }).wait()
 }
 
 ///|
@@ -812,9 +1102,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "StorageManager is not available on this JavaScript host",
+      "NotSupportedError", "StorageManager is not available on this JavaScript host",
     )
   }
 }
-

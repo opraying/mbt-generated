@@ -23,7 +23,7 @@ pub extend GamepadMappingType with @debug.Debug::{to_repr}
 ///|
 /// Format `GamepadMappingType` as its WebIDL string.
 /// Docs: https://w3c.github.io/gamepad/
-pub impl Show for GamepadMappingType with output(self, logger) {
+pub impl Show for GamepadMappingType with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -69,7 +69,7 @@ pub fn Gamepad::as_any(self : Gamepad) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Gamepad` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Gamepad
-pub impl @JsRuntime.JsValue for Gamepad with as_any(self : Gamepad) {
+pub impl @JsRuntime.JsValue for Gamepad with fn as_any(self : Gamepad) {
   self.as_any()
 }
 
@@ -101,13 +101,15 @@ pub fn Gamepad::id(self : Gamepad) -> String {
 }
 
 ///|
-extern "js" fn gamepad_gamepad_get_index(gamepad_self : Gamepad) -> @JsRuntime.Any =
+extern "js" fn gamepad_gamepad_get_index(
+  gamepad_self : Gamepad,
+) -> @JsRuntime.Any =
   #| (gamepad_self) => ((gamepad_self.index) | 0)
 
 ///|
 /// Reads `Gamepad.prototype.index`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Gamepad/index
-pub fn Gamepad::index(self : Gamepad) -> Int {
+pub fn Gamepad::index(self : Gamepad) -> Int32 {
   @JsRuntime.to_int32(gamepad_gamepad_get_index(self))
 }
 
@@ -141,11 +143,16 @@ extern "js" fn gamepad_gamepad_get_mapping(gamepad_self : Gamepad) -> String =
 /// Reads `Gamepad.prototype.mapping`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Gamepad/mapping
 pub fn Gamepad::mapping(self : Gamepad) -> GamepadMappingType {
-  (match GamepadMappingType::from_string(gamepad_gamepad_get_mapping(self)) { Some(v) => v; None => abort("unexpected GamepadMappingType") })
+  match GamepadMappingType::from_string(gamepad_gamepad_get_mapping(self)) {
+    Some(v) => v
+    None => abort("unexpected GamepadMappingType")
+  }
 }
 
 ///|
-extern "js" fn gamepad_gamepad_get_axes(gamepad_self : Gamepad) -> FixedArray[Double] =
+extern "js" fn gamepad_gamepad_get_axes(
+  gamepad_self : Gamepad,
+) -> FixedArray[Double] =
   #| (gamepad_self) => gamepad_self.axes
 
 ///|
@@ -156,7 +163,9 @@ pub fn Gamepad::axes(self : Gamepad) -> Array[Double] {
 }
 
 ///|
-extern "js" fn gamepad_gamepad_get_buttons(gamepad_self : Gamepad) -> FixedArray[GamepadButton] =
+extern "js" fn gamepad_gamepad_get_buttons(
+  gamepad_self : Gamepad,
+) -> FixedArray[GamepadButton] =
   #| (gamepad_self) => gamepad_self.buttons
 
 ///|
@@ -167,7 +176,9 @@ pub fn Gamepad::buttons(self : Gamepad) -> Array[GamepadButton] {
 }
 
 ///|
-extern "js" fn gamepad_gamepad_get_touches(gamepad_self : Gamepad) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn gamepad_gamepad_get_touches(
+  gamepad_self : Gamepad,
+) -> FixedArray[@JsRuntime.Any] =
   #| (gamepad_self) => gamepad_self.touches
 
 ///|
@@ -178,6 +189,7 @@ pub fn Gamepad::touches(self : Gamepad) -> Array[@JsRuntime.Any] {
 }
 
 // skip Gamepad.vibrationActuator: unknown interface GamepadHapticActuator
+
 ///|
 /// Opaque handle to a JavaScript `GamepadEvent`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GamepadEvent
@@ -192,7 +204,7 @@ pub fn GamepadEvent::as_any(self : GamepadEvent) -> @JsRuntime.Any = "%identity"
 ///|
 /// `GamepadEvent` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GamepadEvent
-pub impl @JsRuntime.JsValue for GamepadEvent with as_any(self : GamepadEvent) {
+pub impl @JsRuntime.JsValue for GamepadEvent with fn as_any(self : GamepadEvent) {
   self.as_any()
 }
 
@@ -218,7 +230,13 @@ pub fn[S : @JsRuntime.JsValue] GamepadEvent::cast(value : S) -> GamepadEvent? {
 }
 
 ///|
-extern "js" fn gamepad_gamepadevent_new(type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, composed : @JsRuntime.Any, gamepad : @JsRuntime.Any) -> GamepadEvent =
+extern "js" fn gamepad_gamepadevent_new(
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  composed : @JsRuntime.Any,
+  gamepad : @JsRuntime.Any,
+) -> GamepadEvent =
   #| (type_, bubbles, cancelable, composed, gamepad) => {
   #|   let _i;
   #|   if (bubbles !== undefined) (_i || (_i = {})).bubbles = bubbles;
@@ -232,13 +250,33 @@ extern "js" fn gamepad_gamepadevent_new(type_ : String, bubbles : @JsRuntime.Any
 /// Creates a `GamepadEvent` (`new GamepadEvent(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GamepadEvent/GamepadEvent
-pub fn GamepadEvent::new(type_ : String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, gamepad? : Gamepad) -> GamepadEvent raise @JsRuntime.JsError {
+pub fn GamepadEvent::new(
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  composed? : Bool,
+  gamepad? : Gamepad,
+) -> GamepadEvent raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(gamepad_gamepadevent_new(type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(composed), @JsRuntime.from_option_undef(gamepad))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        gamepad_gamepadevent_new(
+          type_,
+          @JsRuntime.from_option_undef(bubbles),
+          @JsRuntime.from_option_undef(cancelable),
+          @JsRuntime.from_option_undef(composed),
+          @JsRuntime.from_option_undef(gamepad),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn gamepad_gamepadevent_get_gamepad(gamepadevent_self : GamepadEvent) -> Gamepad =
+extern "js" fn gamepad_gamepadevent_get_gamepad(
+  gamepadevent_self : GamepadEvent,
+) -> Gamepad =
   #| (gamepadevent_self) => gamepadevent_self.gamepad
 
 ///|
@@ -249,7 +287,9 @@ pub fn GamepadEvent::gamepad(self : GamepadEvent) -> Gamepad {
 }
 
 ///|
-extern "js" fn gamepad_gamepadevent_get_type_(gamepadevent_self : GamepadEvent) -> String =
+extern "js" fn gamepad_gamepadevent_get_type_(
+  gamepadevent_self : GamepadEvent,
+) -> String =
   #| (gamepadevent_self) => gamepadevent_self.type
 
 ///|
@@ -260,7 +300,9 @@ pub fn GamepadEvent::type_(self : GamepadEvent) -> String {
 }
 
 ///|
-extern "js" fn gamepad_gamepadevent_get_target(gamepadevent_self : GamepadEvent) -> @JsRuntime.Any =
+extern "js" fn gamepad_gamepadevent_get_target(
+  gamepadevent_self : GamepadEvent,
+) -> @JsRuntime.Any =
   #| (gamepadevent_self) => gamepadevent_self.target
 
 ///|
@@ -271,7 +313,9 @@ pub fn GamepadEvent::target(self : GamepadEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn gamepad_gamepadevent_get_src_element(gamepadevent_self : GamepadEvent) -> @JsRuntime.Any =
+extern "js" fn gamepad_gamepadevent_get_src_element(
+  gamepadevent_self : GamepadEvent,
+) -> @JsRuntime.Any =
   #| (gamepadevent_self) => gamepadevent_self.srcElement
 
 ///|
@@ -282,7 +326,9 @@ pub fn GamepadEvent::src_element(self : GamepadEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn gamepad_gamepadevent_get_current_target(gamepadevent_self : GamepadEvent) -> @JsRuntime.Any =
+extern "js" fn gamepad_gamepadevent_get_current_target(
+  gamepadevent_self : GamepadEvent,
+) -> @JsRuntime.Any =
   #| (gamepadevent_self) => gamepadevent_self.currentTarget
 
 ///|
@@ -293,43 +339,63 @@ pub fn GamepadEvent::current_target(self : GamepadEvent) -> @Event.EventTarget? 
 }
 
 ///|
-extern "js" fn gamepad_gamepadevent_composed_path(gamepadevent_self : GamepadEvent) -> FixedArray[@Event.EventTarget] =
+extern "js" fn gamepad_gamepadevent_composed_path(
+  gamepadevent_self : GamepadEvent,
+) -> FixedArray[@Event.EventTarget] =
   #| (gamepadevent_self) => gamepadevent_self.composedPath()
 
 ///|
 /// Calls `GamepadEvent.prototype.composedPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GamepadEvent/composedPath
-pub fn GamepadEvent::composed_path(self : GamepadEvent) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(gamepad_gamepadevent_composed_path(self)) })))
+pub fn GamepadEvent::composed_path(
+  self : GamepadEvent,
+) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(gamepad_gamepadevent_composed_path(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn gamepad_gamepadevent_get_event_phase(gamepadevent_self : GamepadEvent) -> @JsRuntime.Any =
+extern "js" fn gamepad_gamepadevent_get_event_phase(
+  gamepadevent_self : GamepadEvent,
+) -> @JsRuntime.Any =
   #| (gamepadevent_self) => ((gamepadevent_self.eventPhase) | 0)
 
 ///|
 /// Reads `GamepadEvent.prototype.eventPhase`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GamepadEvent/eventPhase
-pub fn GamepadEvent::event_phase(self : GamepadEvent) -> Int {
+pub fn GamepadEvent::event_phase(self : GamepadEvent) -> Int32 {
   @JsRuntime.to_int32(gamepad_gamepadevent_get_event_phase(self))
 }
 
 ///|
-extern "js" fn gamepad_gamepadevent_stop_propagation(gamepadevent_self : GamepadEvent) -> Unit =
+extern "js" fn gamepad_gamepadevent_stop_propagation(
+  gamepadevent_self : GamepadEvent,
+) -> Unit =
   #| (gamepadevent_self) => gamepadevent_self.stopPropagation()
 
 ///|
 /// Calls `GamepadEvent.prototype.stopPropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GamepadEvent/stopPropagation
-pub fn GamepadEvent::stop_propagation(self : GamepadEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    gamepad_gamepadevent_stop_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn GamepadEvent::stop_propagation(
+  self : GamepadEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      gamepad_gamepadevent_stop_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn gamepad_gamepadevent_get_cancel_bubble(gamepadevent_self : GamepadEvent) -> Bool =
+extern "js" fn gamepad_gamepadevent_get_cancel_bubble(
+  gamepadevent_self : GamepadEvent,
+) -> Bool =
   #| (gamepadevent_self) => gamepadevent_self.cancelBubble
 
 ///|
@@ -340,32 +406,46 @@ pub fn GamepadEvent::cancel_bubble(self : GamepadEvent) -> Bool {
 }
 
 ///|
-extern "js" fn gamepad_gamepadevent_set_cancel_bubble(gamepadevent_self : GamepadEvent, value : Bool) -> Unit =
+extern "js" fn gamepad_gamepadevent_set_cancel_bubble(
+  gamepadevent_self : GamepadEvent,
+  value : Bool,
+) -> Unit =
   #| (gamepadevent_self, value) => { gamepadevent_self.cancelBubble = value; }
 
 ///|
 /// Sets `GamepadEvent.prototype.cancelBubble`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GamepadEvent/cancelBubble
-pub fn GamepadEvent::set_cancel_bubble(self : GamepadEvent, value : Bool) -> Unit {
+pub fn GamepadEvent::set_cancel_bubble(
+  self : GamepadEvent,
+  value : Bool,
+) -> Unit {
   gamepad_gamepadevent_set_cancel_bubble(self, value)
 }
 
 ///|
-extern "js" fn gamepad_gamepadevent_stop_immediate_propagation(gamepadevent_self : GamepadEvent) -> Unit =
+extern "js" fn gamepad_gamepadevent_stop_immediate_propagation(
+  gamepadevent_self : GamepadEvent,
+) -> Unit =
   #| (gamepadevent_self) => gamepadevent_self.stopImmediatePropagation()
 
 ///|
 /// Calls `GamepadEvent.prototype.stopImmediatePropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GamepadEvent/stopImmediatePropagation
-pub fn GamepadEvent::stop_immediate_propagation(self : GamepadEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    gamepad_gamepadevent_stop_immediate_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn GamepadEvent::stop_immediate_propagation(
+  self : GamepadEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      gamepad_gamepadevent_stop_immediate_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn gamepad_gamepadevent_get_bubbles(gamepadevent_self : GamepadEvent) -> Bool =
+extern "js" fn gamepad_gamepadevent_get_bubbles(
+  gamepadevent_self : GamepadEvent,
+) -> Bool =
   #| (gamepadevent_self) => gamepadevent_self.bubbles
 
 ///|
@@ -376,7 +456,9 @@ pub fn GamepadEvent::bubbles(self : GamepadEvent) -> Bool {
 }
 
 ///|
-extern "js" fn gamepad_gamepadevent_get_cancelable(gamepadevent_self : GamepadEvent) -> Bool =
+extern "js" fn gamepad_gamepadevent_get_cancelable(
+  gamepadevent_self : GamepadEvent,
+) -> Bool =
   #| (gamepadevent_self) => gamepadevent_self.cancelable
 
 ///|
@@ -387,7 +469,9 @@ pub fn GamepadEvent::cancelable(self : GamepadEvent) -> Bool {
 }
 
 ///|
-extern "js" fn gamepad_gamepadevent_get_return_value(gamepadevent_self : GamepadEvent) -> Bool =
+extern "js" fn gamepad_gamepadevent_get_return_value(
+  gamepadevent_self : GamepadEvent,
+) -> Bool =
   #| (gamepadevent_self) => gamepadevent_self.returnValue
 
 ///|
@@ -398,32 +482,46 @@ pub fn GamepadEvent::return_value(self : GamepadEvent) -> Bool {
 }
 
 ///|
-extern "js" fn gamepad_gamepadevent_set_return_value(gamepadevent_self : GamepadEvent, value : Bool) -> Unit =
+extern "js" fn gamepad_gamepadevent_set_return_value(
+  gamepadevent_self : GamepadEvent,
+  value : Bool,
+) -> Unit =
   #| (gamepadevent_self, value) => { gamepadevent_self.returnValue = value; }
 
 ///|
 /// Sets `GamepadEvent.prototype.returnValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GamepadEvent/returnValue
-pub fn GamepadEvent::set_return_value(self : GamepadEvent, value : Bool) -> Unit {
+pub fn GamepadEvent::set_return_value(
+  self : GamepadEvent,
+  value : Bool,
+) -> Unit {
   gamepad_gamepadevent_set_return_value(self, value)
 }
 
 ///|
-extern "js" fn gamepad_gamepadevent_prevent_default(gamepadevent_self : GamepadEvent) -> Unit =
+extern "js" fn gamepad_gamepadevent_prevent_default(
+  gamepadevent_self : GamepadEvent,
+) -> Unit =
   #| (gamepadevent_self) => gamepadevent_self.preventDefault()
 
 ///|
 /// Calls `GamepadEvent.prototype.preventDefault()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GamepadEvent/preventDefault
-pub fn GamepadEvent::prevent_default(self : GamepadEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    gamepad_gamepadevent_prevent_default(self)
-    @JsRuntime.undefined()
-  }))
+pub fn GamepadEvent::prevent_default(
+  self : GamepadEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      gamepad_gamepadevent_prevent_default(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn gamepad_gamepadevent_get_default_prevented(gamepadevent_self : GamepadEvent) -> Bool =
+extern "js" fn gamepad_gamepadevent_get_default_prevented(
+  gamepadevent_self : GamepadEvent,
+) -> Bool =
   #| (gamepadevent_self) => gamepadevent_self.defaultPrevented
 
 ///|
@@ -434,7 +532,9 @@ pub fn GamepadEvent::default_prevented(self : GamepadEvent) -> Bool {
 }
 
 ///|
-extern "js" fn gamepad_gamepadevent_get_composed(gamepadevent_self : GamepadEvent) -> Bool =
+extern "js" fn gamepad_gamepadevent_get_composed(
+  gamepadevent_self : GamepadEvent,
+) -> Bool =
   #| (gamepadevent_self) => gamepadevent_self.composed
 
 ///|
@@ -445,7 +545,9 @@ pub fn GamepadEvent::composed(self : GamepadEvent) -> Bool {
 }
 
 ///|
-extern "js" fn gamepad_gamepadevent_get_is_trusted(gamepadevent_self : GamepadEvent) -> Bool =
+extern "js" fn gamepad_gamepadevent_get_is_trusted(
+  gamepadevent_self : GamepadEvent,
+) -> Bool =
   #| (gamepadevent_self) => gamepadevent_self.isTrusted
 
 ///|
@@ -456,7 +558,9 @@ pub fn GamepadEvent::is_trusted(self : GamepadEvent) -> Bool {
 }
 
 ///|
-extern "js" fn gamepad_gamepadevent_get_time_stamp(gamepadevent_self : GamepadEvent) -> Double =
+extern "js" fn gamepad_gamepadevent_get_time_stamp(
+  gamepadevent_self : GamepadEvent,
+) -> Double =
   #| (gamepadevent_self) => gamepadevent_self.timeStamp
 
 ///|
@@ -467,17 +571,34 @@ pub fn GamepadEvent::time_stamp(self : GamepadEvent) -> Double {
 }
 
 ///|
-extern "js" fn gamepad_gamepadevent_init_event(gamepadevent_self : GamepadEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any) -> Unit =
+extern "js" fn gamepad_gamepadevent_init_event(
+  gamepadevent_self : GamepadEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+) -> Unit =
   #| (gamepadevent_self, type_, bubbles, cancelable) => gamepadevent_self.initEvent(type_, bubbles, cancelable)
 
 ///|
 /// Calls `GamepadEvent.prototype.initEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GamepadEvent/initEvent
-pub fn GamepadEvent::init_event(self : GamepadEvent, type_ : String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    gamepad_gamepadevent_init_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable))
-    @JsRuntime.undefined()
-  }))
+pub fn GamepadEvent::init_event(
+  self : GamepadEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      gamepad_gamepadevent_init_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -494,7 +615,9 @@ pub fn GamepadButton::as_any(self : GamepadButton) -> @JsRuntime.Any = "%identit
 ///|
 /// `GamepadButton` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GamepadButton
-pub impl @JsRuntime.JsValue for GamepadButton with as_any(self : GamepadButton) {
+pub impl @JsRuntime.JsValue for GamepadButton with fn as_any(
+  self : GamepadButton,
+) {
   self.as_any()
 }
 
@@ -515,7 +638,9 @@ pub fn[S : @JsRuntime.JsValue] GamepadButton::cast(value : S) -> GamepadButton? 
 }
 
 ///|
-extern "js" fn gamepad_gamepadbutton_get_pressed(gamepadbutton_self : GamepadButton) -> Bool =
+extern "js" fn gamepad_gamepadbutton_get_pressed(
+  gamepadbutton_self : GamepadButton,
+) -> Bool =
   #| (gamepadbutton_self) => gamepadbutton_self.pressed
 
 ///|
@@ -526,7 +651,9 @@ pub fn GamepadButton::pressed(self : GamepadButton) -> Bool {
 }
 
 ///|
-extern "js" fn gamepad_gamepadbutton_get_touched(gamepadbutton_self : GamepadButton) -> Bool =
+extern "js" fn gamepad_gamepadbutton_get_touched(
+  gamepadbutton_self : GamepadButton,
+) -> Bool =
   #| (gamepadbutton_self) => gamepadbutton_self.touched
 
 ///|
@@ -537,7 +664,9 @@ pub fn GamepadButton::touched(self : GamepadButton) -> Bool {
 }
 
 ///|
-extern "js" fn gamepad_gamepadbutton_get_value(gamepadbutton_self : GamepadButton) -> Double =
+extern "js" fn gamepad_gamepadbutton_get_value(
+  gamepadbutton_self : GamepadButton,
+) -> Double =
   #| (gamepadbutton_self) => gamepadbutton_self.value
 
 ///|
@@ -564,9 +693,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_probe() {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "Gamepad is not available on this JavaScript host",
+      "NotSupportedError", "Gamepad is not available on this JavaScript host",
     )
   }
 }
-

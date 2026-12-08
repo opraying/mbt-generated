@@ -27,7 +27,9 @@ pub fn is_worker() -> Bool raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn nodecluster_cluster_get_workers(__m : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn nodecluster_cluster_get_workers(
+  __m : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m) => __m.workers
 
 ///|
@@ -40,7 +42,10 @@ pub fn workers() -> @JsRuntime.Any? raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn nodecluster_cluster_fork(__m : @JsRuntime.Any, env : @JsRuntime.Any) -> ClusterWorker =
+extern "js" fn nodecluster_cluster_fork(
+  __m : @JsRuntime.Any,
+  env : @JsRuntime.Any,
+) -> ClusterWorker =
   #| (__m, env) => (env === undefined ? __m.fork() : __m.fork(env))
 
 ///|
@@ -49,39 +54,68 @@ extern "js" fn nodecluster_cluster_fork(__m : @JsRuntime.Any, env : @JsRuntime.A
 /// Docs: https://nodejs.org/api/cluster.html
 pub fn fork(env? : @JsRuntime.Any) -> ClusterWorker raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodecluster_cluster_fork(node_module(), @JsRuntime.from_option_undef(env))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodecluster_cluster_fork(
+          node_module(),
+          @JsRuntime.from_option_undef(env),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodecluster_cluster_setup_primary(__m : @JsRuntime.Any, settings : @JsRuntime.Any) -> Unit =
+extern "js" fn nodecluster_cluster_setup_primary(
+  __m : @JsRuntime.Any,
+  settings : @JsRuntime.Any,
+) -> Unit =
   #| (__m, settings) => (settings === undefined ? __m.setupPrimary() : __m.setupPrimary(settings))
 
 ///|
 /// Calls `cluster.setupPrimary()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/cluster.html
-pub fn setup_primary(settings? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
+pub fn setup_primary(
+  settings? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
   require_available()
-  ignore(@JsRuntime.try_sync(fn() {
-    nodecluster_cluster_setup_primary(node_module(), @JsRuntime.from_option_undef(settings))
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodecluster_cluster_setup_primary(
+        node_module(),
+        @JsRuntime.from_option_undef(settings),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodecluster_cluster_setup_master(__m : @JsRuntime.Any, settings : @JsRuntime.Any) -> Unit =
+extern "js" fn nodecluster_cluster_setup_master(
+  __m : @JsRuntime.Any,
+  settings : @JsRuntime.Any,
+) -> Unit =
   #| (__m, settings) => (settings === undefined ? __m.setupMaster() : __m.setupMaster(settings))
 
 ///|
 /// Calls `cluster.setupMaster()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/cluster.html
-pub fn setup_master(settings? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
+pub fn setup_master(
+  settings? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
   require_available()
-  ignore(@JsRuntime.try_sync(fn() {
-    nodecluster_cluster_setup_master(node_module(), @JsRuntime.from_option_undef(settings))
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodecluster_cluster_setup_master(
+        node_module(),
+        @JsRuntime.from_option_undef(settings),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -94,10 +128,12 @@ extern "js" fn nodecluster_cluster_disconnect(__m : @JsRuntime.Any) -> Unit =
 /// Docs: https://nodejs.org/api/cluster.html
 pub fn disconnect() -> Unit raise @JsRuntime.JsError {
   require_available()
-  ignore(@JsRuntime.try_sync(fn() {
-    nodecluster_cluster_disconnect(node_module())
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodecluster_cluster_disconnect(node_module())
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -114,12 +150,17 @@ pub fn ClusterWorker::as_any(self : ClusterWorker) -> @JsRuntime.Any = "%identit
 ///|
 /// `ClusterWorker` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/cluster.html
-pub impl @JsRuntime.JsValue for ClusterWorker with as_any(self : ClusterWorker) {
+pub impl @JsRuntime.JsValue for ClusterWorker with fn as_any(
+  self : ClusterWorker,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn nodecluster_clusterworker_cast(__m : @JsRuntime.Any, v : @JsRuntime.Any) -> Bool =
+extern "js" fn nodecluster_clusterworker_cast(
+  __m : @JsRuntime.Any,
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (__m, v) => { try { const C = __m.Worker; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
@@ -138,18 +179,22 @@ pub fn[S : @JsRuntime.JsValue] ClusterWorker::cast(value : S) -> ClusterWorker? 
 }
 
 ///|
-extern "js" fn nodecluster_clusterworker_get_id(clusterworker_self : ClusterWorker) -> @JsRuntime.Any =
+extern "js" fn nodecluster_clusterworker_get_id(
+  clusterworker_self : ClusterWorker,
+) -> @JsRuntime.Any =
   #| (clusterworker_self) => ((clusterworker_self.id) | 0)
 
 ///|
 /// Reads `cluster.Worker.prototype.id`.
 /// Docs: https://nodejs.org/api/cluster.html
-pub fn ClusterWorker::id(self : ClusterWorker) -> Int {
+pub fn ClusterWorker::id(self : ClusterWorker) -> Int32 {
   @JsRuntime.to_int32(nodecluster_clusterworker_get_id(self))
 }
 
 ///|
-extern "js" fn nodecluster_clusterworker_get_process(clusterworker_self : ClusterWorker) -> @JsRuntime.Any =
+extern "js" fn nodecluster_clusterworker_get_process(
+  clusterworker_self : ClusterWorker,
+) -> @JsRuntime.Any =
   #| (clusterworker_self) => clusterworker_self.process
 
 ///|
@@ -160,53 +205,85 @@ pub fn ClusterWorker::process(self : ClusterWorker) -> @JsRuntime.Any {
 }
 
 ///|
-extern "js" fn nodecluster_clusterworker_is_dead(clusterworker_self : ClusterWorker) -> Bool =
+extern "js" fn nodecluster_clusterworker_is_dead(
+  clusterworker_self : ClusterWorker,
+) -> Bool =
   #| (clusterworker_self) => clusterworker_self.isDead()
 
 ///|
 /// Calls `cluster.Worker.prototype.isDead()`.
 /// Docs: https://nodejs.org/api/cluster.html
-pub fn ClusterWorker::is_dead(self : ClusterWorker) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodecluster_clusterworker_is_dead(self)) }))
+pub fn ClusterWorker::is_dead(
+  self : ClusterWorker,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodecluster_clusterworker_is_dead(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodecluster_clusterworker_send(clusterworker_self : ClusterWorker, message : @JsRuntime.Any) -> Bool =
+extern "js" fn nodecluster_clusterworker_send(
+  clusterworker_self : ClusterWorker,
+  message : @JsRuntime.Any,
+) -> Bool =
   #| (clusterworker_self, message) => clusterworker_self.send(message)
 
 ///|
 /// Calls `cluster.Worker.prototype.send()`.
 /// Docs: https://nodejs.org/api/cluster.html
-pub fn ClusterWorker::send(self : ClusterWorker, message : @JsRuntime.Any) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodecluster_clusterworker_send(self, message)) }))
+pub fn ClusterWorker::send(
+  self : ClusterWorker,
+  message : @JsRuntime.Any,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodecluster_clusterworker_send(self, message))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodecluster_clusterworker_kill(clusterworker_self : ClusterWorker, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn nodecluster_clusterworker_kill(
+  clusterworker_self : ClusterWorker,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (clusterworker_self, signal) => (signal === undefined ? clusterworker_self.kill() : clusterworker_self.kill(signal))
 
 ///|
 /// Calls `cluster.Worker.prototype.kill()`.
 /// Docs: https://nodejs.org/api/cluster.html
-pub fn ClusterWorker::kill(self : ClusterWorker, signal? : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodecluster_clusterworker_kill(self, @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn ClusterWorker::kill(
+  self : ClusterWorker,
+  signal? : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodecluster_clusterworker_kill(self, @JsRuntime.from_option_undef(signal))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodecluster_clusterworker_disconnect(clusterworker_self : ClusterWorker) -> Unit =
+extern "js" fn nodecluster_clusterworker_disconnect(
+  clusterworker_self : ClusterWorker,
+) -> Unit =
   #| (clusterworker_self) => clusterworker_self.disconnect()
 
 ///|
 /// Calls `cluster.Worker.prototype.disconnect()`.
 /// Docs: https://nodejs.org/api/cluster.html
-pub fn ClusterWorker::disconnect(self : ClusterWorker) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodecluster_clusterworker_disconnect(self)
-    @JsRuntime.undefined()
-  }))
+pub fn ClusterWorker::disconnect(
+  self : ClusterWorker,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodecluster_clusterworker_disconnect(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -214,7 +291,7 @@ extern "js" fn ffi_require_node_module() -> @JsRuntime.Any =
   #| () => (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule("node:cluster") : (typeof require === "function" ? require("node:cluster") : undefined))
 
 ///|
-let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined() }
+let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined(), }
 
 ///|
 fn node_module() -> @JsRuntime.Any {
@@ -248,9 +325,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "NodeCluster is not available on this JavaScript host",
+      "NotSupportedError", "NodeCluster is not available on this JavaScript host",
     )
   }
 }
-

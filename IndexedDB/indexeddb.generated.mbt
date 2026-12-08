@@ -16,7 +16,7 @@ fn RawIDBKey::as_any(self : RawIDBKey) -> @JsRuntime.Any = "%identity"
 /// Values accepted as an IndexedDB valid key (`String`, `Int`, `Double`, `Bytes`, `IDBKey`).
 /// Docs: https://www.w3.org/TR/IndexedDB/
 pub(open) trait ToIDBKey {
-  to_idb_key(Self) -> RawIDBKey
+  fn to_idb_key(Self) -> RawIDBKey
 }
 
 ///|
@@ -33,7 +33,7 @@ pub fn IDBKey::as_any(self : IDBKey) -> @JsRuntime.Any = "%identity"
 ///|
 /// `IDBKey` implements `@JsRuntime.JsValue`.
 /// Docs: https://www.w3.org/TR/IndexedDB/
-pub impl @JsRuntime.JsValue for IDBKey with as_any(self : IDBKey) {
+pub impl @JsRuntime.JsValue for IDBKey with fn as_any(self : IDBKey) {
   self.as_any()
 }
 
@@ -81,35 +81,35 @@ pub fn IDBKey::as_bytes(self : IDBKey) -> Bytes? {
 ///|
 /// `String` implements `ToIDBKey`.
 /// Docs: https://www.w3.org/TR/IndexedDB/
-pub impl ToIDBKey for String with to_idb_key(self : String) {
+pub impl ToIDBKey for String with fn to_idb_key(self : String) {
   raw_idb_key_from_any(@JsRuntime.any(self))
 }
 
 ///|
 /// `Int` implements `ToIDBKey`.
 /// Docs: https://www.w3.org/TR/IndexedDB/
-pub impl ToIDBKey for Int with to_idb_key(self : Int) {
+pub impl ToIDBKey for Int32 with fn to_idb_key(self : Int32) {
   raw_idb_key_from_any(@JsRuntime.any(self))
 }
 
 ///|
 /// `Double` implements `ToIDBKey`.
 /// Docs: https://www.w3.org/TR/IndexedDB/
-pub impl ToIDBKey for Double with to_idb_key(self : Double) {
+pub impl ToIDBKey for Double with fn to_idb_key(self : Double) {
   raw_idb_key_from_any(@JsRuntime.any(self))
 }
 
 ///|
 /// `Bytes` implements `ToIDBKey`.
 /// Docs: https://www.w3.org/TR/IndexedDB/
-pub impl ToIDBKey for Bytes with to_idb_key(self : Bytes) {
+pub impl ToIDBKey for Bytes with fn to_idb_key(self : Bytes) {
   raw_idb_key_from_any(@JsRuntime.bytes_to_uint8_array(self))
 }
 
 ///|
 /// `IDBKey` implements `ToIDBKey`.
 /// Docs: https://www.w3.org/TR/IndexedDB/
-pub impl ToIDBKey for IDBKey with to_idb_key(self : IDBKey) {
+pub impl ToIDBKey for IDBKey with fn to_idb_key(self : IDBKey) {
   raw_idb_key_from_any(self.as_any())
 }
 
@@ -134,7 +134,7 @@ fn RawIDBQuery::as_any(self : RawIDBQuery) -> @JsRuntime.Any = "%identity"
 /// Values accepted as an IndexedDB query (`IDBKey`, `IDBKeyRange`, `String`, `Int`, `Double`, `Bytes`, `IDBQuery`).
 /// Docs: https://www.w3.org/TR/IndexedDB/
 pub(open) trait ToIDBQuery {
-  to_idb_query(Self) -> RawIDBQuery
+  fn to_idb_query(Self) -> RawIDBQuery
 }
 
 ///|
@@ -158,35 +158,35 @@ pub fn[T : ToIDBQuery] IDBQuery::from(v : T) -> IDBQuery {
 ///|
 /// `String` implements `ToIDBQuery`.
 /// Docs: https://www.w3.org/TR/IndexedDB/
-pub impl ToIDBQuery for String with to_idb_query(self : String) {
+pub impl ToIDBQuery for String with fn to_idb_query(self : String) {
   raw_idb_query_from_any(@JsRuntime.any(self))
 }
 
 ///|
 /// `Int` implements `ToIDBQuery`.
 /// Docs: https://www.w3.org/TR/IndexedDB/
-pub impl ToIDBQuery for Int with to_idb_query(self : Int) {
+pub impl ToIDBQuery for Int32 with fn to_idb_query(self : Int32) {
   raw_idb_query_from_any(@JsRuntime.any(self))
 }
 
 ///|
 /// `Double` implements `ToIDBQuery`.
 /// Docs: https://www.w3.org/TR/IndexedDB/
-pub impl ToIDBQuery for Double with to_idb_query(self : Double) {
+pub impl ToIDBQuery for Double with fn to_idb_query(self : Double) {
   raw_idb_query_from_any(@JsRuntime.any(self))
 }
 
 ///|
 /// `Bytes` implements `ToIDBQuery`.
 /// Docs: https://www.w3.org/TR/IndexedDB/
-pub impl ToIDBQuery for Bytes with to_idb_query(self : Bytes) {
+pub impl ToIDBQuery for Bytes with fn to_idb_query(self : Bytes) {
   raw_idb_query_from_any(@JsRuntime.bytes_to_uint8_array(self))
 }
 
 ///|
 /// `IDBKey` implements `ToIDBQuery`.
 /// Docs: https://www.w3.org/TR/IndexedDB/
-pub impl ToIDBQuery for IDBKey with to_idb_query(self : IDBKey) {
+pub impl ToIDBQuery for IDBKey with fn to_idb_query(self : IDBKey) {
   raw_idb_query_from_any(self.as_any())
 }
 
@@ -198,7 +198,7 @@ pub extend IDBKey with ToIDBQuery::{to_idb_query}
 ///|
 /// `IDBKeyRange` implements `ToIDBQuery`.
 /// Docs: https://www.w3.org/TR/IndexedDB/
-pub impl ToIDBQuery for IDBKeyRange with to_idb_query(self : IDBKeyRange) {
+pub impl ToIDBQuery for IDBKeyRange with fn to_idb_query(self : IDBKeyRange) {
   raw_idb_query_from_any(self.as_any())
 }
 
@@ -210,14 +210,16 @@ pub extend IDBKeyRange with ToIDBQuery::{to_idb_query}
 ///|
 /// `IDBQuery` implements `ToIDBQuery`.
 /// Docs: https://www.w3.org/TR/IndexedDB/
-pub impl ToIDBQuery for IDBQuery with to_idb_query(self : IDBQuery) {
-  raw_idb_query_from_any(match self {
-    Key(k) => k.as_any()
-    Range(r) => r.as_any()
-    Text(s) => @JsRuntime.any(s)
-    Number(n) => @JsRuntime.any(n)
-    Raw(a) => a
-  })
+pub impl ToIDBQuery for IDBQuery with fn to_idb_query(self : IDBQuery) {
+  raw_idb_query_from_any(
+    match self {
+      Key(k) => k.as_any()
+      Range(r) => r.as_any()
+      Text(s) => @JsRuntime.any(s)
+      Number(n) => @JsRuntime.any(n)
+      Raw(a) => a
+    },
+  )
 }
 
 ///|
@@ -239,7 +241,7 @@ pub fn IDBIndex::as_any(self : IDBIndex) -> @JsRuntime.Any = "%identity"
 ///|
 /// `IDBIndex` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBIndex
-pub impl @JsRuntime.JsValue for IDBIndex with as_any(self : IDBIndex) {
+pub impl @JsRuntime.JsValue for IDBIndex with fn as_any(self : IDBIndex) {
   self.as_any()
 }
 
@@ -271,25 +273,50 @@ pub fn IDBIndex::name(self : IDBIndex) -> String {
 }
 
 ///|
-extern "js" fn indexeddb_idbindex_get(idbindex_self : IDBIndex, key : RawIDBQuery) -> IDBRequest =
+extern "js" fn indexeddb_idbindex_get(
+  idbindex_self : IDBIndex,
+  key : RawIDBQuery,
+) -> IDBRequest =
   #| (idbindex_self, key) => idbindex_self.get(key)
 
 ///|
 /// Calls `IDBIndex.prototype.get()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBIndex/get
-pub fn[Q : ToIDBQuery] IDBIndex::get(self : IDBIndex, key : Q) -> IDBRequest raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(indexeddb_idbindex_get(self, key.to_idb_query())) }))
+pub fn[Q : ToIDBQuery] IDBIndex::get(
+  self : IDBIndex,
+  key : Q,
+) -> IDBRequest raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(indexeddb_idbindex_get(self, key.to_idb_query()))
+    }),
+  )
 }
 
 ///|
-extern "js" fn indexeddb_idbindex_open_cursor(idbindex_self : IDBIndex, query : @JsRuntime.Any) -> IDBRequest =
+extern "js" fn indexeddb_idbindex_open_cursor(
+  idbindex_self : IDBIndex,
+  query : @JsRuntime.Any,
+) -> IDBRequest =
   #| (idbindex_self, query) => idbindex_self.openCursor(query)
 
 ///|
 /// Calls `IDBIndex.prototype.openCursor()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBIndex/openCursor
-pub fn IDBIndex::open_cursor(self : IDBIndex, query? : IDBQuery) -> IDBRequest raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(indexeddb_idbindex_open_cursor(self, @JsRuntime.from_option_undef(query.map(fn(v) { v.to_idb_query() })))) }))
+pub fn IDBIndex::open_cursor(
+  self : IDBIndex,
+  query? : IDBQuery,
+) -> IDBRequest raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        indexeddb_idbindex_open_cursor(
+          self,
+          @JsRuntime.from_option_undef(query.map(fn(v) { v.to_idb_query() })),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -300,7 +327,11 @@ extern "js" fn indexeddb_idbindex_count(idbindex_self : IDBIndex) -> IDBRequest 
 /// Calls `IDBIndex.prototype.count()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBIndex/count
 pub fn IDBIndex::count(self : IDBIndex) -> IDBRequest raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(indexeddb_idbindex_count(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(indexeddb_idbindex_count(self))
+    }),
+  )
 }
 
 ///|
@@ -317,7 +348,7 @@ pub fn IDBCursor::as_any(self : IDBCursor) -> @JsRuntime.Any = "%identity"
 ///|
 /// `IDBCursor` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBCursor
-pub impl @JsRuntime.JsValue for IDBCursor with as_any(self : IDBCursor) {
+pub impl @JsRuntime.JsValue for IDBCursor with fn as_any(self : IDBCursor) {
   self.as_any()
 }
 
@@ -338,7 +369,9 @@ pub fn[S : @JsRuntime.JsValue] IDBCursor::cast(value : S) -> IDBCursor? {
 }
 
 ///|
-extern "js" fn indexeddb_idbcursor_get_key(idbcursor_self : IDBCursor) -> IDBKey =
+extern "js" fn indexeddb_idbcursor_get_key(
+  idbcursor_self : IDBCursor,
+) -> IDBKey =
   #| (idbcursor_self) => idbcursor_self.key
 
 ///|
@@ -349,7 +382,9 @@ pub fn IDBCursor::key(self : IDBCursor) -> IDBKey {
 }
 
 ///|
-extern "js" fn indexeddb_idbcursor_get_value(idbcursor_self : IDBCursor) -> @JsRuntime.Any =
+extern "js" fn indexeddb_idbcursor_get_value(
+  idbcursor_self : IDBCursor,
+) -> @JsRuntime.Any =
   #| (idbcursor_self) => idbcursor_self.value
 
 ///|
@@ -360,7 +395,9 @@ pub fn IDBCursor::value(self : IDBCursor) -> @JsRuntime.Any? {
 }
 
 ///|
-extern "js" fn indexeddb_idbcursor_get_primary_key(idbcursor_self : IDBCursor) -> IDBKey =
+extern "js" fn indexeddb_idbcursor_get_primary_key(
+  idbcursor_self : IDBCursor,
+) -> IDBKey =
   #| (idbcursor_self) => idbcursor_self.primaryKey
 
 ///|
@@ -371,57 +408,89 @@ pub fn IDBCursor::primary_key(self : IDBCursor) -> IDBKey {
 }
 
 ///|
-extern "js" fn indexeddb_idbcursor_continue_(idbcursor_self : IDBCursor) -> Unit =
+extern "js" fn indexeddb_idbcursor_continue_(
+  idbcursor_self : IDBCursor,
+) -> Unit =
   #| (idbcursor_self) => idbcursor_self.continue()
 
 ///|
 /// Calls `IDBCursor.prototype.continue()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBCursor/continue
 pub fn IDBCursor::continue_(self : IDBCursor) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    indexeddb_idbcursor_continue_(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      indexeddb_idbcursor_continue_(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn indexeddb_idbcursor_advance(idbcursor_self : IDBCursor, count : Int) -> Unit =
+extern "js" fn indexeddb_idbcursor_advance(
+  idbcursor_self : IDBCursor,
+  count : Int32,
+) -> Unit =
   #| (idbcursor_self, count) => idbcursor_self.advance(count)
 
 ///|
 /// Calls `IDBCursor.prototype.advance()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBCursor/advance
-pub fn IDBCursor::advance(self : IDBCursor, count : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    indexeddb_idbcursor_advance(self, count)
-    @JsRuntime.undefined()
-  }))
+pub fn IDBCursor::advance(
+  self : IDBCursor,
+  count : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      indexeddb_idbcursor_advance(self, count)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn indexeddb_indexeddb_open(name : String, version : @JsRuntime.Any) -> IDBOpenDBRequest =
+extern "js" fn indexeddb_indexeddb_open(
+  name : String,
+  version : @JsRuntime.Any,
+) -> IDBOpenDBRequest =
   #| (name, version) => indexedDB.open(name, version)
 
 ///|
 /// Calls `indexedDB.open()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBFactory/open
-pub fn open(name : String, version? : Int) -> IDBOpenDBRequest raise @JsRuntime.JsError {
+pub fn open(
+  name : String,
+  version? : Int32,
+) -> IDBOpenDBRequest raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(indexeddb_indexeddb_open(name, @JsRuntime.from_option_undef(version))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        indexeddb_indexeddb_open(name, @JsRuntime.from_option_undef(version)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn indexeddb_indexeddb_delete_database(name : String) -> IDBOpenDBRequest =
+extern "js" fn indexeddb_indexeddb_delete_database(
+  name : String,
+) -> IDBOpenDBRequest =
   #| (name) => indexedDB.deleteDatabase(name)
 
 ///|
 /// Calls `indexedDB.deleteDatabase()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBFactory/deleteDatabase
-pub fn delete_database(name : String) -> IDBOpenDBRequest raise @JsRuntime.JsError {
+pub fn delete_database(
+  name : String,
+) -> IDBOpenDBRequest raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(indexeddb_indexeddb_delete_database(name)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(indexeddb_indexeddb_delete_database(name))
+    }),
+  )
 }
 
 ///|
@@ -438,7 +507,7 @@ pub fn IDBRequest::as_any(self : IDBRequest) -> @JsRuntime.Any = "%identity"
 ///|
 /// `IDBRequest` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBRequest
-pub impl @JsRuntime.JsValue for IDBRequest with as_any(self : IDBRequest) {
+pub impl @JsRuntime.JsValue for IDBRequest with fn as_any(self : IDBRequest) {
   self.as_any()
 }
 
@@ -459,7 +528,9 @@ pub fn[S : @JsRuntime.JsValue] IDBRequest::cast(value : S) -> IDBRequest? {
 }
 
 ///|
-extern "js" fn indexeddb_idbrequest_get_result(idbrequest_self : IDBRequest) -> @JsRuntime.Any =
+extern "js" fn indexeddb_idbrequest_get_result(
+  idbrequest_self : IDBRequest,
+) -> @JsRuntime.Any =
   #| (idbrequest_self) => idbrequest_self.result
 
 ///|
@@ -470,7 +541,9 @@ pub fn IDBRequest::result(self : IDBRequest) -> @JsRuntime.Any {
 }
 
 ///|
-extern "js" fn indexeddb_idbrequest_get_error(idbrequest_self : IDBRequest) -> @JsRuntime.Any =
+extern "js" fn indexeddb_idbrequest_get_error(
+  idbrequest_self : IDBRequest,
+) -> @JsRuntime.Any =
   #| (idbrequest_self) => idbrequest_self.error
 
 ///|
@@ -481,7 +554,9 @@ pub fn IDBRequest::error(self : IDBRequest) -> @DomException.DOMException? {
 }
 
 ///|
-extern "js" fn indexeddb_idbrequest_get_ready_state(idbrequest_self : IDBRequest) -> String =
+extern "js" fn indexeddb_idbrequest_get_ready_state(
+  idbrequest_self : IDBRequest,
+) -> String =
   #| (idbrequest_self) => idbrequest_self.readyState
 
 ///|
@@ -492,24 +567,36 @@ pub fn IDBRequest::ready_state(self : IDBRequest) -> String {
 }
 
 ///|
-extern "js" fn indexeddb_idbrequest_set_onsuccess(idbrequest_self : IDBRequest, value : @JsRuntime.Any) -> Unit =
+extern "js" fn indexeddb_idbrequest_set_onsuccess(
+  idbrequest_self : IDBRequest,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (idbrequest_self, value) => { idbrequest_self.onsuccess = value; }
 
 ///|
 /// Sets `IDBRequest.prototype.onsuccess`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBRequest/onsuccess
-pub fn IDBRequest::set_onsuccess(self : IDBRequest, value : (@Event.Event) -> Unit) -> Unit {
+pub fn IDBRequest::set_onsuccess(
+  self : IDBRequest,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   indexeddb_idbrequest_set_onsuccess(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn indexeddb_idbrequest_set_onerror(idbrequest_self : IDBRequest, value : @JsRuntime.Any) -> Unit =
+extern "js" fn indexeddb_idbrequest_set_onerror(
+  idbrequest_self : IDBRequest,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (idbrequest_self, value) => { idbrequest_self.onerror = value; }
 
 ///|
 /// Sets `IDBRequest.prototype.onerror`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBRequest/onerror
-pub fn IDBRequest::set_onerror(self : IDBRequest, value : (@Event.Event) -> Unit) -> Unit {
+pub fn IDBRequest::set_onerror(
+  self : IDBRequest,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   indexeddb_idbrequest_set_onerror(self, @JsRuntime.from_fn1(value))
 }
 
@@ -527,7 +614,7 @@ pub fn IDBDatabase::as_any(self : IDBDatabase) -> @JsRuntime.Any = "%identity"
 ///|
 /// `IDBDatabase` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBDatabase
-pub impl @JsRuntime.JsValue for IDBDatabase with as_any(self : IDBDatabase) {
+pub impl @JsRuntime.JsValue for IDBDatabase with fn as_any(self : IDBDatabase) {
   self.as_any()
 }
 
@@ -548,7 +635,9 @@ pub fn[S : @JsRuntime.JsValue] IDBDatabase::cast(value : S) -> IDBDatabase? {
 }
 
 ///|
-extern "js" fn indexeddb_idbdatabase_get_name(idbdatabase_self : IDBDatabase) -> String =
+extern "js" fn indexeddb_idbdatabase_get_name(
+  idbdatabase_self : IDBDatabase,
+) -> String =
   #| (idbdatabase_self) => idbdatabase_self.name
 
 ///|
@@ -559,43 +648,88 @@ pub fn IDBDatabase::name(self : IDBDatabase) -> String {
 }
 
 ///|
-extern "js" fn indexeddb_idbdatabase_close(idbdatabase_self : IDBDatabase) -> Unit =
+extern "js" fn indexeddb_idbdatabase_close(
+  idbdatabase_self : IDBDatabase,
+) -> Unit =
   #| (idbdatabase_self) => idbdatabase_self.close()
 
 ///|
 /// Calls `IDBDatabase.prototype.close()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBDatabase/close
 pub fn IDBDatabase::close(self : IDBDatabase) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    indexeddb_idbdatabase_close(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      indexeddb_idbdatabase_close(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn indexeddb_idbdatabase_transaction(idbdatabase_self : IDBDatabase, store_names : String, mode : @JsRuntime.Any) -> IDBTransaction =
+extern "js" fn indexeddb_idbdatabase_transaction(
+  idbdatabase_self : IDBDatabase,
+  store_names : String,
+  mode : @JsRuntime.Any,
+) -> IDBTransaction =
   #| (idbdatabase_self, store_names, mode) => idbdatabase_self.transaction(store_names, mode)
 
 ///|
 /// Calls `IDBDatabase.prototype.transaction()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBDatabase/transaction
-pub fn IDBDatabase::transaction(self : IDBDatabase, store_names : String, mode? : String) -> IDBTransaction raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(indexeddb_idbdatabase_transaction(self, store_names, @JsRuntime.from_option_undef(mode))) }))
+pub fn IDBDatabase::transaction(
+  self : IDBDatabase,
+  store_names : String,
+  mode? : String,
+) -> IDBTransaction raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        indexeddb_idbdatabase_transaction(
+          self,
+          store_names,
+          @JsRuntime.from_option_undef(mode),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn indexeddb_idbdatabase_transaction_many(idbdatabase_self : IDBDatabase, store_names : FixedArray[String], mode : @JsRuntime.Any) -> IDBTransaction =
+extern "js" fn indexeddb_idbdatabase_transaction_many(
+  idbdatabase_self : IDBDatabase,
+  store_names : FixedArray[String],
+  mode : @JsRuntime.Any,
+) -> IDBTransaction =
   #| (idbdatabase_self, store_names, mode) => idbdatabase_self.transaction(store_names, mode)
 
 ///|
 /// Calls `IDBDatabase.prototype.transaction()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBDatabase/transaction
-pub fn IDBDatabase::transaction_many(self : IDBDatabase, store_names : ArrayView[String], mode? : String) -> IDBTransaction raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(indexeddb_idbdatabase_transaction_many(self, FixedArray::from_array(store_names), @JsRuntime.from_option_undef(mode))) }))
+pub fn IDBDatabase::transaction_many(
+  self : IDBDatabase,
+  store_names : ArrayView[String],
+  mode? : String,
+) -> IDBTransaction raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        indexeddb_idbdatabase_transaction_many(
+          self,
+          FixedArray::from_array(store_names),
+          @JsRuntime.from_option_undef(mode),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn indexeddb_idbdatabase_create_object_store(idbdatabase_self : IDBDatabase, name : String, key_path : @JsRuntime.Any, auto_increment : @JsRuntime.Any) -> IDBObjectStore =
+extern "js" fn indexeddb_idbdatabase_create_object_store(
+  idbdatabase_self : IDBDatabase,
+  name : String,
+  key_path : @JsRuntime.Any,
+  auto_increment : @JsRuntime.Any,
+) -> IDBObjectStore =
   #| (idbdatabase_self, name, key_path, auto_increment) => {
   #|   let _i;
   #|   if (key_path !== undefined) (_i || (_i = {})).keyPath = key_path;
@@ -606,8 +740,24 @@ extern "js" fn indexeddb_idbdatabase_create_object_store(idbdatabase_self : IDBD
 ///|
 /// Calls `IDBDatabase.prototype.createObjectStore()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBDatabase/createObjectStore
-pub fn IDBDatabase::create_object_store(self : IDBDatabase, name : String, key_path? : String, auto_increment? : Bool) -> IDBObjectStore raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(indexeddb_idbdatabase_create_object_store(self, name, @JsRuntime.from_option_undef(key_path), @JsRuntime.from_option_undef(auto_increment))) }))
+pub fn IDBDatabase::create_object_store(
+  self : IDBDatabase,
+  name : String,
+  key_path? : String,
+  auto_increment? : Bool,
+) -> IDBObjectStore raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        indexeddb_idbdatabase_create_object_store(
+          self,
+          name,
+          @JsRuntime.from_option_undef(key_path),
+          @JsRuntime.from_option_undef(auto_increment),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -624,7 +774,7 @@ pub fn IDBKeyRange::as_any(self : IDBKeyRange) -> @JsRuntime.Any = "%identity"
 ///|
 /// `IDBKeyRange` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBKeyRange
-pub impl @JsRuntime.JsValue for IDBKeyRange with as_any(self : IDBKeyRange) {
+pub impl @JsRuntime.JsValue for IDBKeyRange with fn as_any(self : IDBKeyRange) {
   self.as_any()
 }
 
@@ -652,48 +802,105 @@ extern "js" fn indexeddb_idbkeyrange_only(value : RawIDBKey) -> IDBKeyRange =
 /// Calls `IDBKeyRange.only()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBKeyRange/only_static
-pub fn[K : ToIDBKey] IDBKeyRange::only(value : K) -> IDBKeyRange raise @JsRuntime.JsError {
+pub fn[K : ToIDBKey] IDBKeyRange::only(
+  value : K,
+) -> IDBKeyRange raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(indexeddb_idbkeyrange_only(value.to_idb_key())) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(indexeddb_idbkeyrange_only(value.to_idb_key()))
+    }),
+  )
 }
 
 ///|
-extern "js" fn indexeddb_idbkeyrange_bound(lower : RawIDBKey, upper : RawIDBKey, lower_open : @JsRuntime.Any, upper_open : @JsRuntime.Any) -> IDBKeyRange =
+extern "js" fn indexeddb_idbkeyrange_bound(
+  lower : RawIDBKey,
+  upper : RawIDBKey,
+  lower_open : @JsRuntime.Any,
+  upper_open : @JsRuntime.Any,
+) -> IDBKeyRange =
   #| (lower, upper, lower_open, upper_open) => IDBKeyRange.bound(lower, upper, lower_open, upper_open)
 
 ///|
 /// Calls `IDBKeyRange.bound()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBKeyRange/bound_static
-pub fn[K : ToIDBKey, K2 : ToIDBKey] IDBKeyRange::bound(lower : K, upper : K2, lower_open? : Bool, upper_open? : Bool) -> IDBKeyRange raise @JsRuntime.JsError {
+pub fn[K : ToIDBKey, K2 : ToIDBKey] IDBKeyRange::bound(
+  lower : K,
+  upper : K2,
+  lower_open? : Bool,
+  upper_open? : Bool,
+) -> IDBKeyRange raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(indexeddb_idbkeyrange_bound(lower.to_idb_key(), upper.to_idb_key(), @JsRuntime.from_option_undef(lower_open), @JsRuntime.from_option_undef(upper_open))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        indexeddb_idbkeyrange_bound(
+          lower.to_idb_key(),
+          upper.to_idb_key(),
+          @JsRuntime.from_option_undef(lower_open),
+          @JsRuntime.from_option_undef(upper_open),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn indexeddb_idbkeyrange_lower_bound(lower : RawIDBKey, open : @JsRuntime.Any) -> IDBKeyRange =
+extern "js" fn indexeddb_idbkeyrange_lower_bound(
+  lower : RawIDBKey,
+  open : @JsRuntime.Any,
+) -> IDBKeyRange =
   #| (lower, open) => IDBKeyRange.lowerBound(lower, open)
 
 ///|
 /// Calls `IDBKeyRange.lowerBound()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBKeyRange/lowerBound_static
-pub fn[K : ToIDBKey] IDBKeyRange::lower_bound(lower : K, open? : Bool) -> IDBKeyRange raise @JsRuntime.JsError {
+pub fn[K : ToIDBKey] IDBKeyRange::lower_bound(
+  lower : K,
+  open? : Bool,
+) -> IDBKeyRange raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(indexeddb_idbkeyrange_lower_bound(lower.to_idb_key(), @JsRuntime.from_option_undef(open))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        indexeddb_idbkeyrange_lower_bound(
+          lower.to_idb_key(),
+          @JsRuntime.from_option_undef(open),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn indexeddb_idbkeyrange_upper_bound(upper : RawIDBKey, open : @JsRuntime.Any) -> IDBKeyRange =
+extern "js" fn indexeddb_idbkeyrange_upper_bound(
+  upper : RawIDBKey,
+  open : @JsRuntime.Any,
+) -> IDBKeyRange =
   #| (upper, open) => IDBKeyRange.upperBound(upper, open)
 
 ///|
 /// Calls `IDBKeyRange.upperBound()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBKeyRange/upperBound_static
-pub fn[K : ToIDBKey] IDBKeyRange::upper_bound(upper : K, open? : Bool) -> IDBKeyRange raise @JsRuntime.JsError {
+pub fn[K : ToIDBKey] IDBKeyRange::upper_bound(
+  upper : K,
+  open? : Bool,
+) -> IDBKeyRange raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(indexeddb_idbkeyrange_upper_bound(upper.to_idb_key(), @JsRuntime.from_option_undef(open))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        indexeddb_idbkeyrange_upper_bound(
+          upper.to_idb_key(),
+          @JsRuntime.from_option_undef(open),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -710,7 +917,9 @@ pub fn IDBObjectStore::as_any(self : IDBObjectStore) -> @JsRuntime.Any = "%ident
 ///|
 /// `IDBObjectStore` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBObjectStore
-pub impl @JsRuntime.JsValue for IDBObjectStore with as_any(self : IDBObjectStore) {
+pub impl @JsRuntime.JsValue for IDBObjectStore with fn as_any(
+  self : IDBObjectStore,
+) {
   self.as_any()
 }
 
@@ -721,7 +930,9 @@ extern "js" fn indexeddb_idbobjectstore_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof IDBObjectStore` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBObjectStore
-pub fn[S : @JsRuntime.JsValue] IDBObjectStore::cast(value : S) -> IDBObjectStore? {
+pub fn[S : @JsRuntime.JsValue] IDBObjectStore::cast(
+  value : S,
+) -> IDBObjectStore? {
   let raw = value.as_any()
   if indexeddb_idbobjectstore_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -731,7 +942,9 @@ pub fn[S : @JsRuntime.JsValue] IDBObjectStore::cast(value : S) -> IDBObjectStore
 }
 
 ///|
-extern "js" fn indexeddb_idbobjectstore_get_name(idbobjectstore_self : IDBObjectStore) -> String =
+extern "js" fn indexeddb_idbobjectstore_get_name(
+  idbobjectstore_self : IDBObjectStore,
+) -> String =
   #| (idbobjectstore_self) => idbobjectstore_self.name
 
 ///|
@@ -742,62 +955,136 @@ pub fn IDBObjectStore::name(self : IDBObjectStore) -> String {
 }
 
 ///|
-extern "js" fn indexeddb_idbobjectstore_put(idbobjectstore_self : IDBObjectStore, value : @JsRuntime.Any, key : @JsRuntime.Any) -> IDBRequest =
+extern "js" fn indexeddb_idbobjectstore_put(
+  idbobjectstore_self : IDBObjectStore,
+  value : @JsRuntime.Any,
+  key : @JsRuntime.Any,
+) -> IDBRequest =
   #| (idbobjectstore_self, value, key) => idbobjectstore_self.put(value, key)
 
 ///|
 /// Calls `IDBObjectStore.prototype.put()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBObjectStore/put
-pub fn IDBObjectStore::put(self : IDBObjectStore, value : @JsRuntime.Any, key? : IDBKey) -> IDBRequest raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(indexeddb_idbobjectstore_put(self, value, @JsRuntime.from_option_undef(key.map(fn(v) { v.to_idb_key() })))) }))
+pub fn IDBObjectStore::put(
+  self : IDBObjectStore,
+  value : @JsRuntime.Any,
+  key? : IDBKey,
+) -> IDBRequest raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        indexeddb_idbobjectstore_put(
+          self,
+          value,
+          @JsRuntime.from_option_undef(key.map(fn(v) { v.to_idb_key() })),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn indexeddb_idbobjectstore_add(idbobjectstore_self : IDBObjectStore, value : @JsRuntime.Any, key : @JsRuntime.Any) -> IDBRequest =
+extern "js" fn indexeddb_idbobjectstore_add(
+  idbobjectstore_self : IDBObjectStore,
+  value : @JsRuntime.Any,
+  key : @JsRuntime.Any,
+) -> IDBRequest =
   #| (idbobjectstore_self, value, key) => idbobjectstore_self.add(value, key)
 
 ///|
 /// Calls `IDBObjectStore.prototype.add()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBObjectStore/add
-pub fn IDBObjectStore::add(self : IDBObjectStore, value : @JsRuntime.Any, key? : IDBKey) -> IDBRequest raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(indexeddb_idbobjectstore_add(self, value, @JsRuntime.from_option_undef(key.map(fn(v) { v.to_idb_key() })))) }))
+pub fn IDBObjectStore::add(
+  self : IDBObjectStore,
+  value : @JsRuntime.Any,
+  key? : IDBKey,
+) -> IDBRequest raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        indexeddb_idbobjectstore_add(
+          self,
+          value,
+          @JsRuntime.from_option_undef(key.map(fn(v) { v.to_idb_key() })),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn indexeddb_idbobjectstore_get(idbobjectstore_self : IDBObjectStore, key : RawIDBQuery) -> IDBRequest =
+extern "js" fn indexeddb_idbobjectstore_get(
+  idbobjectstore_self : IDBObjectStore,
+  key : RawIDBQuery,
+) -> IDBRequest =
   #| (idbobjectstore_self, key) => idbobjectstore_self.get(key)
 
 ///|
 /// Calls `IDBObjectStore.prototype.get()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBObjectStore/get
-pub fn[Q : ToIDBQuery] IDBObjectStore::get(self : IDBObjectStore, key : Q) -> IDBRequest raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(indexeddb_idbobjectstore_get(self, key.to_idb_query())) }))
+pub fn[Q : ToIDBQuery] IDBObjectStore::get(
+  self : IDBObjectStore,
+  key : Q,
+) -> IDBRequest raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(indexeddb_idbobjectstore_get(self, key.to_idb_query()))
+    }),
+  )
 }
 
 ///|
-extern "js" fn indexeddb_idbobjectstore_delete_(idbobjectstore_self : IDBObjectStore, key : RawIDBQuery) -> IDBRequest =
+extern "js" fn indexeddb_idbobjectstore_delete_(
+  idbobjectstore_self : IDBObjectStore,
+  key : RawIDBQuery,
+) -> IDBRequest =
   #| (idbobjectstore_self, key) => idbobjectstore_self.delete(key)
 
 ///|
 /// Calls `IDBObjectStore.prototype.delete()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBObjectStore/delete
-pub fn[Q : ToIDBQuery] IDBObjectStore::delete_(self : IDBObjectStore, key : Q) -> IDBRequest raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(indexeddb_idbobjectstore_delete_(self, key.to_idb_query())) }))
+pub fn[Q : ToIDBQuery] IDBObjectStore::delete_(
+  self : IDBObjectStore,
+  key : Q,
+) -> IDBRequest raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        indexeddb_idbobjectstore_delete_(self, key.to_idb_query()),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn indexeddb_idbobjectstore_index(idbobjectstore_self : IDBObjectStore, name : String) -> IDBIndex =
+extern "js" fn indexeddb_idbobjectstore_index(
+  idbobjectstore_self : IDBObjectStore,
+  name : String,
+) -> IDBIndex =
   #| (idbobjectstore_self, name) => idbobjectstore_self.index(name)
 
 ///|
 /// Calls `IDBObjectStore.prototype.index()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBObjectStore/index
-pub fn IDBObjectStore::index(self : IDBObjectStore, name : String) -> IDBIndex raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(indexeddb_idbobjectstore_index(self, name)) }))
+pub fn IDBObjectStore::index(
+  self : IDBObjectStore,
+  name : String,
+) -> IDBIndex raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(indexeddb_idbobjectstore_index(self, name))
+    }),
+  )
 }
 
 ///|
-extern "js" fn indexeddb_idbobjectstore_create_index(idbobjectstore_self : IDBObjectStore, name : String, key_path : String, unique : @JsRuntime.Any, multi_entry : @JsRuntime.Any) -> IDBIndex =
+extern "js" fn indexeddb_idbobjectstore_create_index(
+  idbobjectstore_self : IDBObjectStore,
+  name : String,
+  key_path : String,
+  unique : @JsRuntime.Any,
+  multi_entry : @JsRuntime.Any,
+) -> IDBIndex =
   #| (idbobjectstore_self, name, key_path, unique, multi_entry) => {
   #|   let _i;
   #|   if (unique !== undefined) (_i || (_i = {})).unique = unique;
@@ -808,63 +1095,128 @@ extern "js" fn indexeddb_idbobjectstore_create_index(idbobjectstore_self : IDBOb
 ///|
 /// Calls `IDBObjectStore.prototype.createIndex()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBObjectStore/createIndex
-pub fn IDBObjectStore::create_index(self : IDBObjectStore, name : String, key_path : String, unique? : Bool, multi_entry? : Bool) -> IDBIndex raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(indexeddb_idbobjectstore_create_index(self, name, key_path, @JsRuntime.from_option_undef(unique), @JsRuntime.from_option_undef(multi_entry))) }))
+pub fn IDBObjectStore::create_index(
+  self : IDBObjectStore,
+  name : String,
+  key_path : String,
+  unique? : Bool,
+  multi_entry? : Bool,
+) -> IDBIndex raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        indexeddb_idbobjectstore_create_index(
+          self,
+          name,
+          key_path,
+          @JsRuntime.from_option_undef(unique),
+          @JsRuntime.from_option_undef(multi_entry),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn indexeddb_idbobjectstore_open_cursor(idbobjectstore_self : IDBObjectStore, query : @JsRuntime.Any) -> IDBRequest =
+extern "js" fn indexeddb_idbobjectstore_open_cursor(
+  idbobjectstore_self : IDBObjectStore,
+  query : @JsRuntime.Any,
+) -> IDBRequest =
   #| (idbobjectstore_self, query) => idbobjectstore_self.openCursor(query)
 
 ///|
 /// Calls `IDBObjectStore.prototype.openCursor()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBObjectStore/openCursor
-pub fn IDBObjectStore::open_cursor(self : IDBObjectStore, query? : IDBQuery) -> IDBRequest raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(indexeddb_idbobjectstore_open_cursor(self, @JsRuntime.from_option_undef(query.map(fn(v) { v.to_idb_query() })))) }))
+pub fn IDBObjectStore::open_cursor(
+  self : IDBObjectStore,
+  query? : IDBQuery,
+) -> IDBRequest raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        indexeddb_idbobjectstore_open_cursor(
+          self,
+          @JsRuntime.from_option_undef(query.map(fn(v) { v.to_idb_query() })),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn indexeddb_idbobjectstore_count(idbobjectstore_self : IDBObjectStore) -> IDBRequest =
+extern "js" fn indexeddb_idbobjectstore_count(
+  idbobjectstore_self : IDBObjectStore,
+) -> IDBRequest =
   #| (idbobjectstore_self) => idbobjectstore_self.count()
 
 ///|
 /// Calls `IDBObjectStore.prototype.count()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBObjectStore/count
-pub fn IDBObjectStore::count(self : IDBObjectStore) -> IDBRequest raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(indexeddb_idbobjectstore_count(self)) }))
+pub fn IDBObjectStore::count(
+  self : IDBObjectStore,
+) -> IDBRequest raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(indexeddb_idbobjectstore_count(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn indexeddb_idbobjectstore_clear(idbobjectstore_self : IDBObjectStore) -> IDBRequest =
+extern "js" fn indexeddb_idbobjectstore_clear(
+  idbobjectstore_self : IDBObjectStore,
+) -> IDBRequest =
   #| (idbobjectstore_self) => idbobjectstore_self.clear()
 
 ///|
 /// Calls `IDBObjectStore.prototype.clear()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBObjectStore/clear
-pub fn IDBObjectStore::clear(self : IDBObjectStore) -> IDBRequest raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(indexeddb_idbobjectstore_clear(self)) }))
+pub fn IDBObjectStore::clear(
+  self : IDBObjectStore,
+) -> IDBRequest raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(indexeddb_idbobjectstore_clear(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn indexeddb_idbobjectstore_get_all(idbobjectstore_self : IDBObjectStore) -> IDBRequest =
+extern "js" fn indexeddb_idbobjectstore_get_all(
+  idbobjectstore_self : IDBObjectStore,
+) -> IDBRequest =
   #| (idbobjectstore_self) => idbobjectstore_self.getAll()
 
 ///|
 /// Calls `IDBObjectStore.prototype.getAll()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBObjectStore/getAll
-pub fn IDBObjectStore::get_all(self : IDBObjectStore) -> IDBRequest raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(indexeddb_idbobjectstore_get_all(self)) }))
+pub fn IDBObjectStore::get_all(
+  self : IDBObjectStore,
+) -> IDBRequest raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(indexeddb_idbobjectstore_get_all(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn indexeddb_idbobjectstore_get_all_keys(idbobjectstore_self : IDBObjectStore) -> IDBRequest =
+extern "js" fn indexeddb_idbobjectstore_get_all_keys(
+  idbobjectstore_self : IDBObjectStore,
+) -> IDBRequest =
   #| (idbobjectstore_self) => idbobjectstore_self.getAllKeys()
 
 ///|
 /// Calls `IDBObjectStore.prototype.getAllKeys()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBObjectStore/getAllKeys
-pub fn IDBObjectStore::get_all_keys(self : IDBObjectStore) -> IDBRequest raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(indexeddb_idbobjectstore_get_all_keys(self)) }))
+pub fn IDBObjectStore::get_all_keys(
+  self : IDBObjectStore,
+) -> IDBRequest raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(indexeddb_idbobjectstore_get_all_keys(self))
+    }),
+  )
 }
 
 ///|
@@ -881,7 +1233,9 @@ pub fn IDBTransaction::as_any(self : IDBTransaction) -> @JsRuntime.Any = "%ident
 ///|
 /// `IDBTransaction` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction
-pub impl @JsRuntime.JsValue for IDBTransaction with as_any(self : IDBTransaction) {
+pub impl @JsRuntime.JsValue for IDBTransaction with fn as_any(
+  self : IDBTransaction,
+) {
   self.as_any()
 }
 
@@ -892,7 +1246,9 @@ extern "js" fn indexeddb_idbtransaction_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof IDBTransaction` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction
-pub fn[S : @JsRuntime.JsValue] IDBTransaction::cast(value : S) -> IDBTransaction? {
+pub fn[S : @JsRuntime.JsValue] IDBTransaction::cast(
+  value : S,
+) -> IDBTransaction? {
   let raw = value.as_any()
   if indexeddb_idbtransaction_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -902,46 +1258,70 @@ pub fn[S : @JsRuntime.JsValue] IDBTransaction::cast(value : S) -> IDBTransaction
 }
 
 ///|
-extern "js" fn indexeddb_idbtransaction_object_store(idbtransaction_self : IDBTransaction, name : String) -> IDBObjectStore =
+extern "js" fn indexeddb_idbtransaction_object_store(
+  idbtransaction_self : IDBTransaction,
+  name : String,
+) -> IDBObjectStore =
   #| (idbtransaction_self, name) => idbtransaction_self.objectStore(name)
 
 ///|
 /// Calls `IDBTransaction.prototype.objectStore()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction/objectStore
-pub fn IDBTransaction::object_store(self : IDBTransaction, name : String) -> IDBObjectStore raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(indexeddb_idbtransaction_object_store(self, name)) }))
+pub fn IDBTransaction::object_store(
+  self : IDBTransaction,
+  name : String,
+) -> IDBObjectStore raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(indexeddb_idbtransaction_object_store(self, name))
+    }),
+  )
 }
 
 ///|
-extern "js" fn indexeddb_idbtransaction_abort(idbtransaction_self : IDBTransaction) -> Unit =
+extern "js" fn indexeddb_idbtransaction_abort(
+  idbtransaction_self : IDBTransaction,
+) -> Unit =
   #| (idbtransaction_self) => idbtransaction_self.abort()
 
 ///|
 /// Calls `IDBTransaction.prototype.abort()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction/abort
-pub fn IDBTransaction::abort(self : IDBTransaction) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    indexeddb_idbtransaction_abort(self)
-    @JsRuntime.undefined()
-  }))
+pub fn IDBTransaction::abort(
+  self : IDBTransaction,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      indexeddb_idbtransaction_abort(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn indexeddb_idbtransaction_commit(idbtransaction_self : IDBTransaction) -> Unit =
+extern "js" fn indexeddb_idbtransaction_commit(
+  idbtransaction_self : IDBTransaction,
+) -> Unit =
   #| (idbtransaction_self) => idbtransaction_self.commit()
 
 ///|
 /// Calls `IDBTransaction.prototype.commit()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction/commit
-pub fn IDBTransaction::commit(self : IDBTransaction) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    indexeddb_idbtransaction_commit(self)
-    @JsRuntime.undefined()
-  }))
+pub fn IDBTransaction::commit(
+  self : IDBTransaction,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      indexeddb_idbtransaction_commit(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn indexeddb_idbtransaction_get_mode(idbtransaction_self : IDBTransaction) -> String =
+extern "js" fn indexeddb_idbtransaction_get_mode(
+  idbtransaction_self : IDBTransaction,
+) -> String =
   #| (idbtransaction_self) => idbtransaction_self.mode
 
 ///|
@@ -965,7 +1345,9 @@ pub fn IDBOpenDBRequest::as_any(self : IDBOpenDBRequest) -> @JsRuntime.Any = "%i
 ///|
 /// `IDBOpenDBRequest` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBOpenDBRequest
-pub impl @JsRuntime.JsValue for IDBOpenDBRequest with as_any(self : IDBOpenDBRequest) {
+pub impl @JsRuntime.JsValue for IDBOpenDBRequest with fn as_any(
+  self : IDBOpenDBRequest,
+) {
   self.as_any()
 }
 
@@ -976,7 +1358,9 @@ extern "js" fn indexeddb_idbopendbrequest_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof IDBOpenDBRequest` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBOpenDBRequest
-pub fn[S : @JsRuntime.JsValue] IDBOpenDBRequest::cast(value : S) -> IDBOpenDBRequest? {
+pub fn[S : @JsRuntime.JsValue] IDBOpenDBRequest::cast(
+  value : S,
+) -> IDBOpenDBRequest? {
   let raw = value.as_any()
   if indexeddb_idbopendbrequest_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -986,7 +1370,9 @@ pub fn[S : @JsRuntime.JsValue] IDBOpenDBRequest::cast(value : S) -> IDBOpenDBReq
 }
 
 ///|
-extern "js" fn indexeddb_idbopendbrequest_get_result(idbopendbrequest_self : IDBOpenDBRequest) -> @JsRuntime.Any =
+extern "js" fn indexeddb_idbopendbrequest_get_result(
+  idbopendbrequest_self : IDBOpenDBRequest,
+) -> @JsRuntime.Any =
   #| (idbopendbrequest_self) => idbopendbrequest_self.result
 
 ///|
@@ -997,47 +1383,72 @@ pub fn IDBOpenDBRequest::result(self : IDBOpenDBRequest) -> @JsRuntime.Any {
 }
 
 ///|
-extern "js" fn indexeddb_idbopendbrequest_get_error(idbopendbrequest_self : IDBOpenDBRequest) -> @JsRuntime.Any =
+extern "js" fn indexeddb_idbopendbrequest_get_error(
+  idbopendbrequest_self : IDBOpenDBRequest,
+) -> @JsRuntime.Any =
   #| (idbopendbrequest_self) => idbopendbrequest_self.error
 
 ///|
 /// Reads `IDBOpenDBRequest.prototype.error`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBOpenDBRequest/error
-pub fn IDBOpenDBRequest::error(self : IDBOpenDBRequest) -> @DomException.DOMException? {
+pub fn IDBOpenDBRequest::error(
+  self : IDBOpenDBRequest,
+) -> @DomException.DOMException? {
   @JsRuntime.identity_option(indexeddb_idbopendbrequest_get_error(self))
 }
 
 ///|
-extern "js" fn indexeddb_idbopendbrequest_set_onsuccess(idbopendbrequest_self : IDBOpenDBRequest, value : @JsRuntime.Any) -> Unit =
+extern "js" fn indexeddb_idbopendbrequest_set_onsuccess(
+  idbopendbrequest_self : IDBOpenDBRequest,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (idbopendbrequest_self, value) => { idbopendbrequest_self.onsuccess = value; }
 
 ///|
 /// Sets `IDBOpenDBRequest.prototype.onsuccess`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBOpenDBRequest/onsuccess
-pub fn IDBOpenDBRequest::set_onsuccess(self : IDBOpenDBRequest, value : (@Event.Event) -> Unit) -> Unit {
+pub fn IDBOpenDBRequest::set_onsuccess(
+  self : IDBOpenDBRequest,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   indexeddb_idbopendbrequest_set_onsuccess(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn indexeddb_idbopendbrequest_set_onerror(idbopendbrequest_self : IDBOpenDBRequest, value : @JsRuntime.Any) -> Unit =
+extern "js" fn indexeddb_idbopendbrequest_set_onerror(
+  idbopendbrequest_self : IDBOpenDBRequest,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (idbopendbrequest_self, value) => { idbopendbrequest_self.onerror = value; }
 
 ///|
 /// Sets `IDBOpenDBRequest.prototype.onerror`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBOpenDBRequest/onerror
-pub fn IDBOpenDBRequest::set_onerror(self : IDBOpenDBRequest, value : (@Event.Event) -> Unit) -> Unit {
+pub fn IDBOpenDBRequest::set_onerror(
+  self : IDBOpenDBRequest,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   indexeddb_idbopendbrequest_set_onerror(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn indexeddb_idbopendbrequest_set_onupgradeneeded(idbopendbrequest_self : IDBOpenDBRequest, value : @JsRuntime.Any) -> Unit =
+extern "js" fn indexeddb_idbopendbrequest_set_onupgradeneeded(
+  idbopendbrequest_self : IDBOpenDBRequest,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (idbopendbrequest_self, value) => { idbopendbrequest_self.onupgradeneeded = value; }
 
 ///|
 /// Sets `IDBOpenDBRequest.prototype.onupgradeneeded`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBOpenDBRequest/onupgradeneeded
-pub fn IDBOpenDBRequest::set_onupgradeneeded(self : IDBOpenDBRequest, value : (@Event.Event) -> Unit) -> Unit {
-  indexeddb_idbopendbrequest_set_onupgradeneeded(self, @JsRuntime.from_fn1(value))
+pub fn IDBOpenDBRequest::set_onupgradeneeded(
+  self : IDBOpenDBRequest,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  indexeddb_idbopendbrequest_set_onupgradeneeded(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
@@ -1060,9 +1471,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "IndexedDB is not available on this JavaScript host",
+      "NotSupportedError", "IndexedDB is not available on this JavaScript host",
     )
   }
 }
-

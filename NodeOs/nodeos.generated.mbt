@@ -10,7 +10,11 @@ extern "js" fn nodeos_os_platform(__m : @JsRuntime.Any) -> String =
 /// Docs: https://nodejs.org/api/os.html
 pub fn platform() -> String raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeos_os_platform(node_module())) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodeos_os_platform(node_module()))
+    }),
+  )
 }
 
 ///|
@@ -23,7 +27,11 @@ extern "js" fn nodeos_os_homedir(__m : @JsRuntime.Any) -> String =
 /// Docs: https://nodejs.org/api/os.html
 pub fn homedir() -> String raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeos_os_homedir(node_module())) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodeos_os_homedir(node_module()))
+    }),
+  )
 }
 
 ///|
@@ -36,11 +44,17 @@ extern "js" fn nodeos_os_tmpdir(__m : @JsRuntime.Any) -> String =
 /// Docs: https://nodejs.org/api/os.html
 pub fn tmpdir() -> String raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeos_os_tmpdir(node_module())) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodeos_os_tmpdir(node_module()))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodeos_os_cpus(__m : @JsRuntime.Any) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn nodeos_os_cpus(
+  __m : @JsRuntime.Any,
+) -> FixedArray[@JsRuntime.Any] =
   #| (__m) => __m.cpus()
 
 ///|
@@ -49,11 +63,19 @@ extern "js" fn nodeos_os_cpus(__m : @JsRuntime.Any) -> FixedArray[@JsRuntime.Any
 /// Docs: https://nodejs.org/api/os.html
 pub fn cpus() -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
   require_available()
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeos_os_cpus(node_module())) })))
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(nodeos_os_cpus(node_module()))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn nodeos_os_network_interfaces(__m : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn nodeos_os_network_interfaces(
+  __m : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m) => __m.networkInterfaces()
 
 ///|
@@ -62,7 +84,11 @@ extern "js" fn nodeos_os_network_interfaces(__m : @JsRuntime.Any) -> @JsRuntime.
 /// Docs: https://nodejs.org/api/os.html
 pub fn network_interfaces() -> @JsRuntime.Any raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeos_os_network_interfaces(node_module())) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodeos_os_network_interfaces(node_module()))
+    }),
+  )
 }
 
 ///|
@@ -75,7 +101,11 @@ extern "js" fn nodeos_os_endianness(__m : @JsRuntime.Any) -> String =
 /// Docs: https://nodejs.org/api/os.html
 pub fn endianness() -> String raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeos_os_endianness(node_module())) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodeos_os_endianness(node_module()))
+    }),
+  )
 }
 
 ///|
@@ -88,7 +118,11 @@ extern "js" fn nodeos_os_arch(__m : @JsRuntime.Any) -> String =
 /// Docs: https://nodejs.org/api/os.html
 pub fn arch() -> String raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeos_os_arch(node_module())) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodeos_os_arch(node_module()))
+    }),
+  )
 }
 
 ///|
@@ -101,7 +135,11 @@ extern "js" fn nodeos_os_hostname(__m : @JsRuntime.Any) -> String =
 /// Docs: https://nodejs.org/api/os.html
 pub fn hostname() -> String raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeos_os_hostname(node_module())) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodeos_os_hostname(node_module()))
+    }),
+  )
 }
 
 ///|
@@ -127,7 +165,11 @@ extern "js" fn nodeos_os_freemem(__m : @JsRuntime.Any) -> Double =
 /// Docs: https://nodejs.org/api/os.html
 pub fn freemem() -> Double raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeos_os_freemem(node_module())) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodeos_os_freemem(node_module()))
+    }),
+  )
 }
 
 ///|
@@ -140,7 +182,11 @@ extern "js" fn nodeos_os_totalmem(__m : @JsRuntime.Any) -> Double =
 /// Docs: https://nodejs.org/api/os.html
 pub fn totalmem() -> Double raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeos_os_totalmem(node_module())) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodeos_os_totalmem(node_module()))
+    }),
+  )
 }
 
 ///|
@@ -153,11 +199,17 @@ extern "js" fn nodeos_os_uptime(__m : @JsRuntime.Any) -> Double =
 /// Docs: https://nodejs.org/api/os.html
 pub fn uptime() -> Double raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeos_os_uptime(node_module())) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodeos_os_uptime(node_module()))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodeos_os_loadavg(__m : @JsRuntime.Any) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn nodeos_os_loadavg(
+  __m : @JsRuntime.Any,
+) -> FixedArray[@JsRuntime.Any] =
   #| (__m) => __m.loadavg()
 
 ///|
@@ -166,7 +218,13 @@ extern "js" fn nodeos_os_loadavg(__m : @JsRuntime.Any) -> FixedArray[@JsRuntime.
 /// Docs: https://nodejs.org/api/os.html
 pub fn loadavg() -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
   require_available()
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeos_os_loadavg(node_module())) })))
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(nodeos_os_loadavg(node_module()))
+      }),
+    ),
+  )
 }
 
 ///|
@@ -179,7 +237,11 @@ extern "js" fn nodeos_os_type_(__m : @JsRuntime.Any) -> String =
 /// Docs: https://nodejs.org/api/os.html
 pub fn type_() -> String raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeos_os_type_(node_module())) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodeos_os_type_(node_module()))
+    }),
+  )
 }
 
 ///|
@@ -192,7 +254,11 @@ extern "js" fn nodeos_os_release(__m : @JsRuntime.Any) -> String =
 /// Docs: https://nodejs.org/api/os.html
 pub fn release() -> String raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeos_os_release(node_module())) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodeos_os_release(node_module()))
+    }),
+  )
 }
 
 ///|
@@ -205,20 +271,32 @@ extern "js" fn nodeos_os_user_info(__m : @JsRuntime.Any) -> @JsRuntime.Any =
 /// Docs: https://nodejs.org/api/os.html
 pub fn user_info() -> @JsRuntime.Any raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeos_os_user_info(node_module())) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodeos_os_user_info(node_module()))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodeos_os_available_parallelism(__m : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn nodeos_os_available_parallelism(
+  __m : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m) => ((__m.availableParallelism()) | 0)
 
 ///|
 /// Calls `os.availableParallelism()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/os.html
-pub fn available_parallelism() -> Int raise @JsRuntime.JsError {
+pub fn available_parallelism() -> Int32 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeos_os_available_parallelism(node_module())) })))
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(nodeos_os_available_parallelism(node_module()))
+      }),
+    ),
+  )
 }
 
 ///|
@@ -226,7 +304,7 @@ extern "js" fn ffi_require_node_module() -> @JsRuntime.Any =
   #| () => (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule("node:os") : (typeof require === "function" ? require("node:os") : undefined))
 
 ///|
-let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined() }
+let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined(), }
 
 ///|
 fn node_module() -> @JsRuntime.Any {
@@ -260,9 +338,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "NodeOs is not available on this JavaScript host",
+      "NotSupportedError", "NodeOs is not available on this JavaScript host",
     )
   }
 }
-

@@ -30,7 +30,9 @@ extern "js" fn math_math_abs(x : Double) -> Double =
 /// Calls `Math.abs()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/abs
 pub fn abs(x : Double) -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_abs(x)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_abs(x)) }),
+  )
 }
 
 ///|
@@ -41,7 +43,9 @@ extern "js" fn math_math_floor(x : Double) -> Double =
 /// Calls `Math.floor()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/floor
 pub fn floor(x : Double) -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_floor(x)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_floor(x)) }),
+  )
 }
 
 ///|
@@ -52,7 +56,9 @@ extern "js" fn math_math_ceil(x : Double) -> Double =
 /// Calls `Math.ceil()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/ceil
 pub fn ceil(x : Double) -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_ceil(x)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_ceil(x)) }),
+  )
 }
 
 ///|
@@ -63,7 +69,9 @@ extern "js" fn math_math_round(x : Double) -> Double =
 /// Calls `Math.round()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/round
 pub fn round(x : Double) -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_round(x)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_round(x)) }),
+  )
 }
 
 ///|
@@ -74,7 +82,9 @@ extern "js" fn math_math_sqrt(x : Double) -> Double =
 /// Calls `Math.sqrt()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/sqrt
 pub fn sqrt(x : Double) -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_sqrt(x)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_sqrt(x)) }),
+  )
 }
 
 ///|
@@ -85,7 +95,9 @@ extern "js" fn math_math_max(a : Double, b : Double) -> Double =
 /// Calls `Math.max()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/max
 pub fn max(a : Double, b : Double) -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_max(a, b)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_max(a, b)) }),
+  )
 }
 
 ///|
@@ -96,7 +108,9 @@ extern "js" fn math_math_min(a : Double, b : Double) -> Double =
 /// Calls `Math.min()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/min
 pub fn min(a : Double, b : Double) -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_min(a, b)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_min(a, b)) }),
+  )
 }
 
 ///|
@@ -107,7 +121,9 @@ extern "js" fn math_math_random() -> Double =
 /// Calls `Math.random()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random
 pub fn random() -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_random()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_random()) }),
+  )
 }
 
 ///|
@@ -118,7 +134,9 @@ extern "js" fn math_math_trunc(x : Double) -> Double =
 /// Calls `Math.trunc()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/trunc
 pub fn trunc(x : Double) -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_trunc(x)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_trunc(x)) }),
+  )
 }
 
 ///|
@@ -129,7 +147,9 @@ extern "js" fn math_math_sign(x : Double) -> Double =
 /// Calls `Math.sign()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/sign
 pub fn sign(x : Double) -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_sign(x)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_sign(x)) }),
+  )
 }
 
 ///|
@@ -140,7 +160,9 @@ extern "js" fn math_math_hypot(a : Double, b : Double) -> Double =
 /// Calls `Math.hypot()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/hypot
 pub fn hypot(a : Double, b : Double) -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_hypot(a, b)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_hypot(a, b)) }),
+  )
 }
 
 ///|
@@ -151,7 +173,9 @@ extern "js" fn math_math_pow(x : Double, y : Double) -> Double =
 /// Calls `Math.pow()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/pow
 pub fn pow(x : Double, y : Double) -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_pow(x, y)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_pow(x, y)) }),
+  )
 }
 
 ///|
@@ -162,7 +186,9 @@ extern "js" fn math_math_log(x : Double) -> Double =
 /// Calls `Math.log()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/log
 pub fn log(x : Double) -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_log(x)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_log(x)) }),
+  )
 }
 
 ///|
@@ -173,7 +199,9 @@ extern "js" fn math_math_exp(x : Double) -> Double =
 /// Calls `Math.exp()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/exp
 pub fn exp(x : Double) -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_exp(x)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_exp(x)) }),
+  )
 }
 
 ///|
@@ -184,7 +212,9 @@ extern "js" fn math_math_sin(x : Double) -> Double =
 /// Calls `Math.sin()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/sin
 pub fn sin(x : Double) -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_sin(x)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_sin(x)) }),
+  )
 }
 
 ///|
@@ -195,6 +225,7 @@ extern "js" fn math_math_cos(x : Double) -> Double =
 /// Calls `Math.cos()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/cos
 pub fn cos(x : Double) -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_cos(x)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(math_math_cos(x)) }),
+  )
 }
-

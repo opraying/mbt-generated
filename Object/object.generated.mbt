@@ -14,7 +14,7 @@ pub fn Object::as_any(self : Object) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Object` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object
-pub impl @JsRuntime.JsValue for Object with as_any(self : Object) {
+pub impl @JsRuntime.JsValue for Object with fn as_any(self : Object) {
   self.as_any()
 }
 
@@ -41,63 +41,117 @@ extern "js" fn object_object_keys(value : @JsRuntime.Any) -> FixedArray[String] 
 ///|
 /// Calls `Object.keys()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys
-pub fn Object::keys(value : @JsRuntime.Any) -> Array[String] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(object_object_keys(value)) })))
+pub fn Object::keys(
+  value : @JsRuntime.Any,
+) -> Array[String] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() { @JsRuntime.as_any(object_object_keys(value)) }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn object_object_values(value : @JsRuntime.Any) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn object_object_values(
+  value : @JsRuntime.Any,
+) -> FixedArray[@JsRuntime.Any] =
   #| (value) => Object.values(value)
 
 ///|
 /// Calls `Object.values()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values
-pub fn Object::values(value : @JsRuntime.Any) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(object_object_values(value)) })))
+pub fn Object::values(
+  value : @JsRuntime.Any,
+) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(object_object_values(value))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn object_object_assign(target : @JsRuntime.Any, source : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn object_object_assign(
+  target : @JsRuntime.Any,
+  source : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (target, source) => Object.assign(target, source)
 
 ///|
 /// Calls `Object.assign()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign
-pub fn Object::assign(target : @JsRuntime.Any, source : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(object_object_assign(target, source)) }))
+pub fn Object::assign(
+  target : @JsRuntime.Any,
+  source : @JsRuntime.Any,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(object_object_assign(target, source))
+    }),
+  )
 }
 
 ///|
-extern "js" fn object_object_has_own(object : @JsRuntime.Any, property : String) -> Bool =
+extern "js" fn object_object_has_own(
+  object : @JsRuntime.Any,
+  property : String,
+) -> Bool =
   #| (object, property) => Object.hasOwn(object, property)
 
 ///|
 /// Calls `Object.hasOwn()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/hasOwn
-pub fn Object::has_own(object : @JsRuntime.Any, property : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(object_object_has_own(object, property)) }))
+pub fn Object::has_own(
+  object : @JsRuntime.Any,
+  property : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(object_object_has_own(object, property))
+    }),
+  )
 }
 
 ///|
-extern "js" fn object_object_entries(value : @JsRuntime.Any) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn object_object_entries(
+  value : @JsRuntime.Any,
+) -> FixedArray[@JsRuntime.Any] =
   #| (value) => Object.entries(value)
 
 ///|
 /// Calls `Object.entries()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries
-pub fn Object::entries(value : @JsRuntime.Any) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(object_object_entries(value)) })))
+pub fn Object::entries(
+  value : @JsRuntime.Any,
+) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(object_object_entries(value))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn object_object_from_entries(entries : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn object_object_from_entries(
+  entries : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (entries) => Object.fromEntries(entries)
 
 ///|
 /// Calls `Object.fromEntries()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/fromEntries
-pub fn Object::from_entries(entries : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(object_object_from_entries(entries)) }))
+pub fn Object::from_entries(
+  entries : @JsRuntime.Any,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(object_object_from_entries(entries))
+    }),
+  )
 }
 
 ///|
@@ -107,19 +161,33 @@ extern "js" fn object_object_freeze(value : @JsRuntime.Any) -> @JsRuntime.Any =
 ///|
 /// Calls `Object.freeze()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/freeze
-pub fn Object::freeze(value : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(object_object_freeze(value)) }))
+pub fn Object::freeze(
+  value : @JsRuntime.Any,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(object_object_freeze(value)) }),
+  )
 }
 
 ///|
-extern "js" fn object_object_get_prototype_of(value : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn object_object_get_prototype_of(
+  value : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (value) => Object.getPrototypeOf(value)
 
 ///|
 /// Calls `Object.getPrototypeOf()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/getPrototypeOf
-pub fn Object::get_prototype_of(value : @JsRuntime.Any) -> @JsRuntime.Any? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(object_object_get_prototype_of(value)) })))
+pub fn Object::get_prototype_of(
+  value : @JsRuntime.Any,
+) -> @JsRuntime.Any? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(object_object_get_prototype_of(value))
+      }),
+    ),
+  )
 }
 
 ///|
@@ -129,8 +197,14 @@ extern "js" fn object_object_is_frozen(value : @JsRuntime.Any) -> Bool =
 ///|
 /// Calls `Object.isFrozen()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/isFrozen
-pub fn Object::is_frozen(value : @JsRuntime.Any) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(object_object_is_frozen(value)) }))
+pub fn Object::is_frozen(
+  value : @JsRuntime.Any,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(object_object_is_frozen(value))
+    }),
+  )
 }
 
 ///|
@@ -140,8 +214,12 @@ extern "js" fn object_object_seal(value : @JsRuntime.Any) -> @JsRuntime.Any =
 ///|
 /// Calls `Object.seal()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/seal
-pub fn Object::seal(value : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(object_object_seal(value)) }))
+pub fn Object::seal(
+  value : @JsRuntime.Any,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(object_object_seal(value)) }),
+  )
 }
 
 ///|
@@ -151,8 +229,14 @@ extern "js" fn object_object_is_sealed(value : @JsRuntime.Any) -> Bool =
 ///|
 /// Calls `Object.isSealed()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/isSealed
-pub fn Object::is_sealed(value : @JsRuntime.Any) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(object_object_is_sealed(value)) }))
+pub fn Object::is_sealed(
+  value : @JsRuntime.Any,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(object_object_is_sealed(value))
+    }),
+  )
 }
 
 ///|
@@ -162,8 +246,14 @@ extern "js" fn object_object_is_extensible(value : @JsRuntime.Any) -> Bool =
 ///|
 /// Calls `Object.isExtensible()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/isExtensible
-pub fn Object::is_extensible(value : @JsRuntime.Any) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(object_object_is_extensible(value)) }))
+pub fn Object::is_extensible(
+  value : @JsRuntime.Any,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(object_object_is_extensible(value))
+    }),
+  )
 }
 
 ///|
@@ -173,73 +263,142 @@ extern "js" fn object_object_create(proto : @JsRuntime.Any) -> @JsRuntime.Any =
 ///|
 /// Calls `Object.create()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/create
-pub fn Object::create(proto : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(object_object_create(proto)) }))
+pub fn Object::create(
+  proto : @JsRuntime.Any,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(object_object_create(proto)) }),
+  )
 }
 
 ///|
-extern "js" fn object_object_get_own_property_names(value : @JsRuntime.Any) -> FixedArray[String] =
+extern "js" fn object_object_get_own_property_names(
+  value : @JsRuntime.Any,
+) -> FixedArray[String] =
   #| (value) => Object.getOwnPropertyNames(value)
 
 ///|
 /// Calls `Object.getOwnPropertyNames()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyNames
-pub fn Object::get_own_property_names(value : @JsRuntime.Any) -> Array[String] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(object_object_get_own_property_names(value)) })))
+pub fn Object::get_own_property_names(
+  value : @JsRuntime.Any,
+) -> Array[String] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(object_object_get_own_property_names(value))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn object_object_prevent_extensions(value : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn object_object_prevent_extensions(
+  value : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (value) => Object.preventExtensions(value)
 
 ///|
 /// Calls `Object.preventExtensions()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/preventExtensions
-pub fn Object::prevent_extensions(value : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(object_object_prevent_extensions(value)) }))
+pub fn Object::prevent_extensions(
+  value : @JsRuntime.Any,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(object_object_prevent_extensions(value))
+    }),
+  )
 }
 
 ///|
-extern "js" fn object_object_define_property(object : @JsRuntime.Any, property : String, descriptor : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn object_object_define_property(
+  object : @JsRuntime.Any,
+  property : String,
+  descriptor : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (object, property, descriptor) => Object.defineProperty(object, property, descriptor)
 
 ///|
 /// Calls `Object.defineProperty()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty
-pub fn Object::define_property(object : @JsRuntime.Any, property : String, descriptor : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(object_object_define_property(object, property, descriptor)) }))
+pub fn Object::define_property(
+  object : @JsRuntime.Any,
+  property : String,
+  descriptor : @JsRuntime.Any,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        object_object_define_property(object, property, descriptor),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn object_object_get_own_property_descriptor(object : @JsRuntime.Any, property : String) -> @JsRuntime.Any =
+extern "js" fn object_object_get_own_property_descriptor(
+  object : @JsRuntime.Any,
+  property : String,
+) -> @JsRuntime.Any =
   #| (object, property) => Object.getOwnPropertyDescriptor(object, property)
 
 ///|
 /// Calls `Object.getOwnPropertyDescriptor()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyDescriptor
-pub fn Object::get_own_property_descriptor(object : @JsRuntime.Any, property : String) -> @JsRuntime.Any? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(object_object_get_own_property_descriptor(object, property)) })))
+pub fn Object::get_own_property_descriptor(
+  object : @JsRuntime.Any,
+  property : String,
+) -> @JsRuntime.Any? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          object_object_get_own_property_descriptor(object, property),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn object_object_is_(value1 : @JsRuntime.Any, value2 : @JsRuntime.Any) -> Bool =
+extern "js" fn object_object_is_(
+  value1 : @JsRuntime.Any,
+  value2 : @JsRuntime.Any,
+) -> Bool =
   #| (value1, value2) => Object.is(value1, value2)
 
 ///|
 /// Calls `Object.is()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is
-pub fn Object::is_(value1 : @JsRuntime.Any, value2 : @JsRuntime.Any) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(object_object_is_(value1, value2)) }))
+pub fn Object::is_(
+  value1 : @JsRuntime.Any,
+  value2 : @JsRuntime.Any,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(object_object_is_(value1, value2))
+    }),
+  )
 }
 
 ///|
-extern "js" fn object_object_set_prototype_of(object : @JsRuntime.Any, proto : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn object_object_set_prototype_of(
+  object : @JsRuntime.Any,
+  proto : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (object, proto) => Object.setPrototypeOf(object, proto)
 
 ///|
 /// Calls `Object.setPrototypeOf()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/setPrototypeOf
-pub fn Object::set_prototype_of(object : @JsRuntime.Any, proto : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(object_object_set_prototype_of(object, proto)) }))
+pub fn Object::set_prototype_of(
+  object : @JsRuntime.Any,
+  proto : @JsRuntime.Any,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(object_object_set_prototype_of(object, proto))
+    }),
+  )
 }
-

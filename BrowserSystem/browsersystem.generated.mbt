@@ -21,7 +21,7 @@ pub extend WakeLockType with @debug.Debug::{to_repr}
 ///|
 /// Format `WakeLockType` as its WebIDL string.
 /// Docs: https://w3c.github.io/clipboard-apis/
-pub impl Show for WakeLockType with output(self, logger) {
+pub impl Show for WakeLockType with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -72,7 +72,7 @@ pub extend PresentationStyle with @debug.Debug::{to_repr}
 ///|
 /// Format `PresentationStyle` as its WebIDL string.
 /// Docs: https://w3c.github.io/clipboard-apis/
-pub impl Show for PresentationStyle with output(self, logger) {
+pub impl Show for PresentationStyle with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -127,7 +127,7 @@ pub extend NotificationDirection with @debug.Debug::{to_repr}
 ///|
 /// Format `NotificationDirection` as its WebIDL string.
 /// Docs: https://w3c.github.io/clipboard-apis/
-pub impl Show for NotificationDirection with output(self, logger) {
+pub impl Show for NotificationDirection with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -182,7 +182,7 @@ pub extend NotificationPermission with @debug.Debug::{to_repr}
 ///|
 /// Format `NotificationPermission` as its WebIDL string.
 /// Docs: https://w3c.github.io/clipboard-apis/
-pub impl Show for NotificationPermission with output(self, logger) {
+pub impl Show for NotificationPermission with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -194,7 +194,9 @@ pub extend NotificationPermission with Show::{output}
 ///|
 /// Convert `NotificationPermission` to its JavaScript string value.
 /// Docs: https://w3c.github.io/clipboard-apis/
-pub fn NotificationPermission::to_string(self : NotificationPermission) -> String {
+pub fn NotificationPermission::to_string(
+  self : NotificationPermission,
+) -> String {
   match self {
     Default => "default"
     Denied => "denied"
@@ -205,7 +207,9 @@ pub fn NotificationPermission::to_string(self : NotificationPermission) -> Strin
 ///|
 /// Parse `NotificationPermission` from its JavaScript string value.
 /// Docs: https://w3c.github.io/clipboard-apis/
-pub fn NotificationPermission::from_string(s : String) -> NotificationPermission? {
+pub fn NotificationPermission::from_string(
+  s : String,
+) -> NotificationPermission? {
   match s {
     "default" => Some(Default)
     "denied" => Some(Denied)
@@ -223,17 +227,23 @@ pub type ColorSelectionResult
 ///|
 /// View this `ColorSelectionResult` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper/open
-pub fn ColorSelectionResult::as_any(self : ColorSelectionResult) -> @JsRuntime.Any = "%identity"
+pub fn ColorSelectionResult::as_any(
+  self : ColorSelectionResult,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `ColorSelectionResult` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper/open
-pub impl @JsRuntime.JsValue for ColorSelectionResult with as_any(self : ColorSelectionResult) {
+pub impl @JsRuntime.JsValue for ColorSelectionResult with fn as_any(
+  self : ColorSelectionResult,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn browsersystem_colorselectionresult_get_s_rgb_hex(bag : ColorSelectionResult) -> String =
+extern "js" fn browsersystem_colorselectionresult_get_s_rgb_hex(
+  bag : ColorSelectionResult,
+) -> String =
   #| (x) => x.sRGBHex
 
 ///|
@@ -257,12 +267,16 @@ pub fn NotificationAction::as_any(self : NotificationAction) -> @JsRuntime.Any =
 ///|
 /// `NotificationAction` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification/actions
-pub impl @JsRuntime.JsValue for NotificationAction with as_any(self : NotificationAction) {
+pub impl @JsRuntime.JsValue for NotificationAction with fn as_any(
+  self : NotificationAction,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn browsersystem_notificationaction_get_action(bag : NotificationAction) -> String =
+extern "js" fn browsersystem_notificationaction_get_action(
+  bag : NotificationAction,
+) -> String =
   #| (x) => x.action
 
 ///|
@@ -273,7 +287,9 @@ pub fn NotificationAction::action(self : NotificationAction) -> String {
 }
 
 ///|
-extern "js" fn browsersystem_notificationaction_get_title(bag : NotificationAction) -> String =
+extern "js" fn browsersystem_notificationaction_get_title(
+  bag : NotificationAction,
+) -> String =
   #| (x) => x.title
 
 ///|
@@ -284,18 +300,24 @@ pub fn NotificationAction::title(self : NotificationAction) -> String {
 }
 
 ///|
-extern "js" fn browsersystem_notificationaction_get_navigate(bag : NotificationAction) -> @JsRuntime.Any =
+extern "js" fn browsersystem_notificationaction_get_navigate(
+  bag : NotificationAction,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.navigate)
 
 ///|
 /// Reads `NotificationAction.navigate`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification/actions
 pub fn NotificationAction::navigate(self : NotificationAction) -> String? {
-  @JsRuntime.identity_option(browsersystem_notificationaction_get_navigate(self))
+  @JsRuntime.identity_option(
+    browsersystem_notificationaction_get_navigate(self),
+  )
 }
 
 ///|
-extern "js" fn browsersystem_notificationaction_get_icon(bag : NotificationAction) -> @JsRuntime.Any =
+extern "js" fn browsersystem_notificationaction_get_icon(
+  bag : NotificationAction,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.icon)
 
 ///|
@@ -319,7 +341,7 @@ pub fn WakeLock::as_any(self : WakeLock) -> @JsRuntime.Any = "%identity"
 ///|
 /// `WakeLock` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WakeLock
-pub impl @JsRuntime.JsValue for WakeLock with as_any(self : WakeLock) {
+pub impl @JsRuntime.JsValue for WakeLock with fn as_any(self : WakeLock) {
   self.as_any()
 }
 
@@ -340,14 +362,25 @@ pub fn[S : @JsRuntime.JsValue] WakeLock::cast(value : S) -> WakeLock? {
 }
 
 ///|
-extern "js" fn browsersystem_wakelock_request(wakelock_self : WakeLock, type_ : @JsRuntime.Any) -> @JsRuntime.Promise[WakeLockSentinel] =
+extern "js" fn browsersystem_wakelock_request(
+  wakelock_self : WakeLock,
+  type_ : @JsRuntime.Any,
+) -> @JsRuntime.Promise[WakeLockSentinel] =
   #| (wakelock_self, type_) => wakelock_self.request(type_)
 
 ///|
 /// Calls `WakeLock.prototype.request()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WakeLock/request
-pub async fn WakeLock::request(self : WakeLock, type_? : WakeLockType) -> WakeLockSentinel raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { browsersystem_wakelock_request(self, @JsRuntime.from_option_undef(type_.map(fn(v) { v.to_string() }))) }).wait()
+pub async fn WakeLock::request(
+  self : WakeLock,
+  type_? : WakeLockType,
+) -> WakeLockSentinel raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    browsersystem_wakelock_request(
+      self,
+      @JsRuntime.from_option_undef(type_.map(fn(v) { v.to_string() })),
+    )
+  }).wait()
 }
 
 ///|
@@ -364,7 +397,7 @@ pub fn Clipboard::as_any(self : Clipboard) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Clipboard` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Clipboard
-pub impl @JsRuntime.JsValue for Clipboard with as_any(self : Clipboard) {
+pub impl @JsRuntime.JsValue for Clipboard with fn as_any(self : Clipboard) {
   self.as_any()
 }
 
@@ -376,8 +409,17 @@ pub fn Clipboard::as_event_target(self : Clipboard) -> @Event.EventTarget = "%id
 ///|
 /// Subscribe to `type_` events on this `Clipboard` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Clipboard
-pub fn Clipboard::on(self : Clipboard, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn Clipboard::on(
+  self : Clipboard,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -403,7 +445,10 @@ pub fn[S : @JsRuntime.JsValue] Clipboard::cast(value : S) -> Clipboard? {
 }
 
 ///|
-extern "js" fn browsersystem_clipboard_read(clipboard_self : Clipboard, unsanitized : @JsRuntime.Any) -> @JsRuntime.Promise[FixedArray[ClipboardItem]] =
+extern "js" fn browsersystem_clipboard_read(
+  clipboard_self : Clipboard,
+  unsanitized : @JsRuntime.Any,
+) -> @JsRuntime.Promise[FixedArray[ClipboardItem]] =
   #| (clipboard_self, unsanitized) => {
   #|   let _i;
   #|   if (unsanitized !== undefined) (_i || (_i = {})).unsanitized = unsanitized;
@@ -413,45 +458,86 @@ extern "js" fn browsersystem_clipboard_read(clipboard_self : Clipboard, unsaniti
 ///|
 /// Calls `Clipboard.prototype.read()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/read
-pub async fn Clipboard::read(self : Clipboard, unsanitized? : ArrayView[String]) -> Array[ClipboardItem] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.try_promise(fn() { browsersystem_clipboard_read(self, @JsRuntime.from_option_undef((match unsanitized { None => None; Some(a) => Some(FixedArray::from_array(a)) }))) }).wait())
+pub async fn Clipboard::read(
+  self : Clipboard,
+  unsanitized? : ArrayView[String],
+) -> Array[ClipboardItem] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.try_promise(fn() {
+      browsersystem_clipboard_read(
+        self,
+        @JsRuntime.from_option_undef(
+          match unsanitized {
+            None => None
+            Some(a) => Some(FixedArray::from_array(a))
+          },
+        ),
+      )
+    }).wait(),
+  )
 }
 
 ///|
-extern "js" fn browsersystem_clipboard_read_text(clipboard_self : Clipboard) -> @JsRuntime.Promise[String] =
+extern "js" fn browsersystem_clipboard_read_text(
+  clipboard_self : Clipboard,
+) -> @JsRuntime.Promise[String] =
   #| (clipboard_self) => clipboard_self.readText()
 
 ///|
 /// Calls `Clipboard.prototype.readText()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/readText
-pub async fn Clipboard::read_text(self : Clipboard) -> String raise @JsRuntime.JsError {
+pub async fn Clipboard::read_text(
+  self : Clipboard,
+) -> String raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { browsersystem_clipboard_read_text(self) }).wait()
 }
 
 ///|
-extern "js" fn browsersystem_clipboard_write(clipboard_self : Clipboard, data : FixedArray[ClipboardItem]) -> @JsRuntime.Promise[Unit] =
+extern "js" fn browsersystem_clipboard_write(
+  clipboard_self : Clipboard,
+  data : FixedArray[ClipboardItem],
+) -> @JsRuntime.Promise[Unit] =
   #| (clipboard_self, data) => clipboard_self.write(data)
 
 ///|
 /// Calls `Clipboard.prototype.write()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/write
-pub async fn Clipboard::write(self : Clipboard, data : ArrayView[ClipboardItem]) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { browsersystem_clipboard_write(self, FixedArray::from_array(data)) }).wait()
+pub async fn Clipboard::write(
+  self : Clipboard,
+  data : ArrayView[ClipboardItem],
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    browsersystem_clipboard_write(self, FixedArray::from_array(data))
+  }).wait()
 }
 
 ///|
-extern "js" fn browsersystem_clipboard_write_text(clipboard_self : Clipboard, data : String) -> @JsRuntime.Promise[Unit] =
+extern "js" fn browsersystem_clipboard_write_text(
+  clipboard_self : Clipboard,
+  data : String,
+) -> @JsRuntime.Promise[Unit] =
   #| (clipboard_self, data) => clipboard_self.writeText(data)
 
 ///|
 /// Calls `Clipboard.prototype.writeText()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText
-pub async fn Clipboard::write_text(self : Clipboard, data : String) -> Unit raise @JsRuntime.JsError {
+pub async fn Clipboard::write_text(
+  self : Clipboard,
+  data : String,
+) -> Unit raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { browsersystem_clipboard_write_text(self, data) }).wait()
 }
 
 ///|
-extern "js" fn browsersystem_clipboard_add_event_listener(clipboard_self : Clipboard, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_clipboard_add_event_listener(
+  clipboard_self : Clipboard,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (clipboard_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -464,15 +550,38 @@ extern "js" fn browsersystem_clipboard_add_event_listener(clipboard_self : Clipb
 ///|
 /// Calls `Clipboard.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/addEventListener
-pub fn Clipboard::add_event_listener(self : Clipboard, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    browsersystem_clipboard_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn Clipboard::add_event_listener(
+  self : Clipboard,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      browsersystem_clipboard_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn browsersystem_clipboard_remove_event_listener(clipboard_self : Clipboard, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_clipboard_remove_event_listener(
+  clipboard_self : Clipboard,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (clipboard_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -482,22 +591,44 @@ extern "js" fn browsersystem_clipboard_remove_event_listener(clipboard_self : Cl
 ///|
 /// Calls `Clipboard.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/removeEventListener
-pub fn Clipboard::remove_event_listener(self : Clipboard, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    browsersystem_clipboard_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn Clipboard::remove_event_listener(
+  self : Clipboard,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      browsersystem_clipboard_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn browsersystem_clipboard_dispatch_event(clipboard_self : Clipboard, event : @Event.Event) -> Bool =
+extern "js" fn browsersystem_clipboard_dispatch_event(
+  clipboard_self : Clipboard,
+  event : @Event.Event,
+) -> Bool =
   #| (clipboard_self, event) => clipboard_self.dispatchEvent(event)
 
 ///|
 /// Calls `Clipboard.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/dispatchEvent
-pub fn Clipboard::dispatch_event(self : Clipboard, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(browsersystem_clipboard_dispatch_event(self, event)) }))
+pub fn Clipboard::dispatch_event(
+  self : Clipboard,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(browsersystem_clipboard_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -514,7 +645,7 @@ pub fn EyeDropper::as_any(self : EyeDropper) -> @JsRuntime.Any = "%identity"
 ///|
 /// `EyeDropper` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper
-pub impl @JsRuntime.JsValue for EyeDropper with as_any(self : EyeDropper) {
+pub impl @JsRuntime.JsValue for EyeDropper with fn as_any(self : EyeDropper) {
   self.as_any()
 }
 
@@ -544,11 +675,18 @@ extern "js" fn browsersystem_eyedropper_new() -> EyeDropper =
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper/EyeDropper
 pub fn EyeDropper::new() -> EyeDropper raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(browsersystem_eyedropper_new()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(browsersystem_eyedropper_new())
+    }),
+  )
 }
 
 ///|
-extern "js" fn browsersystem_eyedropper_open(eyedropper_self : EyeDropper, signal : @JsRuntime.Any) -> @JsRuntime.Promise[ColorSelectionResult] =
+extern "js" fn browsersystem_eyedropper_open(
+  eyedropper_self : EyeDropper,
+  signal : @JsRuntime.Any,
+) -> @JsRuntime.Promise[ColorSelectionResult] =
   #| (eyedropper_self, signal) => {
   #|   let _i;
   #|   if (signal !== undefined) (_i || (_i = {})).signal = signal;
@@ -558,8 +696,13 @@ extern "js" fn browsersystem_eyedropper_open(eyedropper_self : EyeDropper, signa
 ///|
 /// Calls `EyeDropper.prototype.open()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper/open
-pub async fn EyeDropper::open(self : EyeDropper, signal? : @Abort.AbortSignal) -> ColorSelectionResult raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { browsersystem_eyedropper_open(self, @JsRuntime.from_option_undef(signal)) }).wait()
+pub async fn EyeDropper::open(
+  self : EyeDropper,
+  signal? : @Abort.AbortSignal,
+) -> ColorSelectionResult raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    browsersystem_eyedropper_open(self, @JsRuntime.from_option_undef(signal))
+  }).wait()
 }
 
 ///|
@@ -576,7 +719,7 @@ pub fn FileReader::as_any(self : FileReader) -> @JsRuntime.Any = "%identity"
 ///|
 /// `FileReader` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileReader
-pub impl @JsRuntime.JsValue for FileReader with as_any(self : FileReader) {
+pub impl @JsRuntime.JsValue for FileReader with fn as_any(self : FileReader) {
   self.as_any()
 }
 
@@ -588,8 +731,17 @@ pub fn FileReader::as_event_target(self : FileReader) -> @Event.EventTarget = "%
 ///|
 /// Subscribe to `type_` events on this `FileReader` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileReader
-pub fn FileReader::on(self : FileReader, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn FileReader::on(
+  self : FileReader,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -624,77 +776,123 @@ extern "js" fn browsersystem_filereader_new() -> FileReader =
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileReader/FileReader
 pub fn FileReader::new() -> FileReader raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(browsersystem_filereader_new()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(browsersystem_filereader_new())
+    }),
+  )
 }
 
 ///|
-extern "js" fn browsersystem_filereader_read_as_array_buffer(filereader_self : FileReader, blob : @Blob.Blob) -> Unit =
+extern "js" fn browsersystem_filereader_read_as_array_buffer(
+  filereader_self : FileReader,
+  blob : @Blob.Blob,
+) -> Unit =
   #| (filereader_self, blob) => filereader_self.readAsArrayBuffer(blob)
 
 ///|
 /// Calls `FileReader.prototype.readAsArrayBuffer()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileReader/readAsArrayBuffer
-pub fn FileReader::read_as_array_buffer(self : FileReader, blob : @Blob.Blob) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    browsersystem_filereader_read_as_array_buffer(self, blob)
-    @JsRuntime.undefined()
-  }))
+pub fn FileReader::read_as_array_buffer(
+  self : FileReader,
+  blob : @Blob.Blob,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      browsersystem_filereader_read_as_array_buffer(self, blob)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn browsersystem_filereader_read_as_binary_string(filereader_self : FileReader, blob : @Blob.Blob) -> Unit =
+extern "js" fn browsersystem_filereader_read_as_binary_string(
+  filereader_self : FileReader,
+  blob : @Blob.Blob,
+) -> Unit =
   #| (filereader_self, blob) => filereader_self.readAsBinaryString(blob)
 
 ///|
 /// Calls `FileReader.prototype.readAsBinaryString()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileReader/readAsBinaryString
-pub fn FileReader::read_as_binary_string(self : FileReader, blob : @Blob.Blob) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    browsersystem_filereader_read_as_binary_string(self, blob)
-    @JsRuntime.undefined()
-  }))
+pub fn FileReader::read_as_binary_string(
+  self : FileReader,
+  blob : @Blob.Blob,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      browsersystem_filereader_read_as_binary_string(self, blob)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn browsersystem_filereader_read_as_text(filereader_self : FileReader, blob : @Blob.Blob, encoding : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_filereader_read_as_text(
+  filereader_self : FileReader,
+  blob : @Blob.Blob,
+  encoding : @JsRuntime.Any,
+) -> Unit =
   #| (filereader_self, blob, encoding) => filereader_self.readAsText(blob, encoding)
 
 ///|
 /// Calls `FileReader.prototype.readAsText()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileReader/readAsText
-pub fn FileReader::read_as_text(self : FileReader, blob : @Blob.Blob, encoding? : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    browsersystem_filereader_read_as_text(self, blob, @JsRuntime.from_option_undef(encoding))
-    @JsRuntime.undefined()
-  }))
+pub fn FileReader::read_as_text(
+  self : FileReader,
+  blob : @Blob.Blob,
+  encoding? : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      browsersystem_filereader_read_as_text(
+        self,
+        blob,
+        @JsRuntime.from_option_undef(encoding),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn browsersystem_filereader_read_as_data_url(filereader_self : FileReader, blob : @Blob.Blob) -> Unit =
+extern "js" fn browsersystem_filereader_read_as_data_url(
+  filereader_self : FileReader,
+  blob : @Blob.Blob,
+) -> Unit =
   #| (filereader_self, blob) => filereader_self.readAsDataURL(blob)
 
 ///|
 /// Calls `FileReader.prototype.readAsDataURL()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileReader/readAsDataURL
-pub fn FileReader::read_as_data_url(self : FileReader, blob : @Blob.Blob) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    browsersystem_filereader_read_as_data_url(self, blob)
-    @JsRuntime.undefined()
-  }))
+pub fn FileReader::read_as_data_url(
+  self : FileReader,
+  blob : @Blob.Blob,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      browsersystem_filereader_read_as_data_url(self, blob)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn browsersystem_filereader_abort(filereader_self : FileReader) -> Unit =
+extern "js" fn browsersystem_filereader_abort(
+  filereader_self : FileReader,
+) -> Unit =
   #| (filereader_self) => filereader_self.abort()
 
 ///|
 /// Calls `FileReader.prototype.abort()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileReader/abort
 pub fn FileReader::abort(self : FileReader) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    browsersystem_filereader_abort(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      browsersystem_filereader_abort(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -705,7 +903,7 @@ extern "js" fn browsersystem_filereader_const_empty() -> @JsRuntime.Any =
 /// The constant `FileReader.EMPTY`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileReader
-pub fn FileReader::empty() -> Int raise @JsRuntime.JsError {
+pub fn FileReader::empty() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(browsersystem_filereader_const_empty())
 }
@@ -718,7 +916,7 @@ extern "js" fn browsersystem_filereader_const_loading() -> @JsRuntime.Any =
 /// The constant `FileReader.LOADING`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileReader
-pub fn FileReader::loading() -> Int raise @JsRuntime.JsError {
+pub fn FileReader::loading() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(browsersystem_filereader_const_loading())
 }
@@ -731,24 +929,28 @@ extern "js" fn browsersystem_filereader_const_done() -> @JsRuntime.Any =
 /// The constant `FileReader.DONE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileReader
-pub fn FileReader::done() -> Int raise @JsRuntime.JsError {
+pub fn FileReader::done() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(browsersystem_filereader_const_done())
 }
 
 ///|
-extern "js" fn browsersystem_filereader_get_ready_state(filereader_self : FileReader) -> @JsRuntime.Any =
+extern "js" fn browsersystem_filereader_get_ready_state(
+  filereader_self : FileReader,
+) -> @JsRuntime.Any =
   #| (filereader_self) => ((filereader_self.readyState) | 0)
 
 ///|
 /// Reads `FileReader.prototype.readyState`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileReader/readyState
-pub fn FileReader::ready_state(self : FileReader) -> Int {
+pub fn FileReader::ready_state(self : FileReader) -> Int32 {
   @JsRuntime.to_int32(browsersystem_filereader_get_ready_state(self))
 }
 
 ///|
-extern "js" fn browsersystem_filereader_get_result(filereader_self : FileReader) -> @JsRuntime.Any =
+extern "js" fn browsersystem_filereader_get_result(
+  filereader_self : FileReader,
+) -> @JsRuntime.Any =
   #| (filereader_self) => filereader_self.result
 
 ///|
@@ -759,7 +961,9 @@ pub fn FileReader::result(self : FileReader) -> @JsRuntime.Any? {
 }
 
 ///|
-extern "js" fn browsersystem_filereader_get_error(filereader_self : FileReader) -> @JsRuntime.Any =
+extern "js" fn browsersystem_filereader_get_error(
+  filereader_self : FileReader,
+) -> @JsRuntime.Any =
   #| (filereader_self) => filereader_self.error
 
 ///|
@@ -770,73 +974,117 @@ pub fn FileReader::error(self : FileReader) -> @DomException.DOMException? {
 }
 
 ///|
-extern "js" fn browsersystem_filereader_set_onloadstart(filereader_self : FileReader, value : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_filereader_set_onloadstart(
+  filereader_self : FileReader,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (filereader_self, value) => { filereader_self.onloadstart = value; }
 
 ///|
 /// Sets `FileReader.prototype.onloadstart`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileReader/onloadstart
-pub fn FileReader::set_onloadstart(self : FileReader, value : (@Event.Event) -> Unit) -> Unit {
+pub fn FileReader::set_onloadstart(
+  self : FileReader,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   browsersystem_filereader_set_onloadstart(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn browsersystem_filereader_set_onprogress(filereader_self : FileReader, value : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_filereader_set_onprogress(
+  filereader_self : FileReader,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (filereader_self, value) => { filereader_self.onprogress = value; }
 
 ///|
 /// Sets `FileReader.prototype.onprogress`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileReader/onprogress
-pub fn FileReader::set_onprogress(self : FileReader, value : (@Event.Event) -> Unit) -> Unit {
+pub fn FileReader::set_onprogress(
+  self : FileReader,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   browsersystem_filereader_set_onprogress(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn browsersystem_filereader_set_onload(filereader_self : FileReader, value : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_filereader_set_onload(
+  filereader_self : FileReader,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (filereader_self, value) => { filereader_self.onload = value; }
 
 ///|
 /// Sets `FileReader.prototype.onload`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileReader/onload
-pub fn FileReader::set_onload(self : FileReader, value : (@Event.Event) -> Unit) -> Unit {
+pub fn FileReader::set_onload(
+  self : FileReader,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   browsersystem_filereader_set_onload(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn browsersystem_filereader_set_onabort(filereader_self : FileReader, value : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_filereader_set_onabort(
+  filereader_self : FileReader,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (filereader_self, value) => { filereader_self.onabort = value; }
 
 ///|
 /// Sets `FileReader.prototype.onabort`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileReader/onabort
-pub fn FileReader::set_onabort(self : FileReader, value : (@Event.Event) -> Unit) -> Unit {
+pub fn FileReader::set_onabort(
+  self : FileReader,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   browsersystem_filereader_set_onabort(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn browsersystem_filereader_set_onerror(filereader_self : FileReader, value : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_filereader_set_onerror(
+  filereader_self : FileReader,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (filereader_self, value) => { filereader_self.onerror = value; }
 
 ///|
 /// Sets `FileReader.prototype.onerror`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileReader/onerror
-pub fn FileReader::set_onerror(self : FileReader, value : (@Event.Event) -> Unit) -> Unit {
+pub fn FileReader::set_onerror(
+  self : FileReader,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   browsersystem_filereader_set_onerror(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn browsersystem_filereader_set_onloadend(filereader_self : FileReader, value : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_filereader_set_onloadend(
+  filereader_self : FileReader,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (filereader_self, value) => { filereader_self.onloadend = value; }
 
 ///|
 /// Sets `FileReader.prototype.onloadend`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileReader/onloadend
-pub fn FileReader::set_onloadend(self : FileReader, value : (@Event.Event) -> Unit) -> Unit {
+pub fn FileReader::set_onloadend(
+  self : FileReader,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   browsersystem_filereader_set_onloadend(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn browsersystem_filereader_add_event_listener(filereader_self : FileReader, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_filereader_add_event_listener(
+  filereader_self : FileReader,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (filereader_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -849,15 +1097,38 @@ extern "js" fn browsersystem_filereader_add_event_listener(filereader_self : Fil
 ///|
 /// Calls `FileReader.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileReader/addEventListener
-pub fn FileReader::add_event_listener(self : FileReader, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    browsersystem_filereader_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn FileReader::add_event_listener(
+  self : FileReader,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      browsersystem_filereader_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn browsersystem_filereader_remove_event_listener(filereader_self : FileReader, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_filereader_remove_event_listener(
+  filereader_self : FileReader,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (filereader_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -867,22 +1138,44 @@ extern "js" fn browsersystem_filereader_remove_event_listener(filereader_self : 
 ///|
 /// Calls `FileReader.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileReader/removeEventListener
-pub fn FileReader::remove_event_listener(self : FileReader, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    browsersystem_filereader_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn FileReader::remove_event_listener(
+  self : FileReader,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      browsersystem_filereader_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn browsersystem_filereader_dispatch_event(filereader_self : FileReader, event : @Event.Event) -> Bool =
+extern "js" fn browsersystem_filereader_dispatch_event(
+  filereader_self : FileReader,
+  event : @Event.Event,
+) -> Bool =
   #| (filereader_self, event) => filereader_self.dispatchEvent(event)
 
 ///|
 /// Calls `FileReader.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileReader/dispatchEvent
-pub fn FileReader::dispatch_event(self : FileReader, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(browsersystem_filereader_dispatch_event(self, event)) }))
+pub fn FileReader::dispatch_event(
+  self : FileReader,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(browsersystem_filereader_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -899,7 +1192,7 @@ pub fn Geolocation::as_any(self : Geolocation) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Geolocation` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Geolocation
-pub impl @JsRuntime.JsValue for Geolocation with as_any(self : Geolocation) {
+pub impl @JsRuntime.JsValue for Geolocation with fn as_any(self : Geolocation) {
   self.as_any()
 }
 
@@ -920,7 +1213,14 @@ pub fn[S : @JsRuntime.JsValue] Geolocation::cast(value : S) -> Geolocation? {
 }
 
 ///|
-extern "js" fn browsersystem_geolocation_get_current_position(geolocation_self : Geolocation, success_callback : @JsRuntime.Any, error_callback : @JsRuntime.Any, enable_high_accuracy : @JsRuntime.Any, timeout : @JsRuntime.Any, maximum_age : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_geolocation_get_current_position(
+  geolocation_self : Geolocation,
+  success_callback : @JsRuntime.Any,
+  error_callback : @JsRuntime.Any,
+  enable_high_accuracy : @JsRuntime.Any,
+  timeout : @JsRuntime.Any,
+  maximum_age : @JsRuntime.Any,
+) -> Unit =
   #| (geolocation_self, success_callback, error_callback, enable_high_accuracy, timeout, maximum_age) => {
   #|   let _i;
   #|   if (enable_high_accuracy !== undefined) (_i || (_i = {})).enableHighAccuracy = enable_high_accuracy;
@@ -932,15 +1232,38 @@ extern "js" fn browsersystem_geolocation_get_current_position(geolocation_self :
 ///|
 /// Calls `Geolocation.prototype.getCurrentPosition()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/getCurrentPosition
-pub fn Geolocation::get_current_position(self : Geolocation, success_callback : @JsRuntime.Any, error_callback? : @JsRuntime.Any, enable_high_accuracy? : Bool, timeout? : Int, maximum_age? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    browsersystem_geolocation_get_current_position(self, success_callback, @JsRuntime.from_option_undef(error_callback), @JsRuntime.from_option_undef(enable_high_accuracy), @JsRuntime.from_option_undef(timeout), @JsRuntime.from_option_undef(maximum_age))
-    @JsRuntime.undefined()
-  }))
+pub fn Geolocation::get_current_position(
+  self : Geolocation,
+  success_callback : @JsRuntime.Any,
+  error_callback? : @JsRuntime.Any,
+  enable_high_accuracy? : Bool,
+  timeout? : Int32,
+  maximum_age? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      browsersystem_geolocation_get_current_position(
+        self,
+        success_callback,
+        @JsRuntime.from_option_undef(error_callback),
+        @JsRuntime.from_option_undef(enable_high_accuracy),
+        @JsRuntime.from_option_undef(timeout),
+        @JsRuntime.from_option_undef(maximum_age),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn browsersystem_geolocation_watch_position(geolocation_self : Geolocation, success_callback : @JsRuntime.Any, error_callback : @JsRuntime.Any, enable_high_accuracy : @JsRuntime.Any, timeout : @JsRuntime.Any, maximum_age : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn browsersystem_geolocation_watch_position(
+  geolocation_self : Geolocation,
+  success_callback : @JsRuntime.Any,
+  error_callback : @JsRuntime.Any,
+  enable_high_accuracy : @JsRuntime.Any,
+  timeout : @JsRuntime.Any,
+  maximum_age : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (geolocation_self, success_callback, error_callback, enable_high_accuracy, timeout, maximum_age) => {
   #|   let _i;
   #|   if (enable_high_accuracy !== undefined) (_i || (_i = {})).enableHighAccuracy = enable_high_accuracy;
@@ -952,22 +1275,52 @@ extern "js" fn browsersystem_geolocation_watch_position(geolocation_self : Geolo
 ///|
 /// Calls `Geolocation.prototype.watchPosition()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/watchPosition
-pub fn Geolocation::watch_position(self : Geolocation, success_callback : @JsRuntime.Any, error_callback? : @JsRuntime.Any, enable_high_accuracy? : Bool, timeout? : Int, maximum_age? : Int) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(browsersystem_geolocation_watch_position(self, success_callback, @JsRuntime.from_option_undef(error_callback), @JsRuntime.from_option_undef(enable_high_accuracy), @JsRuntime.from_option_undef(timeout), @JsRuntime.from_option_undef(maximum_age))) })))
+pub fn Geolocation::watch_position(
+  self : Geolocation,
+  success_callback : @JsRuntime.Any,
+  error_callback? : @JsRuntime.Any,
+  enable_high_accuracy? : Bool,
+  timeout? : Int32,
+  maximum_age? : Int32,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          browsersystem_geolocation_watch_position(
+            self,
+            success_callback,
+            @JsRuntime.from_option_undef(error_callback),
+            @JsRuntime.from_option_undef(enable_high_accuracy),
+            @JsRuntime.from_option_undef(timeout),
+            @JsRuntime.from_option_undef(maximum_age),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn browsersystem_geolocation_clear_watch(geolocation_self : Geolocation, watch_id : Int) -> Unit =
+extern "js" fn browsersystem_geolocation_clear_watch(
+  geolocation_self : Geolocation,
+  watch_id : Int32,
+) -> Unit =
   #| (geolocation_self, watch_id) => geolocation_self.clearWatch(watch_id)
 
 ///|
 /// Calls `Geolocation.prototype.clearWatch()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/clearWatch
-pub fn Geolocation::clear_watch(self : Geolocation, watch_id : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    browsersystem_geolocation_clear_watch(self, watch_id)
-    @JsRuntime.undefined()
-  }))
+pub fn Geolocation::clear_watch(
+  self : Geolocation,
+  watch_id : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      browsersystem_geolocation_clear_watch(self, watch_id)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -984,7 +1337,7 @@ pub fn Notification::as_any(self : Notification) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Notification` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification
-pub impl @JsRuntime.JsValue for Notification with as_any(self : Notification) {
+pub impl @JsRuntime.JsValue for Notification with fn as_any(self : Notification) {
   self.as_any()
 }
 
@@ -996,8 +1349,17 @@ pub fn Notification::as_event_target(self : Notification) -> @Event.EventTarget 
 ///|
 /// Subscribe to `type_` events on this `Notification` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification
-pub fn Notification::on(self : Notification, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn Notification::on(
+  self : Notification,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -1023,7 +1385,23 @@ pub fn[S : @JsRuntime.JsValue] Notification::cast(value : S) -> Notification? {
 }
 
 ///|
-extern "js" fn browsersystem_notification_new(title : String, dir : @JsRuntime.Any, lang : @JsRuntime.Any, body : @JsRuntime.Any, navigate : @JsRuntime.Any, tag : @JsRuntime.Any, image : @JsRuntime.Any, icon : @JsRuntime.Any, badge : @JsRuntime.Any, timestamp : @JsRuntime.Any, renotify : @JsRuntime.Any, silent : @JsRuntime.Any, require_interaction : @JsRuntime.Any, data : @JsRuntime.Any, actions : @JsRuntime.Any) -> Notification =
+extern "js" fn browsersystem_notification_new(
+  title : String,
+  dir : @JsRuntime.Any,
+  lang : @JsRuntime.Any,
+  body : @JsRuntime.Any,
+  navigate : @JsRuntime.Any,
+  tag : @JsRuntime.Any,
+  image : @JsRuntime.Any,
+  icon : @JsRuntime.Any,
+  badge : @JsRuntime.Any,
+  timestamp : @JsRuntime.Any,
+  renotify : @JsRuntime.Any,
+  silent : @JsRuntime.Any,
+  require_interaction : @JsRuntime.Any,
+  data : @JsRuntime.Any,
+  actions : @JsRuntime.Any,
+) -> Notification =
   #| (title, dir, lang, body, navigate, tag, image, icon, badge, timestamp, renotify, silent, require_interaction, data, actions) => {
   #|   let _i;
   #|   if (dir !== undefined) (_i || (_i = {})).dir = dir;
@@ -1047,92 +1425,185 @@ extern "js" fn browsersystem_notification_new(title : String, dir : @JsRuntime.A
 /// Creates a `Notification` (`new Notification(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification/Notification
-pub fn Notification::new(title : String, dir? : NotificationDirection, lang? : String, body? : String, navigate? : String, tag? : String, image? : String, icon? : String, badge? : String, timestamp? : Double, renotify? : Bool, silent? : Bool, require_interaction? : Bool, data? : @JsRuntime.Any, actions? : ArrayView[NotificationAction]) -> Notification raise @JsRuntime.JsError {
+pub fn Notification::new(
+  title : String,
+  dir? : NotificationDirection,
+  lang? : String,
+  body? : String,
+  navigate? : String,
+  tag? : String,
+  image? : String,
+  icon? : String,
+  badge? : String,
+  timestamp? : Double,
+  renotify? : Bool,
+  silent? : Bool,
+  require_interaction? : Bool,
+  data? : @JsRuntime.Any,
+  actions? : ArrayView[NotificationAction],
+) -> Notification raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(browsersystem_notification_new(title, @JsRuntime.from_option_undef(dir.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(lang), @JsRuntime.from_option_undef(body), @JsRuntime.from_option_undef(navigate), @JsRuntime.from_option_undef(tag), @JsRuntime.from_option_undef(image), @JsRuntime.from_option_undef(icon), @JsRuntime.from_option_undef(badge), @JsRuntime.from_option_undef(timestamp), @JsRuntime.from_option_undef(renotify), @JsRuntime.from_option_undef(silent), @JsRuntime.from_option_undef(require_interaction), @JsRuntime.from_option_undef(data), @JsRuntime.from_option_undef((match actions { None => None; Some(a) => Some(FixedArray::from_array(a)) })))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        browsersystem_notification_new(
+          title,
+          @JsRuntime.from_option_undef(dir.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(lang),
+          @JsRuntime.from_option_undef(body),
+          @JsRuntime.from_option_undef(navigate),
+          @JsRuntime.from_option_undef(tag),
+          @JsRuntime.from_option_undef(image),
+          @JsRuntime.from_option_undef(icon),
+          @JsRuntime.from_option_undef(badge),
+          @JsRuntime.from_option_undef(timestamp),
+          @JsRuntime.from_option_undef(renotify),
+          @JsRuntime.from_option_undef(silent),
+          @JsRuntime.from_option_undef(require_interaction),
+          @JsRuntime.from_option_undef(data),
+          @JsRuntime.from_option_undef(
+            match actions {
+              None => None
+              Some(a) => Some(FixedArray::from_array(a))
+            },
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn browsersystem_notification_get_permission(notification_self : Notification) -> String =
+extern "js" fn browsersystem_notification_get_permission(
+  notification_self : Notification,
+) -> String =
   #| (notification_self) => notification_self.permission
 
 ///|
 /// Reads `Notification.prototype.permission`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification/permission
 pub fn Notification::permission(self : Notification) -> NotificationPermission {
-  (match NotificationPermission::from_string(browsersystem_notification_get_permission(self)) { Some(v) => v; None => abort("unexpected NotificationPermission") })
+  match
+    NotificationPermission::from_string(
+      browsersystem_notification_get_permission(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected NotificationPermission")
+  }
 }
 
 ///|
-extern "js" fn browsersystem_notification_request_permission(deprecated_callback : @JsRuntime.Any) -> @JsRuntime.Promise[String] =
+extern "js" fn browsersystem_notification_request_permission(
+  deprecated_callback : @JsRuntime.Any,
+) -> @JsRuntime.Promise[String] =
   #| (deprecated_callback) => Notification.requestPermission(deprecated_callback)
 
 ///|
 /// Calls `Notification.requestPermission()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification/requestPermission_static
-pub async fn Notification::request_permission(deprecated_callback? : @JsRuntime.Any) -> NotificationPermission raise @JsRuntime.JsError {
+pub async fn Notification::request_permission(
+  deprecated_callback? : @JsRuntime.Any,
+) -> NotificationPermission raise @JsRuntime.JsError {
   require_available()
-  (match NotificationPermission::from_string(@JsRuntime.try_promise(fn() { browsersystem_notification_request_permission(@JsRuntime.from_option_undef(deprecated_callback)) }).wait()) { Some(v) => v; None => abort("unexpected NotificationPermission") })
+  match
+    NotificationPermission::from_string(
+      @JsRuntime.try_promise(fn() {
+        browsersystem_notification_request_permission(
+          @JsRuntime.from_option_undef(deprecated_callback),
+        )
+      }).wait(),
+    ) {
+    Some(v) => v
+    None => abort("unexpected NotificationPermission")
+  }
 }
 
 ///|
-extern "js" fn browsersystem_notification_get_max_actions(notification_self : Notification) -> @JsRuntime.Any =
+extern "js" fn browsersystem_notification_get_max_actions(
+  notification_self : Notification,
+) -> @JsRuntime.Any =
   #| (notification_self) => ((notification_self.maxActions) | 0)
 
 ///|
 /// Reads `Notification.prototype.maxActions`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification/maxActions
-pub fn Notification::max_actions(self : Notification) -> Int {
+pub fn Notification::max_actions(self : Notification) -> Int32 {
   @JsRuntime.to_int32(browsersystem_notification_get_max_actions(self))
 }
 
 ///|
-extern "js" fn browsersystem_notification_set_onclick(notification_self : Notification, value : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_notification_set_onclick(
+  notification_self : Notification,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (notification_self, value) => { notification_self.onclick = value; }
 
 ///|
 /// Sets `Notification.prototype.onclick`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification/onclick
-pub fn Notification::set_onclick(self : Notification, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Notification::set_onclick(
+  self : Notification,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   browsersystem_notification_set_onclick(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn browsersystem_notification_set_onshow(notification_self : Notification, value : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_notification_set_onshow(
+  notification_self : Notification,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (notification_self, value) => { notification_self.onshow = value; }
 
 ///|
 /// Sets `Notification.prototype.onshow`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification/onshow
-pub fn Notification::set_onshow(self : Notification, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Notification::set_onshow(
+  self : Notification,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   browsersystem_notification_set_onshow(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn browsersystem_notification_set_onerror(notification_self : Notification, value : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_notification_set_onerror(
+  notification_self : Notification,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (notification_self, value) => { notification_self.onerror = value; }
 
 ///|
 /// Sets `Notification.prototype.onerror`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification/onerror
-pub fn Notification::set_onerror(self : Notification, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Notification::set_onerror(
+  self : Notification,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   browsersystem_notification_set_onerror(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn browsersystem_notification_set_onclose(notification_self : Notification, value : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_notification_set_onclose(
+  notification_self : Notification,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (notification_self, value) => { notification_self.onclose = value; }
 
 ///|
 /// Sets `Notification.prototype.onclose`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification/onclose
-pub fn Notification::set_onclose(self : Notification, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Notification::set_onclose(
+  self : Notification,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   browsersystem_notification_set_onclose(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn browsersystem_notification_get_title(notification_self : Notification) -> String =
+extern "js" fn browsersystem_notification_get_title(
+  notification_self : Notification,
+) -> String =
   #| (notification_self) => notification_self.title
 
 ///|
@@ -1143,18 +1614,26 @@ pub fn Notification::title(self : Notification) -> String {
 }
 
 ///|
-extern "js" fn browsersystem_notification_get_dir(notification_self : Notification) -> String =
+extern "js" fn browsersystem_notification_get_dir(
+  notification_self : Notification,
+) -> String =
   #| (notification_self) => notification_self.dir
 
 ///|
 /// Reads `Notification.prototype.dir`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification/dir
 pub fn Notification::dir(self : Notification) -> NotificationDirection {
-  (match NotificationDirection::from_string(browsersystem_notification_get_dir(self)) { Some(v) => v; None => abort("unexpected NotificationDirection") })
+  match
+    NotificationDirection::from_string(browsersystem_notification_get_dir(self)) {
+    Some(v) => v
+    None => abort("unexpected NotificationDirection")
+  }
 }
 
 ///|
-extern "js" fn browsersystem_notification_get_lang(notification_self : Notification) -> String =
+extern "js" fn browsersystem_notification_get_lang(
+  notification_self : Notification,
+) -> String =
   #| (notification_self) => notification_self.lang
 
 ///|
@@ -1165,7 +1644,9 @@ pub fn Notification::lang(self : Notification) -> String {
 }
 
 ///|
-extern "js" fn browsersystem_notification_get_body(notification_self : Notification) -> String =
+extern "js" fn browsersystem_notification_get_body(
+  notification_self : Notification,
+) -> String =
   #| (notification_self) => notification_self.body
 
 ///|
@@ -1176,7 +1657,9 @@ pub fn Notification::body(self : Notification) -> String {
 }
 
 ///|
-extern "js" fn browsersystem_notification_get_navigate(notification_self : Notification) -> String =
+extern "js" fn browsersystem_notification_get_navigate(
+  notification_self : Notification,
+) -> String =
   #| (notification_self) => notification_self.navigate
 
 ///|
@@ -1187,7 +1670,9 @@ pub fn Notification::navigate(self : Notification) -> String {
 }
 
 ///|
-extern "js" fn browsersystem_notification_get_tag(notification_self : Notification) -> String =
+extern "js" fn browsersystem_notification_get_tag(
+  notification_self : Notification,
+) -> String =
   #| (notification_self) => notification_self.tag
 
 ///|
@@ -1198,7 +1683,9 @@ pub fn Notification::tag(self : Notification) -> String {
 }
 
 ///|
-extern "js" fn browsersystem_notification_get_image(notification_self : Notification) -> String =
+extern "js" fn browsersystem_notification_get_image(
+  notification_self : Notification,
+) -> String =
   #| (notification_self) => notification_self.image
 
 ///|
@@ -1209,7 +1696,9 @@ pub fn Notification::image(self : Notification) -> String {
 }
 
 ///|
-extern "js" fn browsersystem_notification_get_icon(notification_self : Notification) -> String =
+extern "js" fn browsersystem_notification_get_icon(
+  notification_self : Notification,
+) -> String =
   #| (notification_self) => notification_self.icon
 
 ///|
@@ -1220,7 +1709,9 @@ pub fn Notification::icon(self : Notification) -> String {
 }
 
 ///|
-extern "js" fn browsersystem_notification_get_badge(notification_self : Notification) -> String =
+extern "js" fn browsersystem_notification_get_badge(
+  notification_self : Notification,
+) -> String =
   #| (notification_self) => notification_self.badge
 
 ///|
@@ -1231,7 +1722,9 @@ pub fn Notification::badge(self : Notification) -> String {
 }
 
 ///|
-extern "js" fn browsersystem_notification_get_timestamp(notification_self : Notification) -> Double =
+extern "js" fn browsersystem_notification_get_timestamp(
+  notification_self : Notification,
+) -> Double =
   #| (notification_self) => notification_self.timestamp
 
 ///|
@@ -1242,7 +1735,9 @@ pub fn Notification::timestamp(self : Notification) -> Double {
 }
 
 ///|
-extern "js" fn browsersystem_notification_get_renotify(notification_self : Notification) -> Bool =
+extern "js" fn browsersystem_notification_get_renotify(
+  notification_self : Notification,
+) -> Bool =
   #| (notification_self) => notification_self.renotify
 
 ///|
@@ -1253,7 +1748,9 @@ pub fn Notification::renotify(self : Notification) -> Bool {
 }
 
 ///|
-extern "js" fn browsersystem_notification_get_silent(notification_self : Notification) -> @JsRuntime.Any =
+extern "js" fn browsersystem_notification_get_silent(
+  notification_self : Notification,
+) -> @JsRuntime.Any =
   #| (notification_self) => notification_self.silent
 
 ///|
@@ -1264,7 +1761,9 @@ pub fn Notification::silent(self : Notification) -> Bool? {
 }
 
 ///|
-extern "js" fn browsersystem_notification_get_require_interaction(notification_self : Notification) -> Bool =
+extern "js" fn browsersystem_notification_get_require_interaction(
+  notification_self : Notification,
+) -> Bool =
   #| (notification_self) => notification_self.requireInteraction
 
 ///|
@@ -1275,7 +1774,9 @@ pub fn Notification::require_interaction(self : Notification) -> Bool {
 }
 
 ///|
-extern "js" fn browsersystem_notification_get_data(notification_self : Notification) -> @JsRuntime.Any =
+extern "js" fn browsersystem_notification_get_data(
+  notification_self : Notification,
+) -> @JsRuntime.Any =
   #| (notification_self) => notification_self.data
 
 ///|
@@ -1286,7 +1787,9 @@ pub fn Notification::data(self : Notification) -> @JsRuntime.Any {
 }
 
 ///|
-extern "js" fn browsersystem_notification_get_actions(notification_self : Notification) -> FixedArray[NotificationAction] =
+extern "js" fn browsersystem_notification_get_actions(
+  notification_self : Notification,
+) -> FixedArray[NotificationAction] =
   #| (notification_self) => notification_self.actions
 
 ///|
@@ -1297,21 +1800,35 @@ pub fn Notification::actions(self : Notification) -> Array[NotificationAction] {
 }
 
 ///|
-extern "js" fn browsersystem_notification_close(notification_self : Notification) -> Unit =
+extern "js" fn browsersystem_notification_close(
+  notification_self : Notification,
+) -> Unit =
   #| (notification_self) => notification_self.close()
 
 ///|
 /// Calls `Notification.prototype.close()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification/close
-pub fn Notification::close(self : Notification) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    browsersystem_notification_close(self)
-    @JsRuntime.undefined()
-  }))
+pub fn Notification::close(
+  self : Notification,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      browsersystem_notification_close(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn browsersystem_notification_add_event_listener(notification_self : Notification, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_notification_add_event_listener(
+  notification_self : Notification,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (notification_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1324,15 +1841,38 @@ extern "js" fn browsersystem_notification_add_event_listener(notification_self :
 ///|
 /// Calls `Notification.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification/addEventListener
-pub fn Notification::add_event_listener(self : Notification, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    browsersystem_notification_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn Notification::add_event_listener(
+  self : Notification,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      browsersystem_notification_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn browsersystem_notification_remove_event_listener(notification_self : Notification, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_notification_remove_event_listener(
+  notification_self : Notification,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (notification_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1342,22 +1882,44 @@ extern "js" fn browsersystem_notification_remove_event_listener(notification_sel
 ///|
 /// Calls `Notification.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification/removeEventListener
-pub fn Notification::remove_event_listener(self : Notification, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    browsersystem_notification_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn Notification::remove_event_listener(
+  self : Notification,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      browsersystem_notification_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn browsersystem_notification_dispatch_event(notification_self : Notification, event : @Event.Event) -> Bool =
+extern "js" fn browsersystem_notification_dispatch_event(
+  notification_self : Notification,
+  event : @Event.Event,
+) -> Bool =
   #| (notification_self, event) => notification_self.dispatchEvent(event)
 
 ///|
 /// Calls `Notification.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification/dispatchEvent
-pub fn Notification::dispatch_event(self : Notification, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(browsersystem_notification_dispatch_event(self, event)) }))
+pub fn Notification::dispatch_event(
+  self : Notification,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(browsersystem_notification_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -1374,7 +1936,9 @@ pub fn ClipboardItem::as_any(self : ClipboardItem) -> @JsRuntime.Any = "%identit
 ///|
 /// `ClipboardItem` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ClipboardItem
-pub impl @JsRuntime.JsValue for ClipboardItem with as_any(self : ClipboardItem) {
+pub impl @JsRuntime.JsValue for ClipboardItem with fn as_any(
+  self : ClipboardItem,
+) {
   self.as_any()
 }
 
@@ -1395,7 +1959,10 @@ pub fn[S : @JsRuntime.JsValue] ClipboardItem::cast(value : S) -> ClipboardItem? 
 }
 
 ///|
-extern "js" fn browsersystem_clipboarditem_new(items : @JsRuntime.Any, presentation_style : @JsRuntime.Any) -> ClipboardItem =
+extern "js" fn browsersystem_clipboarditem_new(
+  items : @JsRuntime.Any,
+  presentation_style : @JsRuntime.Any,
+) -> ClipboardItem =
   #| (items, presentation_style) => {
   #|   let _i;
   #|   if (presentation_style !== undefined) (_i || (_i = {})).presentationStyle = presentation_style;
@@ -1406,24 +1973,50 @@ extern "js" fn browsersystem_clipboarditem_new(items : @JsRuntime.Any, presentat
 /// Creates a `ClipboardItem` (`new ClipboardItem(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ClipboardItem/ClipboardItem
-pub fn ClipboardItem::new(items : @JsRuntime.Any, presentation_style? : PresentationStyle) -> ClipboardItem raise @JsRuntime.JsError {
+pub fn ClipboardItem::new(
+  items : @JsRuntime.Any,
+  presentation_style? : PresentationStyle,
+) -> ClipboardItem raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(browsersystem_clipboarditem_new(items, @JsRuntime.from_option_undef(presentation_style.map(fn(v) { v.to_string() })))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        browsersystem_clipboarditem_new(
+          items,
+          @JsRuntime.from_option_undef(
+            presentation_style.map(fn(v) { v.to_string() }),
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn browsersystem_clipboarditem_get_presentation_style(clipboarditem_self : ClipboardItem) -> String =
+extern "js" fn browsersystem_clipboarditem_get_presentation_style(
+  clipboarditem_self : ClipboardItem,
+) -> String =
   #| (clipboarditem_self) => clipboarditem_self.presentationStyle
 
 ///|
 /// Reads `ClipboardItem.prototype.presentationStyle`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ClipboardItem/presentationStyle
-pub fn ClipboardItem::presentation_style(self : ClipboardItem) -> PresentationStyle {
-  (match PresentationStyle::from_string(browsersystem_clipboarditem_get_presentation_style(self)) { Some(v) => v; None => abort("unexpected PresentationStyle") })
+pub fn ClipboardItem::presentation_style(
+  self : ClipboardItem,
+) -> PresentationStyle {
+  match
+    PresentationStyle::from_string(
+      browsersystem_clipboarditem_get_presentation_style(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected PresentationStyle")
+  }
 }
 
 ///|
-extern "js" fn browsersystem_clipboarditem_get_types(clipboarditem_self : ClipboardItem) -> FixedArray[String] =
+extern "js" fn browsersystem_clipboarditem_get_types(
+  clipboarditem_self : ClipboardItem,
+) -> FixedArray[String] =
   #| (clipboarditem_self) => clipboarditem_self.types
 
 ///|
@@ -1434,14 +2027,22 @@ pub fn ClipboardItem::types(self : ClipboardItem) -> Array[String] {
 }
 
 ///|
-extern "js" fn browsersystem_clipboarditem_get_type(clipboarditem_self : ClipboardItem, type_ : String) -> @JsRuntime.Promise[@Blob.Blob] =
+extern "js" fn browsersystem_clipboarditem_get_type(
+  clipboarditem_self : ClipboardItem,
+  type_ : String,
+) -> @JsRuntime.Promise[@Blob.Blob] =
   #| (clipboarditem_self, type_) => clipboarditem_self.getType(type_)
 
 ///|
 /// Calls `ClipboardItem.prototype.getType()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ClipboardItem/getType
-pub async fn ClipboardItem::get_type(self : ClipboardItem, type_ : String) -> @Blob.Blob raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { browsersystem_clipboarditem_get_type(self, type_) }).wait()
+pub async fn ClipboardItem::get_type(
+  self : ClipboardItem,
+  type_ : String,
+) -> @Blob.Blob raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    browsersystem_clipboarditem_get_type(self, type_)
+  }).wait()
 }
 
 ///|
@@ -1454,7 +2055,11 @@ extern "js" fn browsersystem_clipboarditem_supports(type_ : String) -> Bool =
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ClipboardItem/supports_static
 pub fn ClipboardItem::supports(type_ : String) -> Bool raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(browsersystem_clipboarditem_supports(type_)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(browsersystem_clipboarditem_supports(type_))
+    }),
+  )
 }
 
 ///|
@@ -1471,20 +2076,33 @@ pub fn WakeLockSentinel::as_any(self : WakeLockSentinel) -> @JsRuntime.Any = "%i
 ///|
 /// `WakeLockSentinel` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WakeLockSentinel
-pub impl @JsRuntime.JsValue for WakeLockSentinel with as_any(self : WakeLockSentinel) {
+pub impl @JsRuntime.JsValue for WakeLockSentinel with fn as_any(
+  self : WakeLockSentinel,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `EventTarget` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WakeLockSentinel
-pub fn WakeLockSentinel::as_event_target(self : WakeLockSentinel) -> @Event.EventTarget = "%identity"
+pub fn WakeLockSentinel::as_event_target(
+  self : WakeLockSentinel,
+) -> @Event.EventTarget = "%identity"
 
 ///|
 /// Subscribe to `type_` events on this `WakeLockSentinel` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WakeLockSentinel
-pub fn WakeLockSentinel::on(self : WakeLockSentinel, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn WakeLockSentinel::on(
+  self : WakeLockSentinel,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -1500,7 +2118,9 @@ extern "js" fn browsersystem_wakelocksentinel_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof WakeLockSentinel` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WakeLockSentinel
-pub fn[S : @JsRuntime.JsValue] WakeLockSentinel::cast(value : S) -> WakeLockSentinel? {
+pub fn[S : @JsRuntime.JsValue] WakeLockSentinel::cast(
+  value : S,
+) -> WakeLockSentinel? {
   let raw = value.as_any()
   if browsersystem_wakelocksentinel_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -1510,7 +2130,9 @@ pub fn[S : @JsRuntime.JsValue] WakeLockSentinel::cast(value : S) -> WakeLockSent
 }
 
 ///|
-extern "js" fn browsersystem_wakelocksentinel_get_released(wakelocksentinel_self : WakeLockSentinel) -> Bool =
+extern "js" fn browsersystem_wakelocksentinel_get_released(
+  wakelocksentinel_self : WakeLockSentinel,
+) -> Bool =
   #| (wakelocksentinel_self) => wakelocksentinel_self.released
 
 ///|
@@ -1521,40 +2143,64 @@ pub fn WakeLockSentinel::released(self : WakeLockSentinel) -> Bool {
 }
 
 ///|
-extern "js" fn browsersystem_wakelocksentinel_get_type_(wakelocksentinel_self : WakeLockSentinel) -> String =
+extern "js" fn browsersystem_wakelocksentinel_get_type_(
+  wakelocksentinel_self : WakeLockSentinel,
+) -> String =
   #| (wakelocksentinel_self) => wakelocksentinel_self.type
 
 ///|
 /// Reads `WakeLockSentinel.prototype.type`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WakeLockSentinel/type
 pub fn WakeLockSentinel::type_(self : WakeLockSentinel) -> WakeLockType {
-  (match WakeLockType::from_string(browsersystem_wakelocksentinel_get_type_(self)) { Some(v) => v; None => abort("unexpected WakeLockType") })
+  match
+    WakeLockType::from_string(browsersystem_wakelocksentinel_get_type_(self)) {
+    Some(v) => v
+    None => abort("unexpected WakeLockType")
+  }
 }
 
 ///|
-extern "js" fn browsersystem_wakelocksentinel_release(wakelocksentinel_self : WakeLockSentinel) -> @JsRuntime.Promise[Unit] =
+extern "js" fn browsersystem_wakelocksentinel_release(
+  wakelocksentinel_self : WakeLockSentinel,
+) -> @JsRuntime.Promise[Unit] =
   #| (wakelocksentinel_self) => wakelocksentinel_self.release()
 
 ///|
 /// Calls `WakeLockSentinel.prototype.release()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WakeLockSentinel/release
-pub async fn WakeLockSentinel::release(self : WakeLockSentinel) -> Unit raise @JsRuntime.JsError {
+pub async fn WakeLockSentinel::release(
+  self : WakeLockSentinel,
+) -> Unit raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { browsersystem_wakelocksentinel_release(self) }).wait()
 }
 
 ///|
-extern "js" fn browsersystem_wakelocksentinel_set_onrelease(wakelocksentinel_self : WakeLockSentinel, value : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_wakelocksentinel_set_onrelease(
+  wakelocksentinel_self : WakeLockSentinel,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (wakelocksentinel_self, value) => { wakelocksentinel_self.onrelease = value; }
 
 ///|
 /// Sets `WakeLockSentinel.prototype.onrelease`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WakeLockSentinel/onrelease
-pub fn WakeLockSentinel::set_onrelease(self : WakeLockSentinel, value : (@Event.Event) -> Unit) -> Unit {
+pub fn WakeLockSentinel::set_onrelease(
+  self : WakeLockSentinel,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   browsersystem_wakelocksentinel_set_onrelease(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn browsersystem_wakelocksentinel_add_event_listener(wakelocksentinel_self : WakeLockSentinel, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_wakelocksentinel_add_event_listener(
+  wakelocksentinel_self : WakeLockSentinel,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (wakelocksentinel_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1567,15 +2213,38 @@ extern "js" fn browsersystem_wakelocksentinel_add_event_listener(wakelocksentine
 ///|
 /// Calls `WakeLockSentinel.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WakeLockSentinel/addEventListener
-pub fn WakeLockSentinel::add_event_listener(self : WakeLockSentinel, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    browsersystem_wakelocksentinel_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn WakeLockSentinel::add_event_listener(
+  self : WakeLockSentinel,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      browsersystem_wakelocksentinel_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn browsersystem_wakelocksentinel_remove_event_listener(wakelocksentinel_self : WakeLockSentinel, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_wakelocksentinel_remove_event_listener(
+  wakelocksentinel_self : WakeLockSentinel,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (wakelocksentinel_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1585,22 +2254,46 @@ extern "js" fn browsersystem_wakelocksentinel_remove_event_listener(wakelocksent
 ///|
 /// Calls `WakeLockSentinel.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WakeLockSentinel/removeEventListener
-pub fn WakeLockSentinel::remove_event_listener(self : WakeLockSentinel, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    browsersystem_wakelocksentinel_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn WakeLockSentinel::remove_event_listener(
+  self : WakeLockSentinel,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      browsersystem_wakelocksentinel_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn browsersystem_wakelocksentinel_dispatch_event(wakelocksentinel_self : WakeLockSentinel, event : @Event.Event) -> Bool =
+extern "js" fn browsersystem_wakelocksentinel_dispatch_event(
+  wakelocksentinel_self : WakeLockSentinel,
+  event : @Event.Event,
+) -> Bool =
   #| (wakelocksentinel_self, event) => wakelocksentinel_self.dispatchEvent(event)
 
 ///|
 /// Calls `WakeLockSentinel.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WakeLockSentinel/dispatchEvent
-pub fn WakeLockSentinel::dispatch_event(self : WakeLockSentinel, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(browsersystem_wakelocksentinel_dispatch_event(self, event)) }))
+pub fn WakeLockSentinel::dispatch_event(
+  self : WakeLockSentinel,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        browsersystem_wakelocksentinel_dispatch_event(self, event),
+      )
+    }),
+  )
 }
 
 ///|
@@ -1612,23 +2305,31 @@ pub type GeolocationPosition
 ///|
 /// View this `GeolocationPosition` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GeolocationPosition
-pub fn GeolocationPosition::as_any(self : GeolocationPosition) -> @JsRuntime.Any = "%identity"
+pub fn GeolocationPosition::as_any(
+  self : GeolocationPosition,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `GeolocationPosition` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GeolocationPosition
-pub impl @JsRuntime.JsValue for GeolocationPosition with as_any(self : GeolocationPosition) {
+pub impl @JsRuntime.JsValue for GeolocationPosition with fn as_any(
+  self : GeolocationPosition,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn browsersystem_geolocationposition_cast(v : @JsRuntime.Any) -> Bool =
+extern "js" fn browsersystem_geolocationposition_cast(
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (v) => { try { const C = globalThis.GeolocationPosition; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof GeolocationPosition` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GeolocationPosition
-pub fn[S : @JsRuntime.JsValue] GeolocationPosition::cast(value : S) -> GeolocationPosition? {
+pub fn[S : @JsRuntime.JsValue] GeolocationPosition::cast(
+  value : S,
+) -> GeolocationPosition? {
   let raw = value.as_any()
   if browsersystem_geolocationposition_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -1638,18 +2339,24 @@ pub fn[S : @JsRuntime.JsValue] GeolocationPosition::cast(value : S) -> Geolocati
 }
 
 ///|
-extern "js" fn browsersystem_geolocationposition_get_coords(geolocationposition_self : GeolocationPosition) -> GeolocationCoordinates =
+extern "js" fn browsersystem_geolocationposition_get_coords(
+  geolocationposition_self : GeolocationPosition,
+) -> GeolocationCoordinates =
   #| (geolocationposition_self) => geolocationposition_self.coords
 
 ///|
 /// Reads `GeolocationPosition.prototype.coords`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GeolocationPosition/coords
-pub fn GeolocationPosition::coords(self : GeolocationPosition) -> GeolocationCoordinates {
+pub fn GeolocationPosition::coords(
+  self : GeolocationPosition,
+) -> GeolocationCoordinates {
   browsersystem_geolocationposition_get_coords(self)
 }
 
 ///|
-extern "js" fn browsersystem_geolocationposition_get_timestamp(geolocationposition_self : GeolocationPosition) -> Double =
+extern "js" fn browsersystem_geolocationposition_get_timestamp(
+  geolocationposition_self : GeolocationPosition,
+) -> Double =
   #| (geolocationposition_self) => geolocationposition_self.timestamp
 
 ///|
@@ -1660,14 +2367,22 @@ pub fn GeolocationPosition::timestamp(self : GeolocationPosition) -> Double {
 }
 
 ///|
-extern "js" fn browsersystem_geolocationposition_to_json(geolocationposition_self : GeolocationPosition) -> @JsRuntime.Any =
+extern "js" fn browsersystem_geolocationposition_to_json(
+  geolocationposition_self : GeolocationPosition,
+) -> @JsRuntime.Any =
   #| (geolocationposition_self) => geolocationposition_self.toJSON()
 
 ///|
 /// Calls `GeolocationPosition.prototype.toJSON()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GeolocationPosition/toJSON
-pub fn GeolocationPosition::to_json(self : GeolocationPosition) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(browsersystem_geolocationposition_to_json(self)) }))
+pub fn GeolocationPosition::to_json(
+  self : GeolocationPosition,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(browsersystem_geolocationposition_to_json(self))
+    }),
+  )
 }
 
 ///|
@@ -1679,23 +2394,31 @@ pub type GeolocationCoordinates
 ///|
 /// View this `GeolocationCoordinates` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GeolocationCoordinates
-pub fn GeolocationCoordinates::as_any(self : GeolocationCoordinates) -> @JsRuntime.Any = "%identity"
+pub fn GeolocationCoordinates::as_any(
+  self : GeolocationCoordinates,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `GeolocationCoordinates` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GeolocationCoordinates
-pub impl @JsRuntime.JsValue for GeolocationCoordinates with as_any(self : GeolocationCoordinates) {
+pub impl @JsRuntime.JsValue for GeolocationCoordinates with fn as_any(
+  self : GeolocationCoordinates,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn browsersystem_geolocationcoordinates_cast(v : @JsRuntime.Any) -> Bool =
+extern "js" fn browsersystem_geolocationcoordinates_cast(
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (v) => { try { const C = globalThis.GeolocationCoordinates; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof GeolocationCoordinates` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GeolocationCoordinates
-pub fn[S : @JsRuntime.JsValue] GeolocationCoordinates::cast(value : S) -> GeolocationCoordinates? {
+pub fn[S : @JsRuntime.JsValue] GeolocationCoordinates::cast(
+  value : S,
+) -> GeolocationCoordinates? {
   let raw = value.as_any()
   if browsersystem_geolocationcoordinates_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -1705,91 +2428,133 @@ pub fn[S : @JsRuntime.JsValue] GeolocationCoordinates::cast(value : S) -> Geoloc
 }
 
 ///|
-extern "js" fn browsersystem_geolocationcoordinates_get_accuracy(geolocationcoordinates_self : GeolocationCoordinates) -> Double =
+extern "js" fn browsersystem_geolocationcoordinates_get_accuracy(
+  geolocationcoordinates_self : GeolocationCoordinates,
+) -> Double =
   #| (geolocationcoordinates_self) => geolocationcoordinates_self.accuracy
 
 ///|
 /// Reads `GeolocationCoordinates.prototype.accuracy`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GeolocationCoordinates/accuracy
-pub fn GeolocationCoordinates::accuracy(self : GeolocationCoordinates) -> Double {
+pub fn GeolocationCoordinates::accuracy(
+  self : GeolocationCoordinates,
+) -> Double {
   browsersystem_geolocationcoordinates_get_accuracy(self)
 }
 
 ///|
-extern "js" fn browsersystem_geolocationcoordinates_get_latitude(geolocationcoordinates_self : GeolocationCoordinates) -> Double =
+extern "js" fn browsersystem_geolocationcoordinates_get_latitude(
+  geolocationcoordinates_self : GeolocationCoordinates,
+) -> Double =
   #| (geolocationcoordinates_self) => geolocationcoordinates_self.latitude
 
 ///|
 /// Reads `GeolocationCoordinates.prototype.latitude`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GeolocationCoordinates/latitude
-pub fn GeolocationCoordinates::latitude(self : GeolocationCoordinates) -> Double {
+pub fn GeolocationCoordinates::latitude(
+  self : GeolocationCoordinates,
+) -> Double {
   browsersystem_geolocationcoordinates_get_latitude(self)
 }
 
 ///|
-extern "js" fn browsersystem_geolocationcoordinates_get_longitude(geolocationcoordinates_self : GeolocationCoordinates) -> Double =
+extern "js" fn browsersystem_geolocationcoordinates_get_longitude(
+  geolocationcoordinates_self : GeolocationCoordinates,
+) -> Double =
   #| (geolocationcoordinates_self) => geolocationcoordinates_self.longitude
 
 ///|
 /// Reads `GeolocationCoordinates.prototype.longitude`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GeolocationCoordinates/longitude
-pub fn GeolocationCoordinates::longitude(self : GeolocationCoordinates) -> Double {
+pub fn GeolocationCoordinates::longitude(
+  self : GeolocationCoordinates,
+) -> Double {
   browsersystem_geolocationcoordinates_get_longitude(self)
 }
 
 ///|
-extern "js" fn browsersystem_geolocationcoordinates_get_altitude(geolocationcoordinates_self : GeolocationCoordinates) -> @JsRuntime.Any =
+extern "js" fn browsersystem_geolocationcoordinates_get_altitude(
+  geolocationcoordinates_self : GeolocationCoordinates,
+) -> @JsRuntime.Any =
   #| (geolocationcoordinates_self) => geolocationcoordinates_self.altitude
 
 ///|
 /// Reads `GeolocationCoordinates.prototype.altitude`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GeolocationCoordinates/altitude
-pub fn GeolocationCoordinates::altitude(self : GeolocationCoordinates) -> Double? {
-  @JsRuntime.identity_option(browsersystem_geolocationcoordinates_get_altitude(self))
+pub fn GeolocationCoordinates::altitude(
+  self : GeolocationCoordinates,
+) -> Double? {
+  @JsRuntime.identity_option(
+    browsersystem_geolocationcoordinates_get_altitude(self),
+  )
 }
 
 ///|
-extern "js" fn browsersystem_geolocationcoordinates_get_altitude_accuracy(geolocationcoordinates_self : GeolocationCoordinates) -> @JsRuntime.Any =
+extern "js" fn browsersystem_geolocationcoordinates_get_altitude_accuracy(
+  geolocationcoordinates_self : GeolocationCoordinates,
+) -> @JsRuntime.Any =
   #| (geolocationcoordinates_self) => geolocationcoordinates_self.altitudeAccuracy
 
 ///|
 /// Reads `GeolocationCoordinates.prototype.altitudeAccuracy`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GeolocationCoordinates/altitudeAccuracy
-pub fn GeolocationCoordinates::altitude_accuracy(self : GeolocationCoordinates) -> Double? {
-  @JsRuntime.identity_option(browsersystem_geolocationcoordinates_get_altitude_accuracy(self))
+pub fn GeolocationCoordinates::altitude_accuracy(
+  self : GeolocationCoordinates,
+) -> Double? {
+  @JsRuntime.identity_option(
+    browsersystem_geolocationcoordinates_get_altitude_accuracy(self),
+  )
 }
 
 ///|
-extern "js" fn browsersystem_geolocationcoordinates_get_heading(geolocationcoordinates_self : GeolocationCoordinates) -> @JsRuntime.Any =
+extern "js" fn browsersystem_geolocationcoordinates_get_heading(
+  geolocationcoordinates_self : GeolocationCoordinates,
+) -> @JsRuntime.Any =
   #| (geolocationcoordinates_self) => geolocationcoordinates_self.heading
 
 ///|
 /// Reads `GeolocationCoordinates.prototype.heading`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GeolocationCoordinates/heading
-pub fn GeolocationCoordinates::heading(self : GeolocationCoordinates) -> Double? {
-  @JsRuntime.identity_option(browsersystem_geolocationcoordinates_get_heading(self))
+pub fn GeolocationCoordinates::heading(
+  self : GeolocationCoordinates,
+) -> Double? {
+  @JsRuntime.identity_option(
+    browsersystem_geolocationcoordinates_get_heading(self),
+  )
 }
 
 ///|
-extern "js" fn browsersystem_geolocationcoordinates_get_speed(geolocationcoordinates_self : GeolocationCoordinates) -> @JsRuntime.Any =
+extern "js" fn browsersystem_geolocationcoordinates_get_speed(
+  geolocationcoordinates_self : GeolocationCoordinates,
+) -> @JsRuntime.Any =
   #| (geolocationcoordinates_self) => geolocationcoordinates_self.speed
 
 ///|
 /// Reads `GeolocationCoordinates.prototype.speed`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GeolocationCoordinates/speed
 pub fn GeolocationCoordinates::speed(self : GeolocationCoordinates) -> Double? {
-  @JsRuntime.identity_option(browsersystem_geolocationcoordinates_get_speed(self))
+  @JsRuntime.identity_option(
+    browsersystem_geolocationcoordinates_get_speed(self),
+  )
 }
 
 ///|
-extern "js" fn browsersystem_geolocationcoordinates_to_json(geolocationcoordinates_self : GeolocationCoordinates) -> @JsRuntime.Any =
+extern "js" fn browsersystem_geolocationcoordinates_to_json(
+  geolocationcoordinates_self : GeolocationCoordinates,
+) -> @JsRuntime.Any =
   #| (geolocationcoordinates_self) => geolocationcoordinates_self.toJSON()
 
 ///|
 /// Calls `GeolocationCoordinates.prototype.toJSON()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GeolocationCoordinates/toJSON
-pub fn GeolocationCoordinates::to_json(self : GeolocationCoordinates) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(browsersystem_geolocationcoordinates_to_json(self)) }))
+pub fn GeolocationCoordinates::to_json(
+  self : GeolocationCoordinates,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(browsersystem_geolocationcoordinates_to_json(self))
+    }),
+  )
 }
 
 ///|
@@ -1801,23 +2566,31 @@ pub type GeolocationPositionError
 ///|
 /// View this `GeolocationPositionError` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GeolocationPositionError
-pub fn GeolocationPositionError::as_any(self : GeolocationPositionError) -> @JsRuntime.Any = "%identity"
+pub fn GeolocationPositionError::as_any(
+  self : GeolocationPositionError,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `GeolocationPositionError` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GeolocationPositionError
-pub impl @JsRuntime.JsValue for GeolocationPositionError with as_any(self : GeolocationPositionError) {
+pub impl @JsRuntime.JsValue for GeolocationPositionError with fn as_any(
+  self : GeolocationPositionError,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn browsersystem_geolocationpositionerror_cast(v : @JsRuntime.Any) -> Bool =
+extern "js" fn browsersystem_geolocationpositionerror_cast(
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (v) => { try { const C = globalThis.GeolocationPositionError; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof GeolocationPositionError` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GeolocationPositionError
-pub fn[S : @JsRuntime.JsValue] GeolocationPositionError::cast(value : S) -> GeolocationPositionError? {
+pub fn[S : @JsRuntime.JsValue] GeolocationPositionError::cast(
+  value : S,
+) -> GeolocationPositionError? {
   let raw = value.as_any()
   if browsersystem_geolocationpositionerror_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -1834,9 +2607,11 @@ extern "js" fn browsersystem_geolocationpositionerror_const_permission_denied() 
 /// The constant `GeolocationPositionError.PERMISSION_DENIED`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GeolocationPositionError
-pub fn GeolocationPositionError::permission_denied() -> Int raise @JsRuntime.JsError {
+pub fn GeolocationPositionError::permission_denied() -> Int32 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.to_int32(browsersystem_geolocationpositionerror_const_permission_denied())
+  @JsRuntime.to_int32(
+    browsersystem_geolocationpositionerror_const_permission_denied(),
+  )
 }
 
 ///|
@@ -1847,9 +2622,11 @@ extern "js" fn browsersystem_geolocationpositionerror_const_position_unavailable
 /// The constant `GeolocationPositionError.POSITION_UNAVAILABLE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GeolocationPositionError
-pub fn GeolocationPositionError::position_unavailable() -> Int raise @JsRuntime.JsError {
+pub fn GeolocationPositionError::position_unavailable() -> Int32 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.to_int32(browsersystem_geolocationpositionerror_const_position_unavailable())
+  @JsRuntime.to_int32(
+    browsersystem_geolocationpositionerror_const_position_unavailable(),
+  )
 }
 
 ///|
@@ -1860,30 +2637,36 @@ extern "js" fn browsersystem_geolocationpositionerror_const_timeout() -> @JsRunt
 /// The constant `GeolocationPositionError.TIMEOUT`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GeolocationPositionError
-pub fn GeolocationPositionError::timeout() -> Int raise @JsRuntime.JsError {
+pub fn GeolocationPositionError::timeout() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(browsersystem_geolocationpositionerror_const_timeout())
 }
 
 ///|
-extern "js" fn browsersystem_geolocationpositionerror_get_code(geolocationpositionerror_self : GeolocationPositionError) -> @JsRuntime.Any =
+extern "js" fn browsersystem_geolocationpositionerror_get_code(
+  geolocationpositionerror_self : GeolocationPositionError,
+) -> @JsRuntime.Any =
   #| (geolocationpositionerror_self) => ((geolocationpositionerror_self.code) | 0)
 
 ///|
 /// Reads `GeolocationPositionError.prototype.code`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GeolocationPositionError/code
-pub fn GeolocationPositionError::code(self : GeolocationPositionError) -> Int {
+pub fn GeolocationPositionError::code(self : GeolocationPositionError) -> Int32 {
   @JsRuntime.to_int32(browsersystem_geolocationpositionerror_get_code(self))
 }
 
 ///|
-extern "js" fn browsersystem_geolocationpositionerror_get_message(geolocationpositionerror_self : GeolocationPositionError) -> String =
+extern "js" fn browsersystem_geolocationpositionerror_get_message(
+  geolocationpositionerror_self : GeolocationPositionError,
+) -> String =
   #| (geolocationpositionerror_self) => geolocationpositionerror_self.message
 
 ///|
 /// Reads `GeolocationPositionError.prototype.message`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GeolocationPositionError/message
-pub fn GeolocationPositionError::message(self : GeolocationPositionError) -> String {
+pub fn GeolocationPositionError::message(
+  self : GeolocationPositionError,
+) -> String {
   browsersystem_geolocationpositionerror_get_message(self)
 }
 
@@ -1904,9 +2687,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_probe() {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "BrowserSystem is not available on this JavaScript host",
+      "NotSupportedError", "BrowserSystem is not available on this JavaScript host",
     )
   }
 }
-

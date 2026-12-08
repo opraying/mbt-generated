@@ -24,7 +24,7 @@ pub extend RequestMode with @debug.Debug::{to_repr}
 ///|
 /// Format `RequestMode` as its WebIDL string.
 /// Docs: https://fetch.spec.whatwg.org/
-pub impl Show for RequestMode with output(self, logger) {
+pub impl Show for RequestMode with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -84,7 +84,7 @@ pub extend RequestCache with @debug.Debug::{to_repr}
 ///|
 /// Format `RequestCache` as its WebIDL string.
 /// Docs: https://fetch.spec.whatwg.org/
-pub impl Show for RequestCache with output(self, logger) {
+pub impl Show for RequestCache with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -148,7 +148,7 @@ pub extend ResponseType with @debug.Debug::{to_repr}
 ///|
 /// Format `ResponseType` as its WebIDL string.
 /// Docs: https://fetch.spec.whatwg.org/
-pub impl Show for ResponseType with output(self, logger) {
+pub impl Show for ResponseType with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -207,7 +207,7 @@ pub extend RequestDuplex with @debug.Debug::{to_repr}
 ///|
 /// Format `RequestDuplex` as its WebIDL string.
 /// Docs: https://fetch.spec.whatwg.org/
-pub impl Show for RequestDuplex with output(self, logger) {
+pub impl Show for RequestDuplex with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -258,7 +258,7 @@ pub extend RequestPriority with @debug.Debug::{to_repr}
 ///|
 /// Format `RequestPriority` as its WebIDL string.
 /// Docs: https://fetch.spec.whatwg.org/
-pub impl Show for RequestPriority with output(self, logger) {
+pub impl Show for RequestPriority with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -313,7 +313,7 @@ pub extend RequestRedirect with @debug.Debug::{to_repr}
 ///|
 /// Format `RequestRedirect` as its WebIDL string.
 /// Docs: https://fetch.spec.whatwg.org/
-pub impl Show for RequestRedirect with output(self, logger) {
+pub impl Show for RequestRedirect with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -368,7 +368,7 @@ pub extend RequestCredentials with @debug.Debug::{to_repr}
 ///|
 /// Format `RequestCredentials` as its WebIDL string.
 /// Docs: https://fetch.spec.whatwg.org/
-pub impl Show for RequestCredentials with output(self, logger) {
+pub impl Show for RequestCredentials with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -442,7 +442,7 @@ pub extend RequestDestination with @debug.Debug::{to_repr}
 ///|
 /// Format `RequestDestination` as its WebIDL string.
 /// Docs: https://fetch.spec.whatwg.org/
-pub impl Show for RequestDestination with output(self, logger) {
+pub impl Show for RequestDestination with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -525,20 +525,20 @@ fn raw_request_info_from_any(v : @JsRuntime.Any) -> RawRequestInfo = "%identity"
 /// Values accepted as `RequestInfo` (`String`, `Request`).
 /// Docs: https://fetch.spec.whatwg.org/
 pub(open) trait ToRequestInfo {
-  to_request_info(Self) -> RawRequestInfo
+  fn to_request_info(Self) -> RawRequestInfo
 }
 
 ///|
 /// `String` implements `ToRequestInfo`.
 /// Docs: https://fetch.spec.whatwg.org/
-pub impl ToRequestInfo for String with to_request_info(self : String) {
+pub impl ToRequestInfo for String with fn to_request_info(self : String) {
   raw_request_info_from_any(@JsRuntime.any(self))
 }
 
 ///|
 /// `Request` implements `ToRequestInfo`.
 /// Docs: https://fetch.spec.whatwg.org/
-pub impl ToRequestInfo for Request with to_request_info(self : Request) {
+pub impl ToRequestInfo for Request with fn to_request_info(self : Request) {
   raw_request_info_from_any(self.as_any())
 }
 
@@ -563,7 +563,7 @@ fn RawHeadersInit::as_any(self : RawHeadersInit) -> @JsRuntime.Any = "%identity"
 /// Values accepted as `HeadersInit` (`Headers`, key-value pairs, `HeadersInit`).
 /// Docs: https://fetch.spec.whatwg.org/
 pub(open) trait ToHeadersInit {
-  to_headers_init(Self) -> RawHeadersInit
+  fn to_headers_init(Self) -> RawHeadersInit
 }
 
 ///|
@@ -585,7 +585,7 @@ pub fn[T : ToHeadersInit] HeadersInit::from(v : T) -> HeadersInit {
 ///|
 /// `Headers` implements `ToHeadersInit`.
 /// Docs: https://fetch.spec.whatwg.org/
-pub impl ToHeadersInit for Headers with to_headers_init(self : Headers) {
+pub impl ToHeadersInit for Headers with fn to_headers_init(self : Headers) {
   raw_headers_init_from_any(self.as_any())
 }
 
@@ -597,7 +597,9 @@ pub extend Headers with ToHeadersInit::{to_headers_init}
 ///|
 /// `Array[(String, String)]` implements `ToHeadersInit`.
 /// Docs: https://fetch.spec.whatwg.org/
-pub impl ToHeadersInit for Array[(String, String)] with to_headers_init(self : Array[(String, String)]) {
+pub impl ToHeadersInit for Array[(String, String)] with fn to_headers_init(
+  self : Array[(String, String)],
+) {
   let entries : Array[(String, @JsRuntime.Any)] = []
   for kv in self {
     entries.push((kv.0, @JsRuntime.any(kv.1)))
@@ -608,7 +610,9 @@ pub impl ToHeadersInit for Array[(String, String)] with to_headers_init(self : A
 ///|
 /// `ArrayView[(String, String)]` implements `ToHeadersInit`.
 /// Docs: https://fetch.spec.whatwg.org/
-pub impl ToHeadersInit for ArrayView[(String, String)] with to_headers_init(self : ArrayView[(String, String)]) {
+pub impl ToHeadersInit for ArrayView[(String, String)] with fn to_headers_init(
+  self : ArrayView[(String, String)],
+) {
   let entries : Array[(String, @JsRuntime.Any)] = []
   for kv in self {
     entries.push((kv.0, @JsRuntime.any(kv.1)))
@@ -619,18 +623,22 @@ pub impl ToHeadersInit for ArrayView[(String, String)] with to_headers_init(self
 ///|
 /// `HeadersInit` implements `ToHeadersInit`.
 /// Docs: https://fetch.spec.whatwg.org/
-pub impl ToHeadersInit for HeadersInit with to_headers_init(self : HeadersInit) {
-  raw_headers_init_from_any(match self {
-    Headers(h) => h.as_any()
-    Pairs(ps) => {
-      let entries : Array[(String, @JsRuntime.Any)] = []
-      for kv in ps {
-        entries.push((kv.0, @JsRuntime.any(kv.1)))
+pub impl ToHeadersInit for HeadersInit with fn to_headers_init(
+  self : HeadersInit,
+) {
+  raw_headers_init_from_any(
+    match self {
+      Headers(h) => h.as_any()
+      Pairs(ps) => {
+        let entries : Array[(String, @JsRuntime.Any)] = []
+        for kv in ps {
+          entries.push((kv.0, @JsRuntime.any(kv.1)))
+        }
+        @JsRuntime.from_entries(entries)
       }
-      @JsRuntime.from_entries(entries)
-    }
-    Raw(a) => a
-  })
+      Raw(a) => a
+    },
+  )
 }
 
 ///|
@@ -654,7 +662,7 @@ fn RawBodyInit::as_any(self : RawBodyInit) -> @JsRuntime.Any = "%identity"
 /// Values accepted as `BodyInit` (`String`, `Bytes`, `Blob`, `File`, `FormData`, `URLSearchParams`, `ReadableStream`).
 /// Docs: https://fetch.spec.whatwg.org/
 pub(open) trait ToBodyInit {
-  to_body_init(Self) -> RawBodyInit
+  fn to_body_init(Self) -> RawBodyInit
 }
 
 ///|
@@ -681,35 +689,35 @@ pub fn[T : ToBodyInit] BodyInit::from(v : T) -> BodyInit {
 ///|
 /// `String` implements `ToBodyInit`.
 /// Docs: https://fetch.spec.whatwg.org/
-pub impl ToBodyInit for String with to_body_init(self : String) {
+pub impl ToBodyInit for String with fn to_body_init(self : String) {
   raw_body_init_from_any(@JsRuntime.any(self))
 }
 
 ///|
 /// `Bytes` implements `ToBodyInit`.
 /// Docs: https://fetch.spec.whatwg.org/
-pub impl ToBodyInit for Bytes with to_body_init(self : Bytes) {
+pub impl ToBodyInit for Bytes with fn to_body_init(self : Bytes) {
   raw_body_init_from_any(@JsRuntime.any(self))
 }
 
 ///|
 /// `@Blob.Blob` implements `ToBodyInit`.
 /// Docs: https://fetch.spec.whatwg.org/
-pub impl ToBodyInit for @Blob.Blob with to_body_init(self : @Blob.Blob) {
+pub impl ToBodyInit for @Blob.Blob with fn to_body_init(self : @Blob.Blob) {
   raw_body_init_from_any(self.as_any())
 }
 
 ///|
 /// `@Blob.File` implements `ToBodyInit`.
 /// Docs: https://fetch.spec.whatwg.org/
-pub impl ToBodyInit for @Blob.File with to_body_init(self : @Blob.File) {
+pub impl ToBodyInit for @Blob.File with fn to_body_init(self : @Blob.File) {
   raw_body_init_from_any(self.as_any())
 }
 
 ///|
 /// `FormData` implements `ToBodyInit`.
 /// Docs: https://fetch.spec.whatwg.org/
-pub impl ToBodyInit for FormData with to_body_init(self : FormData) {
+pub impl ToBodyInit for FormData with fn to_body_init(self : FormData) {
   raw_body_init_from_any(self.as_any())
 }
 
@@ -721,31 +729,37 @@ pub extend FormData with ToBodyInit::{to_body_init}
 ///|
 /// `@Url.URLSearchParams` implements `ToBodyInit`.
 /// Docs: https://fetch.spec.whatwg.org/
-pub impl ToBodyInit for @Url.URLSearchParams with to_body_init(self : @Url.URLSearchParams) {
+pub impl ToBodyInit for @Url.URLSearchParams with fn to_body_init(
+  self : @Url.URLSearchParams,
+) {
   raw_body_init_from_any(self.as_any())
 }
 
 ///|
 /// `@Streams.ReadableStream` implements `ToBodyInit`.
 /// Docs: https://fetch.spec.whatwg.org/
-pub impl ToBodyInit for @Streams.ReadableStream with to_body_init(self : @Streams.ReadableStream) {
+pub impl ToBodyInit for @Streams.ReadableStream with fn to_body_init(
+  self : @Streams.ReadableStream,
+) {
   raw_body_init_from_any(self.as_any())
 }
 
 ///|
 /// `BodyInit` implements `ToBodyInit`.
 /// Docs: https://fetch.spec.whatwg.org/
-pub impl ToBodyInit for BodyInit with to_body_init(self : BodyInit) {
-  raw_body_init_from_any(match self {
-    Text(s) => @JsRuntime.any(s)
-    Bytes(b) => @JsRuntime.any(b)
-    Blob(b) => b.as_any()
-    File(f) => f.as_any()
-    FormData(fd) => fd.as_any()
-    Params(p) => p.as_any()
-    Stream(s) => s.as_any()
-    Raw(a) => a
-  })
+pub impl ToBodyInit for BodyInit with fn to_body_init(self : BodyInit) {
+  raw_body_init_from_any(
+    match self {
+      Text(s) => @JsRuntime.any(s)
+      Bytes(b) => @JsRuntime.any(b)
+      Blob(b) => b.as_any()
+      File(f) => f.as_any()
+      FormData(fd) => fd.as_any()
+      Params(p) => p.as_any()
+      Stream(s) => s.as_any()
+      Raw(a) => a
+    },
+  )
 }
 
 ///|
@@ -767,7 +781,9 @@ pub fn FormDataEntry::as_any(self : FormDataEntry) -> @JsRuntime.Any = "%identit
 ///|
 /// `FormDataEntry` implements `@JsRuntime.JsValue`.
 /// Docs: https://fetch.spec.whatwg.org/
-pub impl @JsRuntime.JsValue for FormDataEntry with as_any(self : FormDataEntry) {
+pub impl @JsRuntime.JsValue for FormDataEntry with fn as_any(
+  self : FormDataEntry,
+) {
   self.as_any()
 }
 
@@ -797,7 +813,23 @@ pub fn FormDataEntry::as_text(self : FormDataEntry) -> String? {
 }
 
 ///|
-extern "js" fn fetch_fetch_fetch(input : RawRequestInfo, method_ : @JsRuntime.Any, headers : @JsRuntime.Any, body : @JsRuntime.Any, mode : @JsRuntime.Any, credentials : @JsRuntime.Any, cache : @JsRuntime.Any, redirect : @JsRuntime.Any, referrer : @JsRuntime.Any, referrer_policy : @JsRuntime.Any, integrity : @JsRuntime.Any, keepalive : @JsRuntime.Any, duplex : @JsRuntime.Any, priority : @JsRuntime.Any, signal : @JsRuntime.Any) -> @JsRuntime.Promise[Response] =
+extern "js" fn fetch_fetch_fetch(
+  input : RawRequestInfo,
+  method_ : @JsRuntime.Any,
+  headers : @JsRuntime.Any,
+  body : @JsRuntime.Any,
+  mode : @JsRuntime.Any,
+  credentials : @JsRuntime.Any,
+  cache : @JsRuntime.Any,
+  redirect : @JsRuntime.Any,
+  referrer : @JsRuntime.Any,
+  referrer_policy : @JsRuntime.Any,
+  integrity : @JsRuntime.Any,
+  keepalive : @JsRuntime.Any,
+  duplex : @JsRuntime.Any,
+  priority : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Response] =
   #| (input, method_, headers, body, mode, credentials, cache, redirect, referrer, referrer_policy, integrity, keepalive, duplex, priority, signal) => {
   #|   const _i = { signal: signal };
   #|   if (method_ !== undefined) _i.method = method_;
@@ -820,47 +852,79 @@ extern "js" fn fetch_fetch_fetch(input : RawRequestInfo, method_ : @JsRuntime.An
 /// Calls the global `fetch()`. The request is aborted when the MoonBit task is
 /// cancelled (or `signal` aborts).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch
-pub async fn[T : ToRequestInfo] fetch(input : T, method_? : String, headers? : HeadersInit, body? : BodyInit, mode? : RequestMode, credentials? : RequestCredentials, cache? : RequestCache, redirect? : RequestRedirect, referrer? : String, referrer_policy? : String, integrity? : String, keepalive? : Bool, duplex? : RequestDuplex, priority? : RequestPriority, signal? : @Abort.AbortSignal) -> Response raise @JsRuntime.JsError {
+pub async fn[T : ToRequestInfo] fetch(
+  input : T,
+  method_? : String,
+  headers? : HeadersInit,
+  body? : BodyInit,
+  mode? : RequestMode,
+  credentials? : RequestCredentials,
+  cache? : RequestCache,
+  redirect? : RequestRedirect,
+  referrer? : String,
+  referrer_policy? : String,
+  integrity? : String,
+  keepalive? : Bool,
+  duplex? : RequestDuplex,
+  priority? : RequestPriority,
+  signal? : @Abort.AbortSignal,
+) -> Response raise @JsRuntime.JsError {
   @JsRuntime.run_js_promise(fn(auto_sig) {
     let combined = match signal {
       None => auto_sig
       Some(user) => {
         let auto : @Abort.AbortSignal = @JsRuntime.from_any(auto_sig)
-        try {
-          @Abort.AbortSignal::any([user, auto]).as_any()
-        } catch {
+        @Abort.AbortSignal::any([user, auto]).as_any() catch {
           _ => auto_sig
         }
       }
     }
-    fetch_fetch_fetch(input.to_request_info(), @JsRuntime.from_option_undef(method_), @JsRuntime.from_option_undef(headers.map(fn(h) { h.to_headers_init() })), @JsRuntime.from_option_undef(body.map(fn(b) { b.to_body_init() })), @JsRuntime.from_option_undef(mode.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(credentials.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(cache.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(redirect.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(referrer), @JsRuntime.from_option_undef(referrer_policy), @JsRuntime.from_option_undef(integrity), @JsRuntime.from_option_undef(keepalive), @JsRuntime.from_option_undef(duplex.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(priority.map(fn(v) { v.to_string() })), combined)
+    fetch_fetch_fetch(
+      input.to_request_info(),
+      @JsRuntime.from_option_undef(method_),
+      @JsRuntime.from_option_undef(headers.map(fn(h) { h.to_headers_init() })),
+      @JsRuntime.from_option_undef(body.map(fn(b) { b.to_body_init() })),
+      @JsRuntime.from_option_undef(mode.map(fn(v) { v.to_string() })),
+      @JsRuntime.from_option_undef(credentials.map(fn(v) { v.to_string() })),
+      @JsRuntime.from_option_undef(cache.map(fn(v) { v.to_string() })),
+      @JsRuntime.from_option_undef(redirect.map(fn(v) { v.to_string() })),
+      @JsRuntime.from_option_undef(referrer),
+      @JsRuntime.from_option_undef(referrer_policy),
+      @JsRuntime.from_option_undef(integrity),
+      @JsRuntime.from_option_undef(keepalive),
+      @JsRuntime.from_option_undef(duplex.map(fn(v) { v.to_string() })),
+      @JsRuntime.from_option_undef(priority.map(fn(v) { v.to_string() })),
+      combined,
+    )
   })
 }
 
 ///|
-extern "js" fn fetch_fetch_request(req : Request, signal : @JsRuntime.Any) -> @JsRuntime.Promise[Response] =
+extern "js" fn fetch_fetch_request(
+  req : Request,
+  signal : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Response] =
   #| (req, signal) => fetch(req, { signal: signal })
 
 ///|
 /// Calls the global `fetch(request)`. The request is aborted when the MoonBit
 /// task is cancelled (or `signal` / `req.signal()` aborts).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch
-pub async fn fetch_request(req : Request, signal? : @Abort.AbortSignal) -> Response raise @JsRuntime.JsError {
+pub async fn fetch_request(
+  req : Request,
+  signal? : @Abort.AbortSignal,
+) -> Response raise @JsRuntime.JsError {
   @JsRuntime.run_js_promise(fn(auto_sig) {
     let combined = match signal {
       None => {
         let auto : @Abort.AbortSignal = @JsRuntime.from_any(auto_sig)
-        try {
-          @Abort.AbortSignal::any([req.signal(), auto]).as_any()
-        } catch {
+        @Abort.AbortSignal::any([req.signal(), auto]).as_any() catch {
           _ => auto_sig
         }
       }
       Some(user) => {
         let auto : @Abort.AbortSignal = @JsRuntime.from_any(auto_sig)
-        try {
-          @Abort.AbortSignal::any([user, req.signal(), auto]).as_any()
-        } catch {
+        @Abort.AbortSignal::any([user, req.signal(), auto]).as_any() catch {
           _ => auto_sig
         }
       }
@@ -883,7 +947,7 @@ pub fn Headers::as_any(self : Headers) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Headers` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Headers
-pub impl @JsRuntime.JsValue for Headers with as_any(self : Headers) {
+pub impl @JsRuntime.JsValue for Headers with fn as_any(self : Headers) {
   self.as_any()
 }
 
@@ -911,57 +975,105 @@ extern "js" fn fetch_headers_new(init : @JsRuntime.Any) -> Headers =
 /// Creates a `Headers` (`new Headers(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Headers/Headers
 pub fn Headers::new(init? : HeadersInit) -> Headers raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(fetch_headers_new(@JsRuntime.from_option_undef(init.map(fn(v) { v.to_headers_init() })))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        fetch_headers_new(
+          @JsRuntime.from_option_undef(init.map(fn(v) { v.to_headers_init() })),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn fetch_headers_append(headers_self : Headers, name : String, value : String) -> Unit =
+extern "js" fn fetch_headers_append(
+  headers_self : Headers,
+  name : String,
+  value : String,
+) -> Unit =
   #| (headers_self, name, value) => headers_self.append(name, value)
 
 ///|
 /// Calls `Headers.prototype.append()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Headers/append
-pub fn Headers::append(self : Headers, name : String, value : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    fetch_headers_append(self, name, value)
-    @JsRuntime.undefined()
-  }))
+pub fn Headers::append(
+  self : Headers,
+  name : String,
+  value : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      fetch_headers_append(self, name, value)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn fetch_headers_delete_(headers_self : Headers, name : String) -> Unit =
+extern "js" fn fetch_headers_delete_(
+  headers_self : Headers,
+  name : String,
+) -> Unit =
   #| (headers_self, name) => headers_self.delete(name)
 
 ///|
 /// Calls `Headers.prototype.delete()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Headers/delete
-pub fn Headers::delete_(self : Headers, name : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    fetch_headers_delete_(self, name)
-    @JsRuntime.undefined()
-  }))
+pub fn Headers::delete_(
+  self : Headers,
+  name : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      fetch_headers_delete_(self, name)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn fetch_headers_get(headers_self : Headers, name : String) -> @JsRuntime.Any =
+extern "js" fn fetch_headers_get(
+  headers_self : Headers,
+  name : String,
+) -> @JsRuntime.Any =
   #| (headers_self, name) => headers_self.get(name)
 
 ///|
 /// Calls `Headers.prototype.get()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Headers/get
-pub fn Headers::get(self : Headers, name : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(fetch_headers_get(self, name)) })))
+pub fn Headers::get(
+  self : Headers,
+  name : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(fetch_headers_get(self, name))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn fetch_headers_get_set_cookie(headers_self : Headers) -> FixedArray[String] =
+extern "js" fn fetch_headers_get_set_cookie(
+  headers_self : Headers,
+) -> FixedArray[String] =
   #| (headers_self) => headers_self.getSetCookie()
 
 ///|
 /// Calls `Headers.prototype.getSetCookie()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Headers/getSetCookie
-pub fn Headers::get_set_cookie(self : Headers) -> Array[String] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(fetch_headers_get_set_cookie(self)) })))
+pub fn Headers::get_set_cookie(
+  self : Headers,
+) -> Array[String] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(fetch_headers_get_set_cookie(self))
+      }),
+    ),
+  )
 }
 
 ///|
@@ -971,22 +1083,39 @@ extern "js" fn fetch_headers_has(headers_self : Headers, name : String) -> Bool 
 ///|
 /// Calls `Headers.prototype.has()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Headers/has
-pub fn Headers::has(self : Headers, name : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(fetch_headers_has(self, name)) }))
+pub fn Headers::has(
+  self : Headers,
+  name : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(fetch_headers_has(self, name))
+    }),
+  )
 }
 
 ///|
-extern "js" fn fetch_headers_set(headers_self : Headers, name : String, value : String) -> Unit =
+extern "js" fn fetch_headers_set(
+  headers_self : Headers,
+  name : String,
+  value : String,
+) -> Unit =
   #| (headers_self, name, value) => headers_self.set(name, value)
 
 ///|
 /// Calls `Headers.prototype.set()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Headers/set
-pub fn Headers::set(self : Headers, name : String, value : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    fetch_headers_set(self, name, value)
-    @JsRuntime.undefined()
-  }))
+pub fn Headers::set(
+  self : Headers,
+  name : String,
+  value : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      fetch_headers_set(self, name, value)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1010,7 +1139,7 @@ pub fn Request::as_any(self : Request) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Request` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Request
-pub impl @JsRuntime.JsValue for Request with as_any(self : Request) {
+pub impl @JsRuntime.JsValue for Request with fn as_any(self : Request) {
   self.as_any()
 }
 
@@ -1031,7 +1160,23 @@ pub fn[S : @JsRuntime.JsValue] Request::cast(value : S) -> Request? {
 }
 
 ///|
-extern "js" fn fetch_request_new(input : RawRequestInfo, method_ : @JsRuntime.Any, headers : @JsRuntime.Any, body : @JsRuntime.Any, signal : @JsRuntime.Any, mode : @JsRuntime.Any, credentials : @JsRuntime.Any, cache : @JsRuntime.Any, redirect : @JsRuntime.Any, referrer : @JsRuntime.Any, referrer_policy : @JsRuntime.Any, integrity : @JsRuntime.Any, keepalive : @JsRuntime.Any, duplex : @JsRuntime.Any, priority : @JsRuntime.Any) -> Request =
+extern "js" fn fetch_request_new(
+  input : RawRequestInfo,
+  method_ : @JsRuntime.Any,
+  headers : @JsRuntime.Any,
+  body : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+  mode : @JsRuntime.Any,
+  credentials : @JsRuntime.Any,
+  cache : @JsRuntime.Any,
+  redirect : @JsRuntime.Any,
+  referrer : @JsRuntime.Any,
+  referrer_policy : @JsRuntime.Any,
+  integrity : @JsRuntime.Any,
+  keepalive : @JsRuntime.Any,
+  duplex : @JsRuntime.Any,
+  priority : @JsRuntime.Any,
+) -> Request =
   #| (input, method_, headers, body, signal, mode, credentials, cache, redirect, referrer, referrer_policy, integrity, keepalive, duplex, priority) => {
   #|   let _i;
   #|   if (method_ !== undefined) (_i || (_i = {})).method = method_;
@@ -1054,8 +1199,48 @@ extern "js" fn fetch_request_new(input : RawRequestInfo, method_ : @JsRuntime.An
 ///|
 /// Creates a `Request` (`new Request(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Request/Request
-pub fn[R : ToRequestInfo] Request::new(input : R, method_? : String, headers? : HeadersInit, body? : BodyInit, signal? : @Abort.AbortSignal, mode? : RequestMode, credentials? : RequestCredentials, cache? : RequestCache, redirect? : RequestRedirect, referrer? : String, referrer_policy? : String, integrity? : String, keepalive? : Bool, duplex? : RequestDuplex, priority? : RequestPriority) -> Request raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(fetch_request_new(input.to_request_info(), @JsRuntime.from_option_undef(method_), @JsRuntime.from_option_undef(headers.map(fn(v) { v.to_headers_init() })), @JsRuntime.from_option_undef(body.map(fn(v) { v.to_body_init() })), @JsRuntime.from_option_undef(signal), @JsRuntime.from_option_undef(mode.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(credentials.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(cache.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(redirect.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(referrer), @JsRuntime.from_option_undef(referrer_policy), @JsRuntime.from_option_undef(integrity), @JsRuntime.from_option_undef(keepalive), @JsRuntime.from_option_undef(duplex.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(priority.map(fn(v) { v.to_string() })))) }))
+pub fn[R : ToRequestInfo] Request::new(
+  input : R,
+  method_? : String,
+  headers? : HeadersInit,
+  body? : BodyInit,
+  signal? : @Abort.AbortSignal,
+  mode? : RequestMode,
+  credentials? : RequestCredentials,
+  cache? : RequestCache,
+  redirect? : RequestRedirect,
+  referrer? : String,
+  referrer_policy? : String,
+  integrity? : String,
+  keepalive? : Bool,
+  duplex? : RequestDuplex,
+  priority? : RequestPriority,
+) -> Request raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        fetch_request_new(
+          input.to_request_info(),
+          @JsRuntime.from_option_undef(method_),
+          @JsRuntime.from_option_undef(
+            headers.map(fn(v) { v.to_headers_init() }),
+          ),
+          @JsRuntime.from_option_undef(body.map(fn(v) { v.to_body_init() })),
+          @JsRuntime.from_option_undef(signal),
+          @JsRuntime.from_option_undef(mode.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(credentials.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(cache.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(redirect.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(referrer),
+          @JsRuntime.from_option_undef(referrer_policy),
+          @JsRuntime.from_option_undef(integrity),
+          @JsRuntime.from_option_undef(keepalive),
+          @JsRuntime.from_option_undef(duplex.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(priority.map(fn(v) { v.to_string() })),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -1099,7 +1284,10 @@ extern "js" fn fetch_request_get_destination(request_self : Request) -> String =
 /// Reads `Request.prototype.destination`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Request/destination
 pub fn Request::destination(self : Request) -> RequestDestination {
-  (match RequestDestination::from_string(fetch_request_get_destination(self)) { Some(v) => v; None => abort("unexpected RequestDestination") })
+  match RequestDestination::from_string(fetch_request_get_destination(self)) {
+    Some(v) => v
+    None => abort("unexpected RequestDestination")
+  }
 }
 
 ///|
@@ -1114,7 +1302,9 @@ pub fn Request::referrer(self : Request) -> String {
 }
 
 ///|
-extern "js" fn fetch_request_get_referrer_policy(request_self : Request) -> String =
+extern "js" fn fetch_request_get_referrer_policy(
+  request_self : Request,
+) -> String =
   #| (request_self) => request_self.referrerPolicy
 
 ///|
@@ -1132,7 +1322,10 @@ extern "js" fn fetch_request_get_mode(request_self : Request) -> String =
 /// Reads `Request.prototype.mode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Request/mode
 pub fn Request::mode(self : Request) -> RequestMode {
-  (match RequestMode::from_string(fetch_request_get_mode(self)) { Some(v) => v; None => abort("unexpected RequestMode") })
+  match RequestMode::from_string(fetch_request_get_mode(self)) {
+    Some(v) => v
+    None => abort("unexpected RequestMode")
+  }
 }
 
 ///|
@@ -1143,7 +1336,10 @@ extern "js" fn fetch_request_get_credentials(request_self : Request) -> String =
 /// Reads `Request.prototype.credentials`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Request/credentials
 pub fn Request::credentials(self : Request) -> RequestCredentials {
-  (match RequestCredentials::from_string(fetch_request_get_credentials(self)) { Some(v) => v; None => abort("unexpected RequestCredentials") })
+  match RequestCredentials::from_string(fetch_request_get_credentials(self)) {
+    Some(v) => v
+    None => abort("unexpected RequestCredentials")
+  }
 }
 
 ///|
@@ -1154,7 +1350,10 @@ extern "js" fn fetch_request_get_cache(request_self : Request) -> String =
 /// Reads `Request.prototype.cache`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Request/cache
 pub fn Request::cache(self : Request) -> RequestCache {
-  (match RequestCache::from_string(fetch_request_get_cache(self)) { Some(v) => v; None => abort("unexpected RequestCache") })
+  match RequestCache::from_string(fetch_request_get_cache(self)) {
+    Some(v) => v
+    None => abort("unexpected RequestCache")
+  }
 }
 
 ///|
@@ -1165,7 +1364,10 @@ extern "js" fn fetch_request_get_redirect(request_self : Request) -> String =
 /// Reads `Request.prototype.redirect`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Request/redirect
 pub fn Request::redirect(self : Request) -> RequestRedirect {
-  (match RequestRedirect::from_string(fetch_request_get_redirect(self)) { Some(v) => v; None => abort("unexpected RequestRedirect") })
+  match RequestRedirect::from_string(fetch_request_get_redirect(self)) {
+    Some(v) => v
+    None => abort("unexpected RequestRedirect")
+  }
 }
 
 ///|
@@ -1191,7 +1393,9 @@ pub fn Request::keepalive(self : Request) -> Bool {
 }
 
 ///|
-extern "js" fn fetch_request_get_is_reload_navigation(request_self : Request) -> Bool =
+extern "js" fn fetch_request_get_is_reload_navigation(
+  request_self : Request,
+) -> Bool =
   #| (request_self) => request_self.isReloadNavigation
 
 ///|
@@ -1202,7 +1406,9 @@ pub fn Request::is_reload_navigation(self : Request) -> Bool {
 }
 
 ///|
-extern "js" fn fetch_request_get_is_history_navigation(request_self : Request) -> Bool =
+extern "js" fn fetch_request_get_is_history_navigation(
+  request_self : Request,
+) -> Bool =
   #| (request_self) => request_self.isHistoryNavigation
 
 ///|
@@ -1213,7 +1419,9 @@ pub fn Request::is_history_navigation(self : Request) -> Bool {
 }
 
 ///|
-extern "js" fn fetch_request_get_signal(request_self : Request) -> @Abort.AbortSignal =
+extern "js" fn fetch_request_get_signal(
+  request_self : Request,
+) -> @Abort.AbortSignal =
   #| (request_self) => request_self.signal
 
 ///|
@@ -1231,7 +1439,10 @@ extern "js" fn fetch_request_get_duplex(request_self : Request) -> String =
 /// Reads `Request.prototype.duplex`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Request/duplex
 pub fn Request::duplex(self : Request) -> RequestDuplex {
-  (match RequestDuplex::from_string(fetch_request_get_duplex(self)) { Some(v) => v; None => abort("unexpected RequestDuplex") })
+  match RequestDuplex::from_string(fetch_request_get_duplex(self)) {
+    Some(v) => v
+    None => abort("unexpected RequestDuplex")
+  }
 }
 
 ///|
@@ -1242,7 +1453,9 @@ extern "js" fn fetch_request_clone(request_self : Request) -> Request =
 /// Calls `Request.prototype.clone()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Request/clone
 pub fn Request::clone(self : Request) -> Request raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(fetch_request_clone(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(fetch_request_clone(self)) }),
+  )
 }
 
 ///|
@@ -1268,29 +1481,39 @@ pub fn Request::body_used(self : Request) -> Bool {
 }
 
 ///|
-extern "js" fn fetch_request_array_buffer(request_self : Request) -> @JsRuntime.Promise[Bytes] =
+extern "js" fn fetch_request_array_buffer(
+  request_self : Request,
+) -> @JsRuntime.Promise[Bytes] =
   #| (request_self) => request_self.arrayBuffer().then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `Request.prototype.arrayBuffer()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Request/arrayBuffer
-pub async fn Request::array_buffer(self : Request) -> Bytes raise @JsRuntime.JsError {
+pub async fn Request::array_buffer(
+  self : Request,
+) -> Bytes raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { fetch_request_array_buffer(self) }).wait()
 }
 
 ///|
-extern "js" fn fetch_request_blob(request_self : Request) -> @JsRuntime.Promise[@Blob.Blob] =
+extern "js" fn fetch_request_blob(
+  request_self : Request,
+) -> @JsRuntime.Promise[@Blob.Blob] =
   #| (request_self) => request_self.blob()
 
 ///|
 /// Calls `Request.prototype.blob()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Request/blob
-pub async fn Request::blob(self : Request) -> @Blob.Blob raise @JsRuntime.JsError {
+pub async fn Request::blob(
+  self : Request,
+) -> @Blob.Blob raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { fetch_request_blob(self) }).wait()
 }
 
 ///|
-extern "js" fn fetch_request_bytes(request_self : Request) -> @JsRuntime.Promise[Bytes] =
+extern "js" fn fetch_request_bytes(
+  request_self : Request,
+) -> @JsRuntime.Promise[Bytes] =
   #| (request_self) => request_self.bytes().then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
@@ -1301,29 +1524,39 @@ pub async fn Request::bytes(self : Request) -> Bytes raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn fetch_request_form_data(request_self : Request) -> @JsRuntime.Promise[FormData] =
+extern "js" fn fetch_request_form_data(
+  request_self : Request,
+) -> @JsRuntime.Promise[FormData] =
   #| (request_self) => request_self.formData()
 
 ///|
 /// Calls `Request.prototype.formData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Request/formData
-pub async fn Request::form_data(self : Request) -> FormData raise @JsRuntime.JsError {
+pub async fn Request::form_data(
+  self : Request,
+) -> FormData raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { fetch_request_form_data(self) }).wait()
 }
 
 ///|
-extern "js" fn fetch_request_json(request_self : Request) -> @JsRuntime.Promise[@JsRuntime.Any] =
+extern "js" fn fetch_request_json(
+  request_self : Request,
+) -> @JsRuntime.Promise[@JsRuntime.Any] =
   #| (request_self) => request_self.json()
 
 ///|
 /// Calls `Request.prototype.json()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Request/json
-pub async fn Request::json(self : Request) -> @JsRuntime.Any raise @JsRuntime.JsError {
+pub async fn Request::json(
+  self : Request,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { fetch_request_json(self) }).wait()
 }
 
 ///|
-extern "js" fn fetch_request_text(request_self : Request) -> @JsRuntime.Promise[String] =
+extern "js" fn fetch_request_text(
+  request_self : Request,
+) -> @JsRuntime.Promise[String] =
   #| (request_self) => request_self.text()
 
 ///|
@@ -1334,14 +1567,22 @@ pub async fn Request::text(self : Request) -> String raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn fetch_request_text_stream(request_self : Request) -> @Streams.ReadableStream =
+extern "js" fn fetch_request_text_stream(
+  request_self : Request,
+) -> @Streams.ReadableStream =
   #| (request_self) => request_self.textStream()
 
 ///|
 /// Calls `Request.prototype.textStream()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Request/textStream
-pub fn Request::text_stream(self : Request) -> @Streams.ReadableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(fetch_request_text_stream(self)) }))
+pub fn Request::text_stream(
+  self : Request,
+) -> @Streams.ReadableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(fetch_request_text_stream(self))
+    }),
+  )
 }
 
 ///|
@@ -1358,7 +1599,7 @@ pub fn FormData::as_any(self : FormData) -> @JsRuntime.Any = "%identity"
 ///|
 /// `FormData` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FormData
-pub impl @JsRuntime.JsValue for FormData with as_any(self : FormData) {
+pub impl @JsRuntime.JsValue for FormData with fn as_any(self : FormData) {
   self.as_any()
 }
 
@@ -1386,110 +1627,208 @@ extern "js" fn fetch_formdata_new() -> FormData =
 /// Creates a `FormData` (`new FormData(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FormData/FormData
 pub fn FormData::new() -> FormData raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(fetch_formdata_new()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(fetch_formdata_new()) }),
+  )
 }
 
 ///|
-extern "js" fn fetch_formdata_append(formdata_self : FormData, name : String, value : String) -> Unit =
+extern "js" fn fetch_formdata_append(
+  formdata_self : FormData,
+  name : String,
+  value : String,
+) -> Unit =
   #| (formdata_self, name, value) => formdata_self.append(name, value)
 
 ///|
 /// Calls `FormData.prototype.append()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FormData/append
-pub fn FormData::append(self : FormData, name : String, value : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    fetch_formdata_append(self, name, value)
-    @JsRuntime.undefined()
-  }))
+pub fn FormData::append(
+  self : FormData,
+  name : String,
+  value : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      fetch_formdata_append(self, name, value)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn fetch_formdata_append_blob(formdata_self : FormData, name : String, blob_value : @Blob.Blob, filename : @JsRuntime.Any) -> Unit =
+extern "js" fn fetch_formdata_append_blob(
+  formdata_self : FormData,
+  name : String,
+  blob_value : @Blob.Blob,
+  filename : @JsRuntime.Any,
+) -> Unit =
   #| (formdata_self, name, blob_value, filename) => formdata_self.append(name, blob_value, filename)
 
 ///|
 /// Calls `FormData.prototype.append()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FormData/append
-pub fn FormData::append_blob(self : FormData, name : String, blob_value : @Blob.Blob, filename? : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    fetch_formdata_append_blob(self, name, blob_value, @JsRuntime.from_option_undef(filename))
-    @JsRuntime.undefined()
-  }))
+pub fn FormData::append_blob(
+  self : FormData,
+  name : String,
+  blob_value : @Blob.Blob,
+  filename? : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      fetch_formdata_append_blob(
+        self,
+        name,
+        blob_value,
+        @JsRuntime.from_option_undef(filename),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn fetch_formdata_delete_(formdata_self : FormData, name : String) -> Unit =
+extern "js" fn fetch_formdata_delete_(
+  formdata_self : FormData,
+  name : String,
+) -> Unit =
   #| (formdata_self, name) => formdata_self.delete(name)
 
 ///|
 /// Calls `FormData.prototype.delete()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FormData/delete
-pub fn FormData::delete_(self : FormData, name : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    fetch_formdata_delete_(self, name)
-    @JsRuntime.undefined()
-  }))
+pub fn FormData::delete_(
+  self : FormData,
+  name : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      fetch_formdata_delete_(self, name)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn fetch_formdata_get(formdata_self : FormData, name : String) -> @JsRuntime.Any =
+extern "js" fn fetch_formdata_get(
+  formdata_self : FormData,
+  name : String,
+) -> @JsRuntime.Any =
   #| (formdata_self, name) => formdata_self.get(name)
 
 ///|
 /// Calls `FormData.prototype.get()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FormData/get
-pub fn FormData::get(self : FormData, name : String) -> FormDataEntry? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(fetch_formdata_get(self, name)) })))
+pub fn FormData::get(
+  self : FormData,
+  name : String,
+) -> FormDataEntry? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(fetch_formdata_get(self, name))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn fetch_formdata_get_all(formdata_self : FormData, name : String) -> FixedArray[FormDataEntry] =
+extern "js" fn fetch_formdata_get_all(
+  formdata_self : FormData,
+  name : String,
+) -> FixedArray[FormDataEntry] =
   #| (formdata_self, name) => formdata_self.getAll(name)
 
 ///|
 /// Calls `FormData.prototype.getAll()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FormData/getAll
-pub fn FormData::get_all(self : FormData, name : String) -> Array[FormDataEntry] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(fetch_formdata_get_all(self, name)) })))
+pub fn FormData::get_all(
+  self : FormData,
+  name : String,
+) -> Array[FormDataEntry] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(fetch_formdata_get_all(self, name))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn fetch_formdata_has(formdata_self : FormData, name : String) -> Bool =
+extern "js" fn fetch_formdata_has(
+  formdata_self : FormData,
+  name : String,
+) -> Bool =
   #| (formdata_self, name) => formdata_self.has(name)
 
 ///|
 /// Calls `FormData.prototype.has()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FormData/has
-pub fn FormData::has(self : FormData, name : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(fetch_formdata_has(self, name)) }))
+pub fn FormData::has(
+  self : FormData,
+  name : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(fetch_formdata_has(self, name))
+    }),
+  )
 }
 
 ///|
-extern "js" fn fetch_formdata_set(formdata_self : FormData, name : String, value : String) -> Unit =
+extern "js" fn fetch_formdata_set(
+  formdata_self : FormData,
+  name : String,
+  value : String,
+) -> Unit =
   #| (formdata_self, name, value) => formdata_self.set(name, value)
 
 ///|
 /// Calls `FormData.prototype.set()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FormData/set
-pub fn FormData::set(self : FormData, name : String, value : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    fetch_formdata_set(self, name, value)
-    @JsRuntime.undefined()
-  }))
+pub fn FormData::set(
+  self : FormData,
+  name : String,
+  value : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      fetch_formdata_set(self, name, value)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn fetch_formdata_set_blob(formdata_self : FormData, name : String, blob_value : @Blob.Blob, filename : @JsRuntime.Any) -> Unit =
+extern "js" fn fetch_formdata_set_blob(
+  formdata_self : FormData,
+  name : String,
+  blob_value : @Blob.Blob,
+  filename : @JsRuntime.Any,
+) -> Unit =
   #| (formdata_self, name, blob_value, filename) => formdata_self.set(name, blob_value, filename)
 
 ///|
 /// Calls `FormData.prototype.set()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FormData/set
-pub fn FormData::set_blob(self : FormData, name : String, blob_value : @Blob.Blob, filename? : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    fetch_formdata_set_blob(self, name, blob_value, @JsRuntime.from_option_undef(filename))
-    @JsRuntime.undefined()
-  }))
+pub fn FormData::set_blob(
+  self : FormData,
+  name : String,
+  blob_value : @Blob.Blob,
+  filename? : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      fetch_formdata_set_blob(
+        self,
+        name,
+        blob_value,
+        @JsRuntime.from_option_undef(filename),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1513,7 +1852,7 @@ pub fn Response::as_any(self : Response) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Response` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Response
-pub impl @JsRuntime.JsValue for Response with as_any(self : Response) {
+pub impl @JsRuntime.JsValue for Response with fn as_any(self : Response) {
   self.as_any()
 }
 
@@ -1534,7 +1873,12 @@ pub fn[S : @JsRuntime.JsValue] Response::cast(value : S) -> Response? {
 }
 
 ///|
-extern "js" fn fetch_response_new(body : @JsRuntime.Any, status : @JsRuntime.Any, status_text : @JsRuntime.Any, headers : @JsRuntime.Any) -> Response =
+extern "js" fn fetch_response_new(
+  body : @JsRuntime.Any,
+  status : @JsRuntime.Any,
+  status_text : @JsRuntime.Any,
+  headers : @JsRuntime.Any,
+) -> Response =
   #| (body, status, status_text, headers) => {
   #|   let _i;
   #|   if (status !== undefined) (_i || (_i = {})).status = status;
@@ -1546,8 +1890,26 @@ extern "js" fn fetch_response_new(body : @JsRuntime.Any, status : @JsRuntime.Any
 ///|
 /// Creates a `Response` (`new Response(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Response/Response
-pub fn Response::new(body? : BodyInit, status? : Int, status_text? : String, headers? : HeadersInit) -> Response raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(fetch_response_new(@JsRuntime.from_option_undef(body.map(fn(v) { v.to_body_init() })), @JsRuntime.from_option_undef(status), @JsRuntime.from_option_undef(status_text), @JsRuntime.from_option_undef(headers.map(fn(v) { v.to_headers_init() })))) }))
+pub fn Response::new(
+  body? : BodyInit,
+  status? : Int32,
+  status_text? : String,
+  headers? : HeadersInit,
+) -> Response raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        fetch_response_new(
+          @JsRuntime.from_option_undef(body.map(fn(v) { v.to_body_init() })),
+          @JsRuntime.from_option_undef(status),
+          @JsRuntime.from_option_undef(status_text),
+          @JsRuntime.from_option_undef(
+            headers.map(fn(v) { v.to_headers_init() }),
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -1558,22 +1920,41 @@ extern "js" fn fetch_response_error() -> Response =
 /// Calls `Response.error()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Response/error_static
 pub fn Response::error() -> Response raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(fetch_response_error()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(fetch_response_error()) }),
+  )
 }
 
 ///|
-extern "js" fn fetch_response_redirect(url : String, status : @JsRuntime.Any) -> Response =
+extern "js" fn fetch_response_redirect(
+  url : String,
+  status : @JsRuntime.Any,
+) -> Response =
   #| (url, status) => Response.redirect(url, status)
 
 ///|
 /// Calls `Response.redirect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Response/redirect_static
-pub fn Response::redirect(url : String, status? : Int) -> Response raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(fetch_response_redirect(url, @JsRuntime.from_option_undef(status))) }))
+pub fn Response::redirect(
+  url : String,
+  status? : Int32,
+) -> Response raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        fetch_response_redirect(url, @JsRuntime.from_option_undef(status)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn fetch_response_from_json(data : @JsRuntime.Any, status : @JsRuntime.Any, status_text : @JsRuntime.Any, headers : @JsRuntime.Any) -> Response =
+extern "js" fn fetch_response_from_json(
+  data : @JsRuntime.Any,
+  status : @JsRuntime.Any,
+  status_text : @JsRuntime.Any,
+  headers : @JsRuntime.Any,
+) -> Response =
   #| (data, status, status_text, headers) => {
   #|   let _i;
   #|   if (status !== undefined) (_i || (_i = {})).status = status;
@@ -1585,8 +1966,26 @@ extern "js" fn fetch_response_from_json(data : @JsRuntime.Any, status : @JsRunti
 ///|
 /// Calls `Response.json()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Response/json_static
-pub fn Response::from_json(data : @JsRuntime.Any, status? : Int, status_text? : String, headers? : HeadersInit) -> Response raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(fetch_response_from_json(data, @JsRuntime.from_option_undef(status), @JsRuntime.from_option_undef(status_text), @JsRuntime.from_option_undef(headers.map(fn(v) { v.to_headers_init() })))) }))
+pub fn Response::from_json(
+  data : @JsRuntime.Any,
+  status? : Int32,
+  status_text? : String,
+  headers? : HeadersInit,
+) -> Response raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        fetch_response_from_json(
+          data,
+          @JsRuntime.from_option_undef(status),
+          @JsRuntime.from_option_undef(status_text),
+          @JsRuntime.from_option_undef(
+            headers.map(fn(v) { v.to_headers_init() }),
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -1597,7 +1996,10 @@ extern "js" fn fetch_response_get_type_(response_self : Response) -> String =
 /// Reads `Response.prototype.type`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Response/type
 pub fn Response::type_(self : Response) -> ResponseType {
-  (match ResponseType::from_string(fetch_response_get_type_(self)) { Some(v) => v; None => abort("unexpected ResponseType") })
+  match ResponseType::from_string(fetch_response_get_type_(self)) {
+    Some(v) => v
+    None => abort("unexpected ResponseType")
+  }
 }
 
 ///|
@@ -1623,13 +2025,15 @@ pub fn Response::redirected(self : Response) -> Bool {
 }
 
 ///|
-extern "js" fn fetch_response_get_status(response_self : Response) -> @JsRuntime.Any =
+extern "js" fn fetch_response_get_status(
+  response_self : Response,
+) -> @JsRuntime.Any =
   #| (response_self) => ((response_self.status) | 0)
 
 ///|
 /// Reads `Response.prototype.status`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Response/status
-pub fn Response::status(self : Response) -> Int {
+pub fn Response::status(self : Response) -> Int32 {
   @JsRuntime.to_int32(fetch_response_get_status(self))
 }
 
@@ -1645,7 +2049,9 @@ pub fn Response::ok(self : Response) -> Bool {
 }
 
 ///|
-extern "js" fn fetch_response_get_status_text(response_self : Response) -> String =
+extern "js" fn fetch_response_get_status_text(
+  response_self : Response,
+) -> String =
   #| (response_self) => response_self.statusText
 
 ///|
@@ -1674,11 +2080,15 @@ extern "js" fn fetch_response_clone(response_self : Response) -> Response =
 /// Calls `Response.prototype.clone()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Response/clone
 pub fn Response::clone(self : Response) -> Response raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(fetch_response_clone(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(fetch_response_clone(self)) }),
+  )
 }
 
 ///|
-extern "js" fn fetch_response_get_body(response_self : Response) -> @JsRuntime.Any =
+extern "js" fn fetch_response_get_body(
+  response_self : Response,
+) -> @JsRuntime.Any =
   #| (response_self) => response_self.body
 
 ///|
@@ -1700,29 +2110,39 @@ pub fn Response::body_used(self : Response) -> Bool {
 }
 
 ///|
-extern "js" fn fetch_response_array_buffer(response_self : Response) -> @JsRuntime.Promise[Bytes] =
+extern "js" fn fetch_response_array_buffer(
+  response_self : Response,
+) -> @JsRuntime.Promise[Bytes] =
   #| (response_self) => response_self.arrayBuffer().then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `Response.prototype.arrayBuffer()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Response/arrayBuffer
-pub async fn Response::array_buffer(self : Response) -> Bytes raise @JsRuntime.JsError {
+pub async fn Response::array_buffer(
+  self : Response,
+) -> Bytes raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { fetch_response_array_buffer(self) }).wait()
 }
 
 ///|
-extern "js" fn fetch_response_blob(response_self : Response) -> @JsRuntime.Promise[@Blob.Blob] =
+extern "js" fn fetch_response_blob(
+  response_self : Response,
+) -> @JsRuntime.Promise[@Blob.Blob] =
   #| (response_self) => response_self.blob()
 
 ///|
 /// Calls `Response.prototype.blob()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Response/blob
-pub async fn Response::blob(self : Response) -> @Blob.Blob raise @JsRuntime.JsError {
+pub async fn Response::blob(
+  self : Response,
+) -> @Blob.Blob raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { fetch_response_blob(self) }).wait()
 }
 
 ///|
-extern "js" fn fetch_response_bytes(response_self : Response) -> @JsRuntime.Promise[Bytes] =
+extern "js" fn fetch_response_bytes(
+  response_self : Response,
+) -> @JsRuntime.Promise[Bytes] =
   #| (response_self) => response_self.bytes().then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
@@ -1733,29 +2153,39 @@ pub async fn Response::bytes(self : Response) -> Bytes raise @JsRuntime.JsError 
 }
 
 ///|
-extern "js" fn fetch_response_form_data(response_self : Response) -> @JsRuntime.Promise[FormData] =
+extern "js" fn fetch_response_form_data(
+  response_self : Response,
+) -> @JsRuntime.Promise[FormData] =
   #| (response_self) => response_self.formData()
 
 ///|
 /// Calls `Response.prototype.formData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Response/formData
-pub async fn Response::form_data(self : Response) -> FormData raise @JsRuntime.JsError {
+pub async fn Response::form_data(
+  self : Response,
+) -> FormData raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { fetch_response_form_data(self) }).wait()
 }
 
 ///|
-extern "js" fn fetch_response_json(response_self : Response) -> @JsRuntime.Promise[@JsRuntime.Any] =
+extern "js" fn fetch_response_json(
+  response_self : Response,
+) -> @JsRuntime.Promise[@JsRuntime.Any] =
   #| (response_self) => response_self.json()
 
 ///|
 /// Calls `Response.prototype.json()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Response/json
-pub async fn Response::json(self : Response) -> @JsRuntime.Any raise @JsRuntime.JsError {
+pub async fn Response::json(
+  self : Response,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { fetch_response_json(self) }).wait()
 }
 
 ///|
-extern "js" fn fetch_response_text(response_self : Response) -> @JsRuntime.Promise[String] =
+extern "js" fn fetch_response_text(
+  response_self : Response,
+) -> @JsRuntime.Promise[String] =
   #| (response_self) => response_self.text()
 
 ///|
@@ -1766,13 +2196,20 @@ pub async fn Response::text(self : Response) -> String raise @JsRuntime.JsError 
 }
 
 ///|
-extern "js" fn fetch_response_text_stream(response_self : Response) -> @Streams.ReadableStream =
+extern "js" fn fetch_response_text_stream(
+  response_self : Response,
+) -> @Streams.ReadableStream =
   #| (response_self) => response_self.textStream()
 
 ///|
 /// Calls `Response.prototype.textStream()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Response/textStream
-pub fn Response::text_stream(self : Response) -> @Streams.ReadableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(fetch_response_text_stream(self)) }))
+pub fn Response::text_stream(
+  self : Response,
+) -> @Streams.ReadableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(fetch_response_text_stream(self))
+    }),
+  )
 }
-

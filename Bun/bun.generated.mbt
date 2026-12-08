@@ -14,7 +14,9 @@ pub fn SocketAddress::as_any(self : SocketAddress) -> @JsRuntime.Any = "%identit
 ///|
 /// `SocketAddress` implements `@JsRuntime.JsValue`.
 /// Docs: https://bun.sh/docs/api/http
-pub impl @JsRuntime.JsValue for SocketAddress with as_any(self : SocketAddress) {
+pub impl @JsRuntime.JsValue for SocketAddress with fn as_any(
+  self : SocketAddress,
+) {
   self.as_any()
 }
 
@@ -30,13 +32,15 @@ pub fn SocketAddress::address(self : SocketAddress) -> String {
 }
 
 ///|
-extern "js" fn bun_socketaddress_get_port(bag : SocketAddress) -> @JsRuntime.Any =
+extern "js" fn bun_socketaddress_get_port(
+  bag : SocketAddress,
+) -> @JsRuntime.Any =
   #| (x) => (x ? x.port : 0) | 0
 
 ///|
 /// Reads `SocketAddress.port`.
 /// Docs: https://bun.sh/docs/api/http
-pub fn SocketAddress::port(self : SocketAddress) -> Int {
+pub fn SocketAddress::port(self : SocketAddress) -> Int32 {
   @JsRuntime.to_int32(bun_socketaddress_get_port(self))
 }
 
@@ -65,7 +69,9 @@ pub fn TranspilerImport::as_any(self : TranspilerImport) -> @JsRuntime.Any = "%i
 ///|
 /// `TranspilerImport` implements `@JsRuntime.JsValue`.
 /// Docs: https://bun.sh/docs/api/transpiler
-pub impl @JsRuntime.JsValue for TranspilerImport with as_any(self : TranspilerImport) {
+pub impl @JsRuntime.JsValue for TranspilerImport with fn as_any(
+  self : TranspilerImport,
+) {
   self.as_any()
 }
 
@@ -244,7 +250,9 @@ extern "js" fn bun_bun_nanoseconds() -> Double =
 /// Docs: https://bun.sh/docs/api/utils
 pub fn nanoseconds() -> Double raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_nanoseconds()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_nanoseconds()) }),
+  )
 }
 
 ///|
@@ -270,14 +278,20 @@ extern "js" fn bun_bun_sleep_sync(ms : Double) -> Unit =
 /// Docs: https://bun.sh/docs/api/utils
 pub fn sleep_sync(ms : Double) -> Unit raise @JsRuntime.JsError {
   require_available()
-  ignore(@JsRuntime.try_sync(fn() {
-    bun_bun_sleep_sync(ms)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      bun_bun_sleep_sync(ms)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_bun_which(bin : String, path : @JsRuntime.Any, cwd : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn bun_bun_which(
+  bin : String,
+  path : @JsRuntime.Any,
+  cwd : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (bin, path, cwd) => {
   #|   let _i;
   #|   if (path !== undefined) (_i || (_i = {})).PATH = path;
@@ -289,22 +303,53 @@ extern "js" fn bun_bun_which(bin : String, path : @JsRuntime.Any, cwd : @JsRunti
 /// Calls `Bun.which()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn which(bin : String, path? : String, cwd? : String) -> String? raise @JsRuntime.JsError {
+pub fn which(
+  bin : String,
+  path? : String,
+  cwd? : String,
+) -> String? raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_which(bin, @JsRuntime.from_option_undef(path), @JsRuntime.from_option_undef(cwd))) })))
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          bun_bun_which(
+            bin,
+            @JsRuntime.from_option_undef(path),
+            @JsRuntime.from_option_undef(cwd),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bun_bun_random_uuid_v7(encoding : @JsRuntime.Any, timestamp : @JsRuntime.Any) -> String =
+extern "js" fn bun_bun_random_uuid_v7(
+  encoding : @JsRuntime.Any,
+  timestamp : @JsRuntime.Any,
+) -> String =
   #| (encoding, timestamp) => (timestamp === undefined ? (encoding === undefined ? Bun.randomUUIDv7() : Bun.randomUUIDv7(encoding)) : Bun.randomUUIDv7(encoding, timestamp))
 
 ///|
 /// Calls `Bun.randomUUIDv7()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn random_uuid_v7(encoding? : String, timestamp? : Double) -> String raise @JsRuntime.JsError {
+pub fn random_uuid_v7(
+  encoding? : String,
+  timestamp? : Double,
+) -> String raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_random_uuid_v7(@JsRuntime.from_option_undef(encoding), @JsRuntime.from_option_undef(timestamp))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bun_bun_random_uuid_v7(
+          @JsRuntime.from_option_undef(encoding),
+          @JsRuntime.from_option_undef(timestamp),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -315,9 +360,16 @@ extern "js" fn bun_bun_random_uuid_v5(name : String, ns : String) -> String =
 /// Calls `Bun.randomUUIDv5()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn random_uuid_v5(name : String, ns : String) -> String raise @JsRuntime.JsError {
+pub fn random_uuid_v5(
+  name : String,
+  ns : String,
+) -> String raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_random_uuid_v5(name, ns)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bun_bun_random_uuid_v5(name, ns))
+    }),
+  )
 }
 
 ///|
@@ -330,7 +382,9 @@ extern "js" fn bun_bun_escape_html(input : String) -> String =
 /// Docs: https://bun.sh/docs/api/utils
 pub fn escape_html(input : String) -> String raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_escape_html(input)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_escape_html(input)) }),
+  )
 }
 
 ///|
@@ -341,9 +395,15 @@ extern "js" fn bun_bun_string_width(input : String) -> @JsRuntime.Any =
 /// Calls `Bun.stringWidth()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn string_width(input : String) -> Int raise @JsRuntime.JsError {
+pub fn string_width(input : String) -> Int32 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_string_width(input)) })))
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(bun_bun_string_width(input))
+      }),
+    ),
+  )
 }
 
 ///|
@@ -356,33 +416,59 @@ extern "js" fn bun_bun_strip_ansi(input : String) -> String =
 /// Docs: https://bun.sh/docs/api/utils
 pub fn strip_ansi(input : String) -> String raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_strip_ansi(input)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_strip_ansi(input)) }),
+  )
 }
 
 ///|
-extern "js" fn bun_bun_deep_equals(a : @JsRuntime.Any, b : @JsRuntime.Any, strict : @JsRuntime.Any) -> Bool =
+extern "js" fn bun_bun_deep_equals(
+  a : @JsRuntime.Any,
+  b : @JsRuntime.Any,
+  strict : @JsRuntime.Any,
+) -> Bool =
   #| (a, b, strict) => (strict === undefined ? Bun.deepEquals(a, b) : Bun.deepEquals(a, b, strict))
 
 ///|
 /// Calls `Bun.deepEquals()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn deep_equals(a : @JsRuntime.Any, b : @JsRuntime.Any, strict? : Bool) -> Bool raise @JsRuntime.JsError {
+pub fn deep_equals(
+  a : @JsRuntime.Any,
+  b : @JsRuntime.Any,
+  strict? : Bool,
+) -> Bool raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_deep_equals(a, b, @JsRuntime.from_option_undef(strict))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bun_bun_deep_equals(a, b, @JsRuntime.from_option_undef(strict)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_bun_deep_match(subset : @JsRuntime.Any, object : @JsRuntime.Any) -> Bool =
+extern "js" fn bun_bun_deep_match(
+  subset : @JsRuntime.Any,
+  object : @JsRuntime.Any,
+) -> Bool =
   #| (subset, object) => Bun.deepMatch(subset, object)
 
 ///|
 /// Calls `Bun.deepMatch()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn deep_match(subset : @JsRuntime.Any, object : @JsRuntime.Any) -> Bool raise @JsRuntime.JsError {
+pub fn deep_match(
+  subset : @JsRuntime.Any,
+  object : @JsRuntime.Any,
+) -> Bool raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_deep_match(subset, object)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bun_bun_deep_match(subset, object))
+    }),
+  )
 }
 
 ///|
@@ -395,7 +481,9 @@ extern "js" fn bun_bun_gzip_sync(data : Bytes) -> Bytes =
 /// Docs: https://bun.sh/docs/api/utils
 pub fn gzip_sync(data : Bytes) -> Bytes raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_gzip_sync(data)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_gzip_sync(data)) }),
+  )
 }
 
 ///|
@@ -408,7 +496,9 @@ extern "js" fn bun_bun_gunzip_sync(data : Bytes) -> Bytes =
 /// Docs: https://bun.sh/docs/api/utils
 pub fn gunzip_sync(data : Bytes) -> Bytes raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_gunzip_sync(data)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_gunzip_sync(data)) }),
+  )
 }
 
 ///|
@@ -421,7 +511,9 @@ extern "js" fn bun_bun_deflate_sync(data : Bytes) -> Bytes =
 /// Docs: https://bun.sh/docs/api/utils
 pub fn deflate_sync(data : Bytes) -> Bytes raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_deflate_sync(data)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_deflate_sync(data)) }),
+  )
 }
 
 ///|
@@ -434,11 +526,16 @@ extern "js" fn bun_bun_inflate_sync(data : Bytes) -> Bytes =
 /// Docs: https://bun.sh/docs/api/utils
 pub fn inflate_sync(data : Bytes) -> Bytes raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_inflate_sync(data)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_inflate_sync(data)) }),
+  )
 }
 
 ///|
-extern "js" fn bun_bun_zstd_compress_sync(data : Bytes, level : @JsRuntime.Any) -> Bytes =
+extern "js" fn bun_bun_zstd_compress_sync(
+  data : Bytes,
+  level : @JsRuntime.Any,
+) -> Bytes =
   #| (data, level) => {
   #|   let _i;
   #|   if (level !== undefined) (_i || (_i = {})).level = level;
@@ -449,9 +546,18 @@ extern "js" fn bun_bun_zstd_compress_sync(data : Bytes, level : @JsRuntime.Any) 
 /// Calls `Bun.zstdCompressSync()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn zstd_compress_sync(data : Bytes, level? : Int) -> Bytes raise @JsRuntime.JsError {
+pub fn zstd_compress_sync(
+  data : Bytes,
+  level? : Int32,
+) -> Bytes raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_zstd_compress_sync(data, @JsRuntime.from_option_undef(level))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bun_bun_zstd_compress_sync(data, @JsRuntime.from_option_undef(level)),
+      )
+    }),
+  )
 }
 
 ///|
@@ -464,11 +570,18 @@ extern "js" fn bun_bun_zstd_decompress_sync(data : Bytes) -> Bytes =
 /// Docs: https://bun.sh/docs/api/utils
 pub fn zstd_decompress_sync(data : Bytes) -> Bytes raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_zstd_decompress_sync(data)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bun_bun_zstd_decompress_sync(data))
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_bun_zstd_compress(data : Bytes, level : @JsRuntime.Any) -> @JsRuntime.Promise[Bytes] =
+extern "js" fn bun_bun_zstd_compress(
+  data : Bytes,
+  level : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Bytes] =
   #| (data, level) => {
   #|   let _i;
   #|   if (level !== undefined) (_i || (_i = {})).level = level;
@@ -479,13 +592,20 @@ extern "js" fn bun_bun_zstd_compress(data : Bytes, level : @JsRuntime.Any) -> @J
 /// Calls `Bun.zstdCompress()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub async fn zstd_compress(data : Bytes, level? : Int) -> Bytes raise @JsRuntime.JsError {
+pub async fn zstd_compress(
+  data : Bytes,
+  level? : Int32,
+) -> Bytes raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.try_promise(fn() { bun_bun_zstd_compress(data, @JsRuntime.from_option_undef(level)) }).wait()
+  @JsRuntime.try_promise(fn() {
+    bun_bun_zstd_compress(data, @JsRuntime.from_option_undef(level))
+  }).wait()
 }
 
 ///|
-extern "js" fn bun_bun_zstd_decompress(data : Bytes) -> @JsRuntime.Promise[Bytes] =
+extern "js" fn bun_bun_zstd_decompress(
+  data : Bytes,
+) -> @JsRuntime.Promise[Bytes] =
   #| (data) => Bun.zstdDecompress(data).then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
@@ -498,7 +618,10 @@ pub async fn zstd_decompress(data : Bytes) -> Bytes raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn bun_bun_hash(input : Bytes, seed : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn bun_bun_hash(
+  input : Bytes,
+  seed : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (input, seed) => (seed === undefined ? Bun.hash(input) : Bun.hash(input, seed))
 
 ///|
@@ -507,7 +630,15 @@ extern "js" fn bun_bun_hash(input : Bytes, seed : @JsRuntime.Any) -> @JsRuntime.
 /// Docs: https://bun.sh/docs/api/utils
 pub fn hash(input : Bytes, seed? : Double) -> Int64 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.num_to_i64_trunc(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_hash(input, @JsRuntime.from_option_undef(seed))) })))
+  @JsRuntime.num_to_i64_trunc(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          bun_bun_hash(input, @JsRuntime.from_option_undef(seed)),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
@@ -520,7 +651,9 @@ extern "js" fn bun_bun_sha(input : Bytes) -> Bytes =
 /// Docs: https://bun.sh/docs/api/utils
 pub fn sha(input : Bytes) -> Bytes raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_sha(input)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_sha(input)) }),
+  )
 }
 
 ///|
@@ -531,9 +664,13 @@ extern "js" fn bun_bun_peek(promise : @JsRuntime.Any) -> @JsRuntime.Any =
 /// Calls `Bun.peek()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn peek(promise : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError {
+pub fn peek(
+  promise : @JsRuntime.Any,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_peek(promise)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_peek(promise)) }),
+  )
 }
 
 ///|
@@ -546,10 +683,12 @@ extern "js" fn bun_bun_gc(force : @JsRuntime.Any) -> Unit =
 /// Docs: https://bun.sh/docs/api/utils
 pub fn gc(force? : Bool) -> Unit raise @JsRuntime.JsError {
   require_available()
-  ignore(@JsRuntime.try_sync(fn() {
-    bun_bun_gc(@JsRuntime.from_option_undef(force))
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      bun_bun_gc(@JsRuntime.from_option_undef(force))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -562,34 +701,52 @@ extern "js" fn bun_bun_shrink() -> Unit =
 /// Docs: https://bun.sh/docs/api/utils
 pub fn shrink() -> Unit raise @JsRuntime.JsError {
   require_available()
-  ignore(@JsRuntime.try_sync(fn() {
-    bun_bun_shrink()
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      bun_bun_shrink()
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_bun_resolve_sync(specifier : String, root : String) -> String =
+extern "js" fn bun_bun_resolve_sync(
+  specifier : String,
+  root : String,
+) -> String =
   #| (specifier, root) => Bun.resolveSync(specifier, root)
 
 ///|
 /// Calls `Bun.resolveSync()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn resolve_sync(specifier : String, root : String) -> String raise @JsRuntime.JsError {
+pub fn resolve_sync(
+  specifier : String,
+  root : String,
+) -> String raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_resolve_sync(specifier, root)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bun_bun_resolve_sync(specifier, root))
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_bun_resolve(specifier : String, root : String) -> @JsRuntime.Promise[String] =
+extern "js" fn bun_bun_resolve(
+  specifier : String,
+  root : String,
+) -> @JsRuntime.Promise[String] =
   #| (specifier, root) => Bun.resolve(specifier, root)
 
 ///|
 /// Calls `Bun.resolve()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub async fn resolve(specifier : String, root : String) -> String raise @JsRuntime.JsError {
+pub async fn resolve(
+  specifier : String,
+  root : String,
+) -> String raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.try_promise(fn() { bun_bun_resolve(specifier, root) }).wait()
 }
@@ -604,7 +761,11 @@ extern "js" fn bun_bun_file_url_to_path(url : String) -> String =
 /// Docs: https://bun.sh/docs/api/utils
 pub fn file_url_to_path(url : String) -> String raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_file_url_to_path(url)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bun_bun_file_url_to_path(url))
+    }),
+  )
 }
 
 ///|
@@ -617,7 +778,11 @@ extern "js" fn bun_bun_path_to_file_url(path : String) -> @Url.URL =
 /// Docs: https://bun.sh/docs/api/utils
 pub fn path_to_file_url(path : String) -> @Url.URL raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_path_to_file_url(path)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bun_bun_path_to_file_url(path))
+    }),
+  )
 }
 
 ///|
@@ -634,85 +799,117 @@ extern "js" fn bun_bun_file(path : String, type_ : @JsRuntime.Any) -> BunFile =
 /// Docs: https://bun.sh/docs/api/utils
 pub fn file(path : String, type_? : String) -> BunFile raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_file(path, @JsRuntime.from_option_undef(type_))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bun_bun_file(path, @JsRuntime.from_option_undef(type_)))
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_bun_write(destination : String, input : Bytes) -> @JsRuntime.Promise[Double] =
+extern "js" fn bun_bun_write(
+  destination : String,
+  input : Bytes,
+) -> @JsRuntime.Promise[Double] =
   #| (destination, input) => Bun.write(destination, input)
 
 ///|
 /// Calls `Bun.write()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub async fn write(destination : String, input : Bytes) -> Double raise @JsRuntime.JsError {
+pub async fn write(
+  destination : String,
+  input : Bytes,
+) -> Double raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.try_promise(fn() { bun_bun_write(destination, input) }).wait()
 }
 
 ///|
-extern "js" fn bun_bun_readable_stream_to_text(stream : @Streams.ReadableStream) -> @JsRuntime.Promise[String] =
+extern "js" fn bun_bun_readable_stream_to_text(
+  stream : @Streams.ReadableStream,
+) -> @JsRuntime.Promise[String] =
   #| (stream) => Bun.readableStreamToText(stream)
 
 ///|
 /// Calls `Bun.readableStreamToText()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub async fn readable_stream_to_text(stream : @Streams.ReadableStream) -> String raise @JsRuntime.JsError {
+pub async fn readable_stream_to_text(
+  stream : @Streams.ReadableStream,
+) -> String raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.try_promise(fn() { bun_bun_readable_stream_to_text(stream) }).wait()
 }
 
 ///|
-extern "js" fn bun_bun_readable_stream_to_bytes(stream : @Streams.ReadableStream) -> @JsRuntime.Promise[Bytes] =
+extern "js" fn bun_bun_readable_stream_to_bytes(
+  stream : @Streams.ReadableStream,
+) -> @JsRuntime.Promise[Bytes] =
   #| (stream) => Bun.readableStreamToBytes(stream).then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `Bun.readableStreamToBytes()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub async fn readable_stream_to_bytes(stream : @Streams.ReadableStream) -> Bytes raise @JsRuntime.JsError {
+pub async fn readable_stream_to_bytes(
+  stream : @Streams.ReadableStream,
+) -> Bytes raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.try_promise(fn() { bun_bun_readable_stream_to_bytes(stream) }).wait()
 }
 
 ///|
-extern "js" fn bun_bun_readable_stream_to_json(stream : @Streams.ReadableStream) -> @JsRuntime.Promise[@JsRuntime.Any] =
+extern "js" fn bun_bun_readable_stream_to_json(
+  stream : @Streams.ReadableStream,
+) -> @JsRuntime.Promise[@JsRuntime.Any] =
   #| (stream) => Bun.readableStreamToJSON(stream)
 
 ///|
 /// Calls `Bun.readableStreamToJSON()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub async fn readable_stream_to_json(stream : @Streams.ReadableStream) -> @JsRuntime.Any raise @JsRuntime.JsError {
+pub async fn readable_stream_to_json(
+  stream : @Streams.ReadableStream,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.try_promise(fn() { bun_bun_readable_stream_to_json(stream) }).wait()
 }
 
 ///|
-extern "js" fn bun_bun_readable_stream_to_blob(stream : @Streams.ReadableStream) -> @JsRuntime.Promise[@Blob.Blob] =
+extern "js" fn bun_bun_readable_stream_to_blob(
+  stream : @Streams.ReadableStream,
+) -> @JsRuntime.Promise[@Blob.Blob] =
   #| (stream) => Bun.readableStreamToBlob(stream)
 
 ///|
 /// Calls `Bun.readableStreamToBlob()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub async fn readable_stream_to_blob(stream : @Streams.ReadableStream) -> @Blob.Blob raise @JsRuntime.JsError {
+pub async fn readable_stream_to_blob(
+  stream : @Streams.ReadableStream,
+) -> @Blob.Blob raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.try_promise(fn() { bun_bun_readable_stream_to_blob(stream) }).wait()
 }
 
 ///|
-extern "js" fn bun_bun_readable_stream_to_array(stream : @Streams.ReadableStream) -> @JsRuntime.Promise[FixedArray[@JsRuntime.Any]] =
+extern "js" fn bun_bun_readable_stream_to_array(
+  stream : @Streams.ReadableStream,
+) -> @JsRuntime.Promise[FixedArray[@JsRuntime.Any]] =
   #| (stream) => Bun.readableStreamToArray(stream)
 
 ///|
 /// Calls `Bun.readableStreamToArray()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub async fn readable_stream_to_array(stream : @Streams.ReadableStream) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
+pub async fn readable_stream_to_array(
+  stream : @Streams.ReadableStream,
+) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
   require_available()
-  Array::from_fixed_array(@JsRuntime.try_promise(fn() { bun_bun_readable_stream_to_array(stream) }).wait())
+  Array::from_fixed_array(
+    @JsRuntime.try_promise(fn() { bun_bun_readable_stream_to_array(stream) }).wait(),
+  )
 }
 
 ///|
@@ -725,11 +922,19 @@ extern "js" fn bun_bun_serve(options : @JsRuntime.Any) -> BunServer =
 /// Docs: https://bun.sh/docs/api/utils
 pub fn serve(options : @JsRuntime.Any) -> BunServer raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_serve(options)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_serve(options)) }),
+  )
 }
 
 ///|
-extern "js" fn bun_bun_spawn(cmd : FixedArray[String], cwd : @JsRuntime.Any, stdin : @JsRuntime.Any, stdout : @JsRuntime.Any, stderr : @JsRuntime.Any) -> Subprocess =
+extern "js" fn bun_bun_spawn(
+  cmd : FixedArray[String],
+  cwd : @JsRuntime.Any,
+  stdin : @JsRuntime.Any,
+  stdout : @JsRuntime.Any,
+  stderr : @JsRuntime.Any,
+) -> Subprocess =
   #| (cmd, cwd, stdin, stdout, stderr) => {
   #|   let _i;
   #|   if (cwd !== undefined) (_i || (_i = {})).cwd = cwd;
@@ -743,13 +948,35 @@ extern "js" fn bun_bun_spawn(cmd : FixedArray[String], cwd : @JsRuntime.Any, std
 /// Calls `Bun.spawn()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn spawn(cmd : ArrayView[String], cwd? : String, stdin? : String, stdout? : String, stderr? : String) -> Subprocess raise @JsRuntime.JsError {
+pub fn spawn(
+  cmd : ArrayView[String],
+  cwd? : String,
+  stdin? : String,
+  stdout? : String,
+  stderr? : String,
+) -> Subprocess raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_spawn(FixedArray::from_array(cmd), @JsRuntime.from_option_undef(cwd), @JsRuntime.from_option_undef(stdin), @JsRuntime.from_option_undef(stdout), @JsRuntime.from_option_undef(stderr))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bun_bun_spawn(
+          FixedArray::from_array(cmd),
+          @JsRuntime.from_option_undef(cwd),
+          @JsRuntime.from_option_undef(stdin),
+          @JsRuntime.from_option_undef(stdout),
+          @JsRuntime.from_option_undef(stderr),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_bun_spawn_sync(cmd : FixedArray[String], cwd : @JsRuntime.Any, stdin : @JsRuntime.Any) -> SyncSubprocess =
+extern "js" fn bun_bun_spawn_sync(
+  cmd : FixedArray[String],
+  cwd : @JsRuntime.Any,
+  stdin : @JsRuntime.Any,
+) -> SyncSubprocess =
   #| (cmd, cwd, stdin) => {
   #|   let _i;
   #|   if (cwd !== undefined) (_i || (_i = {})).cwd = cwd;
@@ -761,9 +988,23 @@ extern "js" fn bun_bun_spawn_sync(cmd : FixedArray[String], cwd : @JsRuntime.Any
 /// Calls `Bun.spawnSync()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn spawn_sync(cmd : ArrayView[String], cwd? : String, stdin? : Bytes) -> SyncSubprocess raise @JsRuntime.JsError {
+pub fn spawn_sync(
+  cmd : ArrayView[String],
+  cwd? : String,
+  stdin? : Bytes,
+) -> SyncSubprocess raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bun_spawn_sync(FixedArray::from_array(cmd), @JsRuntime.from_option_undef(cwd), @JsRuntime.from_option_undef(stdin))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bun_bun_spawn_sync(
+          FixedArray::from_array(cmd),
+          @JsRuntime.from_option_undef(cwd),
+          @JsRuntime.from_option_undef(stdin),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -780,7 +1021,7 @@ pub fn Glob::as_any(self : Glob) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Glob` implements `@JsRuntime.JsValue`.
 /// Docs: https://bun.sh/docs/api/utils
-pub impl @JsRuntime.JsValue for Glob with as_any(self : Glob) {
+pub impl @JsRuntime.JsValue for Glob with fn as_any(self : Glob) {
   self.as_any()
 }
 
@@ -810,7 +1051,9 @@ extern "js" fn bun_glob_new(pattern : String) -> Glob =
 /// Docs: https://bun.sh/docs/api/utils
 pub fn Glob::new(pattern : String) -> Glob raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_glob_new(pattern)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_glob_new(pattern)) }),
+  )
 }
 
 ///|
@@ -820,12 +1063,24 @@ extern "js" fn bun_glob_match_(glob_self : Glob, path : String) -> Bool =
 ///|
 /// Calls `Bun.Glob.prototype.match()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn Glob::match_(self : Glob, path : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_glob_match_(self, path)) }))
+pub fn Glob::match_(
+  self : Glob,
+  path : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_glob_match_(self, path)) }),
+  )
 }
 
 ///|
-extern "js" fn bun_glob_scan_sync(glob_self : Glob, cwd : @JsRuntime.Any, dot : @JsRuntime.Any, absolute : @JsRuntime.Any, only_files : @JsRuntime.Any, follow_symlinks : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn bun_glob_scan_sync(
+  glob_self : Glob,
+  cwd : @JsRuntime.Any,
+  dot : @JsRuntime.Any,
+  absolute : @JsRuntime.Any,
+  only_files : @JsRuntime.Any,
+  follow_symlinks : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (glob_self, cwd, dot, absolute, only_files, follow_symlinks) => {
   #|   let _i;
   #|   if (cwd !== undefined) (_i || (_i = {})).cwd = cwd;
@@ -839,8 +1094,28 @@ extern "js" fn bun_glob_scan_sync(glob_self : Glob, cwd : @JsRuntime.Any, dot : 
 ///|
 /// Calls `Bun.Glob.prototype.scanSync()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn Glob::scan_sync(self : Glob, cwd? : String, dot? : Bool, absolute? : Bool, only_files? : Bool, follow_symlinks? : Bool) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_glob_scan_sync(self, @JsRuntime.from_option_undef(cwd), @JsRuntime.from_option_undef(dot), @JsRuntime.from_option_undef(absolute), @JsRuntime.from_option_undef(only_files), @JsRuntime.from_option_undef(follow_symlinks))) }))
+pub fn Glob::scan_sync(
+  self : Glob,
+  cwd? : String,
+  dot? : Bool,
+  absolute? : Bool,
+  only_files? : Bool,
+  follow_symlinks? : Bool,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bun_glob_scan_sync(
+          self,
+          @JsRuntime.from_option_undef(cwd),
+          @JsRuntime.from_option_undef(dot),
+          @JsRuntime.from_option_undef(absolute),
+          @JsRuntime.from_option_undef(only_files),
+          @JsRuntime.from_option_undef(follow_symlinks),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -853,7 +1128,9 @@ extern "js" fn bun_toml_toml_parse(input : String) -> @JsRuntime.Any =
 /// Docs: https://bun.sh/docs/api/utils
 pub fn toml_parse(input : String) -> @JsRuntime.Any raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_toml_toml_parse(input)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_toml_toml_parse(input)) }),
+  )
 }
 
 ///|
@@ -864,9 +1141,15 @@ extern "js" fn bun_toml_toml_stringify(value : @JsRuntime.Any) -> String =
 /// Calls `Bun.TOML.stringify()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn toml_stringify(value : @JsRuntime.Any) -> String raise @JsRuntime.JsError {
+pub fn toml_stringify(
+  value : @JsRuntime.Any,
+) -> String raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_toml_toml_stringify(value)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bun_toml_toml_stringify(value))
+    }),
+  )
 }
 
 ///|
@@ -879,7 +1162,9 @@ extern "js" fn bun_yaml_yaml_parse(input : String) -> @JsRuntime.Any =
 /// Docs: https://bun.sh/docs/api/utils
 pub fn yaml_parse(input : String) -> @JsRuntime.Any raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_yaml_yaml_parse(input)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_yaml_yaml_parse(input)) }),
+  )
 }
 
 ///|
@@ -890,9 +1175,15 @@ extern "js" fn bun_yaml_yaml_stringify(value : @JsRuntime.Any) -> String =
 /// Calls `Bun.YAML.stringify()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn yaml_stringify(value : @JsRuntime.Any) -> String raise @JsRuntime.JsError {
+pub fn yaml_stringify(
+  value : @JsRuntime.Any,
+) -> String raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_yaml_yaml_stringify(value)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bun_yaml_yaml_stringify(value))
+    }),
+  )
 }
 
 ///|
@@ -905,7 +1196,9 @@ extern "js" fn bun_json5_json5_parse(input : String) -> @JsRuntime.Any =
 /// Docs: https://bun.sh/docs/api/utils
 pub fn json5_parse(input : String) -> @JsRuntime.Any raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_json5_json5_parse(input)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_json5_json5_parse(input)) }),
+  )
 }
 
 ///|
@@ -916,9 +1209,15 @@ extern "js" fn bun_json5_json5_stringify(value : @JsRuntime.Any) -> String =
 /// Calls `Bun.JSON5.stringify()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn json5_stringify(value : @JsRuntime.Any) -> String raise @JsRuntime.JsError {
+pub fn json5_stringify(
+  value : @JsRuntime.Any,
+) -> String raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_json5_json5_stringify(value)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bun_json5_json5_stringify(value))
+    }),
+  )
 }
 
 ///|
@@ -931,7 +1230,9 @@ extern "js" fn bun_jsonc_jsonc_parse(input : String) -> @JsRuntime.Any =
 /// Docs: https://bun.sh/docs/api/utils
 pub fn jsonc_parse(input : String) -> @JsRuntime.Any raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_jsonc_jsonc_parse(input)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_jsonc_jsonc_parse(input)) }),
+  )
 }
 
 ///|
@@ -948,7 +1249,7 @@ pub fn Cookie::as_any(self : Cookie) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Cookie` implements `@JsRuntime.JsValue`.
 /// Docs: https://bun.sh/docs/api/utils
-pub impl @JsRuntime.JsValue for Cookie with as_any(self : Cookie) {
+pub impl @JsRuntime.JsValue for Cookie with fn as_any(self : Cookie) {
   self.as_any()
 }
 
@@ -969,7 +1270,17 @@ pub fn[S : @JsRuntime.JsValue] Cookie::cast(value : S) -> Cookie? {
 }
 
 ///|
-extern "js" fn bun_cookie_new(name : String, value : String, domain : @JsRuntime.Any, path : @JsRuntime.Any, max_age : @JsRuntime.Any, http_only : @JsRuntime.Any, secure : @JsRuntime.Any, same_site : @JsRuntime.Any, partitioned : @JsRuntime.Any) -> Cookie =
+extern "js" fn bun_cookie_new(
+  name : String,
+  value : String,
+  domain : @JsRuntime.Any,
+  path : @JsRuntime.Any,
+  max_age : @JsRuntime.Any,
+  http_only : @JsRuntime.Any,
+  secure : @JsRuntime.Any,
+  same_site : @JsRuntime.Any,
+  partitioned : @JsRuntime.Any,
+) -> Cookie =
   #| (name, value, domain, path, max_age, http_only, secure, same_site, partitioned) => {
   #|   let _i;
   #|   if (domain !== undefined) (_i || (_i = {})).domain = domain;
@@ -986,9 +1297,35 @@ extern "js" fn bun_cookie_new(name : String, value : String, domain : @JsRuntime
 /// Creates a `Bun.Cookie` (`new Bun.Cookie(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn Cookie::new(name : String, value : String, domain? : String, path? : String, max_age? : Int, http_only? : Bool, secure? : Bool, same_site? : String, partitioned? : Bool) -> Cookie raise @JsRuntime.JsError {
+pub fn Cookie::new(
+  name : String,
+  value : String,
+  domain? : String,
+  path? : String,
+  max_age? : Int32,
+  http_only? : Bool,
+  secure? : Bool,
+  same_site? : String,
+  partitioned? : Bool,
+) -> Cookie raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_cookie_new(name, value, @JsRuntime.from_option_undef(domain), @JsRuntime.from_option_undef(path), @JsRuntime.from_option_undef(max_age), @JsRuntime.from_option_undef(http_only), @JsRuntime.from_option_undef(secure), @JsRuntime.from_option_undef(same_site), @JsRuntime.from_option_undef(partitioned))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bun_cookie_new(
+          name,
+          value,
+          @JsRuntime.from_option_undef(domain),
+          @JsRuntime.from_option_undef(path),
+          @JsRuntime.from_option_undef(max_age),
+          @JsRuntime.from_option_undef(http_only),
+          @JsRuntime.from_option_undef(secure),
+          @JsRuntime.from_option_undef(same_site),
+          @JsRuntime.from_option_undef(partitioned),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -1001,7 +1338,9 @@ extern "js" fn bun_cookie_parse(raw : String) -> Cookie =
 /// Docs: https://bun.sh/docs/api/utils
 pub fn Cookie::parse(raw : String) -> Cookie raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_cookie_parse(raw)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_cookie_parse(raw)) }),
+  )
 }
 
 ///|
@@ -1055,8 +1394,12 @@ extern "js" fn bun_cookie_get_max_age(cookie_self : Cookie) -> @JsRuntime.Any =
 ///|
 /// Reads `Bun.Cookie.prototype.maxAge`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn Cookie::max_age(self : Cookie) -> Int? {
-  (match (@JsRuntime.identity_option(bun_cookie_get_max_age(self)) : @JsRuntime.Any?) { None => None; Some(v) => Some(@JsRuntime.to_int32(v)) })
+pub fn Cookie::max_age(self : Cookie) -> Int32? {
+  match
+    (@JsRuntime.identity_option(bun_cookie_get_max_age(self)) : @JsRuntime.Any?) {
+    None => None
+    Some(v) => Some(@JsRuntime.to_int32(v))
+  }
 }
 
 ///|
@@ -1111,7 +1454,9 @@ extern "js" fn bun_cookie_is_expired(cookie_self : Cookie) -> Bool =
 /// Calls `Bun.Cookie.prototype.isExpired()`.
 /// Docs: https://bun.sh/docs/api/utils
 pub fn Cookie::is_expired(self : Cookie) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_cookie_is_expired(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_cookie_is_expired(self)) }),
+  )
 }
 
 ///|
@@ -1122,7 +1467,9 @@ extern "js" fn bun_cookie_serialize(cookie_self : Cookie) -> String =
 /// Calls `Bun.Cookie.prototype.serialize()`.
 /// Docs: https://bun.sh/docs/api/utils
 pub fn Cookie::serialize(self : Cookie) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_cookie_serialize(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_cookie_serialize(self)) }),
+  )
 }
 
 ///|
@@ -1133,36 +1480,50 @@ extern "js" fn bun_cookie_to_string(cookie_self : Cookie) -> String =
 /// Calls `Bun.Cookie.prototype.toString()`.
 /// Docs: https://bun.sh/docs/api/utils
 pub fn Cookie::to_string(self : Cookie) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_cookie_to_string(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_cookie_to_string(self)) }),
+  )
 }
 
 ///|
-extern "js" fn bun_bundns_dns_lookup(hostname : String) -> @JsRuntime.Promise[@JsRuntime.Any] =
+extern "js" fn bun_bundns_dns_lookup(
+  hostname : String,
+) -> @JsRuntime.Promise[@JsRuntime.Any] =
   #| (hostname) => Bun.dns.lookup(hostname)
 
 ///|
 /// Calls `Bun.dns.lookup()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub async fn dns_lookup(hostname : String) -> @JsRuntime.Any raise @JsRuntime.JsError {
+pub async fn dns_lookup(
+  hostname : String,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.try_promise(fn() { bun_bundns_dns_lookup(hostname) }).wait()
 }
 
 ///|
-extern "js" fn bun_bundns_dns_prefetch(hostname : String, port : @JsRuntime.Any) -> Unit =
+extern "js" fn bun_bundns_dns_prefetch(
+  hostname : String,
+  port : @JsRuntime.Any,
+) -> Unit =
   #| (hostname, port) => (port === undefined ? Bun.dns.prefetch(hostname) : Bun.dns.prefetch(hostname, port))
 
 ///|
 /// Calls `Bun.dns.prefetch()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn dns_prefetch(hostname : String, port? : Int) -> Unit raise @JsRuntime.JsError {
+pub fn dns_prefetch(
+  hostname : String,
+  port? : Int32,
+) -> Unit raise @JsRuntime.JsError {
   require_available()
-  ignore(@JsRuntime.try_sync(fn() {
-    bun_bundns_dns_prefetch(hostname, @JsRuntime.from_option_undef(port))
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      bun_bundns_dns_prefetch(hostname, @JsRuntime.from_option_undef(port))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1175,7 +1536,11 @@ extern "js" fn bun_bundns_dns_get_cache_stats() -> @JsRuntime.Any =
 /// Docs: https://bun.sh/docs/api/utils
 pub fn dns_get_cache_stats() -> @JsRuntime.Any raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bundns_dns_get_cache_stats()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bun_bundns_dns_get_cache_stats())
+    }),
+  )
 }
 
 ///|
@@ -1188,33 +1553,58 @@ extern "js" fn bun_bundns_dns_get_servers() -> FixedArray[String] =
 /// Docs: https://bun.sh/docs/api/utils
 pub fn dns_get_servers() -> Array[String] raise @JsRuntime.JsError {
   require_available()
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bundns_dns_get_servers()) })))
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(bun_bundns_dns_get_servers())
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bun_semver_semver_satisfies(version : String, range : String) -> Bool =
+extern "js" fn bun_semver_semver_satisfies(
+  version : String,
+  range : String,
+) -> Bool =
   #| (version, range) => Bun.semver.satisfies(version, range)
 
 ///|
 /// Calls `Bun.semver.satisfies()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn semver_satisfies(version : String, range : String) -> Bool raise @JsRuntime.JsError {
+pub fn semver_satisfies(
+  version : String,
+  range : String,
+) -> Bool raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_semver_semver_satisfies(version, range)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bun_semver_semver_satisfies(version, range))
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_semver_semver_order(a : String, b : String) -> @JsRuntime.Any =
+extern "js" fn bun_semver_semver_order(
+  a : String,
+  b : String,
+) -> @JsRuntime.Any =
   #| (a, b) => ((Bun.semver.order(a, b)) | 0)
 
 ///|
 /// Calls `Bun.semver.order()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn semver_order(a : String, b : String) -> Int raise @JsRuntime.JsError {
+pub fn semver_order(a : String, b : String) -> Int32 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_semver_semver_order(a, b)) })))
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(bun_semver_semver_order(a, b))
+      }),
+    ),
+  )
 }
 
 ///|
@@ -1231,7 +1621,7 @@ pub fn Archive::as_any(self : Archive) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Archive` implements `@JsRuntime.JsValue`.
 /// Docs: https://bun.sh/docs/api/utils
-pub impl @JsRuntime.JsValue for Archive with as_any(self : Archive) {
+pub impl @JsRuntime.JsValue for Archive with fn as_any(self : Archive) {
   self.as_any()
 }
 
@@ -1252,7 +1642,11 @@ pub fn[S : @JsRuntime.JsValue] Archive::cast(value : S) -> Archive? {
 }
 
 ///|
-extern "js" fn bun_archive_new(entries : @JsRuntime.Any, compress : @JsRuntime.Any, level : @JsRuntime.Any) -> Archive =
+extern "js" fn bun_archive_new(
+  entries : @JsRuntime.Any,
+  compress : @JsRuntime.Any,
+  level : @JsRuntime.Any,
+) -> Archive =
   #| (entries, compress, level) => {
   #|   let _i;
   #|   if (compress !== undefined) (_i || (_i = {})).compress = compress;
@@ -1264,13 +1658,29 @@ extern "js" fn bun_archive_new(entries : @JsRuntime.Any, compress : @JsRuntime.A
 /// Creates a `Bun.Archive` (`new Bun.Archive(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn Archive::new(entries : @JsRuntime.Any, compress? : String, level? : Int) -> Archive raise @JsRuntime.JsError {
+pub fn Archive::new(
+  entries : @JsRuntime.Any,
+  compress? : String,
+  level? : Int32,
+) -> Archive raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_archive_new(entries, @JsRuntime.from_option_undef(compress), @JsRuntime.from_option_undef(level))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bun_archive_new(
+          entries,
+          @JsRuntime.from_option_undef(compress),
+          @JsRuntime.from_option_undef(level),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_archive_bytes(archive_self : Archive) -> @JsRuntime.Promise[Bytes] =
+extern "js" fn bun_archive_bytes(
+  archive_self : Archive,
+) -> @JsRuntime.Promise[Bytes] =
   #| (archive_self) => archive_self.bytes().then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
@@ -1281,29 +1691,43 @@ pub async fn Archive::bytes(self : Archive) -> Bytes raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn bun_archive_blob(archive_self : Archive) -> @JsRuntime.Promise[@Blob.Blob] =
+extern "js" fn bun_archive_blob(
+  archive_self : Archive,
+) -> @JsRuntime.Promise[@Blob.Blob] =
   #| (archive_self) => archive_self.blob()
 
 ///|
 /// Calls `Bun.Archive.prototype.blob()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub async fn Archive::blob(self : Archive) -> @Blob.Blob raise @JsRuntime.JsError {
+pub async fn Archive::blob(
+  self : Archive,
+) -> @Blob.Blob raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { bun_archive_blob(self) }).wait()
 }
 
 ///|
-extern "js" fn bun_archive_extract(archive_self : Archive, dir : String) -> @JsRuntime.Promise[Double] =
+extern "js" fn bun_archive_extract(
+  archive_self : Archive,
+  dir : String,
+) -> @JsRuntime.Promise[Double] =
   #| (archive_self, dir) => archive_self.extract(dir)
 
 ///|
 /// Calls `Bun.Archive.prototype.extract()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub async fn Archive::extract(self : Archive, dir : String) -> Double raise @JsRuntime.JsError {
+pub async fn Archive::extract(
+  self : Archive,
+  dir : String,
+) -> Double raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { bun_archive_extract(self, dir) }).wait()
 }
 
 ///|
-extern "js" fn bun_buncsrf_csrf_generate(secret : String, encoding : @JsRuntime.Any, expires_in : @JsRuntime.Any) -> String =
+extern "js" fn bun_buncsrf_csrf_generate(
+  secret : String,
+  encoding : @JsRuntime.Any,
+  expires_in : @JsRuntime.Any,
+) -> String =
   #| (secret, encoding, expires_in) => {
   #|   let _i;
   #|   if (encoding !== undefined) (_i || (_i = {})).encoding = encoding;
@@ -1315,13 +1739,32 @@ extern "js" fn bun_buncsrf_csrf_generate(secret : String, encoding : @JsRuntime.
 /// Calls `Bun.CSRF.generate()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn csrf_generate(secret : String, encoding? : String, expires_in? : Double) -> String raise @JsRuntime.JsError {
+pub fn csrf_generate(
+  secret : String,
+  encoding? : String,
+  expires_in? : Double,
+) -> String raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_buncsrf_csrf_generate(secret, @JsRuntime.from_option_undef(encoding), @JsRuntime.from_option_undef(expires_in))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bun_buncsrf_csrf_generate(
+          secret,
+          @JsRuntime.from_option_undef(encoding),
+          @JsRuntime.from_option_undef(expires_in),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_buncsrf_csrf_verify(token : String, secret : @JsRuntime.Any, encoding : @JsRuntime.Any, max_age : @JsRuntime.Any) -> Bool =
+extern "js" fn bun_buncsrf_csrf_verify(
+  token : String,
+  secret : @JsRuntime.Any,
+  encoding : @JsRuntime.Any,
+  max_age : @JsRuntime.Any,
+) -> Bool =
   #| (token, secret, encoding, max_age) => {
   #|   const _i = {};
   #|   _i.secret = secret;
@@ -1334,9 +1777,25 @@ extern "js" fn bun_buncsrf_csrf_verify(token : String, secret : @JsRuntime.Any, 
 /// Calls `Bun.CSRF.verify()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn csrf_verify(token : String, secret~ : String, encoding? : String, max_age? : Double) -> Bool raise @JsRuntime.JsError {
+pub fn csrf_verify(
+  token : String,
+  secret~ : String,
+  encoding? : String,
+  max_age? : Double,
+) -> Bool raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_buncsrf_csrf_verify(token, @JsRuntime.any(secret), @JsRuntime.from_option_undef(encoding), @JsRuntime.from_option_undef(max_age))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bun_buncsrf_csrf_verify(
+          token,
+          @JsRuntime.any(secret),
+          @JsRuntime.from_option_undef(encoding),
+          @JsRuntime.from_option_undef(max_age),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -1353,7 +1812,7 @@ pub fn BunFile::as_any(self : BunFile) -> @JsRuntime.Any = "%identity"
 ///|
 /// `BunFile` implements `@JsRuntime.JsValue`.
 /// Docs: https://bun.sh/docs/api/utils
-pub impl @JsRuntime.JsValue for BunFile with as_any(self : BunFile) {
+pub impl @JsRuntime.JsValue for BunFile with fn as_any(self : BunFile) {
   self.as_any()
 }
 
@@ -1402,7 +1861,9 @@ pub fn BunFile::last_modified(self : BunFile) -> Double {
 }
 
 ///|
-extern "js" fn bun_bunfile_text(bunfile_self : BunFile) -> @JsRuntime.Promise[String] =
+extern "js" fn bun_bunfile_text(
+  bunfile_self : BunFile,
+) -> @JsRuntime.Promise[String] =
   #| (bunfile_self) => bunfile_self.text()
 
 ///|
@@ -1413,7 +1874,9 @@ pub async fn BunFile::text(self : BunFile) -> String raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn bun_bunfile_bytes(bunfile_self : BunFile) -> @JsRuntime.Promise[Bytes] =
+extern "js" fn bun_bunfile_bytes(
+  bunfile_self : BunFile,
+) -> @JsRuntime.Promise[Bytes] =
   #| (bunfile_self) => bunfile_self.bytes().then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
@@ -1424,40 +1887,56 @@ pub async fn BunFile::bytes(self : BunFile) -> Bytes raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn bun_bunfile_json(bunfile_self : BunFile) -> @JsRuntime.Promise[@JsRuntime.Any] =
+extern "js" fn bun_bunfile_json(
+  bunfile_self : BunFile,
+) -> @JsRuntime.Promise[@JsRuntime.Any] =
   #| (bunfile_self) => bunfile_self.json()
 
 ///|
 /// Calls `Bun.BunFile.prototype.json()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub async fn BunFile::json(self : BunFile) -> @JsRuntime.Any raise @JsRuntime.JsError {
+pub async fn BunFile::json(
+  self : BunFile,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { bun_bunfile_json(self) }).wait()
 }
 
 ///|
-extern "js" fn bun_bunfile_array_buffer(bunfile_self : BunFile) -> @JsRuntime.Promise[@ArrayBuffer.ArrayBuffer] =
+extern "js" fn bun_bunfile_array_buffer(
+  bunfile_self : BunFile,
+) -> @JsRuntime.Promise[@ArrayBuffer.ArrayBuffer] =
   #| (bunfile_self) => bunfile_self.arrayBuffer()
 
 ///|
 /// Calls `Bun.BunFile.prototype.arrayBuffer()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub async fn BunFile::array_buffer(self : BunFile) -> @ArrayBuffer.ArrayBuffer raise @JsRuntime.JsError {
+pub async fn BunFile::array_buffer(
+  self : BunFile,
+) -> @ArrayBuffer.ArrayBuffer raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { bun_bunfile_array_buffer(self) }).wait()
 }
 
 ///|
-extern "js" fn bun_bunfile_stream(bunfile_self : BunFile) -> @Streams.ReadableStream =
+extern "js" fn bun_bunfile_stream(
+  bunfile_self : BunFile,
+) -> @Streams.ReadableStream =
   #| (bunfile_self) => bunfile_self.stream()
 
 ///|
 /// Calls `Bun.BunFile.prototype.stream()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn BunFile::stream(self : BunFile) -> @Streams.ReadableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bunfile_stream(self)) }))
+pub fn BunFile::stream(
+  self : BunFile,
+) -> @Streams.ReadableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bunfile_stream(self)) }),
+  )
 }
 
 ///|
-extern "js" fn bun_bunfile_exists(bunfile_self : BunFile) -> @JsRuntime.Promise[Bool] =
+extern "js" fn bun_bunfile_exists(
+  bunfile_self : BunFile,
+) -> @JsRuntime.Promise[Bool] =
   #| (bunfile_self) => bunfile_self.exists()
 
 ///|
@@ -1468,7 +1947,9 @@ pub async fn BunFile::exists(self : BunFile) -> Bool raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn bun_bunfile_unlink(bunfile_self : BunFile) -> @JsRuntime.Promise[Unit] =
+extern "js" fn bun_bunfile_unlink(
+  bunfile_self : BunFile,
+) -> @JsRuntime.Promise[Unit] =
   #| (bunfile_self) => bunfile_self.unlink()
 
 ///|
@@ -1479,7 +1960,9 @@ pub async fn BunFile::unlink(self : BunFile) -> Unit raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn bun_bunfile_delete_(bunfile_self : BunFile) -> @JsRuntime.Promise[Unit] =
+extern "js" fn bun_bunfile_delete_(
+  bunfile_self : BunFile,
+) -> @JsRuntime.Promise[Unit] =
   #| (bunfile_self) => bunfile_self.delete()
 
 ///|
@@ -1490,18 +1973,25 @@ pub async fn BunFile::delete_(self : BunFile) -> Unit raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn bun_bunfile_stat(bunfile_self : BunFile) -> @JsRuntime.Promise[@NodeFs.Stats] =
+extern "js" fn bun_bunfile_stat(
+  bunfile_self : BunFile,
+) -> @JsRuntime.Promise[@NodeFs.Stats] =
   #| (bunfile_self) => bunfile_self.stat()
 
 ///|
 /// Calls `Bun.BunFile.prototype.stat()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub async fn BunFile::stat(self : BunFile) -> @NodeFs.Stats raise @JsRuntime.JsError {
+pub async fn BunFile::stat(
+  self : BunFile,
+) -> @NodeFs.Stats raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { bun_bunfile_stat(self) }).wait()
 }
 
 ///|
-extern "js" fn bun_bunfile_writer(bunfile_self : BunFile, high_water_mark : @JsRuntime.Any) -> FileSink =
+extern "js" fn bun_bunfile_writer(
+  bunfile_self : BunFile,
+  high_water_mark : @JsRuntime.Any,
+) -> FileSink =
   #| (bunfile_self, high_water_mark) => {
   #|   let _i;
   #|   if (high_water_mark !== undefined) (_i || (_i = {})).highWaterMark = high_water_mark;
@@ -1511,58 +2001,126 @@ extern "js" fn bun_bunfile_writer(bunfile_self : BunFile, high_water_mark : @JsR
 ///|
 /// Calls `Bun.BunFile.prototype.writer()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn BunFile::writer(self : BunFile, high_water_mark? : Int) -> FileSink raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bunfile_writer(self, @JsRuntime.from_option_undef(high_water_mark))) }))
+pub fn BunFile::writer(
+  self : BunFile,
+  high_water_mark? : Int32,
+) -> FileSink raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bun_bunfile_writer(self, @JsRuntime.from_option_undef(high_water_mark)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_bunfile_slice(bunfile_self : BunFile, begin : @JsRuntime.Any, end : @JsRuntime.Any, content_type : @JsRuntime.Any) -> BunFile =
+extern "js" fn bun_bunfile_slice(
+  bunfile_self : BunFile,
+  begin : @JsRuntime.Any,
+  end : @JsRuntime.Any,
+  content_type : @JsRuntime.Any,
+) -> BunFile =
   #| (bunfile_self, begin, end, content_type) => bunfile_self.slice(begin, end, content_type)
 
 ///|
 /// Calls `Bun.BunFile.prototype.slice()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn BunFile::slice(self : BunFile, begin? : Double, end? : Double, content_type? : String) -> BunFile raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bunfile_slice(self, @JsRuntime.from_option_undef(begin), @JsRuntime.from_option_undef(end), @JsRuntime.from_option_undef(content_type))) }))
+pub fn BunFile::slice(
+  self : BunFile,
+  begin? : Double,
+  end? : Double,
+  content_type? : String,
+) -> BunFile raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bun_bunfile_slice(
+          self,
+          @JsRuntime.from_option_undef(begin),
+          @JsRuntime.from_option_undef(end),
+          @JsRuntime.from_option_undef(content_type),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_bunhash_hash_wyhash(input : Bytes, seed : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn bun_bunhash_hash_wyhash(
+  input : Bytes,
+  seed : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (input, seed) => (seed === undefined ? Bun.hash.wyhash(input) : Bun.hash.wyhash(input, seed))
 
 ///|
 /// Calls `Bun.hash.wyhash()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn hash_wyhash(input : Bytes, seed? : Double) -> Int64 raise @JsRuntime.JsError {
+pub fn hash_wyhash(
+  input : Bytes,
+  seed? : Double,
+) -> Int64 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.num_to_i64_trunc(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bunhash_hash_wyhash(input, @JsRuntime.from_option_undef(seed))) })))
+  @JsRuntime.num_to_i64_trunc(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          bun_bunhash_hash_wyhash(input, @JsRuntime.from_option_undef(seed)),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bun_bunhash_hash_crc32(input : Bytes, seed : @JsRuntime.Any) -> Double =
+extern "js" fn bun_bunhash_hash_crc32(
+  input : Bytes,
+  seed : @JsRuntime.Any,
+) -> Double =
   #| (input, seed) => (seed === undefined ? Bun.hash.crc32(input) : Bun.hash.crc32(input, seed))
 
 ///|
 /// Calls `Bun.hash.crc32()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn hash_crc32(input : Bytes, seed? : Int) -> Double raise @JsRuntime.JsError {
+pub fn hash_crc32(
+  input : Bytes,
+  seed? : Int32,
+) -> Double raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bunhash_hash_crc32(input, @JsRuntime.from_option_undef(seed))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bun_bunhash_hash_crc32(input, @JsRuntime.from_option_undef(seed)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_bunhash_hash_adler32(input : Bytes, seed : @JsRuntime.Any) -> Double =
+extern "js" fn bun_bunhash_hash_adler32(
+  input : Bytes,
+  seed : @JsRuntime.Any,
+) -> Double =
   #| (input, seed) => (seed === undefined ? Bun.hash.adler32(input) : Bun.hash.adler32(input, seed))
 
 ///|
 /// Calls `Bun.hash.adler32()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn hash_adler32(input : Bytes, seed? : Int) -> Double raise @JsRuntime.JsError {
+pub fn hash_adler32(
+  input : Bytes,
+  seed? : Int32,
+) -> Double raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bunhash_hash_adler32(input, @JsRuntime.from_option_undef(seed))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bun_bunhash_hash_adler32(input, @JsRuntime.from_option_undef(seed)),
+      )
+    }),
+  )
 }
 
 ///|
@@ -1575,98 +2133,199 @@ extern "js" fn bun_bunhash_hash_city_hash32(input : Bytes) -> Double =
 /// Docs: https://bun.sh/docs/api/utils
 pub fn hash_city_hash32(input : Bytes) -> Double raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bunhash_hash_city_hash32(input)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bun_bunhash_hash_city_hash32(input))
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_bunhash_hash_city_hash64(input : Bytes, seed : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn bun_bunhash_hash_city_hash64(
+  input : Bytes,
+  seed : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (input, seed) => (seed === undefined ? Bun.hash.cityHash64(input) : Bun.hash.cityHash64(input, seed))
 
 ///|
 /// Calls `Bun.hash.cityHash64()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn hash_city_hash64(input : Bytes, seed? : Double) -> Int64 raise @JsRuntime.JsError {
+pub fn hash_city_hash64(
+  input : Bytes,
+  seed? : Double,
+) -> Int64 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.num_to_i64_trunc(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bunhash_hash_city_hash64(input, @JsRuntime.from_option_undef(seed))) })))
+  @JsRuntime.num_to_i64_trunc(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          bun_bunhash_hash_city_hash64(
+            input,
+            @JsRuntime.from_option_undef(seed),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bun_bunhash_hash_xx_hash32(input : Bytes, seed : @JsRuntime.Any) -> Double =
+extern "js" fn bun_bunhash_hash_xx_hash32(
+  input : Bytes,
+  seed : @JsRuntime.Any,
+) -> Double =
   #| (input, seed) => (seed === undefined ? Bun.hash.xxHash32(input) : Bun.hash.xxHash32(input, seed))
 
 ///|
 /// Calls `Bun.hash.xxHash32()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn hash_xx_hash32(input : Bytes, seed? : Int) -> Double raise @JsRuntime.JsError {
+pub fn hash_xx_hash32(
+  input : Bytes,
+  seed? : Int32,
+) -> Double raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bunhash_hash_xx_hash32(input, @JsRuntime.from_option_undef(seed))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bun_bunhash_hash_xx_hash32(input, @JsRuntime.from_option_undef(seed)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_bunhash_hash_xx_hash64(input : Bytes, seed : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn bun_bunhash_hash_xx_hash64(
+  input : Bytes,
+  seed : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (input, seed) => (seed === undefined ? Bun.hash.xxHash64(input) : Bun.hash.xxHash64(input, seed))
 
 ///|
 /// Calls `Bun.hash.xxHash64()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn hash_xx_hash64(input : Bytes, seed? : Double) -> Int64 raise @JsRuntime.JsError {
+pub fn hash_xx_hash64(
+  input : Bytes,
+  seed? : Double,
+) -> Int64 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.num_to_i64_trunc(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bunhash_hash_xx_hash64(input, @JsRuntime.from_option_undef(seed))) })))
+  @JsRuntime.num_to_i64_trunc(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          bun_bunhash_hash_xx_hash64(input, @JsRuntime.from_option_undef(seed)),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bun_bunhash_hash_xx_hash3(input : Bytes, seed : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn bun_bunhash_hash_xx_hash3(
+  input : Bytes,
+  seed : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (input, seed) => (seed === undefined ? Bun.hash.xxHash3(input) : Bun.hash.xxHash3(input, seed))
 
 ///|
 /// Calls `Bun.hash.xxHash3()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn hash_xx_hash3(input : Bytes, seed? : Double) -> Int64 raise @JsRuntime.JsError {
+pub fn hash_xx_hash3(
+  input : Bytes,
+  seed? : Double,
+) -> Int64 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.num_to_i64_trunc(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bunhash_hash_xx_hash3(input, @JsRuntime.from_option_undef(seed))) })))
+  @JsRuntime.num_to_i64_trunc(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          bun_bunhash_hash_xx_hash3(input, @JsRuntime.from_option_undef(seed)),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bun_bunhash_hash_murmur32v3(input : Bytes, seed : @JsRuntime.Any) -> Double =
+extern "js" fn bun_bunhash_hash_murmur32v3(
+  input : Bytes,
+  seed : @JsRuntime.Any,
+) -> Double =
   #| (input, seed) => (seed === undefined ? Bun.hash.murmur32v3(input) : Bun.hash.murmur32v3(input, seed))
 
 ///|
 /// Calls `Bun.hash.murmur32v3()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn hash_murmur32v3(input : Bytes, seed? : Int) -> Double raise @JsRuntime.JsError {
+pub fn hash_murmur32v3(
+  input : Bytes,
+  seed? : Int32,
+) -> Double raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bunhash_hash_murmur32v3(input, @JsRuntime.from_option_undef(seed))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bun_bunhash_hash_murmur32v3(input, @JsRuntime.from_option_undef(seed)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_bunhash_hash_murmur64v2(input : Bytes, seed : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn bun_bunhash_hash_murmur64v2(
+  input : Bytes,
+  seed : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (input, seed) => (seed === undefined ? Bun.hash.murmur64v2(input) : Bun.hash.murmur64v2(input, seed))
 
 ///|
 /// Calls `Bun.hash.murmur64v2()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn hash_murmur64v2(input : Bytes, seed? : Double) -> Int64 raise @JsRuntime.JsError {
+pub fn hash_murmur64v2(
+  input : Bytes,
+  seed? : Double,
+) -> Int64 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.num_to_i64_trunc(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bunhash_hash_murmur64v2(input, @JsRuntime.from_option_undef(seed))) })))
+  @JsRuntime.num_to_i64_trunc(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          bun_bunhash_hash_murmur64v2(input, @JsRuntime.from_option_undef(seed)),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bun_bunhash_hash_rapidhash(input : Bytes, seed : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn bun_bunhash_hash_rapidhash(
+  input : Bytes,
+  seed : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (input, seed) => (seed === undefined ? Bun.hash.rapidhash(input) : Bun.hash.rapidhash(input, seed))
 
 ///|
 /// Calls `Bun.hash.rapidhash()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn hash_rapidhash(input : Bytes, seed? : Double) -> Int64 raise @JsRuntime.JsError {
+pub fn hash_rapidhash(
+  input : Bytes,
+  seed? : Double,
+) -> Int64 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.num_to_i64_trunc(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bunhash_hash_rapidhash(input, @JsRuntime.from_option_undef(seed))) })))
+  @JsRuntime.num_to_i64_trunc(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          bun_bunhash_hash_rapidhash(input, @JsRuntime.from_option_undef(seed)),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
@@ -1683,19 +2342,29 @@ pub fn FileSink::as_any(self : FileSink) -> @JsRuntime.Any = "%identity"
 ///|
 /// `FileSink` implements `@JsRuntime.JsValue`.
 /// Docs: https://bun.sh/docs/api/utils
-pub impl @JsRuntime.JsValue for FileSink with as_any(self : FileSink) {
+pub impl @JsRuntime.JsValue for FileSink with fn as_any(self : FileSink) {
   self.as_any()
 }
 
 ///|
-extern "js" fn bun_filesink_write(filesink_self : FileSink, chunk : Bytes) -> Double =
+extern "js" fn bun_filesink_write(
+  filesink_self : FileSink,
+  chunk : Bytes,
+) -> Double =
   #| (filesink_self, chunk) => filesink_self.write(chunk)
 
 ///|
 /// Calls `Bun.FileSink.prototype.write()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn FileSink::write(self : FileSink, chunk : Bytes) -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_filesink_write(self, chunk)) }))
+pub fn FileSink::write(
+  self : FileSink,
+  chunk : Bytes,
+) -> Double raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bun_filesink_write(self, chunk))
+    }),
+  )
 }
 
 ///|
@@ -1706,18 +2375,32 @@ extern "js" fn bun_filesink_flush(filesink_self : FileSink) -> Double =
 /// Calls `Bun.FileSink.prototype.flush()`.
 /// Docs: https://bun.sh/docs/api/utils
 pub fn FileSink::flush(self : FileSink) -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_filesink_flush(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_filesink_flush(self)) }),
+  )
 }
 
 ///|
-extern "js" fn bun_filesink_end(filesink_self : FileSink, error : @JsRuntime.Any) -> Double =
+extern "js" fn bun_filesink_end(
+  filesink_self : FileSink,
+  error : @JsRuntime.Any,
+) -> Double =
   #| (filesink_self, error) => (error === undefined ? filesink_self.end() : filesink_self.end(error))
 
 ///|
 /// Calls `Bun.FileSink.prototype.end()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn FileSink::end(self : FileSink, error? : @JsRuntime.Any) -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_filesink_end(self, @JsRuntime.from_option_undef(error))) }))
+pub fn FileSink::end(
+  self : FileSink,
+  error? : @JsRuntime.Any,
+) -> Double raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bun_filesink_end(self, @JsRuntime.from_option_undef(error)),
+      )
+    }),
+  )
 }
 
 ///|
@@ -1728,10 +2411,12 @@ extern "js" fn bun_filesink_close(filesink_self : FileSink) -> Unit =
 /// Calls `Bun.FileSink.prototype.close()`.
 /// Docs: https://bun.sh/docs/api/utils
 pub fn FileSink::close(self : FileSink) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    bun_filesink_close(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      bun_filesink_close(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1742,10 +2427,12 @@ extern "js" fn bun_filesink_ref_(filesink_self : FileSink) -> Unit =
 /// Calls `Bun.FileSink.prototype.ref()`.
 /// Docs: https://bun.sh/docs/api/utils
 pub fn FileSink::ref_(self : FileSink) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    bun_filesink_ref_(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      bun_filesink_ref_(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1756,14 +2443,20 @@ extern "js" fn bun_filesink_unref(filesink_self : FileSink) -> Unit =
 /// Calls `Bun.FileSink.prototype.unref()`.
 /// Docs: https://bun.sh/docs/api/utils
 pub fn FileSink::unref(self : FileSink) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    bun_filesink_unref(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      bun_filesink_unref(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_password_password_hash(password : String, algorithm : @JsRuntime.Any, cost : @JsRuntime.Any) -> @JsRuntime.Promise[String] =
+extern "js" fn bun_password_password_hash(
+  password : String,
+  algorithm : @JsRuntime.Any,
+  cost : @JsRuntime.Any,
+) -> @JsRuntime.Promise[String] =
   #| (password, algorithm, cost) => {
   #|   let _i;
   #|   if (algorithm !== undefined) (_i || (_i = {})).algorithm = algorithm;
@@ -1775,13 +2468,27 @@ extern "js" fn bun_password_password_hash(password : String, algorithm : @JsRunt
 /// Calls `Bun.password.hash()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub async fn password_hash(password : String, algorithm? : String, cost? : Int) -> String raise @JsRuntime.JsError {
+pub async fn password_hash(
+  password : String,
+  algorithm? : String,
+  cost? : Int32,
+) -> String raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.try_promise(fn() { bun_password_password_hash(password, @JsRuntime.from_option_undef(algorithm), @JsRuntime.from_option_undef(cost)) }).wait()
+  @JsRuntime.try_promise(fn() {
+    bun_password_password_hash(
+      password,
+      @JsRuntime.from_option_undef(algorithm),
+      @JsRuntime.from_option_undef(cost),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn bun_password_password_hash_sync(password : String, algorithm : @JsRuntime.Any, cost : @JsRuntime.Any) -> String =
+extern "js" fn bun_password_password_hash_sync(
+  password : String,
+  algorithm : @JsRuntime.Any,
+  cost : @JsRuntime.Any,
+) -> String =
   #| (password, algorithm, cost) => {
   #|   let _i;
   #|   if (algorithm !== undefined) (_i || (_i = {})).algorithm = algorithm;
@@ -1793,35 +2500,81 @@ extern "js" fn bun_password_password_hash_sync(password : String, algorithm : @J
 /// Calls `Bun.password.hashSync()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn password_hash_sync(password : String, algorithm? : String, cost? : Int) -> String raise @JsRuntime.JsError {
+pub fn password_hash_sync(
+  password : String,
+  algorithm? : String,
+  cost? : Int32,
+) -> String raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_password_password_hash_sync(password, @JsRuntime.from_option_undef(algorithm), @JsRuntime.from_option_undef(cost))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bun_password_password_hash_sync(
+          password,
+          @JsRuntime.from_option_undef(algorithm),
+          @JsRuntime.from_option_undef(cost),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_password_password_verify(password : String, hash : String, algorithm : @JsRuntime.Any) -> @JsRuntime.Promise[Bool] =
+extern "js" fn bun_password_password_verify(
+  password : String,
+  hash : String,
+  algorithm : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Bool] =
   #| (password, hash, algorithm) => (algorithm === undefined ? Bun.password.verify(password, hash) : Bun.password.verify(password, hash, algorithm))
 
 ///|
 /// Calls `Bun.password.verify()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub async fn password_verify(password : String, hash : String, algorithm? : String) -> Bool raise @JsRuntime.JsError {
+pub async fn password_verify(
+  password : String,
+  hash : String,
+  algorithm? : String,
+) -> Bool raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.try_promise(fn() { bun_password_password_verify(password, hash, @JsRuntime.from_option_undef(algorithm)) }).wait()
+  @JsRuntime.try_promise(fn() {
+    bun_password_password_verify(
+      password,
+      hash,
+      @JsRuntime.from_option_undef(algorithm),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn bun_password_password_verify_sync(password : String, hash : String, algorithm : @JsRuntime.Any) -> Bool =
+extern "js" fn bun_password_password_verify_sync(
+  password : String,
+  hash : String,
+  algorithm : @JsRuntime.Any,
+) -> Bool =
   #| (password, hash, algorithm) => (algorithm === undefined ? Bun.password.verifySync(password, hash) : Bun.password.verifySync(password, hash, algorithm))
 
 ///|
 /// Calls `Bun.password.verifySync()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn password_verify_sync(password : String, hash : String, algorithm? : String) -> Bool raise @JsRuntime.JsError {
+pub fn password_verify_sync(
+  password : String,
+  hash : String,
+  algorithm? : String,
+) -> Bool raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_password_password_verify_sync(password, hash, @JsRuntime.from_option_undef(algorithm))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bun_password_password_verify_sync(
+          password,
+          hash,
+          @JsRuntime.from_option_undef(algorithm),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -1838,18 +2591,20 @@ pub fn BunServer::as_any(self : BunServer) -> @JsRuntime.Any = "%identity"
 ///|
 /// `BunServer` implements `@JsRuntime.JsValue`.
 /// Docs: https://bun.sh/docs/api/utils
-pub impl @JsRuntime.JsValue for BunServer with as_any(self : BunServer) {
+pub impl @JsRuntime.JsValue for BunServer with fn as_any(self : BunServer) {
   self.as_any()
 }
 
 ///|
-extern "js" fn bun_bunserver_get_port(bunserver_self : BunServer) -> @JsRuntime.Any =
+extern "js" fn bun_bunserver_get_port(
+  bunserver_self : BunServer,
+) -> @JsRuntime.Any =
   #| (bunserver_self) => ((bunserver_self.port) | 0)
 
 ///|
 /// Reads `Bun.BunServer.prototype.port`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn BunServer::port(self : BunServer) -> Int {
+pub fn BunServer::port(self : BunServer) -> Int32 {
   @JsRuntime.to_int32(bun_bunserver_get_port(self))
 }
 
@@ -1876,29 +2631,35 @@ pub fn BunServer::url(self : BunServer) -> @Url.URL {
 }
 
 ///|
-extern "js" fn bun_bunserver_get_pending_requests(bunserver_self : BunServer) -> @JsRuntime.Any =
+extern "js" fn bun_bunserver_get_pending_requests(
+  bunserver_self : BunServer,
+) -> @JsRuntime.Any =
   #| (bunserver_self) => ((bunserver_self.pendingRequests) | 0)
 
 ///|
 /// Reads `Bun.BunServer.prototype.pendingRequests`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn BunServer::pending_requests(self : BunServer) -> Int {
+pub fn BunServer::pending_requests(self : BunServer) -> Int32 {
   @JsRuntime.to_int32(bun_bunserver_get_pending_requests(self))
 }
 
 ///|
-extern "js" fn bun_bunserver_get_pending_web_sockets(bunserver_self : BunServer) -> @JsRuntime.Any =
+extern "js" fn bun_bunserver_get_pending_web_sockets(
+  bunserver_self : BunServer,
+) -> @JsRuntime.Any =
   #| (bunserver_self) => ((bunserver_self.pendingWebSockets) | 0)
 
 ///|
 /// Reads `Bun.BunServer.prototype.pendingWebSockets`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn BunServer::pending_web_sockets(self : BunServer) -> Int {
+pub fn BunServer::pending_web_sockets(self : BunServer) -> Int32 {
   @JsRuntime.to_int32(bun_bunserver_get_pending_web_sockets(self))
 }
 
 ///|
-extern "js" fn bun_bunserver_get_development(bunserver_self : BunServer) -> Bool =
+extern "js" fn bun_bunserver_get_development(
+  bunserver_self : BunServer,
+) -> Bool =
   #| (bunserver_self) => bunserver_self.development
 
 ///|
@@ -1909,28 +2670,47 @@ pub fn BunServer::development(self : BunServer) -> Bool {
 }
 
 ///|
-extern "js" fn bun_bunserver_stop(bunserver_self : BunServer, close_active_connections : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn bun_bunserver_stop(
+  bunserver_self : BunServer,
+  close_active_connections : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (bunserver_self, close_active_connections) => (close_active_connections === undefined ? bunserver_self.stop() : bunserver_self.stop(close_active_connections))
 
 ///|
 /// Calls `Bun.BunServer.prototype.stop()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub async fn BunServer::stop(self : BunServer, close_active_connections? : Bool) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { bun_bunserver_stop(self, @JsRuntime.from_option_undef(close_active_connections)) }).wait()
+pub async fn BunServer::stop(
+  self : BunServer,
+  close_active_connections? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    bun_bunserver_stop(
+      self,
+      @JsRuntime.from_option_undef(close_active_connections),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn bun_bunserver_reload(bunserver_self : BunServer, options : @JsRuntime.Any) -> Unit =
+extern "js" fn bun_bunserver_reload(
+  bunserver_self : BunServer,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (bunserver_self, options) => bunserver_self.reload(options)
 
 ///|
 /// Calls `Bun.BunServer.prototype.reload()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn BunServer::reload(self : BunServer, options : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    bun_bunserver_reload(self, options)
-    @JsRuntime.undefined()
-  }))
+pub fn BunServer::reload(
+  self : BunServer,
+  options : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      bun_bunserver_reload(self, options)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1941,10 +2721,12 @@ extern "js" fn bun_bunserver_ref_(bunserver_self : BunServer) -> Unit =
 /// Calls `Bun.BunServer.prototype.ref()`.
 /// Docs: https://bun.sh/docs/api/utils
 pub fn BunServer::ref_(self : BunServer) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    bun_bunserver_ref_(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      bun_bunserver_ref_(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1955,68 +2737,145 @@ extern "js" fn bun_bunserver_unref(bunserver_self : BunServer) -> Unit =
 /// Calls `Bun.BunServer.prototype.unref()`.
 /// Docs: https://bun.sh/docs/api/utils
 pub fn BunServer::unref(self : BunServer) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    bun_bunserver_unref(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      bun_bunserver_unref(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_bunserver_upgrade(bunserver_self : BunServer, request : @Fetch.Request, options : @JsRuntime.Any) -> Bool =
+extern "js" fn bun_bunserver_upgrade(
+  bunserver_self : BunServer,
+  request : @Fetch.Request,
+  options : @JsRuntime.Any,
+) -> Bool =
   #| (bunserver_self, request, options) => (options === undefined ? bunserver_self.upgrade(request) : bunserver_self.upgrade(request, options))
 
 ///|
 /// Calls `Bun.BunServer.prototype.upgrade()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn BunServer::upgrade(self : BunServer, request : @Fetch.Request, options? : @JsRuntime.Any) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bunserver_upgrade(self, request, @JsRuntime.from_option_undef(options))) }))
+pub fn BunServer::upgrade(
+  self : BunServer,
+  request : @Fetch.Request,
+  options? : @JsRuntime.Any,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bun_bunserver_upgrade(
+          self,
+          request,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_bunserver_publish(bunserver_self : BunServer, topic : String, data : Bytes, compress : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn bun_bunserver_publish(
+  bunserver_self : BunServer,
+  topic : String,
+  data : Bytes,
+  compress : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (bunserver_self, topic, data, compress) => (((compress === undefined ? bunserver_self.publish(topic, data) : bunserver_self.publish(topic, data, compress))) | 0)
 
 ///|
 /// Calls `Bun.BunServer.prototype.publish()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn BunServer::publish(self : BunServer, topic : String, data : Bytes, compress? : Bool) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bunserver_publish(self, topic, data, @JsRuntime.from_option_undef(compress))) })))
+pub fn BunServer::publish(
+  self : BunServer,
+  topic : String,
+  data : Bytes,
+  compress? : Bool,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          bun_bunserver_publish(
+            self,
+            topic,
+            data,
+            @JsRuntime.from_option_undef(compress),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bun_bunserver_subscriber_count(bunserver_self : BunServer, topic : String) -> @JsRuntime.Any =
+extern "js" fn bun_bunserver_subscriber_count(
+  bunserver_self : BunServer,
+  topic : String,
+) -> @JsRuntime.Any =
   #| (bunserver_self, topic) => ((bunserver_self.subscriberCount(topic)) | 0)
 
 ///|
 /// Calls `Bun.BunServer.prototype.subscriberCount()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn BunServer::subscriber_count(self : BunServer, topic : String) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bunserver_subscriber_count(self, topic)) })))
+pub fn BunServer::subscriber_count(
+  self : BunServer,
+  topic : String,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(bun_bunserver_subscriber_count(self, topic))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bun_bunserver_request_ip(bunserver_self : BunServer, request : @Fetch.Request) -> @JsRuntime.Any =
+extern "js" fn bun_bunserver_request_ip(
+  bunserver_self : BunServer,
+  request : @Fetch.Request,
+) -> @JsRuntime.Any =
   #| (bunserver_self, request) => bunserver_self.requestIP(request)
 
 ///|
 /// Calls `Bun.BunServer.prototype.requestIP()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn BunServer::request_ip(self : BunServer, request : @Fetch.Request) -> SocketAddress? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_bunserver_request_ip(self, request)) })))
+pub fn BunServer::request_ip(
+  self : BunServer,
+  request : @Fetch.Request,
+) -> SocketAddress? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(bun_bunserver_request_ip(self, request))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bun_bunserver_timeout(bunserver_self : BunServer, request : @Fetch.Request, seconds : Int) -> Unit =
+extern "js" fn bun_bunserver_timeout(
+  bunserver_self : BunServer,
+  request : @Fetch.Request,
+  seconds : Int32,
+) -> Unit =
   #| (bunserver_self, request, seconds) => bunserver_self.timeout(request, seconds)
 
 ///|
 /// Calls `Bun.BunServer.prototype.timeout()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn BunServer::timeout(self : BunServer, request : @Fetch.Request, seconds : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    bun_bunserver_timeout(self, request, seconds)
-    @JsRuntime.undefined()
-  }))
+pub fn BunServer::timeout(
+  self : BunServer,
+  request : @Fetch.Request,
+  seconds : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      bun_bunserver_timeout(self, request, seconds)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -2033,7 +2892,7 @@ pub fn CookieMap::as_any(self : CookieMap) -> @JsRuntime.Any = "%identity"
 ///|
 /// `CookieMap` implements `@JsRuntime.JsValue`.
 /// Docs: https://bun.sh/docs/api/utils
-pub impl @JsRuntime.JsValue for CookieMap with as_any(self : CookieMap) {
+pub impl @JsRuntime.JsValue for CookieMap with fn as_any(self : CookieMap) {
   self.as_any()
 }
 
@@ -2063,79 +2922,135 @@ extern "js" fn bun_cookiemap_new(init : @JsRuntime.Any) -> CookieMap =
 /// Docs: https://bun.sh/docs/api/utils
 pub fn CookieMap::new(init? : String) -> CookieMap raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_cookiemap_new(@JsRuntime.from_option_undef(init))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bun_cookiemap_new(@JsRuntime.from_option_undef(init)))
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_cookiemap_get_size(cookiemap_self : CookieMap) -> @JsRuntime.Any =
+extern "js" fn bun_cookiemap_get_size(
+  cookiemap_self : CookieMap,
+) -> @JsRuntime.Any =
   #| (cookiemap_self) => ((cookiemap_self.size) | 0)
 
 ///|
 /// Reads `Bun.CookieMap.prototype.size`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn CookieMap::size(self : CookieMap) -> Int {
+pub fn CookieMap::size(self : CookieMap) -> Int32 {
   @JsRuntime.to_int32(bun_cookiemap_get_size(self))
 }
 
 ///|
-extern "js" fn bun_cookiemap_get(cookiemap_self : CookieMap, name : String) -> @JsRuntime.Any =
+extern "js" fn bun_cookiemap_get(
+  cookiemap_self : CookieMap,
+  name : String,
+) -> @JsRuntime.Any =
   #| (cookiemap_self, name) => cookiemap_self.get(name)
 
 ///|
 /// Calls `Bun.CookieMap.prototype.get()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn CookieMap::get(self : CookieMap, name : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_cookiemap_get(self, name)) })))
+pub fn CookieMap::get(
+  self : CookieMap,
+  name : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(bun_cookiemap_get(self, name))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bun_cookiemap_has(cookiemap_self : CookieMap, name : String) -> Bool =
+extern "js" fn bun_cookiemap_has(
+  cookiemap_self : CookieMap,
+  name : String,
+) -> Bool =
   #| (cookiemap_self, name) => cookiemap_self.has(name)
 
 ///|
 /// Calls `Bun.CookieMap.prototype.has()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn CookieMap::has(self : CookieMap, name : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_cookiemap_has(self, name)) }))
+pub fn CookieMap::has(
+  self : CookieMap,
+  name : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bun_cookiemap_has(self, name))
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_cookiemap_set(cookiemap_self : CookieMap, name : String, value : String) -> Unit =
+extern "js" fn bun_cookiemap_set(
+  cookiemap_self : CookieMap,
+  name : String,
+  value : String,
+) -> Unit =
   #| (cookiemap_self, name, value) => cookiemap_self.set(name, value)
 
 ///|
 /// Calls `Bun.CookieMap.prototype.set()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn CookieMap::set(self : CookieMap, name : String, value : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    bun_cookiemap_set(self, name, value)
-    @JsRuntime.undefined()
-  }))
+pub fn CookieMap::set(
+  self : CookieMap,
+  name : String,
+  value : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      bun_cookiemap_set(self, name, value)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_cookiemap_delete_(cookiemap_self : CookieMap, name : String) -> Unit =
+extern "js" fn bun_cookiemap_delete_(
+  cookiemap_self : CookieMap,
+  name : String,
+) -> Unit =
   #| (cookiemap_self, name) => cookiemap_self.delete(name)
 
 ///|
 /// Calls `Bun.CookieMap.prototype.delete()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn CookieMap::delete_(self : CookieMap, name : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    bun_cookiemap_delete_(self, name)
-    @JsRuntime.undefined()
-  }))
+pub fn CookieMap::delete_(
+  self : CookieMap,
+  name : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      bun_cookiemap_delete_(self, name)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_cookiemap_to_set_cookie_headers(cookiemap_self : CookieMap) -> FixedArray[String] =
+extern "js" fn bun_cookiemap_to_set_cookie_headers(
+  cookiemap_self : CookieMap,
+) -> FixedArray[String] =
   #| (cookiemap_self) => cookiemap_self.toSetCookieHeaders()
 
 ///|
 /// Calls `Bun.CookieMap.prototype.toSetCookieHeaders()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn CookieMap::to_set_cookie_headers(self : CookieMap) -> Array[String] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_cookiemap_to_set_cookie_headers(self)) })))
+pub fn CookieMap::to_set_cookie_headers(
+  self : CookieMap,
+) -> Array[String] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(bun_cookiemap_to_set_cookie_headers(self))
+      }),
+    ),
+  )
 }
 
 ///|
@@ -2152,18 +3067,20 @@ pub fn Subprocess::as_any(self : Subprocess) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Subprocess` implements `@JsRuntime.JsValue`.
 /// Docs: https://bun.sh/docs/api/utils
-pub impl @JsRuntime.JsValue for Subprocess with as_any(self : Subprocess) {
+pub impl @JsRuntime.JsValue for Subprocess with fn as_any(self : Subprocess) {
   self.as_any()
 }
 
 ///|
-extern "js" fn bun_subprocess_get_pid(subprocess_self : Subprocess) -> @JsRuntime.Any =
+extern "js" fn bun_subprocess_get_pid(
+  subprocess_self : Subprocess,
+) -> @JsRuntime.Any =
   #| (subprocess_self) => ((subprocess_self.pid) | 0)
 
 ///|
 /// Reads `Bun.Subprocess.prototype.pid`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn Subprocess::pid(self : Subprocess) -> Int {
+pub fn Subprocess::pid(self : Subprocess) -> Int32 {
   @JsRuntime.to_int32(bun_subprocess_get_pid(self))
 }
 
@@ -2179,18 +3096,28 @@ pub fn Subprocess::killed(self : Subprocess) -> Bool {
 }
 
 ///|
-extern "js" fn bun_subprocess_get_exit_code(subprocess_self : Subprocess) -> @JsRuntime.Any =
+extern "js" fn bun_subprocess_get_exit_code(
+  subprocess_self : Subprocess,
+) -> @JsRuntime.Any =
   #| (subprocess_self) => ((x) => (x == null ? undefined : (x | 0)))(subprocess_self.exitCode)
 
 ///|
 /// Reads `Bun.Subprocess.prototype.exitCode`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn Subprocess::exit_code(self : Subprocess) -> Int? {
-  (match (@JsRuntime.identity_option(bun_subprocess_get_exit_code(self)) : @JsRuntime.Any?) { None => None; Some(v) => Some(@JsRuntime.to_int32(v)) })
+pub fn Subprocess::exit_code(self : Subprocess) -> Int32? {
+  match
+    (
+      @JsRuntime.identity_option(bun_subprocess_get_exit_code(self)) :
+      @JsRuntime.Any?) {
+    None => None
+    Some(v) => Some(@JsRuntime.to_int32(v))
+  }
 }
 
 ///|
-extern "js" fn bun_subprocess_get_signal_code(subprocess_self : Subprocess) -> @JsRuntime.Any =
+extern "js" fn bun_subprocess_get_signal_code(
+  subprocess_self : Subprocess,
+) -> @JsRuntime.Any =
   #| (subprocess_self) => subprocess_self.signalCode
 
 ///|
@@ -2201,18 +3128,26 @@ pub fn Subprocess::signal_code(self : Subprocess) -> String? {
 }
 
 ///|
-extern "js" fn bun_subprocess_get_exited(subprocess_self : Subprocess) -> @JsRuntime.Promise[@JsRuntime.Any] =
+extern "js" fn bun_subprocess_get_exited(
+  subprocess_self : Subprocess,
+) -> @JsRuntime.Promise[@JsRuntime.Any] =
   #| (subprocess_self) => subprocess_self.exited.then((x) => (x | 0))
 
 ///|
 /// Reads `Bun.Subprocess.prototype.exited`.
 /// Docs: https://bun.sh/docs/api/utils
-pub async fn Subprocess::exited(self : Subprocess) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.try_promise(fn() { bun_subprocess_get_exited(self) }).wait())
+pub async fn Subprocess::exited(
+  self : Subprocess,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.try_promise(fn() { bun_subprocess_get_exited(self) }).wait(),
+  )
 }
 
 ///|
-extern "js" fn bun_subprocess_get_stdout(subprocess_self : Subprocess) -> @JsRuntime.Any =
+extern "js" fn bun_subprocess_get_stdout(
+  subprocess_self : Subprocess,
+) -> @JsRuntime.Any =
   #| (subprocess_self) => subprocess_self.stdout
 
 ///|
@@ -2223,7 +3158,9 @@ pub fn Subprocess::stdout(self : Subprocess) -> @Streams.ReadableStream? {
 }
 
 ///|
-extern "js" fn bun_subprocess_get_stderr(subprocess_self : Subprocess) -> @JsRuntime.Any =
+extern "js" fn bun_subprocess_get_stderr(
+  subprocess_self : Subprocess,
+) -> @JsRuntime.Any =
   #| (subprocess_self) => subprocess_self.stderr
 
 ///|
@@ -2234,7 +3171,9 @@ pub fn Subprocess::stderr(self : Subprocess) -> @Streams.ReadableStream? {
 }
 
 ///|
-extern "js" fn bun_subprocess_get_stdin(subprocess_self : Subprocess) -> @JsRuntime.Any =
+extern "js" fn bun_subprocess_get_stdin(
+  subprocess_self : Subprocess,
+) -> @JsRuntime.Any =
   #| (subprocess_self) => subprocess_self.stdin
 
 ///|
@@ -2245,17 +3184,25 @@ pub fn Subprocess::stdin(self : Subprocess) -> FileSink? {
 }
 
 ///|
-extern "js" fn bun_subprocess_kill(subprocess_self : Subprocess, exit_code : @JsRuntime.Any) -> Unit =
+extern "js" fn bun_subprocess_kill(
+  subprocess_self : Subprocess,
+  exit_code : @JsRuntime.Any,
+) -> Unit =
   #| (subprocess_self, exit_code) => (exit_code === undefined ? subprocess_self.kill() : subprocess_self.kill(exit_code))
 
 ///|
 /// Calls `Bun.Subprocess.prototype.kill()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn Subprocess::kill(self : Subprocess, exit_code? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    bun_subprocess_kill(self, @JsRuntime.from_option_undef(exit_code))
-    @JsRuntime.undefined()
-  }))
+pub fn Subprocess::kill(
+  self : Subprocess,
+  exit_code? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      bun_subprocess_kill(self, @JsRuntime.from_option_undef(exit_code))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -2266,10 +3213,12 @@ extern "js" fn bun_subprocess_ref_(subprocess_self : Subprocess) -> Unit =
 /// Calls `Bun.Subprocess.prototype.ref()`.
 /// Docs: https://bun.sh/docs/api/utils
 pub fn Subprocess::ref_(self : Subprocess) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    bun_subprocess_ref_(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      bun_subprocess_ref_(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -2280,10 +3229,12 @@ extern "js" fn bun_subprocess_unref(subprocess_self : Subprocess) -> Unit =
 /// Calls `Bun.Subprocess.prototype.unref()`.
 /// Docs: https://bun.sh/docs/api/utils
 pub fn Subprocess::unref(self : Subprocess) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    bun_subprocess_unref(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      bun_subprocess_unref(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -2300,7 +3251,7 @@ pub fn Transpiler::as_any(self : Transpiler) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Transpiler` implements `@JsRuntime.JsValue`.
 /// Docs: https://bun.sh/docs/api/utils
-pub impl @JsRuntime.JsValue for Transpiler with as_any(self : Transpiler) {
+pub impl @JsRuntime.JsValue for Transpiler with fn as_any(self : Transpiler) {
   self.as_any()
 }
 
@@ -2321,7 +3272,11 @@ pub fn[S : @JsRuntime.JsValue] Transpiler::cast(value : S) -> Transpiler? {
 }
 
 ///|
-extern "js" fn bun_transpiler_new(loader : @JsRuntime.Any, target : @JsRuntime.Any, minify_whitespace : @JsRuntime.Any) -> Transpiler =
+extern "js" fn bun_transpiler_new(
+  loader : @JsRuntime.Any,
+  target : @JsRuntime.Any,
+  minify_whitespace : @JsRuntime.Any,
+) -> Transpiler =
   #| (loader, target, minify_whitespace) => {
   #|   let _i;
   #|   if (loader !== undefined) (_i || (_i = {})).loader = loader;
@@ -2334,53 +3289,117 @@ extern "js" fn bun_transpiler_new(loader : @JsRuntime.Any, target : @JsRuntime.A
 /// Creates a `Bun.Transpiler` (`new Bun.Transpiler(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn Transpiler::new(loader? : String, target? : String, minify_whitespace? : Bool) -> Transpiler raise @JsRuntime.JsError {
+pub fn Transpiler::new(
+  loader? : String,
+  target? : String,
+  minify_whitespace? : Bool,
+) -> Transpiler raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_transpiler_new(@JsRuntime.from_option_undef(loader), @JsRuntime.from_option_undef(target), @JsRuntime.from_option_undef(minify_whitespace))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bun_transpiler_new(
+          @JsRuntime.from_option_undef(loader),
+          @JsRuntime.from_option_undef(target),
+          @JsRuntime.from_option_undef(minify_whitespace),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_transpiler_transform(transpiler_self : Transpiler, code : String, loader : @JsRuntime.Any) -> @JsRuntime.Promise[String] =
+extern "js" fn bun_transpiler_transform(
+  transpiler_self : Transpiler,
+  code : String,
+  loader : @JsRuntime.Any,
+) -> @JsRuntime.Promise[String] =
   #| (transpiler_self, code, loader) => (loader === undefined ? transpiler_self.transform(code) : transpiler_self.transform(code, loader))
 
 ///|
 /// Calls `Bun.Transpiler.prototype.transform()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub async fn Transpiler::transform(self : Transpiler, code : String, loader? : String) -> String raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { bun_transpiler_transform(self, code, @JsRuntime.from_option_undef(loader)) }).wait()
+pub async fn Transpiler::transform(
+  self : Transpiler,
+  code : String,
+  loader? : String,
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    bun_transpiler_transform(self, code, @JsRuntime.from_option_undef(loader))
+  }).wait()
 }
 
 ///|
-extern "js" fn bun_transpiler_transform_sync(transpiler_self : Transpiler, code : String, loader : @JsRuntime.Any) -> String =
+extern "js" fn bun_transpiler_transform_sync(
+  transpiler_self : Transpiler,
+  code : String,
+  loader : @JsRuntime.Any,
+) -> String =
   #| (transpiler_self, code, loader) => (loader === undefined ? transpiler_self.transformSync(code) : transpiler_self.transformSync(code, loader))
 
 ///|
 /// Calls `Bun.Transpiler.prototype.transformSync()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn Transpiler::transform_sync(self : Transpiler, code : String, loader? : String) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_transpiler_transform_sync(self, code, @JsRuntime.from_option_undef(loader))) }))
+pub fn Transpiler::transform_sync(
+  self : Transpiler,
+  code : String,
+  loader? : String,
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bun_transpiler_transform_sync(
+          self,
+          code,
+          @JsRuntime.from_option_undef(loader),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_transpiler_scan(transpiler_self : Transpiler, code : String) -> @JsRuntime.Any =
+extern "js" fn bun_transpiler_scan(
+  transpiler_self : Transpiler,
+  code : String,
+) -> @JsRuntime.Any =
   #| (transpiler_self, code) => transpiler_self.scan(code)
 
 ///|
 /// Calls `Bun.Transpiler.prototype.scan()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn Transpiler::scan(self : Transpiler, code : String) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_transpiler_scan(self, code)) }))
+pub fn Transpiler::scan(
+  self : Transpiler,
+  code : String,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bun_transpiler_scan(self, code))
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_transpiler_scan_imports(transpiler_self : Transpiler, code : String) -> FixedArray[TranspilerImport] =
+extern "js" fn bun_transpiler_scan_imports(
+  transpiler_self : Transpiler,
+  code : String,
+) -> FixedArray[TranspilerImport] =
   #| (transpiler_self, code) => transpiler_self.scanImports(code)
 
 ///|
 /// Calls `Bun.Transpiler.prototype.scanImports()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn Transpiler::scan_imports(self : Transpiler, code : String) -> Array[TranspilerImport] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_transpiler_scan_imports(self, code)) })))
+pub fn Transpiler::scan_imports(
+  self : Transpiler,
+  code : String,
+) -> Array[TranspilerImport] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(bun_transpiler_scan_imports(self, code))
+      }),
+    ),
+  )
 }
 
 ///|
@@ -2397,7 +3416,7 @@ pub fn CryptoHasher::as_any(self : CryptoHasher) -> @JsRuntime.Any = "%identity"
 ///|
 /// `CryptoHasher` implements `@JsRuntime.JsValue`.
 /// Docs: https://bun.sh/docs/api/utils
-pub impl @JsRuntime.JsValue for CryptoHasher with as_any(self : CryptoHasher) {
+pub impl @JsRuntime.JsValue for CryptoHasher with fn as_any(self : CryptoHasher) {
   self.as_any()
 }
 
@@ -2418,20 +3437,34 @@ pub fn[S : @JsRuntime.JsValue] CryptoHasher::cast(value : S) -> CryptoHasher? {
 }
 
 ///|
-extern "js" fn bun_cryptohasher_new(algorithm : String, key : @JsRuntime.Any) -> CryptoHasher =
+extern "js" fn bun_cryptohasher_new(
+  algorithm : String,
+  key : @JsRuntime.Any,
+) -> CryptoHasher =
   #| (algorithm, key) => (key === undefined ? new Bun.CryptoHasher(algorithm) : new Bun.CryptoHasher(algorithm, key))
 
 ///|
 /// Creates a `Bun.CryptoHasher` (`new Bun.CryptoHasher(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn CryptoHasher::new(algorithm : String, key? : Bytes) -> CryptoHasher raise @JsRuntime.JsError {
+pub fn CryptoHasher::new(
+  algorithm : String,
+  key? : Bytes,
+) -> CryptoHasher raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_cryptohasher_new(algorithm, @JsRuntime.from_option_undef(key))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bun_cryptohasher_new(algorithm, @JsRuntime.from_option_undef(key)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_cryptohasher_get_algorithm(cryptohasher_self : CryptoHasher) -> String =
+extern "js" fn bun_cryptohasher_get_algorithm(
+  cryptohasher_self : CryptoHasher,
+) -> String =
   #| (cryptohasher_self) => cryptohasher_self.algorithm
 
 ///|
@@ -2442,47 +3475,73 @@ pub fn CryptoHasher::algorithm(self : CryptoHasher) -> String {
 }
 
 ///|
-extern "js" fn bun_cryptohasher_get_byte_length(cryptohasher_self : CryptoHasher) -> @JsRuntime.Any =
+extern "js" fn bun_cryptohasher_get_byte_length(
+  cryptohasher_self : CryptoHasher,
+) -> @JsRuntime.Any =
   #| (cryptohasher_self) => ((cryptohasher_self.byteLength) | 0)
 
 ///|
 /// Reads `Bun.CryptoHasher.prototype.byteLength`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn CryptoHasher::byte_length(self : CryptoHasher) -> Int {
+pub fn CryptoHasher::byte_length(self : CryptoHasher) -> Int32 {
   @JsRuntime.to_int32(bun_cryptohasher_get_byte_length(self))
 }
 
 ///|
-extern "js" fn bun_cryptohasher_update(cryptohasher_self : CryptoHasher, input : Bytes) -> CryptoHasher =
+extern "js" fn bun_cryptohasher_update(
+  cryptohasher_self : CryptoHasher,
+  input : Bytes,
+) -> CryptoHasher =
   #| (cryptohasher_self, input) => cryptohasher_self.update(input)
 
 ///|
 /// Calls `Bun.CryptoHasher.prototype.update()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn CryptoHasher::update(self : CryptoHasher, input : Bytes) -> CryptoHasher raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_cryptohasher_update(self, input)) }))
+pub fn CryptoHasher::update(
+  self : CryptoHasher,
+  input : Bytes,
+) -> CryptoHasher raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bun_cryptohasher_update(self, input))
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_cryptohasher_digest(cryptohasher_self : CryptoHasher) -> Bytes =
+extern "js" fn bun_cryptohasher_digest(
+  cryptohasher_self : CryptoHasher,
+) -> Bytes =
   #| (cryptohasher_self) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(cryptohasher_self.digest())
 
 ///|
 /// Calls `Bun.CryptoHasher.prototype.digest()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn CryptoHasher::digest(self : CryptoHasher) -> Bytes raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_cryptohasher_digest(self)) }))
+pub fn CryptoHasher::digest(
+  self : CryptoHasher,
+) -> Bytes raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bun_cryptohasher_digest(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_cryptohasher_copy(cryptohasher_self : CryptoHasher) -> CryptoHasher =
+extern "js" fn bun_cryptohasher_copy(
+  cryptohasher_self : CryptoHasher,
+) -> CryptoHasher =
   #| (cryptohasher_self) => cryptohasher_self.copy()
 
 ///|
 /// Calls `Bun.CryptoHasher.prototype.copy()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn CryptoHasher::copy(self : CryptoHasher) -> CryptoHasher raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_cryptohasher_copy(self)) }))
+pub fn CryptoHasher::copy(
+  self : CryptoHasher,
+) -> CryptoHasher raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_cryptohasher_copy(self)) }),
+  )
 }
 
 ///|
@@ -2499,34 +3558,42 @@ pub fn SyncSubprocess::as_any(self : SyncSubprocess) -> @JsRuntime.Any = "%ident
 ///|
 /// `SyncSubprocess` implements `@JsRuntime.JsValue`.
 /// Docs: https://bun.sh/docs/api/utils
-pub impl @JsRuntime.JsValue for SyncSubprocess with as_any(self : SyncSubprocess) {
+pub impl @JsRuntime.JsValue for SyncSubprocess with fn as_any(
+  self : SyncSubprocess,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn bun_syncsubprocess_get_pid(syncsubprocess_self : SyncSubprocess) -> @JsRuntime.Any =
+extern "js" fn bun_syncsubprocess_get_pid(
+  syncsubprocess_self : SyncSubprocess,
+) -> @JsRuntime.Any =
   #| (syncsubprocess_self) => ((syncsubprocess_self.pid) | 0)
 
 ///|
 /// Reads `Bun.SyncSubprocess.prototype.pid`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn SyncSubprocess::pid(self : SyncSubprocess) -> Int {
+pub fn SyncSubprocess::pid(self : SyncSubprocess) -> Int32 {
   @JsRuntime.to_int32(bun_syncsubprocess_get_pid(self))
 }
 
 ///|
-extern "js" fn bun_syncsubprocess_get_exit_code(syncsubprocess_self : SyncSubprocess) -> @JsRuntime.Any =
+extern "js" fn bun_syncsubprocess_get_exit_code(
+  syncsubprocess_self : SyncSubprocess,
+) -> @JsRuntime.Any =
   #| (syncsubprocess_self) => ((syncsubprocess_self.exitCode) | 0)
 
 ///|
 /// Reads `Bun.SyncSubprocess.prototype.exitCode`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn SyncSubprocess::exit_code(self : SyncSubprocess) -> Int {
+pub fn SyncSubprocess::exit_code(self : SyncSubprocess) -> Int32 {
   @JsRuntime.to_int32(bun_syncsubprocess_get_exit_code(self))
 }
 
 ///|
-extern "js" fn bun_syncsubprocess_get_success(syncsubprocess_self : SyncSubprocess) -> Bool =
+extern "js" fn bun_syncsubprocess_get_success(
+  syncsubprocess_self : SyncSubprocess,
+) -> Bool =
   #| (syncsubprocess_self) => syncsubprocess_self.success
 
 ///|
@@ -2537,7 +3604,9 @@ pub fn SyncSubprocess::success(self : SyncSubprocess) -> Bool {
 }
 
 ///|
-extern "js" fn bun_syncsubprocess_get_stdout(syncsubprocess_self : SyncSubprocess) -> Bytes =
+extern "js" fn bun_syncsubprocess_get_stdout(
+  syncsubprocess_self : SyncSubprocess,
+) -> Bytes =
   #| (syncsubprocess_self) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(syncsubprocess_self.stdout)
 
 ///|
@@ -2548,7 +3617,9 @@ pub fn SyncSubprocess::stdout(self : SyncSubprocess) -> Bytes {
 }
 
 ///|
-extern "js" fn bun_syncsubprocess_get_stderr(syncsubprocess_self : SyncSubprocess) -> Bytes =
+extern "js" fn bun_syncsubprocess_get_stderr(
+  syncsubprocess_self : SyncSubprocess,
+) -> Bytes =
   #| (syncsubprocess_self) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(syncsubprocess_self.stderr)
 
 ///|
@@ -2572,7 +3643,9 @@ pub fn ArrayBufferSink::as_any(self : ArrayBufferSink) -> @JsRuntime.Any = "%ide
 ///|
 /// `ArrayBufferSink` implements `@JsRuntime.JsValue`.
 /// Docs: https://bun.sh/docs/api/utils
-pub impl @JsRuntime.JsValue for ArrayBufferSink with as_any(self : ArrayBufferSink) {
+pub impl @JsRuntime.JsValue for ArrayBufferSink with fn as_any(
+  self : ArrayBufferSink,
+) {
   self.as_any()
 }
 
@@ -2583,7 +3656,9 @@ extern "js" fn bun_arraybuffersink_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof Bun.ArrayBufferSink` (`None` on hosts without it).
 /// Docs: https://bun.sh/docs/api/utils
-pub fn[S : @JsRuntime.JsValue] ArrayBufferSink::cast(value : S) -> ArrayBufferSink? {
+pub fn[S : @JsRuntime.JsValue] ArrayBufferSink::cast(
+  value : S,
+) -> ArrayBufferSink? {
   let raw = value.as_any()
   if bun_arraybuffersink_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -2602,11 +3677,18 @@ extern "js" fn bun_arraybuffersink_new() -> ArrayBufferSink =
 /// Docs: https://bun.sh/docs/api/utils
 pub fn ArrayBufferSink::new() -> ArrayBufferSink raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_arraybuffersink_new()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_arraybuffersink_new()) }),
+  )
 }
 
 ///|
-extern "js" fn bun_arraybuffersink_start(arraybuffersink_self : ArrayBufferSink, high_water_mark : @JsRuntime.Any, stream : @JsRuntime.Any, as_uint8_array : @JsRuntime.Any) -> Unit =
+extern "js" fn bun_arraybuffersink_start(
+  arraybuffersink_self : ArrayBufferSink,
+  high_water_mark : @JsRuntime.Any,
+  stream : @JsRuntime.Any,
+  as_uint8_array : @JsRuntime.Any,
+) -> Unit =
   #| (arraybuffersink_self, high_water_mark, stream, as_uint8_array) => {
   #|   let _i;
   #|   if (high_water_mark !== undefined) (_i || (_i = {})).highWaterMark = high_water_mark;
@@ -2618,44 +3700,84 @@ extern "js" fn bun_arraybuffersink_start(arraybuffersink_self : ArrayBufferSink,
 ///|
 /// Calls `Bun.ArrayBufferSink.prototype.start()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn ArrayBufferSink::start(self : ArrayBufferSink, high_water_mark? : Int, stream? : Bool, as_uint8_array? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    bun_arraybuffersink_start(self, @JsRuntime.from_option_undef(high_water_mark), @JsRuntime.from_option_undef(stream), @JsRuntime.from_option_undef(as_uint8_array))
-    @JsRuntime.undefined()
-  }))
+pub fn ArrayBufferSink::start(
+  self : ArrayBufferSink,
+  high_water_mark? : Int32,
+  stream? : Bool,
+  as_uint8_array? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      bun_arraybuffersink_start(
+        self,
+        @JsRuntime.from_option_undef(high_water_mark),
+        @JsRuntime.from_option_undef(stream),
+        @JsRuntime.from_option_undef(as_uint8_array),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_arraybuffersink_write(arraybuffersink_self : ArrayBufferSink, chunk : Bytes) -> @JsRuntime.Any =
+extern "js" fn bun_arraybuffersink_write(
+  arraybuffersink_self : ArrayBufferSink,
+  chunk : Bytes,
+) -> @JsRuntime.Any =
   #| (arraybuffersink_self, chunk) => ((arraybuffersink_self.write(chunk)) | 0)
 
 ///|
 /// Calls `Bun.ArrayBufferSink.prototype.write()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn ArrayBufferSink::write(self : ArrayBufferSink, chunk : Bytes) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_arraybuffersink_write(self, chunk)) })))
+pub fn ArrayBufferSink::write(
+  self : ArrayBufferSink,
+  chunk : Bytes,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(bun_arraybuffersink_write(self, chunk))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bun_arraybuffersink_flush(arraybuffersink_self : ArrayBufferSink) -> @JsRuntime.Any =
+extern "js" fn bun_arraybuffersink_flush(
+  arraybuffersink_self : ArrayBufferSink,
+) -> @JsRuntime.Any =
   #| (arraybuffersink_self) => arraybuffersink_self.flush()
 
 ///|
 /// Calls `Bun.ArrayBufferSink.prototype.flush()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn ArrayBufferSink::flush(self : ArrayBufferSink) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_arraybuffersink_flush(self)) }))
+pub fn ArrayBufferSink::flush(
+  self : ArrayBufferSink,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bun_arraybuffersink_flush(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_arraybuffersink_end(arraybuffersink_self : ArrayBufferSink) -> Bytes =
+extern "js" fn bun_arraybuffersink_end(
+  arraybuffersink_self : ArrayBufferSink,
+) -> Bytes =
   #| (arraybuffersink_self) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(arraybuffersink_self.end())
 
 ///|
 /// Calls `Bun.ArrayBufferSink.prototype.end()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn ArrayBufferSink::end(self : ArrayBufferSink) -> Bytes raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_arraybuffersink_end(self)) }))
+pub fn ArrayBufferSink::end(
+  self : ArrayBufferSink,
+) -> Bytes raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bun_arraybuffersink_end(self))
+    }),
+  )
 }
 
 ///|
@@ -2672,23 +3794,29 @@ pub fn ServerWebSocket::as_any(self : ServerWebSocket) -> @JsRuntime.Any = "%ide
 ///|
 /// `ServerWebSocket` implements `@JsRuntime.JsValue`.
 /// Docs: https://bun.sh/docs/api/utils
-pub impl @JsRuntime.JsValue for ServerWebSocket with as_any(self : ServerWebSocket) {
+pub impl @JsRuntime.JsValue for ServerWebSocket with fn as_any(
+  self : ServerWebSocket,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn bun_serverwebsocket_get_ready_state(serverwebsocket_self : ServerWebSocket) -> @JsRuntime.Any =
+extern "js" fn bun_serverwebsocket_get_ready_state(
+  serverwebsocket_self : ServerWebSocket,
+) -> @JsRuntime.Any =
   #| (serverwebsocket_self) => ((serverwebsocket_self.readyState) | 0)
 
 ///|
 /// Reads `Bun.ServerWebSocket.prototype.readyState`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn ServerWebSocket::ready_state(self : ServerWebSocket) -> Int {
+pub fn ServerWebSocket::ready_state(self : ServerWebSocket) -> Int32 {
   @JsRuntime.to_int32(bun_serverwebsocket_get_ready_state(self))
 }
 
 ///|
-extern "js" fn bun_serverwebsocket_get_remote_address(serverwebsocket_self : ServerWebSocket) -> String =
+extern "js" fn bun_serverwebsocket_get_remote_address(
+  serverwebsocket_self : ServerWebSocket,
+) -> String =
   #| (serverwebsocket_self) => serverwebsocket_self.remoteAddress
 
 ///|
@@ -2699,133 +3827,286 @@ pub fn ServerWebSocket::remote_address(self : ServerWebSocket) -> String {
 }
 
 ///|
-extern "js" fn bun_serverwebsocket_send(serverwebsocket_self : ServerWebSocket, data : String, compress : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn bun_serverwebsocket_send(
+  serverwebsocket_self : ServerWebSocket,
+  data : String,
+  compress : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (serverwebsocket_self, data, compress) => (((compress === undefined ? serverwebsocket_self.send(data) : serverwebsocket_self.send(data, compress))) | 0)
 
 ///|
 /// Calls `Bun.ServerWebSocket.prototype.send()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn ServerWebSocket::send(self : ServerWebSocket, data : String, compress? : Bool) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_serverwebsocket_send(self, data, @JsRuntime.from_option_undef(compress))) })))
+pub fn ServerWebSocket::send(
+  self : ServerWebSocket,
+  data : String,
+  compress? : Bool,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          bun_serverwebsocket_send(
+            self,
+            data,
+            @JsRuntime.from_option_undef(compress),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bun_serverwebsocket_send_text(serverwebsocket_self : ServerWebSocket, data : String, compress : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn bun_serverwebsocket_send_text(
+  serverwebsocket_self : ServerWebSocket,
+  data : String,
+  compress : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (serverwebsocket_self, data, compress) => (((compress === undefined ? serverwebsocket_self.sendText(data) : serverwebsocket_self.sendText(data, compress))) | 0)
 
 ///|
 /// Calls `Bun.ServerWebSocket.prototype.sendText()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn ServerWebSocket::send_text(self : ServerWebSocket, data : String, compress? : Bool) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_serverwebsocket_send_text(self, data, @JsRuntime.from_option_undef(compress))) })))
+pub fn ServerWebSocket::send_text(
+  self : ServerWebSocket,
+  data : String,
+  compress? : Bool,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          bun_serverwebsocket_send_text(
+            self,
+            data,
+            @JsRuntime.from_option_undef(compress),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bun_serverwebsocket_send_binary(serverwebsocket_self : ServerWebSocket, data : Bytes, compress : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn bun_serverwebsocket_send_binary(
+  serverwebsocket_self : ServerWebSocket,
+  data : Bytes,
+  compress : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (serverwebsocket_self, data, compress) => (((compress === undefined ? serverwebsocket_self.sendBinary(data) : serverwebsocket_self.sendBinary(data, compress))) | 0)
 
 ///|
 /// Calls `Bun.ServerWebSocket.prototype.sendBinary()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn ServerWebSocket::send_binary(self : ServerWebSocket, data : Bytes, compress? : Bool) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_serverwebsocket_send_binary(self, data, @JsRuntime.from_option_undef(compress))) })))
+pub fn ServerWebSocket::send_binary(
+  self : ServerWebSocket,
+  data : Bytes,
+  compress? : Bool,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          bun_serverwebsocket_send_binary(
+            self,
+            data,
+            @JsRuntime.from_option_undef(compress),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bun_serverwebsocket_close(serverwebsocket_self : ServerWebSocket, code : @JsRuntime.Any, reason : @JsRuntime.Any) -> Unit =
+extern "js" fn bun_serverwebsocket_close(
+  serverwebsocket_self : ServerWebSocket,
+  code : @JsRuntime.Any,
+  reason : @JsRuntime.Any,
+) -> Unit =
   #| (serverwebsocket_self, code, reason) => (reason === undefined ? (code === undefined ? serverwebsocket_self.close() : serverwebsocket_self.close(code)) : serverwebsocket_self.close(code, reason))
 
 ///|
 /// Calls `Bun.ServerWebSocket.prototype.close()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn ServerWebSocket::close(self : ServerWebSocket, code? : Int, reason? : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    bun_serverwebsocket_close(self, @JsRuntime.from_option_undef(code), @JsRuntime.from_option_undef(reason))
-    @JsRuntime.undefined()
-  }))
+pub fn ServerWebSocket::close(
+  self : ServerWebSocket,
+  code? : Int32,
+  reason? : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      bun_serverwebsocket_close(
+        self,
+        @JsRuntime.from_option_undef(code),
+        @JsRuntime.from_option_undef(reason),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_serverwebsocket_ping(serverwebsocket_self : ServerWebSocket) -> @JsRuntime.Any =
+extern "js" fn bun_serverwebsocket_ping(
+  serverwebsocket_self : ServerWebSocket,
+) -> @JsRuntime.Any =
   #| (serverwebsocket_self) => ((serverwebsocket_self.ping()) | 0)
 
 ///|
 /// Calls `Bun.ServerWebSocket.prototype.ping()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn ServerWebSocket::ping(self : ServerWebSocket) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_serverwebsocket_ping(self)) })))
+pub fn ServerWebSocket::ping(
+  self : ServerWebSocket,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(bun_serverwebsocket_ping(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bun_serverwebsocket_pong(serverwebsocket_self : ServerWebSocket) -> @JsRuntime.Any =
+extern "js" fn bun_serverwebsocket_pong(
+  serverwebsocket_self : ServerWebSocket,
+) -> @JsRuntime.Any =
   #| (serverwebsocket_self) => ((serverwebsocket_self.pong()) | 0)
 
 ///|
 /// Calls `Bun.ServerWebSocket.prototype.pong()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn ServerWebSocket::pong(self : ServerWebSocket) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_serverwebsocket_pong(self)) })))
+pub fn ServerWebSocket::pong(
+  self : ServerWebSocket,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(bun_serverwebsocket_pong(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bun_serverwebsocket_publish(serverwebsocket_self : ServerWebSocket, topic : String, data : String, compress : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn bun_serverwebsocket_publish(
+  serverwebsocket_self : ServerWebSocket,
+  topic : String,
+  data : String,
+  compress : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (serverwebsocket_self, topic, data, compress) => (((compress === undefined ? serverwebsocket_self.publish(topic, data) : serverwebsocket_self.publish(topic, data, compress))) | 0)
 
 ///|
 /// Calls `Bun.ServerWebSocket.prototype.publish()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn ServerWebSocket::publish(self : ServerWebSocket, topic : String, data : String, compress? : Bool) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_serverwebsocket_publish(self, topic, data, @JsRuntime.from_option_undef(compress))) })))
+pub fn ServerWebSocket::publish(
+  self : ServerWebSocket,
+  topic : String,
+  data : String,
+  compress? : Bool,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          bun_serverwebsocket_publish(
+            self,
+            topic,
+            data,
+            @JsRuntime.from_option_undef(compress),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bun_serverwebsocket_subscribe(serverwebsocket_self : ServerWebSocket, topic : String) -> Unit =
+extern "js" fn bun_serverwebsocket_subscribe(
+  serverwebsocket_self : ServerWebSocket,
+  topic : String,
+) -> Unit =
   #| (serverwebsocket_self, topic) => serverwebsocket_self.subscribe(topic)
 
 ///|
 /// Calls `Bun.ServerWebSocket.prototype.subscribe()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn ServerWebSocket::subscribe(self : ServerWebSocket, topic : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    bun_serverwebsocket_subscribe(self, topic)
-    @JsRuntime.undefined()
-  }))
+pub fn ServerWebSocket::subscribe(
+  self : ServerWebSocket,
+  topic : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      bun_serverwebsocket_subscribe(self, topic)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_serverwebsocket_unsubscribe(serverwebsocket_self : ServerWebSocket, topic : String) -> Unit =
+extern "js" fn bun_serverwebsocket_unsubscribe(
+  serverwebsocket_self : ServerWebSocket,
+  topic : String,
+) -> Unit =
   #| (serverwebsocket_self, topic) => serverwebsocket_self.unsubscribe(topic)
 
 ///|
 /// Calls `Bun.ServerWebSocket.prototype.unsubscribe()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn ServerWebSocket::unsubscribe(self : ServerWebSocket, topic : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    bun_serverwebsocket_unsubscribe(self, topic)
-    @JsRuntime.undefined()
-  }))
+pub fn ServerWebSocket::unsubscribe(
+  self : ServerWebSocket,
+  topic : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      bun_serverwebsocket_unsubscribe(self, topic)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_serverwebsocket_is_subscribed(serverwebsocket_self : ServerWebSocket, topic : String) -> Bool =
+extern "js" fn bun_serverwebsocket_is_subscribed(
+  serverwebsocket_self : ServerWebSocket,
+  topic : String,
+) -> Bool =
   #| (serverwebsocket_self, topic) => serverwebsocket_self.isSubscribed(topic)
 
 ///|
 /// Calls `Bun.ServerWebSocket.prototype.isSubscribed()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn ServerWebSocket::is_subscribed(self : ServerWebSocket, topic : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_serverwebsocket_is_subscribed(self, topic)) }))
+pub fn ServerWebSocket::is_subscribed(
+  self : ServerWebSocket,
+  topic : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bun_serverwebsocket_is_subscribed(self, topic))
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_serverwebsocket_cork(serverwebsocket_self : ServerWebSocket, cb : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn bun_serverwebsocket_cork(
+  serverwebsocket_self : ServerWebSocket,
+  cb : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (serverwebsocket_self, cb) => serverwebsocket_self.cork(cb)
 
 ///|
 /// Calls `Bun.ServerWebSocket.prototype.cork()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn ServerWebSocket::cork(self : ServerWebSocket, cb : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_serverwebsocket_cork(self, cb)) }))
+pub fn ServerWebSocket::cork(
+  self : ServerWebSocket,
+  cb : @JsRuntime.Any,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bun_serverwebsocket_cork(self, cb))
+    }),
+  )
 }
 
 ///|
@@ -2842,7 +4123,9 @@ pub fn FileSystemRouter::as_any(self : FileSystemRouter) -> @JsRuntime.Any = "%i
 ///|
 /// `FileSystemRouter` implements `@JsRuntime.JsValue`.
 /// Docs: https://bun.sh/docs/api/utils
-pub impl @JsRuntime.JsValue for FileSystemRouter with as_any(self : FileSystemRouter) {
+pub impl @JsRuntime.JsValue for FileSystemRouter with fn as_any(
+  self : FileSystemRouter,
+) {
   self.as_any()
 }
 
@@ -2853,7 +4136,9 @@ extern "js" fn bun_filesystemrouter_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof Bun.FileSystemRouter` (`None` on hosts without it).
 /// Docs: https://bun.sh/docs/api/utils
-pub fn[S : @JsRuntime.JsValue] FileSystemRouter::cast(value : S) -> FileSystemRouter? {
+pub fn[S : @JsRuntime.JsValue] FileSystemRouter::cast(
+  value : S,
+) -> FileSystemRouter? {
   let raw = value.as_any()
   if bun_filesystemrouter_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -2863,7 +4148,12 @@ pub fn[S : @JsRuntime.JsValue] FileSystemRouter::cast(value : S) -> FileSystemRo
 }
 
 ///|
-extern "js" fn bun_filesystemrouter_new(style : @JsRuntime.Any, dir : @JsRuntime.Any, origin : @JsRuntime.Any, asset_prefix : @JsRuntime.Any) -> FileSystemRouter =
+extern "js" fn bun_filesystemrouter_new(
+  style : @JsRuntime.Any,
+  dir : @JsRuntime.Any,
+  origin : @JsRuntime.Any,
+  asset_prefix : @JsRuntime.Any,
+) -> FileSystemRouter =
   #| (style, dir, origin, asset_prefix) => {
   #|   const _i = {};
   #|   _i.style = style;
@@ -2877,13 +4167,31 @@ extern "js" fn bun_filesystemrouter_new(style : @JsRuntime.Any, dir : @JsRuntime
 /// Creates a `Bun.FileSystemRouter` (`new Bun.FileSystemRouter(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/utils
-pub fn FileSystemRouter::new(style~ : String, dir~ : String, origin? : String, asset_prefix? : String) -> FileSystemRouter raise @JsRuntime.JsError {
+pub fn FileSystemRouter::new(
+  style~ : String,
+  dir~ : String,
+  origin? : String,
+  asset_prefix? : String,
+) -> FileSystemRouter raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_filesystemrouter_new(@JsRuntime.any(style), @JsRuntime.any(dir), @JsRuntime.from_option_undef(origin), @JsRuntime.from_option_undef(asset_prefix))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bun_filesystemrouter_new(
+          @JsRuntime.any(style),
+          @JsRuntime.any(dir),
+          @JsRuntime.from_option_undef(origin),
+          @JsRuntime.from_option_undef(asset_prefix),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn bun_filesystemrouter_get_origin(filesystemrouter_self : FileSystemRouter) -> @JsRuntime.Any =
+extern "js" fn bun_filesystemrouter_get_origin(
+  filesystemrouter_self : FileSystemRouter,
+) -> @JsRuntime.Any =
   #| (filesystemrouter_self) => filesystemrouter_self.origin
 
 ///|
@@ -2894,7 +4202,9 @@ pub fn FileSystemRouter::origin(self : FileSystemRouter) -> String? {
 }
 
 ///|
-extern "js" fn bun_filesystemrouter_get_asset_prefix(filesystemrouter_self : FileSystemRouter) -> @JsRuntime.Any =
+extern "js" fn bun_filesystemrouter_get_asset_prefix(
+  filesystemrouter_self : FileSystemRouter,
+) -> @JsRuntime.Any =
   #| (filesystemrouter_self) => filesystemrouter_self.assetPrefix
 
 ///|
@@ -2905,28 +4215,46 @@ pub fn FileSystemRouter::asset_prefix(self : FileSystemRouter) -> String? {
 }
 
 ///|
-extern "js" fn bun_filesystemrouter_match_(filesystemrouter_self : FileSystemRouter, request_or_url : String) -> @JsRuntime.Any =
+extern "js" fn bun_filesystemrouter_match_(
+  filesystemrouter_self : FileSystemRouter,
+  request_or_url : String,
+) -> @JsRuntime.Any =
   #| (filesystemrouter_self, request_or_url) => filesystemrouter_self.match(request_or_url)
 
 ///|
 /// Calls `Bun.FileSystemRouter.prototype.match()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn FileSystemRouter::match_(self : FileSystemRouter, request_or_url : String) -> @JsRuntime.Any? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bun_filesystemrouter_match_(self, request_or_url)) })))
+pub fn FileSystemRouter::match_(
+  self : FileSystemRouter,
+  request_or_url : String,
+) -> @JsRuntime.Any? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(bun_filesystemrouter_match_(self, request_or_url))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bun_filesystemrouter_reload(filesystemrouter_self : FileSystemRouter) -> Unit =
+extern "js" fn bun_filesystemrouter_reload(
+  filesystemrouter_self : FileSystemRouter,
+) -> Unit =
   #| (filesystemrouter_self) => filesystemrouter_self.reload()
 
 ///|
 /// Calls `Bun.FileSystemRouter.prototype.reload()`.
 /// Docs: https://bun.sh/docs/api/utils
-pub fn FileSystemRouter::reload(self : FileSystemRouter) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    bun_filesystemrouter_reload(self)
-    @JsRuntime.undefined()
-  }))
+pub fn FileSystemRouter::reload(
+  self : FileSystemRouter,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      bun_filesystemrouter_reload(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -2949,9 +4277,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "Bun is not available on this JavaScript host",
+      "NotSupportedError", "Bun is not available on this JavaScript host",
     )
   }
 }
-

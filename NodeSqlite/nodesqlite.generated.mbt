@@ -9,57 +9,81 @@ pub type StatementResultingChanges
 ///|
 /// View this `StatementResultingChanges` as an untyped `@JsRuntime.Any`.
 /// Docs: https://nodejs.org/api/sqlite.html#statementrunnamedparameters-anonymousparameters
-pub fn StatementResultingChanges::as_any(self : StatementResultingChanges) -> @JsRuntime.Any = "%identity"
+pub fn StatementResultingChanges::as_any(
+  self : StatementResultingChanges,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `StatementResultingChanges` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/sqlite.html#statementrunnamedparameters-anonymousparameters
-pub impl @JsRuntime.JsValue for StatementResultingChanges with as_any(self : StatementResultingChanges) {
+pub impl @JsRuntime.JsValue for StatementResultingChanges with fn as_any(
+  self : StatementResultingChanges,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn nodesqlite_statementresultingchanges_get_changes(bag : StatementResultingChanges) -> Double =
+extern "js" fn nodesqlite_statementresultingchanges_get_changes(
+  bag : StatementResultingChanges,
+) -> Double =
   #| (x) => (x == null ? 0 : typeof x.changes === "bigint" ? Number(x.changes) : x.changes)
 
 ///|
 /// Reads `StatementResultingChanges.changes`.
 /// Docs: https://nodejs.org/api/sqlite.html#statementrunnamedparameters-anonymousparameters
-pub fn StatementResultingChanges::changes(self : StatementResultingChanges) -> Double {
+pub fn StatementResultingChanges::changes(
+  self : StatementResultingChanges,
+) -> Double {
   nodesqlite_statementresultingchanges_get_changes(self)
 }
 
 ///|
-extern "js" fn nodesqlite_statementresultingchanges_get_last_insert_rowid(bag : StatementResultingChanges) -> Double =
+extern "js" fn nodesqlite_statementresultingchanges_get_last_insert_rowid(
+  bag : StatementResultingChanges,
+) -> Double =
   #| (x) => (x == null ? 0 : typeof x.lastInsertRowid === "bigint" ? Number(x.lastInsertRowid) : x.lastInsertRowid)
 
 ///|
 /// Reads `StatementResultingChanges.lastInsertRowid`.
 /// Docs: https://nodejs.org/api/sqlite.html#statementrunnamedparameters-anonymousparameters
-pub fn StatementResultingChanges::last_insert_rowid(self : StatementResultingChanges) -> Double {
+pub fn StatementResultingChanges::last_insert_rowid(
+  self : StatementResultingChanges,
+) -> Double {
   nodesqlite_statementresultingchanges_get_last_insert_rowid(self)
 }
 
 ///|
-extern "js" fn nodesqlite_statementresultingchanges_get_changes_i64(bag : StatementResultingChanges) -> @JsRuntime.Any =
+extern "js" fn nodesqlite_statementresultingchanges_get_changes_i64(
+  bag : StatementResultingChanges,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? 0 : x.changes)
 
 ///|
 /// Reads `StatementResultingChanges.changes`.
 /// Docs: https://nodejs.org/api/sqlite.html#statementrunnamedparameters-anonymousparameters
-pub fn StatementResultingChanges::changes_i64(self : StatementResultingChanges) -> Int64 {
-  @JsRuntime.num_to_i64_trunc(nodesqlite_statementresultingchanges_get_changes_i64(self))
+pub fn StatementResultingChanges::changes_i64(
+  self : StatementResultingChanges,
+) -> Int64 {
+  @JsRuntime.num_to_i64_trunc(
+    nodesqlite_statementresultingchanges_get_changes_i64(self),
+  )
 }
 
 ///|
-extern "js" fn nodesqlite_statementresultingchanges_get_last_insert_rowid_i64(bag : StatementResultingChanges) -> @JsRuntime.Any =
+extern "js" fn nodesqlite_statementresultingchanges_get_last_insert_rowid_i64(
+  bag : StatementResultingChanges,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? 0 : x.lastInsertRowid)
 
 ///|
 /// Reads `StatementResultingChanges.lastInsertRowid`.
 /// Docs: https://nodejs.org/api/sqlite.html#statementrunnamedparameters-anonymousparameters
-pub fn StatementResultingChanges::last_insert_rowid_i64(self : StatementResultingChanges) -> Int64 {
-  @JsRuntime.num_to_i64_trunc(nodesqlite_statementresultingchanges_get_last_insert_rowid_i64(self))
+pub fn StatementResultingChanges::last_insert_rowid_i64(
+  self : StatementResultingChanges,
+) -> Int64 {
+  @JsRuntime.num_to_i64_trunc(
+    nodesqlite_statementresultingchanges_get_last_insert_rowid_i64(self),
+  )
 }
 
 ///|
@@ -71,39 +95,57 @@ pub type StatementColumnMetadata
 ///|
 /// View this `StatementColumnMetadata` as an untyped `@JsRuntime.Any`.
 /// Docs: https://nodejs.org/api/sqlite.html#statementcolumns
-pub fn StatementColumnMetadata::as_any(self : StatementColumnMetadata) -> @JsRuntime.Any = "%identity"
+pub fn StatementColumnMetadata::as_any(
+  self : StatementColumnMetadata,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `StatementColumnMetadata` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/sqlite.html#statementcolumns
-pub impl @JsRuntime.JsValue for StatementColumnMetadata with as_any(self : StatementColumnMetadata) {
+pub impl @JsRuntime.JsValue for StatementColumnMetadata with fn as_any(
+  self : StatementColumnMetadata,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn nodesqlite_statementcolumnmetadata_get_column(bag : StatementColumnMetadata) -> @JsRuntime.Any =
+extern "js" fn nodesqlite_statementcolumnmetadata_get_column(
+  bag : StatementColumnMetadata,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.column)
 
 ///|
 /// Reads `StatementColumnMetadata.column`.
 /// Docs: https://nodejs.org/api/sqlite.html#statementcolumns
-pub fn StatementColumnMetadata::column(self : StatementColumnMetadata) -> String? {
-  @JsRuntime.identity_option(nodesqlite_statementcolumnmetadata_get_column(self))
+pub fn StatementColumnMetadata::column(
+  self : StatementColumnMetadata,
+) -> String? {
+  @JsRuntime.identity_option(
+    nodesqlite_statementcolumnmetadata_get_column(self),
+  )
 }
 
 ///|
-extern "js" fn nodesqlite_statementcolumnmetadata_get_database(bag : StatementColumnMetadata) -> @JsRuntime.Any =
+extern "js" fn nodesqlite_statementcolumnmetadata_get_database(
+  bag : StatementColumnMetadata,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.database)
 
 ///|
 /// Reads `StatementColumnMetadata.database`.
 /// Docs: https://nodejs.org/api/sqlite.html#statementcolumns
-pub fn StatementColumnMetadata::database(self : StatementColumnMetadata) -> String? {
-  @JsRuntime.identity_option(nodesqlite_statementcolumnmetadata_get_database(self))
+pub fn StatementColumnMetadata::database(
+  self : StatementColumnMetadata,
+) -> String? {
+  @JsRuntime.identity_option(
+    nodesqlite_statementcolumnmetadata_get_database(self),
+  )
 }
 
 ///|
-extern "js" fn nodesqlite_statementcolumnmetadata_get_name(bag : StatementColumnMetadata) -> String =
+extern "js" fn nodesqlite_statementcolumnmetadata_get_name(
+  bag : StatementColumnMetadata,
+) -> String =
   #| (x) => x.name
 
 ///|
@@ -114,29 +156,41 @@ pub fn StatementColumnMetadata::name(self : StatementColumnMetadata) -> String {
 }
 
 ///|
-extern "js" fn nodesqlite_statementcolumnmetadata_get_origin(bag : StatementColumnMetadata) -> @JsRuntime.Any =
+extern "js" fn nodesqlite_statementcolumnmetadata_get_origin(
+  bag : StatementColumnMetadata,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.origin)
 
 ///|
 /// Reads `StatementColumnMetadata.origin`.
 /// Docs: https://nodejs.org/api/sqlite.html#statementcolumns
-pub fn StatementColumnMetadata::origin(self : StatementColumnMetadata) -> String? {
-  @JsRuntime.identity_option(nodesqlite_statementcolumnmetadata_get_origin(self))
+pub fn StatementColumnMetadata::origin(
+  self : StatementColumnMetadata,
+) -> String? {
+  @JsRuntime.identity_option(
+    nodesqlite_statementcolumnmetadata_get_origin(self),
+  )
 }
 
 ///|
-extern "js" fn nodesqlite_statementcolumnmetadata_get_table(bag : StatementColumnMetadata) -> @JsRuntime.Any =
+extern "js" fn nodesqlite_statementcolumnmetadata_get_table(
+  bag : StatementColumnMetadata,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.table)
 
 ///|
 /// Reads `StatementColumnMetadata.table`.
 /// Docs: https://nodejs.org/api/sqlite.html#statementcolumns
-pub fn StatementColumnMetadata::table(self : StatementColumnMetadata) -> String? {
+pub fn StatementColumnMetadata::table(
+  self : StatementColumnMetadata,
+) -> String? {
   @JsRuntime.identity_option(nodesqlite_statementcolumnmetadata_get_table(self))
 }
 
 ///|
-extern "js" fn nodesqlite_nodesqlite_get_constants(__m : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn nodesqlite_nodesqlite_get_constants(
+  __m : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m) => __m.constants
 
 ///|
@@ -149,16 +203,25 @@ pub fn constants() -> @JsRuntime.Any raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn nodesqlite_nodesqlite_backup(__m : @JsRuntime.Any, source_db : DatabaseSync, destination_file : String) -> @JsRuntime.Promise[Double] =
+extern "js" fn nodesqlite_nodesqlite_backup(
+  __m : @JsRuntime.Any,
+  source_db : DatabaseSync,
+  destination_file : String,
+) -> @JsRuntime.Promise[Double] =
   #| (__m, source_db, destination_file) => __m.backup(source_db, destination_file)
 
 ///|
 /// Calls `sqlite.backup()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/sqlite.html
-pub async fn backup(source_db : DatabaseSync, destination_file : String) -> Double raise @JsRuntime.JsError {
+pub async fn backup(
+  source_db : DatabaseSync,
+  destination_file : String,
+) -> Double raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.try_promise(fn() { nodesqlite_nodesqlite_backup(node_module(), source_db, destination_file) }).wait()
+  @JsRuntime.try_promise(fn() {
+    nodesqlite_nodesqlite_backup(node_module(), source_db, destination_file)
+  }).wait()
 }
 
 ///|
@@ -175,12 +238,15 @@ pub fn DatabaseSync::as_any(self : DatabaseSync) -> @JsRuntime.Any = "%identity"
 ///|
 /// `DatabaseSync` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/sqlite.html
-pub impl @JsRuntime.JsValue for DatabaseSync with as_any(self : DatabaseSync) {
+pub impl @JsRuntime.JsValue for DatabaseSync with fn as_any(self : DatabaseSync) {
   self.as_any()
 }
 
 ///|
-extern "js" fn nodesqlite_databasesync_cast(__m : @JsRuntime.Any, v : @JsRuntime.Any) -> Bool =
+extern "js" fn nodesqlite_databasesync_cast(
+  __m : @JsRuntime.Any,
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (__m, v) => { try { const C = __m.DatabaseSync; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
@@ -199,7 +265,16 @@ pub fn[S : @JsRuntime.JsValue] DatabaseSync::cast(value : S) -> DatabaseSync? {
 }
 
 ///|
-extern "js" fn nodesqlite_databasesync_new(__m : @JsRuntime.Any, location : String, open : @JsRuntime.Any, read_only : @JsRuntime.Any, enable_foreign_key_constraints : @JsRuntime.Any, enable_double_quoted_string_literals : @JsRuntime.Any, allow_extension : @JsRuntime.Any, timeout : @JsRuntime.Any) -> DatabaseSync =
+extern "js" fn nodesqlite_databasesync_new(
+  __m : @JsRuntime.Any,
+  location : String,
+  open : @JsRuntime.Any,
+  read_only : @JsRuntime.Any,
+  enable_foreign_key_constraints : @JsRuntime.Any,
+  enable_double_quoted_string_literals : @JsRuntime.Any,
+  allow_extension : @JsRuntime.Any,
+  timeout : @JsRuntime.Any,
+) -> DatabaseSync =
   #| (__m, location, open, read_only, enable_foreign_key_constraints, enable_double_quoted_string_literals, allow_extension, timeout) => {
   #|   let _i;
   #|   if (open !== undefined) (_i || (_i = {})).open = open;
@@ -215,13 +290,38 @@ extern "js" fn nodesqlite_databasesync_new(__m : @JsRuntime.Any, location : Stri
 /// Creates a `sqlite.DatabaseSync` (`new sqlite.DatabaseSync(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/sqlite.html
-pub fn DatabaseSync::new(location : String, open? : Bool, read_only? : Bool, enable_foreign_key_constraints? : Bool, enable_double_quoted_string_literals? : Bool, allow_extension? : Bool, timeout? : Int) -> DatabaseSync raise @JsRuntime.JsError {
+pub fn DatabaseSync::new(
+  location : String,
+  open? : Bool,
+  read_only? : Bool,
+  enable_foreign_key_constraints? : Bool,
+  enable_double_quoted_string_literals? : Bool,
+  allow_extension? : Bool,
+  timeout? : Int32,
+) -> DatabaseSync raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodesqlite_databasesync_new(node_module(), location, @JsRuntime.from_option_undef(open), @JsRuntime.from_option_undef(read_only), @JsRuntime.from_option_undef(enable_foreign_key_constraints), @JsRuntime.from_option_undef(enable_double_quoted_string_literals), @JsRuntime.from_option_undef(allow_extension), @JsRuntime.from_option_undef(timeout))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodesqlite_databasesync_new(
+          node_module(),
+          location,
+          @JsRuntime.from_option_undef(open),
+          @JsRuntime.from_option_undef(read_only),
+          @JsRuntime.from_option_undef(enable_foreign_key_constraints),
+          @JsRuntime.from_option_undef(enable_double_quoted_string_literals),
+          @JsRuntime.from_option_undef(allow_extension),
+          @JsRuntime.from_option_undef(timeout),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodesqlite_databasesync_get_is_open(databasesync_self : DatabaseSync) -> Bool =
+extern "js" fn nodesqlite_databasesync_get_is_open(
+  databasesync_self : DatabaseSync,
+) -> Bool =
   #| (databasesync_self) => databasesync_self.isOpen
 
 ///|
@@ -232,7 +332,9 @@ pub fn DatabaseSync::is_open(self : DatabaseSync) -> Bool {
 }
 
 ///|
-extern "js" fn nodesqlite_databasesync_get_is_transaction(databasesync_self : DatabaseSync) -> Bool =
+extern "js" fn nodesqlite_databasesync_get_is_transaction(
+  databasesync_self : DatabaseSync,
+) -> Bool =
   #| (databasesync_self) => databasesync_self.isTransaction
 
 ///|
@@ -243,134 +345,232 @@ pub fn DatabaseSync::is_transaction(self : DatabaseSync) -> Bool {
 }
 
 ///|
-extern "js" fn nodesqlite_databasesync_open(databasesync_self : DatabaseSync) -> Unit =
+extern "js" fn nodesqlite_databasesync_open(
+  databasesync_self : DatabaseSync,
+) -> Unit =
   #| (databasesync_self) => databasesync_self.open()
 
 ///|
 /// Calls `sqlite.DatabaseSync.prototype.open()`.
 /// Docs: https://nodejs.org/api/sqlite.html
 pub fn DatabaseSync::open(self : DatabaseSync) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodesqlite_databasesync_open(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodesqlite_databasesync_open(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodesqlite_databasesync_close(databasesync_self : DatabaseSync) -> Unit =
+extern "js" fn nodesqlite_databasesync_close(
+  databasesync_self : DatabaseSync,
+) -> Unit =
   #| (databasesync_self) => databasesync_self.close()
 
 ///|
 /// Calls `sqlite.DatabaseSync.prototype.close()`.
 /// Docs: https://nodejs.org/api/sqlite.html
-pub fn DatabaseSync::close(self : DatabaseSync) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodesqlite_databasesync_close(self)
-    @JsRuntime.undefined()
-  }))
+pub fn DatabaseSync::close(
+  self : DatabaseSync,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodesqlite_databasesync_close(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodesqlite_databasesync_exec(databasesync_self : DatabaseSync, sql : String) -> Unit =
+extern "js" fn nodesqlite_databasesync_exec(
+  databasesync_self : DatabaseSync,
+  sql : String,
+) -> Unit =
   #| (databasesync_self, sql) => databasesync_self.exec(sql)
 
 ///|
 /// Calls `sqlite.DatabaseSync.prototype.exec()`.
 /// Docs: https://nodejs.org/api/sqlite.html
-pub fn DatabaseSync::exec(self : DatabaseSync, sql : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodesqlite_databasesync_exec(self, sql)
-    @JsRuntime.undefined()
-  }))
+pub fn DatabaseSync::exec(
+  self : DatabaseSync,
+  sql : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodesqlite_databasesync_exec(self, sql)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodesqlite_databasesync_prepare(databasesync_self : DatabaseSync, sql : String) -> StatementSync =
+extern "js" fn nodesqlite_databasesync_prepare(
+  databasesync_self : DatabaseSync,
+  sql : String,
+) -> StatementSync =
   #| (databasesync_self, sql) => databasesync_self.prepare(sql)
 
 ///|
 /// Calls `sqlite.DatabaseSync.prototype.prepare()`.
 /// Docs: https://nodejs.org/api/sqlite.html
-pub fn DatabaseSync::prepare(self : DatabaseSync, sql : String) -> StatementSync raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodesqlite_databasesync_prepare(self, sql)) }))
+pub fn DatabaseSync::prepare(
+  self : DatabaseSync,
+  sql : String,
+) -> StatementSync raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodesqlite_databasesync_prepare(self, sql))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodesqlite_databasesync_location(databasesync_self : DatabaseSync, db_name : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn nodesqlite_databasesync_location(
+  databasesync_self : DatabaseSync,
+  db_name : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (databasesync_self, db_name) => (db_name === undefined ? databasesync_self.location() : databasesync_self.location(db_name))
 
 ///|
 /// Calls `sqlite.DatabaseSync.prototype.location()`.
 /// Docs: https://nodejs.org/api/sqlite.html
-pub fn DatabaseSync::location(self : DatabaseSync, db_name? : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodesqlite_databasesync_location(self, @JsRuntime.from_option_undef(db_name))) })))
+pub fn DatabaseSync::location(
+  self : DatabaseSync,
+  db_name? : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          nodesqlite_databasesync_location(
+            self,
+            @JsRuntime.from_option_undef(db_name),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn nodesqlite_databasesync_enable_load_extension(databasesync_self : DatabaseSync, allow : Bool) -> Unit =
+extern "js" fn nodesqlite_databasesync_enable_load_extension(
+  databasesync_self : DatabaseSync,
+  allow : Bool,
+) -> Unit =
   #| (databasesync_self, allow) => databasesync_self.enableLoadExtension(allow)
 
 ///|
 /// Calls `sqlite.DatabaseSync.prototype.enableLoadExtension()`.
 /// Docs: https://nodejs.org/api/sqlite.html
-pub fn DatabaseSync::enable_load_extension(self : DatabaseSync, allow : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodesqlite_databasesync_enable_load_extension(self, allow)
-    @JsRuntime.undefined()
-  }))
+pub fn DatabaseSync::enable_load_extension(
+  self : DatabaseSync,
+  allow : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodesqlite_databasesync_enable_load_extension(self, allow)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodesqlite_databasesync_enable_defensive(databasesync_self : DatabaseSync, active : Bool) -> Unit =
+extern "js" fn nodesqlite_databasesync_enable_defensive(
+  databasesync_self : DatabaseSync,
+  active : Bool,
+) -> Unit =
   #| (databasesync_self, active) => databasesync_self.enableDefensive(active)
 
 ///|
 /// Calls `sqlite.DatabaseSync.prototype.enableDefensive()`.
 /// Docs: https://nodejs.org/api/sqlite.html
-pub fn DatabaseSync::enable_defensive(self : DatabaseSync, active : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodesqlite_databasesync_enable_defensive(self, active)
-    @JsRuntime.undefined()
-  }))
+pub fn DatabaseSync::enable_defensive(
+  self : DatabaseSync,
+  active : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodesqlite_databasesync_enable_defensive(self, active)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodesqlite_databasesync_load_extension(databasesync_self : DatabaseSync, path : String) -> Unit =
+extern "js" fn nodesqlite_databasesync_load_extension(
+  databasesync_self : DatabaseSync,
+  path : String,
+) -> Unit =
   #| (databasesync_self, path) => databasesync_self.loadExtension(path)
 
 ///|
 /// Calls `sqlite.DatabaseSync.prototype.loadExtension()`.
 /// Docs: https://nodejs.org/api/sqlite.html
-pub fn DatabaseSync::load_extension(self : DatabaseSync, path : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodesqlite_databasesync_load_extension(self, path)
-    @JsRuntime.undefined()
-  }))
+pub fn DatabaseSync::load_extension(
+  self : DatabaseSync,
+  path : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodesqlite_databasesync_load_extension(self, path)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodesqlite_databasesync_serialize(databasesync_self : DatabaseSync, db_name : @JsRuntime.Any) -> Bytes =
+extern "js" fn nodesqlite_databasesync_serialize(
+  databasesync_self : DatabaseSync,
+  db_name : @JsRuntime.Any,
+) -> Bytes =
   #| (databasesync_self, db_name) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))((db_name === undefined ? databasesync_self.serialize() : databasesync_self.serialize(db_name)))
 
 ///|
 /// Calls `sqlite.DatabaseSync.prototype.serialize()`.
 /// Docs: https://nodejs.org/api/sqlite.html
-pub fn DatabaseSync::serialize(self : DatabaseSync, db_name? : String) -> Bytes raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodesqlite_databasesync_serialize(self, @JsRuntime.from_option_undef(db_name))) }))
+pub fn DatabaseSync::serialize(
+  self : DatabaseSync,
+  db_name? : String,
+) -> Bytes raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodesqlite_databasesync_serialize(
+          self,
+          @JsRuntime.from_option_undef(db_name),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodesqlite_databasesync_deserialize(databasesync_self : DatabaseSync, buffer : Bytes, db_name : @JsRuntime.Any) -> Unit =
+extern "js" fn nodesqlite_databasesync_deserialize(
+  databasesync_self : DatabaseSync,
+  buffer : Bytes,
+  db_name : @JsRuntime.Any,
+) -> Unit =
   #| (databasesync_self, buffer, db_name) => (db_name === undefined ? databasesync_self.deserialize(buffer) : databasesync_self.deserialize(buffer, db_name))
 
 ///|
 /// Calls `sqlite.DatabaseSync.prototype.deserialize()`.
 /// Docs: https://nodejs.org/api/sqlite.html
-pub fn DatabaseSync::deserialize(self : DatabaseSync, buffer : Bytes, db_name? : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodesqlite_databasesync_deserialize(self, buffer, @JsRuntime.from_option_undef(db_name))
-    @JsRuntime.undefined()
-  }))
+pub fn DatabaseSync::deserialize(
+  self : DatabaseSync,
+  buffer : Bytes,
+  db_name? : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodesqlite_databasesync_deserialize(
+        self,
+        buffer,
+        @JsRuntime.from_option_undef(db_name),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -387,12 +587,17 @@ pub fn StatementSync::as_any(self : StatementSync) -> @JsRuntime.Any = "%identit
 ///|
 /// `StatementSync` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/sqlite.html
-pub impl @JsRuntime.JsValue for StatementSync with as_any(self : StatementSync) {
+pub impl @JsRuntime.JsValue for StatementSync with fn as_any(
+  self : StatementSync,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn nodesqlite_statementsync_cast(__m : @JsRuntime.Any, v : @JsRuntime.Any) -> Bool =
+extern "js" fn nodesqlite_statementsync_cast(
+  __m : @JsRuntime.Any,
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (__m, v) => { try { const C = __m.StatementSync; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
@@ -411,7 +616,9 @@ pub fn[S : @JsRuntime.JsValue] StatementSync::cast(value : S) -> StatementSync? 
 }
 
 ///|
-extern "js" fn nodesqlite_statementsync_get_source_sql(statementsync_self : StatementSync) -> String =
+extern "js" fn nodesqlite_statementsync_get_source_sql(
+  statementsync_self : StatementSync,
+) -> String =
   #| (statementsync_self) => statementsync_self.sourceSQL
 
 ///|
@@ -422,7 +629,9 @@ pub fn StatementSync::source_sql(self : StatementSync) -> String {
 }
 
 ///|
-extern "js" fn nodesqlite_statementsync_get_expanded_sql(statementsync_self : StatementSync) -> String =
+extern "js" fn nodesqlite_statementsync_get_expanded_sql(
+  statementsync_self : StatementSync,
+) -> String =
   #| (statementsync_self) => statementsync_self.expandedSQL
 
 ///|
@@ -433,114 +642,192 @@ pub fn StatementSync::expanded_sql(self : StatementSync) -> String {
 }
 
 ///|
-extern "js" fn nodesqlite_statementsync_run(statementsync_self : StatementSync) -> StatementResultingChanges =
+extern "js" fn nodesqlite_statementsync_run(
+  statementsync_self : StatementSync,
+) -> StatementResultingChanges =
   #| (statementsync_self) => statementsync_self.run()
 
 ///|
 /// Calls `sqlite.StatementSync.prototype.run()`.
 /// Docs: https://nodejs.org/api/sqlite.html
-pub fn StatementSync::run(self : StatementSync) -> StatementResultingChanges raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodesqlite_statementsync_run(self)) }))
+pub fn StatementSync::run(
+  self : StatementSync,
+) -> StatementResultingChanges raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodesqlite_statementsync_run(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodesqlite_statementsync_get(statementsync_self : StatementSync) -> @JsRuntime.Any =
+extern "js" fn nodesqlite_statementsync_get(
+  statementsync_self : StatementSync,
+) -> @JsRuntime.Any =
   #| (statementsync_self) => statementsync_self.get()
 
 ///|
 /// Calls `sqlite.StatementSync.prototype.get()`.
 /// Docs: https://nodejs.org/api/sqlite.html
-pub fn StatementSync::get(self : StatementSync) -> @JsRuntime.Any? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodesqlite_statementsync_get(self)) })))
+pub fn StatementSync::get(
+  self : StatementSync,
+) -> @JsRuntime.Any? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(nodesqlite_statementsync_get(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn nodesqlite_statementsync_all(statementsync_self : StatementSync) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn nodesqlite_statementsync_all(
+  statementsync_self : StatementSync,
+) -> FixedArray[@JsRuntime.Any] =
   #| (statementsync_self) => statementsync_self.all()
 
 ///|
 /// Calls `sqlite.StatementSync.prototype.all()`.
 /// Docs: https://nodejs.org/api/sqlite.html
-pub fn StatementSync::all(self : StatementSync) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodesqlite_statementsync_all(self)) })))
+pub fn StatementSync::all(
+  self : StatementSync,
+) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(nodesqlite_statementsync_all(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn nodesqlite_statementsync_iterate(statementsync_self : StatementSync) -> @JsRuntime.Any =
+extern "js" fn nodesqlite_statementsync_iterate(
+  statementsync_self : StatementSync,
+) -> @JsRuntime.Any =
   #| (statementsync_self) => statementsync_self.iterate()
 
 ///|
 /// Calls `sqlite.StatementSync.prototype.iterate()`.
 /// Docs: https://nodejs.org/api/sqlite.html
-pub fn StatementSync::iterate(self : StatementSync) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodesqlite_statementsync_iterate(self)) }))
+pub fn StatementSync::iterate(
+  self : StatementSync,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodesqlite_statementsync_iterate(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodesqlite_statementsync_columns(statementsync_self : StatementSync) -> FixedArray[StatementColumnMetadata] =
+extern "js" fn nodesqlite_statementsync_columns(
+  statementsync_self : StatementSync,
+) -> FixedArray[StatementColumnMetadata] =
   #| (statementsync_self) => statementsync_self.columns()
 
 ///|
 /// Calls `sqlite.StatementSync.prototype.columns()`.
 /// Docs: https://nodejs.org/api/sqlite.html
-pub fn StatementSync::columns(self : StatementSync) -> Array[StatementColumnMetadata] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodesqlite_statementsync_columns(self)) })))
+pub fn StatementSync::columns(
+  self : StatementSync,
+) -> Array[StatementColumnMetadata] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(nodesqlite_statementsync_columns(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn nodesqlite_statementsync_set_read_big_ints(statementsync_self : StatementSync, enable : Bool) -> Unit =
+extern "js" fn nodesqlite_statementsync_set_read_big_ints(
+  statementsync_self : StatementSync,
+  enable : Bool,
+) -> Unit =
   #| (statementsync_self, enable) => statementsync_self.setReadBigInts(enable)
 
 ///|
 /// Calls `sqlite.StatementSync.prototype.setReadBigInts()`.
 /// Docs: https://nodejs.org/api/sqlite.html
-pub fn StatementSync::set_read_big_ints(self : StatementSync, enable : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodesqlite_statementsync_set_read_big_ints(self, enable)
-    @JsRuntime.undefined()
-  }))
+pub fn StatementSync::set_read_big_ints(
+  self : StatementSync,
+  enable : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodesqlite_statementsync_set_read_big_ints(self, enable)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodesqlite_statementsync_set_return_arrays(statementsync_self : StatementSync, enable : Bool) -> Unit =
+extern "js" fn nodesqlite_statementsync_set_return_arrays(
+  statementsync_self : StatementSync,
+  enable : Bool,
+) -> Unit =
   #| (statementsync_self, enable) => statementsync_self.setReturnArrays(enable)
 
 ///|
 /// Calls `sqlite.StatementSync.prototype.setReturnArrays()`.
 /// Docs: https://nodejs.org/api/sqlite.html
-pub fn StatementSync::set_return_arrays(self : StatementSync, enable : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodesqlite_statementsync_set_return_arrays(self, enable)
-    @JsRuntime.undefined()
-  }))
+pub fn StatementSync::set_return_arrays(
+  self : StatementSync,
+  enable : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodesqlite_statementsync_set_return_arrays(self, enable)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodesqlite_statementsync_set_allow_bare_named_parameters(statementsync_self : StatementSync, enable : Bool) -> Unit =
+extern "js" fn nodesqlite_statementsync_set_allow_bare_named_parameters(
+  statementsync_self : StatementSync,
+  enable : Bool,
+) -> Unit =
   #| (statementsync_self, enable) => statementsync_self.setAllowBareNamedParameters(enable)
 
 ///|
 /// Calls `sqlite.StatementSync.prototype.setAllowBareNamedParameters()`.
 /// Docs: https://nodejs.org/api/sqlite.html
-pub fn StatementSync::set_allow_bare_named_parameters(self : StatementSync, enable : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodesqlite_statementsync_set_allow_bare_named_parameters(self, enable)
-    @JsRuntime.undefined()
-  }))
+pub fn StatementSync::set_allow_bare_named_parameters(
+  self : StatementSync,
+  enable : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodesqlite_statementsync_set_allow_bare_named_parameters(self, enable)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodesqlite_statementsync_set_allow_unknown_named_parameters(statementsync_self : StatementSync, enable : Bool) -> Unit =
+extern "js" fn nodesqlite_statementsync_set_allow_unknown_named_parameters(
+  statementsync_self : StatementSync,
+  enable : Bool,
+) -> Unit =
   #| (statementsync_self, enable) => statementsync_self.setAllowUnknownNamedParameters(enable)
 
 ///|
 /// Calls `sqlite.StatementSync.prototype.setAllowUnknownNamedParameters()`.
 /// Docs: https://nodejs.org/api/sqlite.html
-pub fn StatementSync::set_allow_unknown_named_parameters(self : StatementSync, enable : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodesqlite_statementsync_set_allow_unknown_named_parameters(self, enable)
-    @JsRuntime.undefined()
-  }))
+pub fn StatementSync::set_allow_unknown_named_parameters(
+  self : StatementSync,
+  enable : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodesqlite_statementsync_set_allow_unknown_named_parameters(self, enable)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -548,7 +835,7 @@ extern "js" fn ffi_require_node_module() -> @JsRuntime.Any =
   #| () => (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule("node:sqlite") : (typeof require === "function" ? require("node:sqlite") : undefined))
 
 ///|
-let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined() }
+let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined(), }
 
 ///|
 fn node_module() -> @JsRuntime.Any {
@@ -582,9 +869,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "NodeSqlite is not available on this JavaScript host",
+      "NotSupportedError", "NodeSqlite is not available on this JavaScript host",
     )
   }
 }
-

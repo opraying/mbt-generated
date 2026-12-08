@@ -14,7 +14,7 @@ pub fn HeapInfo::as_any(self : HeapInfo) -> @JsRuntime.Any = "%identity"
 ///|
 /// `HeapInfo` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/v8.html#v8getheapstatistics
-pub impl @JsRuntime.JsValue for HeapInfo with as_any(self : HeapInfo) {
+pub impl @JsRuntime.JsValue for HeapInfo with fn as_any(self : HeapInfo) {
   self.as_any()
 }
 
@@ -74,16 +74,24 @@ pub fn HeapInfo::external_memory(self : HeapInfo) -> Double {
 }
 
 ///|
-extern "js" fn nodev8_v8_cached_data_version_tag(__m : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn nodev8_v8_cached_data_version_tag(
+  __m : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m) => ((__m.cachedDataVersionTag()) | 0)
 
 ///|
 /// Calls `v8.cachedDataVersionTag()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/v8.html
-pub fn cached_data_version_tag() -> Int raise @JsRuntime.JsError {
+pub fn cached_data_version_tag() -> Int32 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodev8_v8_cached_data_version_tag(node_module())) })))
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(nodev8_v8_cached_data_version_tag(node_module()))
+      }),
+    ),
+  )
 }
 
 ///|
@@ -96,11 +104,17 @@ extern "js" fn nodev8_v8_get_heap_statistics(__m : @JsRuntime.Any) -> HeapInfo =
 /// Docs: https://nodejs.org/api/v8.html
 pub fn get_heap_statistics() -> HeapInfo raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodev8_v8_get_heap_statistics(node_module())) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodev8_v8_get_heap_statistics(node_module()))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodev8_v8_get_heap_space_statistics(__m : @JsRuntime.Any) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn nodev8_v8_get_heap_space_statistics(
+  __m : @JsRuntime.Any,
+) -> FixedArray[@JsRuntime.Any] =
   #| (__m) => __m.getHeapSpaceStatistics()
 
 ///|
@@ -109,11 +123,19 @@ extern "js" fn nodev8_v8_get_heap_space_statistics(__m : @JsRuntime.Any) -> Fixe
 /// Docs: https://nodejs.org/api/v8.html
 pub fn get_heap_space_statistics() -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
   require_available()
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodev8_v8_get_heap_space_statistics(node_module())) })))
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(nodev8_v8_get_heap_space_statistics(node_module()))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn nodev8_v8_get_heap_code_statistics(__m : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn nodev8_v8_get_heap_code_statistics(
+  __m : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m) => __m.getHeapCodeStatistics()
 
 ///|
@@ -122,11 +144,18 @@ extern "js" fn nodev8_v8_get_heap_code_statistics(__m : @JsRuntime.Any) -> @JsRu
 /// Docs: https://nodejs.org/api/v8.html
 pub fn get_heap_code_statistics() -> @JsRuntime.Any raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodev8_v8_get_heap_code_statistics(node_module())) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodev8_v8_get_heap_code_statistics(node_module()))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodev8_v8_serialize(__m : @JsRuntime.Any, value : @JsRuntime.Any) -> Bytes =
+extern "js" fn nodev8_v8_serialize(
+  __m : @JsRuntime.Any,
+  value : @JsRuntime.Any,
+) -> Bytes =
   #| (__m, value) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.serialize(value))
 
 ///|
@@ -135,11 +164,18 @@ extern "js" fn nodev8_v8_serialize(__m : @JsRuntime.Any, value : @JsRuntime.Any)
 /// Docs: https://nodejs.org/api/v8.html
 pub fn serialize(value : @JsRuntime.Any) -> Bytes raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodev8_v8_serialize(node_module(), value)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodev8_v8_serialize(node_module(), value))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodev8_v8_deserialize(__m : @JsRuntime.Any, buffer : Bytes) -> @JsRuntime.Any =
+extern "js" fn nodev8_v8_deserialize(
+  __m : @JsRuntime.Any,
+  buffer : Bytes,
+) -> @JsRuntime.Any =
   #| (__m, buffer) => __m.deserialize(buffer)
 
 ///|
@@ -148,11 +184,18 @@ extern "js" fn nodev8_v8_deserialize(__m : @JsRuntime.Any, buffer : Bytes) -> @J
 /// Docs: https://nodejs.org/api/v8.html
 pub fn deserialize(buffer : Bytes) -> @JsRuntime.Any raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodev8_v8_deserialize(node_module(), buffer)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodev8_v8_deserialize(node_module(), buffer))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodev8_v8_set_flags_from_string(__m : @JsRuntime.Any, flags : String) -> Unit =
+extern "js" fn nodev8_v8_set_flags_from_string(
+  __m : @JsRuntime.Any,
+  flags : String,
+) -> Unit =
   #| (__m, flags) => __m.setFlagsFromString(flags)
 
 ///|
@@ -161,10 +204,12 @@ extern "js" fn nodev8_v8_set_flags_from_string(__m : @JsRuntime.Any, flags : Str
 /// Docs: https://nodejs.org/api/v8.html
 pub fn set_flags_from_string(flags : String) -> Unit raise @JsRuntime.JsError {
   require_available()
-  ignore(@JsRuntime.try_sync(fn() {
-    nodev8_v8_set_flags_from_string(node_module(), flags)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodev8_v8_set_flags_from_string(node_module(), flags)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -177,10 +222,12 @@ extern "js" fn nodev8_v8_take_coverage(__m : @JsRuntime.Any) -> Unit =
 /// Docs: https://nodejs.org/api/v8.html
 pub fn take_coverage() -> Unit raise @JsRuntime.JsError {
   require_available()
-  ignore(@JsRuntime.try_sync(fn() {
-    nodev8_v8_take_coverage(node_module())
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodev8_v8_take_coverage(node_module())
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -193,10 +240,12 @@ extern "js" fn nodev8_v8_stop_coverage(__m : @JsRuntime.Any) -> Unit =
 /// Docs: https://nodejs.org/api/v8.html
 pub fn stop_coverage() -> Unit raise @JsRuntime.JsError {
   require_available()
-  ignore(@JsRuntime.try_sync(fn() {
-    nodev8_v8_stop_coverage(node_module())
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodev8_v8_stop_coverage(node_module())
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -204,7 +253,7 @@ extern "js" fn ffi_require_node_module() -> @JsRuntime.Any =
   #| () => (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule("node:v8") : (typeof require === "function" ? require("node:v8") : undefined))
 
 ///|
-let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined() }
+let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined(), }
 
 ///|
 fn node_module() -> @JsRuntime.Any {
@@ -238,9 +287,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "NodeV8 is not available on this JavaScript host",
+      "NotSupportedError", "NodeV8 is not available on this JavaScript host",
     )
   }
 }
-

@@ -9,41 +9,56 @@ pub type URLPatternComponentResult
 ///|
 /// View this `URLPatternComponentResult` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLPattern/exec
-pub fn URLPatternComponentResult::as_any(self : URLPatternComponentResult) -> @JsRuntime.Any = "%identity"
+pub fn URLPatternComponentResult::as_any(
+  self : URLPatternComponentResult,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `URLPatternComponentResult` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLPattern/exec
-pub impl @JsRuntime.JsValue for URLPatternComponentResult with as_any(self : URLPatternComponentResult) {
+pub impl @JsRuntime.JsValue for URLPatternComponentResult with fn as_any(
+  self : URLPatternComponentResult,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn url_urlpatterncomponentresult_get_input(bag : URLPatternComponentResult) -> String =
+extern "js" fn url_urlpatterncomponentresult_get_input(
+  bag : URLPatternComponentResult,
+) -> String =
   #| (x) => x.input
 
 ///|
 /// Reads `URLPatternComponentResult.input`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLPattern/exec
-pub fn URLPatternComponentResult::input(self : URLPatternComponentResult) -> String {
+pub fn URLPatternComponentResult::input(
+  self : URLPatternComponentResult,
+) -> String {
   url_urlpatterncomponentresult_get_input(self)
 }
 
 ///|
-extern "js" fn url_urlpatterncomponentresult_get_groups(bag : URLPatternComponentResult) -> @JsRuntime.Any =
+extern "js" fn url_urlpatterncomponentresult_get_groups(
+  bag : URLPatternComponentResult,
+) -> @JsRuntime.Any =
   #| (x) => x.groups
 
 ///|
 /// Reads `URLPatternComponentResult.groups`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLPattern/exec
-pub fn URLPatternComponentResult::groups(self : URLPatternComponentResult) -> @JsRuntime.Any {
+pub fn URLPatternComponentResult::groups(
+  self : URLPatternComponentResult,
+) -> @JsRuntime.Any {
   url_urlpatterncomponentresult_get_groups(self)
 }
 
 ///|
 /// Read a named capture group from `URLPatternComponentResult.groups`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLPattern/exec
-pub fn URLPatternComponentResult::get_group(self : URLPatternComponentResult, key : String) -> String? {
+pub fn URLPatternComponentResult::get_group(
+  self : URLPatternComponentResult,
+  key : String,
+) -> String? {
   @JsRuntime.identity_option(self.groups().get(key))
 }
 
@@ -61,106 +76,144 @@ pub fn URLPatternResult::as_any(self : URLPatternResult) -> @JsRuntime.Any = "%i
 ///|
 /// `URLPatternResult` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLPattern/exec
-pub impl @JsRuntime.JsValue for URLPatternResult with as_any(self : URLPatternResult) {
+pub impl @JsRuntime.JsValue for URLPatternResult with fn as_any(
+  self : URLPatternResult,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn url_urlpatternresult_get_inputs(bag : URLPatternResult) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn url_urlpatternresult_get_inputs(
+  bag : URLPatternResult,
+) -> FixedArray[@JsRuntime.Any] =
   #| (x) => (x && x.inputs) || []
 
 ///|
 /// Reads `URLPatternResult.inputs`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLPattern/exec
-pub fn URLPatternResult::inputs(self : URLPatternResult) -> Array[@JsRuntime.Any] {
+pub fn URLPatternResult::inputs(
+  self : URLPatternResult,
+) -> Array[@JsRuntime.Any] {
   Array::from_fixed_array(url_urlpatternresult_get_inputs(self))
 }
 
 ///|
-extern "js" fn url_urlpatternresult_get_protocol(bag : URLPatternResult) -> URLPatternComponentResult =
+extern "js" fn url_urlpatternresult_get_protocol(
+  bag : URLPatternResult,
+) -> URLPatternComponentResult =
   #| (x) => x.protocol
 
 ///|
 /// Reads `URLPatternResult.protocol`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLPattern/exec
-pub fn URLPatternResult::protocol(self : URLPatternResult) -> URLPatternComponentResult {
+pub fn URLPatternResult::protocol(
+  self : URLPatternResult,
+) -> URLPatternComponentResult {
   url_urlpatternresult_get_protocol(self)
 }
 
 ///|
-extern "js" fn url_urlpatternresult_get_username(bag : URLPatternResult) -> URLPatternComponentResult =
+extern "js" fn url_urlpatternresult_get_username(
+  bag : URLPatternResult,
+) -> URLPatternComponentResult =
   #| (x) => x.username
 
 ///|
 /// Reads `URLPatternResult.username`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLPattern/exec
-pub fn URLPatternResult::username(self : URLPatternResult) -> URLPatternComponentResult {
+pub fn URLPatternResult::username(
+  self : URLPatternResult,
+) -> URLPatternComponentResult {
   url_urlpatternresult_get_username(self)
 }
 
 ///|
-extern "js" fn url_urlpatternresult_get_password(bag : URLPatternResult) -> URLPatternComponentResult =
+extern "js" fn url_urlpatternresult_get_password(
+  bag : URLPatternResult,
+) -> URLPatternComponentResult =
   #| (x) => x.password
 
 ///|
 /// Reads `URLPatternResult.password`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLPattern/exec
-pub fn URLPatternResult::password(self : URLPatternResult) -> URLPatternComponentResult {
+pub fn URLPatternResult::password(
+  self : URLPatternResult,
+) -> URLPatternComponentResult {
   url_urlpatternresult_get_password(self)
 }
 
 ///|
-extern "js" fn url_urlpatternresult_get_hostname(bag : URLPatternResult) -> URLPatternComponentResult =
+extern "js" fn url_urlpatternresult_get_hostname(
+  bag : URLPatternResult,
+) -> URLPatternComponentResult =
   #| (x) => x.hostname
 
 ///|
 /// Reads `URLPatternResult.hostname`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLPattern/exec
-pub fn URLPatternResult::hostname(self : URLPatternResult) -> URLPatternComponentResult {
+pub fn URLPatternResult::hostname(
+  self : URLPatternResult,
+) -> URLPatternComponentResult {
   url_urlpatternresult_get_hostname(self)
 }
 
 ///|
-extern "js" fn url_urlpatternresult_get_port(bag : URLPatternResult) -> URLPatternComponentResult =
+extern "js" fn url_urlpatternresult_get_port(
+  bag : URLPatternResult,
+) -> URLPatternComponentResult =
   #| (x) => x.port
 
 ///|
 /// Reads `URLPatternResult.port`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLPattern/exec
-pub fn URLPatternResult::port(self : URLPatternResult) -> URLPatternComponentResult {
+pub fn URLPatternResult::port(
+  self : URLPatternResult,
+) -> URLPatternComponentResult {
   url_urlpatternresult_get_port(self)
 }
 
 ///|
-extern "js" fn url_urlpatternresult_get_pathname(bag : URLPatternResult) -> URLPatternComponentResult =
+extern "js" fn url_urlpatternresult_get_pathname(
+  bag : URLPatternResult,
+) -> URLPatternComponentResult =
   #| (x) => x.pathname
 
 ///|
 /// Reads `URLPatternResult.pathname`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLPattern/exec
-pub fn URLPatternResult::pathname(self : URLPatternResult) -> URLPatternComponentResult {
+pub fn URLPatternResult::pathname(
+  self : URLPatternResult,
+) -> URLPatternComponentResult {
   url_urlpatternresult_get_pathname(self)
 }
 
 ///|
-extern "js" fn url_urlpatternresult_get_search(bag : URLPatternResult) -> URLPatternComponentResult =
+extern "js" fn url_urlpatternresult_get_search(
+  bag : URLPatternResult,
+) -> URLPatternComponentResult =
   #| (x) => x.search
 
 ///|
 /// Reads `URLPatternResult.search`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLPattern/exec
-pub fn URLPatternResult::search(self : URLPatternResult) -> URLPatternComponentResult {
+pub fn URLPatternResult::search(
+  self : URLPatternResult,
+) -> URLPatternComponentResult {
   url_urlpatternresult_get_search(self)
 }
 
 ///|
-extern "js" fn url_urlpatternresult_get_hash(bag : URLPatternResult) -> URLPatternComponentResult =
+extern "js" fn url_urlpatternresult_get_hash(
+  bag : URLPatternResult,
+) -> URLPatternComponentResult =
   #| (x) => x.hash
 
 ///|
 /// Reads `URLPatternResult.hash`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLPattern/exec
-pub fn URLPatternResult::hash(self : URLPatternResult) -> URLPatternComponentResult {
+pub fn URLPatternResult::hash(
+  self : URLPatternResult,
+) -> URLPatternComponentResult {
   url_urlpatternresult_get_hash(self)
 }
 
@@ -180,7 +233,7 @@ fn RawURLPatternInput::as_any(self : RawURLPatternInput) -> @JsRuntime.Any = "%i
 /// Values accepted as `URLPatternInput` (`String` or `URLPatternInit`).
 /// Docs: https://url.spec.whatwg.org/
 pub(open) trait ToURLPatternInput {
-  to_url_pattern_input(Self) -> RawURLPatternInput
+  fn to_url_pattern_input(Self) -> RawURLPatternInput
 }
 
 ///|
@@ -201,18 +254,24 @@ pub fn[T : ToURLPatternInput] URLPatternInput::from(v : T) -> URLPatternInput {
 ///|
 /// `String` implements `ToURLPatternInput`.
 /// Docs: https://url.spec.whatwg.org/
-pub impl ToURLPatternInput for String with to_url_pattern_input(self : String) {
+pub impl ToURLPatternInput for String with fn to_url_pattern_input(
+  self : String,
+) {
   raw_url_pattern_input_from_any(@JsRuntime.any(self))
 }
 
 ///|
 /// `URLPatternInput` implements `ToURLPatternInput`.
 /// Docs: https://url.spec.whatwg.org/
-pub impl ToURLPatternInput for URLPatternInput with to_url_pattern_input(self : URLPatternInput) {
-  raw_url_pattern_input_from_any(match self {
-    Pattern(s) => @JsRuntime.any(s)
-    Raw(a) => a
-  })
+pub impl ToURLPatternInput for URLPatternInput with fn to_url_pattern_input(
+  self : URLPatternInput,
+) {
+  raw_url_pattern_input_from_any(
+    match self {
+      Pattern(s) => @JsRuntime.any(s)
+      Raw(a) => a
+    },
+  )
 }
 
 ///|
@@ -234,7 +293,7 @@ pub fn URL::as_any(self : URL) -> @JsRuntime.Any = "%identity"
 ///|
 /// `URL` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URL
-pub impl @JsRuntime.JsValue for URL with as_any(self : URL) {
+pub impl @JsRuntime.JsValue for URL with fn as_any(self : URL) {
   self.as_any()
 }
 
@@ -262,18 +321,36 @@ extern "js" fn url_url_new(url : String, base : @JsRuntime.Any) -> URL =
 /// Creates a `URL` (`new URL(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URL/URL
 pub fn URL::new(url : String, base? : String) -> URL raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(url_url_new(url, @JsRuntime.from_option_undef(base))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(url_url_new(url, @JsRuntime.from_option_undef(base)))
+    }),
+  )
 }
 
 ///|
-extern "js" fn url_url_parse(url : String, base : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn url_url_parse(
+  url : String,
+  base : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (url, base) => URL.parse(url, base)
 
 ///|
 /// Calls `URL.parse()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URL/parse_static
-pub fn URL::parse(url : String, base? : String) -> URL? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(url_url_parse(url, @JsRuntime.from_option_undef(base))) })))
+pub fn URL::parse(
+  url : String,
+  base? : String,
+) -> URL? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          url_url_parse(url, @JsRuntime.from_option_undef(base)),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
@@ -283,8 +360,17 @@ extern "js" fn url_url_can_parse(url : String, base : @JsRuntime.Any) -> Bool =
 ///|
 /// Calls `URL.canParse()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URL/canParse_static
-pub fn URL::can_parse(url : String, base? : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(url_url_can_parse(url, @JsRuntime.from_option_undef(base))) }))
+pub fn URL::can_parse(
+  url : String,
+  base? : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        url_url_can_parse(url, @JsRuntime.from_option_undef(base)),
+      )
+    }),
+  )
 }
 
 ///|
@@ -537,7 +623,9 @@ extern "js" fn url_url_to_json(url_self : URL) -> String =
 /// Calls `URL.prototype.toJSON()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URL/toJSON
 pub fn URL::to_json(self : URL) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(url_url_to_json(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(url_url_to_json(self)) }),
+  )
 }
 
 ///|
@@ -547,8 +635,14 @@ extern "js" fn url_url_create_object_url(obj : @JsRuntime.Any) -> String =
 ///|
 /// Calls `URL.createObjectURL()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static
-pub fn URL::create_object_url(obj : @JsRuntime.Any) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(url_url_create_object_url(obj)) }))
+pub fn URL::create_object_url(
+  obj : @JsRuntime.Any,
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(url_url_create_object_url(obj))
+    }),
+  )
 }
 
 ///|
@@ -559,10 +653,12 @@ extern "js" fn url_url_revoke_object_url(url : String) -> Unit =
 /// Calls `URL.revokeObjectURL()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URL/revokeObjectURL_static
 pub fn URL::revoke_object_url(url : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    url_url_revoke_object_url(url)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      url_url_revoke_object_url(url)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -579,7 +675,7 @@ pub fn URLPattern::as_any(self : URLPattern) -> @JsRuntime.Any = "%identity"
 ///|
 /// `URLPattern` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLPattern
-pub impl @JsRuntime.JsValue for URLPattern with as_any(self : URLPattern) {
+pub impl @JsRuntime.JsValue for URLPattern with fn as_any(self : URLPattern) {
   self.as_any()
 }
 
@@ -600,7 +696,11 @@ pub fn[S : @JsRuntime.JsValue] URLPattern::cast(value : S) -> URLPattern? {
 }
 
 ///|
-extern "js" fn url_urlpattern_new(input : RawURLPatternInput, base_url : @JsRuntime.Any, ignore_case : @JsRuntime.Any) -> URLPattern =
+extern "js" fn url_urlpattern_new(
+  input : RawURLPatternInput,
+  base_url : @JsRuntime.Any,
+  ignore_case : @JsRuntime.Any,
+) -> URLPattern =
   #| (input, base_url, ignore_case) => {
   #|   let _i;
   #|   if (ignore_case !== undefined) (_i || (_i = {})).ignoreCase = ignore_case;
@@ -610,12 +710,29 @@ extern "js" fn url_urlpattern_new(input : RawURLPatternInput, base_url : @JsRunt
 ///|
 /// Creates a `URLPattern` (`new URLPattern(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLPattern/URLPattern
-pub fn[U : ToURLPatternInput] URLPattern::new(input : U, base_url? : String, ignore_case? : Bool) -> URLPattern raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(url_urlpattern_new(input.to_url_pattern_input(), @JsRuntime.from_option_undef(base_url), @JsRuntime.from_option_undef(ignore_case))) }))
+pub fn[U : ToURLPatternInput] URLPattern::new(
+  input : U,
+  base_url? : String,
+  ignore_case? : Bool,
+) -> URLPattern raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        url_urlpattern_new(
+          input.to_url_pattern_input(),
+          @JsRuntime.from_option_undef(base_url),
+          @JsRuntime.from_option_undef(ignore_case),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn url_urlpattern_new_with_options(input : @JsRuntime.Any, ignore_case : @JsRuntime.Any) -> URLPattern =
+extern "js" fn url_urlpattern_new_with_options(
+  input : @JsRuntime.Any,
+  ignore_case : @JsRuntime.Any,
+) -> URLPattern =
   #| (input, ignore_case) => {
   #|   let _i;
   #|   if (ignore_case !== undefined) (_i || (_i = {})).ignoreCase = ignore_case;
@@ -625,34 +742,92 @@ extern "js" fn url_urlpattern_new_with_options(input : @JsRuntime.Any, ignore_ca
 ///|
 /// Creates a `URLPattern` (`new URLPattern(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLPattern/URLPattern
-pub fn URLPattern::from_init(input? : URLPatternInput, ignore_case? : Bool) -> URLPattern raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(url_urlpattern_new_with_options(@JsRuntime.from_option_undef(input.map(fn(v) { v.to_url_pattern_input() })), @JsRuntime.from_option_undef(ignore_case))) }))
+pub fn URLPattern::from_init(
+  input? : URLPatternInput,
+  ignore_case? : Bool,
+) -> URLPattern raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        url_urlpattern_new_with_options(
+          @JsRuntime.from_option_undef(
+            input.map(fn(v) { v.to_url_pattern_input() }),
+          ),
+          @JsRuntime.from_option_undef(ignore_case),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn url_urlpattern_test_(urlpattern_self : URLPattern, input : @JsRuntime.Any, base_url : @JsRuntime.Any) -> Bool =
+extern "js" fn url_urlpattern_test_(
+  urlpattern_self : URLPattern,
+  input : @JsRuntime.Any,
+  base_url : @JsRuntime.Any,
+) -> Bool =
   #| (urlpattern_self, input, base_url) => urlpattern_self.test(input, base_url)
 
 ///|
 /// Calls `URLPattern.prototype.test()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLPattern/test
-pub fn URLPattern::test_(self : URLPattern, input? : URLPatternInput, base_url? : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(url_urlpattern_test_(self, @JsRuntime.from_option_undef(input.map(fn(v) { v.to_url_pattern_input() })), @JsRuntime.from_option_undef(base_url))) }))
+pub fn URLPattern::test_(
+  self : URLPattern,
+  input? : URLPatternInput,
+  base_url? : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        url_urlpattern_test_(
+          self,
+          @JsRuntime.from_option_undef(
+            input.map(fn(v) { v.to_url_pattern_input() }),
+          ),
+          @JsRuntime.from_option_undef(base_url),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn url_urlpattern_exec(urlpattern_self : URLPattern, input : @JsRuntime.Any, base_url : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn url_urlpattern_exec(
+  urlpattern_self : URLPattern,
+  input : @JsRuntime.Any,
+  base_url : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (urlpattern_self, input, base_url) => urlpattern_self.exec(input, base_url)
 
 ///|
 /// Calls `URLPattern.prototype.exec()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLPattern/exec
-pub fn URLPattern::exec(self : URLPattern, input? : URLPatternInput, base_url? : String) -> URLPatternResult? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(url_urlpattern_exec(self, @JsRuntime.from_option_undef(input.map(fn(v) { v.to_url_pattern_input() })), @JsRuntime.from_option_undef(base_url))) })))
+pub fn URLPattern::exec(
+  self : URLPattern,
+  input? : URLPatternInput,
+  base_url? : String,
+) -> URLPatternResult? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          url_urlpattern_exec(
+            self,
+            @JsRuntime.from_option_undef(
+              input.map(fn(v) { v.to_url_pattern_input() }),
+            ),
+            @JsRuntime.from_option_undef(base_url),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn url_urlpattern_get_protocol(urlpattern_self : URLPattern) -> String =
+extern "js" fn url_urlpattern_get_protocol(
+  urlpattern_self : URLPattern,
+) -> String =
   #| (urlpattern_self) => urlpattern_self.protocol
 
 ///|
@@ -663,7 +838,9 @@ pub fn URLPattern::protocol(self : URLPattern) -> String {
 }
 
 ///|
-extern "js" fn url_urlpattern_get_username(urlpattern_self : URLPattern) -> String =
+extern "js" fn url_urlpattern_get_username(
+  urlpattern_self : URLPattern,
+) -> String =
   #| (urlpattern_self) => urlpattern_self.username
 
 ///|
@@ -674,7 +851,9 @@ pub fn URLPattern::username(self : URLPattern) -> String {
 }
 
 ///|
-extern "js" fn url_urlpattern_get_password(urlpattern_self : URLPattern) -> String =
+extern "js" fn url_urlpattern_get_password(
+  urlpattern_self : URLPattern,
+) -> String =
   #| (urlpattern_self) => urlpattern_self.password
 
 ///|
@@ -685,7 +864,9 @@ pub fn URLPattern::password(self : URLPattern) -> String {
 }
 
 ///|
-extern "js" fn url_urlpattern_get_hostname(urlpattern_self : URLPattern) -> String =
+extern "js" fn url_urlpattern_get_hostname(
+  urlpattern_self : URLPattern,
+) -> String =
   #| (urlpattern_self) => urlpattern_self.hostname
 
 ///|
@@ -707,7 +888,9 @@ pub fn URLPattern::port(self : URLPattern) -> String {
 }
 
 ///|
-extern "js" fn url_urlpattern_get_pathname(urlpattern_self : URLPattern) -> String =
+extern "js" fn url_urlpattern_get_pathname(
+  urlpattern_self : URLPattern,
+) -> String =
   #| (urlpattern_self) => urlpattern_self.pathname
 
 ///|
@@ -718,7 +901,9 @@ pub fn URLPattern::pathname(self : URLPattern) -> String {
 }
 
 ///|
-extern "js" fn url_urlpattern_get_search(urlpattern_self : URLPattern) -> String =
+extern "js" fn url_urlpattern_get_search(
+  urlpattern_self : URLPattern,
+) -> String =
   #| (urlpattern_self) => urlpattern_self.search
 
 ///|
@@ -740,7 +925,9 @@ pub fn URLPattern::hash(self : URLPattern) -> String {
 }
 
 ///|
-extern "js" fn url_urlpattern_get_has_reg_exp_groups(urlpattern_self : URLPattern) -> Bool =
+extern "js" fn url_urlpattern_get_has_reg_exp_groups(
+  urlpattern_self : URLPattern,
+) -> Bool =
   #| (urlpattern_self) => urlpattern_self.hasRegExpGroups
 
 ///|
@@ -764,7 +951,9 @@ pub fn URLSearchParams::as_any(self : URLSearchParams) -> @JsRuntime.Any = "%ide
 ///|
 /// `URLSearchParams` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams
-pub impl @JsRuntime.JsValue for URLSearchParams with as_any(self : URLSearchParams) {
+pub impl @JsRuntime.JsValue for URLSearchParams with fn as_any(
+  self : URLSearchParams,
+) {
   self.as_any()
 }
 
@@ -775,7 +964,9 @@ extern "js" fn url_urlsearchparams_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof URLSearchParams` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams
-pub fn[S : @JsRuntime.JsValue] URLSearchParams::cast(value : S) -> URLSearchParams? {
+pub fn[S : @JsRuntime.JsValue] URLSearchParams::cast(
+  value : S,
+) -> URLSearchParams? {
   let raw = value.as_any()
   if url_urlsearchparams_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -785,114 +976,204 @@ pub fn[S : @JsRuntime.JsValue] URLSearchParams::cast(value : S) -> URLSearchPara
 }
 
 ///|
-extern "js" fn url_urlsearchparams_new(init : @JsRuntime.Any) -> URLSearchParams =
+extern "js" fn url_urlsearchparams_new(
+  init : @JsRuntime.Any,
+) -> URLSearchParams =
   #| (init) => new URLSearchParams(init)
 
 ///|
 /// Creates a `URLSearchParams` (`new URLSearchParams(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/URLSearchParams
-pub fn URLSearchParams::new(init? : @JsRuntime.Any) -> URLSearchParams raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(url_urlsearchparams_new(@JsRuntime.from_option_undef(init))) }))
+pub fn URLSearchParams::new(
+  init? : @JsRuntime.Any,
+) -> URLSearchParams raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        url_urlsearchparams_new(@JsRuntime.from_option_undef(init)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn url_urlsearchparams_get_size(urlsearchparams_self : URLSearchParams) -> @JsRuntime.Any =
+extern "js" fn url_urlsearchparams_get_size(
+  urlsearchparams_self : URLSearchParams,
+) -> @JsRuntime.Any =
   #| (urlsearchparams_self) => ((urlsearchparams_self.size) | 0)
 
 ///|
 /// Reads `URLSearchParams.prototype.size`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/size
-pub fn URLSearchParams::size(self : URLSearchParams) -> Int {
+pub fn URLSearchParams::size(self : URLSearchParams) -> Int32 {
   @JsRuntime.to_int32(url_urlsearchparams_get_size(self))
 }
 
 ///|
-extern "js" fn url_urlsearchparams_append(urlsearchparams_self : URLSearchParams, name : String, value : String) -> Unit =
+extern "js" fn url_urlsearchparams_append(
+  urlsearchparams_self : URLSearchParams,
+  name : String,
+  value : String,
+) -> Unit =
   #| (urlsearchparams_self, name, value) => urlsearchparams_self.append(name, value)
 
 ///|
 /// Calls `URLSearchParams.prototype.append()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/append
-pub fn URLSearchParams::append(self : URLSearchParams, name : String, value : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    url_urlsearchparams_append(self, name, value)
-    @JsRuntime.undefined()
-  }))
+pub fn URLSearchParams::append(
+  self : URLSearchParams,
+  name : String,
+  value : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      url_urlsearchparams_append(self, name, value)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn url_urlsearchparams_delete_(urlsearchparams_self : URLSearchParams, name : String, value : @JsRuntime.Any) -> Unit =
+extern "js" fn url_urlsearchparams_delete_(
+  urlsearchparams_self : URLSearchParams,
+  name : String,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (urlsearchparams_self, name, value) => urlsearchparams_self.delete(name, value)
 
 ///|
 /// Calls `URLSearchParams.prototype.delete()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/delete
-pub fn URLSearchParams::delete_(self : URLSearchParams, name : String, value? : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    url_urlsearchparams_delete_(self, name, @JsRuntime.from_option_undef(value))
-    @JsRuntime.undefined()
-  }))
+pub fn URLSearchParams::delete_(
+  self : URLSearchParams,
+  name : String,
+  value? : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      url_urlsearchparams_delete_(
+        self,
+        name,
+        @JsRuntime.from_option_undef(value),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn url_urlsearchparams_get(urlsearchparams_self : URLSearchParams, name : String) -> @JsRuntime.Any =
+extern "js" fn url_urlsearchparams_get(
+  urlsearchparams_self : URLSearchParams,
+  name : String,
+) -> @JsRuntime.Any =
   #| (urlsearchparams_self, name) => urlsearchparams_self.get(name)
 
 ///|
 /// Calls `URLSearchParams.prototype.get()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/get
-pub fn URLSearchParams::get(self : URLSearchParams, name : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(url_urlsearchparams_get(self, name)) })))
+pub fn URLSearchParams::get(
+  self : URLSearchParams,
+  name : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(url_urlsearchparams_get(self, name))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn url_urlsearchparams_get_all(urlsearchparams_self : URLSearchParams, name : String) -> FixedArray[String] =
+extern "js" fn url_urlsearchparams_get_all(
+  urlsearchparams_self : URLSearchParams,
+  name : String,
+) -> FixedArray[String] =
   #| (urlsearchparams_self, name) => urlsearchparams_self.getAll(name)
 
 ///|
 /// Calls `URLSearchParams.prototype.getAll()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/getAll
-pub fn URLSearchParams::get_all(self : URLSearchParams, name : String) -> Array[String] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(url_urlsearchparams_get_all(self, name)) })))
+pub fn URLSearchParams::get_all(
+  self : URLSearchParams,
+  name : String,
+) -> Array[String] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(url_urlsearchparams_get_all(self, name))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn url_urlsearchparams_has(urlsearchparams_self : URLSearchParams, name : String, value : @JsRuntime.Any) -> Bool =
+extern "js" fn url_urlsearchparams_has(
+  urlsearchparams_self : URLSearchParams,
+  name : String,
+  value : @JsRuntime.Any,
+) -> Bool =
   #| (urlsearchparams_self, name, value) => urlsearchparams_self.has(name, value)
 
 ///|
 /// Calls `URLSearchParams.prototype.has()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/has
-pub fn URLSearchParams::has(self : URLSearchParams, name : String, value? : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(url_urlsearchparams_has(self, name, @JsRuntime.from_option_undef(value))) }))
+pub fn URLSearchParams::has(
+  self : URLSearchParams,
+  name : String,
+  value? : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        url_urlsearchparams_has(self, name, @JsRuntime.from_option_undef(value)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn url_urlsearchparams_set(urlsearchparams_self : URLSearchParams, name : String, value : String) -> Unit =
+extern "js" fn url_urlsearchparams_set(
+  urlsearchparams_self : URLSearchParams,
+  name : String,
+  value : String,
+) -> Unit =
   #| (urlsearchparams_self, name, value) => urlsearchparams_self.set(name, value)
 
 ///|
 /// Calls `URLSearchParams.prototype.set()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/set
-pub fn URLSearchParams::set(self : URLSearchParams, name : String, value : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    url_urlsearchparams_set(self, name, value)
-    @JsRuntime.undefined()
-  }))
+pub fn URLSearchParams::set(
+  self : URLSearchParams,
+  name : String,
+  value : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      url_urlsearchparams_set(self, name, value)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn url_urlsearchparams_sort(urlsearchparams_self : URLSearchParams) -> Unit =
+extern "js" fn url_urlsearchparams_sort(
+  urlsearchparams_self : URLSearchParams,
+) -> Unit =
   #| (urlsearchparams_self) => urlsearchparams_self.sort()
 
 ///|
 /// Calls `URLSearchParams.prototype.sort()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/sort
-pub fn URLSearchParams::sort(self : URLSearchParams) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    url_urlsearchparams_sort(self)
-    @JsRuntime.undefined()
-  }))
+pub fn URLSearchParams::sort(
+  self : URLSearchParams,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      url_urlsearchparams_sort(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|

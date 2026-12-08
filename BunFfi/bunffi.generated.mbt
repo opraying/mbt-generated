@@ -14,7 +14,9 @@ pub fn suffix() -> String raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn bunffi_bunffi_get_ffi_type(__m : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn bunffi_bunffi_get_ffi_type(
+  __m : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m) => __m.FFIType
 
 ///|
@@ -27,55 +29,115 @@ pub fn ffi_type() -> @JsRuntime.Any raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn bunffi_bunffi_dlopen(__m : @JsRuntime.Any, path : String, symbols : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn bunffi_bunffi_dlopen(
+  __m : @JsRuntime.Any,
+  path : String,
+  symbols : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m, path, symbols) => __m.dlopen(path, symbols)
 
 ///|
 /// Calls `ffi.dlopen()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/ffi
-pub fn dlopen(path : String, symbols : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError {
+pub fn dlopen(
+  path : String,
+  symbols : @JsRuntime.Any,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunffi_bunffi_dlopen(node_module(), path, symbols)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bunffi_bunffi_dlopen(node_module(), path, symbols))
+    }),
+  )
 }
 
 ///|
-extern "js" fn bunffi_bunffi_link_symbols(__m : @JsRuntime.Any, symbols : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn bunffi_bunffi_link_symbols(
+  __m : @JsRuntime.Any,
+  symbols : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m, symbols) => __m.linkSymbols(symbols)
 
 ///|
 /// Calls `ffi.linkSymbols()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/ffi
-pub fn link_symbols(symbols : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError {
+pub fn link_symbols(
+  symbols : @JsRuntime.Any,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunffi_bunffi_link_symbols(node_module(), symbols)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bunffi_bunffi_link_symbols(node_module(), symbols))
+    }),
+  )
 }
 
 ///|
-extern "js" fn bunffi_bunffi_to_array_buffer(__m : @JsRuntime.Any, ptr : Double, byte_offset : @JsRuntime.Any, byte_length : @JsRuntime.Any) -> @ArrayBuffer.ArrayBuffer =
+extern "js" fn bunffi_bunffi_to_array_buffer(
+  __m : @JsRuntime.Any,
+  ptr : Double,
+  byte_offset : @JsRuntime.Any,
+  byte_length : @JsRuntime.Any,
+) -> @ArrayBuffer.ArrayBuffer =
   #| (__m, ptr, byte_offset, byte_length) => (byte_length === undefined ? (byte_offset === undefined ? __m.toArrayBuffer(ptr) : __m.toArrayBuffer(ptr, byte_offset)) : __m.toArrayBuffer(ptr, byte_offset, byte_length))
 
 ///|
 /// Calls `ffi.toArrayBuffer()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/ffi
-pub fn to_array_buffer(ptr : Double, byte_offset? : Double, byte_length? : Double) -> @ArrayBuffer.ArrayBuffer raise @JsRuntime.JsError {
+pub fn to_array_buffer(
+  ptr : Double,
+  byte_offset? : Double,
+  byte_length? : Double,
+) -> @ArrayBuffer.ArrayBuffer raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunffi_bunffi_to_array_buffer(node_module(), ptr, @JsRuntime.from_option_undef(byte_offset), @JsRuntime.from_option_undef(byte_length))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bunffi_bunffi_to_array_buffer(
+          node_module(),
+          ptr,
+          @JsRuntime.from_option_undef(byte_offset),
+          @JsRuntime.from_option_undef(byte_length),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn bunffi_bunffi_to_buffer(__m : @JsRuntime.Any, ptr : Double, byte_offset : @JsRuntime.Any, byte_length : @JsRuntime.Any) -> Bytes =
+extern "js" fn bunffi_bunffi_to_buffer(
+  __m : @JsRuntime.Any,
+  ptr : Double,
+  byte_offset : @JsRuntime.Any,
+  byte_length : @JsRuntime.Any,
+) -> Bytes =
   #| (__m, ptr, byte_offset, byte_length) => ((x) => (x == null ? x : x instanceof Uint8Array ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength).slice() : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength).slice() : new Uint8Array(x).slice()))((byte_length === undefined ? (byte_offset === undefined ? __m.toBuffer(ptr) : __m.toBuffer(ptr, byte_offset)) : __m.toBuffer(ptr, byte_offset, byte_length)))
 
 ///|
 /// Calls `ffi.toBuffer()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/ffi
-pub fn to_buffer(ptr : Double, byte_offset? : Double, byte_length? : Double) -> Bytes raise @JsRuntime.JsError {
+pub fn to_buffer(
+  ptr : Double,
+  byte_offset? : Double,
+  byte_length? : Double,
+) -> Bytes raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunffi_bunffi_to_buffer(node_module(), ptr, @JsRuntime.from_option_undef(byte_offset), @JsRuntime.from_option_undef(byte_length))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bunffi_bunffi_to_buffer(
+          node_module(),
+          ptr,
+          @JsRuntime.from_option_undef(byte_offset),
+          @JsRuntime.from_option_undef(byte_length),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -92,12 +154,15 @@ pub fn CString::as_any(self : CString) -> @JsRuntime.Any = "%identity"
 ///|
 /// `CString` implements `@JsRuntime.JsValue`.
 /// Docs: https://bun.sh/docs/api/ffi
-pub impl @JsRuntime.JsValue for CString with as_any(self : CString) {
+pub impl @JsRuntime.JsValue for CString with fn as_any(self : CString) {
   self.as_any()
 }
 
 ///|
-extern "js" fn bunffi_cstring_cast(__m : @JsRuntime.Any, v : @JsRuntime.Any) -> Bool =
+extern "js" fn bunffi_cstring_cast(
+  __m : @JsRuntime.Any,
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (__m, v) => { try { const C = __m.CString; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
@@ -116,16 +181,36 @@ pub fn[S : @JsRuntime.JsValue] CString::cast(value : S) -> CString? {
 }
 
 ///|
-extern "js" fn bunffi_cstring_new(__m : @JsRuntime.Any, ptr : Double, byte_offset : @JsRuntime.Any, byte_length : @JsRuntime.Any) -> CString =
+extern "js" fn bunffi_cstring_new(
+  __m : @JsRuntime.Any,
+  ptr : Double,
+  byte_offset : @JsRuntime.Any,
+  byte_length : @JsRuntime.Any,
+) -> CString =
   #| (__m, ptr, byte_offset, byte_length) => (byte_length === undefined ? (byte_offset === undefined ? new (__m.CString)(ptr) : new (__m.CString)(ptr, byte_offset)) : new (__m.CString)(ptr, byte_offset, byte_length))
 
 ///|
 /// Creates a `ffi.CString` (`new ffi.CString(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/ffi
-pub fn CString::new(ptr : Double, byte_offset? : Double, byte_length? : Double) -> CString raise @JsRuntime.JsError {
+pub fn CString::new(
+  ptr : Double,
+  byte_offset? : Double,
+  byte_length? : Double,
+) -> CString raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunffi_cstring_new(node_module(), ptr, @JsRuntime.from_option_undef(byte_offset), @JsRuntime.from_option_undef(byte_length))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bunffi_cstring_new(
+          node_module(),
+          ptr,
+          @JsRuntime.from_option_undef(byte_offset),
+          @JsRuntime.from_option_undef(byte_length),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -140,13 +225,15 @@ pub fn CString::ptr(self : CString) -> Double {
 }
 
 ///|
-extern "js" fn bunffi_cstring_get_byte_length(cstring_self : CString) -> @JsRuntime.Any =
+extern "js" fn bunffi_cstring_get_byte_length(
+  cstring_self : CString,
+) -> @JsRuntime.Any =
   #| (cstring_self) => ((cstring_self.byteLength) | 0)
 
 ///|
 /// Reads `ffi.CString.prototype.byteLength`.
 /// Docs: https://bun.sh/docs/api/ffi
-pub fn CString::byte_length(self : CString) -> Int {
+pub fn CString::byte_length(self : CString) -> Int32 {
   @JsRuntime.to_int32(bunffi_cstring_get_byte_length(self))
 }
 
@@ -158,163 +245,387 @@ extern "js" fn bunffi_cstring_to_string(cstring_self : CString) -> String =
 /// Calls `ffi.CString.prototype.toString()`.
 /// Docs: https://bun.sh/docs/api/ffi
 pub fn CString::to_string(self : CString) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunffi_cstring_to_string(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bunffi_cstring_to_string(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn bunffi_ffiread_read_u8(__m : @JsRuntime.Any, ptr : Double, byte_offset : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn bunffi_ffiread_read_u8(
+  __m : @JsRuntime.Any,
+  ptr : Double,
+  byte_offset : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m, ptr, byte_offset) => (((byte_offset === undefined ? __m.read.u8(ptr) : __m.read.u8(ptr, byte_offset))) | 0)
 
 ///|
 /// Calls `ffi.u8()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/ffi
-pub fn read_u8(ptr : Double, byte_offset? : Double) -> Int raise @JsRuntime.JsError {
+pub fn read_u8(
+  ptr : Double,
+  byte_offset? : Double,
+) -> Int32 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunffi_ffiread_read_u8(node_module(), ptr, @JsRuntime.from_option_undef(byte_offset))) })))
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          bunffi_ffiread_read_u8(
+            node_module(),
+            ptr,
+            @JsRuntime.from_option_undef(byte_offset),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bunffi_ffiread_read_i8(__m : @JsRuntime.Any, ptr : Double, byte_offset : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn bunffi_ffiread_read_i8(
+  __m : @JsRuntime.Any,
+  ptr : Double,
+  byte_offset : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m, ptr, byte_offset) => (((byte_offset === undefined ? __m.read.i8(ptr) : __m.read.i8(ptr, byte_offset))) | 0)
 
 ///|
 /// Calls `ffi.i8()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/ffi
-pub fn read_i8(ptr : Double, byte_offset? : Double) -> Int raise @JsRuntime.JsError {
+pub fn read_i8(
+  ptr : Double,
+  byte_offset? : Double,
+) -> Int32 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunffi_ffiread_read_i8(node_module(), ptr, @JsRuntime.from_option_undef(byte_offset))) })))
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          bunffi_ffiread_read_i8(
+            node_module(),
+            ptr,
+            @JsRuntime.from_option_undef(byte_offset),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bunffi_ffiread_read_u16(__m : @JsRuntime.Any, ptr : Double, byte_offset : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn bunffi_ffiread_read_u16(
+  __m : @JsRuntime.Any,
+  ptr : Double,
+  byte_offset : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m, ptr, byte_offset) => (((byte_offset === undefined ? __m.read.u16(ptr) : __m.read.u16(ptr, byte_offset))) | 0)
 
 ///|
 /// Calls `ffi.u16()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/ffi
-pub fn read_u16(ptr : Double, byte_offset? : Double) -> Int raise @JsRuntime.JsError {
+pub fn read_u16(
+  ptr : Double,
+  byte_offset? : Double,
+) -> Int32 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunffi_ffiread_read_u16(node_module(), ptr, @JsRuntime.from_option_undef(byte_offset))) })))
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          bunffi_ffiread_read_u16(
+            node_module(),
+            ptr,
+            @JsRuntime.from_option_undef(byte_offset),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bunffi_ffiread_read_i16(__m : @JsRuntime.Any, ptr : Double, byte_offset : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn bunffi_ffiread_read_i16(
+  __m : @JsRuntime.Any,
+  ptr : Double,
+  byte_offset : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m, ptr, byte_offset) => (((byte_offset === undefined ? __m.read.i16(ptr) : __m.read.i16(ptr, byte_offset))) | 0)
 
 ///|
 /// Calls `ffi.i16()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/ffi
-pub fn read_i16(ptr : Double, byte_offset? : Double) -> Int raise @JsRuntime.JsError {
+pub fn read_i16(
+  ptr : Double,
+  byte_offset? : Double,
+) -> Int32 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunffi_ffiread_read_i16(node_module(), ptr, @JsRuntime.from_option_undef(byte_offset))) })))
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          bunffi_ffiread_read_i16(
+            node_module(),
+            ptr,
+            @JsRuntime.from_option_undef(byte_offset),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bunffi_ffiread_read_u32(__m : @JsRuntime.Any, ptr : Double, byte_offset : @JsRuntime.Any) -> Double =
+extern "js" fn bunffi_ffiread_read_u32(
+  __m : @JsRuntime.Any,
+  ptr : Double,
+  byte_offset : @JsRuntime.Any,
+) -> Double =
   #| (__m, ptr, byte_offset) => (byte_offset === undefined ? __m.read.u32(ptr) : __m.read.u32(ptr, byte_offset))
 
 ///|
 /// Calls `ffi.u32()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/ffi
-pub fn read_u32(ptr : Double, byte_offset? : Double) -> Double raise @JsRuntime.JsError {
+pub fn read_u32(
+  ptr : Double,
+  byte_offset? : Double,
+) -> Double raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunffi_ffiread_read_u32(node_module(), ptr, @JsRuntime.from_option_undef(byte_offset))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bunffi_ffiread_read_u32(
+          node_module(),
+          ptr,
+          @JsRuntime.from_option_undef(byte_offset),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn bunffi_ffiread_read_i32(__m : @JsRuntime.Any, ptr : Double, byte_offset : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn bunffi_ffiread_read_i32(
+  __m : @JsRuntime.Any,
+  ptr : Double,
+  byte_offset : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m, ptr, byte_offset) => (((byte_offset === undefined ? __m.read.i32(ptr) : __m.read.i32(ptr, byte_offset))) | 0)
 
 ///|
 /// Calls `ffi.i32()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/ffi
-pub fn read_i32(ptr : Double, byte_offset? : Double) -> Int raise @JsRuntime.JsError {
+pub fn read_i32(
+  ptr : Double,
+  byte_offset? : Double,
+) -> Int32 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunffi_ffiread_read_i32(node_module(), ptr, @JsRuntime.from_option_undef(byte_offset))) })))
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          bunffi_ffiread_read_i32(
+            node_module(),
+            ptr,
+            @JsRuntime.from_option_undef(byte_offset),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bunffi_ffiread_read_i64(__m : @JsRuntime.Any, ptr : Double, byte_offset : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn bunffi_ffiread_read_i64(
+  __m : @JsRuntime.Any,
+  ptr : Double,
+  byte_offset : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m, ptr, byte_offset) => (byte_offset === undefined ? __m.read.i64(ptr) : __m.read.i64(ptr, byte_offset))
 
 ///|
 /// Calls `ffi.i64()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/ffi
-pub fn read_i64(ptr : Double, byte_offset? : Double) -> Int64 raise @JsRuntime.JsError {
+pub fn read_i64(
+  ptr : Double,
+  byte_offset? : Double,
+) -> Int64 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.num_to_i64_trunc(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunffi_ffiread_read_i64(node_module(), ptr, @JsRuntime.from_option_undef(byte_offset))) })))
+  @JsRuntime.num_to_i64_trunc(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          bunffi_ffiread_read_i64(
+            node_module(),
+            ptr,
+            @JsRuntime.from_option_undef(byte_offset),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bunffi_ffiread_read_u64(__m : @JsRuntime.Any, ptr : Double, byte_offset : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn bunffi_ffiread_read_u64(
+  __m : @JsRuntime.Any,
+  ptr : Double,
+  byte_offset : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m, ptr, byte_offset) => (byte_offset === undefined ? __m.read.u64(ptr) : __m.read.u64(ptr, byte_offset))
 
 ///|
 /// Calls `ffi.u64()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/ffi
-pub fn read_u64(ptr : Double, byte_offset? : Double) -> Int64 raise @JsRuntime.JsError {
+pub fn read_u64(
+  ptr : Double,
+  byte_offset? : Double,
+) -> Int64 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.num_to_i64_trunc(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunffi_ffiread_read_u64(node_module(), ptr, @JsRuntime.from_option_undef(byte_offset))) })))
+  @JsRuntime.num_to_i64_trunc(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          bunffi_ffiread_read_u64(
+            node_module(),
+            ptr,
+            @JsRuntime.from_option_undef(byte_offset),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bunffi_ffiread_read_intptr(__m : @JsRuntime.Any, ptr : Double, byte_offset : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn bunffi_ffiread_read_intptr(
+  __m : @JsRuntime.Any,
+  ptr : Double,
+  byte_offset : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m, ptr, byte_offset) => (byte_offset === undefined ? __m.read.intptr(ptr) : __m.read.intptr(ptr, byte_offset))
 
 ///|
 /// Calls `ffi.intptr()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/ffi
-pub fn read_intptr(ptr : Double, byte_offset? : Double) -> Int64 raise @JsRuntime.JsError {
+pub fn read_intptr(
+  ptr : Double,
+  byte_offset? : Double,
+) -> Int64 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.num_to_i64_trunc(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunffi_ffiread_read_intptr(node_module(), ptr, @JsRuntime.from_option_undef(byte_offset))) })))
+  @JsRuntime.num_to_i64_trunc(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          bunffi_ffiread_read_intptr(
+            node_module(),
+            ptr,
+            @JsRuntime.from_option_undef(byte_offset),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bunffi_ffiread_read_f32(__m : @JsRuntime.Any, ptr : Double, byte_offset : @JsRuntime.Any) -> Double =
+extern "js" fn bunffi_ffiread_read_f32(
+  __m : @JsRuntime.Any,
+  ptr : Double,
+  byte_offset : @JsRuntime.Any,
+) -> Double =
   #| (__m, ptr, byte_offset) => (byte_offset === undefined ? __m.read.f32(ptr) : __m.read.f32(ptr, byte_offset))
 
 ///|
 /// Calls `ffi.f32()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/ffi
-pub fn read_f32(ptr : Double, byte_offset? : Double) -> Double raise @JsRuntime.JsError {
+pub fn read_f32(
+  ptr : Double,
+  byte_offset? : Double,
+) -> Double raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunffi_ffiread_read_f32(node_module(), ptr, @JsRuntime.from_option_undef(byte_offset))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bunffi_ffiread_read_f32(
+          node_module(),
+          ptr,
+          @JsRuntime.from_option_undef(byte_offset),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn bunffi_ffiread_read_f64(__m : @JsRuntime.Any, ptr : Double, byte_offset : @JsRuntime.Any) -> Double =
+extern "js" fn bunffi_ffiread_read_f64(
+  __m : @JsRuntime.Any,
+  ptr : Double,
+  byte_offset : @JsRuntime.Any,
+) -> Double =
   #| (__m, ptr, byte_offset) => (byte_offset === undefined ? __m.read.f64(ptr) : __m.read.f64(ptr, byte_offset))
 
 ///|
 /// Calls `ffi.f64()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/ffi
-pub fn read_f64(ptr : Double, byte_offset? : Double) -> Double raise @JsRuntime.JsError {
+pub fn read_f64(
+  ptr : Double,
+  byte_offset? : Double,
+) -> Double raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunffi_ffiread_read_f64(node_module(), ptr, @JsRuntime.from_option_undef(byte_offset))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bunffi_ffiread_read_f64(
+          node_module(),
+          ptr,
+          @JsRuntime.from_option_undef(byte_offset),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn bunffi_ffiread_read_ptr(__m : @JsRuntime.Any, ptr : Double, byte_offset : @JsRuntime.Any) -> Double =
+extern "js" fn bunffi_ffiread_read_ptr(
+  __m : @JsRuntime.Any,
+  ptr : Double,
+  byte_offset : @JsRuntime.Any,
+) -> Double =
   #| (__m, ptr, byte_offset) => (byte_offset === undefined ? __m.read.ptr(ptr) : __m.read.ptr(ptr, byte_offset))
 
 ///|
 /// Calls `ffi.ptr()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/ffi
-pub fn read_ptr(ptr : Double, byte_offset? : Double) -> Double raise @JsRuntime.JsError {
+pub fn read_ptr(
+  ptr : Double,
+  byte_offset? : Double,
+) -> Double raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunffi_ffiread_read_ptr(node_module(), ptr, @JsRuntime.from_option_undef(byte_offset))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bunffi_ffiread_read_ptr(
+          node_module(),
+          ptr,
+          @JsRuntime.from_option_undef(byte_offset),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -322,7 +633,7 @@ extern "js" fn ffi_require_node_module() -> @JsRuntime.Any =
   #| () => (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule("bun:ffi") : (typeof require === "function" ? require("bun:ffi") : undefined))
 
 ///|
-let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined() }
+let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined(), }
 
 ///|
 fn node_module() -> @JsRuntime.Any {
@@ -356,9 +667,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "BunFfi is not available on this JavaScript host",
+      "NotSupportedError", "BunFfi is not available on this JavaScript host",
     )
   }
 }
-

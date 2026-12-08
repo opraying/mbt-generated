@@ -14,7 +14,7 @@ pub fn MemoryUsage::as_any(self : MemoryUsage) -> @JsRuntime.Any = "%identity"
 ///|
 /// `MemoryUsage` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/process.html#processmemoryusage
-pub impl @JsRuntime.JsValue for MemoryUsage with as_any(self : MemoryUsage) {
+pub impl @JsRuntime.JsValue for MemoryUsage with fn as_any(self : MemoryUsage) {
   self.as_any()
 }
 
@@ -30,7 +30,9 @@ pub fn MemoryUsage::rss(self : MemoryUsage) -> Double {
 }
 
 ///|
-extern "js" fn nodeprocess_memoryusage_get_heap_total(bag : MemoryUsage) -> Double =
+extern "js" fn nodeprocess_memoryusage_get_heap_total(
+  bag : MemoryUsage,
+) -> Double =
   #| (x) => (x == null ? 0 : typeof x.heapTotal === "bigint" ? Number(x.heapTotal) : x.heapTotal)
 
 ///|
@@ -41,7 +43,9 @@ pub fn MemoryUsage::heap_total(self : MemoryUsage) -> Double {
 }
 
 ///|
-extern "js" fn nodeprocess_memoryusage_get_heap_used(bag : MemoryUsage) -> Double =
+extern "js" fn nodeprocess_memoryusage_get_heap_used(
+  bag : MemoryUsage,
+) -> Double =
   #| (x) => (x == null ? 0 : typeof x.heapUsed === "bigint" ? Number(x.heapUsed) : x.heapUsed)
 
 ///|
@@ -52,7 +56,9 @@ pub fn MemoryUsage::heap_used(self : MemoryUsage) -> Double {
 }
 
 ///|
-extern "js" fn nodeprocess_memoryusage_get_external(bag : MemoryUsage) -> Double =
+extern "js" fn nodeprocess_memoryusage_get_external(
+  bag : MemoryUsage,
+) -> Double =
   #| (x) => (x == null ? 0 : typeof x.external === "bigint" ? Number(x.external) : x.external)
 
 ///|
@@ -63,7 +69,9 @@ pub fn MemoryUsage::external(self : MemoryUsage) -> Double {
 }
 
 ///|
-extern "js" fn nodeprocess_memoryusage_get_array_buffers(bag : MemoryUsage) -> @JsRuntime.Any =
+extern "js" fn nodeprocess_memoryusage_get_array_buffers(
+  bag : MemoryUsage,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.arrayBuffers)
 
 ///|
@@ -87,12 +95,16 @@ pub fn ProcessVersions::as_any(self : ProcessVersions) -> @JsRuntime.Any = "%ide
 ///|
 /// `ProcessVersions` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/process.html#processversions
-pub impl @JsRuntime.JsValue for ProcessVersions with as_any(self : ProcessVersions) {
+pub impl @JsRuntime.JsValue for ProcessVersions with fn as_any(
+  self : ProcessVersions,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn nodeprocess_processversions_get_node(bag : ProcessVersions) -> @JsRuntime.Any =
+extern "js" fn nodeprocess_processversions_get_node(
+  bag : ProcessVersions,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.node)
 
 ///|
@@ -103,7 +115,9 @@ pub fn ProcessVersions::node(self : ProcessVersions) -> String? {
 }
 
 ///|
-extern "js" fn nodeprocess_processversions_get_v8(bag : ProcessVersions) -> @JsRuntime.Any =
+extern "js" fn nodeprocess_processversions_get_v8(
+  bag : ProcessVersions,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.v8)
 
 ///|
@@ -114,7 +128,9 @@ pub fn ProcessVersions::v8(self : ProcessVersions) -> String? {
 }
 
 ///|
-extern "js" fn nodeprocess_processversions_get_uv(bag : ProcessVersions) -> @JsRuntime.Any =
+extern "js" fn nodeprocess_processversions_get_uv(
+  bag : ProcessVersions,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.uv)
 
 ///|
@@ -125,7 +141,9 @@ pub fn ProcessVersions::uv(self : ProcessVersions) -> String? {
 }
 
 ///|
-extern "js" fn nodeprocess_processversions_get_zlib(bag : ProcessVersions) -> @JsRuntime.Any =
+extern "js" fn nodeprocess_processversions_get_zlib(
+  bag : ProcessVersions,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.zlib)
 
 ///|
@@ -136,7 +154,9 @@ pub fn ProcessVersions::zlib(self : ProcessVersions) -> String? {
 }
 
 ///|
-extern "js" fn nodeprocess_processversions_get_openssl(bag : ProcessVersions) -> @JsRuntime.Any =
+extern "js" fn nodeprocess_processversions_get_openssl(
+  bag : ProcessVersions,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.openssl)
 
 ///|
@@ -147,7 +167,9 @@ pub fn ProcessVersions::openssl(self : ProcessVersions) -> String? {
 }
 
 ///|
-extern "js" fn nodeprocess_processversions_get_modules(bag : ProcessVersions) -> @JsRuntime.Any =
+extern "js" fn nodeprocess_processversions_get_modules(
+  bag : ProcessVersions,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.modules)
 
 ///|
@@ -158,7 +180,9 @@ pub fn ProcessVersions::modules(self : ProcessVersions) -> String? {
 }
 
 ///|
-extern "js" fn nodeprocess_processversions_get_bun(bag : ProcessVersions) -> @JsRuntime.Any =
+extern "js" fn nodeprocess_processversions_get_bun(
+  bag : ProcessVersions,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.bun)
 
 ///|
@@ -178,7 +202,11 @@ extern "js" fn nodeprocess_process_cwd(__m : @JsRuntime.Any) -> String =
 /// Docs: https://nodejs.org/api/process.html
 pub fn cwd() -> String raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeprocess_process_cwd(node_module())) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodeprocess_process_cwd(node_module()))
+    }),
+  )
 }
 
 ///|
@@ -195,20 +223,24 @@ pub fn version() -> String raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn nodeprocess_process_get_pid(__m : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn nodeprocess_process_get_pid(
+  __m : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m) => ((__m.pid) | 0)
 
 ///|
 /// Reads `process.pid`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/process.html
-pub fn pid() -> Int raise @JsRuntime.JsError {
+pub fn pid() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(nodeprocess_process_get_pid(node_module()))
 }
 
 ///|
-extern "js" fn nodeprocess_process_get_argv(__m : @JsRuntime.Any) -> FixedArray[String] =
+extern "js" fn nodeprocess_process_get_argv(
+  __m : @JsRuntime.Any,
+) -> FixedArray[String] =
   #| (__m) => __m.argv
 
 ///|
@@ -221,7 +253,9 @@ pub fn argv() -> Array[String] raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn nodeprocess_process_get_env(__m : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn nodeprocess_process_get_env(
+  __m : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m) => __m.env
 
 ///|
@@ -234,23 +268,34 @@ pub fn env() -> @JsRuntime.Any raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn nodeprocess_process_exit(__m : @JsRuntime.Any, code : @JsRuntime.Any) -> Unit =
+extern "js" fn nodeprocess_process_exit(
+  __m : @JsRuntime.Any,
+  code : @JsRuntime.Any,
+) -> Unit =
   #| (__m, code) => (code === undefined ? __m.exit() : __m.exit(code))
 
 ///|
 /// Calls `process.exit()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/process.html
-pub fn exit(code? : Int) -> Unit raise @JsRuntime.JsError {
+pub fn exit(code? : Int32) -> Unit raise @JsRuntime.JsError {
   require_available()
-  ignore(@JsRuntime.try_sync(fn() {
-    nodeprocess_process_exit(node_module(), @JsRuntime.from_option_undef(code))
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodeprocess_process_exit(
+        node_module(),
+        @JsRuntime.from_option_undef(code),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodeprocess_process_next_tick(__m : @JsRuntime.Any, cb : @JsRuntime.Any) -> Unit =
+extern "js" fn nodeprocess_process_next_tick(
+  __m : @JsRuntime.Any,
+  cb : @JsRuntime.Any,
+) -> Unit =
   #| (__m, cb) => __m.nextTick(cb)
 
 ///|
@@ -259,14 +304,18 @@ extern "js" fn nodeprocess_process_next_tick(__m : @JsRuntime.Any, cb : @JsRunti
 /// Docs: https://nodejs.org/api/process.html
 pub fn next_tick(cb : () -> Unit) -> Unit raise @JsRuntime.JsError {
   require_available()
-  ignore(@JsRuntime.try_sync(fn() {
-    nodeprocess_process_next_tick(node_module(), @JsRuntime.from_fn0(cb))
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodeprocess_process_next_tick(node_module(), @JsRuntime.from_fn0(cb))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodeprocess_process_get_stdout(__m : @JsRuntime.Any) -> @NodeStream.Writable =
+extern "js" fn nodeprocess_process_get_stdout(
+  __m : @JsRuntime.Any,
+) -> @NodeStream.Writable =
   #| (__m) => __m.stdout
 
 ///|
@@ -279,7 +328,9 @@ pub fn stdout() -> @NodeStream.Writable raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn nodeprocess_process_get_stderr(__m : @JsRuntime.Any) -> @NodeStream.Writable =
+extern "js" fn nodeprocess_process_get_stderr(
+  __m : @JsRuntime.Any,
+) -> @NodeStream.Writable =
   #| (__m) => __m.stderr
 
 ///|
@@ -292,7 +343,9 @@ pub fn stderr() -> @NodeStream.Writable raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn nodeprocess_process_get_stdin(__m : @JsRuntime.Any) -> @NodeStream.Readable =
+extern "js" fn nodeprocess_process_get_stdin(
+  __m : @JsRuntime.Any,
+) -> @NodeStream.Readable =
   #| (__m) => __m.stdin
 
 ///|
@@ -331,7 +384,9 @@ pub fn arch() -> String raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn nodeprocess_process_hrtime(__m : @JsRuntime.Any) -> FixedArray[Double] =
+extern "js" fn nodeprocess_process_hrtime(
+  __m : @JsRuntime.Any,
+) -> FixedArray[Double] =
   #| (__m) => __m.hrtime()
 
 ///|
@@ -340,11 +395,19 @@ extern "js" fn nodeprocess_process_hrtime(__m : @JsRuntime.Any) -> FixedArray[Do
 /// Docs: https://nodejs.org/api/process.html
 pub fn hrtime() -> Array[Double] raise @JsRuntime.JsError {
   require_available()
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeprocess_process_hrtime(node_module())) })))
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(nodeprocess_process_hrtime(node_module()))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn nodeprocess_process_memory_usage(__m : @JsRuntime.Any) -> MemoryUsage =
+extern "js" fn nodeprocess_process_memory_usage(
+  __m : @JsRuntime.Any,
+) -> MemoryUsage =
   #| (__m) => __m.memoryUsage()
 
 ///|
@@ -353,7 +416,11 @@ extern "js" fn nodeprocess_process_memory_usage(__m : @JsRuntime.Any) -> MemoryU
 /// Docs: https://nodejs.org/api/process.html
 pub fn memory_usage() -> MemoryUsage raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeprocess_process_memory_usage(node_module())) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodeprocess_process_memory_usage(node_module()))
+    }),
+  )
 }
 
 ///|
@@ -366,11 +433,17 @@ extern "js" fn nodeprocess_process_uptime(__m : @JsRuntime.Any) -> Double =
 /// Docs: https://nodejs.org/api/process.html
 pub fn uptime() -> Double raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeprocess_process_uptime(node_module())) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodeprocess_process_uptime(node_module()))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodeprocess_process_get_exec_path(__m : @JsRuntime.Any) -> String =
+extern "js" fn nodeprocess_process_get_exec_path(
+  __m : @JsRuntime.Any,
+) -> String =
   #| (__m) => __m.execPath
 
 ///|
@@ -383,33 +456,46 @@ pub fn exec_path() -> String raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn nodeprocess_process_get_ppid(__m : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn nodeprocess_process_get_ppid(
+  __m : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m) => ((__m.ppid) | 0)
 
 ///|
 /// Reads `process.ppid`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/process.html
-pub fn ppid() -> Int raise @JsRuntime.JsError {
+pub fn ppid() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(nodeprocess_process_get_ppid(node_module()))
 }
 
 ///|
-extern "js" fn nodeprocess_process_get_exit_code(__m : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn nodeprocess_process_get_exit_code(
+  __m : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m) => ((x) => (x == null ? undefined : (x | 0)))(__m.exitCode)
 
 ///|
 /// Reads `process.exitCode`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/process.html
-pub fn exit_code() -> Int? raise @JsRuntime.JsError {
+pub fn exit_code() -> Int32? raise @JsRuntime.JsError {
   require_available()
-  (match (@JsRuntime.identity_option(nodeprocess_process_get_exit_code(node_module())) : @JsRuntime.Any?) { None => None; Some(v) => Some(@JsRuntime.to_int32(v)) })
+  match
+    (
+      @JsRuntime.identity_option(
+        nodeprocess_process_get_exit_code(node_module()),
+      ) : @JsRuntime.Any?) {
+    None => None
+    Some(v) => Some(@JsRuntime.to_int32(v))
+  }
 }
 
 ///|
-extern "js" fn nodeprocess_process_get_versions(__m : @JsRuntime.Any) -> ProcessVersions =
+extern "js" fn nodeprocess_process_get_versions(
+  __m : @JsRuntime.Any,
+) -> ProcessVersions =
   #| (__m) => __m.versions
 
 ///|
@@ -422,7 +508,10 @@ pub fn versions() -> ProcessVersions raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn nodeprocess_process_chdir(__m : @JsRuntime.Any, directory : String) -> Unit =
+extern "js" fn nodeprocess_process_chdir(
+  __m : @JsRuntime.Any,
+  directory : String,
+) -> Unit =
   #| (__m, directory) => __m.chdir(directory)
 
 ///|
@@ -431,27 +520,46 @@ extern "js" fn nodeprocess_process_chdir(__m : @JsRuntime.Any, directory : Strin
 /// Docs: https://nodejs.org/api/process.html
 pub fn chdir(directory : String) -> Unit raise @JsRuntime.JsError {
   require_available()
-  ignore(@JsRuntime.try_sync(fn() {
-    nodeprocess_process_chdir(node_module(), directory)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodeprocess_process_chdir(node_module(), directory)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodeprocess_process_kill(__m : @JsRuntime.Any, pid : Int, signal : @JsRuntime.Any) -> Bool =
+extern "js" fn nodeprocess_process_kill(
+  __m : @JsRuntime.Any,
+  pid : Int32,
+  signal : @JsRuntime.Any,
+) -> Bool =
   #| (__m, pid, signal) => (signal === undefined ? __m.kill(pid) : __m.kill(pid, signal))
 
 ///|
 /// Calls `process.kill()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/process.html
-pub fn kill(pid : Int, signal? : String) -> Bool raise @JsRuntime.JsError {
+pub fn kill(pid : Int32, signal? : String) -> Bool raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeprocess_process_kill(node_module(), pid, @JsRuntime.from_option_undef(signal))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodeprocess_process_kill(
+          node_module(),
+          pid,
+          @JsRuntime.from_option_undef(signal),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodeprocess_process_load_env_file(__m : @JsRuntime.Any, path : @JsRuntime.Any) -> Unit =
+extern "js" fn nodeprocess_process_load_env_file(
+  __m : @JsRuntime.Any,
+  path : @JsRuntime.Any,
+) -> Unit =
   #| (__m, path) => (path === undefined ? __m.loadEnvFile() : __m.loadEnvFile(path))
 
 ///|
@@ -460,23 +568,41 @@ extern "js" fn nodeprocess_process_load_env_file(__m : @JsRuntime.Any, path : @J
 /// Docs: https://nodejs.org/api/process.html
 pub fn load_env_file(path? : String) -> Unit raise @JsRuntime.JsError {
   require_available()
-  ignore(@JsRuntime.try_sync(fn() {
-    nodeprocess_process_load_env_file(node_module(), @JsRuntime.from_option_undef(path))
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodeprocess_process_load_env_file(
+        node_module(),
+        @JsRuntime.from_option_undef(path),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodeprocess_process_get_builtin_module(__m : @JsRuntime.Any, id : String) -> @JsRuntime.Any =
+extern "js" fn nodeprocess_process_get_builtin_module(
+  __m : @JsRuntime.Any,
+  id : String,
+) -> @JsRuntime.Any =
   #| (__m, id) => __m.getBuiltinModule(id)
 
 ///|
 /// Calls `process.getBuiltinModule()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/process.html
-pub fn get_builtin_module(id : String) -> @JsRuntime.Any? raise @JsRuntime.JsError {
+pub fn get_builtin_module(
+  id : String,
+) -> @JsRuntime.Any? raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeprocess_process_get_builtin_module(node_module(), id)) })))
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          nodeprocess_process_get_builtin_module(node_module(), id),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
@@ -484,7 +610,7 @@ extern "js" fn ffi_require_node_module() -> @JsRuntime.Any =
   #| () => (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule("node:process") : (typeof require === "function" ? require("node:process") : undefined))
 
 ///|
-let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined() }
+let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined(), }
 
 ///|
 fn node_module() -> @JsRuntime.Any {
@@ -518,9 +644,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "NodeProcess is not available on this JavaScript host",
+      "NotSupportedError", "NodeProcess is not available on this JavaScript host",
     )
   }
 }
-

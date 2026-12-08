@@ -14,7 +14,7 @@ pub fn Proxy::as_any(self : Proxy) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Proxy` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy
-pub impl @JsRuntime.JsValue for Proxy with as_any(self : Proxy) {
+pub impl @JsRuntime.JsValue for Proxy with fn as_any(self : Proxy) {
   self.as_any()
 }
 
@@ -35,13 +35,22 @@ pub fn[S : @JsRuntime.JsValue] Proxy::cast(value : S) -> Proxy? {
 }
 
 ///|
-extern "js" fn proxy_proxy_new(target : @JsRuntime.Any, handler : @JsRuntime.Any) -> Proxy =
+extern "js" fn proxy_proxy_new(
+  target : @JsRuntime.Any,
+  handler : @JsRuntime.Any,
+) -> Proxy =
   #| (target, handler) => new Proxy(target, handler)
 
 ///|
 /// Creates a `Proxy` (`new Proxy(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy/Proxy
-pub fn Proxy::new(target : @JsRuntime.Any, handler : @JsRuntime.Any) -> Proxy raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(proxy_proxy_new(target, handler)) }))
+pub fn Proxy::new(
+  target : @JsRuntime.Any,
+  handler : @JsRuntime.Any,
+) -> Proxy raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(proxy_proxy_new(target, handler))
+    }),
+  )
 }
-

@@ -14,18 +14,24 @@ pub fn PerformanceEntry::as_any(self : PerformanceEntry) -> @JsRuntime.Any = "%i
 ///|
 /// `PerformanceEntry` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PerformanceEntry
-pub impl @JsRuntime.JsValue for PerformanceEntry with as_any(self : PerformanceEntry) {
+pub impl @JsRuntime.JsValue for PerformanceEntry with fn as_any(
+  self : PerformanceEntry,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn performanceobserver_performanceentry_cast(v : @JsRuntime.Any) -> Bool =
+extern "js" fn performanceobserver_performanceentry_cast(
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (v) => { try { const C = globalThis.PerformanceEntry; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof PerformanceEntry` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PerformanceEntry
-pub fn[S : @JsRuntime.JsValue] PerformanceEntry::cast(value : S) -> PerformanceEntry? {
+pub fn[S : @JsRuntime.JsValue] PerformanceEntry::cast(
+  value : S,
+) -> PerformanceEntry? {
   let raw = value.as_any()
   if performanceobserver_performanceentry_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -35,7 +41,9 @@ pub fn[S : @JsRuntime.JsValue] PerformanceEntry::cast(value : S) -> PerformanceE
 }
 
 ///|
-extern "js" fn performanceobserver_performanceentry_get_id(performanceentry_self : PerformanceEntry) -> Double =
+extern "js" fn performanceobserver_performanceentry_get_id(
+  performanceentry_self : PerformanceEntry,
+) -> Double =
   #| (performanceentry_self) => performanceentry_self.id
 
 ///|
@@ -46,7 +54,9 @@ pub fn PerformanceEntry::id(self : PerformanceEntry) -> Double {
 }
 
 ///|
-extern "js" fn performanceobserver_performanceentry_get_name(performanceentry_self : PerformanceEntry) -> String =
+extern "js" fn performanceobserver_performanceentry_get_name(
+  performanceentry_self : PerformanceEntry,
+) -> String =
   #| (performanceentry_self) => performanceentry_self.name
 
 ///|
@@ -57,7 +67,9 @@ pub fn PerformanceEntry::name(self : PerformanceEntry) -> String {
 }
 
 ///|
-extern "js" fn performanceobserver_performanceentry_get_entry_type(performanceentry_self : PerformanceEntry) -> String =
+extern "js" fn performanceobserver_performanceentry_get_entry_type(
+  performanceentry_self : PerformanceEntry,
+) -> String =
   #| (performanceentry_self) => performanceentry_self.entryType
 
 ///|
@@ -68,7 +80,9 @@ pub fn PerformanceEntry::entry_type(self : PerformanceEntry) -> String {
 }
 
 ///|
-extern "js" fn performanceobserver_performanceentry_get_start_time(performanceentry_self : PerformanceEntry) -> Double =
+extern "js" fn performanceobserver_performanceentry_get_start_time(
+  performanceentry_self : PerformanceEntry,
+) -> Double =
   #| (performanceentry_self) => performanceentry_self.startTime
 
 ///|
@@ -79,7 +93,9 @@ pub fn PerformanceEntry::start_time(self : PerformanceEntry) -> Double {
 }
 
 ///|
-extern "js" fn performanceobserver_performanceentry_get_duration(performanceentry_self : PerformanceEntry) -> Double =
+extern "js" fn performanceobserver_performanceentry_get_duration(
+  performanceentry_self : PerformanceEntry,
+) -> Double =
   #| (performanceentry_self) => performanceentry_self.duration
 
 ///|
@@ -90,7 +106,9 @@ pub fn PerformanceEntry::duration(self : PerformanceEntry) -> Double {
 }
 
 ///|
-extern "js" fn performanceobserver_performanceentry_get_navigation_id(performanceentry_self : PerformanceEntry) -> Double =
+extern "js" fn performanceobserver_performanceentry_get_navigation_id(
+  performanceentry_self : PerformanceEntry,
+) -> Double =
   #| (performanceentry_self) => performanceentry_self.navigationId
 
 ///|
@@ -101,14 +119,22 @@ pub fn PerformanceEntry::navigation_id(self : PerformanceEntry) -> Double {
 }
 
 ///|
-extern "js" fn performanceobserver_performanceentry_to_json(performanceentry_self : PerformanceEntry) -> @JsRuntime.Any =
+extern "js" fn performanceobserver_performanceentry_to_json(
+  performanceentry_self : PerformanceEntry,
+) -> @JsRuntime.Any =
   #| (performanceentry_self) => performanceentry_self.toJSON()
 
 ///|
 /// Calls `PerformanceEntry.prototype.toJSON()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PerformanceEntry/toJSON
-pub fn PerformanceEntry::to_json(self : PerformanceEntry) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(performanceobserver_performanceentry_to_json(self)) }))
+pub fn PerformanceEntry::to_json(
+  self : PerformanceEntry,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(performanceobserver_performanceentry_to_json(self))
+    }),
+  )
 }
 
 ///|
@@ -120,23 +146,31 @@ pub type PerformanceObserver
 ///|
 /// View this `PerformanceObserver` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserver
-pub fn PerformanceObserver::as_any(self : PerformanceObserver) -> @JsRuntime.Any = "%identity"
+pub fn PerformanceObserver::as_any(
+  self : PerformanceObserver,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `PerformanceObserver` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserver
-pub impl @JsRuntime.JsValue for PerformanceObserver with as_any(self : PerformanceObserver) {
+pub impl @JsRuntime.JsValue for PerformanceObserver with fn as_any(
+  self : PerformanceObserver,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn performanceobserver_performanceobserver_cast(v : @JsRuntime.Any) -> Bool =
+extern "js" fn performanceobserver_performanceobserver_cast(
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (v) => { try { const C = globalThis.PerformanceObserver; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof PerformanceObserver` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserver
-pub fn[S : @JsRuntime.JsValue] PerformanceObserver::cast(value : S) -> PerformanceObserver? {
+pub fn[S : @JsRuntime.JsValue] PerformanceObserver::cast(
+  value : S,
+) -> PerformanceObserver? {
   let raw = value.as_any()
   if performanceobserver_performanceobserver_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -146,44 +180,66 @@ pub fn[S : @JsRuntime.JsValue] PerformanceObserver::cast(value : S) -> Performan
 }
 
 ///|
-extern "js" fn performanceobserver_performanceobserver_new(callback : @JsRuntime.Any) -> PerformanceObserver =
+extern "js" fn performanceobserver_performanceobserver_new(
+  callback : @JsRuntime.Any,
+) -> PerformanceObserver =
   #| (callback) => new PerformanceObserver(callback)
 
 ///|
 /// Creates a `PerformanceObserver` (`new PerformanceObserver(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserver/PerformanceObserver
-pub fn PerformanceObserver::new(callback : @JsRuntime.Any) -> PerformanceObserver raise @JsRuntime.JsError {
+pub fn PerformanceObserver::new(
+  callback : @JsRuntime.Any,
+) -> PerformanceObserver raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(performanceobserver_performanceobserver_new(callback)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(performanceobserver_performanceobserver_new(callback))
+    }),
+  )
 }
 
 ///|
-extern "js" fn performanceobserver_performanceobserver_observe(performanceobserver_self : PerformanceObserver, options : @JsRuntime.Any) -> Unit =
+extern "js" fn performanceobserver_performanceobserver_observe(
+  performanceobserver_self : PerformanceObserver,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (performanceobserver_self, options) => performanceobserver_self.observe(options)
 
 ///|
 /// Calls `PerformanceObserver.prototype.observe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserver/observe
-pub fn PerformanceObserver::observe(self : PerformanceObserver, options : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    performanceobserver_performanceobserver_observe(self, options)
-    @JsRuntime.undefined()
-  }))
+pub fn PerformanceObserver::observe(
+  self : PerformanceObserver,
+  options : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      performanceobserver_performanceobserver_observe(self, options)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn performanceobserver_performanceobserver_disconnect(performanceobserver_self : PerformanceObserver) -> Unit =
+extern "js" fn performanceobserver_performanceobserver_disconnect(
+  performanceobserver_self : PerformanceObserver,
+) -> Unit =
   #| (performanceobserver_self) => performanceobserver_self.disconnect()
 
 ///|
 /// Calls `PerformanceObserver.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserver/disconnect
-pub fn PerformanceObserver::disconnect(self : PerformanceObserver) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    performanceobserver_performanceobserver_disconnect(self)
-    @JsRuntime.undefined()
-  }))
+pub fn PerformanceObserver::disconnect(
+  self : PerformanceObserver,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      performanceobserver_performanceobserver_disconnect(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -195,23 +251,31 @@ pub type PerformanceObserverEntryList
 ///|
 /// View this `PerformanceObserverEntryList` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserverEntryList
-pub fn PerformanceObserverEntryList::as_any(self : PerformanceObserverEntryList) -> @JsRuntime.Any = "%identity"
+pub fn PerformanceObserverEntryList::as_any(
+  self : PerformanceObserverEntryList,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `PerformanceObserverEntryList` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserverEntryList
-pub impl @JsRuntime.JsValue for PerformanceObserverEntryList with as_any(self : PerformanceObserverEntryList) {
+pub impl @JsRuntime.JsValue for PerformanceObserverEntryList with fn as_any(
+  self : PerformanceObserverEntryList,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn performanceobserver_performanceobserverentrylist_cast(v : @JsRuntime.Any) -> Bool =
+extern "js" fn performanceobserver_performanceobserverentrylist_cast(
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (v) => { try { const C = globalThis.PerformanceObserverEntryList; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof PerformanceObserverEntryList` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserverEntryList
-pub fn[S : @JsRuntime.JsValue] PerformanceObserverEntryList::cast(value : S) -> PerformanceObserverEntryList? {
+pub fn[S : @JsRuntime.JsValue] PerformanceObserverEntryList::cast(
+  value : S,
+) -> PerformanceObserverEntryList? {
   let raw = value.as_any()
   if performanceobserver_performanceobserverentrylist_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -221,36 +285,84 @@ pub fn[S : @JsRuntime.JsValue] PerformanceObserverEntryList::cast(value : S) -> 
 }
 
 ///|
-extern "js" fn performanceobserver_performanceobserverentrylist_get_entries(performanceobserverentrylist_self : PerformanceObserverEntryList) -> FixedArray[PerformanceEntry] =
+extern "js" fn performanceobserver_performanceobserverentrylist_get_entries(
+  performanceobserverentrylist_self : PerformanceObserverEntryList,
+) -> FixedArray[PerformanceEntry] =
   #| (performanceobserverentrylist_self) => performanceobserverentrylist_self.getEntries()
 
 ///|
 /// Calls `PerformanceObserverEntryList.prototype.getEntries()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserverEntryList/getEntries
-pub fn PerformanceObserverEntryList::get_entries(self : PerformanceObserverEntryList) -> Array[PerformanceEntry] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(performanceobserver_performanceobserverentrylist_get_entries(self)) })))
+pub fn PerformanceObserverEntryList::get_entries(
+  self : PerformanceObserverEntryList,
+) -> Array[PerformanceEntry] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          performanceobserver_performanceobserverentrylist_get_entries(self),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn performanceobserver_performanceobserverentrylist_get_entries_by_type(performanceobserverentrylist_self : PerformanceObserverEntryList, type_ : String) -> FixedArray[PerformanceEntry] =
+extern "js" fn performanceobserver_performanceobserverentrylist_get_entries_by_type(
+  performanceobserverentrylist_self : PerformanceObserverEntryList,
+  type_ : String,
+) -> FixedArray[PerformanceEntry] =
   #| (performanceobserverentrylist_self, type_) => performanceobserverentrylist_self.getEntriesByType(type_)
 
 ///|
 /// Calls `PerformanceObserverEntryList.prototype.getEntriesByType()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserverEntryList/getEntriesByType
-pub fn PerformanceObserverEntryList::get_entries_by_type(self : PerformanceObserverEntryList, type_ : String) -> Array[PerformanceEntry] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(performanceobserver_performanceobserverentrylist_get_entries_by_type(self, type_)) })))
+pub fn PerformanceObserverEntryList::get_entries_by_type(
+  self : PerformanceObserverEntryList,
+  type_ : String,
+) -> Array[PerformanceEntry] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          performanceobserver_performanceobserverentrylist_get_entries_by_type(
+            self, type_,
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn performanceobserver_performanceobserverentrylist_get_entries_by_name(performanceobserverentrylist_self : PerformanceObserverEntryList, name : String, type_ : @JsRuntime.Any) -> FixedArray[PerformanceEntry] =
+extern "js" fn performanceobserver_performanceobserverentrylist_get_entries_by_name(
+  performanceobserverentrylist_self : PerformanceObserverEntryList,
+  name : String,
+  type_ : @JsRuntime.Any,
+) -> FixedArray[PerformanceEntry] =
   #| (performanceobserverentrylist_self, name, type_) => performanceobserverentrylist_self.getEntriesByName(name, type_)
 
 ///|
 /// Calls `PerformanceObserverEntryList.prototype.getEntriesByName()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserverEntryList/getEntriesByName
-pub fn PerformanceObserverEntryList::get_entries_by_name(self : PerformanceObserverEntryList, name : String, type_? : String) -> Array[PerformanceEntry] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(performanceobserver_performanceobserverentrylist_get_entries_by_name(self, name, @JsRuntime.from_option_undef(type_))) })))
+pub fn PerformanceObserverEntryList::get_entries_by_name(
+  self : PerformanceObserverEntryList,
+  name : String,
+  type_? : String,
+) -> Array[PerformanceEntry] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          performanceobserver_performanceobserverentrylist_get_entries_by_name(
+            self,
+            name,
+            @JsRuntime.from_option_undef(type_),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
@@ -273,9 +385,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "PerformanceObserver is not available on this JavaScript host",
+      "NotSupportedError", "PerformanceObserver is not available on this JavaScript host",
     )
   }
 }
-

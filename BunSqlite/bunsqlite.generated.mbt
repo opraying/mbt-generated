@@ -14,12 +14,16 @@ pub fn SqliteChanges::as_any(self : SqliteChanges) -> @JsRuntime.Any = "%identit
 ///|
 /// `SqliteChanges` implements `@JsRuntime.JsValue`.
 /// Docs: https://bun.sh/docs/api/sqlite
-pub impl @JsRuntime.JsValue for SqliteChanges with as_any(self : SqliteChanges) {
+pub impl @JsRuntime.JsValue for SqliteChanges with fn as_any(
+  self : SqliteChanges,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn bunsqlite_sqlitechanges_get_changes(bag : SqliteChanges) -> Double =
+extern "js" fn bunsqlite_sqlitechanges_get_changes(
+  bag : SqliteChanges,
+) -> Double =
   #| (x) => (x == null ? 0 : typeof x.changes === "bigint" ? Number(x.changes) : x.changes)
 
 ///|
@@ -30,7 +34,9 @@ pub fn SqliteChanges::changes(self : SqliteChanges) -> Double {
 }
 
 ///|
-extern "js" fn bunsqlite_sqlitechanges_get_last_insert_rowid(bag : SqliteChanges) -> Double =
+extern "js" fn bunsqlite_sqlitechanges_get_last_insert_rowid(
+  bag : SqliteChanges,
+) -> Double =
   #| (x) => (x == null ? 0 : typeof x.lastInsertRowid === "bigint" ? Number(x.lastInsertRowid) : x.lastInsertRowid)
 
 ///|
@@ -41,7 +47,9 @@ pub fn SqliteChanges::last_insert_rowid(self : SqliteChanges) -> Double {
 }
 
 ///|
-extern "js" fn bunsqlite_sqlitechanges_get_changes_i64(bag : SqliteChanges) -> @JsRuntime.Any =
+extern "js" fn bunsqlite_sqlitechanges_get_changes_i64(
+  bag : SqliteChanges,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? 0 : x.changes)
 
 ///|
@@ -52,14 +60,18 @@ pub fn SqliteChanges::changes_i64(self : SqliteChanges) -> Int64 {
 }
 
 ///|
-extern "js" fn bunsqlite_sqlitechanges_get_last_insert_rowid_i64(bag : SqliteChanges) -> @JsRuntime.Any =
+extern "js" fn bunsqlite_sqlitechanges_get_last_insert_rowid_i64(
+  bag : SqliteChanges,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? 0 : x.lastInsertRowid)
 
 ///|
 /// Reads `SqliteChanges.lastInsertRowid`.
 /// Docs: https://bun.sh/docs/api/sqlite
 pub fn SqliteChanges::last_insert_rowid_i64(self : SqliteChanges) -> Int64 {
-  @JsRuntime.num_to_i64_trunc(bunsqlite_sqlitechanges_get_last_insert_rowid_i64(self))
+  @JsRuntime.num_to_i64_trunc(
+    bunsqlite_sqlitechanges_get_last_insert_rowid_i64(self),
+  )
 }
 
 ///|
@@ -76,12 +88,15 @@ pub fn Database::as_any(self : Database) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Database` implements `@JsRuntime.JsValue`.
 /// Docs: https://bun.sh/docs/api/sqlite
-pub impl @JsRuntime.JsValue for Database with as_any(self : Database) {
+pub impl @JsRuntime.JsValue for Database with fn as_any(self : Database) {
   self.as_any()
 }
 
 ///|
-extern "js" fn bunsqlite_database_cast(__m : @JsRuntime.Any, v : @JsRuntime.Any) -> Bool =
+extern "js" fn bunsqlite_database_cast(
+  __m : @JsRuntime.Any,
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (__m, v) => { try { const C = __m.Database; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
@@ -100,7 +115,15 @@ pub fn[S : @JsRuntime.JsValue] Database::cast(value : S) -> Database? {
 }
 
 ///|
-extern "js" fn bunsqlite_database_new(__m : @JsRuntime.Any, filename : @JsRuntime.Any, read_only : @JsRuntime.Any, create : @JsRuntime.Any, readwrite : @JsRuntime.Any, safe_integers : @JsRuntime.Any, strict : @JsRuntime.Any) -> Database =
+extern "js" fn bunsqlite_database_new(
+  __m : @JsRuntime.Any,
+  filename : @JsRuntime.Any,
+  read_only : @JsRuntime.Any,
+  create : @JsRuntime.Any,
+  readwrite : @JsRuntime.Any,
+  safe_integers : @JsRuntime.Any,
+  strict : @JsRuntime.Any,
+) -> Database =
   #| (__m, filename, read_only, create, readwrite, safe_integers, strict) => {
   #|   let _i;
   #|   if (read_only !== undefined) (_i || (_i = {})).readonly = read_only;
@@ -115,13 +138,37 @@ extern "js" fn bunsqlite_database_new(__m : @JsRuntime.Any, filename : @JsRuntim
 /// Creates a `sqlite.Database` (`new sqlite.Database(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/sqlite
-pub fn Database::new(filename? : String, read_only? : Bool, create? : Bool, readwrite? : Bool, safe_integers? : Bool, strict? : Bool) -> Database raise @JsRuntime.JsError {
+pub fn Database::new(
+  filename? : String,
+  read_only? : Bool,
+  create? : Bool,
+  readwrite? : Bool,
+  safe_integers? : Bool,
+  strict? : Bool,
+) -> Database raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunsqlite_database_new(node_module(), @JsRuntime.from_option_undef(filename), @JsRuntime.from_option_undef(read_only), @JsRuntime.from_option_undef(create), @JsRuntime.from_option_undef(readwrite), @JsRuntime.from_option_undef(safe_integers), @JsRuntime.from_option_undef(strict))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bunsqlite_database_new(
+          node_module(),
+          @JsRuntime.from_option_undef(filename),
+          @JsRuntime.from_option_undef(read_only),
+          @JsRuntime.from_option_undef(create),
+          @JsRuntime.from_option_undef(readwrite),
+          @JsRuntime.from_option_undef(safe_integers),
+          @JsRuntime.from_option_undef(strict),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn bunsqlite_database_open(__m : @JsRuntime.Any, filename : String) -> Database =
+extern "js" fn bunsqlite_database_open(
+  __m : @JsRuntime.Any,
+  filename : String,
+) -> Database =
   #| (__m, filename) => __m.Database.open(filename)
 
 ///|
@@ -130,11 +177,20 @@ extern "js" fn bunsqlite_database_open(__m : @JsRuntime.Any, filename : String) 
 /// Docs: https://bun.sh/docs/api/sqlite
 pub fn Database::open(filename : String) -> Database raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunsqlite_database_open(node_module(), filename)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bunsqlite_database_open(node_module(), filename))
+    }),
+  )
 }
 
 ///|
-extern "js" fn bunsqlite_database_deserialize(__m : @JsRuntime.Any, serialized : Bytes, read_only : @JsRuntime.Any, strict : @JsRuntime.Any) -> Database =
+extern "js" fn bunsqlite_database_deserialize(
+  __m : @JsRuntime.Any,
+  serialized : Bytes,
+  read_only : @JsRuntime.Any,
+  strict : @JsRuntime.Any,
+) -> Database =
   #| (__m, serialized, read_only, strict) => {
   #|   let _i;
   #|   if (read_only !== undefined) (_i || (_i = {})).readonly = read_only;
@@ -146,13 +202,30 @@ extern "js" fn bunsqlite_database_deserialize(__m : @JsRuntime.Any, serialized :
 /// Calls `sqlite.Database.deserialize()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://bun.sh/docs/api/sqlite
-pub fn Database::deserialize(serialized : Bytes, read_only? : Bool, strict? : Bool) -> Database raise @JsRuntime.JsError {
+pub fn Database::deserialize(
+  serialized : Bytes,
+  read_only? : Bool,
+  strict? : Bool,
+) -> Database raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunsqlite_database_deserialize(node_module(), serialized, @JsRuntime.from_option_undef(read_only), @JsRuntime.from_option_undef(strict))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bunsqlite_database_deserialize(
+          node_module(),
+          serialized,
+          @JsRuntime.from_option_undef(read_only),
+          @JsRuntime.from_option_undef(strict),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn bunsqlite_database_get_filename(database_self : Database) -> String =
+extern "js" fn bunsqlite_database_get_filename(
+  database_self : Database,
+) -> String =
   #| (database_self) => database_self.filename
 
 ///|
@@ -163,7 +236,9 @@ pub fn Database::filename(self : Database) -> String {
 }
 
 ///|
-extern "js" fn bunsqlite_database_get_handle(database_self : Database) -> Double =
+extern "js" fn bunsqlite_database_get_handle(
+  database_self : Database,
+) -> Double =
   #| (database_self) => database_self.handle
 
 ///|
@@ -174,7 +249,9 @@ pub fn Database::handle(self : Database) -> Double {
 }
 
 ///|
-extern "js" fn bunsqlite_database_get_in_transaction(database_self : Database) -> Bool =
+extern "js" fn bunsqlite_database_get_in_transaction(
+  database_self : Database,
+) -> Bool =
   #| (database_self) => database_self.inTransaction
 
 ///|
@@ -185,100 +262,177 @@ pub fn Database::in_transaction(self : Database) -> Bool {
 }
 
 ///|
-extern "js" fn bunsqlite_database_exec(database_self : Database, sql : String) -> Database =
+extern "js" fn bunsqlite_database_exec(
+  database_self : Database,
+  sql : String,
+) -> Database =
   #| (database_self, sql) => database_self.exec(sql)
 
 ///|
 /// Calls `sqlite.Database.prototype.exec()`.
 /// Docs: https://bun.sh/docs/api/sqlite
-pub fn Database::exec(self : Database, sql : String) -> Database raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunsqlite_database_exec(self, sql)) }))
+pub fn Database::exec(
+  self : Database,
+  sql : String,
+) -> Database raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bunsqlite_database_exec(self, sql))
+    }),
+  )
 }
 
 ///|
-extern "js" fn bunsqlite_database_run(database_self : Database, sql : String) -> SqliteChanges =
+extern "js" fn bunsqlite_database_run(
+  database_self : Database,
+  sql : String,
+) -> SqliteChanges =
   #| (database_self, sql) => database_self.run(sql)
 
 ///|
 /// Calls `sqlite.Database.prototype.run()`.
 /// Docs: https://bun.sh/docs/api/sqlite
-pub fn Database::run(self : Database, sql : String) -> SqliteChanges raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunsqlite_database_run(self, sql)) }))
+pub fn Database::run(
+  self : Database,
+  sql : String,
+) -> SqliteChanges raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bunsqlite_database_run(self, sql))
+    }),
+  )
 }
 
 ///|
-extern "js" fn bunsqlite_database_query(database_self : Database, sql : String) -> Statement =
+extern "js" fn bunsqlite_database_query(
+  database_self : Database,
+  sql : String,
+) -> Statement =
   #| (database_self, sql) => database_self.query(sql)
 
 ///|
 /// Calls `sqlite.Database.prototype.query()`.
 /// Docs: https://bun.sh/docs/api/sqlite
-pub fn Database::query(self : Database, sql : String) -> Statement raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunsqlite_database_query(self, sql)) }))
+pub fn Database::query(
+  self : Database,
+  sql : String,
+) -> Statement raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bunsqlite_database_query(self, sql))
+    }),
+  )
 }
 
 ///|
-extern "js" fn bunsqlite_database_prepare(database_self : Database, sql : String) -> Statement =
+extern "js" fn bunsqlite_database_prepare(
+  database_self : Database,
+  sql : String,
+) -> Statement =
   #| (database_self, sql) => database_self.prepare(sql)
 
 ///|
 /// Calls `sqlite.Database.prototype.prepare()`.
 /// Docs: https://bun.sh/docs/api/sqlite
-pub fn Database::prepare(self : Database, sql : String) -> Statement raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunsqlite_database_prepare(self, sql)) }))
+pub fn Database::prepare(
+  self : Database,
+  sql : String,
+) -> Statement raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bunsqlite_database_prepare(self, sql))
+    }),
+  )
 }
 
 ///|
-extern "js" fn bunsqlite_database_serialize(database_self : Database, name : @JsRuntime.Any) -> Bytes =
+extern "js" fn bunsqlite_database_serialize(
+  database_self : Database,
+  name : @JsRuntime.Any,
+) -> Bytes =
   #| (database_self, name) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))((name === undefined ? database_self.serialize() : database_self.serialize(name)))
 
 ///|
 /// Calls `sqlite.Database.prototype.serialize()`.
 /// Docs: https://bun.sh/docs/api/sqlite
-pub fn Database::serialize(self : Database, name? : String) -> Bytes raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunsqlite_database_serialize(self, @JsRuntime.from_option_undef(name))) }))
+pub fn Database::serialize(
+  self : Database,
+  name? : String,
+) -> Bytes raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        bunsqlite_database_serialize(self, @JsRuntime.from_option_undef(name)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn bunsqlite_database_clear_query_cache(database_self : Database) -> Unit =
+extern "js" fn bunsqlite_database_clear_query_cache(
+  database_self : Database,
+) -> Unit =
   #| (database_self) => database_self.clearQueryCache()
 
 ///|
 /// Calls `sqlite.Database.prototype.clearQueryCache()`.
 /// Docs: https://bun.sh/docs/api/sqlite
-pub fn Database::clear_query_cache(self : Database) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    bunsqlite_database_clear_query_cache(self)
-    @JsRuntime.undefined()
-  }))
+pub fn Database::clear_query_cache(
+  self : Database,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      bunsqlite_database_clear_query_cache(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn bunsqlite_database_load_extension(database_self : Database, name : String) -> Unit =
+extern "js" fn bunsqlite_database_load_extension(
+  database_self : Database,
+  name : String,
+) -> Unit =
   #| (database_self, name) => database_self.loadExtension(name)
 
 ///|
 /// Calls `sqlite.Database.prototype.loadExtension()`.
 /// Docs: https://bun.sh/docs/api/sqlite
-pub fn Database::load_extension(self : Database, name : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    bunsqlite_database_load_extension(self, name)
-    @JsRuntime.undefined()
-  }))
+pub fn Database::load_extension(
+  self : Database,
+  name : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      bunsqlite_database_load_extension(self, name)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn bunsqlite_database_close(database_self : Database, throw_on_error : @JsRuntime.Any) -> Unit =
+extern "js" fn bunsqlite_database_close(
+  database_self : Database,
+  throw_on_error : @JsRuntime.Any,
+) -> Unit =
   #| (database_self, throw_on_error) => (throw_on_error === undefined ? database_self.close() : database_self.close(throw_on_error))
 
 ///|
 /// Calls `sqlite.Database.prototype.close()`.
 /// Docs: https://bun.sh/docs/api/sqlite
-pub fn Database::close(self : Database, throw_on_error? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    bunsqlite_database_close(self, @JsRuntime.from_option_undef(throw_on_error))
-    @JsRuntime.undefined()
-  }))
+pub fn Database::close(
+  self : Database,
+  throw_on_error? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      bunsqlite_database_close(
+        self,
+        @JsRuntime.from_option_undef(throw_on_error),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -295,12 +449,15 @@ pub fn Statement::as_any(self : Statement) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Statement` implements `@JsRuntime.JsValue`.
 /// Docs: https://bun.sh/docs/api/sqlite
-pub impl @JsRuntime.JsValue for Statement with as_any(self : Statement) {
+pub impl @JsRuntime.JsValue for Statement with fn as_any(self : Statement) {
   self.as_any()
 }
 
 ///|
-extern "js" fn bunsqlite_statement_cast(__m : @JsRuntime.Any, v : @JsRuntime.Any) -> Bool =
+extern "js" fn bunsqlite_statement_cast(
+  __m : @JsRuntime.Any,
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (__m, v) => { try { const C = __m.Statement; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
@@ -319,7 +476,9 @@ pub fn[S : @JsRuntime.JsValue] Statement::cast(value : S) -> Statement? {
 }
 
 ///|
-extern "js" fn bunsqlite_statement_get_column_names(statement_self : Statement) -> FixedArray[String] =
+extern "js" fn bunsqlite_statement_get_column_names(
+  statement_self : Statement,
+) -> FixedArray[String] =
   #| (statement_self) => statement_self.columnNames
 
 ///|
@@ -330,7 +489,9 @@ pub fn Statement::column_names(self : Statement) -> Array[String] {
 }
 
 ///|
-extern "js" fn bunsqlite_statement_get_column_types(statement_self : Statement) -> FixedArray[String] =
+extern "js" fn bunsqlite_statement_get_column_types(
+  statement_self : Statement,
+) -> FixedArray[String] =
   #| (statement_self) => statement_self.columnTypes
 
 ///|
@@ -341,7 +502,9 @@ pub fn Statement::column_types(self : Statement) -> Array[String] {
 }
 
 ///|
-extern "js" fn bunsqlite_statement_get_declared_types(statement_self : Statement) -> FixedArray[String] =
+extern "js" fn bunsqlite_statement_get_declared_types(
+  statement_self : Statement,
+) -> FixedArray[String] =
   #| (statement_self) => statement_self.declaredTypes
 
 ///|
@@ -352,18 +515,22 @@ pub fn Statement::declared_types(self : Statement) -> Array[String] {
 }
 
 ///|
-extern "js" fn bunsqlite_statement_get_params_count(statement_self : Statement) -> @JsRuntime.Any =
+extern "js" fn bunsqlite_statement_get_params_count(
+  statement_self : Statement,
+) -> @JsRuntime.Any =
   #| (statement_self) => ((statement_self.paramsCount) | 0)
 
 ///|
 /// Reads `sqlite.Statement.prototype.paramsCount`.
 /// Docs: https://bun.sh/docs/api/sqlite
-pub fn Statement::params_count(self : Statement) -> Int {
+pub fn Statement::params_count(self : Statement) -> Int32 {
   @JsRuntime.to_int32(bunsqlite_statement_get_params_count(self))
 }
 
 ///|
-extern "js" fn bunsqlite_statement_get_native(statement_self : Statement) -> @JsRuntime.Any =
+extern "js" fn bunsqlite_statement_get_native(
+  statement_self : Statement,
+) -> @JsRuntime.Any =
   #| (statement_self) => statement_self.native
 
 ///|
@@ -374,58 +541,106 @@ pub fn Statement::native(self : Statement) -> @JsRuntime.Any {
 }
 
 ///|
-extern "js" fn bunsqlite_statement_run(statement_self : Statement) -> SqliteChanges =
+extern "js" fn bunsqlite_statement_run(
+  statement_self : Statement,
+) -> SqliteChanges =
   #| (statement_self) => statement_self.run()
 
 ///|
 /// Calls `sqlite.Statement.prototype.run()`.
 /// Docs: https://bun.sh/docs/api/sqlite
-pub fn Statement::run(self : Statement) -> SqliteChanges raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunsqlite_statement_run(self)) }))
+pub fn Statement::run(
+  self : Statement,
+) -> SqliteChanges raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bunsqlite_statement_run(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn bunsqlite_statement_get(statement_self : Statement) -> @JsRuntime.Any =
+extern "js" fn bunsqlite_statement_get(
+  statement_self : Statement,
+) -> @JsRuntime.Any =
   #| (statement_self) => statement_self.get()
 
 ///|
 /// Calls `sqlite.Statement.prototype.get()`.
 /// Docs: https://bun.sh/docs/api/sqlite
-pub fn Statement::get(self : Statement) -> @JsRuntime.Any? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunsqlite_statement_get(self)) })))
+pub fn Statement::get(
+  self : Statement,
+) -> @JsRuntime.Any? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(bunsqlite_statement_get(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bunsqlite_statement_all(statement_self : Statement) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn bunsqlite_statement_all(
+  statement_self : Statement,
+) -> FixedArray[@JsRuntime.Any] =
   #| (statement_self) => statement_self.all()
 
 ///|
 /// Calls `sqlite.Statement.prototype.all()`.
 /// Docs: https://bun.sh/docs/api/sqlite
-pub fn Statement::all(self : Statement) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunsqlite_statement_all(self)) })))
+pub fn Statement::all(
+  self : Statement,
+) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(bunsqlite_statement_all(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bunsqlite_statement_values(statement_self : Statement) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn bunsqlite_statement_values(
+  statement_self : Statement,
+) -> FixedArray[@JsRuntime.Any] =
   #| (statement_self) => statement_self.values()
 
 ///|
 /// Calls `sqlite.Statement.prototype.values()`.
 /// Docs: https://bun.sh/docs/api/sqlite
-pub fn Statement::values(self : Statement) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunsqlite_statement_values(self)) })))
+pub fn Statement::values(
+  self : Statement,
+) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(bunsqlite_statement_values(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn bunsqlite_statement_raw(statement_self : Statement) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn bunsqlite_statement_raw(
+  statement_self : Statement,
+) -> FixedArray[@JsRuntime.Any] =
   #| (statement_self) => statement_self.raw()
 
 ///|
 /// Calls `sqlite.Statement.prototype.raw()`.
 /// Docs: https://bun.sh/docs/api/sqlite
-pub fn Statement::raw(self : Statement) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunsqlite_statement_raw(self)) })))
+pub fn Statement::raw(
+  self : Statement,
+) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(bunsqlite_statement_raw(self))
+      }),
+    ),
+  )
 }
 
 ///|
@@ -436,21 +651,31 @@ extern "js" fn bunsqlite_statement_finalize(statement_self : Statement) -> Unit 
 /// Calls `sqlite.Statement.prototype.finalize()`.
 /// Docs: https://bun.sh/docs/api/sqlite
 pub fn Statement::finalize(self : Statement) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    bunsqlite_statement_finalize(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      bunsqlite_statement_finalize(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn bunsqlite_statement_to_string(statement_self : Statement) -> String =
+extern "js" fn bunsqlite_statement_to_string(
+  statement_self : Statement,
+) -> String =
   #| (statement_self) => statement_self.toString()
 
 ///|
 /// Calls `sqlite.Statement.prototype.toString()`.
 /// Docs: https://bun.sh/docs/api/sqlite
-pub fn Statement::to_string(self : Statement) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(bunsqlite_statement_to_string(self)) }))
+pub fn Statement::to_string(
+  self : Statement,
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(bunsqlite_statement_to_string(self))
+    }),
+  )
 }
 
 ///|
@@ -458,7 +683,7 @@ extern "js" fn ffi_require_node_module() -> @JsRuntime.Any =
   #| () => (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule("bun:sqlite") : (typeof require === "function" ? require("bun:sqlite") : undefined))
 
 ///|
-let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined() }
+let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined(), }
 
 ///|
 fn node_module() -> @JsRuntime.Any {
@@ -492,9 +717,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "BunSqlite is not available on this JavaScript host",
+      "NotSupportedError", "BunSqlite is not available on this JavaScript host",
     )
   }
 }
-

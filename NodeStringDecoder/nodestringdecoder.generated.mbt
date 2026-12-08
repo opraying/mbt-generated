@@ -14,12 +14,17 @@ pub fn StringDecoder::as_any(self : StringDecoder) -> @JsRuntime.Any = "%identit
 ///|
 /// `StringDecoder` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/string_decoder.html
-pub impl @JsRuntime.JsValue for StringDecoder with as_any(self : StringDecoder) {
+pub impl @JsRuntime.JsValue for StringDecoder with fn as_any(
+  self : StringDecoder,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn nodestringdecoder_stringdecoder_cast(__m : @JsRuntime.Any, v : @JsRuntime.Any) -> Bool =
+extern "js" fn nodestringdecoder_stringdecoder_cast(
+  __m : @JsRuntime.Any,
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (__m, v) => { try { const C = __m.StringDecoder; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
@@ -38,38 +43,70 @@ pub fn[S : @JsRuntime.JsValue] StringDecoder::cast(value : S) -> StringDecoder? 
 }
 
 ///|
-extern "js" fn nodestringdecoder_stringdecoder_new(__m : @JsRuntime.Any, encoding : @JsRuntime.Any) -> StringDecoder =
+extern "js" fn nodestringdecoder_stringdecoder_new(
+  __m : @JsRuntime.Any,
+  encoding : @JsRuntime.Any,
+) -> StringDecoder =
   #| (__m, encoding) => (encoding === undefined ? new (__m.StringDecoder)() : new (__m.StringDecoder)(encoding))
 
 ///|
 /// Creates a `string_decoder.StringDecoder` (`new string_decoder.StringDecoder(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/string_decoder.html
-pub fn StringDecoder::new(encoding? : String) -> StringDecoder raise @JsRuntime.JsError {
+pub fn StringDecoder::new(
+  encoding? : String,
+) -> StringDecoder raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestringdecoder_stringdecoder_new(node_module(), @JsRuntime.from_option_undef(encoding))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodestringdecoder_stringdecoder_new(
+          node_module(),
+          @JsRuntime.from_option_undef(encoding),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestringdecoder_stringdecoder_write(stringdecoder_self : StringDecoder, buffer : Bytes) -> String =
+extern "js" fn nodestringdecoder_stringdecoder_write(
+  stringdecoder_self : StringDecoder,
+  buffer : Bytes,
+) -> String =
   #| (stringdecoder_self, buffer) => stringdecoder_self.write(buffer)
 
 ///|
 /// Calls `string_decoder.StringDecoder.prototype.write()`.
 /// Docs: https://nodejs.org/api/string_decoder.html
-pub fn StringDecoder::write(self : StringDecoder, buffer : Bytes) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestringdecoder_stringdecoder_write(self, buffer)) }))
+pub fn StringDecoder::write(
+  self : StringDecoder,
+  buffer : Bytes,
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodestringdecoder_stringdecoder_write(self, buffer))
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodestringdecoder_stringdecoder_end(stringdecoder_self : StringDecoder) -> String =
+extern "js" fn nodestringdecoder_stringdecoder_end(
+  stringdecoder_self : StringDecoder,
+) -> String =
   #| (stringdecoder_self) => stringdecoder_self.end()
 
 ///|
 /// Calls `string_decoder.StringDecoder.prototype.end()`.
 /// Docs: https://nodejs.org/api/string_decoder.html
-pub fn StringDecoder::end(self : StringDecoder) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodestringdecoder_stringdecoder_end(self)) }))
+pub fn StringDecoder::end(
+  self : StringDecoder,
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(nodestringdecoder_stringdecoder_end(self))
+    }),
+  )
 }
 
 ///|
@@ -77,7 +114,7 @@ extern "js" fn ffi_require_node_module() -> @JsRuntime.Any =
   #| () => (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule("node:string_decoder") : (typeof require === "function" ? require("node:string_decoder") : undefined))
 
 ///|
-let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined() }
+let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined(), }
 
 ///|
 fn node_module() -> @JsRuntime.Any {
@@ -111,9 +148,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "NodeStringDecoder is not available on this JavaScript host",
+      "NotSupportedError", "NodeStringDecoder is not available on this JavaScript host",
     )
   }
 }
-

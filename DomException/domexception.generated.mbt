@@ -14,7 +14,7 @@ pub fn DOMException::as_any(self : DOMException) -> @JsRuntime.Any = "%identity"
 ///|
 /// `DOMException` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException
-pub impl @JsRuntime.JsValue for DOMException with as_any(self : DOMException) {
+pub impl @JsRuntime.JsValue for DOMException with fn as_any(self : DOMException) {
   self.as_any()
 }
 
@@ -35,18 +35,35 @@ pub fn[S : @JsRuntime.JsValue] DOMException::cast(value : S) -> DOMException? {
 }
 
 ///|
-extern "js" fn domexception_domexception_new(message : @JsRuntime.Any, name : @JsRuntime.Any) -> DOMException =
+extern "js" fn domexception_domexception_new(
+  message : @JsRuntime.Any,
+  name : @JsRuntime.Any,
+) -> DOMException =
   #| (message, name) => new DOMException(message, name)
 
 ///|
 /// Creates a `DOMException` (`new DOMException(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException/DOMException
-pub fn DOMException::new(message? : String, name? : String) -> DOMException raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(domexception_domexception_new(@JsRuntime.from_option_undef(message), @JsRuntime.from_option_undef(name))) }))
+pub fn DOMException::new(
+  message? : String,
+  name? : String,
+) -> DOMException raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        domexception_domexception_new(
+          @JsRuntime.from_option_undef(message),
+          @JsRuntime.from_option_undef(name),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn domexception_domexception_get_name(domexception_self : DOMException) -> String =
+extern "js" fn domexception_domexception_get_name(
+  domexception_self : DOMException,
+) -> String =
   #| (domexception_self) => domexception_self.name
 
 ///|
@@ -57,7 +74,9 @@ pub fn DOMException::name(self : DOMException) -> String {
 }
 
 ///|
-extern "js" fn domexception_domexception_get_message(domexception_self : DOMException) -> String =
+extern "js" fn domexception_domexception_get_message(
+  domexception_self : DOMException,
+) -> String =
   #| (domexception_self) => domexception_self.message
 
 ///|
@@ -68,13 +87,15 @@ pub fn DOMException::message(self : DOMException) -> String {
 }
 
 ///|
-extern "js" fn domexception_domexception_get_code(domexception_self : DOMException) -> @JsRuntime.Any =
+extern "js" fn domexception_domexception_get_code(
+  domexception_self : DOMException,
+) -> @JsRuntime.Any =
   #| (domexception_self) => ((domexception_self.code) | 0)
 
 ///|
 /// Reads `DOMException.prototype.code`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException/code
-pub fn DOMException::code(self : DOMException) -> Int {
+pub fn DOMException::code(self : DOMException) -> Int32 {
   @JsRuntime.to_int32(domexception_domexception_get_code(self))
 }
 
@@ -85,7 +106,7 @@ extern "js" fn domexception_domexception_const_index_size_err() -> @JsRuntime.An
 ///|
 /// The constant `DOMException.INDEX_SIZE_ERR`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException
-pub fn DOMException::index_size_err() -> Int {
+pub fn DOMException::index_size_err() -> Int32 {
   @JsRuntime.to_int32(domexception_domexception_const_index_size_err())
 }
 
@@ -96,7 +117,7 @@ extern "js" fn domexception_domexception_const_domstring_size_err() -> @JsRuntim
 ///|
 /// The constant `DOMException.DOMSTRING_SIZE_ERR`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException
-pub fn DOMException::domstring_size_err() -> Int {
+pub fn DOMException::domstring_size_err() -> Int32 {
   @JsRuntime.to_int32(domexception_domexception_const_domstring_size_err())
 }
 
@@ -107,7 +128,7 @@ extern "js" fn domexception_domexception_const_hierarchy_request_err() -> @JsRun
 ///|
 /// The constant `DOMException.HIERARCHY_REQUEST_ERR`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException
-pub fn DOMException::hierarchy_request_err() -> Int {
+pub fn DOMException::hierarchy_request_err() -> Int32 {
   @JsRuntime.to_int32(domexception_domexception_const_hierarchy_request_err())
 }
 
@@ -118,7 +139,7 @@ extern "js" fn domexception_domexception_const_wrong_document_err() -> @JsRuntim
 ///|
 /// The constant `DOMException.WRONG_DOCUMENT_ERR`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException
-pub fn DOMException::wrong_document_err() -> Int {
+pub fn DOMException::wrong_document_err() -> Int32 {
   @JsRuntime.to_int32(domexception_domexception_const_wrong_document_err())
 }
 
@@ -129,7 +150,7 @@ extern "js" fn domexception_domexception_const_invalid_character_err() -> @JsRun
 ///|
 /// The constant `DOMException.INVALID_CHARACTER_ERR`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException
-pub fn DOMException::invalid_character_err() -> Int {
+pub fn DOMException::invalid_character_err() -> Int32 {
   @JsRuntime.to_int32(domexception_domexception_const_invalid_character_err())
 }
 
@@ -140,7 +161,7 @@ extern "js" fn domexception_domexception_const_no_data_allowed_err() -> @JsRunti
 ///|
 /// The constant `DOMException.NO_DATA_ALLOWED_ERR`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException
-pub fn DOMException::no_data_allowed_err() -> Int {
+pub fn DOMException::no_data_allowed_err() -> Int32 {
   @JsRuntime.to_int32(domexception_domexception_const_no_data_allowed_err())
 }
 
@@ -151,8 +172,10 @@ extern "js" fn domexception_domexception_const_no_modification_allowed_err() -> 
 ///|
 /// The constant `DOMException.NO_MODIFICATION_ALLOWED_ERR`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException
-pub fn DOMException::no_modification_allowed_err() -> Int {
-  @JsRuntime.to_int32(domexception_domexception_const_no_modification_allowed_err())
+pub fn DOMException::no_modification_allowed_err() -> Int32 {
+  @JsRuntime.to_int32(
+    domexception_domexception_const_no_modification_allowed_err(),
+  )
 }
 
 ///|
@@ -162,7 +185,7 @@ extern "js" fn domexception_domexception_const_not_found_err() -> @JsRuntime.Any
 ///|
 /// The constant `DOMException.NOT_FOUND_ERR`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException
-pub fn DOMException::not_found_err() -> Int {
+pub fn DOMException::not_found_err() -> Int32 {
   @JsRuntime.to_int32(domexception_domexception_const_not_found_err())
 }
 
@@ -173,7 +196,7 @@ extern "js" fn domexception_domexception_const_not_supported_err() -> @JsRuntime
 ///|
 /// The constant `DOMException.NOT_SUPPORTED_ERR`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException
-pub fn DOMException::not_supported_err() -> Int {
+pub fn DOMException::not_supported_err() -> Int32 {
   @JsRuntime.to_int32(domexception_domexception_const_not_supported_err())
 }
 
@@ -184,7 +207,7 @@ extern "js" fn domexception_domexception_const_inuse_attribute_err() -> @JsRunti
 ///|
 /// The constant `DOMException.INUSE_ATTRIBUTE_ERR`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException
-pub fn DOMException::inuse_attribute_err() -> Int {
+pub fn DOMException::inuse_attribute_err() -> Int32 {
   @JsRuntime.to_int32(domexception_domexception_const_inuse_attribute_err())
 }
 
@@ -195,7 +218,7 @@ extern "js" fn domexception_domexception_const_invalid_state_err() -> @JsRuntime
 ///|
 /// The constant `DOMException.INVALID_STATE_ERR`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException
-pub fn DOMException::invalid_state_err() -> Int {
+pub fn DOMException::invalid_state_err() -> Int32 {
   @JsRuntime.to_int32(domexception_domexception_const_invalid_state_err())
 }
 
@@ -206,7 +229,7 @@ extern "js" fn domexception_domexception_const_syntax_err() -> @JsRuntime.Any =
 ///|
 /// The constant `DOMException.SYNTAX_ERR`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException
-pub fn DOMException::syntax_err() -> Int {
+pub fn DOMException::syntax_err() -> Int32 {
   @JsRuntime.to_int32(domexception_domexception_const_syntax_err())
 }
 
@@ -217,8 +240,10 @@ extern "js" fn domexception_domexception_const_invalid_modification_err() -> @Js
 ///|
 /// The constant `DOMException.INVALID_MODIFICATION_ERR`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException
-pub fn DOMException::invalid_modification_err() -> Int {
-  @JsRuntime.to_int32(domexception_domexception_const_invalid_modification_err())
+pub fn DOMException::invalid_modification_err() -> Int32 {
+  @JsRuntime.to_int32(
+    domexception_domexception_const_invalid_modification_err(),
+  )
 }
 
 ///|
@@ -228,7 +253,7 @@ extern "js" fn domexception_domexception_const_namespace_err() -> @JsRuntime.Any
 ///|
 /// The constant `DOMException.NAMESPACE_ERR`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException
-pub fn DOMException::namespace_err() -> Int {
+pub fn DOMException::namespace_err() -> Int32 {
   @JsRuntime.to_int32(domexception_domexception_const_namespace_err())
 }
 
@@ -239,7 +264,7 @@ extern "js" fn domexception_domexception_const_invalid_access_err() -> @JsRuntim
 ///|
 /// The constant `DOMException.INVALID_ACCESS_ERR`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException
-pub fn DOMException::invalid_access_err() -> Int {
+pub fn DOMException::invalid_access_err() -> Int32 {
   @JsRuntime.to_int32(domexception_domexception_const_invalid_access_err())
 }
 
@@ -250,7 +275,7 @@ extern "js" fn domexception_domexception_const_validation_err() -> @JsRuntime.An
 ///|
 /// The constant `DOMException.VALIDATION_ERR`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException
-pub fn DOMException::validation_err() -> Int {
+pub fn DOMException::validation_err() -> Int32 {
   @JsRuntime.to_int32(domexception_domexception_const_validation_err())
 }
 
@@ -261,7 +286,7 @@ extern "js" fn domexception_domexception_const_type_mismatch_err() -> @JsRuntime
 ///|
 /// The constant `DOMException.TYPE_MISMATCH_ERR`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException
-pub fn DOMException::type_mismatch_err() -> Int {
+pub fn DOMException::type_mismatch_err() -> Int32 {
   @JsRuntime.to_int32(domexception_domexception_const_type_mismatch_err())
 }
 
@@ -272,7 +297,7 @@ extern "js" fn domexception_domexception_const_security_err() -> @JsRuntime.Any 
 ///|
 /// The constant `DOMException.SECURITY_ERR`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException
-pub fn DOMException::security_err() -> Int {
+pub fn DOMException::security_err() -> Int32 {
   @JsRuntime.to_int32(domexception_domexception_const_security_err())
 }
 
@@ -283,7 +308,7 @@ extern "js" fn domexception_domexception_const_network_err() -> @JsRuntime.Any =
 ///|
 /// The constant `DOMException.NETWORK_ERR`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException
-pub fn DOMException::network_err() -> Int {
+pub fn DOMException::network_err() -> Int32 {
   @JsRuntime.to_int32(domexception_domexception_const_network_err())
 }
 
@@ -294,7 +319,7 @@ extern "js" fn domexception_domexception_const_abort_err() -> @JsRuntime.Any =
 ///|
 /// The constant `DOMException.ABORT_ERR`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException
-pub fn DOMException::abort_err() -> Int {
+pub fn DOMException::abort_err() -> Int32 {
   @JsRuntime.to_int32(domexception_domexception_const_abort_err())
 }
 
@@ -305,7 +330,7 @@ extern "js" fn domexception_domexception_const_url_mismatch_err() -> @JsRuntime.
 ///|
 /// The constant `DOMException.URL_MISMATCH_ERR`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException
-pub fn DOMException::url_mismatch_err() -> Int {
+pub fn DOMException::url_mismatch_err() -> Int32 {
   @JsRuntime.to_int32(domexception_domexception_const_url_mismatch_err())
 }
 
@@ -316,7 +341,7 @@ extern "js" fn domexception_domexception_const_quota_exceeded_err() -> @JsRuntim
 ///|
 /// The constant `DOMException.QUOTA_EXCEEDED_ERR`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException
-pub fn DOMException::quota_exceeded_err() -> Int {
+pub fn DOMException::quota_exceeded_err() -> Int32 {
   @JsRuntime.to_int32(domexception_domexception_const_quota_exceeded_err())
 }
 
@@ -327,7 +352,7 @@ extern "js" fn domexception_domexception_const_timeout_err() -> @JsRuntime.Any =
 ///|
 /// The constant `DOMException.TIMEOUT_ERR`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException
-pub fn DOMException::timeout_err() -> Int {
+pub fn DOMException::timeout_err() -> Int32 {
   @JsRuntime.to_int32(domexception_domexception_const_timeout_err())
 }
 
@@ -338,7 +363,7 @@ extern "js" fn domexception_domexception_const_invalid_node_type_err() -> @JsRun
 ///|
 /// The constant `DOMException.INVALID_NODE_TYPE_ERR`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException
-pub fn DOMException::invalid_node_type_err() -> Int {
+pub fn DOMException::invalid_node_type_err() -> Int32 {
   @JsRuntime.to_int32(domexception_domexception_const_invalid_node_type_err())
 }
 
@@ -349,7 +374,6 @@ extern "js" fn domexception_domexception_const_data_clone_err() -> @JsRuntime.An
 ///|
 /// The constant `DOMException.DATA_CLONE_ERR`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMException
-pub fn DOMException::data_clone_err() -> Int {
+pub fn DOMException::data_clone_err() -> Int32 {
   @JsRuntime.to_int32(domexception_domexception_const_data_clone_err())
 }
-

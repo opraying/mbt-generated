@@ -23,7 +23,7 @@ pub extend KeyType with @debug.Debug::{to_repr}
 ///|
 /// Format `KeyType` as its WebIDL string.
 /// Docs: https://w3c.github.io/webcrypto/
-pub impl Show for KeyType with output(self, logger) {
+pub impl Show for KeyType with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -69,12 +69,16 @@ pub fn CryptoKeyPair::as_any(self : CryptoKeyPair) -> @JsRuntime.Any = "%identit
 ///|
 /// `CryptoKeyPair` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/generateKey
-pub impl @JsRuntime.JsValue for CryptoKeyPair with as_any(self : CryptoKeyPair) {
+pub impl @JsRuntime.JsValue for CryptoKeyPair with fn as_any(
+  self : CryptoKeyPair,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn crypto_cryptokeypair_get_public_key(bag : CryptoKeyPair) -> CryptoKey =
+extern "js" fn crypto_cryptokeypair_get_public_key(
+  bag : CryptoKeyPair,
+) -> CryptoKey =
   #| (x) => x.publicKey
 
 ///|
@@ -85,7 +89,9 @@ pub fn CryptoKeyPair::public_key(self : CryptoKeyPair) -> CryptoKey {
 }
 
 ///|
-extern "js" fn crypto_cryptokeypair_get_private_key(bag : CryptoKeyPair) -> CryptoKey =
+extern "js" fn crypto_cryptokeypair_get_private_key(
+  bag : CryptoKeyPair,
+) -> CryptoKey =
   #| (x) => x.privateKey
 
 ///|
@@ -102,16 +108,20 @@ pub fn CryptoKeyPair::private_key(self : CryptoKeyPair) -> CryptoKey {
 pub type RawAlgorithmIdentifier
 
 ///|
-fn raw_algorithm_identifier_from_any(v : @JsRuntime.Any) -> RawAlgorithmIdentifier = "%identity"
+fn raw_algorithm_identifier_from_any(
+  v : @JsRuntime.Any,
+) -> RawAlgorithmIdentifier = "%identity"
 
 ///|
-fn RawAlgorithmIdentifier::as_any(self : RawAlgorithmIdentifier) -> @JsRuntime.Any = "%identity"
+fn RawAlgorithmIdentifier::as_any(
+  self : RawAlgorithmIdentifier,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// Values accepted as `AlgorithmIdentifier` (`String` or algorithm object).
 /// Docs: https://w3c.github.io/webcrypto/
 pub(open) trait ToAlgorithmIdentifier {
-  to_algorithm_identifier(Self) -> RawAlgorithmIdentifier
+  fn to_algorithm_identifier(Self) -> RawAlgorithmIdentifier
 }
 
 ///|
@@ -125,31 +135,41 @@ pub(all) enum AlgorithmIdentifier {
 ///|
 /// Wrap any `ToAlgorithmIdentifier` value as `AlgorithmIdentifier`.
 /// Docs: https://w3c.github.io/webcrypto/
-pub fn[T : ToAlgorithmIdentifier] AlgorithmIdentifier::from(v : T) -> AlgorithmIdentifier {
+pub fn[T : ToAlgorithmIdentifier] AlgorithmIdentifier::from(
+  v : T,
+) -> AlgorithmIdentifier {
   Raw(v.to_algorithm_identifier().as_any())
 }
 
 ///|
 /// `String` implements `ToAlgorithmIdentifier`.
 /// Docs: https://w3c.github.io/webcrypto/
-pub impl ToAlgorithmIdentifier for String with to_algorithm_identifier(self : String) {
+pub impl ToAlgorithmIdentifier for String with fn to_algorithm_identifier(
+  self : String,
+) {
   raw_algorithm_identifier_from_any(@JsRuntime.any(self))
 }
 
 ///|
 /// `AlgorithmIdentifier` implements `ToAlgorithmIdentifier`.
 /// Docs: https://w3c.github.io/webcrypto/
-pub impl ToAlgorithmIdentifier for AlgorithmIdentifier with to_algorithm_identifier(self : AlgorithmIdentifier) {
-  raw_algorithm_identifier_from_any(match self {
-    Name(s) => @JsRuntime.any(s)
-    Raw(a) => a
-  })
+pub impl ToAlgorithmIdentifier for AlgorithmIdentifier with fn to_algorithm_identifier(
+  self : AlgorithmIdentifier,
+) {
+  raw_algorithm_identifier_from_any(
+    match self {
+      Name(s) => @JsRuntime.any(s)
+      Raw(a) => a
+    },
+  )
 }
 
 ///|
 /// Expose `ToAlgorithmIdentifier` method on `AlgorithmIdentifier`.
 /// Docs: https://w3c.github.io/webcrypto/
-pub extend AlgorithmIdentifier with ToAlgorithmIdentifier::{to_algorithm_identifier}
+pub extend AlgorithmIdentifier with ToAlgorithmIdentifier::{
+  to_algorithm_identifier,
+}
 
 ///|
 /// Result of `SubtleCrypto.generateKey()` (`CryptoKey` or `CryptoKeyPair`).
@@ -165,7 +185,7 @@ pub fn GeneratedKey::as_any(self : GeneratedKey) -> @JsRuntime.Any = "%identity"
 ///|
 /// `GeneratedKey` implements `@JsRuntime.JsValue`.
 /// Docs: https://w3c.github.io/webcrypto/
-pub impl @JsRuntime.JsValue for GeneratedKey with as_any(self : GeneratedKey) {
+pub impl @JsRuntime.JsValue for GeneratedKey with fn as_any(self : GeneratedKey) {
   self.as_any()
 }
 
@@ -181,14 +201,22 @@ pub fn GeneratedKey::is_key_pair(self : GeneratedKey) -> Bool {
 /// Extract the `CryptoKey` when `is_key_pair()` is `false`.
 /// Docs: https://w3c.github.io/webcrypto/
 pub fn GeneratedKey::as_key(self : GeneratedKey) -> CryptoKey? {
-  if self.is_key_pair() { None } else { Some(@JsRuntime.from_any(self.as_any())) }
+  if self.is_key_pair() {
+    None
+  } else {
+    Some(@JsRuntime.from_any(self.as_any()))
+  }
 }
 
 ///|
 /// Extract the `CryptoKeyPair` when `is_key_pair()` is `true`.
 /// Docs: https://w3c.github.io/webcrypto/
 pub fn GeneratedKey::as_pair(self : GeneratedKey) -> CryptoKeyPair? {
-  if self.is_key_pair() { Some(@JsRuntime.from_any(self.as_any())) } else { None }
+  if self.is_key_pair() {
+    Some(@JsRuntime.from_any(self.as_any()))
+  } else {
+    None
+  }
 }
 
 ///|
@@ -205,7 +233,7 @@ pub fn Crypto::as_any(self : Crypto) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Crypto` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Crypto
-pub impl @JsRuntime.JsValue for Crypto with as_any(self : Crypto) {
+pub impl @JsRuntime.JsValue for Crypto with fn as_any(self : Crypto) {
   self.as_any()
 }
 
@@ -237,14 +265,24 @@ pub fn Crypto::subtle(self : Crypto) -> SubtleCrypto {
 }
 
 ///|
-extern "js" fn crypto_crypto_get_random_values(crypto_self : Crypto, array : FixedArray[Byte]) -> FixedArray[Byte] =
+extern "js" fn crypto_crypto_get_random_values(
+  crypto_self : Crypto,
+  array : FixedArray[Byte],
+) -> FixedArray[Byte] =
   #| (crypto_self, array) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(crypto_self.getRandomValues(array))
 
 ///|
 /// Calls `Crypto.prototype.getRandomValues()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues
-pub fn Crypto::get_random_values(self : Crypto, array : FixedArray[Byte]) -> FixedArray[Byte] raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(crypto_crypto_get_random_values(self, array)) }))
+pub fn Crypto::get_random_values(
+  self : Crypto,
+  array : FixedArray[Byte],
+) -> FixedArray[Byte] raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(crypto_crypto_get_random_values(self, array))
+    }),
+  )
 }
 
 ///|
@@ -255,7 +293,11 @@ extern "js" fn crypto_crypto_random_uuid(crypto_self : Crypto) -> String =
 /// Calls `Crypto.prototype.randomUUID()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Crypto/randomUUID
 pub fn Crypto::random_uuid(self : Crypto) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(crypto_crypto_random_uuid(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(crypto_crypto_random_uuid(self))
+    }),
+  )
 }
 
 ///|
@@ -272,7 +314,7 @@ pub fn CryptoKey::as_any(self : CryptoKey) -> @JsRuntime.Any = "%identity"
 ///|
 /// `CryptoKey` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CryptoKey
-pub impl @JsRuntime.JsValue for CryptoKey with as_any(self : CryptoKey) {
+pub impl @JsRuntime.JsValue for CryptoKey with fn as_any(self : CryptoKey) {
   self.as_any()
 }
 
@@ -300,11 +342,16 @@ extern "js" fn crypto_cryptokey_get_type_(cryptokey_self : CryptoKey) -> String 
 /// Reads `CryptoKey.prototype.type`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CryptoKey/type
 pub fn CryptoKey::type_(self : CryptoKey) -> KeyType {
-  (match KeyType::from_string(crypto_cryptokey_get_type_(self)) { Some(v) => v; None => abort("unexpected KeyType") })
+  match KeyType::from_string(crypto_cryptokey_get_type_(self)) {
+    Some(v) => v
+    None => abort("unexpected KeyType")
+  }
 }
 
 ///|
-extern "js" fn crypto_cryptokey_get_extractable(cryptokey_self : CryptoKey) -> Bool =
+extern "js" fn crypto_cryptokey_get_extractable(
+  cryptokey_self : CryptoKey,
+) -> Bool =
   #| (cryptokey_self) => cryptokey_self.extractable
 
 ///|
@@ -315,7 +362,9 @@ pub fn CryptoKey::extractable(self : CryptoKey) -> Bool {
 }
 
 ///|
-extern "js" fn crypto_cryptokey_get_algorithm(cryptokey_self : CryptoKey) -> @JsRuntime.Any =
+extern "js" fn crypto_cryptokey_get_algorithm(
+  cryptokey_self : CryptoKey,
+) -> @JsRuntime.Any =
   #| (cryptokey_self) => cryptokey_self.algorithm
 
 ///|
@@ -326,7 +375,9 @@ pub fn CryptoKey::algorithm(self : CryptoKey) -> @JsRuntime.Any {
 }
 
 ///|
-extern "js" fn crypto_cryptokey_get_usages(cryptokey_self : CryptoKey) -> @JsRuntime.Any =
+extern "js" fn crypto_cryptokey_get_usages(
+  cryptokey_self : CryptoKey,
+) -> @JsRuntime.Any =
   #| (cryptokey_self) => cryptokey_self.usages
 
 ///|
@@ -350,7 +401,7 @@ pub fn SubtleCrypto::as_any(self : SubtleCrypto) -> @JsRuntime.Any = "%identity"
 ///|
 /// `SubtleCrypto` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto
-pub impl @JsRuntime.JsValue for SubtleCrypto with as_any(self : SubtleCrypto) {
+pub impl @JsRuntime.JsValue for SubtleCrypto with fn as_any(self : SubtleCrypto) {
   self.as_any()
 }
 
@@ -371,135 +422,355 @@ pub fn[S : @JsRuntime.JsValue] SubtleCrypto::cast(value : S) -> SubtleCrypto? {
 }
 
 ///|
-extern "js" fn crypto_subtlecrypto_encrypt(subtlecrypto_self : SubtleCrypto, algorithm : RawAlgorithmIdentifier, key : CryptoKey, data : Bytes) -> @JsRuntime.Promise[Bytes] =
+extern "js" fn crypto_subtlecrypto_encrypt(
+  subtlecrypto_self : SubtleCrypto,
+  algorithm : RawAlgorithmIdentifier,
+  key : CryptoKey,
+  data : Bytes,
+) -> @JsRuntime.Promise[Bytes] =
   #| (subtlecrypto_self, algorithm, key, data) => subtlecrypto_self.encrypt(algorithm, key, data).then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `SubtleCrypto.prototype.encrypt()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/encrypt
-pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::encrypt(self : SubtleCrypto, algorithm : A, key : CryptoKey, data : Bytes) -> Bytes raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { crypto_subtlecrypto_encrypt(self, algorithm.to_algorithm_identifier(), key, data) }).wait()
+pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::encrypt(
+  self : SubtleCrypto,
+  algorithm : A,
+  key : CryptoKey,
+  data : Bytes,
+) -> Bytes raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    crypto_subtlecrypto_encrypt(
+      self,
+      algorithm.to_algorithm_identifier(),
+      key,
+      data,
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn crypto_subtlecrypto_decrypt(subtlecrypto_self : SubtleCrypto, algorithm : RawAlgorithmIdentifier, key : CryptoKey, data : Bytes) -> @JsRuntime.Promise[Bytes] =
+extern "js" fn crypto_subtlecrypto_decrypt(
+  subtlecrypto_self : SubtleCrypto,
+  algorithm : RawAlgorithmIdentifier,
+  key : CryptoKey,
+  data : Bytes,
+) -> @JsRuntime.Promise[Bytes] =
   #| (subtlecrypto_self, algorithm, key, data) => subtlecrypto_self.decrypt(algorithm, key, data).then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `SubtleCrypto.prototype.decrypt()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/decrypt
-pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::decrypt(self : SubtleCrypto, algorithm : A, key : CryptoKey, data : Bytes) -> Bytes raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { crypto_subtlecrypto_decrypt(self, algorithm.to_algorithm_identifier(), key, data) }).wait()
+pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::decrypt(
+  self : SubtleCrypto,
+  algorithm : A,
+  key : CryptoKey,
+  data : Bytes,
+) -> Bytes raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    crypto_subtlecrypto_decrypt(
+      self,
+      algorithm.to_algorithm_identifier(),
+      key,
+      data,
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn crypto_subtlecrypto_sign(subtlecrypto_self : SubtleCrypto, algorithm : RawAlgorithmIdentifier, key : CryptoKey, data : Bytes) -> @JsRuntime.Promise[Bytes] =
+extern "js" fn crypto_subtlecrypto_sign(
+  subtlecrypto_self : SubtleCrypto,
+  algorithm : RawAlgorithmIdentifier,
+  key : CryptoKey,
+  data : Bytes,
+) -> @JsRuntime.Promise[Bytes] =
   #| (subtlecrypto_self, algorithm, key, data) => subtlecrypto_self.sign(algorithm, key, data).then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `SubtleCrypto.prototype.sign()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/sign
-pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::sign(self : SubtleCrypto, algorithm : A, key : CryptoKey, data : Bytes) -> Bytes raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { crypto_subtlecrypto_sign(self, algorithm.to_algorithm_identifier(), key, data) }).wait()
+pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::sign(
+  self : SubtleCrypto,
+  algorithm : A,
+  key : CryptoKey,
+  data : Bytes,
+) -> Bytes raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    crypto_subtlecrypto_sign(
+      self,
+      algorithm.to_algorithm_identifier(),
+      key,
+      data,
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn crypto_subtlecrypto_verify(subtlecrypto_self : SubtleCrypto, algorithm : RawAlgorithmIdentifier, key : CryptoKey, signature : Bytes, data : Bytes) -> @JsRuntime.Promise[Bool] =
+extern "js" fn crypto_subtlecrypto_verify(
+  subtlecrypto_self : SubtleCrypto,
+  algorithm : RawAlgorithmIdentifier,
+  key : CryptoKey,
+  signature : Bytes,
+  data : Bytes,
+) -> @JsRuntime.Promise[Bool] =
   #| (subtlecrypto_self, algorithm, key, signature, data) => subtlecrypto_self.verify(algorithm, key, signature, data)
 
 ///|
 /// Calls `SubtleCrypto.prototype.verify()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/verify
-pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::verify(self : SubtleCrypto, algorithm : A, key : CryptoKey, signature : Bytes, data : Bytes) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { crypto_subtlecrypto_verify(self, algorithm.to_algorithm_identifier(), key, signature, data) }).wait()
+pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::verify(
+  self : SubtleCrypto,
+  algorithm : A,
+  key : CryptoKey,
+  signature : Bytes,
+  data : Bytes,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    crypto_subtlecrypto_verify(
+      self,
+      algorithm.to_algorithm_identifier(),
+      key,
+      signature,
+      data,
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn crypto_subtlecrypto_digest(subtlecrypto_self : SubtleCrypto, algorithm : RawAlgorithmIdentifier, data : Bytes) -> @JsRuntime.Promise[Bytes] =
+extern "js" fn crypto_subtlecrypto_digest(
+  subtlecrypto_self : SubtleCrypto,
+  algorithm : RawAlgorithmIdentifier,
+  data : Bytes,
+) -> @JsRuntime.Promise[Bytes] =
   #| (subtlecrypto_self, algorithm, data) => subtlecrypto_self.digest(algorithm, data).then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `SubtleCrypto.prototype.digest()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest
-pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::digest(self : SubtleCrypto, algorithm : A, data : Bytes) -> Bytes raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { crypto_subtlecrypto_digest(self, algorithm.to_algorithm_identifier(), data) }).wait()
+pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::digest(
+  self : SubtleCrypto,
+  algorithm : A,
+  data : Bytes,
+) -> Bytes raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    crypto_subtlecrypto_digest(self, algorithm.to_algorithm_identifier(), data)
+  }).wait()
 }
 
 ///|
-extern "js" fn crypto_subtlecrypto_generate_key(subtlecrypto_self : SubtleCrypto, algorithm : RawAlgorithmIdentifier, extractable : Bool, key_usages : FixedArray[String]) -> @JsRuntime.Promise[GeneratedKey] =
+extern "js" fn crypto_subtlecrypto_generate_key(
+  subtlecrypto_self : SubtleCrypto,
+  algorithm : RawAlgorithmIdentifier,
+  extractable : Bool,
+  key_usages : FixedArray[String],
+) -> @JsRuntime.Promise[GeneratedKey] =
   #| (subtlecrypto_self, algorithm, extractable, key_usages) => subtlecrypto_self.generateKey(algorithm, extractable, key_usages)
 
 ///|
 /// Calls `SubtleCrypto.prototype.generateKey()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/generateKey
-pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::generate_key(self : SubtleCrypto, algorithm : A, extractable : Bool, key_usages : ArrayView[String]) -> GeneratedKey raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { crypto_subtlecrypto_generate_key(self, algorithm.to_algorithm_identifier(), extractable, FixedArray::from_array(key_usages)) }).wait()
+pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::generate_key(
+  self : SubtleCrypto,
+  algorithm : A,
+  extractable : Bool,
+  key_usages : ArrayView[String],
+) -> GeneratedKey raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    crypto_subtlecrypto_generate_key(
+      self,
+      algorithm.to_algorithm_identifier(),
+      extractable,
+      FixedArray::from_array(key_usages),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn crypto_subtlecrypto_derive_key(subtlecrypto_self : SubtleCrypto, algorithm : RawAlgorithmIdentifier, base_key : CryptoKey, derived_key_type : RawAlgorithmIdentifier, extractable : Bool, key_usages : FixedArray[String]) -> @JsRuntime.Promise[CryptoKey] =
+extern "js" fn crypto_subtlecrypto_derive_key(
+  subtlecrypto_self : SubtleCrypto,
+  algorithm : RawAlgorithmIdentifier,
+  base_key : CryptoKey,
+  derived_key_type : RawAlgorithmIdentifier,
+  extractable : Bool,
+  key_usages : FixedArray[String],
+) -> @JsRuntime.Promise[CryptoKey] =
   #| (subtlecrypto_self, algorithm, base_key, derived_key_type, extractable, key_usages) => subtlecrypto_self.deriveKey(algorithm, base_key, derived_key_type, extractable, key_usages)
 
 ///|
 /// Calls `SubtleCrypto.prototype.deriveKey()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/deriveKey
-pub async fn[A : ToAlgorithmIdentifier, A2 : ToAlgorithmIdentifier] SubtleCrypto::derive_key(self : SubtleCrypto, algorithm : A, base_key : CryptoKey, derived_key_type : A2, extractable : Bool, key_usages : ArrayView[String]) -> CryptoKey raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { crypto_subtlecrypto_derive_key(self, algorithm.to_algorithm_identifier(), base_key, derived_key_type.to_algorithm_identifier(), extractable, FixedArray::from_array(key_usages)) }).wait()
+pub async fn[A : ToAlgorithmIdentifier, A2 : ToAlgorithmIdentifier] SubtleCrypto::derive_key(
+  self : SubtleCrypto,
+  algorithm : A,
+  base_key : CryptoKey,
+  derived_key_type : A2,
+  extractable : Bool,
+  key_usages : ArrayView[String],
+) -> CryptoKey raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    crypto_subtlecrypto_derive_key(
+      self,
+      algorithm.to_algorithm_identifier(),
+      base_key,
+      derived_key_type.to_algorithm_identifier(),
+      extractable,
+      FixedArray::from_array(key_usages),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn crypto_subtlecrypto_derive_bits(subtlecrypto_self : SubtleCrypto, algorithm : RawAlgorithmIdentifier, base_key : CryptoKey, length : @JsRuntime.Any) -> @JsRuntime.Promise[Bytes] =
+extern "js" fn crypto_subtlecrypto_derive_bits(
+  subtlecrypto_self : SubtleCrypto,
+  algorithm : RawAlgorithmIdentifier,
+  base_key : CryptoKey,
+  length : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Bytes] =
   #| (subtlecrypto_self, algorithm, base_key, length) => subtlecrypto_self.deriveBits(algorithm, base_key, length).then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `SubtleCrypto.prototype.deriveBits()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/deriveBits
-pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::derive_bits(self : SubtleCrypto, algorithm : A, base_key : CryptoKey, length? : Int) -> Bytes raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { crypto_subtlecrypto_derive_bits(self, algorithm.to_algorithm_identifier(), base_key, @JsRuntime.from_option_undef(length)) }).wait()
+pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::derive_bits(
+  self : SubtleCrypto,
+  algorithm : A,
+  base_key : CryptoKey,
+  length? : Int32,
+) -> Bytes raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    crypto_subtlecrypto_derive_bits(
+      self,
+      algorithm.to_algorithm_identifier(),
+      base_key,
+      @JsRuntime.from_option_undef(length),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn crypto_subtlecrypto_import_key(subtlecrypto_self : SubtleCrypto, format : String, key_data : @JsRuntime.Any, algorithm : RawAlgorithmIdentifier, extractable : Bool, key_usages : FixedArray[String]) -> @JsRuntime.Promise[CryptoKey] =
+extern "js" fn crypto_subtlecrypto_import_key(
+  subtlecrypto_self : SubtleCrypto,
+  format : String,
+  key_data : @JsRuntime.Any,
+  algorithm : RawAlgorithmIdentifier,
+  extractable : Bool,
+  key_usages : FixedArray[String],
+) -> @JsRuntime.Promise[CryptoKey] =
   #| (subtlecrypto_self, format, key_data, algorithm, extractable, key_usages) => subtlecrypto_self.importKey(format, key_data, algorithm, extractable, key_usages)
 
 ///|
 /// Calls `SubtleCrypto.prototype.importKey()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey
-pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::import_key(self : SubtleCrypto, format : String, key_data : @JsRuntime.Any, algorithm : A, extractable : Bool, key_usages : ArrayView[String]) -> CryptoKey raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { crypto_subtlecrypto_import_key(self, format, key_data, algorithm.to_algorithm_identifier(), extractable, FixedArray::from_array(key_usages)) }).wait()
+pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::import_key(
+  self : SubtleCrypto,
+  format : String,
+  key_data : @JsRuntime.Any,
+  algorithm : A,
+  extractable : Bool,
+  key_usages : ArrayView[String],
+) -> CryptoKey raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    crypto_subtlecrypto_import_key(
+      self,
+      format,
+      key_data,
+      algorithm.to_algorithm_identifier(),
+      extractable,
+      FixedArray::from_array(key_usages),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn crypto_subtlecrypto_export_key(subtlecrypto_self : SubtleCrypto, format : String, key : CryptoKey) -> @JsRuntime.Promise[@JsRuntime.Any] =
+extern "js" fn crypto_subtlecrypto_export_key(
+  subtlecrypto_self : SubtleCrypto,
+  format : String,
+  key : CryptoKey,
+) -> @JsRuntime.Promise[@JsRuntime.Any] =
   #| (subtlecrypto_self, format, key) => subtlecrypto_self.exportKey(format, key)
 
 ///|
 /// Calls `SubtleCrypto.prototype.exportKey()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/exportKey
-pub async fn SubtleCrypto::export_key(self : SubtleCrypto, format : String, key : CryptoKey) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { crypto_subtlecrypto_export_key(self, format, key) }).wait()
+pub async fn SubtleCrypto::export_key(
+  self : SubtleCrypto,
+  format : String,
+  key : CryptoKey,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    crypto_subtlecrypto_export_key(self, format, key)
+  }).wait()
 }
 
 ///|
-extern "js" fn crypto_subtlecrypto_wrap_key(subtlecrypto_self : SubtleCrypto, format : String, key : CryptoKey, wrapping_key : CryptoKey, wrap_algorithm : RawAlgorithmIdentifier) -> @JsRuntime.Promise[Bytes] =
+extern "js" fn crypto_subtlecrypto_wrap_key(
+  subtlecrypto_self : SubtleCrypto,
+  format : String,
+  key : CryptoKey,
+  wrapping_key : CryptoKey,
+  wrap_algorithm : RawAlgorithmIdentifier,
+) -> @JsRuntime.Promise[Bytes] =
   #| (subtlecrypto_self, format, key, wrapping_key, wrap_algorithm) => subtlecrypto_self.wrapKey(format, key, wrapping_key, wrap_algorithm).then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
 /// Calls `SubtleCrypto.prototype.wrapKey()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/wrapKey
-pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::wrap_key(self : SubtleCrypto, format : String, key : CryptoKey, wrapping_key : CryptoKey, wrap_algorithm : A) -> Bytes raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { crypto_subtlecrypto_wrap_key(self, format, key, wrapping_key, wrap_algorithm.to_algorithm_identifier()) }).wait()
+pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::wrap_key(
+  self : SubtleCrypto,
+  format : String,
+  key : CryptoKey,
+  wrapping_key : CryptoKey,
+  wrap_algorithm : A,
+) -> Bytes raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    crypto_subtlecrypto_wrap_key(
+      self,
+      format,
+      key,
+      wrapping_key,
+      wrap_algorithm.to_algorithm_identifier(),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn crypto_subtlecrypto_unwrap_key(subtlecrypto_self : SubtleCrypto, format : String, wrapped_key : Bytes, unwrapping_key : CryptoKey, unwrap_algorithm : RawAlgorithmIdentifier, unwrapped_key_algorithm : RawAlgorithmIdentifier, extractable : Bool, key_usages : FixedArray[String]) -> @JsRuntime.Promise[CryptoKey] =
+extern "js" fn crypto_subtlecrypto_unwrap_key(
+  subtlecrypto_self : SubtleCrypto,
+  format : String,
+  wrapped_key : Bytes,
+  unwrapping_key : CryptoKey,
+  unwrap_algorithm : RawAlgorithmIdentifier,
+  unwrapped_key_algorithm : RawAlgorithmIdentifier,
+  extractable : Bool,
+  key_usages : FixedArray[String],
+) -> @JsRuntime.Promise[CryptoKey] =
   #| (subtlecrypto_self, format, wrapped_key, unwrapping_key, unwrap_algorithm, unwrapped_key_algorithm, extractable, key_usages) => subtlecrypto_self.unwrapKey(format, wrapped_key, unwrapping_key, unwrap_algorithm, unwrapped_key_algorithm, extractable, key_usages)
 
 ///|
 /// Calls `SubtleCrypto.prototype.unwrapKey()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/unwrapKey
-pub async fn[A : ToAlgorithmIdentifier, A2 : ToAlgorithmIdentifier] SubtleCrypto::unwrap_key(self : SubtleCrypto, format : String, wrapped_key : Bytes, unwrapping_key : CryptoKey, unwrap_algorithm : A, unwrapped_key_algorithm : A2, extractable : Bool, key_usages : ArrayView[String]) -> CryptoKey raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { crypto_subtlecrypto_unwrap_key(self, format, wrapped_key, unwrapping_key, unwrap_algorithm.to_algorithm_identifier(), unwrapped_key_algorithm.to_algorithm_identifier(), extractable, FixedArray::from_array(key_usages)) }).wait()
+pub async fn[A : ToAlgorithmIdentifier, A2 : ToAlgorithmIdentifier] SubtleCrypto::unwrap_key(
+  self : SubtleCrypto,
+  format : String,
+  wrapped_key : Bytes,
+  unwrapping_key : CryptoKey,
+  unwrap_algorithm : A,
+  unwrapped_key_algorithm : A2,
+  extractable : Bool,
+  key_usages : ArrayView[String],
+) -> CryptoKey raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    crypto_subtlecrypto_unwrap_key(
+      self,
+      format,
+      wrapped_key,
+      unwrapping_key,
+      unwrap_algorithm.to_algorithm_identifier(),
+      unwrapped_key_algorithm.to_algorithm_identifier(),
+      extractable,
+      FixedArray::from_array(key_usages),
+    )
+  }).wait()
 }
 
 ///|
@@ -512,4 +783,3 @@ extern "js" fn crypto_crypto_global() -> Crypto =
 pub fn crypto() -> Crypto {
   crypto_crypto_global()
 }
-

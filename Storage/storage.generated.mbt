@@ -14,7 +14,7 @@ pub fn Storage::as_any(self : Storage) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Storage` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Storage
-pub impl @JsRuntime.JsValue for Storage with as_any(self : Storage) {
+pub impl @JsRuntime.JsValue for Storage with fn as_any(self : Storage) {
   self.as_any()
 }
 
@@ -35,64 +35,108 @@ pub fn[S : @JsRuntime.JsValue] Storage::cast(value : S) -> Storage? {
 }
 
 ///|
-extern "js" fn storage_storage_get_length(storage_self : Storage) -> @JsRuntime.Any =
+extern "js" fn storage_storage_get_length(
+  storage_self : Storage,
+) -> @JsRuntime.Any =
   #| (storage_self) => ((storage_self.length) | 0)
 
 ///|
 /// Reads `Storage.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Storage/length
-pub fn Storage::length(self : Storage) -> Int {
+pub fn Storage::length(self : Storage) -> Int32 {
   @JsRuntime.to_int32(storage_storage_get_length(self))
 }
 
 ///|
-extern "js" fn storage_storage_key(storage_self : Storage, index : Int) -> @JsRuntime.Any =
+extern "js" fn storage_storage_key(
+  storage_self : Storage,
+  index : Int32,
+) -> @JsRuntime.Any =
   #| (storage_self, index) => storage_self.key(index)
 
 ///|
 /// Calls `Storage.prototype.key()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Storage/key
-pub fn Storage::key(self : Storage, index : Int) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(storage_storage_key(self, index)) })))
+pub fn Storage::key(
+  self : Storage,
+  index : Int32,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(storage_storage_key(self, index))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn storage_storage_get_item(storage_self : Storage, key : String) -> @JsRuntime.Any =
+extern "js" fn storage_storage_get_item(
+  storage_self : Storage,
+  key : String,
+) -> @JsRuntime.Any =
   #| (storage_self, key) => storage_self.getItem(key)
 
 ///|
 /// Calls `Storage.prototype.getItem()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Storage/getItem
-pub fn Storage::get_item(self : Storage, key : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(storage_storage_get_item(self, key)) })))
+pub fn Storage::get_item(
+  self : Storage,
+  key : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(storage_storage_get_item(self, key))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn storage_storage_set_item(storage_self : Storage, key : String, value : String) -> Unit =
+extern "js" fn storage_storage_set_item(
+  storage_self : Storage,
+  key : String,
+  value : String,
+) -> Unit =
   #| (storage_self, key, value) => storage_self.setItem(key, value)
 
 ///|
 /// Calls `Storage.prototype.setItem()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Storage/setItem
-pub fn Storage::set_item(self : Storage, key : String, value : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    storage_storage_set_item(self, key, value)
-    @JsRuntime.undefined()
-  }))
+pub fn Storage::set_item(
+  self : Storage,
+  key : String,
+  value : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      storage_storage_set_item(self, key, value)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn storage_storage_remove_item(storage_self : Storage, key : String) -> Unit =
+extern "js" fn storage_storage_remove_item(
+  storage_self : Storage,
+  key : String,
+) -> Unit =
   #| (storage_self, key) => storage_self.removeItem(key)
 
 ///|
 /// Calls `Storage.prototype.removeItem()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Storage/removeItem
-pub fn Storage::remove_item(self : Storage, key : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    storage_storage_remove_item(self, key)
-    @JsRuntime.undefined()
-  }))
+pub fn Storage::remove_item(
+  self : Storage,
+  key : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      storage_storage_remove_item(self, key)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -103,10 +147,12 @@ extern "js" fn storage_storage_clear(storage_self : Storage) -> Unit =
 /// Calls `Storage.prototype.clear()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Storage/clear
 pub fn Storage::clear(self : Storage) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    storage_storage_clear(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      storage_storage_clear(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -117,26 +163,36 @@ extern "js" fn storage_localstorage_get_local_storage_length() -> @JsRuntime.Any
 /// Reads `localStorage.length`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Storage/length
-pub fn local_storage_length() -> Int raise @JsRuntime.JsError {
+pub fn local_storage_length() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(storage_localstorage_get_local_storage_length())
 }
 
 ///|
-extern "js" fn storage_localstorage_local_storage_key(index : Int) -> @JsRuntime.Any =
+extern "js" fn storage_localstorage_local_storage_key(
+  index : Int32,
+) -> @JsRuntime.Any =
   #| (index) => localStorage.key(index)
 
 ///|
 /// Calls `localStorage.key()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Storage/key
-pub fn local_storage_key(index : Int) -> String? raise @JsRuntime.JsError {
+pub fn local_storage_key(index : Int32) -> String? raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(storage_localstorage_local_storage_key(index)) })))
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(storage_localstorage_local_storage_key(index))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn storage_localstorage_local_storage_get_item(key : String) -> @JsRuntime.Any =
+extern "js" fn storage_localstorage_local_storage_get_item(
+  key : String,
+) -> @JsRuntime.Any =
   #| (key) => localStorage.getItem(key)
 
 ///|
@@ -145,27 +201,43 @@ extern "js" fn storage_localstorage_local_storage_get_item(key : String) -> @JsR
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Storage/getItem
 pub fn local_storage_get_item(key : String) -> String? raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(storage_localstorage_local_storage_get_item(key)) })))
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(storage_localstorage_local_storage_get_item(key))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn storage_localstorage_local_storage_set_item(key : String, value : String) -> Unit =
+extern "js" fn storage_localstorage_local_storage_set_item(
+  key : String,
+  value : String,
+) -> Unit =
   #| (key, value) => localStorage.setItem(key, value)
 
 ///|
 /// Calls `localStorage.setItem()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Storage/setItem
-pub fn local_storage_set_item(key : String, value : String) -> Unit raise @JsRuntime.JsError {
+pub fn local_storage_set_item(
+  key : String,
+  value : String,
+) -> Unit raise @JsRuntime.JsError {
   require_available()
-  ignore(@JsRuntime.try_sync(fn() {
-    storage_localstorage_local_storage_set_item(key, value)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      storage_localstorage_local_storage_set_item(key, value)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn storage_localstorage_local_storage_remove_item(key : String) -> Unit =
+extern "js" fn storage_localstorage_local_storage_remove_item(
+  key : String,
+) -> Unit =
   #| (key) => localStorage.removeItem(key)
 
 ///|
@@ -174,10 +246,12 @@ extern "js" fn storage_localstorage_local_storage_remove_item(key : String) -> U
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Storage/removeItem
 pub fn local_storage_remove_item(key : String) -> Unit raise @JsRuntime.JsError {
   require_available()
-  ignore(@JsRuntime.try_sync(fn() {
-    storage_localstorage_local_storage_remove_item(key)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      storage_localstorage_local_storage_remove_item(key)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -190,10 +264,12 @@ extern "js" fn storage_localstorage_local_storage_clear() -> Unit =
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Storage/clear
 pub fn local_storage_clear() -> Unit raise @JsRuntime.JsError {
   require_available()
-  ignore(@JsRuntime.try_sync(fn() {
-    storage_localstorage_local_storage_clear()
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      storage_localstorage_local_storage_clear()
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -204,67 +280,99 @@ extern "js" fn storage_sessionstorage_get_session_storage_length() -> @JsRuntime
 /// Reads `sessionStorage.length`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Storage/length
-pub fn session_storage_length() -> Int raise @JsRuntime.JsError {
+pub fn session_storage_length() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(storage_sessionstorage_get_session_storage_length())
 }
 
 ///|
-extern "js" fn storage_sessionstorage_session_storage_key(index : Int) -> @JsRuntime.Any =
+extern "js" fn storage_sessionstorage_session_storage_key(
+  index : Int32,
+) -> @JsRuntime.Any =
   #| (index) => sessionStorage.key(index)
 
 ///|
 /// Calls `sessionStorage.key()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Storage/key
-pub fn session_storage_key(index : Int) -> String? raise @JsRuntime.JsError {
+pub fn session_storage_key(index : Int32) -> String? raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(storage_sessionstorage_session_storage_key(index)) })))
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(storage_sessionstorage_session_storage_key(index))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn storage_sessionstorage_session_storage_get_item(key : String) -> @JsRuntime.Any =
+extern "js" fn storage_sessionstorage_session_storage_get_item(
+  key : String,
+) -> @JsRuntime.Any =
   #| (key) => sessionStorage.getItem(key)
 
 ///|
 /// Calls `sessionStorage.getItem()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Storage/getItem
-pub fn session_storage_get_item(key : String) -> String? raise @JsRuntime.JsError {
+pub fn session_storage_get_item(
+  key : String,
+) -> String? raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(storage_sessionstorage_session_storage_get_item(key)) })))
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(storage_sessionstorage_session_storage_get_item(key))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn storage_sessionstorage_session_storage_set_item(key : String, value : String) -> Unit =
+extern "js" fn storage_sessionstorage_session_storage_set_item(
+  key : String,
+  value : String,
+) -> Unit =
   #| (key, value) => sessionStorage.setItem(key, value)
 
 ///|
 /// Calls `sessionStorage.setItem()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Storage/setItem
-pub fn session_storage_set_item(key : String, value : String) -> Unit raise @JsRuntime.JsError {
+pub fn session_storage_set_item(
+  key : String,
+  value : String,
+) -> Unit raise @JsRuntime.JsError {
   require_available()
-  ignore(@JsRuntime.try_sync(fn() {
-    storage_sessionstorage_session_storage_set_item(key, value)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      storage_sessionstorage_session_storage_set_item(key, value)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn storage_sessionstorage_session_storage_remove_item(key : String) -> Unit =
+extern "js" fn storage_sessionstorage_session_storage_remove_item(
+  key : String,
+) -> Unit =
   #| (key) => sessionStorage.removeItem(key)
 
 ///|
 /// Calls `sessionStorage.removeItem()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Storage/removeItem
-pub fn session_storage_remove_item(key : String) -> Unit raise @JsRuntime.JsError {
+pub fn session_storage_remove_item(
+  key : String,
+) -> Unit raise @JsRuntime.JsError {
   require_available()
-  ignore(@JsRuntime.try_sync(fn() {
-    storage_sessionstorage_session_storage_remove_item(key)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      storage_sessionstorage_session_storage_remove_item(key)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -277,10 +385,12 @@ extern "js" fn storage_sessionstorage_session_storage_clear() -> Unit =
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Storage/clear
 pub fn session_storage_clear() -> Unit raise @JsRuntime.JsError {
   require_available()
-  ignore(@JsRuntime.try_sync(fn() {
-    storage_sessionstorage_session_storage_clear()
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      storage_sessionstorage_session_storage_clear()
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -303,9 +413,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "Storage is not available on this JavaScript host",
+      "NotSupportedError", "Storage is not available on this JavaScript host",
     )
   }
 }
-

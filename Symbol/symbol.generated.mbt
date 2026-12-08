@@ -14,7 +14,7 @@ pub fn Symbol::as_any(self : Symbol) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Symbol` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol
-pub impl @JsRuntime.JsValue for Symbol with as_any(self : Symbol) {
+pub impl @JsRuntime.JsValue for Symbol with fn as_any(self : Symbol) {
   self.as_any()
 }
 
@@ -26,7 +26,13 @@ extern "js" fn symbol_symbol_new(description : @JsRuntime.Any) -> Symbol =
 /// Creates a `Symbol` (`Symbol(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol/Symbol
 pub fn Symbol::new(description? : String) -> Symbol raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(symbol_symbol_new(@JsRuntime.from_option_undef(description))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        symbol_symbol_new(@JsRuntime.from_option_undef(description)),
+      )
+    }),
+  )
 }
 
 ///|
@@ -37,7 +43,9 @@ extern "js" fn symbol_symbol_for_(key : String) -> Symbol =
 /// Calls `Symbol.for()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol/for
 pub fn Symbol::for_(key : String) -> Symbol raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(symbol_symbol_for_(key)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(symbol_symbol_for_(key)) }),
+  )
 }
 
 ///|
@@ -48,11 +56,17 @@ extern "js" fn symbol_symbol_key_for(sym : Symbol) -> @JsRuntime.Any =
 /// Calls `Symbol.keyFor()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol/keyFor
 pub fn Symbol::key_for(sym : Symbol) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(symbol_symbol_key_for(sym)) })))
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() { @JsRuntime.as_any(symbol_symbol_key_for(sym)) }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn symbol_symbol_get_description(symbol_self : Symbol) -> @JsRuntime.Any =
+extern "js" fn symbol_symbol_get_description(
+  symbol_self : Symbol,
+) -> @JsRuntime.Any =
   #| (symbol_self) => symbol_self.description
 
 ///|
@@ -61,4 +75,3 @@ extern "js" fn symbol_symbol_get_description(symbol_self : Symbol) -> @JsRuntime
 pub fn Symbol::description(self : Symbol) -> String? {
   @JsRuntime.identity_option(symbol_symbol_get_description(self))
 }
-

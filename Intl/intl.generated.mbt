@@ -14,7 +14,7 @@ pub fn Locale::as_any(self : Locale) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Locale` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale
-pub impl @JsRuntime.JsValue for Locale with as_any(self : Locale) {
+pub impl @JsRuntime.JsValue for Locale with fn as_any(self : Locale) {
   self.as_any()
 }
 
@@ -35,7 +35,14 @@ pub fn[S : @JsRuntime.JsValue] Locale::cast(value : S) -> Locale? {
 }
 
 ///|
-extern "js" fn intl_locale_new(tag : String, locale_matcher : @JsRuntime.Any, type_ : @JsRuntime.Any, style : @JsRuntime.Any, granularity : @JsRuntime.Any, fallback : @JsRuntime.Any) -> Locale =
+extern "js" fn intl_locale_new(
+  tag : String,
+  locale_matcher : @JsRuntime.Any,
+  type_ : @JsRuntime.Any,
+  style : @JsRuntime.Any,
+  granularity : @JsRuntime.Any,
+  fallback : @JsRuntime.Any,
+) -> Locale =
   #| (tag, locale_matcher, type_, style, granularity, fallback) => {
   #|   let _i;
   #|   if (locale_matcher !== undefined) (_i || (_i = {})).localeMatcher = locale_matcher;
@@ -49,8 +56,28 @@ extern "js" fn intl_locale_new(tag : String, locale_matcher : @JsRuntime.Any, ty
 ///|
 /// Creates a `Intl.Locale` (`new Intl.Locale(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/Locale
-pub fn Locale::new(tag : String, locale_matcher? : String, type_? : String, style? : String, granularity? : String, fallback? : String) -> Locale raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(intl_locale_new(tag, @JsRuntime.from_option_undef(locale_matcher), @JsRuntime.from_option_undef(type_), @JsRuntime.from_option_undef(style), @JsRuntime.from_option_undef(granularity), @JsRuntime.from_option_undef(fallback))) }))
+pub fn Locale::new(
+  tag : String,
+  locale_matcher? : String,
+  type_? : String,
+  style? : String,
+  granularity? : String,
+  fallback? : String,
+) -> Locale raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        intl_locale_new(
+          tag,
+          @JsRuntime.from_option_undef(locale_matcher),
+          @JsRuntime.from_option_undef(type_),
+          @JsRuntime.from_option_undef(style),
+          @JsRuntime.from_option_undef(granularity),
+          @JsRuntime.from_option_undef(fallback),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -89,7 +116,7 @@ pub fn Collator::as_any(self : Collator) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Collator` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Collator
-pub impl @JsRuntime.JsValue for Collator with as_any(self : Collator) {
+pub impl @JsRuntime.JsValue for Collator with fn as_any(self : Collator) {
   self.as_any()
 }
 
@@ -110,36 +137,73 @@ pub fn[S : @JsRuntime.JsValue] Collator::cast(value : S) -> Collator? {
 }
 
 ///|
-extern "js" fn intl_collator_new(locale : @JsRuntime.Any, options : @JsRuntime.Any) -> Collator =
+extern "js" fn intl_collator_new(
+  locale : @JsRuntime.Any,
+  options : @JsRuntime.Any,
+) -> Collator =
   #| (locale, options) => new Intl.Collator(locale, options)
 
 ///|
 /// Creates a `Intl.Collator` (`new Intl.Collator(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Collator/Collator
-pub fn Collator::new(locale? : String, options? : @JsRuntime.Any) -> Collator raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(intl_collator_new(@JsRuntime.from_option_undef(locale), @JsRuntime.from_option_undef(options))) }))
+pub fn Collator::new(
+  locale? : String,
+  options? : @JsRuntime.Any,
+) -> Collator raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        intl_collator_new(
+          @JsRuntime.from_option_undef(locale),
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn intl_collator_compare(collator_self : Collator, a : String, b : String) -> @JsRuntime.Any =
+extern "js" fn intl_collator_compare(
+  collator_self : Collator,
+  a : String,
+  b : String,
+) -> @JsRuntime.Any =
   #| (collator_self, a, b) => ((collator_self.compare(a, b)) | 0)
 
 ///|
 /// Calls `Intl.Collator.prototype.compare()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Collator/compare
-pub fn Collator::compare(self : Collator, a : String, b : String) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(intl_collator_compare(self, a, b)) })))
+pub fn Collator::compare(
+  self : Collator,
+  a : String,
+  b : String,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(intl_collator_compare(self, a, b))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn intl_collator_resolved_options(collator_self : Collator) -> @JsRuntime.Any =
+extern "js" fn intl_collator_resolved_options(
+  collator_self : Collator,
+) -> @JsRuntime.Any =
   #| (collator_self) => collator_self.resolvedOptions()
 
 ///|
 /// Calls `Intl.Collator.prototype.resolvedOptions()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Collator/resolvedOptions
-pub fn Collator::resolved_options(self : Collator) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(intl_collator_resolved_options(self)) }))
+pub fn Collator::resolved_options(
+  self : Collator,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(intl_collator_resolved_options(self))
+    }),
+  )
 }
 
 ///|
@@ -156,7 +220,7 @@ pub fn Segmenter::as_any(self : Segmenter) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Segmenter` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter
-pub impl @JsRuntime.JsValue for Segmenter with as_any(self : Segmenter) {
+pub impl @JsRuntime.JsValue for Segmenter with fn as_any(self : Segmenter) {
   self.as_any()
 }
 
@@ -177,7 +241,14 @@ pub fn[S : @JsRuntime.JsValue] Segmenter::cast(value : S) -> Segmenter? {
 }
 
 ///|
-extern "js" fn intl_segmenter_new(locale : @JsRuntime.Any, locale_matcher : @JsRuntime.Any, type_ : @JsRuntime.Any, style : @JsRuntime.Any, granularity : @JsRuntime.Any, fallback : @JsRuntime.Any) -> Segmenter =
+extern "js" fn intl_segmenter_new(
+  locale : @JsRuntime.Any,
+  locale_matcher : @JsRuntime.Any,
+  type_ : @JsRuntime.Any,
+  style : @JsRuntime.Any,
+  granularity : @JsRuntime.Any,
+  fallback : @JsRuntime.Any,
+) -> Segmenter =
   #| (locale, locale_matcher, type_, style, granularity, fallback) => {
   #|   let _i;
   #|   if (locale_matcher !== undefined) (_i || (_i = {})).localeMatcher = locale_matcher;
@@ -191,19 +262,49 @@ extern "js" fn intl_segmenter_new(locale : @JsRuntime.Any, locale_matcher : @JsR
 ///|
 /// Creates a `Intl.Segmenter` (`new Intl.Segmenter(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter/Segmenter
-pub fn Segmenter::new(locale? : String, locale_matcher? : String, type_? : String, style? : String, granularity? : String, fallback? : String) -> Segmenter raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(intl_segmenter_new(@JsRuntime.from_option_undef(locale), @JsRuntime.from_option_undef(locale_matcher), @JsRuntime.from_option_undef(type_), @JsRuntime.from_option_undef(style), @JsRuntime.from_option_undef(granularity), @JsRuntime.from_option_undef(fallback))) }))
+pub fn Segmenter::new(
+  locale? : String,
+  locale_matcher? : String,
+  type_? : String,
+  style? : String,
+  granularity? : String,
+  fallback? : String,
+) -> Segmenter raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        intl_segmenter_new(
+          @JsRuntime.from_option_undef(locale),
+          @JsRuntime.from_option_undef(locale_matcher),
+          @JsRuntime.from_option_undef(type_),
+          @JsRuntime.from_option_undef(style),
+          @JsRuntime.from_option_undef(granularity),
+          @JsRuntime.from_option_undef(fallback),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn intl_segmenter_segment(segmenter_self : Segmenter, input : String) -> @JsRuntime.Any =
+extern "js" fn intl_segmenter_segment(
+  segmenter_self : Segmenter,
+  input : String,
+) -> @JsRuntime.Any =
   #| (segmenter_self, input) => segmenter_self.segment(input)
 
 ///|
 /// Calls `Intl.Segmenter.prototype.segment()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter/segment
-pub fn Segmenter::segment(self : Segmenter, input : String) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(intl_segmenter_segment(self, input)) }))
+pub fn Segmenter::segment(
+  self : Segmenter,
+  input : String,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(intl_segmenter_segment(self, input))
+    }),
+  )
 }
 
 ///|
@@ -220,7 +321,7 @@ pub fn ListFormat::as_any(self : ListFormat) -> @JsRuntime.Any = "%identity"
 ///|
 /// `ListFormat` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/ListFormat
-pub impl @JsRuntime.JsValue for ListFormat with as_any(self : ListFormat) {
+pub impl @JsRuntime.JsValue for ListFormat with fn as_any(self : ListFormat) {
   self.as_any()
 }
 
@@ -241,7 +342,14 @@ pub fn[S : @JsRuntime.JsValue] ListFormat::cast(value : S) -> ListFormat? {
 }
 
 ///|
-extern "js" fn intl_listformat_new(locale : @JsRuntime.Any, locale_matcher : @JsRuntime.Any, type_ : @JsRuntime.Any, style : @JsRuntime.Any, granularity : @JsRuntime.Any, fallback : @JsRuntime.Any) -> ListFormat =
+extern "js" fn intl_listformat_new(
+  locale : @JsRuntime.Any,
+  locale_matcher : @JsRuntime.Any,
+  type_ : @JsRuntime.Any,
+  style : @JsRuntime.Any,
+  granularity : @JsRuntime.Any,
+  fallback : @JsRuntime.Any,
+) -> ListFormat =
   #| (locale, locale_matcher, type_, style, granularity, fallback) => {
   #|   let _i;
   #|   if (locale_matcher !== undefined) (_i || (_i = {})).localeMatcher = locale_matcher;
@@ -255,30 +363,72 @@ extern "js" fn intl_listformat_new(locale : @JsRuntime.Any, locale_matcher : @Js
 ///|
 /// Creates a `Intl.ListFormat` (`new Intl.ListFormat(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/ListFormat/ListFormat
-pub fn ListFormat::new(locale? : String, locale_matcher? : String, type_? : String, style? : String, granularity? : String, fallback? : String) -> ListFormat raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(intl_listformat_new(@JsRuntime.from_option_undef(locale), @JsRuntime.from_option_undef(locale_matcher), @JsRuntime.from_option_undef(type_), @JsRuntime.from_option_undef(style), @JsRuntime.from_option_undef(granularity), @JsRuntime.from_option_undef(fallback))) }))
+pub fn ListFormat::new(
+  locale? : String,
+  locale_matcher? : String,
+  type_? : String,
+  style? : String,
+  granularity? : String,
+  fallback? : String,
+) -> ListFormat raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        intl_listformat_new(
+          @JsRuntime.from_option_undef(locale),
+          @JsRuntime.from_option_undef(locale_matcher),
+          @JsRuntime.from_option_undef(type_),
+          @JsRuntime.from_option_undef(style),
+          @JsRuntime.from_option_undef(granularity),
+          @JsRuntime.from_option_undef(fallback),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn intl_listformat_format(listformat_self : ListFormat, list : @JsRuntime.Any) -> String =
+extern "js" fn intl_listformat_format(
+  listformat_self : ListFormat,
+  list : @JsRuntime.Any,
+) -> String =
   #| (listformat_self, list) => listformat_self.format(list)
 
 ///|
 /// Calls `Intl.ListFormat.prototype.format()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/ListFormat/format
-pub fn ListFormat::format(self : ListFormat, list : @JsRuntime.Any) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(intl_listformat_format(self, list)) }))
+pub fn ListFormat::format(
+  self : ListFormat,
+  list : @JsRuntime.Any,
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(intl_listformat_format(self, list))
+    }),
+  )
 }
 
 ///|
-extern "js" fn intl_listformat_format_to_parts(listformat_self : ListFormat, list : @JsRuntime.Any) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn intl_listformat_format_to_parts(
+  listformat_self : ListFormat,
+  list : @JsRuntime.Any,
+) -> FixedArray[@JsRuntime.Any] =
   #| (listformat_self, list) => listformat_self.formatToParts(list)
 
 ///|
 /// Calls `Intl.ListFormat.prototype.formatToParts()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/ListFormat/formatToParts
-pub fn ListFormat::format_to_parts(self : ListFormat, list : @JsRuntime.Any) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(intl_listformat_format_to_parts(self, list)) })))
+pub fn ListFormat::format_to_parts(
+  self : ListFormat,
+  list : @JsRuntime.Any,
+) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(intl_listformat_format_to_parts(self, list))
+      }),
+    ),
+  )
 }
 
 ///|
@@ -295,7 +445,7 @@ pub fn PluralRules::as_any(self : PluralRules) -> @JsRuntime.Any = "%identity"
 ///|
 /// `PluralRules` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules
-pub impl @JsRuntime.JsValue for PluralRules with as_any(self : PluralRules) {
+pub impl @JsRuntime.JsValue for PluralRules with fn as_any(self : PluralRules) {
   self.as_any()
 }
 
@@ -316,25 +466,50 @@ pub fn[S : @JsRuntime.JsValue] PluralRules::cast(value : S) -> PluralRules? {
 }
 
 ///|
-extern "js" fn intl_pluralrules_new(locale : @JsRuntime.Any, options : @JsRuntime.Any) -> PluralRules =
+extern "js" fn intl_pluralrules_new(
+  locale : @JsRuntime.Any,
+  options : @JsRuntime.Any,
+) -> PluralRules =
   #| (locale, options) => new Intl.PluralRules(locale, options)
 
 ///|
 /// Creates a `Intl.PluralRules` (`new Intl.PluralRules(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules/PluralRules
-pub fn PluralRules::new(locale? : String, options? : @JsRuntime.Any) -> PluralRules raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(intl_pluralrules_new(@JsRuntime.from_option_undef(locale), @JsRuntime.from_option_undef(options))) }))
+pub fn PluralRules::new(
+  locale? : String,
+  options? : @JsRuntime.Any,
+) -> PluralRules raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        intl_pluralrules_new(
+          @JsRuntime.from_option_undef(locale),
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn intl_pluralrules_select(pluralrules_self : PluralRules, n : Double) -> String =
+extern "js" fn intl_pluralrules_select(
+  pluralrules_self : PluralRules,
+  n : Double,
+) -> String =
   #| (pluralrules_self, n) => pluralrules_self.select(n)
 
 ///|
 /// Calls `Intl.PluralRules.prototype.select()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules/select
-pub fn PluralRules::select(self : PluralRules, n : Double) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(intl_pluralrules_select(self, n)) }))
+pub fn PluralRules::select(
+  self : PluralRules,
+  n : Double,
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(intl_pluralrules_select(self, n))
+    }),
+  )
 }
 
 ///|
@@ -351,7 +526,7 @@ pub fn DisplayNames::as_any(self : DisplayNames) -> @JsRuntime.Any = "%identity"
 ///|
 /// `DisplayNames` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DisplayNames
-pub impl @JsRuntime.JsValue for DisplayNames with as_any(self : DisplayNames) {
+pub impl @JsRuntime.JsValue for DisplayNames with fn as_any(self : DisplayNames) {
   self.as_any()
 }
 
@@ -372,7 +547,14 @@ pub fn[S : @JsRuntime.JsValue] DisplayNames::cast(value : S) -> DisplayNames? {
 }
 
 ///|
-extern "js" fn intl_displaynames_new(locale : @JsRuntime.Any, locale_matcher : @JsRuntime.Any, type_ : @JsRuntime.Any, style : @JsRuntime.Any, granularity : @JsRuntime.Any, fallback : @JsRuntime.Any) -> DisplayNames =
+extern "js" fn intl_displaynames_new(
+  locale : @JsRuntime.Any,
+  locale_matcher : @JsRuntime.Any,
+  type_ : @JsRuntime.Any,
+  style : @JsRuntime.Any,
+  granularity : @JsRuntime.Any,
+  fallback : @JsRuntime.Any,
+) -> DisplayNames =
   #| (locale, locale_matcher, type_, style, granularity, fallback) => {
   #|   let _i;
   #|   if (locale_matcher !== undefined) (_i || (_i = {})).localeMatcher = locale_matcher;
@@ -386,19 +568,51 @@ extern "js" fn intl_displaynames_new(locale : @JsRuntime.Any, locale_matcher : @
 ///|
 /// Creates a `Intl.DisplayNames` (`new Intl.DisplayNames(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DisplayNames/DisplayNames
-pub fn DisplayNames::new(locale? : String, locale_matcher? : String, type_? : String, style? : String, granularity? : String, fallback? : String) -> DisplayNames raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(intl_displaynames_new(@JsRuntime.from_option_undef(locale), @JsRuntime.from_option_undef(locale_matcher), @JsRuntime.from_option_undef(type_), @JsRuntime.from_option_undef(style), @JsRuntime.from_option_undef(granularity), @JsRuntime.from_option_undef(fallback))) }))
+pub fn DisplayNames::new(
+  locale? : String,
+  locale_matcher? : String,
+  type_? : String,
+  style? : String,
+  granularity? : String,
+  fallback? : String,
+) -> DisplayNames raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        intl_displaynames_new(
+          @JsRuntime.from_option_undef(locale),
+          @JsRuntime.from_option_undef(locale_matcher),
+          @JsRuntime.from_option_undef(type_),
+          @JsRuntime.from_option_undef(style),
+          @JsRuntime.from_option_undef(granularity),
+          @JsRuntime.from_option_undef(fallback),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn intl_displaynames_of(displaynames_self : DisplayNames, code : String) -> @JsRuntime.Any =
+extern "js" fn intl_displaynames_of(
+  displaynames_self : DisplayNames,
+  code : String,
+) -> @JsRuntime.Any =
   #| (displaynames_self, code) => displaynames_self.of(code)
 
 ///|
 /// Calls `Intl.DisplayNames.prototype.of()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DisplayNames/of
-pub fn DisplayNames::of(self : DisplayNames, code : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(intl_displaynames_of(self, code)) })))
+pub fn DisplayNames::of(
+  self : DisplayNames,
+  code : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(intl_displaynames_of(self, code))
+      }),
+    ),
+  )
 }
 
 ///|
@@ -415,7 +629,7 @@ pub fn NumberFormat::as_any(self : NumberFormat) -> @JsRuntime.Any = "%identity"
 ///|
 /// `NumberFormat` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat
-pub impl @JsRuntime.JsValue for NumberFormat with as_any(self : NumberFormat) {
+pub impl @JsRuntime.JsValue for NumberFormat with fn as_any(self : NumberFormat) {
   self.as_any()
 }
 
@@ -442,30 +656,65 @@ extern "js" fn intl_numberformat_new(locale : @JsRuntime.Any) -> NumberFormat =
 ///|
 /// Creates a `Intl.NumberFormat` (`new Intl.NumberFormat(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat
-pub fn NumberFormat::new(locale? : String) -> NumberFormat raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(intl_numberformat_new(@JsRuntime.from_option_undef(locale))) }))
+pub fn NumberFormat::new(
+  locale? : String,
+) -> NumberFormat raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        intl_numberformat_new(@JsRuntime.from_option_undef(locale)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn intl_numberformat_format(numberformat_self : NumberFormat, value : Double) -> String =
+extern "js" fn intl_numberformat_format(
+  numberformat_self : NumberFormat,
+  value : Double,
+) -> String =
   #| (numberformat_self, value) => numberformat_self.format(value)
 
 ///|
 /// Calls `Intl.NumberFormat.prototype.format()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/format
-pub fn NumberFormat::format(self : NumberFormat, value : Double) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(intl_numberformat_format(self, value)) }))
+pub fn NumberFormat::format(
+  self : NumberFormat,
+  value : Double,
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(intl_numberformat_format(self, value))
+    }),
+  )
 }
 
 ///|
-extern "js" fn intl_numberformat_format_to_parts(numberformat_self : NumberFormat, value : @JsRuntime.Any) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn intl_numberformat_format_to_parts(
+  numberformat_self : NumberFormat,
+  value : @JsRuntime.Any,
+) -> FixedArray[@JsRuntime.Any] =
   #| (numberformat_self, value) => numberformat_self.formatToParts(value)
 
 ///|
 /// Calls `Intl.NumberFormat.prototype.formatToParts()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/formatToParts
-pub fn NumberFormat::format_to_parts(self : NumberFormat, value? : Double) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(intl_numberformat_format_to_parts(self, @JsRuntime.from_option_undef(value))) })))
+pub fn NumberFormat::format_to_parts(
+  self : NumberFormat,
+  value? : Double,
+) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          intl_numberformat_format_to_parts(
+            self,
+            @JsRuntime.from_option_undef(value),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
@@ -482,7 +731,9 @@ pub fn DateTimeFormat::as_any(self : DateTimeFormat) -> @JsRuntime.Any = "%ident
 ///|
 /// `DateTimeFormat` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat
-pub impl @JsRuntime.JsValue for DateTimeFormat with as_any(self : DateTimeFormat) {
+pub impl @JsRuntime.JsValue for DateTimeFormat with fn as_any(
+  self : DateTimeFormat,
+) {
   self.as_any()
 }
 
@@ -493,7 +744,9 @@ extern "js" fn intl_datetimeformat_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof Intl.DateTimeFormat` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat
-pub fn[S : @JsRuntime.JsValue] DateTimeFormat::cast(value : S) -> DateTimeFormat? {
+pub fn[S : @JsRuntime.JsValue] DateTimeFormat::cast(
+  value : S,
+) -> DateTimeFormat? {
   let raw = value.as_any()
   if intl_datetimeformat_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -503,36 +756,73 @@ pub fn[S : @JsRuntime.JsValue] DateTimeFormat::cast(value : S) -> DateTimeFormat
 }
 
 ///|
-extern "js" fn intl_datetimeformat_new(locale : @JsRuntime.Any) -> DateTimeFormat =
+extern "js" fn intl_datetimeformat_new(
+  locale : @JsRuntime.Any,
+) -> DateTimeFormat =
   #| (locale) => new Intl.DateTimeFormat(locale)
 
 ///|
 /// Creates a `Intl.DateTimeFormat` (`new Intl.DateTimeFormat(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat
-pub fn DateTimeFormat::new(locale? : String) -> DateTimeFormat raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(intl_datetimeformat_new(@JsRuntime.from_option_undef(locale))) }))
+pub fn DateTimeFormat::new(
+  locale? : String,
+) -> DateTimeFormat raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        intl_datetimeformat_new(@JsRuntime.from_option_undef(locale)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn intl_datetimeformat_format(datetimeformat_self : DateTimeFormat, value : Double) -> String =
+extern "js" fn intl_datetimeformat_format(
+  datetimeformat_self : DateTimeFormat,
+  value : Double,
+) -> String =
   #| (datetimeformat_self, value) => datetimeformat_self.format(value)
 
 ///|
 /// Calls `Intl.DateTimeFormat.prototype.format()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/format
-pub fn DateTimeFormat::format(self : DateTimeFormat, value : Double) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(intl_datetimeformat_format(self, value)) }))
+pub fn DateTimeFormat::format(
+  self : DateTimeFormat,
+  value : Double,
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(intl_datetimeformat_format(self, value))
+    }),
+  )
 }
 
 ///|
-extern "js" fn intl_datetimeformat_format_to_parts(datetimeformat_self : DateTimeFormat, value : @JsRuntime.Any) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn intl_datetimeformat_format_to_parts(
+  datetimeformat_self : DateTimeFormat,
+  value : @JsRuntime.Any,
+) -> FixedArray[@JsRuntime.Any] =
   #| (datetimeformat_self, value) => datetimeformat_self.formatToParts(value)
 
 ///|
 /// Calls `Intl.DateTimeFormat.prototype.formatToParts()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/formatToParts
-pub fn DateTimeFormat::format_to_parts(self : DateTimeFormat, value? : Double) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(intl_datetimeformat_format_to_parts(self, @JsRuntime.from_option_undef(value))) })))
+pub fn DateTimeFormat::format_to_parts(
+  self : DateTimeFormat,
+  value? : Double,
+) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          intl_datetimeformat_format_to_parts(
+            self,
+            @JsRuntime.from_option_undef(value),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
@@ -549,7 +839,9 @@ pub fn DurationFormat::as_any(self : DurationFormat) -> @JsRuntime.Any = "%ident
 ///|
 /// `DurationFormat` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DurationFormat
-pub impl @JsRuntime.JsValue for DurationFormat with as_any(self : DurationFormat) {
+pub impl @JsRuntime.JsValue for DurationFormat with fn as_any(
+  self : DurationFormat,
+) {
   self.as_any()
 }
 
@@ -560,7 +852,9 @@ extern "js" fn intl_durationformat_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof Intl.DurationFormat` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DurationFormat
-pub fn[S : @JsRuntime.JsValue] DurationFormat::cast(value : S) -> DurationFormat? {
+pub fn[S : @JsRuntime.JsValue] DurationFormat::cast(
+  value : S,
+) -> DurationFormat? {
   let raw = value.as_any()
   if intl_durationformat_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -570,7 +864,14 @@ pub fn[S : @JsRuntime.JsValue] DurationFormat::cast(value : S) -> DurationFormat
 }
 
 ///|
-extern "js" fn intl_durationformat_new(locale : @JsRuntime.Any, locale_matcher : @JsRuntime.Any, type_ : @JsRuntime.Any, style : @JsRuntime.Any, granularity : @JsRuntime.Any, fallback : @JsRuntime.Any) -> DurationFormat =
+extern "js" fn intl_durationformat_new(
+  locale : @JsRuntime.Any,
+  locale_matcher : @JsRuntime.Any,
+  type_ : @JsRuntime.Any,
+  style : @JsRuntime.Any,
+  granularity : @JsRuntime.Any,
+  fallback : @JsRuntime.Any,
+) -> DurationFormat =
   #| (locale, locale_matcher, type_, style, granularity, fallback) => {
   #|   let _i;
   #|   if (locale_matcher !== undefined) (_i || (_i = {})).localeMatcher = locale_matcher;
@@ -584,19 +885,49 @@ extern "js" fn intl_durationformat_new(locale : @JsRuntime.Any, locale_matcher :
 ///|
 /// Creates a `Intl.DurationFormat` (`new Intl.DurationFormat(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DurationFormat/DurationFormat
-pub fn DurationFormat::new(locale? : String, locale_matcher? : String, type_? : String, style? : String, granularity? : String, fallback? : String) -> DurationFormat raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(intl_durationformat_new(@JsRuntime.from_option_undef(locale), @JsRuntime.from_option_undef(locale_matcher), @JsRuntime.from_option_undef(type_), @JsRuntime.from_option_undef(style), @JsRuntime.from_option_undef(granularity), @JsRuntime.from_option_undef(fallback))) }))
+pub fn DurationFormat::new(
+  locale? : String,
+  locale_matcher? : String,
+  type_? : String,
+  style? : String,
+  granularity? : String,
+  fallback? : String,
+) -> DurationFormat raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        intl_durationformat_new(
+          @JsRuntime.from_option_undef(locale),
+          @JsRuntime.from_option_undef(locale_matcher),
+          @JsRuntime.from_option_undef(type_),
+          @JsRuntime.from_option_undef(style),
+          @JsRuntime.from_option_undef(granularity),
+          @JsRuntime.from_option_undef(fallback),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn intl_durationformat_format(durationformat_self : DurationFormat, duration : @JsRuntime.Any) -> String =
+extern "js" fn intl_durationformat_format(
+  durationformat_self : DurationFormat,
+  duration : @JsRuntime.Any,
+) -> String =
   #| (durationformat_self, duration) => durationformat_self.format(duration)
 
 ///|
 /// Calls `Intl.DurationFormat.prototype.format()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DurationFormat/format
-pub fn DurationFormat::format(self : DurationFormat, duration : @JsRuntime.Any) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(intl_durationformat_format(self, duration)) }))
+pub fn DurationFormat::format(
+  self : DurationFormat,
+  duration : @JsRuntime.Any,
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(intl_durationformat_format(self, duration))
+    }),
+  )
 }
 
 ///|
@@ -613,7 +944,9 @@ pub fn RelativeTimeFormat::as_any(self : RelativeTimeFormat) -> @JsRuntime.Any =
 ///|
 /// `RelativeTimeFormat` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/RelativeTimeFormat
-pub impl @JsRuntime.JsValue for RelativeTimeFormat with as_any(self : RelativeTimeFormat) {
+pub impl @JsRuntime.JsValue for RelativeTimeFormat with fn as_any(
+  self : RelativeTimeFormat,
+) {
   self.as_any()
 }
 
@@ -624,7 +957,9 @@ extern "js" fn intl_relativetimeformat_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof Intl.RelativeTimeFormat` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/RelativeTimeFormat
-pub fn[S : @JsRuntime.JsValue] RelativeTimeFormat::cast(value : S) -> RelativeTimeFormat? {
+pub fn[S : @JsRuntime.JsValue] RelativeTimeFormat::cast(
+  value : S,
+) -> RelativeTimeFormat? {
   let raw = value.as_any()
   if intl_relativetimeformat_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -634,24 +969,50 @@ pub fn[S : @JsRuntime.JsValue] RelativeTimeFormat::cast(value : S) -> RelativeTi
 }
 
 ///|
-extern "js" fn intl_relativetimeformat_new(locale : @JsRuntime.Any, options : @JsRuntime.Any) -> RelativeTimeFormat =
+extern "js" fn intl_relativetimeformat_new(
+  locale : @JsRuntime.Any,
+  options : @JsRuntime.Any,
+) -> RelativeTimeFormat =
   #| (locale, options) => new Intl.RelativeTimeFormat(locale, options)
 
 ///|
 /// Creates a `Intl.RelativeTimeFormat` (`new Intl.RelativeTimeFormat(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/RelativeTimeFormat/RelativeTimeFormat
-pub fn RelativeTimeFormat::new(locale? : String, options? : @JsRuntime.Any) -> RelativeTimeFormat raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(intl_relativetimeformat_new(@JsRuntime.from_option_undef(locale), @JsRuntime.from_option_undef(options))) }))
+pub fn RelativeTimeFormat::new(
+  locale? : String,
+  options? : @JsRuntime.Any,
+) -> RelativeTimeFormat raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        intl_relativetimeformat_new(
+          @JsRuntime.from_option_undef(locale),
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn intl_relativetimeformat_format(relativetimeformat_self : RelativeTimeFormat, value : Double, unit : String) -> String =
+extern "js" fn intl_relativetimeformat_format(
+  relativetimeformat_self : RelativeTimeFormat,
+  value : Double,
+  unit : String,
+) -> String =
   #| (relativetimeformat_self, value, unit) => relativetimeformat_self.format(value, unit)
 
 ///|
 /// Calls `Intl.RelativeTimeFormat.prototype.format()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/RelativeTimeFormat/format
-pub fn RelativeTimeFormat::format(self : RelativeTimeFormat, value : Double, unit : String) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(intl_relativetimeformat_format(self, value, unit)) }))
+pub fn RelativeTimeFormat::format(
+  self : RelativeTimeFormat,
+  value : Double,
+  unit : String,
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(intl_relativetimeformat_format(self, value, unit))
+    }),
+  )
 }
-

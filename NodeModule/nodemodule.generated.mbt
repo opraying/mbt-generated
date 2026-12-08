@@ -14,69 +14,93 @@ pub fn SourceMapEntry::as_any(self : SourceMapEntry) -> @JsRuntime.Any = "%ident
 ///|
 /// `SourceMapEntry` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/module.html#sourcemapfindentrylineoffset-columnoffset
-pub impl @JsRuntime.JsValue for SourceMapEntry with as_any(self : SourceMapEntry) {
+pub impl @JsRuntime.JsValue for SourceMapEntry with fn as_any(
+  self : SourceMapEntry,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn nodemodule_sourcemapentry_get_generated_line(bag : SourceMapEntry) -> @JsRuntime.Any =
+extern "js" fn nodemodule_sourcemapentry_get_generated_line(
+  bag : SourceMapEntry,
+) -> @JsRuntime.Any =
   #| (x) => (x ? x.generatedLine : 0) | 0
 
 ///|
 /// Reads `SourceMapEntry.generatedLine`.
 /// Docs: https://nodejs.org/api/module.html#sourcemapfindentrylineoffset-columnoffset
-pub fn SourceMapEntry::generated_line(self : SourceMapEntry) -> Int {
+pub fn SourceMapEntry::generated_line(self : SourceMapEntry) -> Int32 {
   @JsRuntime.to_int32(nodemodule_sourcemapentry_get_generated_line(self))
 }
 
 ///|
-extern "js" fn nodemodule_sourcemapentry_get_generated_column(bag : SourceMapEntry) -> @JsRuntime.Any =
+extern "js" fn nodemodule_sourcemapentry_get_generated_column(
+  bag : SourceMapEntry,
+) -> @JsRuntime.Any =
   #| (x) => (x ? x.generatedColumn : 0) | 0
 
 ///|
 /// Reads `SourceMapEntry.generatedColumn`.
 /// Docs: https://nodejs.org/api/module.html#sourcemapfindentrylineoffset-columnoffset
-pub fn SourceMapEntry::generated_column(self : SourceMapEntry) -> Int {
+pub fn SourceMapEntry::generated_column(self : SourceMapEntry) -> Int32 {
   @JsRuntime.to_int32(nodemodule_sourcemapentry_get_generated_column(self))
 }
 
 ///|
-extern "js" fn nodemodule_sourcemapentry_get_original_source(bag : SourceMapEntry) -> @JsRuntime.Any =
+extern "js" fn nodemodule_sourcemapentry_get_original_source(
+  bag : SourceMapEntry,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.originalSource)
 
 ///|
 /// Reads `SourceMapEntry.originalSource`.
 /// Docs: https://nodejs.org/api/module.html#sourcemapfindentrylineoffset-columnoffset
 pub fn SourceMapEntry::original_source(self : SourceMapEntry) -> String? {
-  @JsRuntime.identity_option(nodemodule_sourcemapentry_get_original_source(self))
+  @JsRuntime.identity_option(
+    nodemodule_sourcemapentry_get_original_source(self),
+  )
 }
 
 ///|
-extern "js" fn nodemodule_sourcemapentry_get_original_line(bag : SourceMapEntry) -> @JsRuntime.Any =
+extern "js" fn nodemodule_sourcemapentry_get_original_line(
+  bag : SourceMapEntry,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.originalLine)
 
 ///|
 /// Reads `SourceMapEntry.originalLine`.
 /// Docs: https://nodejs.org/api/module.html#sourcemapfindentrylineoffset-columnoffset
-pub fn SourceMapEntry::original_line(self : SourceMapEntry) -> Int? {
+pub fn SourceMapEntry::original_line(self : SourceMapEntry) -> Int32? {
   let v = nodemodule_sourcemapentry_get_original_line(self)
-  if @JsRuntime.is_nullish(v) { None } else { Some(@JsRuntime.to_int32(v)) }
+  if @JsRuntime.is_nullish(v) {
+    None
+  } else {
+    Some(@JsRuntime.to_int32(v))
+  }
 }
 
 ///|
-extern "js" fn nodemodule_sourcemapentry_get_original_column(bag : SourceMapEntry) -> @JsRuntime.Any =
+extern "js" fn nodemodule_sourcemapentry_get_original_column(
+  bag : SourceMapEntry,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.originalColumn)
 
 ///|
 /// Reads `SourceMapEntry.originalColumn`.
 /// Docs: https://nodejs.org/api/module.html#sourcemapfindentrylineoffset-columnoffset
-pub fn SourceMapEntry::original_column(self : SourceMapEntry) -> Int? {
+pub fn SourceMapEntry::original_column(self : SourceMapEntry) -> Int32? {
   let v = nodemodule_sourcemapentry_get_original_column(self)
-  if @JsRuntime.is_nullish(v) { None } else { Some(@JsRuntime.to_int32(v)) }
+  if @JsRuntime.is_nullish(v) {
+    None
+  } else {
+    Some(@JsRuntime.to_int32(v))
+  }
 }
 
 ///|
-extern "js" fn nodemodule_sourcemapentry_get_name(bag : SourceMapEntry) -> @JsRuntime.Any =
+extern "js" fn nodemodule_sourcemapentry_get_name(
+  bag : SourceMapEntry,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.name)
 
 ///|
@@ -100,12 +124,16 @@ pub fn SourceMapOrigin::as_any(self : SourceMapOrigin) -> @JsRuntime.Any = "%ide
 ///|
 /// `SourceMapOrigin` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/module.html#sourcemapfindoriginlinenumber-columnnumber
-pub impl @JsRuntime.JsValue for SourceMapOrigin with as_any(self : SourceMapOrigin) {
+pub impl @JsRuntime.JsValue for SourceMapOrigin with fn as_any(
+  self : SourceMapOrigin,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn nodemodule_sourcemaporigin_get_name(bag : SourceMapOrigin) -> @JsRuntime.Any =
+extern "js" fn nodemodule_sourcemaporigin_get_name(
+  bag : SourceMapOrigin,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.name)
 
 ///|
@@ -116,7 +144,9 @@ pub fn SourceMapOrigin::name(self : SourceMapOrigin) -> String? {
 }
 
 ///|
-extern "js" fn nodemodule_sourcemaporigin_get_file_name(bag : SourceMapOrigin) -> String =
+extern "js" fn nodemodule_sourcemaporigin_get_file_name(
+  bag : SourceMapOrigin,
+) -> String =
   #| (x) => x.fileName
 
 ///|
@@ -127,24 +157,28 @@ pub fn SourceMapOrigin::file_name(self : SourceMapOrigin) -> String {
 }
 
 ///|
-extern "js" fn nodemodule_sourcemaporigin_get_line_number(bag : SourceMapOrigin) -> @JsRuntime.Any =
+extern "js" fn nodemodule_sourcemaporigin_get_line_number(
+  bag : SourceMapOrigin,
+) -> @JsRuntime.Any =
   #| (x) => (x ? x.lineNumber : 0) | 0
 
 ///|
 /// Reads `SourceMapOrigin.lineNumber`.
 /// Docs: https://nodejs.org/api/module.html#sourcemapfindoriginlinenumber-columnnumber
-pub fn SourceMapOrigin::line_number(self : SourceMapOrigin) -> Int {
+pub fn SourceMapOrigin::line_number(self : SourceMapOrigin) -> Int32 {
   @JsRuntime.to_int32(nodemodule_sourcemaporigin_get_line_number(self))
 }
 
 ///|
-extern "js" fn nodemodule_sourcemaporigin_get_column_number(bag : SourceMapOrigin) -> @JsRuntime.Any =
+extern "js" fn nodemodule_sourcemaporigin_get_column_number(
+  bag : SourceMapOrigin,
+) -> @JsRuntime.Any =
   #| (x) => (x ? x.columnNumber : 0) | 0
 
 ///|
 /// Reads `SourceMapOrigin.columnNumber`.
 /// Docs: https://nodejs.org/api/module.html#sourcemapfindoriginlinenumber-columnnumber
-pub fn SourceMapOrigin::column_number(self : SourceMapOrigin) -> Int {
+pub fn SourceMapOrigin::column_number(self : SourceMapOrigin) -> Int32 {
   @JsRuntime.to_int32(nodemodule_sourcemaporigin_get_column_number(self))
 }
 
@@ -162,12 +196,15 @@ pub fn SourceMap::as_any(self : SourceMap) -> @JsRuntime.Any = "%identity"
 ///|
 /// `SourceMap` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/module.html
-pub impl @JsRuntime.JsValue for SourceMap with as_any(self : SourceMap) {
+pub impl @JsRuntime.JsValue for SourceMap with fn as_any(self : SourceMap) {
   self.as_any()
 }
 
 ///|
-extern "js" fn nodemodule_sourcemap_cast(__m : @JsRuntime.Any, v : @JsRuntime.Any) -> Bool =
+extern "js" fn nodemodule_sourcemap_cast(
+  __m : @JsRuntime.Any,
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (__m, v) => { try { const C = __m.SourceMap; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
@@ -186,7 +223,11 @@ pub fn[S : @JsRuntime.JsValue] SourceMap::cast(value : S) -> SourceMap? {
 }
 
 ///|
-extern "js" fn nodemodule_sourcemap_new(__m : @JsRuntime.Any, payload : @JsRuntime.Any, line_lengths : @JsRuntime.Any) -> SourceMap =
+extern "js" fn nodemodule_sourcemap_new(
+  __m : @JsRuntime.Any,
+  payload : @JsRuntime.Any,
+  line_lengths : @JsRuntime.Any,
+) -> SourceMap =
   #| (__m, payload, line_lengths) => {
   #|   let _i;
   #|   if (line_lengths !== undefined) (_i || (_i = {})).lineLengths = line_lengths;
@@ -197,13 +238,33 @@ extern "js" fn nodemodule_sourcemap_new(__m : @JsRuntime.Any, payload : @JsRunti
 /// Creates a `module.SourceMap` (`new module.SourceMap(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/module.html
-pub fn SourceMap::new(payload : @JsRuntime.Any, line_lengths? : ArrayView[Int]) -> SourceMap raise @JsRuntime.JsError {
+pub fn SourceMap::new(
+  payload : @JsRuntime.Any,
+  line_lengths? : ArrayView[Int32],
+) -> SourceMap raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodemodule_sourcemap_new(node_module(), payload, @JsRuntime.from_option_undef((match line_lengths { None => None; Some(a) => Some(FixedArray::from_array(a)) })))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodemodule_sourcemap_new(
+          node_module(),
+          payload,
+          @JsRuntime.from_option_undef(
+            match line_lengths {
+              None => None
+              Some(a) => Some(FixedArray::from_array(a))
+            },
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodemodule_sourcemap_get_payload(sourcemap_self : SourceMap) -> @JsRuntime.Any =
+extern "js" fn nodemodule_sourcemap_get_payload(
+  sourcemap_self : SourceMap,
+) -> @JsRuntime.Any =
   #| (sourcemap_self) => sourcemap_self.payload
 
 ///|
@@ -214,40 +275,78 @@ pub fn SourceMap::payload(self : SourceMap) -> @JsRuntime.Any {
 }
 
 ///|
-extern "js" fn nodemodule_sourcemap_get_line_lengths(sourcemap_self : SourceMap) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn nodemodule_sourcemap_get_line_lengths(
+  sourcemap_self : SourceMap,
+) -> FixedArray[@JsRuntime.Any] =
   #| (sourcemap_self) => ((x) => (x == null ? [] : x.map((v) => v | 0)))(sourcemap_self.lineLengths)
 
 ///|
 /// Reads `module.SourceMap.prototype.lineLengths`.
 /// Docs: https://nodejs.org/api/module.html
-pub fn SourceMap::line_lengths(self : SourceMap) -> Array[Int] {
-  Array::from_fixed_array(nodemodule_sourcemap_get_line_lengths(self)).map(@JsRuntime.to_int32)
+pub fn SourceMap::line_lengths(self : SourceMap) -> Array[Int32] {
+  Array::from_fixed_array(nodemodule_sourcemap_get_line_lengths(self)).map(
+    @JsRuntime.to_int32,
+  )
 }
 
 ///|
-extern "js" fn nodemodule_sourcemap_find_entry(sourcemap_self : SourceMap, line_offset : Int, column_offset : Int) -> @JsRuntime.Any =
+extern "js" fn nodemodule_sourcemap_find_entry(
+  sourcemap_self : SourceMap,
+  line_offset : Int32,
+  column_offset : Int32,
+) -> @JsRuntime.Any =
   #| (sourcemap_self, line_offset, column_offset) => ((x) => (x == null || x.generatedLine === undefined ? undefined : x))(sourcemap_self.findEntry(line_offset, column_offset))
 
 ///|
 /// Calls `module.SourceMap.prototype.findEntry()`.
 /// Docs: https://nodejs.org/api/module.html
-pub fn SourceMap::find_entry(self : SourceMap, line_offset : Int, column_offset : Int) -> SourceMapEntry? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodemodule_sourcemap_find_entry(self, line_offset, column_offset)) })))
+pub fn SourceMap::find_entry(
+  self : SourceMap,
+  line_offset : Int32,
+  column_offset : Int32,
+) -> SourceMapEntry? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          nodemodule_sourcemap_find_entry(self, line_offset, column_offset),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn nodemodule_sourcemap_find_origin(sourcemap_self : SourceMap, line_number : Int, column_number : Int) -> @JsRuntime.Any =
+extern "js" fn nodemodule_sourcemap_find_origin(
+  sourcemap_self : SourceMap,
+  line_number : Int32,
+  column_number : Int32,
+) -> @JsRuntime.Any =
   #| (sourcemap_self, line_number, column_number) => ((x) => (x == null || x.fileName === undefined ? undefined : x))(sourcemap_self.findOrigin(line_number, column_number))
 
 ///|
 /// Calls `module.SourceMap.prototype.findOrigin()`.
 /// Docs: https://nodejs.org/api/module.html
-pub fn SourceMap::find_origin(self : SourceMap, line_number : Int, column_number : Int) -> SourceMapOrigin? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodemodule_sourcemap_find_origin(self, line_number, column_number)) })))
+pub fn SourceMap::find_origin(
+  self : SourceMap,
+  line_number : Int32,
+  column_number : Int32,
+) -> SourceMapOrigin? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          nodemodule_sourcemap_find_origin(self, line_number, column_number),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn nodemodule_nodemodule_get_builtin_modules(__m : @JsRuntime.Any) -> FixedArray[String] =
+extern "js" fn nodemodule_nodemodule_get_builtin_modules(
+  __m : @JsRuntime.Any,
+) -> FixedArray[String] =
   #| (__m) => __m.builtinModules
 
 ///|
@@ -256,11 +355,16 @@ extern "js" fn nodemodule_nodemodule_get_builtin_modules(__m : @JsRuntime.Any) -
 /// Docs: https://nodejs.org/api/module.html
 pub fn builtin_modules() -> Array[String] raise @JsRuntime.JsError {
   require_available()
-  Array::from_fixed_array(nodemodule_nodemodule_get_builtin_modules(node_module()))
+  Array::from_fixed_array(
+    nodemodule_nodemodule_get_builtin_modules(node_module()),
+  )
 }
 
 ///|
-extern "js" fn nodemodule_nodemodule_is_builtin(__m : @JsRuntime.Any, module_name : String) -> Bool =
+extern "js" fn nodemodule_nodemodule_is_builtin(
+  __m : @JsRuntime.Any,
+  module_name : String,
+) -> Bool =
   #| (__m, module_name) => __m.isBuiltin(module_name)
 
 ///|
@@ -269,24 +373,55 @@ extern "js" fn nodemodule_nodemodule_is_builtin(__m : @JsRuntime.Any, module_nam
 /// Docs: https://nodejs.org/api/module.html
 pub fn is_builtin(module_name : String) -> Bool raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodemodule_nodemodule_is_builtin(node_module(), module_name)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodemodule_nodemodule_is_builtin(node_module(), module_name),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodemodule_nodemodule_find_package_json(__m : @JsRuntime.Any, specifier : String, base : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn nodemodule_nodemodule_find_package_json(
+  __m : @JsRuntime.Any,
+  specifier : String,
+  base : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m, specifier, base) => (base === undefined ? __m.findPackageJSON(specifier) : __m.findPackageJSON(specifier, base))
 
 ///|
 /// Calls `module.findPackageJSON()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/module.html
-pub fn find_package_json(specifier : String, base? : String) -> String? raise @JsRuntime.JsError {
+pub fn find_package_json(
+  specifier : String,
+  base? : String,
+) -> String? raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodemodule_nodemodule_find_package_json(node_module(), specifier, @JsRuntime.from_option_undef(base))) })))
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          nodemodule_nodemodule_find_package_json(
+            node_module(),
+            specifier,
+            @JsRuntime.from_option_undef(base),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn nodemodule_nodemodule_strip_typescript_types(__m : @JsRuntime.Any, code : String, mode : @JsRuntime.Any, source_map : @JsRuntime.Any, source_url : @JsRuntime.Any) -> String =
+extern "js" fn nodemodule_nodemodule_strip_typescript_types(
+  __m : @JsRuntime.Any,
+  code : String,
+  mode : @JsRuntime.Any,
+  source_map : @JsRuntime.Any,
+  source_url : @JsRuntime.Any,
+) -> String =
   #| (__m, code, mode, source_map, source_url) => {
   #|   let _i;
   #|   if (mode !== undefined) (_i || (_i = {})).mode = mode;
@@ -299,26 +434,59 @@ extern "js" fn nodemodule_nodemodule_strip_typescript_types(__m : @JsRuntime.Any
 /// Calls `module.stripTypeScriptTypes()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/module.html
-pub fn strip_typescript_types(code : String, mode? : String, source_map? : Bool, source_url? : String) -> String raise @JsRuntime.JsError {
+pub fn strip_typescript_types(
+  code : String,
+  mode? : String,
+  source_map? : Bool,
+  source_url? : String,
+) -> String raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodemodule_nodemodule_strip_typescript_types(node_module(), code, @JsRuntime.from_option_undef(mode), @JsRuntime.from_option_undef(source_map), @JsRuntime.from_option_undef(source_url))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodemodule_nodemodule_strip_typescript_types(
+          node_module(),
+          code,
+          @JsRuntime.from_option_undef(mode),
+          @JsRuntime.from_option_undef(source_map),
+          @JsRuntime.from_option_undef(source_url),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodemodule_nodemodule_enable_compile_cache(__m : @JsRuntime.Any, cache_dir : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn nodemodule_nodemodule_enable_compile_cache(
+  __m : @JsRuntime.Any,
+  cache_dir : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m, cache_dir) => (cache_dir === undefined ? __m.enableCompileCache() : __m.enableCompileCache(cache_dir))
 
 ///|
 /// Calls `module.enableCompileCache()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/module.html
-pub fn enable_compile_cache(cache_dir? : String) -> @JsRuntime.Any raise @JsRuntime.JsError {
+pub fn enable_compile_cache(
+  cache_dir? : String,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodemodule_nodemodule_enable_compile_cache(node_module(), @JsRuntime.from_option_undef(cache_dir))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodemodule_nodemodule_enable_compile_cache(
+          node_module(),
+          @JsRuntime.from_option_undef(cache_dir),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodemodule_nodemodule_flush_compile_cache(__m : @JsRuntime.Any) -> Unit =
+extern "js" fn nodemodule_nodemodule_flush_compile_cache(
+  __m : @JsRuntime.Any,
+) -> Unit =
   #| (__m) => __m.flushCompileCache()
 
 ///|
@@ -327,14 +495,18 @@ extern "js" fn nodemodule_nodemodule_flush_compile_cache(__m : @JsRuntime.Any) -
 /// Docs: https://nodejs.org/api/module.html
 pub fn flush_compile_cache() -> Unit raise @JsRuntime.JsError {
   require_available()
-  ignore(@JsRuntime.try_sync(fn() {
-    nodemodule_nodemodule_flush_compile_cache(node_module())
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodemodule_nodemodule_flush_compile_cache(node_module())
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodemodule_nodemodule_get_compile_cache_dir(__m : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn nodemodule_nodemodule_get_compile_cache_dir(
+  __m : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m) => __m.getCompileCacheDir()
 
 ///|
@@ -343,27 +515,51 @@ extern "js" fn nodemodule_nodemodule_get_compile_cache_dir(__m : @JsRuntime.Any)
 /// Docs: https://nodejs.org/api/module.html
 pub fn get_compile_cache_dir() -> String? raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodemodule_nodemodule_get_compile_cache_dir(node_module())) })))
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          nodemodule_nodemodule_get_compile_cache_dir(node_module()),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn nodemodule_nodemodule_register(__m : @JsRuntime.Any, specifier : String, parent_url : @JsRuntime.Any) -> Unit =
+extern "js" fn nodemodule_nodemodule_register(
+  __m : @JsRuntime.Any,
+  specifier : String,
+  parent_url : @JsRuntime.Any,
+) -> Unit =
   #| (__m, specifier, parent_url) => (parent_url === undefined ? __m.register(specifier) : __m.register(specifier, parent_url))
 
 ///|
 /// Calls `module.register()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/module.html
-pub fn register(specifier : String, parent_url? : String) -> Unit raise @JsRuntime.JsError {
+pub fn register(
+  specifier : String,
+  parent_url? : String,
+) -> Unit raise @JsRuntime.JsError {
   require_available()
-  ignore(@JsRuntime.try_sync(fn() {
-    nodemodule_nodemodule_register(node_module(), specifier, @JsRuntime.from_option_undef(parent_url))
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodemodule_nodemodule_register(
+        node_module(),
+        specifier,
+        @JsRuntime.from_option_undef(parent_url),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodemodule_nodemodule_find_source_map(__m : @JsRuntime.Any, path : String) -> @JsRuntime.Any =
+extern "js" fn nodemodule_nodemodule_find_source_map(
+  __m : @JsRuntime.Any,
+  path : String,
+) -> @JsRuntime.Any =
   #| (__m, path) => __m.findSourceMap(path)
 
 ///|
@@ -372,7 +568,15 @@ extern "js" fn nodemodule_nodemodule_find_source_map(__m : @JsRuntime.Any, path 
 /// Docs: https://nodejs.org/api/module.html
 pub fn find_source_map(path : String) -> SourceMap? raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodemodule_nodemodule_find_source_map(node_module(), path)) })))
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          nodemodule_nodemodule_find_source_map(node_module(), path),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
@@ -380,7 +584,7 @@ extern "js" fn ffi_require_node_module() -> @JsRuntime.Any =
   #| () => (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule("node:module") : (typeof require === "function" ? require("node:module") : undefined))
 
 ///|
-let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined() }
+let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined(), }
 
 ///|
 fn node_module() -> @JsRuntime.Any {
@@ -414,9 +618,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "NodeModule is not available on this JavaScript host",
+      "NotSupportedError", "NodeModule is not available on this JavaScript host",
     )
   }
 }
-

@@ -14,7 +14,7 @@ pub fn MessagePort::as_any(self : MessagePort) -> @JsRuntime.Any = "%identity"
 ///|
 /// `MessagePort` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MessagePort
-pub impl @JsRuntime.JsValue for MessagePort with as_any(self : MessagePort) {
+pub impl @JsRuntime.JsValue for MessagePort with fn as_any(self : MessagePort) {
   self.as_any()
 }
 
@@ -35,21 +35,39 @@ pub fn[S : @JsRuntime.JsValue] MessagePort::cast(value : S) -> MessagePort? {
 }
 
 ///|
-extern "js" fn message_messageport_post_message(messageport_self : MessagePort, message : @JsRuntime.Any, transfer : FixedArray[@JsRuntime.Any]) -> Unit =
+extern "js" fn message_messageport_post_message(
+  messageport_self : MessagePort,
+  message : @JsRuntime.Any,
+  transfer : FixedArray[@JsRuntime.Any],
+) -> Unit =
   #| (messageport_self, message, transfer) => messageport_self.postMessage(message, transfer)
 
 ///|
 /// Calls `MessagePort.prototype.postMessage()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MessagePort/postMessage
-pub fn MessagePort::post_message(self : MessagePort, message : @JsRuntime.Any, transfer : ArrayView[@JsRuntime.Any]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    message_messageport_post_message(self, message, FixedArray::from_array(transfer))
-    @JsRuntime.undefined()
-  }))
+pub fn MessagePort::post_message(
+  self : MessagePort,
+  message : @JsRuntime.Any,
+  transfer : ArrayView[@JsRuntime.Any],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      message_messageport_post_message(
+        self,
+        message,
+        FixedArray::from_array(transfer),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn message_messageport_post_message_with_options(messageport_self : MessagePort, message : @JsRuntime.Any, transfer : @JsRuntime.Any) -> Unit =
+extern "js" fn message_messageport_post_message_with_options(
+  messageport_self : MessagePort,
+  message : @JsRuntime.Any,
+  transfer : @JsRuntime.Any,
+) -> Unit =
   #| (messageport_self, message, transfer) => {
   #|   let _i;
   #|   if (transfer !== undefined) (_i || (_i = {})).transfer = transfer;
@@ -59,60 +77,95 @@ extern "js" fn message_messageport_post_message_with_options(messageport_self : 
 ///|
 /// Calls `MessagePort.prototype.postMessage()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MessagePort/postMessage
-pub fn MessagePort::post_message_with_options(self : MessagePort, message : @JsRuntime.Any, transfer? : ArrayView[@JsRuntime.Any]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    message_messageport_post_message_with_options(self, message, @JsRuntime.from_option_undef((match transfer { None => None; Some(a) => Some(FixedArray::from_array(a)) })))
-    @JsRuntime.undefined()
-  }))
+pub fn MessagePort::post_message_with_options(
+  self : MessagePort,
+  message : @JsRuntime.Any,
+  transfer? : ArrayView[@JsRuntime.Any],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      message_messageport_post_message_with_options(
+        self,
+        message,
+        @JsRuntime.from_option_undef(
+          match transfer {
+            None => None
+            Some(a) => Some(FixedArray::from_array(a))
+          },
+        ),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn message_messageport_start(messageport_self : MessagePort) -> Unit =
+extern "js" fn message_messageport_start(
+  messageport_self : MessagePort,
+) -> Unit =
   #| (messageport_self) => messageport_self.start()
 
 ///|
 /// Calls `MessagePort.prototype.start()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MessagePort/start
 pub fn MessagePort::start(self : MessagePort) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    message_messageport_start(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      message_messageport_start(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn message_messageport_close(messageport_self : MessagePort) -> Unit =
+extern "js" fn message_messageport_close(
+  messageport_self : MessagePort,
+) -> Unit =
   #| (messageport_self) => messageport_self.close()
 
 ///|
 /// Calls `MessagePort.prototype.close()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MessagePort/close
 pub fn MessagePort::close(self : MessagePort) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    message_messageport_close(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      message_messageport_close(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn message_messageport_set_onmessage(messageport_self : MessagePort, value : @JsRuntime.Any) -> Unit =
+extern "js" fn message_messageport_set_onmessage(
+  messageport_self : MessagePort,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (messageport_self, value) => { messageport_self.onmessage = value; }
 
 ///|
 /// Sets `MessagePort.prototype.onmessage`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MessagePort/onmessage
-pub fn MessagePort::set_onmessage(self : MessagePort, value : @JsRuntime.Any) -> Unit {
+pub fn MessagePort::set_onmessage(
+  self : MessagePort,
+  value : @JsRuntime.Any,
+) -> Unit {
   message_messageport_set_onmessage(self, value)
 }
 
 ///|
-extern "js" fn message_messageport_set_onmessageerror(messageport_self : MessagePort, value : @JsRuntime.Any) -> Unit =
+extern "js" fn message_messageport_set_onmessageerror(
+  messageport_self : MessagePort,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (messageport_self, value) => { messageport_self.onmessageerror = value; }
 
 ///|
 /// Sets `MessagePort.prototype.onmessageerror`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MessagePort/onmessageerror
-pub fn MessagePort::set_onmessageerror(self : MessagePort, value : @JsRuntime.Any) -> Unit {
+pub fn MessagePort::set_onmessageerror(
+  self : MessagePort,
+  value : @JsRuntime.Any,
+) -> Unit {
   message_messageport_set_onmessageerror(self, value)
 }
 
@@ -130,7 +183,9 @@ pub fn MessageChannel::as_any(self : MessageChannel) -> @JsRuntime.Any = "%ident
 ///|
 /// `MessageChannel` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MessageChannel
-pub impl @JsRuntime.JsValue for MessageChannel with as_any(self : MessageChannel) {
+pub impl @JsRuntime.JsValue for MessageChannel with fn as_any(
+  self : MessageChannel,
+) {
   self.as_any()
 }
 
@@ -141,7 +196,9 @@ extern "js" fn message_messagechannel_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof MessageChannel` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MessageChannel
-pub fn[S : @JsRuntime.JsValue] MessageChannel::cast(value : S) -> MessageChannel? {
+pub fn[S : @JsRuntime.JsValue] MessageChannel::cast(
+  value : S,
+) -> MessageChannel? {
   let raw = value.as_any()
   if message_messagechannel_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -158,11 +215,15 @@ extern "js" fn message_messagechannel_new() -> MessageChannel =
 /// Creates a `MessageChannel` (`new MessageChannel(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MessageChannel/MessageChannel
 pub fn MessageChannel::new() -> MessageChannel raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(message_messagechannel_new()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(message_messagechannel_new()) }),
+  )
 }
 
 ///|
-extern "js" fn message_messagechannel_get_port1(messagechannel_self : MessageChannel) -> MessagePort =
+extern "js" fn message_messagechannel_get_port1(
+  messagechannel_self : MessageChannel,
+) -> MessagePort =
   #| (messagechannel_self) => messagechannel_self.port1
 
 ///|
@@ -173,7 +234,9 @@ pub fn MessageChannel::port1(self : MessageChannel) -> MessagePort {
 }
 
 ///|
-extern "js" fn message_messagechannel_get_port2(messagechannel_self : MessageChannel) -> MessagePort =
+extern "js" fn message_messagechannel_get_port2(
+  messagechannel_self : MessageChannel,
+) -> MessagePort =
   #| (messagechannel_self) => messagechannel_self.port2
 
 ///|
@@ -182,4 +245,3 @@ extern "js" fn message_messagechannel_get_port2(messagechannel_self : MessageCha
 pub fn MessageChannel::port2(self : MessageChannel) -> MessagePort {
   message_messagechannel_get_port2(self)
 }
-

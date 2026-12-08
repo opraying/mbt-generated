@@ -14,7 +14,7 @@ pub fn ErrorObject::as_any(self : ErrorObject) -> @JsRuntime.Any = "%identity"
 ///|
 /// `ErrorObject` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error
-pub impl @JsRuntime.JsValue for ErrorObject with as_any(self : ErrorObject) {
+pub impl @JsRuntime.JsValue for ErrorObject with fn as_any(self : ErrorObject) {
   self.as_any()
 }
 
@@ -35,7 +35,10 @@ pub fn[S : @JsRuntime.JsValue] ErrorObject::cast(value : S) -> ErrorObject? {
 }
 
 ///|
-extern "js" fn error_error_new(message : @JsRuntime.Any, cause : @JsRuntime.Any) -> ErrorObject =
+extern "js" fn error_error_new(
+  message : @JsRuntime.Any,
+  cause : @JsRuntime.Any,
+) -> ErrorObject =
   #| (message, cause) => {
   #|   let _i;
   #|   if (cause !== undefined) (_i || (_i = {})).cause = cause;
@@ -45,8 +48,20 @@ extern "js" fn error_error_new(message : @JsRuntime.Any, cause : @JsRuntime.Any)
 ///|
 /// Creates a `Error` (`new Error(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/Error
-pub fn ErrorObject::new(message? : String, cause? : @JsRuntime.Any) -> ErrorObject raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(error_error_new(@JsRuntime.from_option_undef(message), @JsRuntime.from_option_undef(cause))) }))
+pub fn ErrorObject::new(
+  message? : String,
+  cause? : @JsRuntime.Any,
+) -> ErrorObject raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        error_error_new(
+          @JsRuntime.from_option_undef(message),
+          @JsRuntime.from_option_undef(cause),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -72,7 +87,9 @@ pub fn ErrorObject::message(self : ErrorObject) -> String {
 }
 
 ///|
-extern "js" fn error_error_get_stack(error_self : ErrorObject) -> @JsRuntime.Any =
+extern "js" fn error_error_get_stack(
+  error_self : ErrorObject,
+) -> @JsRuntime.Any =
   #| (error_self) => error_self.stack
 
 ///|
@@ -83,7 +100,9 @@ pub fn ErrorObject::stack(self : ErrorObject) -> String? {
 }
 
 ///|
-extern "js" fn error_error_get_cause(error_self : ErrorObject) -> @JsRuntime.Any =
+extern "js" fn error_error_get_cause(
+  error_self : ErrorObject,
+) -> @JsRuntime.Any =
   #| (error_self) => error_self.cause
 
 ///|
@@ -107,7 +126,7 @@ pub fn URIError::as_any(self : URIError) -> @JsRuntime.Any = "%identity"
 ///|
 /// `URIError` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/URIError
-pub impl @JsRuntime.JsValue for URIError with as_any(self : URIError) {
+pub impl @JsRuntime.JsValue for URIError with fn as_any(self : URIError) {
   self.as_any()
 }
 
@@ -128,7 +147,10 @@ pub fn[S : @JsRuntime.JsValue] URIError::cast(value : S) -> URIError? {
 }
 
 ///|
-extern "js" fn error_urierror_new(message : @JsRuntime.Any, cause : @JsRuntime.Any) -> URIError =
+extern "js" fn error_urierror_new(
+  message : @JsRuntime.Any,
+  cause : @JsRuntime.Any,
+) -> URIError =
   #| (message, cause) => {
   #|   let _i;
   #|   if (cause !== undefined) (_i || (_i = {})).cause = cause;
@@ -138,8 +160,20 @@ extern "js" fn error_urierror_new(message : @JsRuntime.Any, cause : @JsRuntime.A
 ///|
 /// Creates a `URIError` (`new URIError(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/URIError/URIError
-pub fn URIError::new(message? : String, cause? : @JsRuntime.Any) -> URIError raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(error_urierror_new(@JsRuntime.from_option_undef(message), @JsRuntime.from_option_undef(cause))) }))
+pub fn URIError::new(
+  message? : String,
+  cause? : @JsRuntime.Any,
+) -> URIError raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        error_urierror_new(
+          @JsRuntime.from_option_undef(message),
+          @JsRuntime.from_option_undef(cause),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -165,7 +199,9 @@ pub fn URIError::message(self : URIError) -> String {
 }
 
 ///|
-extern "js" fn error_urierror_get_stack(urierror_self : URIError) -> @JsRuntime.Any =
+extern "js" fn error_urierror_get_stack(
+  urierror_self : URIError,
+) -> @JsRuntime.Any =
   #| (urierror_self) => urierror_self.stack
 
 ///|
@@ -176,7 +212,9 @@ pub fn URIError::stack(self : URIError) -> String? {
 }
 
 ///|
-extern "js" fn error_urierror_get_cause(urierror_self : URIError) -> @JsRuntime.Any =
+extern "js" fn error_urierror_get_cause(
+  urierror_self : URIError,
+) -> @JsRuntime.Any =
   #| (urierror_self) => urierror_self.cause
 
 ///|
@@ -200,7 +238,7 @@ pub fn TypeError::as_any(self : TypeError) -> @JsRuntime.Any = "%identity"
 ///|
 /// `TypeError` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypeError
-pub impl @JsRuntime.JsValue for TypeError with as_any(self : TypeError) {
+pub impl @JsRuntime.JsValue for TypeError with fn as_any(self : TypeError) {
   self.as_any()
 }
 
@@ -221,7 +259,10 @@ pub fn[S : @JsRuntime.JsValue] TypeError::cast(value : S) -> TypeError? {
 }
 
 ///|
-extern "js" fn error_typeerror_new(message : @JsRuntime.Any, cause : @JsRuntime.Any) -> TypeError =
+extern "js" fn error_typeerror_new(
+  message : @JsRuntime.Any,
+  cause : @JsRuntime.Any,
+) -> TypeError =
   #| (message, cause) => {
   #|   let _i;
   #|   if (cause !== undefined) (_i || (_i = {})).cause = cause;
@@ -231,8 +272,20 @@ extern "js" fn error_typeerror_new(message : @JsRuntime.Any, cause : @JsRuntime.
 ///|
 /// Creates a `TypeError` (`new TypeError(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypeError/TypeError
-pub fn TypeError::new(message? : String, cause? : @JsRuntime.Any) -> TypeError raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(error_typeerror_new(@JsRuntime.from_option_undef(message), @JsRuntime.from_option_undef(cause))) }))
+pub fn TypeError::new(
+  message? : String,
+  cause? : @JsRuntime.Any,
+) -> TypeError raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        error_typeerror_new(
+          @JsRuntime.from_option_undef(message),
+          @JsRuntime.from_option_undef(cause),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -247,7 +300,9 @@ pub fn TypeError::name(self : TypeError) -> String {
 }
 
 ///|
-extern "js" fn error_typeerror_get_message(typeerror_self : TypeError) -> String =
+extern "js" fn error_typeerror_get_message(
+  typeerror_self : TypeError,
+) -> String =
   #| (typeerror_self) => typeerror_self.message
 
 ///|
@@ -258,7 +313,9 @@ pub fn TypeError::message(self : TypeError) -> String {
 }
 
 ///|
-extern "js" fn error_typeerror_get_stack(typeerror_self : TypeError) -> @JsRuntime.Any =
+extern "js" fn error_typeerror_get_stack(
+  typeerror_self : TypeError,
+) -> @JsRuntime.Any =
   #| (typeerror_self) => typeerror_self.stack
 
 ///|
@@ -269,7 +326,9 @@ pub fn TypeError::stack(self : TypeError) -> String? {
 }
 
 ///|
-extern "js" fn error_typeerror_get_cause(typeerror_self : TypeError) -> @JsRuntime.Any =
+extern "js" fn error_typeerror_get_cause(
+  typeerror_self : TypeError,
+) -> @JsRuntime.Any =
   #| (typeerror_self) => typeerror_self.cause
 
 ///|
@@ -293,7 +352,7 @@ pub fn RangeError::as_any(self : RangeError) -> @JsRuntime.Any = "%identity"
 ///|
 /// `RangeError` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RangeError
-pub impl @JsRuntime.JsValue for RangeError with as_any(self : RangeError) {
+pub impl @JsRuntime.JsValue for RangeError with fn as_any(self : RangeError) {
   self.as_any()
 }
 
@@ -314,7 +373,10 @@ pub fn[S : @JsRuntime.JsValue] RangeError::cast(value : S) -> RangeError? {
 }
 
 ///|
-extern "js" fn error_rangeerror_new(message : @JsRuntime.Any, cause : @JsRuntime.Any) -> RangeError =
+extern "js" fn error_rangeerror_new(
+  message : @JsRuntime.Any,
+  cause : @JsRuntime.Any,
+) -> RangeError =
   #| (message, cause) => {
   #|   let _i;
   #|   if (cause !== undefined) (_i || (_i = {})).cause = cause;
@@ -324,12 +386,26 @@ extern "js" fn error_rangeerror_new(message : @JsRuntime.Any, cause : @JsRuntime
 ///|
 /// Creates a `RangeError` (`new RangeError(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RangeError/RangeError
-pub fn RangeError::new(message? : String, cause? : @JsRuntime.Any) -> RangeError raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(error_rangeerror_new(@JsRuntime.from_option_undef(message), @JsRuntime.from_option_undef(cause))) }))
+pub fn RangeError::new(
+  message? : String,
+  cause? : @JsRuntime.Any,
+) -> RangeError raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        error_rangeerror_new(
+          @JsRuntime.from_option_undef(message),
+          @JsRuntime.from_option_undef(cause),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn error_rangeerror_get_name(rangeerror_self : RangeError) -> String =
+extern "js" fn error_rangeerror_get_name(
+  rangeerror_self : RangeError,
+) -> String =
   #| (rangeerror_self) => rangeerror_self.name
 
 ///|
@@ -340,7 +416,9 @@ pub fn RangeError::name(self : RangeError) -> String {
 }
 
 ///|
-extern "js" fn error_rangeerror_get_message(rangeerror_self : RangeError) -> String =
+extern "js" fn error_rangeerror_get_message(
+  rangeerror_self : RangeError,
+) -> String =
   #| (rangeerror_self) => rangeerror_self.message
 
 ///|
@@ -351,7 +429,9 @@ pub fn RangeError::message(self : RangeError) -> String {
 }
 
 ///|
-extern "js" fn error_rangeerror_get_stack(rangeerror_self : RangeError) -> @JsRuntime.Any =
+extern "js" fn error_rangeerror_get_stack(
+  rangeerror_self : RangeError,
+) -> @JsRuntime.Any =
   #| (rangeerror_self) => rangeerror_self.stack
 
 ///|
@@ -362,7 +442,9 @@ pub fn RangeError::stack(self : RangeError) -> String? {
 }
 
 ///|
-extern "js" fn error_rangeerror_get_cause(rangeerror_self : RangeError) -> @JsRuntime.Any =
+extern "js" fn error_rangeerror_get_cause(
+  rangeerror_self : RangeError,
+) -> @JsRuntime.Any =
   #| (rangeerror_self) => rangeerror_self.cause
 
 ///|
@@ -386,7 +468,7 @@ pub fn SyntaxError::as_any(self : SyntaxError) -> @JsRuntime.Any = "%identity"
 ///|
 /// `SyntaxError` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError
-pub impl @JsRuntime.JsValue for SyntaxError with as_any(self : SyntaxError) {
+pub impl @JsRuntime.JsValue for SyntaxError with fn as_any(self : SyntaxError) {
   self.as_any()
 }
 
@@ -407,7 +489,10 @@ pub fn[S : @JsRuntime.JsValue] SyntaxError::cast(value : S) -> SyntaxError? {
 }
 
 ///|
-extern "js" fn error_syntaxerror_new(message : @JsRuntime.Any, cause : @JsRuntime.Any) -> SyntaxError =
+extern "js" fn error_syntaxerror_new(
+  message : @JsRuntime.Any,
+  cause : @JsRuntime.Any,
+) -> SyntaxError =
   #| (message, cause) => {
   #|   let _i;
   #|   if (cause !== undefined) (_i || (_i = {})).cause = cause;
@@ -417,12 +502,26 @@ extern "js" fn error_syntaxerror_new(message : @JsRuntime.Any, cause : @JsRuntim
 ///|
 /// Creates a `SyntaxError` (`new SyntaxError(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError/SyntaxError
-pub fn SyntaxError::new(message? : String, cause? : @JsRuntime.Any) -> SyntaxError raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(error_syntaxerror_new(@JsRuntime.from_option_undef(message), @JsRuntime.from_option_undef(cause))) }))
+pub fn SyntaxError::new(
+  message? : String,
+  cause? : @JsRuntime.Any,
+) -> SyntaxError raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        error_syntaxerror_new(
+          @JsRuntime.from_option_undef(message),
+          @JsRuntime.from_option_undef(cause),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn error_syntaxerror_get_name(syntaxerror_self : SyntaxError) -> String =
+extern "js" fn error_syntaxerror_get_name(
+  syntaxerror_self : SyntaxError,
+) -> String =
   #| (syntaxerror_self) => syntaxerror_self.name
 
 ///|
@@ -433,7 +532,9 @@ pub fn SyntaxError::name(self : SyntaxError) -> String {
 }
 
 ///|
-extern "js" fn error_syntaxerror_get_message(syntaxerror_self : SyntaxError) -> String =
+extern "js" fn error_syntaxerror_get_message(
+  syntaxerror_self : SyntaxError,
+) -> String =
   #| (syntaxerror_self) => syntaxerror_self.message
 
 ///|
@@ -444,7 +545,9 @@ pub fn SyntaxError::message(self : SyntaxError) -> String {
 }
 
 ///|
-extern "js" fn error_syntaxerror_get_stack(syntaxerror_self : SyntaxError) -> @JsRuntime.Any =
+extern "js" fn error_syntaxerror_get_stack(
+  syntaxerror_self : SyntaxError,
+) -> @JsRuntime.Any =
   #| (syntaxerror_self) => syntaxerror_self.stack
 
 ///|
@@ -455,7 +558,9 @@ pub fn SyntaxError::stack(self : SyntaxError) -> String? {
 }
 
 ///|
-extern "js" fn error_syntaxerror_get_cause(syntaxerror_self : SyntaxError) -> @JsRuntime.Any =
+extern "js" fn error_syntaxerror_get_cause(
+  syntaxerror_self : SyntaxError,
+) -> @JsRuntime.Any =
   #| (syntaxerror_self) => syntaxerror_self.cause
 
 ///|
@@ -479,7 +584,9 @@ pub fn AggregateError::as_any(self : AggregateError) -> @JsRuntime.Any = "%ident
 ///|
 /// `AggregateError` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/AggregateError
-pub impl @JsRuntime.JsValue for AggregateError with as_any(self : AggregateError) {
+pub impl @JsRuntime.JsValue for AggregateError with fn as_any(
+  self : AggregateError,
+) {
   self.as_any()
 }
 
@@ -490,7 +597,9 @@ extern "js" fn error_aggregateerror_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof AggregateError` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/AggregateError
-pub fn[S : @JsRuntime.JsValue] AggregateError::cast(value : S) -> AggregateError? {
+pub fn[S : @JsRuntime.JsValue] AggregateError::cast(
+  value : S,
+) -> AggregateError? {
   let raw = value.as_any()
   if error_aggregateerror_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -500,7 +609,11 @@ pub fn[S : @JsRuntime.JsValue] AggregateError::cast(value : S) -> AggregateError
 }
 
 ///|
-extern "js" fn error_aggregateerror_new(errors : @JsRuntime.Any, message : @JsRuntime.Any, cause : @JsRuntime.Any) -> AggregateError =
+extern "js" fn error_aggregateerror_new(
+  errors : @JsRuntime.Any,
+  message : @JsRuntime.Any,
+  cause : @JsRuntime.Any,
+) -> AggregateError =
   #| (errors, message, cause) => {
   #|   let _i;
   #|   if (cause !== undefined) (_i || (_i = {})).cause = cause;
@@ -510,12 +623,28 @@ extern "js" fn error_aggregateerror_new(errors : @JsRuntime.Any, message : @JsRu
 ///|
 /// Creates a `AggregateError` (`new AggregateError(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/AggregateError/AggregateError
-pub fn AggregateError::new(errors : @JsRuntime.Any, message? : String, cause? : @JsRuntime.Any) -> AggregateError raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(error_aggregateerror_new(errors, @JsRuntime.from_option_undef(message), @JsRuntime.from_option_undef(cause))) }))
+pub fn AggregateError::new(
+  errors : @JsRuntime.Any,
+  message? : String,
+  cause? : @JsRuntime.Any,
+) -> AggregateError raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        error_aggregateerror_new(
+          errors,
+          @JsRuntime.from_option_undef(message),
+          @JsRuntime.from_option_undef(cause),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn error_aggregateerror_get_name(aggregateerror_self : AggregateError) -> String =
+extern "js" fn error_aggregateerror_get_name(
+  aggregateerror_self : AggregateError,
+) -> String =
   #| (aggregateerror_self) => aggregateerror_self.name
 
 ///|
@@ -526,7 +655,9 @@ pub fn AggregateError::name(self : AggregateError) -> String {
 }
 
 ///|
-extern "js" fn error_aggregateerror_get_message(aggregateerror_self : AggregateError) -> String =
+extern "js" fn error_aggregateerror_get_message(
+  aggregateerror_self : AggregateError,
+) -> String =
   #| (aggregateerror_self) => aggregateerror_self.message
 
 ///|
@@ -537,7 +668,9 @@ pub fn AggregateError::message(self : AggregateError) -> String {
 }
 
 ///|
-extern "js" fn error_aggregateerror_get_stack(aggregateerror_self : AggregateError) -> @JsRuntime.Any =
+extern "js" fn error_aggregateerror_get_stack(
+  aggregateerror_self : AggregateError,
+) -> @JsRuntime.Any =
   #| (aggregateerror_self) => aggregateerror_self.stack
 
 ///|
@@ -548,7 +681,9 @@ pub fn AggregateError::stack(self : AggregateError) -> String? {
 }
 
 ///|
-extern "js" fn error_aggregateerror_get_cause(aggregateerror_self : AggregateError) -> @JsRuntime.Any =
+extern "js" fn error_aggregateerror_get_cause(
+  aggregateerror_self : AggregateError,
+) -> @JsRuntime.Any =
   #| (aggregateerror_self) => aggregateerror_self.cause
 
 ///|
@@ -557,4 +692,3 @@ extern "js" fn error_aggregateerror_get_cause(aggregateerror_self : AggregateErr
 pub fn AggregateError::cause(self : AggregateError) -> @JsRuntime.Any? {
   @JsRuntime.identity_option(error_aggregateerror_get_cause(self))
 }
-

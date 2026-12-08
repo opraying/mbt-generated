@@ -14,7 +14,7 @@ pub fn Cache::as_any(self : Cache) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Cache` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Cache
-pub impl @JsRuntime.JsValue for Cache with as_any(self : Cache) {
+pub impl @JsRuntime.JsValue for Cache with fn as_any(self : Cache) {
   self.as_any()
 }
 
@@ -35,84 +35,132 @@ pub fn[S : @JsRuntime.JsValue] Cache::cast(value : S) -> Cache? {
 }
 
 ///|
-extern "js" fn cachestorage_cache_match_(cache_self : Cache, request : @JsRuntime.Any) -> @JsRuntime.Promise[@JsRuntime.Any] =
+extern "js" fn cachestorage_cache_match_(
+  cache_self : Cache,
+  request : @JsRuntime.Any,
+) -> @JsRuntime.Promise[@JsRuntime.Any] =
   #| (cache_self, request) => cache_self.match(request)
 
 ///|
 /// Calls `Cache.prototype.match()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Cache/match
-pub async fn Cache::match_(self : Cache, request : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError {
+pub async fn Cache::match_(
+  self : Cache,
+  request : @JsRuntime.Any,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { cachestorage_cache_match_(self, request) }).wait()
 }
 
 ///|
-extern "js" fn cachestorage_cache_put(cache_self : Cache, request : @JsRuntime.Any, response : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn cachestorage_cache_put(
+  cache_self : Cache,
+  request : @JsRuntime.Any,
+  response : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (cache_self, request, response) => cache_self.put(request, response)
 
 ///|
 /// Calls `Cache.prototype.put()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Cache/put
-pub async fn Cache::put(self : Cache, request : @JsRuntime.Any, response : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { cachestorage_cache_put(self, request, response) }).wait()
+pub async fn Cache::put(
+  self : Cache,
+  request : @JsRuntime.Any,
+  response : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    cachestorage_cache_put(self, request, response)
+  }).wait()
 }
 
 ///|
-extern "js" fn cachestorage_cache_add_all(cache_self : Cache, requests : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn cachestorage_cache_add_all(
+  cache_self : Cache,
+  requests : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (cache_self, requests) => cache_self.addAll(requests)
 
 ///|
 /// Calls `Cache.prototype.addAll()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Cache/addAll
-pub async fn Cache::add_all(self : Cache, requests : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
+pub async fn Cache::add_all(
+  self : Cache,
+  requests : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { cachestorage_cache_add_all(self, requests) }).wait()
 }
 
 ///|
-extern "js" fn cachestorage_cache_add(cache_self : Cache, request : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn cachestorage_cache_add(
+  cache_self : Cache,
+  request : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (cache_self, request) => cache_self.add(request)
 
 ///|
 /// Calls `Cache.prototype.add()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Cache/add
-pub async fn Cache::add(self : Cache, request : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
+pub async fn Cache::add(
+  self : Cache,
+  request : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { cachestorage_cache_add(self, request) }).wait()
 }
 
 ///|
-extern "js" fn cachestorage_cache_delete_(cache_self : Cache, request : @JsRuntime.Any) -> @JsRuntime.Promise[Bool] =
+extern "js" fn cachestorage_cache_delete_(
+  cache_self : Cache,
+  request : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Bool] =
   #| (cache_self, request) => cache_self.delete(request)
 
 ///|
 /// Calls `Cache.prototype.delete()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Cache/delete
-pub async fn Cache::delete_(self : Cache, request : @JsRuntime.Any) -> Bool raise @JsRuntime.JsError {
+pub async fn Cache::delete_(
+  self : Cache,
+  request : @JsRuntime.Any,
+) -> Bool raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { cachestorage_cache_delete_(self, request) }).wait()
 }
 
 ///|
-extern "js" fn cachestorage_cache_keys(cache_self : Cache) -> @JsRuntime.Promise[@JsRuntime.Any] =
+extern "js" fn cachestorage_cache_keys(
+  cache_self : Cache,
+) -> @JsRuntime.Promise[@JsRuntime.Any] =
   #| (cache_self) => cache_self.keys()
 
 ///|
 /// Calls `Cache.prototype.keys()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Cache/keys
-pub async fn Cache::keys(self : Cache) -> @JsRuntime.Any raise @JsRuntime.JsError {
+pub async fn Cache::keys(
+  self : Cache,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { cachestorage_cache_keys(self) }).wait()
 }
 
 ///|
-extern "js" fn cachestorage_cache_match_all(cache_self : Cache, request : @JsRuntime.Any) -> @JsRuntime.Promise[@JsRuntime.Any] =
+extern "js" fn cachestorage_cache_match_all(
+  cache_self : Cache,
+  request : @JsRuntime.Any,
+) -> @JsRuntime.Promise[@JsRuntime.Any] =
   #| (cache_self, request) => cache_self.matchAll(request)
 
 ///|
 /// Calls `Cache.prototype.matchAll()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Cache/matchAll
-pub async fn Cache::match_all(self : Cache, request? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { cachestorage_cache_match_all(self, @JsRuntime.from_option_undef(request)) }).wait()
+pub async fn Cache::match_all(
+  self : Cache,
+  request? : @JsRuntime.Any,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    cachestorage_cache_match_all(self, @JsRuntime.from_option_undef(request))
+  }).wait()
 }
 
 ///|
-extern "js" fn cachestorage_caches_open(name : String) -> @JsRuntime.Promise[Cache] =
+extern "js" fn cachestorage_caches_open(
+  name : String,
+) -> @JsRuntime.Promise[Cache] =
   #| (name) => caches.open(name)
 
 ///|
@@ -125,7 +173,9 @@ pub async fn open(name : String) -> Cache raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn cachestorage_caches_has(name : String) -> @JsRuntime.Promise[Bool] =
+extern "js" fn cachestorage_caches_has(
+  name : String,
+) -> @JsRuntime.Promise[Bool] =
   #| (name) => caches.has(name)
 
 ///|
@@ -138,7 +188,9 @@ pub async fn has(name : String) -> Bool raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn cachestorage_caches_delete_(name : String) -> @JsRuntime.Promise[Bool] =
+extern "js" fn cachestorage_caches_delete_(
+  name : String,
+) -> @JsRuntime.Promise[Bool] =
   #| (name) => caches.delete(name)
 
 ///|
@@ -170,9 +222,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "CacheStorage is not available on this JavaScript host",
+      "NotSupportedError", "CacheStorage is not available on this JavaScript host",
     )
   }
 }
-

@@ -22,7 +22,7 @@ pub extend AppendMode with @debug.Debug::{to_repr}
 ///|
 /// Format `AppendMode` as its WebIDL string.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub impl Show for AppendMode with output(self, logger) {
+pub impl Show for AppendMode with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -76,7 +76,7 @@ pub extend RTCSdpType with @debug.Debug::{to_repr}
 ///|
 /// Format `RTCSdpType` as its WebIDL string.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub impl Show for RTCSdpType with output(self, logger) {
+pub impl Show for RTCSdpType with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -133,7 +133,7 @@ pub extend ReadyState with @debug.Debug::{to_repr}
 ///|
 /// Format `ReadyState` as its WebIDL string.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub impl Show for ReadyState with output(self, logger) {
+pub impl Show for ReadyState with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -187,7 +187,7 @@ pub extend BitrateMode with @debug.Debug::{to_repr}
 ///|
 /// Format `BitrateMode` as its WebIDL string.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub impl Show for BitrateMode with output(self, logger) {
+pub impl Show for BitrateMode with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -239,7 +239,7 @@ pub extend RTCIceProtocol with @debug.Debug::{to_repr}
 ///|
 /// Format `RTCIceProtocol` as its WebIDL string.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub impl Show for RTCIceProtocol with output(self, logger) {
+pub impl Show for RTCIceProtocol with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -292,7 +292,7 @@ pub extend RecordingState with @debug.Debug::{to_repr}
 ///|
 /// Format `RecordingState` as its WebIDL string.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub impl Show for RecordingState with output(self, logger) {
+pub impl Show for RecordingState with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -347,7 +347,7 @@ pub extend MediaDeviceKind with @debug.Debug::{to_repr}
 ///|
 /// Format `MediaDeviceKind` as its WebIDL string.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub impl Show for MediaDeviceKind with output(self, logger) {
+pub impl Show for MediaDeviceKind with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -402,7 +402,7 @@ pub extend RTCBundlePolicy with @debug.Debug::{to_repr}
 ///|
 /// Format `RTCBundlePolicy` as its WebIDL string.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub impl Show for RTCBundlePolicy with output(self, logger) {
+pub impl Show for RTCBundlePolicy with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -456,7 +456,7 @@ pub extend RTCIceComponent with @debug.Debug::{to_repr}
 ///|
 /// Format `RTCIceComponent` as its WebIDL string.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub impl Show for RTCIceComponent with output(self, logger) {
+pub impl Show for RTCIceComponent with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -508,7 +508,7 @@ pub extend EndOfStreamError with @debug.Debug::{to_repr}
 ///|
 /// Format `EndOfStreamError` as its WebIDL string.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub impl Show for EndOfStreamError with output(self, logger) {
+pub impl Show for EndOfStreamError with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -559,7 +559,7 @@ pub extend RTCRtcpMuxPolicy with @debug.Debug::{to_repr}
 ///|
 /// Format `RTCRtcpMuxPolicy` as its WebIDL string.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub impl Show for RTCRtcpMuxPolicy with output(self, logger) {
+pub impl Show for RTCRtcpMuxPolicy with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -613,7 +613,7 @@ pub extend RTCSignalingState with @debug.Debug::{to_repr}
 ///|
 /// Format `RTCSignalingState` as its WebIDL string.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub impl Show for RTCSignalingState with output(self, logger) {
+pub impl Show for RTCSignalingState with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -675,7 +675,7 @@ pub extend RTCDataChannelState with @debug.Debug::{to_repr}
 ///|
 /// Format `RTCDataChannelState` as its WebIDL string.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub impl Show for RTCDataChannelState with output(self, logger) {
+pub impl Show for RTCDataChannelState with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -733,7 +733,7 @@ pub extend RTCIceCandidateType with @debug.Debug::{to_repr}
 ///|
 /// Format `RTCIceCandidateType` as its WebIDL string.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub impl Show for RTCIceCandidateType with output(self, logger) {
+pub impl Show for RTCIceCandidateType with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -790,7 +790,7 @@ pub extend RTCIceGatheringState with @debug.Debug::{to_repr}
 ///|
 /// Format `RTCIceGatheringState` as its WebIDL string.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub impl Show for RTCIceGatheringState with output(self, logger) {
+pub impl Show for RTCIceGatheringState with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -844,7 +844,7 @@ pub extend MediaStreamTrackState with @debug.Debug::{to_repr}
 ///|
 /// Format `MediaStreamTrackState` as its WebIDL string.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub impl Show for MediaStreamTrackState with output(self, logger) {
+pub impl Show for MediaStreamTrackState with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -901,7 +901,7 @@ pub extend RTCIceConnectionState with @debug.Debug::{to_repr}
 ///|
 /// Format `RTCIceConnectionState` as its WebIDL string.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub impl Show for RTCIceConnectionState with output(self, logger) {
+pub impl Show for RTCIceConnectionState with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -963,7 +963,7 @@ pub extend RTCIceTransportPolicy with @debug.Debug::{to_repr}
 ///|
 /// Format `RTCIceTransportPolicy` as its WebIDL string.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub impl Show for RTCIceTransportPolicy with output(self, logger) {
+pub impl Show for RTCIceTransportPolicy with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -1016,7 +1016,7 @@ pub extend RTCIceTcpCandidateType with @debug.Debug::{to_repr}
 ///|
 /// Format `RTCIceTcpCandidateType` as its WebIDL string.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub impl Show for RTCIceTcpCandidateType with output(self, logger) {
+pub impl Show for RTCIceTcpCandidateType with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -1028,7 +1028,9 @@ pub extend RTCIceTcpCandidateType with Show::{output}
 ///|
 /// Convert `RTCIceTcpCandidateType` to its JavaScript string value.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub fn RTCIceTcpCandidateType::to_string(self : RTCIceTcpCandidateType) -> String {
+pub fn RTCIceTcpCandidateType::to_string(
+  self : RTCIceTcpCandidateType,
+) -> String {
   match self {
     Active => "active"
     Passive => "passive"
@@ -1039,7 +1041,9 @@ pub fn RTCIceTcpCandidateType::to_string(self : RTCIceTcpCandidateType) -> Strin
 ///|
 /// Parse `RTCIceTcpCandidateType` from its JavaScript string value.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub fn RTCIceTcpCandidateType::from_string(s : String) -> RTCIceTcpCandidateType? {
+pub fn RTCIceTcpCandidateType::from_string(
+  s : String,
+) -> RTCIceTcpCandidateType? {
   match s {
     "active" => Some(Active)
     "passive" => Some(Passive)
@@ -1074,7 +1078,7 @@ pub extend RTCPeerConnectionState with @debug.Debug::{to_repr}
 ///|
 /// Format `RTCPeerConnectionState` as its WebIDL string.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub impl Show for RTCPeerConnectionState with output(self, logger) {
+pub impl Show for RTCPeerConnectionState with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -1086,7 +1090,9 @@ pub extend RTCPeerConnectionState with Show::{output}
 ///|
 /// Convert `RTCPeerConnectionState` to its JavaScript string value.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub fn RTCPeerConnectionState::to_string(self : RTCPeerConnectionState) -> String {
+pub fn RTCPeerConnectionState::to_string(
+  self : RTCPeerConnectionState,
+) -> String {
   match self {
     Closed => "closed"
     Failed => "failed"
@@ -1100,7 +1106,9 @@ pub fn RTCPeerConnectionState::to_string(self : RTCPeerConnectionState) -> Strin
 ///|
 /// Parse `RTCPeerConnectionState` from its JavaScript string value.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub fn RTCPeerConnectionState::from_string(s : String) -> RTCPeerConnectionState? {
+pub fn RTCPeerConnectionState::from_string(
+  s : String,
+) -> RTCPeerConnectionState? {
   match s {
     "closed" => Some(Closed)
     "failed" => Some(Failed)
@@ -1137,7 +1145,7 @@ pub extend RTCRtpTransceiverDirection with @debug.Debug::{to_repr}
 ///|
 /// Format `RTCRtpTransceiverDirection` as its WebIDL string.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub impl Show for RTCRtpTransceiverDirection with output(self, logger) {
+pub impl Show for RTCRtpTransceiverDirection with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -1149,7 +1157,9 @@ pub extend RTCRtpTransceiverDirection with Show::{output}
 ///|
 /// Convert `RTCRtpTransceiverDirection` to its JavaScript string value.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub fn RTCRtpTransceiverDirection::to_string(self : RTCRtpTransceiverDirection) -> String {
+pub fn RTCRtpTransceiverDirection::to_string(
+  self : RTCRtpTransceiverDirection,
+) -> String {
   match self {
     Sendrecv => "sendrecv"
     Sendonly => "sendonly"
@@ -1162,7 +1172,9 @@ pub fn RTCRtpTransceiverDirection::to_string(self : RTCRtpTransceiverDirection) 
 ///|
 /// Parse `RTCRtpTransceiverDirection` from its JavaScript string value.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub fn RTCRtpTransceiverDirection::from_string(s : String) -> RTCRtpTransceiverDirection? {
+pub fn RTCRtpTransceiverDirection::from_string(
+  s : String,
+) -> RTCRtpTransceiverDirection? {
   match s {
     "sendrecv" => Some(Sendrecv)
     "sendonly" => Some(Sendonly)
@@ -1196,7 +1208,7 @@ pub extend RTCIceServerTransportProtocol with @debug.Debug::{to_repr}
 ///|
 /// Format `RTCIceServerTransportProtocol` as its WebIDL string.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub impl Show for RTCIceServerTransportProtocol with output(self, logger) {
+pub impl Show for RTCIceServerTransportProtocol with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -1208,7 +1220,9 @@ pub extend RTCIceServerTransportProtocol with Show::{output}
 ///|
 /// Convert `RTCIceServerTransportProtocol` to its JavaScript string value.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub fn RTCIceServerTransportProtocol::to_string(self : RTCIceServerTransportProtocol) -> String {
+pub fn RTCIceServerTransportProtocol::to_string(
+  self : RTCIceServerTransportProtocol,
+) -> String {
   match self {
     Udp => "udp"
     Tcp => "tcp"
@@ -1219,7 +1233,9 @@ pub fn RTCIceServerTransportProtocol::to_string(self : RTCIceServerTransportProt
 ///|
 /// Parse `RTCIceServerTransportProtocol` from its JavaScript string value.
 /// Docs: https://w3c.github.io/mediacapture-main/
-pub fn RTCIceServerTransportProtocol::from_string(s : String) -> RTCIceServerTransportProtocol? {
+pub fn RTCIceServerTransportProtocol::from_string(
+  s : String,
+) -> RTCIceServerTransportProtocol? {
   match s {
     "udp" => Some(Udp)
     "tcp" => Some(Tcp)
@@ -1242,7 +1258,7 @@ pub fn BlobEvent::as_any(self : BlobEvent) -> @JsRuntime.Any = "%identity"
 ///|
 /// `BlobEvent` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BlobEvent
-pub impl @JsRuntime.JsValue for BlobEvent with as_any(self : BlobEvent) {
+pub impl @JsRuntime.JsValue for BlobEvent with fn as_any(self : BlobEvent) {
   self.as_any()
 }
 
@@ -1268,7 +1284,14 @@ pub fn[S : @JsRuntime.JsValue] BlobEvent::cast(value : S) -> BlobEvent? {
 }
 
 ///|
-extern "js" fn media_blobevent_new(type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, composed : @JsRuntime.Any, data : @JsRuntime.Any, timecode : @JsRuntime.Any) -> BlobEvent =
+extern "js" fn media_blobevent_new(
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  composed : @JsRuntime.Any,
+  data : @JsRuntime.Any,
+  timecode : @JsRuntime.Any,
+) -> BlobEvent =
   #| (type_, bubbles, cancelable, composed, data, timecode) => {
   #|   const _i = {};
   #|   if (bubbles !== undefined) _i.bubbles = bubbles;
@@ -1283,13 +1306,35 @@ extern "js" fn media_blobevent_new(type_ : String, bubbles : @JsRuntime.Any, can
 /// Creates a `BlobEvent` (`new BlobEvent(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BlobEvent/BlobEvent
-pub fn BlobEvent::new(type_ : String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, data~ : @Blob.Blob, timecode? : Double) -> BlobEvent raise @JsRuntime.JsError {
+pub fn BlobEvent::new(
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  composed? : Bool,
+  data~ : @Blob.Blob,
+  timecode? : Double,
+) -> BlobEvent raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_blobevent_new(type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(composed), @JsRuntime.any(data), @JsRuntime.from_option_undef(timecode))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        media_blobevent_new(
+          type_,
+          @JsRuntime.from_option_undef(bubbles),
+          @JsRuntime.from_option_undef(cancelable),
+          @JsRuntime.from_option_undef(composed),
+          @JsRuntime.any(data),
+          @JsRuntime.from_option_undef(timecode),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_blobevent_get_data(blobevent_self : BlobEvent) -> @Blob.Blob =
+extern "js" fn media_blobevent_get_data(
+  blobevent_self : BlobEvent,
+) -> @Blob.Blob =
   #| (blobevent_self) => blobevent_self.data
 
 ///|
@@ -1300,7 +1345,9 @@ pub fn BlobEvent::data(self : BlobEvent) -> @Blob.Blob {
 }
 
 ///|
-extern "js" fn media_blobevent_get_timecode(blobevent_self : BlobEvent) -> Double =
+extern "js" fn media_blobevent_get_timecode(
+  blobevent_self : BlobEvent,
+) -> Double =
   #| (blobevent_self) => blobevent_self.timecode
 
 ///|
@@ -1322,7 +1369,9 @@ pub fn BlobEvent::type_(self : BlobEvent) -> String {
 }
 
 ///|
-extern "js" fn media_blobevent_get_target(blobevent_self : BlobEvent) -> @JsRuntime.Any =
+extern "js" fn media_blobevent_get_target(
+  blobevent_self : BlobEvent,
+) -> @JsRuntime.Any =
   #| (blobevent_self) => blobevent_self.target
 
 ///|
@@ -1333,7 +1382,9 @@ pub fn BlobEvent::target(self : BlobEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn media_blobevent_get_src_element(blobevent_self : BlobEvent) -> @JsRuntime.Any =
+extern "js" fn media_blobevent_get_src_element(
+  blobevent_self : BlobEvent,
+) -> @JsRuntime.Any =
   #| (blobevent_self) => blobevent_self.srcElement
 
 ///|
@@ -1344,7 +1395,9 @@ pub fn BlobEvent::src_element(self : BlobEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn media_blobevent_get_current_target(blobevent_self : BlobEvent) -> @JsRuntime.Any =
+extern "js" fn media_blobevent_get_current_target(
+  blobevent_self : BlobEvent,
+) -> @JsRuntime.Any =
   #| (blobevent_self) => blobevent_self.currentTarget
 
 ///|
@@ -1355,43 +1408,63 @@ pub fn BlobEvent::current_target(self : BlobEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn media_blobevent_composed_path(blobevent_self : BlobEvent) -> FixedArray[@Event.EventTarget] =
+extern "js" fn media_blobevent_composed_path(
+  blobevent_self : BlobEvent,
+) -> FixedArray[@Event.EventTarget] =
   #| (blobevent_self) => blobevent_self.composedPath()
 
 ///|
 /// Calls `BlobEvent.prototype.composedPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BlobEvent/composedPath
-pub fn BlobEvent::composed_path(self : BlobEvent) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_blobevent_composed_path(self)) })))
+pub fn BlobEvent::composed_path(
+  self : BlobEvent,
+) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(media_blobevent_composed_path(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn media_blobevent_get_event_phase(blobevent_self : BlobEvent) -> @JsRuntime.Any =
+extern "js" fn media_blobevent_get_event_phase(
+  blobevent_self : BlobEvent,
+) -> @JsRuntime.Any =
   #| (blobevent_self) => ((blobevent_self.eventPhase) | 0)
 
 ///|
 /// Reads `BlobEvent.prototype.eventPhase`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BlobEvent/eventPhase
-pub fn BlobEvent::event_phase(self : BlobEvent) -> Int {
+pub fn BlobEvent::event_phase(self : BlobEvent) -> Int32 {
   @JsRuntime.to_int32(media_blobevent_get_event_phase(self))
 }
 
 ///|
-extern "js" fn media_blobevent_stop_propagation(blobevent_self : BlobEvent) -> Unit =
+extern "js" fn media_blobevent_stop_propagation(
+  blobevent_self : BlobEvent,
+) -> Unit =
   #| (blobevent_self) => blobevent_self.stopPropagation()
 
 ///|
 /// Calls `BlobEvent.prototype.stopPropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BlobEvent/stopPropagation
-pub fn BlobEvent::stop_propagation(self : BlobEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_blobevent_stop_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn BlobEvent::stop_propagation(
+  self : BlobEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_blobevent_stop_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_blobevent_get_cancel_bubble(blobevent_self : BlobEvent) -> Bool =
+extern "js" fn media_blobevent_get_cancel_bubble(
+  blobevent_self : BlobEvent,
+) -> Bool =
   #| (blobevent_self) => blobevent_self.cancelBubble
 
 ///|
@@ -1402,7 +1475,10 @@ pub fn BlobEvent::cancel_bubble(self : BlobEvent) -> Bool {
 }
 
 ///|
-extern "js" fn media_blobevent_set_cancel_bubble(blobevent_self : BlobEvent, value : Bool) -> Unit =
+extern "js" fn media_blobevent_set_cancel_bubble(
+  blobevent_self : BlobEvent,
+  value : Bool,
+) -> Unit =
   #| (blobevent_self, value) => { blobevent_self.cancelBubble = value; }
 
 ///|
@@ -1413,17 +1489,23 @@ pub fn BlobEvent::set_cancel_bubble(self : BlobEvent, value : Bool) -> Unit {
 }
 
 ///|
-extern "js" fn media_blobevent_stop_immediate_propagation(blobevent_self : BlobEvent) -> Unit =
+extern "js" fn media_blobevent_stop_immediate_propagation(
+  blobevent_self : BlobEvent,
+) -> Unit =
   #| (blobevent_self) => blobevent_self.stopImmediatePropagation()
 
 ///|
 /// Calls `BlobEvent.prototype.stopImmediatePropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BlobEvent/stopImmediatePropagation
-pub fn BlobEvent::stop_immediate_propagation(self : BlobEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_blobevent_stop_immediate_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn BlobEvent::stop_immediate_propagation(
+  self : BlobEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_blobevent_stop_immediate_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1438,7 +1520,9 @@ pub fn BlobEvent::bubbles(self : BlobEvent) -> Bool {
 }
 
 ///|
-extern "js" fn media_blobevent_get_cancelable(blobevent_self : BlobEvent) -> Bool =
+extern "js" fn media_blobevent_get_cancelable(
+  blobevent_self : BlobEvent,
+) -> Bool =
   #| (blobevent_self) => blobevent_self.cancelable
 
 ///|
@@ -1449,7 +1533,9 @@ pub fn BlobEvent::cancelable(self : BlobEvent) -> Bool {
 }
 
 ///|
-extern "js" fn media_blobevent_get_return_value(blobevent_self : BlobEvent) -> Bool =
+extern "js" fn media_blobevent_get_return_value(
+  blobevent_self : BlobEvent,
+) -> Bool =
   #| (blobevent_self) => blobevent_self.returnValue
 
 ///|
@@ -1460,7 +1546,10 @@ pub fn BlobEvent::return_value(self : BlobEvent) -> Bool {
 }
 
 ///|
-extern "js" fn media_blobevent_set_return_value(blobevent_self : BlobEvent, value : Bool) -> Unit =
+extern "js" fn media_blobevent_set_return_value(
+  blobevent_self : BlobEvent,
+  value : Bool,
+) -> Unit =
   #| (blobevent_self, value) => { blobevent_self.returnValue = value; }
 
 ///|
@@ -1471,21 +1560,29 @@ pub fn BlobEvent::set_return_value(self : BlobEvent, value : Bool) -> Unit {
 }
 
 ///|
-extern "js" fn media_blobevent_prevent_default(blobevent_self : BlobEvent) -> Unit =
+extern "js" fn media_blobevent_prevent_default(
+  blobevent_self : BlobEvent,
+) -> Unit =
   #| (blobevent_self) => blobevent_self.preventDefault()
 
 ///|
 /// Calls `BlobEvent.prototype.preventDefault()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BlobEvent/preventDefault
-pub fn BlobEvent::prevent_default(self : BlobEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_blobevent_prevent_default(self)
-    @JsRuntime.undefined()
-  }))
+pub fn BlobEvent::prevent_default(
+  self : BlobEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_blobevent_prevent_default(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_blobevent_get_default_prevented(blobevent_self : BlobEvent) -> Bool =
+extern "js" fn media_blobevent_get_default_prevented(
+  blobevent_self : BlobEvent,
+) -> Bool =
   #| (blobevent_self) => blobevent_self.defaultPrevented
 
 ///|
@@ -1507,7 +1604,9 @@ pub fn BlobEvent::composed(self : BlobEvent) -> Bool {
 }
 
 ///|
-extern "js" fn media_blobevent_get_is_trusted(blobevent_self : BlobEvent) -> Bool =
+extern "js" fn media_blobevent_get_is_trusted(
+  blobevent_self : BlobEvent,
+) -> Bool =
   #| (blobevent_self) => blobevent_self.isTrusted
 
 ///|
@@ -1518,7 +1617,9 @@ pub fn BlobEvent::is_trusted(self : BlobEvent) -> Bool {
 }
 
 ///|
-extern "js" fn media_blobevent_get_time_stamp(blobevent_self : BlobEvent) -> Double =
+extern "js" fn media_blobevent_get_time_stamp(
+  blobevent_self : BlobEvent,
+) -> Double =
   #| (blobevent_self) => blobevent_self.timeStamp
 
 ///|
@@ -1529,17 +1630,34 @@ pub fn BlobEvent::time_stamp(self : BlobEvent) -> Double {
 }
 
 ///|
-extern "js" fn media_blobevent_init_event(blobevent_self : BlobEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any) -> Unit =
+extern "js" fn media_blobevent_init_event(
+  blobevent_self : BlobEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+) -> Unit =
   #| (blobevent_self, type_, bubbles, cancelable) => blobevent_self.initEvent(type_, bubbles, cancelable)
 
 ///|
 /// Calls `BlobEvent.prototype.initEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BlobEvent/initEvent
-pub fn BlobEvent::init_event(self : BlobEvent, type_ : String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_blobevent_init_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable))
-    @JsRuntime.undefined()
-  }))
+pub fn BlobEvent::init_event(
+  self : BlobEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_blobevent_init_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1556,7 +1674,7 @@ pub fn MediaSource::as_any(self : MediaSource) -> @JsRuntime.Any = "%identity"
 ///|
 /// `MediaSource` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaSource
-pub impl @JsRuntime.JsValue for MediaSource with as_any(self : MediaSource) {
+pub impl @JsRuntime.JsValue for MediaSource with fn as_any(self : MediaSource) {
   self.as_any()
 }
 
@@ -1568,8 +1686,17 @@ pub fn MediaSource::as_event_target(self : MediaSource) -> @Event.EventTarget = 
 ///|
 /// Subscribe to `type_` events on this `MediaSource` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaSource
-pub fn MediaSource::on(self : MediaSource, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn MediaSource::on(
+  self : MediaSource,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -1604,12 +1731,17 @@ extern "js" fn media_mediasource_new() -> MediaSource =
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaSource/MediaSource
 pub fn MediaSource::new() -> MediaSource raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_mediasource_new()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_mediasource_new()) }),
+  )
 }
 
 // skip MediaSource.handle: unknown interface MediaSourceHandle
+
 ///|
-extern "js" fn media_mediasource_get_source_buffers(mediasource_self : MediaSource) -> SourceBufferList =
+extern "js" fn media_mediasource_get_source_buffers(
+  mediasource_self : MediaSource,
+) -> SourceBufferList =
   #| (mediasource_self) => mediasource_self.sourceBuffers
 
 ///|
@@ -1620,29 +1752,40 @@ pub fn MediaSource::source_buffers(self : MediaSource) -> SourceBufferList {
 }
 
 ///|
-extern "js" fn media_mediasource_get_active_source_buffers(mediasource_self : MediaSource) -> SourceBufferList =
+extern "js" fn media_mediasource_get_active_source_buffers(
+  mediasource_self : MediaSource,
+) -> SourceBufferList =
   #| (mediasource_self) => mediasource_self.activeSourceBuffers
 
 ///|
 /// Reads `MediaSource.prototype.activeSourceBuffers`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaSource/activeSourceBuffers
-pub fn MediaSource::active_source_buffers(self : MediaSource) -> SourceBufferList {
+pub fn MediaSource::active_source_buffers(
+  self : MediaSource,
+) -> SourceBufferList {
   media_mediasource_get_active_source_buffers(self)
 }
 
 ///|
-extern "js" fn media_mediasource_get_ready_state(mediasource_self : MediaSource) -> String =
+extern "js" fn media_mediasource_get_ready_state(
+  mediasource_self : MediaSource,
+) -> String =
   #| (mediasource_self) => mediasource_self.readyState
 
 ///|
 /// Reads `MediaSource.prototype.readyState`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaSource/readyState
 pub fn MediaSource::ready_state(self : MediaSource) -> ReadyState {
-  (match ReadyState::from_string(media_mediasource_get_ready_state(self)) { Some(v) => v; None => abort("unexpected ReadyState") })
+  match ReadyState::from_string(media_mediasource_get_ready_state(self)) {
+    Some(v) => v
+    None => abort("unexpected ReadyState")
+  }
 }
 
 ///|
-extern "js" fn media_mediasource_get_duration(mediasource_self : MediaSource) -> Double =
+extern "js" fn media_mediasource_get_duration(
+  mediasource_self : MediaSource,
+) -> Double =
   #| (mediasource_self) => mediasource_self.duration
 
 ///|
@@ -1653,7 +1796,10 @@ pub fn MediaSource::duration(self : MediaSource) -> Double {
 }
 
 ///|
-extern "js" fn media_mediasource_set_duration(mediasource_self : MediaSource, value : Double) -> Unit =
+extern "js" fn media_mediasource_set_duration(
+  mediasource_self : MediaSource,
+  value : Double,
+) -> Unit =
   #| (mediasource_self, value) => { mediasource_self.duration = value; }
 
 ///|
@@ -1664,114 +1810,181 @@ pub fn MediaSource::set_duration(self : MediaSource, value : Double) -> Unit {
 }
 
 ///|
-extern "js" fn media_mediasource_set_onsourceopen(mediasource_self : MediaSource, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediasource_set_onsourceopen(
+  mediasource_self : MediaSource,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (mediasource_self, value) => { mediasource_self.onsourceopen = value; }
 
 ///|
 /// Sets `MediaSource.prototype.onsourceopen`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaSource/onsourceopen
-pub fn MediaSource::set_onsourceopen(self : MediaSource, value : (@Event.Event) -> Unit) -> Unit {
+pub fn MediaSource::set_onsourceopen(
+  self : MediaSource,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_mediasource_set_onsourceopen(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn media_mediasource_set_onsourceended(mediasource_self : MediaSource, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediasource_set_onsourceended(
+  mediasource_self : MediaSource,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (mediasource_self, value) => { mediasource_self.onsourceended = value; }
 
 ///|
 /// Sets `MediaSource.prototype.onsourceended`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaSource/onsourceended
-pub fn MediaSource::set_onsourceended(self : MediaSource, value : (@Event.Event) -> Unit) -> Unit {
+pub fn MediaSource::set_onsourceended(
+  self : MediaSource,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_mediasource_set_onsourceended(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn media_mediasource_set_onsourceclose(mediasource_self : MediaSource, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediasource_set_onsourceclose(
+  mediasource_self : MediaSource,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (mediasource_self, value) => { mediasource_self.onsourceclose = value; }
 
 ///|
 /// Sets `MediaSource.prototype.onsourceclose`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaSource/onsourceclose
-pub fn MediaSource::set_onsourceclose(self : MediaSource, value : (@Event.Event) -> Unit) -> Unit {
+pub fn MediaSource::set_onsourceclose(
+  self : MediaSource,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_mediasource_set_onsourceclose(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn media_mediasource_get_can_construct_in_dedicated_worker(mediasource_self : MediaSource) -> Bool =
+extern "js" fn media_mediasource_get_can_construct_in_dedicated_worker(
+  mediasource_self : MediaSource,
+) -> Bool =
   #| (mediasource_self) => mediasource_self.canConstructInDedicatedWorker
 
 ///|
 /// Reads `MediaSource.prototype.canConstructInDedicatedWorker`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaSource/canConstructInDedicatedWorker
-pub fn MediaSource::can_construct_in_dedicated_worker(self : MediaSource) -> Bool {
+pub fn MediaSource::can_construct_in_dedicated_worker(
+  self : MediaSource,
+) -> Bool {
   media_mediasource_get_can_construct_in_dedicated_worker(self)
 }
 
 ///|
-extern "js" fn media_mediasource_add_source_buffer(mediasource_self : MediaSource, type_ : String) -> SourceBuffer =
+extern "js" fn media_mediasource_add_source_buffer(
+  mediasource_self : MediaSource,
+  type_ : String,
+) -> SourceBuffer =
   #| (mediasource_self, type_) => mediasource_self.addSourceBuffer(type_)
 
 ///|
 /// Calls `MediaSource.prototype.addSourceBuffer()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaSource/addSourceBuffer
-pub fn MediaSource::add_source_buffer(self : MediaSource, type_ : String) -> SourceBuffer raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_mediasource_add_source_buffer(self, type_)) }))
+pub fn MediaSource::add_source_buffer(
+  self : MediaSource,
+  type_ : String,
+) -> SourceBuffer raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(media_mediasource_add_source_buffer(self, type_))
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediasource_remove_source_buffer(mediasource_self : MediaSource, source_buffer : SourceBuffer) -> Unit =
+extern "js" fn media_mediasource_remove_source_buffer(
+  mediasource_self : MediaSource,
+  source_buffer : SourceBuffer,
+) -> Unit =
   #| (mediasource_self, source_buffer) => mediasource_self.removeSourceBuffer(source_buffer)
 
 ///|
 /// Calls `MediaSource.prototype.removeSourceBuffer()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaSource/removeSourceBuffer
-pub fn MediaSource::remove_source_buffer(self : MediaSource, source_buffer : SourceBuffer) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_mediasource_remove_source_buffer(self, source_buffer)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaSource::remove_source_buffer(
+  self : MediaSource,
+  source_buffer : SourceBuffer,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_mediasource_remove_source_buffer(self, source_buffer)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediasource_end_of_stream(mediasource_self : MediaSource, error : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediasource_end_of_stream(
+  mediasource_self : MediaSource,
+  error : @JsRuntime.Any,
+) -> Unit =
   #| (mediasource_self, error) => mediasource_self.endOfStream(error)
 
 ///|
 /// Calls `MediaSource.prototype.endOfStream()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaSource/endOfStream
-pub fn MediaSource::end_of_stream(self : MediaSource, error? : EndOfStreamError) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_mediasource_end_of_stream(self, @JsRuntime.from_option_undef(error.map(fn(v) { v.to_string() })))
-    @JsRuntime.undefined()
-  }))
+pub fn MediaSource::end_of_stream(
+  self : MediaSource,
+  error? : EndOfStreamError,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_mediasource_end_of_stream(
+        self,
+        @JsRuntime.from_option_undef(error.map(fn(v) { v.to_string() })),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediasource_set_live_seekable_range(mediasource_self : MediaSource, start : Double, end : Double) -> Unit =
+extern "js" fn media_mediasource_set_live_seekable_range(
+  mediasource_self : MediaSource,
+  start : Double,
+  end : Double,
+) -> Unit =
   #| (mediasource_self, start, end) => mediasource_self.setLiveSeekableRange(start, end)
 
 ///|
 /// Calls `MediaSource.prototype.setLiveSeekableRange()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaSource/setLiveSeekableRange
-pub fn MediaSource::set_live_seekable_range(self : MediaSource, start : Double, end : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_mediasource_set_live_seekable_range(self, start, end)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaSource::set_live_seekable_range(
+  self : MediaSource,
+  start : Double,
+  end : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_mediasource_set_live_seekable_range(self, start, end)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediasource_clear_live_seekable_range(mediasource_self : MediaSource) -> Unit =
+extern "js" fn media_mediasource_clear_live_seekable_range(
+  mediasource_self : MediaSource,
+) -> Unit =
   #| (mediasource_self) => mediasource_self.clearLiveSeekableRange()
 
 ///|
 /// Calls `MediaSource.prototype.clearLiveSeekableRange()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaSource/clearLiveSeekableRange
-pub fn MediaSource::clear_live_seekable_range(self : MediaSource) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_mediasource_clear_live_seekable_range(self)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaSource::clear_live_seekable_range(
+  self : MediaSource,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_mediasource_clear_live_seekable_range(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1782,13 +1995,27 @@ extern "js" fn media_mediasource_is_type_supported(type_ : String) -> Bool =
 /// Calls `MediaSource.isTypeSupported()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaSource/isTypeSupported_static
-pub fn MediaSource::is_type_supported(type_ : String) -> Bool raise @JsRuntime.JsError {
+pub fn MediaSource::is_type_supported(
+  type_ : String,
+) -> Bool raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_mediasource_is_type_supported(type_)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(media_mediasource_is_type_supported(type_))
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediasource_add_event_listener(mediasource_self : MediaSource, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediasource_add_event_listener(
+  mediasource_self : MediaSource,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (mediasource_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1801,15 +2028,38 @@ extern "js" fn media_mediasource_add_event_listener(mediasource_self : MediaSour
 ///|
 /// Calls `MediaSource.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaSource/addEventListener
-pub fn MediaSource::add_event_listener(self : MediaSource, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_mediasource_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn MediaSource::add_event_listener(
+  self : MediaSource,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_mediasource_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediasource_remove_event_listener(mediasource_self : MediaSource, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediasource_remove_event_listener(
+  mediasource_self : MediaSource,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (mediasource_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1819,22 +2069,44 @@ extern "js" fn media_mediasource_remove_event_listener(mediasource_self : MediaS
 ///|
 /// Calls `MediaSource.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaSource/removeEventListener
-pub fn MediaSource::remove_event_listener(self : MediaSource, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_mediasource_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn MediaSource::remove_event_listener(
+  self : MediaSource,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_mediasource_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediasource_dispatch_event(mediasource_self : MediaSource, event : @Event.Event) -> Bool =
+extern "js" fn media_mediasource_dispatch_event(
+  mediasource_self : MediaSource,
+  event : @Event.Event,
+) -> Bool =
   #| (mediasource_self, event) => mediasource_self.dispatchEvent(event)
 
 ///|
 /// Calls `MediaSource.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaSource/dispatchEvent
-pub fn MediaSource::dispatch_event(self : MediaSource, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_mediasource_dispatch_event(self, event)) }))
+pub fn MediaSource::dispatch_event(
+  self : MediaSource,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(media_mediasource_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -1851,7 +2123,7 @@ pub fn MediaStream::as_any(self : MediaStream) -> @JsRuntime.Any = "%identity"
 ///|
 /// `MediaStream` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStream
-pub impl @JsRuntime.JsValue for MediaStream with as_any(self : MediaStream) {
+pub impl @JsRuntime.JsValue for MediaStream with fn as_any(self : MediaStream) {
   self.as_any()
 }
 
@@ -1863,8 +2135,17 @@ pub fn MediaStream::as_event_target(self : MediaStream) -> @Event.EventTarget = 
 ///|
 /// Subscribe to `type_` events on this `MediaStream` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStream
-pub fn MediaStream::on(self : MediaStream, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn MediaStream::on(
+  self : MediaStream,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -1899,37 +2180,59 @@ extern "js" fn media_mediastream_new() -> MediaStream =
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/MediaStream
 pub fn MediaStream::new() -> MediaStream raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_mediastream_new()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_mediastream_new()) }),
+  )
 }
 
 ///|
-extern "js" fn media_mediastream_new_media_stream(stream : MediaStream) -> MediaStream =
+extern "js" fn media_mediastream_new_media_stream(
+  stream : MediaStream,
+) -> MediaStream =
   #| (stream) => new MediaStream(stream)
 
 ///|
 /// Creates a `MediaStream` (`new MediaStream(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/MediaStream
-pub fn MediaStream::from_media_stream(stream : MediaStream) -> MediaStream raise @JsRuntime.JsError {
+pub fn MediaStream::from_media_stream(
+  stream : MediaStream,
+) -> MediaStream raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_mediastream_new_media_stream(stream)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(media_mediastream_new_media_stream(stream))
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediastream_new_with_tracks(tracks : FixedArray[MediaStreamTrack]) -> MediaStream =
+extern "js" fn media_mediastream_new_with_tracks(
+  tracks : FixedArray[MediaStreamTrack],
+) -> MediaStream =
   #| (tracks) => new MediaStream(tracks)
 
 ///|
 /// Creates a `MediaStream` (`new MediaStream(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/MediaStream
-pub fn MediaStream::from_tracks(tracks : ArrayView[MediaStreamTrack]) -> MediaStream raise @JsRuntime.JsError {
+pub fn MediaStream::from_tracks(
+  tracks : ArrayView[MediaStreamTrack],
+) -> MediaStream raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_mediastream_new_with_tracks(FixedArray::from_array(tracks))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        media_mediastream_new_with_tracks(FixedArray::from_array(tracks)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediastream_get_id(mediastream_self : MediaStream) -> String =
+extern "js" fn media_mediastream_get_id(
+  mediastream_self : MediaStream,
+) -> String =
   #| (mediastream_self) => mediastream_self.id
 
 ///|
@@ -1940,90 +2243,158 @@ pub fn MediaStream::id(self : MediaStream) -> String {
 }
 
 ///|
-extern "js" fn media_mediastream_get_audio_tracks(mediastream_self : MediaStream) -> FixedArray[MediaStreamTrack] =
+extern "js" fn media_mediastream_get_audio_tracks(
+  mediastream_self : MediaStream,
+) -> FixedArray[MediaStreamTrack] =
   #| (mediastream_self) => mediastream_self.getAudioTracks()
 
 ///|
 /// Calls `MediaStream.prototype.getAudioTracks()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/getAudioTracks
-pub fn MediaStream::get_audio_tracks(self : MediaStream) -> Array[MediaStreamTrack] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_mediastream_get_audio_tracks(self)) })))
+pub fn MediaStream::get_audio_tracks(
+  self : MediaStream,
+) -> Array[MediaStreamTrack] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(media_mediastream_get_audio_tracks(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn media_mediastream_get_video_tracks(mediastream_self : MediaStream) -> FixedArray[MediaStreamTrack] =
+extern "js" fn media_mediastream_get_video_tracks(
+  mediastream_self : MediaStream,
+) -> FixedArray[MediaStreamTrack] =
   #| (mediastream_self) => mediastream_self.getVideoTracks()
 
 ///|
 /// Calls `MediaStream.prototype.getVideoTracks()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/getVideoTracks
-pub fn MediaStream::get_video_tracks(self : MediaStream) -> Array[MediaStreamTrack] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_mediastream_get_video_tracks(self)) })))
+pub fn MediaStream::get_video_tracks(
+  self : MediaStream,
+) -> Array[MediaStreamTrack] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(media_mediastream_get_video_tracks(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn media_mediastream_get_tracks(mediastream_self : MediaStream) -> FixedArray[MediaStreamTrack] =
+extern "js" fn media_mediastream_get_tracks(
+  mediastream_self : MediaStream,
+) -> FixedArray[MediaStreamTrack] =
   #| (mediastream_self) => mediastream_self.getTracks()
 
 ///|
 /// Calls `MediaStream.prototype.getTracks()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/getTracks
-pub fn MediaStream::get_tracks(self : MediaStream) -> Array[MediaStreamTrack] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_mediastream_get_tracks(self)) })))
+pub fn MediaStream::get_tracks(
+  self : MediaStream,
+) -> Array[MediaStreamTrack] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(media_mediastream_get_tracks(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn media_mediastream_get_track_by_id(mediastream_self : MediaStream, track_id : String) -> @JsRuntime.Any =
+extern "js" fn media_mediastream_get_track_by_id(
+  mediastream_self : MediaStream,
+  track_id : String,
+) -> @JsRuntime.Any =
   #| (mediastream_self, track_id) => mediastream_self.getTrackById(track_id)
 
 ///|
 /// Calls `MediaStream.prototype.getTrackById()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/getTrackById
-pub fn MediaStream::get_track_by_id(self : MediaStream, track_id : String) -> MediaStreamTrack? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_mediastream_get_track_by_id(self, track_id)) })))
+pub fn MediaStream::get_track_by_id(
+  self : MediaStream,
+  track_id : String,
+) -> MediaStreamTrack? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(media_mediastream_get_track_by_id(self, track_id))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn media_mediastream_add_track(mediastream_self : MediaStream, track : MediaStreamTrack) -> Unit =
+extern "js" fn media_mediastream_add_track(
+  mediastream_self : MediaStream,
+  track : MediaStreamTrack,
+) -> Unit =
   #| (mediastream_self, track) => mediastream_self.addTrack(track)
 
 ///|
 /// Calls `MediaStream.prototype.addTrack()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/addTrack
-pub fn MediaStream::add_track(self : MediaStream, track : MediaStreamTrack) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_mediastream_add_track(self, track)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaStream::add_track(
+  self : MediaStream,
+  track : MediaStreamTrack,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_mediastream_add_track(self, track)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediastream_remove_track(mediastream_self : MediaStream, track : MediaStreamTrack) -> Unit =
+extern "js" fn media_mediastream_remove_track(
+  mediastream_self : MediaStream,
+  track : MediaStreamTrack,
+) -> Unit =
   #| (mediastream_self, track) => mediastream_self.removeTrack(track)
 
 ///|
 /// Calls `MediaStream.prototype.removeTrack()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/removeTrack
-pub fn MediaStream::remove_track(self : MediaStream, track : MediaStreamTrack) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_mediastream_remove_track(self, track)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaStream::remove_track(
+  self : MediaStream,
+  track : MediaStreamTrack,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_mediastream_remove_track(self, track)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediastream_clone(mediastream_self : MediaStream) -> MediaStream =
+extern "js" fn media_mediastream_clone(
+  mediastream_self : MediaStream,
+) -> MediaStream =
   #| (mediastream_self) => mediastream_self.clone()
 
 ///|
 /// Calls `MediaStream.prototype.clone()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/clone
-pub fn MediaStream::clone(self : MediaStream) -> MediaStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_mediastream_clone(self)) }))
+pub fn MediaStream::clone(
+  self : MediaStream,
+) -> MediaStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(media_mediastream_clone(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediastream_get_active(mediastream_self : MediaStream) -> Bool =
+extern "js" fn media_mediastream_get_active(
+  mediastream_self : MediaStream,
+) -> Bool =
   #| (mediastream_self) => mediastream_self.active
 
 ///|
@@ -2034,29 +2405,49 @@ pub fn MediaStream::active(self : MediaStream) -> Bool {
 }
 
 ///|
-extern "js" fn media_mediastream_set_onaddtrack(mediastream_self : MediaStream, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediastream_set_onaddtrack(
+  mediastream_self : MediaStream,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (mediastream_self, value) => { mediastream_self.onaddtrack = value; }
 
 ///|
 /// Sets `MediaStream.prototype.onaddtrack`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/onaddtrack
-pub fn MediaStream::set_onaddtrack(self : MediaStream, value : (@Event.Event) -> Unit) -> Unit {
+pub fn MediaStream::set_onaddtrack(
+  self : MediaStream,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_mediastream_set_onaddtrack(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn media_mediastream_set_onremovetrack(mediastream_self : MediaStream, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediastream_set_onremovetrack(
+  mediastream_self : MediaStream,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (mediastream_self, value) => { mediastream_self.onremovetrack = value; }
 
 ///|
 /// Sets `MediaStream.prototype.onremovetrack`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/onremovetrack
-pub fn MediaStream::set_onremovetrack(self : MediaStream, value : (@Event.Event) -> Unit) -> Unit {
+pub fn MediaStream::set_onremovetrack(
+  self : MediaStream,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_mediastream_set_onremovetrack(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn media_mediastream_add_event_listener(mediastream_self : MediaStream, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediastream_add_event_listener(
+  mediastream_self : MediaStream,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (mediastream_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2069,15 +2460,38 @@ extern "js" fn media_mediastream_add_event_listener(mediastream_self : MediaStre
 ///|
 /// Calls `MediaStream.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/addEventListener
-pub fn MediaStream::add_event_listener(self : MediaStream, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_mediastream_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn MediaStream::add_event_listener(
+  self : MediaStream,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_mediastream_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediastream_remove_event_listener(mediastream_self : MediaStream, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediastream_remove_event_listener(
+  mediastream_self : MediaStream,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (mediastream_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2087,22 +2501,44 @@ extern "js" fn media_mediastream_remove_event_listener(mediastream_self : MediaS
 ///|
 /// Calls `MediaStream.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/removeEventListener
-pub fn MediaStream::remove_event_listener(self : MediaStream, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_mediastream_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn MediaStream::remove_event_listener(
+  self : MediaStream,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_mediastream_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediastream_dispatch_event(mediastream_self : MediaStream, event : @Event.Event) -> Bool =
+extern "js" fn media_mediastream_dispatch_event(
+  mediastream_self : MediaStream,
+  event : @Event.Event,
+) -> Bool =
   #| (mediastream_self, event) => mediastream_self.dispatchEvent(event)
 
 ///|
 /// Calls `MediaStream.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/dispatchEvent
-pub fn MediaStream::dispatch_event(self : MediaStream, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_mediastream_dispatch_event(self, event)) }))
+pub fn MediaStream::dispatch_event(
+  self : MediaStream,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(media_mediastream_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -2119,7 +2555,7 @@ pub fn MediaDevices::as_any(self : MediaDevices) -> @JsRuntime.Any = "%identity"
 ///|
 /// `MediaDevices` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices
-pub impl @JsRuntime.JsValue for MediaDevices with as_any(self : MediaDevices) {
+pub impl @JsRuntime.JsValue for MediaDevices with fn as_any(self : MediaDevices) {
   self.as_any()
 }
 
@@ -2131,8 +2567,17 @@ pub fn MediaDevices::as_event_target(self : MediaDevices) -> @Event.EventTarget 
 ///|
 /// Subscribe to `type_` events on this `MediaDevices` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices
-pub fn MediaDevices::on(self : MediaDevices, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn MediaDevices::on(
+  self : MediaDevices,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -2158,40 +2603,64 @@ pub fn[S : @JsRuntime.JsValue] MediaDevices::cast(value : S) -> MediaDevices? {
 }
 
 ///|
-extern "js" fn media_mediadevices_set_ondevicechange(mediadevices_self : MediaDevices, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediadevices_set_ondevicechange(
+  mediadevices_self : MediaDevices,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (mediadevices_self, value) => { mediadevices_self.ondevicechange = value; }
 
 ///|
 /// Sets `MediaDevices.prototype.ondevicechange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/ondevicechange
-pub fn MediaDevices::set_ondevicechange(self : MediaDevices, value : (@Event.Event) -> Unit) -> Unit {
+pub fn MediaDevices::set_ondevicechange(
+  self : MediaDevices,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_mediadevices_set_ondevicechange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn media_mediadevices_enumerate_devices(mediadevices_self : MediaDevices) -> @JsRuntime.Promise[FixedArray[MediaDeviceInfo]] =
+extern "js" fn media_mediadevices_enumerate_devices(
+  mediadevices_self : MediaDevices,
+) -> @JsRuntime.Promise[FixedArray[MediaDeviceInfo]] =
   #| (mediadevices_self) => mediadevices_self.enumerateDevices()
 
 ///|
 /// Calls `MediaDevices.prototype.enumerateDevices()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/enumerateDevices
-pub async fn MediaDevices::enumerate_devices(self : MediaDevices) -> Array[MediaDeviceInfo] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.try_promise(fn() { media_mediadevices_enumerate_devices(self) }).wait())
+pub async fn MediaDevices::enumerate_devices(
+  self : MediaDevices,
+) -> Array[MediaDeviceInfo] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.try_promise(fn() { media_mediadevices_enumerate_devices(self) }).wait(),
+  )
 }
 
 ///|
-extern "js" fn media_mediadevices_get_supported_constraints(mediadevices_self : MediaDevices) -> @JsRuntime.Any =
+extern "js" fn media_mediadevices_get_supported_constraints(
+  mediadevices_self : MediaDevices,
+) -> @JsRuntime.Any =
   #| (mediadevices_self) => mediadevices_self.getSupportedConstraints()
 
 ///|
 /// Calls `MediaDevices.prototype.getSupportedConstraints()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getSupportedConstraints
-pub fn MediaDevices::get_supported_constraints(self : MediaDevices) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_mediadevices_get_supported_constraints(self)) }))
+pub fn MediaDevices::get_supported_constraints(
+  self : MediaDevices,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(media_mediadevices_get_supported_constraints(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediadevices_get_user_media(mediadevices_self : MediaDevices, video : @JsRuntime.Any, audio : @JsRuntime.Any) -> @JsRuntime.Promise[MediaStream] =
+extern "js" fn media_mediadevices_get_user_media(
+  mediadevices_self : MediaDevices,
+  video : @JsRuntime.Any,
+  audio : @JsRuntime.Any,
+) -> @JsRuntime.Promise[MediaStream] =
   #| (mediadevices_self, video, audio) => {
   #|   let _i;
   #|   if (video !== undefined) (_i || (_i = {})).video = video;
@@ -2202,12 +2671,30 @@ extern "js" fn media_mediadevices_get_user_media(mediadevices_self : MediaDevice
 ///|
 /// Calls `MediaDevices.prototype.getUserMedia()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia
-pub async fn MediaDevices::get_user_media(self : MediaDevices, video? : @JsRuntime.Any, audio? : @JsRuntime.Any) -> MediaStream raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { media_mediadevices_get_user_media(self, @JsRuntime.from_option_undef(video), @JsRuntime.from_option_undef(audio)) }).wait()
+pub async fn MediaDevices::get_user_media(
+  self : MediaDevices,
+  video? : @JsRuntime.Any,
+  audio? : @JsRuntime.Any,
+) -> MediaStream raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    media_mediadevices_get_user_media(
+      self,
+      @JsRuntime.from_option_undef(video),
+      @JsRuntime.from_option_undef(audio),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn media_mediadevices_add_event_listener(mediadevices_self : MediaDevices, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediadevices_add_event_listener(
+  mediadevices_self : MediaDevices,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (mediadevices_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2220,15 +2707,38 @@ extern "js" fn media_mediadevices_add_event_listener(mediadevices_self : MediaDe
 ///|
 /// Calls `MediaDevices.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/addEventListener
-pub fn MediaDevices::add_event_listener(self : MediaDevices, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_mediadevices_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn MediaDevices::add_event_listener(
+  self : MediaDevices,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_mediadevices_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediadevices_remove_event_listener(mediadevices_self : MediaDevices, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediadevices_remove_event_listener(
+  mediadevices_self : MediaDevices,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (mediadevices_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2238,22 +2748,44 @@ extern "js" fn media_mediadevices_remove_event_listener(mediadevices_self : Medi
 ///|
 /// Calls `MediaDevices.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/removeEventListener
-pub fn MediaDevices::remove_event_listener(self : MediaDevices, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_mediadevices_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn MediaDevices::remove_event_listener(
+  self : MediaDevices,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_mediadevices_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediadevices_dispatch_event(mediadevices_self : MediaDevices, event : @Event.Event) -> Bool =
+extern "js" fn media_mediadevices_dispatch_event(
+  mediadevices_self : MediaDevices,
+  event : @Event.Event,
+) -> Bool =
   #| (mediadevices_self, event) => mediadevices_self.dispatchEvent(event)
 
 ///|
 /// Calls `MediaDevices.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/dispatchEvent
-pub fn MediaDevices::dispatch_event(self : MediaDevices, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_mediadevices_dispatch_event(self, event)) }))
+pub fn MediaDevices::dispatch_event(
+  self : MediaDevices,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(media_mediadevices_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -2270,7 +2802,7 @@ pub fn RTCRtpSender::as_any(self : RTCRtpSender) -> @JsRuntime.Any = "%identity"
 ///|
 /// `RTCRtpSender` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCRtpSender
-pub impl @JsRuntime.JsValue for RTCRtpSender with as_any(self : RTCRtpSender) {
+pub impl @JsRuntime.JsValue for RTCRtpSender with fn as_any(self : RTCRtpSender) {
   self.as_any()
 }
 
@@ -2291,7 +2823,9 @@ pub fn[S : @JsRuntime.JsValue] RTCRtpSender::cast(value : S) -> RTCRtpSender? {
 }
 
 ///|
-extern "js" fn media_rtcrtpsender_get_track(rtcrtpsender_self : RTCRtpSender) -> @JsRuntime.Any =
+extern "js" fn media_rtcrtpsender_get_track(
+  rtcrtpsender_self : RTCRtpSender,
+) -> @JsRuntime.Any =
   #| (rtcrtpsender_self) => rtcrtpsender_self.track
 
 ///|
@@ -2302,21 +2836,40 @@ pub fn RTCRtpSender::track(self : RTCRtpSender) -> MediaStreamTrack? {
 }
 
 // skip RTCRtpSender.transport: unknown interface RTCDtlsTransport
+
 ///|
-extern "js" fn media_rtcrtpsender_get_capabilities(kind : String) -> @JsRuntime.Any =
+extern "js" fn media_rtcrtpsender_get_capabilities(
+  kind : String,
+) -> @JsRuntime.Any =
   #| (kind) => RTCRtpSender.getCapabilities(kind)
 
 ///|
 /// Calls `RTCRtpSender.getCapabilities()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCRtpSender/getCapabilities_static
-pub fn RTCRtpSender::get_capabilities(kind : String) -> @JsRuntime.Any? raise @JsRuntime.JsError {
+pub fn RTCRtpSender::get_capabilities(
+  kind : String,
+) -> @JsRuntime.Any? raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_rtcrtpsender_get_capabilities(kind)) })))
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(media_rtcrtpsender_get_capabilities(kind))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn media_rtcrtpsender_set_parameters(rtcrtpsender_self : RTCRtpSender, header_extensions : @JsRuntime.Any, rtcp : @JsRuntime.Any, codecs : @JsRuntime.Any, transaction_id : @JsRuntime.Any, encodings : @JsRuntime.Any, set_parameter_options : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn media_rtcrtpsender_set_parameters(
+  rtcrtpsender_self : RTCRtpSender,
+  header_extensions : @JsRuntime.Any,
+  rtcp : @JsRuntime.Any,
+  codecs : @JsRuntime.Any,
+  transaction_id : @JsRuntime.Any,
+  encodings : @JsRuntime.Any,
+  set_parameter_options : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (rtcrtpsender_self, header_extensions, rtcp, codecs, transaction_id, encodings, set_parameter_options) => {
   #|   const _i = {};
   #|   _i.headerExtensions = header_extensions;
@@ -2330,48 +2883,91 @@ extern "js" fn media_rtcrtpsender_set_parameters(rtcrtpsender_self : RTCRtpSende
 ///|
 /// Calls `RTCRtpSender.prototype.setParameters()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCRtpSender/setParameters
-pub async fn RTCRtpSender::set_parameters(self : RTCRtpSender, header_extensions~ : ArrayView[@JsRuntime.Any], rtcp~ : @JsRuntime.Any, codecs~ : ArrayView[@JsRuntime.Any], transaction_id~ : String, encodings~ : ArrayView[@JsRuntime.Any], set_parameter_options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { media_rtcrtpsender_set_parameters(self, @JsRuntime.any(FixedArray::from_array(header_extensions)), rtcp, @JsRuntime.any(FixedArray::from_array(codecs)), @JsRuntime.any(transaction_id), @JsRuntime.any(FixedArray::from_array(encodings)), @JsRuntime.from_option_undef(set_parameter_options)) }).wait()
+pub async fn RTCRtpSender::set_parameters(
+  self : RTCRtpSender,
+  header_extensions~ : ArrayView[@JsRuntime.Any],
+  rtcp~ : @JsRuntime.Any,
+  codecs~ : ArrayView[@JsRuntime.Any],
+  transaction_id~ : String,
+  encodings~ : ArrayView[@JsRuntime.Any],
+  set_parameter_options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    media_rtcrtpsender_set_parameters(
+      self,
+      @JsRuntime.any(FixedArray::from_array(header_extensions)),
+      rtcp,
+      @JsRuntime.any(FixedArray::from_array(codecs)),
+      @JsRuntime.any(transaction_id),
+      @JsRuntime.any(FixedArray::from_array(encodings)),
+      @JsRuntime.from_option_undef(set_parameter_options),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn media_rtcrtpsender_get_parameters(rtcrtpsender_self : RTCRtpSender) -> @JsRuntime.Any =
+extern "js" fn media_rtcrtpsender_get_parameters(
+  rtcrtpsender_self : RTCRtpSender,
+) -> @JsRuntime.Any =
   #| (rtcrtpsender_self) => rtcrtpsender_self.getParameters()
 
 ///|
 /// Calls `RTCRtpSender.prototype.getParameters()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCRtpSender/getParameters
-pub fn RTCRtpSender::get_parameters(self : RTCRtpSender) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_rtcrtpsender_get_parameters(self)) }))
+pub fn RTCRtpSender::get_parameters(
+  self : RTCRtpSender,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(media_rtcrtpsender_get_parameters(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_rtcrtpsender_replace_track(rtcrtpsender_self : RTCRtpSender, with_track : MediaStreamTrack) -> @JsRuntime.Promise[Unit] =
+extern "js" fn media_rtcrtpsender_replace_track(
+  rtcrtpsender_self : RTCRtpSender,
+  with_track : MediaStreamTrack,
+) -> @JsRuntime.Promise[Unit] =
   #| (rtcrtpsender_self, with_track) => rtcrtpsender_self.replaceTrack(with_track)
 
 ///|
 /// Calls `RTCRtpSender.prototype.replaceTrack()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCRtpSender/replaceTrack
-pub async fn RTCRtpSender::replace_track(self : RTCRtpSender, with_track : MediaStreamTrack) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { media_rtcrtpsender_replace_track(self, with_track) }).wait()
+pub async fn RTCRtpSender::replace_track(
+  self : RTCRtpSender,
+  with_track : MediaStreamTrack,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    media_rtcrtpsender_replace_track(self, with_track)
+  }).wait()
 }
 
 ///|
-extern "js" fn media_rtcrtpsender_set_streams(rtcrtpsender_self : RTCRtpSender, streams : FixedArray[MediaStream]) -> Unit =
+extern "js" fn media_rtcrtpsender_set_streams(
+  rtcrtpsender_self : RTCRtpSender,
+  streams : FixedArray[MediaStream],
+) -> Unit =
   #| (rtcrtpsender_self, streams) => rtcrtpsender_self.setStreams(...streams)
 
 ///|
 /// Calls `RTCRtpSender.prototype.setStreams()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCRtpSender/setStreams
-pub fn RTCRtpSender::set_streams(self : RTCRtpSender, streams : ArrayView[MediaStream]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_rtcrtpsender_set_streams(self, FixedArray::from_array(streams))
-    @JsRuntime.undefined()
-  }))
+pub fn RTCRtpSender::set_streams(
+  self : RTCRtpSender,
+  streams : ArrayView[MediaStream],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_rtcrtpsender_set_streams(self, FixedArray::from_array(streams))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 // skip RTCRtpSender.getStats: unknown interface RTCStatsReport
 // skip RTCRtpSender.dtmf: unknown interface RTCDTMFSender
+
 ///|
 /// Opaque handle to a JavaScript `SourceBuffer`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBuffer
@@ -2386,7 +2982,7 @@ pub fn SourceBuffer::as_any(self : SourceBuffer) -> @JsRuntime.Any = "%identity"
 ///|
 /// `SourceBuffer` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBuffer
-pub impl @JsRuntime.JsValue for SourceBuffer with as_any(self : SourceBuffer) {
+pub impl @JsRuntime.JsValue for SourceBuffer with fn as_any(self : SourceBuffer) {
   self.as_any()
 }
 
@@ -2398,8 +2994,17 @@ pub fn SourceBuffer::as_event_target(self : SourceBuffer) -> @Event.EventTarget 
 ///|
 /// Subscribe to `type_` events on this `SourceBuffer` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBuffer
-pub fn SourceBuffer::on(self : SourceBuffer, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn SourceBuffer::on(
+  self : SourceBuffer,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -2425,18 +3030,26 @@ pub fn[S : @JsRuntime.JsValue] SourceBuffer::cast(value : S) -> SourceBuffer? {
 }
 
 ///|
-extern "js" fn media_sourcebuffer_get_mode(sourcebuffer_self : SourceBuffer) -> String =
+extern "js" fn media_sourcebuffer_get_mode(
+  sourcebuffer_self : SourceBuffer,
+) -> String =
   #| (sourcebuffer_self) => sourcebuffer_self.mode
 
 ///|
 /// Reads `SourceBuffer.prototype.mode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBuffer/mode
 pub fn SourceBuffer::mode(self : SourceBuffer) -> AppendMode {
-  (match AppendMode::from_string(media_sourcebuffer_get_mode(self)) { Some(v) => v; None => abort("unexpected AppendMode") })
+  match AppendMode::from_string(media_sourcebuffer_get_mode(self)) {
+    Some(v) => v
+    None => abort("unexpected AppendMode")
+  }
 }
 
 ///|
-extern "js" fn media_sourcebuffer_set_mode(sourcebuffer_self : SourceBuffer, value : String) -> Unit =
+extern "js" fn media_sourcebuffer_set_mode(
+  sourcebuffer_self : SourceBuffer,
+  value : String,
+) -> Unit =
   #| (sourcebuffer_self, value) => { sourcebuffer_self.mode = value; }
 
 ///|
@@ -2447,7 +3060,9 @@ pub fn SourceBuffer::set_mode(self : SourceBuffer, value : AppendMode) -> Unit {
 }
 
 ///|
-extern "js" fn media_sourcebuffer_get_updating(sourcebuffer_self : SourceBuffer) -> Bool =
+extern "js" fn media_sourcebuffer_get_updating(
+  sourcebuffer_self : SourceBuffer,
+) -> Bool =
   #| (sourcebuffer_self) => sourcebuffer_self.updating
 
 ///|
@@ -2458,7 +3073,9 @@ pub fn SourceBuffer::updating(self : SourceBuffer) -> Bool {
 }
 
 ///|
-extern "js" fn media_sourcebuffer_get_buffered(sourcebuffer_self : SourceBuffer) -> @Html.TimeRanges =
+extern "js" fn media_sourcebuffer_get_buffered(
+  sourcebuffer_self : SourceBuffer,
+) -> @Html.TimeRanges =
   #| (sourcebuffer_self) => sourcebuffer_self.buffered
 
 ///|
@@ -2469,7 +3086,9 @@ pub fn SourceBuffer::buffered(self : SourceBuffer) -> @Html.TimeRanges {
 }
 
 ///|
-extern "js" fn media_sourcebuffer_get_timestamp_offset(sourcebuffer_self : SourceBuffer) -> Double =
+extern "js" fn media_sourcebuffer_get_timestamp_offset(
+  sourcebuffer_self : SourceBuffer,
+) -> Double =
   #| (sourcebuffer_self) => sourcebuffer_self.timestampOffset
 
 ///|
@@ -2480,21 +3099,30 @@ pub fn SourceBuffer::timestamp_offset(self : SourceBuffer) -> Double {
 }
 
 ///|
-extern "js" fn media_sourcebuffer_set_timestamp_offset(sourcebuffer_self : SourceBuffer, value : Double) -> Unit =
+extern "js" fn media_sourcebuffer_set_timestamp_offset(
+  sourcebuffer_self : SourceBuffer,
+  value : Double,
+) -> Unit =
   #| (sourcebuffer_self, value) => { sourcebuffer_self.timestampOffset = value; }
 
 ///|
 /// Sets `SourceBuffer.prototype.timestampOffset`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBuffer/timestampOffset
-pub fn SourceBuffer::set_timestamp_offset(self : SourceBuffer, value : Double) -> Unit {
+pub fn SourceBuffer::set_timestamp_offset(
+  self : SourceBuffer,
+  value : Double,
+) -> Unit {
   media_sourcebuffer_set_timestamp_offset(self, value)
 }
 
 // skip SourceBuffer.audioTracks: unknown interface AudioTrackList
 // skip SourceBuffer.videoTracks: unknown interface VideoTrackList
 // skip SourceBuffer.textTracks: unknown interface TextTrackList
+
 ///|
-extern "js" fn media_sourcebuffer_get_append_window_start(sourcebuffer_self : SourceBuffer) -> Double =
+extern "js" fn media_sourcebuffer_get_append_window_start(
+  sourcebuffer_self : SourceBuffer,
+) -> Double =
   #| (sourcebuffer_self) => sourcebuffer_self.appendWindowStart
 
 ///|
@@ -2505,18 +3133,26 @@ pub fn SourceBuffer::append_window_start(self : SourceBuffer) -> Double {
 }
 
 ///|
-extern "js" fn media_sourcebuffer_set_append_window_start(sourcebuffer_self : SourceBuffer, value : Double) -> Unit =
+extern "js" fn media_sourcebuffer_set_append_window_start(
+  sourcebuffer_self : SourceBuffer,
+  value : Double,
+) -> Unit =
   #| (sourcebuffer_self, value) => { sourcebuffer_self.appendWindowStart = value; }
 
 ///|
 /// Sets `SourceBuffer.prototype.appendWindowStart`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBuffer/appendWindowStart
-pub fn SourceBuffer::set_append_window_start(self : SourceBuffer, value : Double) -> Unit {
+pub fn SourceBuffer::set_append_window_start(
+  self : SourceBuffer,
+  value : Double,
+) -> Unit {
   media_sourcebuffer_set_append_window_start(self, value)
 }
 
 ///|
-extern "js" fn media_sourcebuffer_get_append_window_end(sourcebuffer_self : SourceBuffer) -> Double =
+extern "js" fn media_sourcebuffer_get_append_window_end(
+  sourcebuffer_self : SourceBuffer,
+) -> Double =
   #| (sourcebuffer_self) => sourcebuffer_self.appendWindowEnd
 
 ///|
@@ -2527,129 +3163,205 @@ pub fn SourceBuffer::append_window_end(self : SourceBuffer) -> Double {
 }
 
 ///|
-extern "js" fn media_sourcebuffer_set_append_window_end(sourcebuffer_self : SourceBuffer, value : Double) -> Unit =
+extern "js" fn media_sourcebuffer_set_append_window_end(
+  sourcebuffer_self : SourceBuffer,
+  value : Double,
+) -> Unit =
   #| (sourcebuffer_self, value) => { sourcebuffer_self.appendWindowEnd = value; }
 
 ///|
 /// Sets `SourceBuffer.prototype.appendWindowEnd`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBuffer/appendWindowEnd
-pub fn SourceBuffer::set_append_window_end(self : SourceBuffer, value : Double) -> Unit {
+pub fn SourceBuffer::set_append_window_end(
+  self : SourceBuffer,
+  value : Double,
+) -> Unit {
   media_sourcebuffer_set_append_window_end(self, value)
 }
 
 ///|
-extern "js" fn media_sourcebuffer_set_onupdatestart(sourcebuffer_self : SourceBuffer, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_sourcebuffer_set_onupdatestart(
+  sourcebuffer_self : SourceBuffer,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (sourcebuffer_self, value) => { sourcebuffer_self.onupdatestart = value; }
 
 ///|
 /// Sets `SourceBuffer.prototype.onupdatestart`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBuffer/onupdatestart
-pub fn SourceBuffer::set_onupdatestart(self : SourceBuffer, value : (@Event.Event) -> Unit) -> Unit {
+pub fn SourceBuffer::set_onupdatestart(
+  self : SourceBuffer,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_sourcebuffer_set_onupdatestart(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn media_sourcebuffer_set_onupdate(sourcebuffer_self : SourceBuffer, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_sourcebuffer_set_onupdate(
+  sourcebuffer_self : SourceBuffer,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (sourcebuffer_self, value) => { sourcebuffer_self.onupdate = value; }
 
 ///|
 /// Sets `SourceBuffer.prototype.onupdate`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBuffer/onupdate
-pub fn SourceBuffer::set_onupdate(self : SourceBuffer, value : (@Event.Event) -> Unit) -> Unit {
+pub fn SourceBuffer::set_onupdate(
+  self : SourceBuffer,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_sourcebuffer_set_onupdate(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn media_sourcebuffer_set_onupdateend(sourcebuffer_self : SourceBuffer, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_sourcebuffer_set_onupdateend(
+  sourcebuffer_self : SourceBuffer,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (sourcebuffer_self, value) => { sourcebuffer_self.onupdateend = value; }
 
 ///|
 /// Sets `SourceBuffer.prototype.onupdateend`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBuffer/onupdateend
-pub fn SourceBuffer::set_onupdateend(self : SourceBuffer, value : (@Event.Event) -> Unit) -> Unit {
+pub fn SourceBuffer::set_onupdateend(
+  self : SourceBuffer,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_sourcebuffer_set_onupdateend(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn media_sourcebuffer_set_onerror(sourcebuffer_self : SourceBuffer, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_sourcebuffer_set_onerror(
+  sourcebuffer_self : SourceBuffer,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (sourcebuffer_self, value) => { sourcebuffer_self.onerror = value; }
 
 ///|
 /// Sets `SourceBuffer.prototype.onerror`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBuffer/onerror
-pub fn SourceBuffer::set_onerror(self : SourceBuffer, value : (@Event.Event) -> Unit) -> Unit {
+pub fn SourceBuffer::set_onerror(
+  self : SourceBuffer,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_sourcebuffer_set_onerror(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn media_sourcebuffer_set_onabort(sourcebuffer_self : SourceBuffer, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_sourcebuffer_set_onabort(
+  sourcebuffer_self : SourceBuffer,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (sourcebuffer_self, value) => { sourcebuffer_self.onabort = value; }
 
 ///|
 /// Sets `SourceBuffer.prototype.onabort`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBuffer/onabort
-pub fn SourceBuffer::set_onabort(self : SourceBuffer, value : (@Event.Event) -> Unit) -> Unit {
+pub fn SourceBuffer::set_onabort(
+  self : SourceBuffer,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_sourcebuffer_set_onabort(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn media_sourcebuffer_append_buffer(sourcebuffer_self : SourceBuffer, data : Bytes) -> Unit =
+extern "js" fn media_sourcebuffer_append_buffer(
+  sourcebuffer_self : SourceBuffer,
+  data : Bytes,
+) -> Unit =
   #| (sourcebuffer_self, data) => sourcebuffer_self.appendBuffer(data)
 
 ///|
 /// Calls `SourceBuffer.prototype.appendBuffer()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBuffer/appendBuffer
-pub fn SourceBuffer::append_buffer(self : SourceBuffer, data : Bytes) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_sourcebuffer_append_buffer(self, data)
-    @JsRuntime.undefined()
-  }))
+pub fn SourceBuffer::append_buffer(
+  self : SourceBuffer,
+  data : Bytes,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_sourcebuffer_append_buffer(self, data)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_sourcebuffer_abort(sourcebuffer_self : SourceBuffer) -> Unit =
+extern "js" fn media_sourcebuffer_abort(
+  sourcebuffer_self : SourceBuffer,
+) -> Unit =
   #| (sourcebuffer_self) => sourcebuffer_self.abort()
 
 ///|
 /// Calls `SourceBuffer.prototype.abort()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBuffer/abort
-pub fn SourceBuffer::abort(self : SourceBuffer) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_sourcebuffer_abort(self)
-    @JsRuntime.undefined()
-  }))
+pub fn SourceBuffer::abort(
+  self : SourceBuffer,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_sourcebuffer_abort(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_sourcebuffer_change_type(sourcebuffer_self : SourceBuffer, type_ : String) -> Unit =
+extern "js" fn media_sourcebuffer_change_type(
+  sourcebuffer_self : SourceBuffer,
+  type_ : String,
+) -> Unit =
   #| (sourcebuffer_self, type_) => sourcebuffer_self.changeType(type_)
 
 ///|
 /// Calls `SourceBuffer.prototype.changeType()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBuffer/changeType
-pub fn SourceBuffer::change_type(self : SourceBuffer, type_ : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_sourcebuffer_change_type(self, type_)
-    @JsRuntime.undefined()
-  }))
+pub fn SourceBuffer::change_type(
+  self : SourceBuffer,
+  type_ : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_sourcebuffer_change_type(self, type_)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_sourcebuffer_remove(sourcebuffer_self : SourceBuffer, start : Double, end : Double) -> Unit =
+extern "js" fn media_sourcebuffer_remove(
+  sourcebuffer_self : SourceBuffer,
+  start : Double,
+  end : Double,
+) -> Unit =
   #| (sourcebuffer_self, start, end) => sourcebuffer_self.remove(start, end)
 
 ///|
 /// Calls `SourceBuffer.prototype.remove()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBuffer/remove
-pub fn SourceBuffer::remove(self : SourceBuffer, start : Double, end : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_sourcebuffer_remove(self, start, end)
-    @JsRuntime.undefined()
-  }))
+pub fn SourceBuffer::remove(
+  self : SourceBuffer,
+  start : Double,
+  end : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_sourcebuffer_remove(self, start, end)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_sourcebuffer_add_event_listener(sourcebuffer_self : SourceBuffer, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn media_sourcebuffer_add_event_listener(
+  sourcebuffer_self : SourceBuffer,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (sourcebuffer_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2662,15 +3374,38 @@ extern "js" fn media_sourcebuffer_add_event_listener(sourcebuffer_self : SourceB
 ///|
 /// Calls `SourceBuffer.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBuffer/addEventListener
-pub fn SourceBuffer::add_event_listener(self : SourceBuffer, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_sourcebuffer_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn SourceBuffer::add_event_listener(
+  self : SourceBuffer,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_sourcebuffer_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_sourcebuffer_remove_event_listener(sourcebuffer_self : SourceBuffer, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn media_sourcebuffer_remove_event_listener(
+  sourcebuffer_self : SourceBuffer,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (sourcebuffer_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2680,22 +3415,44 @@ extern "js" fn media_sourcebuffer_remove_event_listener(sourcebuffer_self : Sour
 ///|
 /// Calls `SourceBuffer.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBuffer/removeEventListener
-pub fn SourceBuffer::remove_event_listener(self : SourceBuffer, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_sourcebuffer_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn SourceBuffer::remove_event_listener(
+  self : SourceBuffer,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_sourcebuffer_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_sourcebuffer_dispatch_event(sourcebuffer_self : SourceBuffer, event : @Event.Event) -> Bool =
+extern "js" fn media_sourcebuffer_dispatch_event(
+  sourcebuffer_self : SourceBuffer,
+  event : @Event.Event,
+) -> Bool =
   #| (sourcebuffer_self, event) => sourcebuffer_self.dispatchEvent(event)
 
 ///|
 /// Calls `SourceBuffer.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBuffer/dispatchEvent
-pub fn SourceBuffer::dispatch_event(self : SourceBuffer, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_sourcebuffer_dispatch_event(self, event)) }))
+pub fn SourceBuffer::dispatch_event(
+  self : SourceBuffer,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(media_sourcebuffer_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -2712,20 +3469,33 @@ pub fn MediaRecorder::as_any(self : MediaRecorder) -> @JsRuntime.Any = "%identit
 ///|
 /// `MediaRecorder` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder
-pub impl @JsRuntime.JsValue for MediaRecorder with as_any(self : MediaRecorder) {
+pub impl @JsRuntime.JsValue for MediaRecorder with fn as_any(
+  self : MediaRecorder,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `EventTarget` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder
-pub fn MediaRecorder::as_event_target(self : MediaRecorder) -> @Event.EventTarget = "%identity"
+pub fn MediaRecorder::as_event_target(
+  self : MediaRecorder,
+) -> @Event.EventTarget = "%identity"
 
 ///|
 /// Subscribe to `type_` events on this `MediaRecorder` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder
-pub fn MediaRecorder::on(self : MediaRecorder, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn MediaRecorder::on(
+  self : MediaRecorder,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -2751,7 +3521,16 @@ pub fn[S : @JsRuntime.JsValue] MediaRecorder::cast(value : S) -> MediaRecorder? 
 }
 
 ///|
-extern "js" fn media_mediarecorder_new(stream : MediaStream, mime_type : @JsRuntime.Any, audio_bits_per_second : @JsRuntime.Any, video_bits_per_second : @JsRuntime.Any, bits_per_second : @JsRuntime.Any, audio_bitrate_mode : @JsRuntime.Any, video_key_frame_interval_duration : @JsRuntime.Any, video_key_frame_interval_count : @JsRuntime.Any) -> MediaRecorder =
+extern "js" fn media_mediarecorder_new(
+  stream : MediaStream,
+  mime_type : @JsRuntime.Any,
+  audio_bits_per_second : @JsRuntime.Any,
+  video_bits_per_second : @JsRuntime.Any,
+  bits_per_second : @JsRuntime.Any,
+  audio_bitrate_mode : @JsRuntime.Any,
+  video_key_frame_interval_duration : @JsRuntime.Any,
+  video_key_frame_interval_count : @JsRuntime.Any,
+) -> MediaRecorder =
   #| (stream, mime_type, audio_bits_per_second, video_bits_per_second, bits_per_second, audio_bitrate_mode, video_key_frame_interval_duration, video_key_frame_interval_count) => {
   #|   let _i;
   #|   if (mime_type !== undefined) (_i || (_i = {})).mimeType = mime_type;
@@ -2768,13 +3547,41 @@ extern "js" fn media_mediarecorder_new(stream : MediaStream, mime_type : @JsRunt
 /// Creates a `MediaRecorder` (`new MediaRecorder(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/MediaRecorder
-pub fn MediaRecorder::new(stream : MediaStream, mime_type? : String, audio_bits_per_second? : Int, video_bits_per_second? : Int, bits_per_second? : Int, audio_bitrate_mode? : BitrateMode, video_key_frame_interval_duration? : Double, video_key_frame_interval_count? : Int) -> MediaRecorder raise @JsRuntime.JsError {
+pub fn MediaRecorder::new(
+  stream : MediaStream,
+  mime_type? : String,
+  audio_bits_per_second? : Int32,
+  video_bits_per_second? : Int32,
+  bits_per_second? : Int32,
+  audio_bitrate_mode? : BitrateMode,
+  video_key_frame_interval_duration? : Double,
+  video_key_frame_interval_count? : Int32,
+) -> MediaRecorder raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_mediarecorder_new(stream, @JsRuntime.from_option_undef(mime_type), @JsRuntime.from_option_undef(audio_bits_per_second), @JsRuntime.from_option_undef(video_bits_per_second), @JsRuntime.from_option_undef(bits_per_second), @JsRuntime.from_option_undef(audio_bitrate_mode.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(video_key_frame_interval_duration), @JsRuntime.from_option_undef(video_key_frame_interval_count))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        media_mediarecorder_new(
+          stream,
+          @JsRuntime.from_option_undef(mime_type),
+          @JsRuntime.from_option_undef(audio_bits_per_second),
+          @JsRuntime.from_option_undef(video_bits_per_second),
+          @JsRuntime.from_option_undef(bits_per_second),
+          @JsRuntime.from_option_undef(
+            audio_bitrate_mode.map(fn(v) { v.to_string() }),
+          ),
+          @JsRuntime.from_option_undef(video_key_frame_interval_duration),
+          @JsRuntime.from_option_undef(video_key_frame_interval_count),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediarecorder_get_stream(mediarecorder_self : MediaRecorder) -> MediaStream =
+extern "js" fn media_mediarecorder_get_stream(
+  mediarecorder_self : MediaRecorder,
+) -> MediaStream =
   #| (mediarecorder_self) => mediarecorder_self.stream
 
 ///|
@@ -2785,7 +3592,9 @@ pub fn MediaRecorder::stream(self : MediaRecorder) -> MediaStream {
 }
 
 ///|
-extern "js" fn media_mediarecorder_get_mime_type(mediarecorder_self : MediaRecorder) -> String =
+extern "js" fn media_mediarecorder_get_mime_type(
+  mediarecorder_self : MediaRecorder,
+) -> String =
   #| (mediarecorder_self) => mediarecorder_self.mimeType
 
 ///|
@@ -2796,183 +3605,266 @@ pub fn MediaRecorder::mime_type(self : MediaRecorder) -> String {
 }
 
 ///|
-extern "js" fn media_mediarecorder_get_state(mediarecorder_self : MediaRecorder) -> String =
+extern "js" fn media_mediarecorder_get_state(
+  mediarecorder_self : MediaRecorder,
+) -> String =
   #| (mediarecorder_self) => mediarecorder_self.state
 
 ///|
 /// Reads `MediaRecorder.prototype.state`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/state
 pub fn MediaRecorder::state(self : MediaRecorder) -> RecordingState {
-  (match RecordingState::from_string(media_mediarecorder_get_state(self)) { Some(v) => v; None => abort("unexpected RecordingState") })
+  match RecordingState::from_string(media_mediarecorder_get_state(self)) {
+    Some(v) => v
+    None => abort("unexpected RecordingState")
+  }
 }
 
 ///|
-extern "js" fn media_mediarecorder_set_onstart(mediarecorder_self : MediaRecorder, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediarecorder_set_onstart(
+  mediarecorder_self : MediaRecorder,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (mediarecorder_self, value) => { mediarecorder_self.onstart = value; }
 
 ///|
 /// Sets `MediaRecorder.prototype.onstart`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/onstart
-pub fn MediaRecorder::set_onstart(self : MediaRecorder, value : (@Event.Event) -> Unit) -> Unit {
+pub fn MediaRecorder::set_onstart(
+  self : MediaRecorder,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_mediarecorder_set_onstart(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn media_mediarecorder_set_onstop(mediarecorder_self : MediaRecorder, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediarecorder_set_onstop(
+  mediarecorder_self : MediaRecorder,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (mediarecorder_self, value) => { mediarecorder_self.onstop = value; }
 
 ///|
 /// Sets `MediaRecorder.prototype.onstop`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/onstop
-pub fn MediaRecorder::set_onstop(self : MediaRecorder, value : (@Event.Event) -> Unit) -> Unit {
+pub fn MediaRecorder::set_onstop(
+  self : MediaRecorder,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_mediarecorder_set_onstop(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn media_mediarecorder_set_ondataavailable(mediarecorder_self : MediaRecorder, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediarecorder_set_ondataavailable(
+  mediarecorder_self : MediaRecorder,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (mediarecorder_self, value) => { mediarecorder_self.ondataavailable = value; }
 
 ///|
 /// Sets `MediaRecorder.prototype.ondataavailable`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/ondataavailable
-pub fn MediaRecorder::set_ondataavailable(self : MediaRecorder, value : (@Event.Event) -> Unit) -> Unit {
+pub fn MediaRecorder::set_ondataavailable(
+  self : MediaRecorder,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_mediarecorder_set_ondataavailable(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn media_mediarecorder_set_onpause(mediarecorder_self : MediaRecorder, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediarecorder_set_onpause(
+  mediarecorder_self : MediaRecorder,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (mediarecorder_self, value) => { mediarecorder_self.onpause = value; }
 
 ///|
 /// Sets `MediaRecorder.prototype.onpause`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/onpause
-pub fn MediaRecorder::set_onpause(self : MediaRecorder, value : (@Event.Event) -> Unit) -> Unit {
+pub fn MediaRecorder::set_onpause(
+  self : MediaRecorder,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_mediarecorder_set_onpause(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn media_mediarecorder_set_onresume(mediarecorder_self : MediaRecorder, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediarecorder_set_onresume(
+  mediarecorder_self : MediaRecorder,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (mediarecorder_self, value) => { mediarecorder_self.onresume = value; }
 
 ///|
 /// Sets `MediaRecorder.prototype.onresume`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/onresume
-pub fn MediaRecorder::set_onresume(self : MediaRecorder, value : (@Event.Event) -> Unit) -> Unit {
+pub fn MediaRecorder::set_onresume(
+  self : MediaRecorder,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_mediarecorder_set_onresume(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn media_mediarecorder_set_onerror(mediarecorder_self : MediaRecorder, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediarecorder_set_onerror(
+  mediarecorder_self : MediaRecorder,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (mediarecorder_self, value) => { mediarecorder_self.onerror = value; }
 
 ///|
 /// Sets `MediaRecorder.prototype.onerror`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/onerror
-pub fn MediaRecorder::set_onerror(self : MediaRecorder, value : (@Event.Event) -> Unit) -> Unit {
+pub fn MediaRecorder::set_onerror(
+  self : MediaRecorder,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_mediarecorder_set_onerror(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn media_mediarecorder_get_video_bits_per_second(mediarecorder_self : MediaRecorder) -> @JsRuntime.Any =
+extern "js" fn media_mediarecorder_get_video_bits_per_second(
+  mediarecorder_self : MediaRecorder,
+) -> @JsRuntime.Any =
   #| (mediarecorder_self) => ((mediarecorder_self.videoBitsPerSecond) | 0)
 
 ///|
 /// Reads `MediaRecorder.prototype.videoBitsPerSecond`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/videoBitsPerSecond
-pub fn MediaRecorder::video_bits_per_second(self : MediaRecorder) -> Int {
+pub fn MediaRecorder::video_bits_per_second(self : MediaRecorder) -> Int32 {
   @JsRuntime.to_int32(media_mediarecorder_get_video_bits_per_second(self))
 }
 
 ///|
-extern "js" fn media_mediarecorder_get_audio_bits_per_second(mediarecorder_self : MediaRecorder) -> @JsRuntime.Any =
+extern "js" fn media_mediarecorder_get_audio_bits_per_second(
+  mediarecorder_self : MediaRecorder,
+) -> @JsRuntime.Any =
   #| (mediarecorder_self) => ((mediarecorder_self.audioBitsPerSecond) | 0)
 
 ///|
 /// Reads `MediaRecorder.prototype.audioBitsPerSecond`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/audioBitsPerSecond
-pub fn MediaRecorder::audio_bits_per_second(self : MediaRecorder) -> Int {
+pub fn MediaRecorder::audio_bits_per_second(self : MediaRecorder) -> Int32 {
   @JsRuntime.to_int32(media_mediarecorder_get_audio_bits_per_second(self))
 }
 
 ///|
-extern "js" fn media_mediarecorder_get_audio_bitrate_mode(mediarecorder_self : MediaRecorder) -> String =
+extern "js" fn media_mediarecorder_get_audio_bitrate_mode(
+  mediarecorder_self : MediaRecorder,
+) -> String =
   #| (mediarecorder_self) => mediarecorder_self.audioBitrateMode
 
 ///|
 /// Reads `MediaRecorder.prototype.audioBitrateMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/audioBitrateMode
 pub fn MediaRecorder::audio_bitrate_mode(self : MediaRecorder) -> BitrateMode {
-  (match BitrateMode::from_string(media_mediarecorder_get_audio_bitrate_mode(self)) { Some(v) => v; None => abort("unexpected BitrateMode") })
+  match
+    BitrateMode::from_string(media_mediarecorder_get_audio_bitrate_mode(self)) {
+    Some(v) => v
+    None => abort("unexpected BitrateMode")
+  }
 }
 
 ///|
-extern "js" fn media_mediarecorder_start(mediarecorder_self : MediaRecorder, timeslice : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediarecorder_start(
+  mediarecorder_self : MediaRecorder,
+  timeslice : @JsRuntime.Any,
+) -> Unit =
   #| (mediarecorder_self, timeslice) => mediarecorder_self.start(timeslice)
 
 ///|
 /// Calls `MediaRecorder.prototype.start()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/start
-pub fn MediaRecorder::start(self : MediaRecorder, timeslice? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_mediarecorder_start(self, @JsRuntime.from_option_undef(timeslice))
-    @JsRuntime.undefined()
-  }))
+pub fn MediaRecorder::start(
+  self : MediaRecorder,
+  timeslice? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_mediarecorder_start(self, @JsRuntime.from_option_undef(timeslice))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediarecorder_stop(mediarecorder_self : MediaRecorder) -> Unit =
+extern "js" fn media_mediarecorder_stop(
+  mediarecorder_self : MediaRecorder,
+) -> Unit =
   #| (mediarecorder_self) => mediarecorder_self.stop()
 
 ///|
 /// Calls `MediaRecorder.prototype.stop()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/stop
-pub fn MediaRecorder::stop(self : MediaRecorder) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_mediarecorder_stop(self)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaRecorder::stop(
+  self : MediaRecorder,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_mediarecorder_stop(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediarecorder_pause(mediarecorder_self : MediaRecorder) -> Unit =
+extern "js" fn media_mediarecorder_pause(
+  mediarecorder_self : MediaRecorder,
+) -> Unit =
   #| (mediarecorder_self) => mediarecorder_self.pause()
 
 ///|
 /// Calls `MediaRecorder.prototype.pause()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/pause
-pub fn MediaRecorder::pause(self : MediaRecorder) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_mediarecorder_pause(self)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaRecorder::pause(
+  self : MediaRecorder,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_mediarecorder_pause(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediarecorder_resume_(mediarecorder_self : MediaRecorder) -> Unit =
+extern "js" fn media_mediarecorder_resume_(
+  mediarecorder_self : MediaRecorder,
+) -> Unit =
   #| (mediarecorder_self) => mediarecorder_self.resume()
 
 ///|
 /// Calls `MediaRecorder.prototype.resume()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/resume
-pub fn MediaRecorder::resume_(self : MediaRecorder) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_mediarecorder_resume_(self)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaRecorder::resume_(
+  self : MediaRecorder,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_mediarecorder_resume_(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediarecorder_request_data(mediarecorder_self : MediaRecorder) -> Unit =
+extern "js" fn media_mediarecorder_request_data(
+  mediarecorder_self : MediaRecorder,
+) -> Unit =
   #| (mediarecorder_self) => mediarecorder_self.requestData()
 
 ///|
 /// Calls `MediaRecorder.prototype.requestData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/requestData
-pub fn MediaRecorder::request_data(self : MediaRecorder) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_mediarecorder_request_data(self)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaRecorder::request_data(
+  self : MediaRecorder,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_mediarecorder_request_data(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -2983,13 +3875,27 @@ extern "js" fn media_mediarecorder_is_type_supported(type_ : String) -> Bool =
 /// Calls `MediaRecorder.isTypeSupported()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/isTypeSupported_static
-pub fn MediaRecorder::is_type_supported(type_ : String) -> Bool raise @JsRuntime.JsError {
+pub fn MediaRecorder::is_type_supported(
+  type_ : String,
+) -> Bool raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_mediarecorder_is_type_supported(type_)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(media_mediarecorder_is_type_supported(type_))
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediarecorder_add_event_listener(mediarecorder_self : MediaRecorder, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediarecorder_add_event_listener(
+  mediarecorder_self : MediaRecorder,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (mediarecorder_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -3002,15 +3908,38 @@ extern "js" fn media_mediarecorder_add_event_listener(mediarecorder_self : Media
 ///|
 /// Calls `MediaRecorder.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/addEventListener
-pub fn MediaRecorder::add_event_listener(self : MediaRecorder, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_mediarecorder_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn MediaRecorder::add_event_listener(
+  self : MediaRecorder,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_mediarecorder_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediarecorder_remove_event_listener(mediarecorder_self : MediaRecorder, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediarecorder_remove_event_listener(
+  mediarecorder_self : MediaRecorder,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (mediarecorder_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -3020,22 +3949,44 @@ extern "js" fn media_mediarecorder_remove_event_listener(mediarecorder_self : Me
 ///|
 /// Calls `MediaRecorder.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/removeEventListener
-pub fn MediaRecorder::remove_event_listener(self : MediaRecorder, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_mediarecorder_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn MediaRecorder::remove_event_listener(
+  self : MediaRecorder,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_mediarecorder_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediarecorder_dispatch_event(mediarecorder_self : MediaRecorder, event : @Event.Event) -> Bool =
+extern "js" fn media_mediarecorder_dispatch_event(
+  mediarecorder_self : MediaRecorder,
+  event : @Event.Event,
+) -> Bool =
   #| (mediarecorder_self, event) => mediarecorder_self.dispatchEvent(event)
 
 ///|
 /// Calls `MediaRecorder.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/dispatchEvent
-pub fn MediaRecorder::dispatch_event(self : MediaRecorder, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_mediarecorder_dispatch_event(self, event)) }))
+pub fn MediaRecorder::dispatch_event(
+  self : MediaRecorder,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(media_mediarecorder_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -3052,20 +4003,33 @@ pub fn RTCDataChannel::as_any(self : RTCDataChannel) -> @JsRuntime.Any = "%ident
 ///|
 /// `RTCDataChannel` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel
-pub impl @JsRuntime.JsValue for RTCDataChannel with as_any(self : RTCDataChannel) {
+pub impl @JsRuntime.JsValue for RTCDataChannel with fn as_any(
+  self : RTCDataChannel,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `EventTarget` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel
-pub fn RTCDataChannel::as_event_target(self : RTCDataChannel) -> @Event.EventTarget = "%identity"
+pub fn RTCDataChannel::as_event_target(
+  self : RTCDataChannel,
+) -> @Event.EventTarget = "%identity"
 
 ///|
 /// Subscribe to `type_` events on this `RTCDataChannel` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel
-pub fn RTCDataChannel::on(self : RTCDataChannel, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn RTCDataChannel::on(
+  self : RTCDataChannel,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -3081,7 +4045,9 @@ extern "js" fn media_rtcdatachannel_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof RTCDataChannel` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel
-pub fn[S : @JsRuntime.JsValue] RTCDataChannel::cast(value : S) -> RTCDataChannel? {
+pub fn[S : @JsRuntime.JsValue] RTCDataChannel::cast(
+  value : S,
+) -> RTCDataChannel? {
   let raw = value.as_any()
   if media_rtcdatachannel_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -3091,7 +4057,9 @@ pub fn[S : @JsRuntime.JsValue] RTCDataChannel::cast(value : S) -> RTCDataChannel
 }
 
 ///|
-extern "js" fn media_rtcdatachannel_get_label(rtcdatachannel_self : RTCDataChannel) -> String =
+extern "js" fn media_rtcdatachannel_get_label(
+  rtcdatachannel_self : RTCDataChannel,
+) -> String =
   #| (rtcdatachannel_self) => rtcdatachannel_self.label
 
 ///|
@@ -3102,7 +4070,9 @@ pub fn RTCDataChannel::label(self : RTCDataChannel) -> String {
 }
 
 ///|
-extern "js" fn media_rtcdatachannel_get_ordered(rtcdatachannel_self : RTCDataChannel) -> Bool =
+extern "js" fn media_rtcdatachannel_get_ordered(
+  rtcdatachannel_self : RTCDataChannel,
+) -> Bool =
   #| (rtcdatachannel_self) => rtcdatachannel_self.ordered
 
 ///|
@@ -3113,29 +4083,48 @@ pub fn RTCDataChannel::ordered(self : RTCDataChannel) -> Bool {
 }
 
 ///|
-extern "js" fn media_rtcdatachannel_get_max_packet_life_time(rtcdatachannel_self : RTCDataChannel) -> @JsRuntime.Any =
+extern "js" fn media_rtcdatachannel_get_max_packet_life_time(
+  rtcdatachannel_self : RTCDataChannel,
+) -> @JsRuntime.Any =
   #| (rtcdatachannel_self) => ((x) => (x == null ? undefined : (x | 0)))(rtcdatachannel_self.maxPacketLifeTime)
 
 ///|
 /// Reads `RTCDataChannel.prototype.maxPacketLifeTime`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel/maxPacketLifeTime
-pub fn RTCDataChannel::max_packet_life_time(self : RTCDataChannel) -> Int? {
-  (match (@JsRuntime.identity_option(media_rtcdatachannel_get_max_packet_life_time(self)) : @JsRuntime.Any?) { None => None; Some(v) => Some(@JsRuntime.to_int32(v)) })
+pub fn RTCDataChannel::max_packet_life_time(self : RTCDataChannel) -> Int32? {
+  match
+    (
+      @JsRuntime.identity_option(
+        media_rtcdatachannel_get_max_packet_life_time(self),
+      ) : @JsRuntime.Any?) {
+    None => None
+    Some(v) => Some(@JsRuntime.to_int32(v))
+  }
 }
 
 ///|
-extern "js" fn media_rtcdatachannel_get_max_retransmits(rtcdatachannel_self : RTCDataChannel) -> @JsRuntime.Any =
+extern "js" fn media_rtcdatachannel_get_max_retransmits(
+  rtcdatachannel_self : RTCDataChannel,
+) -> @JsRuntime.Any =
   #| (rtcdatachannel_self) => ((x) => (x == null ? undefined : (x | 0)))(rtcdatachannel_self.maxRetransmits)
 
 ///|
 /// Reads `RTCDataChannel.prototype.maxRetransmits`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel/maxRetransmits
-pub fn RTCDataChannel::max_retransmits(self : RTCDataChannel) -> Int? {
-  (match (@JsRuntime.identity_option(media_rtcdatachannel_get_max_retransmits(self)) : @JsRuntime.Any?) { None => None; Some(v) => Some(@JsRuntime.to_int32(v)) })
+pub fn RTCDataChannel::max_retransmits(self : RTCDataChannel) -> Int32? {
+  match
+    (
+      @JsRuntime.identity_option(media_rtcdatachannel_get_max_retransmits(self)) :
+      @JsRuntime.Any?) {
+    None => None
+    Some(v) => Some(@JsRuntime.to_int32(v))
+  }
 }
 
 ///|
-extern "js" fn media_rtcdatachannel_get_protocol(rtcdatachannel_self : RTCDataChannel) -> String =
+extern "js" fn media_rtcdatachannel_get_protocol(
+  rtcdatachannel_self : RTCDataChannel,
+) -> String =
   #| (rtcdatachannel_self) => rtcdatachannel_self.protocol
 
 ///|
@@ -3146,7 +4135,9 @@ pub fn RTCDataChannel::protocol(self : RTCDataChannel) -> String {
 }
 
 ///|
-extern "js" fn media_rtcdatachannel_get_negotiated(rtcdatachannel_self : RTCDataChannel) -> Bool =
+extern "js" fn media_rtcdatachannel_get_negotiated(
+  rtcdatachannel_self : RTCDataChannel,
+) -> Bool =
   #| (rtcdatachannel_self) => rtcdatachannel_self.negotiated
 
 ///|
@@ -3157,199 +4148,312 @@ pub fn RTCDataChannel::negotiated(self : RTCDataChannel) -> Bool {
 }
 
 ///|
-extern "js" fn media_rtcdatachannel_get_id(rtcdatachannel_self : RTCDataChannel) -> @JsRuntime.Any =
+extern "js" fn media_rtcdatachannel_get_id(
+  rtcdatachannel_self : RTCDataChannel,
+) -> @JsRuntime.Any =
   #| (rtcdatachannel_self) => ((x) => (x == null ? undefined : (x | 0)))(rtcdatachannel_self.id)
 
 ///|
 /// Reads `RTCDataChannel.prototype.id`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel/id
-pub fn RTCDataChannel::id(self : RTCDataChannel) -> Int? {
-  (match (@JsRuntime.identity_option(media_rtcdatachannel_get_id(self)) : @JsRuntime.Any?) { None => None; Some(v) => Some(@JsRuntime.to_int32(v)) })
+pub fn RTCDataChannel::id(self : RTCDataChannel) -> Int32? {
+  match
+    (
+      @JsRuntime.identity_option(media_rtcdatachannel_get_id(self)) :
+      @JsRuntime.Any?) {
+    None => None
+    Some(v) => Some(@JsRuntime.to_int32(v))
+  }
 }
 
 ///|
-extern "js" fn media_rtcdatachannel_get_ready_state(rtcdatachannel_self : RTCDataChannel) -> String =
+extern "js" fn media_rtcdatachannel_get_ready_state(
+  rtcdatachannel_self : RTCDataChannel,
+) -> String =
   #| (rtcdatachannel_self) => rtcdatachannel_self.readyState
 
 ///|
 /// Reads `RTCDataChannel.prototype.readyState`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel/readyState
-pub fn RTCDataChannel::ready_state(self : RTCDataChannel) -> RTCDataChannelState {
-  (match RTCDataChannelState::from_string(media_rtcdatachannel_get_ready_state(self)) { Some(v) => v; None => abort("unexpected RTCDataChannelState") })
+pub fn RTCDataChannel::ready_state(
+  self : RTCDataChannel,
+) -> RTCDataChannelState {
+  match
+    RTCDataChannelState::from_string(media_rtcdatachannel_get_ready_state(self)) {
+    Some(v) => v
+    None => abort("unexpected RTCDataChannelState")
+  }
 }
 
 ///|
-extern "js" fn media_rtcdatachannel_get_buffered_amount(rtcdatachannel_self : RTCDataChannel) -> @JsRuntime.Any =
+extern "js" fn media_rtcdatachannel_get_buffered_amount(
+  rtcdatachannel_self : RTCDataChannel,
+) -> @JsRuntime.Any =
   #| (rtcdatachannel_self) => ((rtcdatachannel_self.bufferedAmount) | 0)
 
 ///|
 /// Reads `RTCDataChannel.prototype.bufferedAmount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel/bufferedAmount
-pub fn RTCDataChannel::buffered_amount(self : RTCDataChannel) -> Int {
+pub fn RTCDataChannel::buffered_amount(self : RTCDataChannel) -> Int32 {
   @JsRuntime.to_int32(media_rtcdatachannel_get_buffered_amount(self))
 }
 
 ///|
-extern "js" fn media_rtcdatachannel_get_buffered_amount_low_threshold(rtcdatachannel_self : RTCDataChannel) -> @JsRuntime.Any =
+extern "js" fn media_rtcdatachannel_get_buffered_amount_low_threshold(
+  rtcdatachannel_self : RTCDataChannel,
+) -> @JsRuntime.Any =
   #| (rtcdatachannel_self) => ((rtcdatachannel_self.bufferedAmountLowThreshold) | 0)
 
 ///|
 /// Reads `RTCDataChannel.prototype.bufferedAmountLowThreshold`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel/bufferedAmountLowThreshold
-pub fn RTCDataChannel::buffered_amount_low_threshold(self : RTCDataChannel) -> Int {
-  @JsRuntime.to_int32(media_rtcdatachannel_get_buffered_amount_low_threshold(self))
+pub fn RTCDataChannel::buffered_amount_low_threshold(
+  self : RTCDataChannel,
+) -> Int32 {
+  @JsRuntime.to_int32(
+    media_rtcdatachannel_get_buffered_amount_low_threshold(self),
+  )
 }
 
 ///|
-extern "js" fn media_rtcdatachannel_set_buffered_amount_low_threshold(rtcdatachannel_self : RTCDataChannel, value : Int) -> Unit =
+extern "js" fn media_rtcdatachannel_set_buffered_amount_low_threshold(
+  rtcdatachannel_self : RTCDataChannel,
+  value : Int32,
+) -> Unit =
   #| (rtcdatachannel_self, value) => { rtcdatachannel_self.bufferedAmountLowThreshold = value; }
 
 ///|
 /// Sets `RTCDataChannel.prototype.bufferedAmountLowThreshold`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel/bufferedAmountLowThreshold
-pub fn RTCDataChannel::set_buffered_amount_low_threshold(self : RTCDataChannel, value : Int) -> Unit {
+pub fn RTCDataChannel::set_buffered_amount_low_threshold(
+  self : RTCDataChannel,
+  value : Int32,
+) -> Unit {
   media_rtcdatachannel_set_buffered_amount_low_threshold(self, value)
 }
 
 ///|
-extern "js" fn media_rtcdatachannel_set_onopen(rtcdatachannel_self : RTCDataChannel, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_rtcdatachannel_set_onopen(
+  rtcdatachannel_self : RTCDataChannel,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (rtcdatachannel_self, value) => { rtcdatachannel_self.onopen = value; }
 
 ///|
 /// Sets `RTCDataChannel.prototype.onopen`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel/onopen
-pub fn RTCDataChannel::set_onopen(self : RTCDataChannel, value : (@Event.Event) -> Unit) -> Unit {
+pub fn RTCDataChannel::set_onopen(
+  self : RTCDataChannel,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_rtcdatachannel_set_onopen(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn media_rtcdatachannel_set_onbufferedamountlow(rtcdatachannel_self : RTCDataChannel, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_rtcdatachannel_set_onbufferedamountlow(
+  rtcdatachannel_self : RTCDataChannel,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (rtcdatachannel_self, value) => { rtcdatachannel_self.onbufferedamountlow = value; }
 
 ///|
 /// Sets `RTCDataChannel.prototype.onbufferedamountlow`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel/onbufferedamountlow
-pub fn RTCDataChannel::set_onbufferedamountlow(self : RTCDataChannel, value : (@Event.Event) -> Unit) -> Unit {
+pub fn RTCDataChannel::set_onbufferedamountlow(
+  self : RTCDataChannel,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_rtcdatachannel_set_onbufferedamountlow(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn media_rtcdatachannel_set_onerror(rtcdatachannel_self : RTCDataChannel, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_rtcdatachannel_set_onerror(
+  rtcdatachannel_self : RTCDataChannel,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (rtcdatachannel_self, value) => { rtcdatachannel_self.onerror = value; }
 
 ///|
 /// Sets `RTCDataChannel.prototype.onerror`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel/onerror
-pub fn RTCDataChannel::set_onerror(self : RTCDataChannel, value : (@Event.Event) -> Unit) -> Unit {
+pub fn RTCDataChannel::set_onerror(
+  self : RTCDataChannel,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_rtcdatachannel_set_onerror(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn media_rtcdatachannel_set_onclosing(rtcdatachannel_self : RTCDataChannel, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_rtcdatachannel_set_onclosing(
+  rtcdatachannel_self : RTCDataChannel,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (rtcdatachannel_self, value) => { rtcdatachannel_self.onclosing = value; }
 
 ///|
 /// Sets `RTCDataChannel.prototype.onclosing`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel/onclosing
-pub fn RTCDataChannel::set_onclosing(self : RTCDataChannel, value : (@Event.Event) -> Unit) -> Unit {
+pub fn RTCDataChannel::set_onclosing(
+  self : RTCDataChannel,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_rtcdatachannel_set_onclosing(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn media_rtcdatachannel_set_onclose(rtcdatachannel_self : RTCDataChannel, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_rtcdatachannel_set_onclose(
+  rtcdatachannel_self : RTCDataChannel,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (rtcdatachannel_self, value) => { rtcdatachannel_self.onclose = value; }
 
 ///|
 /// Sets `RTCDataChannel.prototype.onclose`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel/onclose
-pub fn RTCDataChannel::set_onclose(self : RTCDataChannel, value : (@Event.Event) -> Unit) -> Unit {
+pub fn RTCDataChannel::set_onclose(
+  self : RTCDataChannel,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_rtcdatachannel_set_onclose(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn media_rtcdatachannel_close(rtcdatachannel_self : RTCDataChannel) -> Unit =
+extern "js" fn media_rtcdatachannel_close(
+  rtcdatachannel_self : RTCDataChannel,
+) -> Unit =
   #| (rtcdatachannel_self) => rtcdatachannel_self.close()
 
 ///|
 /// Calls `RTCDataChannel.prototype.close()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel/close
-pub fn RTCDataChannel::close(self : RTCDataChannel) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_rtcdatachannel_close(self)
-    @JsRuntime.undefined()
-  }))
+pub fn RTCDataChannel::close(
+  self : RTCDataChannel,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_rtcdatachannel_close(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_rtcdatachannel_set_onmessage(rtcdatachannel_self : RTCDataChannel, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_rtcdatachannel_set_onmessage(
+  rtcdatachannel_self : RTCDataChannel,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (rtcdatachannel_self, value) => { rtcdatachannel_self.onmessage = value; }
 
 ///|
 /// Sets `RTCDataChannel.prototype.onmessage`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel/onmessage
-pub fn RTCDataChannel::set_onmessage(self : RTCDataChannel, value : (@Event.Event) -> Unit) -> Unit {
+pub fn RTCDataChannel::set_onmessage(
+  self : RTCDataChannel,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_rtcdatachannel_set_onmessage(self, @JsRuntime.from_fn1(value))
 }
 
 // skip RTCDataChannel.binaryType: unknown interface BinaryType
+
 ///|
-extern "js" fn media_rtcdatachannel_send(rtcdatachannel_self : RTCDataChannel, data : String) -> Unit =
+extern "js" fn media_rtcdatachannel_send(
+  rtcdatachannel_self : RTCDataChannel,
+  data : String,
+) -> Unit =
   #| (rtcdatachannel_self, data) => rtcdatachannel_self.send(data)
 
 ///|
 /// Calls `RTCDataChannel.prototype.send()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel/send
-pub fn RTCDataChannel::send(self : RTCDataChannel, data : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_rtcdatachannel_send(self, data)
-    @JsRuntime.undefined()
-  }))
+pub fn RTCDataChannel::send(
+  self : RTCDataChannel,
+  data : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_rtcdatachannel_send(self, data)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_rtcdatachannel_send_blob(rtcdatachannel_self : RTCDataChannel, data : @Blob.Blob) -> Unit =
+extern "js" fn media_rtcdatachannel_send_blob(
+  rtcdatachannel_self : RTCDataChannel,
+  data : @Blob.Blob,
+) -> Unit =
   #| (rtcdatachannel_self, data) => rtcdatachannel_self.send(data)
 
 ///|
 /// Calls `RTCDataChannel.prototype.send()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel/send
-pub fn RTCDataChannel::send_blob(self : RTCDataChannel, data : @Blob.Blob) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_rtcdatachannel_send_blob(self, data)
-    @JsRuntime.undefined()
-  }))
+pub fn RTCDataChannel::send_blob(
+  self : RTCDataChannel,
+  data : @Blob.Blob,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_rtcdatachannel_send_blob(self, data)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_rtcdatachannel_send_bytes(rtcdatachannel_self : RTCDataChannel, data : Bytes) -> Unit =
+extern "js" fn media_rtcdatachannel_send_bytes(
+  rtcdatachannel_self : RTCDataChannel,
+  data : Bytes,
+) -> Unit =
   #| (rtcdatachannel_self, data) => rtcdatachannel_self.send(data)
 
 ///|
 /// Calls `RTCDataChannel.prototype.send()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel/send
-pub fn RTCDataChannel::send_bytes(self : RTCDataChannel, data : Bytes) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_rtcdatachannel_send_bytes(self, data)
-    @JsRuntime.undefined()
-  }))
+pub fn RTCDataChannel::send_bytes(
+  self : RTCDataChannel,
+  data : Bytes,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_rtcdatachannel_send_bytes(self, data)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_rtcdatachannel_send_bytes_data(rtcdatachannel_self : RTCDataChannel, data : Bytes) -> Unit =
+extern "js" fn media_rtcdatachannel_send_bytes_data(
+  rtcdatachannel_self : RTCDataChannel,
+  data : Bytes,
+) -> Unit =
   #| (rtcdatachannel_self, data) => rtcdatachannel_self.send(data)
 
 ///|
 /// Calls `RTCDataChannel.prototype.send()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel/send
-pub fn RTCDataChannel::send_bytes_data(self : RTCDataChannel, data : Bytes) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_rtcdatachannel_send_bytes_data(self, data)
-    @JsRuntime.undefined()
-  }))
+pub fn RTCDataChannel::send_bytes_data(
+  self : RTCDataChannel,
+  data : Bytes,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_rtcdatachannel_send_bytes_data(self, data)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_rtcdatachannel_add_event_listener(rtcdatachannel_self : RTCDataChannel, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn media_rtcdatachannel_add_event_listener(
+  rtcdatachannel_self : RTCDataChannel,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (rtcdatachannel_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -3362,15 +4466,38 @@ extern "js" fn media_rtcdatachannel_add_event_listener(rtcdatachannel_self : RTC
 ///|
 /// Calls `RTCDataChannel.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel/addEventListener
-pub fn RTCDataChannel::add_event_listener(self : RTCDataChannel, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_rtcdatachannel_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn RTCDataChannel::add_event_listener(
+  self : RTCDataChannel,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_rtcdatachannel_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_rtcdatachannel_remove_event_listener(rtcdatachannel_self : RTCDataChannel, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn media_rtcdatachannel_remove_event_listener(
+  rtcdatachannel_self : RTCDataChannel,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (rtcdatachannel_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -3380,22 +4507,44 @@ extern "js" fn media_rtcdatachannel_remove_event_listener(rtcdatachannel_self : 
 ///|
 /// Calls `RTCDataChannel.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel/removeEventListener
-pub fn RTCDataChannel::remove_event_listener(self : RTCDataChannel, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_rtcdatachannel_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn RTCDataChannel::remove_event_listener(
+  self : RTCDataChannel,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_rtcdatachannel_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_rtcdatachannel_dispatch_event(rtcdatachannel_self : RTCDataChannel, event : @Event.Event) -> Bool =
+extern "js" fn media_rtcdatachannel_dispatch_event(
+  rtcdatachannel_self : RTCDataChannel,
+  event : @Event.Event,
+) -> Bool =
   #| (rtcdatachannel_self, event) => rtcdatachannel_self.dispatchEvent(event)
 
 ///|
 /// Calls `RTCDataChannel.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel/dispatchEvent
-pub fn RTCDataChannel::dispatch_event(self : RTCDataChannel, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_rtcdatachannel_dispatch_event(self, event)) }))
+pub fn RTCDataChannel::dispatch_event(
+  self : RTCDataChannel,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(media_rtcdatachannel_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -3412,7 +4561,9 @@ pub fn RTCRtpReceiver::as_any(self : RTCRtpReceiver) -> @JsRuntime.Any = "%ident
 ///|
 /// `RTCRtpReceiver` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCRtpReceiver
-pub impl @JsRuntime.JsValue for RTCRtpReceiver with as_any(self : RTCRtpReceiver) {
+pub impl @JsRuntime.JsValue for RTCRtpReceiver with fn as_any(
+  self : RTCRtpReceiver,
+) {
   self.as_any()
 }
 
@@ -3423,7 +4574,9 @@ extern "js" fn media_rtcrtpreceiver_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof RTCRtpReceiver` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCRtpReceiver
-pub fn[S : @JsRuntime.JsValue] RTCRtpReceiver::cast(value : S) -> RTCRtpReceiver? {
+pub fn[S : @JsRuntime.JsValue] RTCRtpReceiver::cast(
+  value : S,
+) -> RTCRtpReceiver? {
   let raw = value.as_any()
   if media_rtcrtpreceiver_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -3433,7 +4586,9 @@ pub fn[S : @JsRuntime.JsValue] RTCRtpReceiver::cast(value : S) -> RTCRtpReceiver
 }
 
 ///|
-extern "js" fn media_rtcrtpreceiver_get_track(rtcrtpreceiver_self : RTCRtpReceiver) -> MediaStreamTrack =
+extern "js" fn media_rtcrtpreceiver_get_track(
+  rtcrtpreceiver_self : RTCRtpReceiver,
+) -> MediaStreamTrack =
   #| (rtcrtpreceiver_self) => rtcrtpreceiver_self.track
 
 ///|
@@ -3444,72 +4599,124 @@ pub fn RTCRtpReceiver::track(self : RTCRtpReceiver) -> MediaStreamTrack {
 }
 
 // skip RTCRtpReceiver.transport: unknown interface RTCDtlsTransport
+
 ///|
-extern "js" fn media_rtcrtpreceiver_get_capabilities(kind : String) -> @JsRuntime.Any =
+extern "js" fn media_rtcrtpreceiver_get_capabilities(
+  kind : String,
+) -> @JsRuntime.Any =
   #| (kind) => RTCRtpReceiver.getCapabilities(kind)
 
 ///|
 /// Calls `RTCRtpReceiver.getCapabilities()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCRtpReceiver/getCapabilities_static
-pub fn RTCRtpReceiver::get_capabilities(kind : String) -> @JsRuntime.Any? raise @JsRuntime.JsError {
+pub fn RTCRtpReceiver::get_capabilities(
+  kind : String,
+) -> @JsRuntime.Any? raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_rtcrtpreceiver_get_capabilities(kind)) })))
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(media_rtcrtpreceiver_get_capabilities(kind))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn media_rtcrtpreceiver_get_parameters(rtcrtpreceiver_self : RTCRtpReceiver) -> @JsRuntime.Any =
+extern "js" fn media_rtcrtpreceiver_get_parameters(
+  rtcrtpreceiver_self : RTCRtpReceiver,
+) -> @JsRuntime.Any =
   #| (rtcrtpreceiver_self) => rtcrtpreceiver_self.getParameters()
 
 ///|
 /// Calls `RTCRtpReceiver.prototype.getParameters()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCRtpReceiver/getParameters
-pub fn RTCRtpReceiver::get_parameters(self : RTCRtpReceiver) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_rtcrtpreceiver_get_parameters(self)) }))
+pub fn RTCRtpReceiver::get_parameters(
+  self : RTCRtpReceiver,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(media_rtcrtpreceiver_get_parameters(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_rtcrtpreceiver_get_contributing_sources(rtcrtpreceiver_self : RTCRtpReceiver) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn media_rtcrtpreceiver_get_contributing_sources(
+  rtcrtpreceiver_self : RTCRtpReceiver,
+) -> FixedArray[@JsRuntime.Any] =
   #| (rtcrtpreceiver_self) => rtcrtpreceiver_self.getContributingSources()
 
 ///|
 /// Calls `RTCRtpReceiver.prototype.getContributingSources()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCRtpReceiver/getContributingSources
-pub fn RTCRtpReceiver::get_contributing_sources(self : RTCRtpReceiver) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_rtcrtpreceiver_get_contributing_sources(self)) })))
+pub fn RTCRtpReceiver::get_contributing_sources(
+  self : RTCRtpReceiver,
+) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(media_rtcrtpreceiver_get_contributing_sources(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn media_rtcrtpreceiver_get_synchronization_sources(rtcrtpreceiver_self : RTCRtpReceiver) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn media_rtcrtpreceiver_get_synchronization_sources(
+  rtcrtpreceiver_self : RTCRtpReceiver,
+) -> FixedArray[@JsRuntime.Any] =
   #| (rtcrtpreceiver_self) => rtcrtpreceiver_self.getSynchronizationSources()
 
 ///|
 /// Calls `RTCRtpReceiver.prototype.getSynchronizationSources()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCRtpReceiver/getSynchronizationSources
-pub fn RTCRtpReceiver::get_synchronization_sources(self : RTCRtpReceiver) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_rtcrtpreceiver_get_synchronization_sources(self)) })))
+pub fn RTCRtpReceiver::get_synchronization_sources(
+  self : RTCRtpReceiver,
+) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          media_rtcrtpreceiver_get_synchronization_sources(self),
+        )
+      }),
+    ),
+  )
 }
 
 // skip RTCRtpReceiver.getStats: unknown interface RTCStatsReport
+
 ///|
-extern "js" fn media_rtcrtpreceiver_get_jitter_buffer_target(rtcrtpreceiver_self : RTCRtpReceiver) -> @JsRuntime.Any =
+extern "js" fn media_rtcrtpreceiver_get_jitter_buffer_target(
+  rtcrtpreceiver_self : RTCRtpReceiver,
+) -> @JsRuntime.Any =
   #| (rtcrtpreceiver_self) => rtcrtpreceiver_self.jitterBufferTarget
 
 ///|
 /// Reads `RTCRtpReceiver.prototype.jitterBufferTarget`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCRtpReceiver/jitterBufferTarget
 pub fn RTCRtpReceiver::jitter_buffer_target(self : RTCRtpReceiver) -> Double? {
-  @JsRuntime.identity_option(media_rtcrtpreceiver_get_jitter_buffer_target(self))
+  @JsRuntime.identity_option(
+    media_rtcrtpreceiver_get_jitter_buffer_target(self),
+  )
 }
 
 ///|
-extern "js" fn media_rtcrtpreceiver_set_jitter_buffer_target(rtcrtpreceiver_self : RTCRtpReceiver, value : Double) -> Unit =
+extern "js" fn media_rtcrtpreceiver_set_jitter_buffer_target(
+  rtcrtpreceiver_self : RTCRtpReceiver,
+  value : Double,
+) -> Unit =
   #| (rtcrtpreceiver_self, value) => { rtcrtpreceiver_self.jitterBufferTarget = value; }
 
 ///|
 /// Sets `RTCRtpReceiver.prototype.jitterBufferTarget`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCRtpReceiver/jitterBufferTarget
-pub fn RTCRtpReceiver::set_jitter_buffer_target(self : RTCRtpReceiver, value : Double) -> Unit {
+pub fn RTCRtpReceiver::set_jitter_buffer_target(
+  self : RTCRtpReceiver,
+  value : Double,
+) -> Unit {
   media_rtcrtpreceiver_set_jitter_buffer_target(self, value)
 }
 
@@ -3527,7 +4734,9 @@ pub fn MediaDeviceInfo::as_any(self : MediaDeviceInfo) -> @JsRuntime.Any = "%ide
 ///|
 /// `MediaDeviceInfo` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaDeviceInfo
-pub impl @JsRuntime.JsValue for MediaDeviceInfo with as_any(self : MediaDeviceInfo) {
+pub impl @JsRuntime.JsValue for MediaDeviceInfo with fn as_any(
+  self : MediaDeviceInfo,
+) {
   self.as_any()
 }
 
@@ -3538,7 +4747,9 @@ extern "js" fn media_mediadeviceinfo_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof MediaDeviceInfo` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaDeviceInfo
-pub fn[S : @JsRuntime.JsValue] MediaDeviceInfo::cast(value : S) -> MediaDeviceInfo? {
+pub fn[S : @JsRuntime.JsValue] MediaDeviceInfo::cast(
+  value : S,
+) -> MediaDeviceInfo? {
   let raw = value.as_any()
   if media_mediadeviceinfo_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -3548,7 +4759,9 @@ pub fn[S : @JsRuntime.JsValue] MediaDeviceInfo::cast(value : S) -> MediaDeviceIn
 }
 
 ///|
-extern "js" fn media_mediadeviceinfo_get_device_id(mediadeviceinfo_self : MediaDeviceInfo) -> String =
+extern "js" fn media_mediadeviceinfo_get_device_id(
+  mediadeviceinfo_self : MediaDeviceInfo,
+) -> String =
   #| (mediadeviceinfo_self) => mediadeviceinfo_self.deviceId
 
 ///|
@@ -3559,18 +4772,25 @@ pub fn MediaDeviceInfo::device_id(self : MediaDeviceInfo) -> String {
 }
 
 ///|
-extern "js" fn media_mediadeviceinfo_get_kind(mediadeviceinfo_self : MediaDeviceInfo) -> String =
+extern "js" fn media_mediadeviceinfo_get_kind(
+  mediadeviceinfo_self : MediaDeviceInfo,
+) -> String =
   #| (mediadeviceinfo_self) => mediadeviceinfo_self.kind
 
 ///|
 /// Reads `MediaDeviceInfo.prototype.kind`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaDeviceInfo/kind
 pub fn MediaDeviceInfo::kind(self : MediaDeviceInfo) -> MediaDeviceKind {
-  (match MediaDeviceKind::from_string(media_mediadeviceinfo_get_kind(self)) { Some(v) => v; None => abort("unexpected MediaDeviceKind") })
+  match MediaDeviceKind::from_string(media_mediadeviceinfo_get_kind(self)) {
+    Some(v) => v
+    None => abort("unexpected MediaDeviceKind")
+  }
 }
 
 ///|
-extern "js" fn media_mediadeviceinfo_get_label(mediadeviceinfo_self : MediaDeviceInfo) -> String =
+extern "js" fn media_mediadeviceinfo_get_label(
+  mediadeviceinfo_self : MediaDeviceInfo,
+) -> String =
   #| (mediadeviceinfo_self) => mediadeviceinfo_self.label
 
 ///|
@@ -3581,7 +4801,9 @@ pub fn MediaDeviceInfo::label(self : MediaDeviceInfo) -> String {
 }
 
 ///|
-extern "js" fn media_mediadeviceinfo_get_group_id(mediadeviceinfo_self : MediaDeviceInfo) -> String =
+extern "js" fn media_mediadeviceinfo_get_group_id(
+  mediadeviceinfo_self : MediaDeviceInfo,
+) -> String =
   #| (mediadeviceinfo_self) => mediadeviceinfo_self.groupId
 
 ///|
@@ -3592,14 +4814,22 @@ pub fn MediaDeviceInfo::group_id(self : MediaDeviceInfo) -> String {
 }
 
 ///|
-extern "js" fn media_mediadeviceinfo_to_json(mediadeviceinfo_self : MediaDeviceInfo) -> @JsRuntime.Any =
+extern "js" fn media_mediadeviceinfo_to_json(
+  mediadeviceinfo_self : MediaDeviceInfo,
+) -> @JsRuntime.Any =
   #| (mediadeviceinfo_self) => mediadeviceinfo_self.toJSON()
 
 ///|
 /// Calls `MediaDeviceInfo.prototype.toJSON()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaDeviceInfo/toJSON
-pub fn MediaDeviceInfo::to_json(self : MediaDeviceInfo) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_mediadeviceinfo_to_json(self)) }))
+pub fn MediaDeviceInfo::to_json(
+  self : MediaDeviceInfo,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(media_mediadeviceinfo_to_json(self))
+    }),
+  )
 }
 
 ///|
@@ -3616,7 +4846,9 @@ pub fn RTCIceCandidate::as_any(self : RTCIceCandidate) -> @JsRuntime.Any = "%ide
 ///|
 /// `RTCIceCandidate` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCIceCandidate
-pub impl @JsRuntime.JsValue for RTCIceCandidate with as_any(self : RTCIceCandidate) {
+pub impl @JsRuntime.JsValue for RTCIceCandidate with fn as_any(
+  self : RTCIceCandidate,
+) {
   self.as_any()
 }
 
@@ -3627,7 +4859,9 @@ extern "js" fn media_rtcicecandidate_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof RTCIceCandidate` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCIceCandidate
-pub fn[S : @JsRuntime.JsValue] RTCIceCandidate::cast(value : S) -> RTCIceCandidate? {
+pub fn[S : @JsRuntime.JsValue] RTCIceCandidate::cast(
+  value : S,
+) -> RTCIceCandidate? {
   let raw = value.as_any()
   if media_rtcicecandidate_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -3637,7 +4871,14 @@ pub fn[S : @JsRuntime.JsValue] RTCIceCandidate::cast(value : S) -> RTCIceCandida
 }
 
 ///|
-extern "js" fn media_rtcicecandidate_new(candidate : @JsRuntime.Any, sdp_mid : @JsRuntime.Any, sdp_m_line_index : @JsRuntime.Any, username_fragment : @JsRuntime.Any, relay_protocol : @JsRuntime.Any, url : @JsRuntime.Any) -> RTCIceCandidate =
+extern "js" fn media_rtcicecandidate_new(
+  candidate : @JsRuntime.Any,
+  sdp_mid : @JsRuntime.Any,
+  sdp_m_line_index : @JsRuntime.Any,
+  username_fragment : @JsRuntime.Any,
+  relay_protocol : @JsRuntime.Any,
+  url : @JsRuntime.Any,
+) -> RTCIceCandidate =
   #| (candidate, sdp_mid, sdp_m_line_index, username_fragment, relay_protocol, url) => {
   #|   let _i;
   #|   if (candidate !== undefined) (_i || (_i = {})).candidate = candidate;
@@ -3653,13 +4894,37 @@ extern "js" fn media_rtcicecandidate_new(candidate : @JsRuntime.Any, sdp_mid : @
 /// Creates a `RTCIceCandidate` (`new RTCIceCandidate(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCIceCandidate/RTCIceCandidate
-pub fn RTCIceCandidate::new(candidate? : String, sdp_mid? : String, sdp_m_line_index? : Int, username_fragment? : String, relay_protocol? : RTCIceServerTransportProtocol, url? : String) -> RTCIceCandidate raise @JsRuntime.JsError {
+pub fn RTCIceCandidate::new(
+  candidate? : String,
+  sdp_mid? : String,
+  sdp_m_line_index? : Int32,
+  username_fragment? : String,
+  relay_protocol? : RTCIceServerTransportProtocol,
+  url? : String,
+) -> RTCIceCandidate raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_rtcicecandidate_new(@JsRuntime.from_option_undef(candidate), @JsRuntime.from_option_undef(sdp_mid), @JsRuntime.from_option_undef(sdp_m_line_index), @JsRuntime.from_option_undef(username_fragment), @JsRuntime.from_option_undef(relay_protocol.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(url))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        media_rtcicecandidate_new(
+          @JsRuntime.from_option_undef(candidate),
+          @JsRuntime.from_option_undef(sdp_mid),
+          @JsRuntime.from_option_undef(sdp_m_line_index),
+          @JsRuntime.from_option_undef(username_fragment),
+          @JsRuntime.from_option_undef(
+            relay_protocol.map(fn(v) { v.to_string() }),
+          ),
+          @JsRuntime.from_option_undef(url),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_rtcicecandidate_get_candidate(rtcicecandidate_self : RTCIceCandidate) -> String =
+extern "js" fn media_rtcicecandidate_get_candidate(
+  rtcicecandidate_self : RTCIceCandidate,
+) -> String =
   #| (rtcicecandidate_self) => rtcicecandidate_self.candidate
 
 ///|
@@ -3670,7 +4935,9 @@ pub fn RTCIceCandidate::candidate(self : RTCIceCandidate) -> String {
 }
 
 ///|
-extern "js" fn media_rtcicecandidate_get_sdp_mid(rtcicecandidate_self : RTCIceCandidate) -> @JsRuntime.Any =
+extern "js" fn media_rtcicecandidate_get_sdp_mid(
+  rtcicecandidate_self : RTCIceCandidate,
+) -> @JsRuntime.Any =
   #| (rtcicecandidate_self) => rtcicecandidate_self.sdpMid
 
 ///|
@@ -3681,18 +4948,29 @@ pub fn RTCIceCandidate::sdp_mid(self : RTCIceCandidate) -> String? {
 }
 
 ///|
-extern "js" fn media_rtcicecandidate_get_sdp_m_line_index(rtcicecandidate_self : RTCIceCandidate) -> @JsRuntime.Any =
+extern "js" fn media_rtcicecandidate_get_sdp_m_line_index(
+  rtcicecandidate_self : RTCIceCandidate,
+) -> @JsRuntime.Any =
   #| (rtcicecandidate_self) => ((x) => (x == null ? undefined : (x | 0)))(rtcicecandidate_self.sdpMLineIndex)
 
 ///|
 /// Reads `RTCIceCandidate.prototype.sdpMLineIndex`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCIceCandidate/sdpMLineIndex
-pub fn RTCIceCandidate::sdp_m_line_index(self : RTCIceCandidate) -> Int? {
-  (match (@JsRuntime.identity_option(media_rtcicecandidate_get_sdp_m_line_index(self)) : @JsRuntime.Any?) { None => None; Some(v) => Some(@JsRuntime.to_int32(v)) })
+pub fn RTCIceCandidate::sdp_m_line_index(self : RTCIceCandidate) -> Int32? {
+  match
+    (
+      @JsRuntime.identity_option(
+        media_rtcicecandidate_get_sdp_m_line_index(self),
+      ) : @JsRuntime.Any?) {
+    None => None
+    Some(v) => Some(@JsRuntime.to_int32(v))
+  }
 }
 
 ///|
-extern "js" fn media_rtcicecandidate_get_foundation(rtcicecandidate_self : RTCIceCandidate) -> @JsRuntime.Any =
+extern "js" fn media_rtcicecandidate_get_foundation(
+  rtcicecandidate_self : RTCIceCandidate,
+) -> @JsRuntime.Any =
   #| (rtcicecandidate_self) => rtcicecandidate_self.foundation
 
 ///|
@@ -3703,29 +4981,47 @@ pub fn RTCIceCandidate::foundation(self : RTCIceCandidate) -> String? {
 }
 
 ///|
-extern "js" fn media_rtcicecandidate_get_component(rtcicecandidate_self : RTCIceCandidate) -> @JsRuntime.Any =
+extern "js" fn media_rtcicecandidate_get_component(
+  rtcicecandidate_self : RTCIceCandidate,
+) -> @JsRuntime.Any =
   #| (rtcicecandidate_self) => rtcicecandidate_self.component
 
 ///|
 /// Reads `RTCIceCandidate.prototype.component`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCIceCandidate/component
 pub fn RTCIceCandidate::component(self : RTCIceCandidate) -> RTCIceComponent? {
-  (match (@JsRuntime.identity_option(media_rtcicecandidate_get_component(self)) : String?) { None => None; Some(s) => RTCIceComponent::from_string(s) })
+  match
+    (
+      @JsRuntime.identity_option(media_rtcicecandidate_get_component(self)) :
+      String?) {
+    None => None
+    Some(s) => RTCIceComponent::from_string(s)
+  }
 }
 
 ///|
-extern "js" fn media_rtcicecandidate_get_priority(rtcicecandidate_self : RTCIceCandidate) -> @JsRuntime.Any =
+extern "js" fn media_rtcicecandidate_get_priority(
+  rtcicecandidate_self : RTCIceCandidate,
+) -> @JsRuntime.Any =
   #| (rtcicecandidate_self) => ((x) => (x == null ? undefined : (x | 0)))(rtcicecandidate_self.priority)
 
 ///|
 /// Reads `RTCIceCandidate.prototype.priority`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCIceCandidate/priority
-pub fn RTCIceCandidate::priority(self : RTCIceCandidate) -> Int? {
-  (match (@JsRuntime.identity_option(media_rtcicecandidate_get_priority(self)) : @JsRuntime.Any?) { None => None; Some(v) => Some(@JsRuntime.to_int32(v)) })
+pub fn RTCIceCandidate::priority(self : RTCIceCandidate) -> Int32? {
+  match
+    (
+      @JsRuntime.identity_option(media_rtcicecandidate_get_priority(self)) :
+      @JsRuntime.Any?) {
+    None => None
+    Some(v) => Some(@JsRuntime.to_int32(v))
+  }
 }
 
 ///|
-extern "js" fn media_rtcicecandidate_get_address(rtcicecandidate_self : RTCIceCandidate) -> @JsRuntime.Any =
+extern "js" fn media_rtcicecandidate_get_address(
+  rtcicecandidate_self : RTCIceCandidate,
+) -> @JsRuntime.Any =
   #| (rtcicecandidate_self) => rtcicecandidate_self.address
 
 ///|
@@ -3736,51 +5032,85 @@ pub fn RTCIceCandidate::address(self : RTCIceCandidate) -> String? {
 }
 
 ///|
-extern "js" fn media_rtcicecandidate_get_protocol(rtcicecandidate_self : RTCIceCandidate) -> @JsRuntime.Any =
+extern "js" fn media_rtcicecandidate_get_protocol(
+  rtcicecandidate_self : RTCIceCandidate,
+) -> @JsRuntime.Any =
   #| (rtcicecandidate_self) => rtcicecandidate_self.protocol
 
 ///|
 /// Reads `RTCIceCandidate.prototype.protocol`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCIceCandidate/protocol
 pub fn RTCIceCandidate::protocol(self : RTCIceCandidate) -> RTCIceProtocol? {
-  (match (@JsRuntime.identity_option(media_rtcicecandidate_get_protocol(self)) : String?) { None => None; Some(s) => RTCIceProtocol::from_string(s) })
+  match
+    (
+      @JsRuntime.identity_option(media_rtcicecandidate_get_protocol(self)) :
+      String?) {
+    None => None
+    Some(s) => RTCIceProtocol::from_string(s)
+  }
 }
 
 ///|
-extern "js" fn media_rtcicecandidate_get_port(rtcicecandidate_self : RTCIceCandidate) -> @JsRuntime.Any =
+extern "js" fn media_rtcicecandidate_get_port(
+  rtcicecandidate_self : RTCIceCandidate,
+) -> @JsRuntime.Any =
   #| (rtcicecandidate_self) => ((x) => (x == null ? undefined : (x | 0)))(rtcicecandidate_self.port)
 
 ///|
 /// Reads `RTCIceCandidate.prototype.port`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCIceCandidate/port
-pub fn RTCIceCandidate::port(self : RTCIceCandidate) -> Int? {
-  (match (@JsRuntime.identity_option(media_rtcicecandidate_get_port(self)) : @JsRuntime.Any?) { None => None; Some(v) => Some(@JsRuntime.to_int32(v)) })
+pub fn RTCIceCandidate::port(self : RTCIceCandidate) -> Int32? {
+  match
+    (
+      @JsRuntime.identity_option(media_rtcicecandidate_get_port(self)) :
+      @JsRuntime.Any?) {
+    None => None
+    Some(v) => Some(@JsRuntime.to_int32(v))
+  }
 }
 
 ///|
-extern "js" fn media_rtcicecandidate_get_type_(rtcicecandidate_self : RTCIceCandidate) -> @JsRuntime.Any =
+extern "js" fn media_rtcicecandidate_get_type_(
+  rtcicecandidate_self : RTCIceCandidate,
+) -> @JsRuntime.Any =
   #| (rtcicecandidate_self) => rtcicecandidate_self.type
 
 ///|
 /// Reads `RTCIceCandidate.prototype.type`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCIceCandidate/type
 pub fn RTCIceCandidate::type_(self : RTCIceCandidate) -> RTCIceCandidateType? {
-  (match (@JsRuntime.identity_option(media_rtcicecandidate_get_type_(self)) : String?) { None => None; Some(s) => RTCIceCandidateType::from_string(s) })
+  match
+    (@JsRuntime.identity_option(media_rtcicecandidate_get_type_(self)) : String?) {
+    None => None
+    Some(s) => RTCIceCandidateType::from_string(s)
+  }
 }
 
 ///|
-extern "js" fn media_rtcicecandidate_get_tcp_type(rtcicecandidate_self : RTCIceCandidate) -> @JsRuntime.Any =
+extern "js" fn media_rtcicecandidate_get_tcp_type(
+  rtcicecandidate_self : RTCIceCandidate,
+) -> @JsRuntime.Any =
   #| (rtcicecandidate_self) => rtcicecandidate_self.tcpType
 
 ///|
 /// Reads `RTCIceCandidate.prototype.tcpType`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCIceCandidate/tcpType
-pub fn RTCIceCandidate::tcp_type(self : RTCIceCandidate) -> RTCIceTcpCandidateType? {
-  (match (@JsRuntime.identity_option(media_rtcicecandidate_get_tcp_type(self)) : String?) { None => None; Some(s) => RTCIceTcpCandidateType::from_string(s) })
+pub fn RTCIceCandidate::tcp_type(
+  self : RTCIceCandidate,
+) -> RTCIceTcpCandidateType? {
+  match
+    (
+      @JsRuntime.identity_option(media_rtcicecandidate_get_tcp_type(self)) :
+      String?) {
+    None => None
+    Some(s) => RTCIceTcpCandidateType::from_string(s)
+  }
 }
 
 ///|
-extern "js" fn media_rtcicecandidate_get_related_address(rtcicecandidate_self : RTCIceCandidate) -> @JsRuntime.Any =
+extern "js" fn media_rtcicecandidate_get_related_address(
+  rtcicecandidate_self : RTCIceCandidate,
+) -> @JsRuntime.Any =
   #| (rtcicecandidate_self) => rtcicecandidate_self.relatedAddress
 
 ///|
@@ -3791,18 +5121,28 @@ pub fn RTCIceCandidate::related_address(self : RTCIceCandidate) -> String? {
 }
 
 ///|
-extern "js" fn media_rtcicecandidate_get_related_port(rtcicecandidate_self : RTCIceCandidate) -> @JsRuntime.Any =
+extern "js" fn media_rtcicecandidate_get_related_port(
+  rtcicecandidate_self : RTCIceCandidate,
+) -> @JsRuntime.Any =
   #| (rtcicecandidate_self) => ((x) => (x == null ? undefined : (x | 0)))(rtcicecandidate_self.relatedPort)
 
 ///|
 /// Reads `RTCIceCandidate.prototype.relatedPort`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCIceCandidate/relatedPort
-pub fn RTCIceCandidate::related_port(self : RTCIceCandidate) -> Int? {
-  (match (@JsRuntime.identity_option(media_rtcicecandidate_get_related_port(self)) : @JsRuntime.Any?) { None => None; Some(v) => Some(@JsRuntime.to_int32(v)) })
+pub fn RTCIceCandidate::related_port(self : RTCIceCandidate) -> Int32? {
+  match
+    (
+      @JsRuntime.identity_option(media_rtcicecandidate_get_related_port(self)) :
+      @JsRuntime.Any?) {
+    None => None
+    Some(v) => Some(@JsRuntime.to_int32(v))
+  }
 }
 
 ///|
-extern "js" fn media_rtcicecandidate_get_username_fragment(rtcicecandidate_self : RTCIceCandidate) -> @JsRuntime.Any =
+extern "js" fn media_rtcicecandidate_get_username_fragment(
+  rtcicecandidate_self : RTCIceCandidate,
+) -> @JsRuntime.Any =
   #| (rtcicecandidate_self) => rtcicecandidate_self.usernameFragment
 
 ///|
@@ -3813,18 +5153,30 @@ pub fn RTCIceCandidate::username_fragment(self : RTCIceCandidate) -> String? {
 }
 
 ///|
-extern "js" fn media_rtcicecandidate_get_relay_protocol(rtcicecandidate_self : RTCIceCandidate) -> @JsRuntime.Any =
+extern "js" fn media_rtcicecandidate_get_relay_protocol(
+  rtcicecandidate_self : RTCIceCandidate,
+) -> @JsRuntime.Any =
   #| (rtcicecandidate_self) => rtcicecandidate_self.relayProtocol
 
 ///|
 /// Reads `RTCIceCandidate.prototype.relayProtocol`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCIceCandidate/relayProtocol
-pub fn RTCIceCandidate::relay_protocol(self : RTCIceCandidate) -> RTCIceServerTransportProtocol? {
-  (match (@JsRuntime.identity_option(media_rtcicecandidate_get_relay_protocol(self)) : String?) { None => None; Some(s) => RTCIceServerTransportProtocol::from_string(s) })
+pub fn RTCIceCandidate::relay_protocol(
+  self : RTCIceCandidate,
+) -> RTCIceServerTransportProtocol? {
+  match
+    (
+      @JsRuntime.identity_option(media_rtcicecandidate_get_relay_protocol(self)) :
+      String?) {
+    None => None
+    Some(s) => RTCIceServerTransportProtocol::from_string(s)
+  }
 }
 
 ///|
-extern "js" fn media_rtcicecandidate_get_url(rtcicecandidate_self : RTCIceCandidate) -> @JsRuntime.Any =
+extern "js" fn media_rtcicecandidate_get_url(
+  rtcicecandidate_self : RTCIceCandidate,
+) -> @JsRuntime.Any =
   #| (rtcicecandidate_self) => rtcicecandidate_self.url
 
 ///|
@@ -3835,14 +5187,22 @@ pub fn RTCIceCandidate::url(self : RTCIceCandidate) -> String? {
 }
 
 ///|
-extern "js" fn media_rtcicecandidate_to_json(rtcicecandidate_self : RTCIceCandidate) -> @JsRuntime.Any =
+extern "js" fn media_rtcicecandidate_to_json(
+  rtcicecandidate_self : RTCIceCandidate,
+) -> @JsRuntime.Any =
   #| (rtcicecandidate_self) => rtcicecandidate_self.toJSON()
 
 ///|
 /// Calls `RTCIceCandidate.prototype.toJSON()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCIceCandidate/toJSON
-pub fn RTCIceCandidate::to_json(self : RTCIceCandidate) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_rtcicecandidate_to_json(self)) }))
+pub fn RTCIceCandidate::to_json(
+  self : RTCIceCandidate,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(media_rtcicecandidate_to_json(self))
+    }),
+  )
 }
 
 ///|
@@ -3859,20 +5219,33 @@ pub fn MediaStreamTrack::as_any(self : MediaStreamTrack) -> @JsRuntime.Any = "%i
 ///|
 /// `MediaStreamTrack` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack
-pub impl @JsRuntime.JsValue for MediaStreamTrack with as_any(self : MediaStreamTrack) {
+pub impl @JsRuntime.JsValue for MediaStreamTrack with fn as_any(
+  self : MediaStreamTrack,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `EventTarget` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack
-pub fn MediaStreamTrack::as_event_target(self : MediaStreamTrack) -> @Event.EventTarget = "%identity"
+pub fn MediaStreamTrack::as_event_target(
+  self : MediaStreamTrack,
+) -> @Event.EventTarget = "%identity"
 
 ///|
 /// Subscribe to `type_` events on this `MediaStreamTrack` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack
-pub fn MediaStreamTrack::on(self : MediaStreamTrack, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn MediaStreamTrack::on(
+  self : MediaStreamTrack,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -3888,7 +5261,9 @@ extern "js" fn media_mediastreamtrack_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof MediaStreamTrack` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack
-pub fn[S : @JsRuntime.JsValue] MediaStreamTrack::cast(value : S) -> MediaStreamTrack? {
+pub fn[S : @JsRuntime.JsValue] MediaStreamTrack::cast(
+  value : S,
+) -> MediaStreamTrack? {
   let raw = value.as_any()
   if media_mediastreamtrack_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -3898,7 +5273,9 @@ pub fn[S : @JsRuntime.JsValue] MediaStreamTrack::cast(value : S) -> MediaStreamT
 }
 
 ///|
-extern "js" fn media_mediastreamtrack_get_kind(mediastreamtrack_self : MediaStreamTrack) -> String =
+extern "js" fn media_mediastreamtrack_get_kind(
+  mediastreamtrack_self : MediaStreamTrack,
+) -> String =
   #| (mediastreamtrack_self) => mediastreamtrack_self.kind
 
 ///|
@@ -3909,7 +5286,9 @@ pub fn MediaStreamTrack::kind(self : MediaStreamTrack) -> String {
 }
 
 ///|
-extern "js" fn media_mediastreamtrack_get_id(mediastreamtrack_self : MediaStreamTrack) -> String =
+extern "js" fn media_mediastreamtrack_get_id(
+  mediastreamtrack_self : MediaStreamTrack,
+) -> String =
   #| (mediastreamtrack_self) => mediastreamtrack_self.id
 
 ///|
@@ -3920,7 +5299,9 @@ pub fn MediaStreamTrack::id(self : MediaStreamTrack) -> String {
 }
 
 ///|
-extern "js" fn media_mediastreamtrack_get_label(mediastreamtrack_self : MediaStreamTrack) -> String =
+extern "js" fn media_mediastreamtrack_get_label(
+  mediastreamtrack_self : MediaStreamTrack,
+) -> String =
   #| (mediastreamtrack_self) => mediastreamtrack_self.label
 
 ///|
@@ -3931,7 +5312,9 @@ pub fn MediaStreamTrack::label(self : MediaStreamTrack) -> String {
 }
 
 ///|
-extern "js" fn media_mediastreamtrack_get_enabled(mediastreamtrack_self : MediaStreamTrack) -> Bool =
+extern "js" fn media_mediastreamtrack_get_enabled(
+  mediastreamtrack_self : MediaStreamTrack,
+) -> Bool =
   #| (mediastreamtrack_self) => mediastreamtrack_self.enabled
 
 ///|
@@ -3942,18 +5325,26 @@ pub fn MediaStreamTrack::enabled(self : MediaStreamTrack) -> Bool {
 }
 
 ///|
-extern "js" fn media_mediastreamtrack_set_enabled(mediastreamtrack_self : MediaStreamTrack, value : Bool) -> Unit =
+extern "js" fn media_mediastreamtrack_set_enabled(
+  mediastreamtrack_self : MediaStreamTrack,
+  value : Bool,
+) -> Unit =
   #| (mediastreamtrack_self, value) => { mediastreamtrack_self.enabled = value; }
 
 ///|
 /// Sets `MediaStreamTrack.prototype.enabled`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/enabled
-pub fn MediaStreamTrack::set_enabled(self : MediaStreamTrack, value : Bool) -> Unit {
+pub fn MediaStreamTrack::set_enabled(
+  self : MediaStreamTrack,
+  value : Bool,
+) -> Unit {
   media_mediastreamtrack_set_enabled(self, value)
 }
 
 ///|
-extern "js" fn media_mediastreamtrack_get_muted(mediastreamtrack_self : MediaStreamTrack) -> Bool =
+extern "js" fn media_mediastreamtrack_get_muted(
+  mediastreamtrack_self : MediaStreamTrack,
+) -> Bool =
   #| (mediastreamtrack_self) => mediastreamtrack_self.muted
 
 ///|
@@ -3964,109 +5355,194 @@ pub fn MediaStreamTrack::muted(self : MediaStreamTrack) -> Bool {
 }
 
 ///|
-extern "js" fn media_mediastreamtrack_set_onmute(mediastreamtrack_self : MediaStreamTrack, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediastreamtrack_set_onmute(
+  mediastreamtrack_self : MediaStreamTrack,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (mediastreamtrack_self, value) => { mediastreamtrack_self.onmute = value; }
 
 ///|
 /// Sets `MediaStreamTrack.prototype.onmute`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/onmute
-pub fn MediaStreamTrack::set_onmute(self : MediaStreamTrack, value : (@Event.Event) -> Unit) -> Unit {
+pub fn MediaStreamTrack::set_onmute(
+  self : MediaStreamTrack,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_mediastreamtrack_set_onmute(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn media_mediastreamtrack_set_onunmute(mediastreamtrack_self : MediaStreamTrack, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediastreamtrack_set_onunmute(
+  mediastreamtrack_self : MediaStreamTrack,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (mediastreamtrack_self, value) => { mediastreamtrack_self.onunmute = value; }
 
 ///|
 /// Sets `MediaStreamTrack.prototype.onunmute`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/onunmute
-pub fn MediaStreamTrack::set_onunmute(self : MediaStreamTrack, value : (@Event.Event) -> Unit) -> Unit {
+pub fn MediaStreamTrack::set_onunmute(
+  self : MediaStreamTrack,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_mediastreamtrack_set_onunmute(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn media_mediastreamtrack_get_ready_state(mediastreamtrack_self : MediaStreamTrack) -> String =
+extern "js" fn media_mediastreamtrack_get_ready_state(
+  mediastreamtrack_self : MediaStreamTrack,
+) -> String =
   #| (mediastreamtrack_self) => mediastreamtrack_self.readyState
 
 ///|
 /// Reads `MediaStreamTrack.prototype.readyState`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/readyState
-pub fn MediaStreamTrack::ready_state(self : MediaStreamTrack) -> MediaStreamTrackState {
-  (match MediaStreamTrackState::from_string(media_mediastreamtrack_get_ready_state(self)) { Some(v) => v; None => abort("unexpected MediaStreamTrackState") })
+pub fn MediaStreamTrack::ready_state(
+  self : MediaStreamTrack,
+) -> MediaStreamTrackState {
+  match
+    MediaStreamTrackState::from_string(
+      media_mediastreamtrack_get_ready_state(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected MediaStreamTrackState")
+  }
 }
 
 ///|
-extern "js" fn media_mediastreamtrack_set_onended(mediastreamtrack_self : MediaStreamTrack, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediastreamtrack_set_onended(
+  mediastreamtrack_self : MediaStreamTrack,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (mediastreamtrack_self, value) => { mediastreamtrack_self.onended = value; }
 
 ///|
 /// Sets `MediaStreamTrack.prototype.onended`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/onended
-pub fn MediaStreamTrack::set_onended(self : MediaStreamTrack, value : (@Event.Event) -> Unit) -> Unit {
+pub fn MediaStreamTrack::set_onended(
+  self : MediaStreamTrack,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_mediastreamtrack_set_onended(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn media_mediastreamtrack_clone(mediastreamtrack_self : MediaStreamTrack) -> MediaStreamTrack =
+extern "js" fn media_mediastreamtrack_clone(
+  mediastreamtrack_self : MediaStreamTrack,
+) -> MediaStreamTrack =
   #| (mediastreamtrack_self) => mediastreamtrack_self.clone()
 
 ///|
 /// Calls `MediaStreamTrack.prototype.clone()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/clone
-pub fn MediaStreamTrack::clone(self : MediaStreamTrack) -> MediaStreamTrack raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_mediastreamtrack_clone(self)) }))
+pub fn MediaStreamTrack::clone(
+  self : MediaStreamTrack,
+) -> MediaStreamTrack raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(media_mediastreamtrack_clone(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediastreamtrack_stop(mediastreamtrack_self : MediaStreamTrack) -> Unit =
+extern "js" fn media_mediastreamtrack_stop(
+  mediastreamtrack_self : MediaStreamTrack,
+) -> Unit =
   #| (mediastreamtrack_self) => mediastreamtrack_self.stop()
 
 ///|
 /// Calls `MediaStreamTrack.prototype.stop()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/stop
-pub fn MediaStreamTrack::stop(self : MediaStreamTrack) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_mediastreamtrack_stop(self)
-    @JsRuntime.undefined()
-  }))
+pub fn MediaStreamTrack::stop(
+  self : MediaStreamTrack,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_mediastreamtrack_stop(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediastreamtrack_get_capabilities(mediastreamtrack_self : MediaStreamTrack) -> @JsRuntime.Any =
+extern "js" fn media_mediastreamtrack_get_capabilities(
+  mediastreamtrack_self : MediaStreamTrack,
+) -> @JsRuntime.Any =
   #| (mediastreamtrack_self) => mediastreamtrack_self.getCapabilities()
 
 ///|
 /// Calls `MediaStreamTrack.prototype.getCapabilities()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/getCapabilities
-pub fn MediaStreamTrack::get_capabilities(self : MediaStreamTrack) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_mediastreamtrack_get_capabilities(self)) }))
+pub fn MediaStreamTrack::get_capabilities(
+  self : MediaStreamTrack,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(media_mediastreamtrack_get_capabilities(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediastreamtrack_get_constraints(mediastreamtrack_self : MediaStreamTrack) -> @JsRuntime.Any =
+extern "js" fn media_mediastreamtrack_get_constraints(
+  mediastreamtrack_self : MediaStreamTrack,
+) -> @JsRuntime.Any =
   #| (mediastreamtrack_self) => mediastreamtrack_self.getConstraints()
 
 ///|
 /// Calls `MediaStreamTrack.prototype.getConstraints()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/getConstraints
-pub fn MediaStreamTrack::get_constraints(self : MediaStreamTrack) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_mediastreamtrack_get_constraints(self)) }))
+pub fn MediaStreamTrack::get_constraints(
+  self : MediaStreamTrack,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(media_mediastreamtrack_get_constraints(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediastreamtrack_get_settings(mediastreamtrack_self : MediaStreamTrack) -> @JsRuntime.Any =
+extern "js" fn media_mediastreamtrack_get_settings(
+  mediastreamtrack_self : MediaStreamTrack,
+) -> @JsRuntime.Any =
   #| (mediastreamtrack_self) => mediastreamtrack_self.getSettings()
 
 ///|
 /// Calls `MediaStreamTrack.prototype.getSettings()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/getSettings
-pub fn MediaStreamTrack::get_settings(self : MediaStreamTrack) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_mediastreamtrack_get_settings(self)) }))
+pub fn MediaStreamTrack::get_settings(
+  self : MediaStreamTrack,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(media_mediastreamtrack_get_settings(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediastreamtrack_apply_constraints(mediastreamtrack_self : MediaStreamTrack, width : @JsRuntime.Any, height : @JsRuntime.Any, aspect_ratio : @JsRuntime.Any, frame_rate : @JsRuntime.Any, facing_mode : @JsRuntime.Any, resize_mode : @JsRuntime.Any, sample_rate : @JsRuntime.Any, sample_size : @JsRuntime.Any, echo_cancellation : @JsRuntime.Any, auto_gain_control : @JsRuntime.Any, noise_suppression : @JsRuntime.Any, latency : @JsRuntime.Any, channel_count : @JsRuntime.Any, device_id : @JsRuntime.Any, group_id : @JsRuntime.Any, background_blur : @JsRuntime.Any, advanced : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn media_mediastreamtrack_apply_constraints(
+  mediastreamtrack_self : MediaStreamTrack,
+  width : @JsRuntime.Any,
+  height : @JsRuntime.Any,
+  aspect_ratio : @JsRuntime.Any,
+  frame_rate : @JsRuntime.Any,
+  facing_mode : @JsRuntime.Any,
+  resize_mode : @JsRuntime.Any,
+  sample_rate : @JsRuntime.Any,
+  sample_size : @JsRuntime.Any,
+  echo_cancellation : @JsRuntime.Any,
+  auto_gain_control : @JsRuntime.Any,
+  noise_suppression : @JsRuntime.Any,
+  latency : @JsRuntime.Any,
+  channel_count : @JsRuntime.Any,
+  device_id : @JsRuntime.Any,
+  group_id : @JsRuntime.Any,
+  background_blur : @JsRuntime.Any,
+  advanced : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (mediastreamtrack_self, width, height, aspect_ratio, frame_rate, facing_mode, resize_mode, sample_rate, sample_size, echo_cancellation, auto_gain_control, noise_suppression, latency, channel_count, device_id, group_id, background_blur, advanced) => {
   #|   let _i;
   #|   if (width !== undefined) (_i || (_i = {})).width = width;
@@ -4092,12 +5568,65 @@ extern "js" fn media_mediastreamtrack_apply_constraints(mediastreamtrack_self : 
 ///|
 /// Calls `MediaStreamTrack.prototype.applyConstraints()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/applyConstraints
-pub async fn MediaStreamTrack::apply_constraints(self : MediaStreamTrack, width? : @JsRuntime.Any, height? : @JsRuntime.Any, aspect_ratio? : @JsRuntime.Any, frame_rate? : @JsRuntime.Any, facing_mode? : @JsRuntime.Any, resize_mode? : @JsRuntime.Any, sample_rate? : @JsRuntime.Any, sample_size? : @JsRuntime.Any, echo_cancellation? : @JsRuntime.Any, auto_gain_control? : @JsRuntime.Any, noise_suppression? : @JsRuntime.Any, latency? : @JsRuntime.Any, channel_count? : @JsRuntime.Any, device_id? : @JsRuntime.Any, group_id? : @JsRuntime.Any, background_blur? : @JsRuntime.Any, advanced? : ArrayView[@JsRuntime.Any]) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { media_mediastreamtrack_apply_constraints(self, @JsRuntime.from_option_undef(width), @JsRuntime.from_option_undef(height), @JsRuntime.from_option_undef(aspect_ratio), @JsRuntime.from_option_undef(frame_rate), @JsRuntime.from_option_undef(facing_mode), @JsRuntime.from_option_undef(resize_mode), @JsRuntime.from_option_undef(sample_rate), @JsRuntime.from_option_undef(sample_size), @JsRuntime.from_option_undef(echo_cancellation), @JsRuntime.from_option_undef(auto_gain_control), @JsRuntime.from_option_undef(noise_suppression), @JsRuntime.from_option_undef(latency), @JsRuntime.from_option_undef(channel_count), @JsRuntime.from_option_undef(device_id), @JsRuntime.from_option_undef(group_id), @JsRuntime.from_option_undef(background_blur), @JsRuntime.from_option_undef((match advanced { None => None; Some(a) => Some(FixedArray::from_array(a)) }))) }).wait()
+pub async fn MediaStreamTrack::apply_constraints(
+  self : MediaStreamTrack,
+  width? : @JsRuntime.Any,
+  height? : @JsRuntime.Any,
+  aspect_ratio? : @JsRuntime.Any,
+  frame_rate? : @JsRuntime.Any,
+  facing_mode? : @JsRuntime.Any,
+  resize_mode? : @JsRuntime.Any,
+  sample_rate? : @JsRuntime.Any,
+  sample_size? : @JsRuntime.Any,
+  echo_cancellation? : @JsRuntime.Any,
+  auto_gain_control? : @JsRuntime.Any,
+  noise_suppression? : @JsRuntime.Any,
+  latency? : @JsRuntime.Any,
+  channel_count? : @JsRuntime.Any,
+  device_id? : @JsRuntime.Any,
+  group_id? : @JsRuntime.Any,
+  background_blur? : @JsRuntime.Any,
+  advanced? : ArrayView[@JsRuntime.Any],
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    media_mediastreamtrack_apply_constraints(
+      self,
+      @JsRuntime.from_option_undef(width),
+      @JsRuntime.from_option_undef(height),
+      @JsRuntime.from_option_undef(aspect_ratio),
+      @JsRuntime.from_option_undef(frame_rate),
+      @JsRuntime.from_option_undef(facing_mode),
+      @JsRuntime.from_option_undef(resize_mode),
+      @JsRuntime.from_option_undef(sample_rate),
+      @JsRuntime.from_option_undef(sample_size),
+      @JsRuntime.from_option_undef(echo_cancellation),
+      @JsRuntime.from_option_undef(auto_gain_control),
+      @JsRuntime.from_option_undef(noise_suppression),
+      @JsRuntime.from_option_undef(latency),
+      @JsRuntime.from_option_undef(channel_count),
+      @JsRuntime.from_option_undef(device_id),
+      @JsRuntime.from_option_undef(group_id),
+      @JsRuntime.from_option_undef(background_blur),
+      @JsRuntime.from_option_undef(
+        match advanced {
+          None => None
+          Some(a) => Some(FixedArray::from_array(a))
+        },
+      ),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn media_mediastreamtrack_add_event_listener(mediastreamtrack_self : MediaStreamTrack, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediastreamtrack_add_event_listener(
+  mediastreamtrack_self : MediaStreamTrack,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (mediastreamtrack_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4110,15 +5639,38 @@ extern "js" fn media_mediastreamtrack_add_event_listener(mediastreamtrack_self :
 ///|
 /// Calls `MediaStreamTrack.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/addEventListener
-pub fn MediaStreamTrack::add_event_listener(self : MediaStreamTrack, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_mediastreamtrack_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn MediaStreamTrack::add_event_listener(
+  self : MediaStreamTrack,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_mediastreamtrack_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediastreamtrack_remove_event_listener(mediastreamtrack_self : MediaStreamTrack, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediastreamtrack_remove_event_listener(
+  mediastreamtrack_self : MediaStreamTrack,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (mediastreamtrack_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4128,22 +5680,44 @@ extern "js" fn media_mediastreamtrack_remove_event_listener(mediastreamtrack_sel
 ///|
 /// Calls `MediaStreamTrack.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/removeEventListener
-pub fn MediaStreamTrack::remove_event_listener(self : MediaStreamTrack, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_mediastreamtrack_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn MediaStreamTrack::remove_event_listener(
+  self : MediaStreamTrack,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_mediastreamtrack_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_mediastreamtrack_dispatch_event(mediastreamtrack_self : MediaStreamTrack, event : @Event.Event) -> Bool =
+extern "js" fn media_mediastreamtrack_dispatch_event(
+  mediastreamtrack_self : MediaStreamTrack,
+  event : @Event.Event,
+) -> Bool =
   #| (mediastreamtrack_self, event) => mediastreamtrack_self.dispatchEvent(event)
 
 ///|
 /// Calls `MediaStreamTrack.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/dispatchEvent
-pub fn MediaStreamTrack::dispatch_event(self : MediaStreamTrack, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_mediastreamtrack_dispatch_event(self, event)) }))
+pub fn MediaStreamTrack::dispatch_event(
+  self : MediaStreamTrack,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(media_mediastreamtrack_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -4160,20 +5734,33 @@ pub fn SourceBufferList::as_any(self : SourceBufferList) -> @JsRuntime.Any = "%i
 ///|
 /// `SourceBufferList` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBufferList
-pub impl @JsRuntime.JsValue for SourceBufferList with as_any(self : SourceBufferList) {
+pub impl @JsRuntime.JsValue for SourceBufferList with fn as_any(
+  self : SourceBufferList,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `EventTarget` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBufferList
-pub fn SourceBufferList::as_event_target(self : SourceBufferList) -> @Event.EventTarget = "%identity"
+pub fn SourceBufferList::as_event_target(
+  self : SourceBufferList,
+) -> @Event.EventTarget = "%identity"
 
 ///|
 /// Subscribe to `type_` events on this `SourceBufferList` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBufferList
-pub fn SourceBufferList::on(self : SourceBufferList, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn SourceBufferList::on(
+  self : SourceBufferList,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -4189,7 +5776,9 @@ extern "js" fn media_sourcebufferlist_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof SourceBufferList` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBufferList
-pub fn[S : @JsRuntime.JsValue] SourceBufferList::cast(value : S) -> SourceBufferList? {
+pub fn[S : @JsRuntime.JsValue] SourceBufferList::cast(
+  value : S,
+) -> SourceBufferList? {
   let raw = value.as_any()
   if media_sourcebufferlist_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -4199,52 +5788,83 @@ pub fn[S : @JsRuntime.JsValue] SourceBufferList::cast(value : S) -> SourceBuffer
 }
 
 ///|
-extern "js" fn media_sourcebufferlist_get_length(sourcebufferlist_self : SourceBufferList) -> @JsRuntime.Any =
+extern "js" fn media_sourcebufferlist_get_length(
+  sourcebufferlist_self : SourceBufferList,
+) -> @JsRuntime.Any =
   #| (sourcebufferlist_self) => ((sourcebufferlist_self.length) | 0)
 
 ///|
 /// Reads `SourceBufferList.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBufferList/length
-pub fn SourceBufferList::length(self : SourceBufferList) -> Int {
+pub fn SourceBufferList::length(self : SourceBufferList) -> Int32 {
   @JsRuntime.to_int32(media_sourcebufferlist_get_length(self))
 }
 
 ///|
-extern "js" fn media_sourcebufferlist_set_onaddsourcebuffer(sourcebufferlist_self : SourceBufferList, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_sourcebufferlist_set_onaddsourcebuffer(
+  sourcebufferlist_self : SourceBufferList,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (sourcebufferlist_self, value) => { sourcebufferlist_self.onaddsourcebuffer = value; }
 
 ///|
 /// Sets `SourceBufferList.prototype.onaddsourcebuffer`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBufferList/onaddsourcebuffer
-pub fn SourceBufferList::set_onaddsourcebuffer(self : SourceBufferList, value : (@Event.Event) -> Unit) -> Unit {
+pub fn SourceBufferList::set_onaddsourcebuffer(
+  self : SourceBufferList,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_sourcebufferlist_set_onaddsourcebuffer(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn media_sourcebufferlist_set_onremovesourcebuffer(sourcebufferlist_self : SourceBufferList, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_sourcebufferlist_set_onremovesourcebuffer(
+  sourcebufferlist_self : SourceBufferList,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (sourcebufferlist_self, value) => { sourcebufferlist_self.onremovesourcebuffer = value; }
 
 ///|
 /// Sets `SourceBufferList.prototype.onremovesourcebuffer`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBufferList/onremovesourcebuffer
-pub fn SourceBufferList::set_onremovesourcebuffer(self : SourceBufferList, value : (@Event.Event) -> Unit) -> Unit {
-  media_sourcebufferlist_set_onremovesourcebuffer(self, @JsRuntime.from_fn1(value))
+pub fn SourceBufferList::set_onremovesourcebuffer(
+  self : SourceBufferList,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  media_sourcebufferlist_set_onremovesourcebuffer(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn media_sourcebufferlist_idx_item(sourcebufferlist_self : SourceBufferList, index : Int) -> SourceBuffer =
+extern "js" fn media_sourcebufferlist_idx_item(
+  sourcebufferlist_self : SourceBufferList,
+  index : Int32,
+) -> SourceBuffer =
   #| (sourcebufferlist_self, index) => sourcebufferlist_self[index]
 
 ///|
 /// Indexed access on `SourceBufferList`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBufferList
 #alias("_[_]")
-pub fn SourceBufferList::item(self : SourceBufferList, index : Int) -> SourceBuffer {
+pub fn SourceBufferList::item(
+  self : SourceBufferList,
+  index : Int32,
+) -> SourceBuffer {
   media_sourcebufferlist_idx_item(self, index)
 }
 
 ///|
-extern "js" fn media_sourcebufferlist_add_event_listener(sourcebufferlist_self : SourceBufferList, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn media_sourcebufferlist_add_event_listener(
+  sourcebufferlist_self : SourceBufferList,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (sourcebufferlist_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4257,15 +5877,38 @@ extern "js" fn media_sourcebufferlist_add_event_listener(sourcebufferlist_self :
 ///|
 /// Calls `SourceBufferList.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBufferList/addEventListener
-pub fn SourceBufferList::add_event_listener(self : SourceBufferList, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_sourcebufferlist_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn SourceBufferList::add_event_listener(
+  self : SourceBufferList,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_sourcebufferlist_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_sourcebufferlist_remove_event_listener(sourcebufferlist_self : SourceBufferList, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn media_sourcebufferlist_remove_event_listener(
+  sourcebufferlist_self : SourceBufferList,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (sourcebufferlist_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4275,22 +5918,44 @@ extern "js" fn media_sourcebufferlist_remove_event_listener(sourcebufferlist_sel
 ///|
 /// Calls `SourceBufferList.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBufferList/removeEventListener
-pub fn SourceBufferList::remove_event_listener(self : SourceBufferList, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_sourcebufferlist_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn SourceBufferList::remove_event_listener(
+  self : SourceBufferList,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_sourcebufferlist_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_sourcebufferlist_dispatch_event(sourcebufferlist_self : SourceBufferList, event : @Event.Event) -> Bool =
+extern "js" fn media_sourcebufferlist_dispatch_event(
+  sourcebufferlist_self : SourceBufferList,
+  event : @Event.Event,
+) -> Bool =
   #| (sourcebufferlist_self, event) => sourcebufferlist_self.dispatchEvent(event)
 
 ///|
 /// Calls `SourceBufferList.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBufferList/dispatchEvent
-pub fn SourceBufferList::dispatch_event(self : SourceBufferList, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_sourcebufferlist_dispatch_event(self, event)) }))
+pub fn SourceBufferList::dispatch_event(
+  self : SourceBufferList,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(media_sourcebufferlist_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -4307,20 +5972,33 @@ pub fn RTCPeerConnection::as_any(self : RTCPeerConnection) -> @JsRuntime.Any = "
 ///|
 /// `RTCPeerConnection` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection
-pub impl @JsRuntime.JsValue for RTCPeerConnection with as_any(self : RTCPeerConnection) {
+pub impl @JsRuntime.JsValue for RTCPeerConnection with fn as_any(
+  self : RTCPeerConnection,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `EventTarget` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection
-pub fn RTCPeerConnection::as_event_target(self : RTCPeerConnection) -> @Event.EventTarget = "%identity"
+pub fn RTCPeerConnection::as_event_target(
+  self : RTCPeerConnection,
+) -> @Event.EventTarget = "%identity"
 
 ///|
 /// Subscribe to `type_` events on this `RTCPeerConnection` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection
-pub fn RTCPeerConnection::on(self : RTCPeerConnection, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn RTCPeerConnection::on(
+  self : RTCPeerConnection,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -4336,7 +6014,9 @@ extern "js" fn media_rtcpeerconnection_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof RTCPeerConnection` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection
-pub fn[S : @JsRuntime.JsValue] RTCPeerConnection::cast(value : S) -> RTCPeerConnection? {
+pub fn[S : @JsRuntime.JsValue] RTCPeerConnection::cast(
+  value : S,
+) -> RTCPeerConnection? {
   let raw = value.as_any()
   if media_rtcpeerconnection_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -4346,7 +6026,13 @@ pub fn[S : @JsRuntime.JsValue] RTCPeerConnection::cast(value : S) -> RTCPeerConn
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_new(ice_servers : @JsRuntime.Any, ice_transport_policy : @JsRuntime.Any, bundle_policy : @JsRuntime.Any, rtcp_mux_policy : @JsRuntime.Any, ice_candidate_pool_size : @JsRuntime.Any) -> RTCPeerConnection =
+extern "js" fn media_rtcpeerconnection_new(
+  ice_servers : @JsRuntime.Any,
+  ice_transport_policy : @JsRuntime.Any,
+  bundle_policy : @JsRuntime.Any,
+  rtcp_mux_policy : @JsRuntime.Any,
+  ice_candidate_pool_size : @JsRuntime.Any,
+) -> RTCPeerConnection =
   #| (ice_servers, ice_transport_policy, bundle_policy, rtcp_mux_policy, ice_candidate_pool_size) => {
   #|   let _i;
   #|   if (ice_servers !== undefined) (_i || (_i = {})).iceServers = ice_servers;
@@ -4361,13 +6047,47 @@ extern "js" fn media_rtcpeerconnection_new(ice_servers : @JsRuntime.Any, ice_tra
 /// Creates a `RTCPeerConnection` (`new RTCPeerConnection(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/RTCPeerConnection
-pub fn RTCPeerConnection::new(ice_servers? : ArrayView[@JsRuntime.Any], ice_transport_policy? : RTCIceTransportPolicy, bundle_policy? : RTCBundlePolicy, rtcp_mux_policy? : RTCRtcpMuxPolicy, ice_candidate_pool_size? : Int) -> RTCPeerConnection raise @JsRuntime.JsError {
+pub fn RTCPeerConnection::new(
+  ice_servers? : ArrayView[@JsRuntime.Any],
+  ice_transport_policy? : RTCIceTransportPolicy,
+  bundle_policy? : RTCBundlePolicy,
+  rtcp_mux_policy? : RTCRtcpMuxPolicy,
+  ice_candidate_pool_size? : Int32,
+) -> RTCPeerConnection raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_rtcpeerconnection_new(@JsRuntime.from_option_undef((match ice_servers { None => None; Some(a) => Some(FixedArray::from_array(a)) })), @JsRuntime.from_option_undef(ice_transport_policy.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(bundle_policy.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(rtcp_mux_policy.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(ice_candidate_pool_size))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        media_rtcpeerconnection_new(
+          @JsRuntime.from_option_undef(
+            match ice_servers {
+              None => None
+              Some(a) => Some(FixedArray::from_array(a))
+            },
+          ),
+          @JsRuntime.from_option_undef(
+            ice_transport_policy.map(fn(v) { v.to_string() }),
+          ),
+          @JsRuntime.from_option_undef(
+            bundle_policy.map(fn(v) { v.to_string() }),
+          ),
+          @JsRuntime.from_option_undef(
+            rtcp_mux_policy.map(fn(v) { v.to_string() }),
+          ),
+          @JsRuntime.from_option_undef(ice_candidate_pool_size),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_create_offer(rtcpeerconnection_self : RTCPeerConnection, ice_restart : @JsRuntime.Any, offer_to_receive_audio : @JsRuntime.Any, offer_to_receive_video : @JsRuntime.Any) -> @JsRuntime.Promise[@JsRuntime.Any] =
+extern "js" fn media_rtcpeerconnection_create_offer(
+  rtcpeerconnection_self : RTCPeerConnection,
+  ice_restart : @JsRuntime.Any,
+  offer_to_receive_audio : @JsRuntime.Any,
+  offer_to_receive_video : @JsRuntime.Any,
+) -> @JsRuntime.Promise[@JsRuntime.Any] =
   #| (rtcpeerconnection_self, ice_restart, offer_to_receive_audio, offer_to_receive_video) => {
   #|   let _i;
   #|   if (ice_restart !== undefined) (_i || (_i = {})).iceRestart = ice_restart;
@@ -4379,23 +6099,50 @@ extern "js" fn media_rtcpeerconnection_create_offer(rtcpeerconnection_self : RTC
 ///|
 /// Calls `RTCPeerConnection.prototype.createOffer()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/createOffer
-pub async fn RTCPeerConnection::create_offer(self : RTCPeerConnection, ice_restart? : Bool, offer_to_receive_audio? : Bool, offer_to_receive_video? : Bool) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { media_rtcpeerconnection_create_offer(self, @JsRuntime.from_option_undef(ice_restart), @JsRuntime.from_option_undef(offer_to_receive_audio), @JsRuntime.from_option_undef(offer_to_receive_video)) }).wait()
+pub async fn RTCPeerConnection::create_offer(
+  self : RTCPeerConnection,
+  ice_restart? : Bool,
+  offer_to_receive_audio? : Bool,
+  offer_to_receive_video? : Bool,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    media_rtcpeerconnection_create_offer(
+      self,
+      @JsRuntime.from_option_undef(ice_restart),
+      @JsRuntime.from_option_undef(offer_to_receive_audio),
+      @JsRuntime.from_option_undef(offer_to_receive_video),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_create_answer(rtcpeerconnection_self : RTCPeerConnection, options : @JsRuntime.Any) -> @JsRuntime.Promise[@JsRuntime.Any] =
+extern "js" fn media_rtcpeerconnection_create_answer(
+  rtcpeerconnection_self : RTCPeerConnection,
+  options : @JsRuntime.Any,
+) -> @JsRuntime.Promise[@JsRuntime.Any] =
   #| (rtcpeerconnection_self, options) => rtcpeerconnection_self.createAnswer(options)
 
 ///|
 /// Calls `RTCPeerConnection.prototype.createAnswer()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/createAnswer
-pub async fn RTCPeerConnection::create_answer(self : RTCPeerConnection, options? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { media_rtcpeerconnection_create_answer(self, @JsRuntime.from_option_undef(options)) }).wait()
+pub async fn RTCPeerConnection::create_answer(
+  self : RTCPeerConnection,
+  options? : @JsRuntime.Any,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    media_rtcpeerconnection_create_answer(
+      self,
+      @JsRuntime.from_option_undef(options),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_set_local_description(rtcpeerconnection_self : RTCPeerConnection, type_ : @JsRuntime.Any, sdp : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn media_rtcpeerconnection_set_local_description(
+  rtcpeerconnection_self : RTCPeerConnection,
+  type_ : @JsRuntime.Any,
+  sdp : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (rtcpeerconnection_self, type_, sdp) => {
   #|   let _i;
   #|   if (type_ !== undefined) (_i || (_i = {})).type = type_;
@@ -4406,45 +6153,77 @@ extern "js" fn media_rtcpeerconnection_set_local_description(rtcpeerconnection_s
 ///|
 /// Calls `RTCPeerConnection.prototype.setLocalDescription()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/setLocalDescription
-pub async fn RTCPeerConnection::set_local_description(self : RTCPeerConnection, type_? : RTCSdpType, sdp? : String) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { media_rtcpeerconnection_set_local_description(self, @JsRuntime.from_option_undef(type_.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(sdp)) }).wait()
+pub async fn RTCPeerConnection::set_local_description(
+  self : RTCPeerConnection,
+  type_? : RTCSdpType,
+  sdp? : String,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    media_rtcpeerconnection_set_local_description(
+      self,
+      @JsRuntime.from_option_undef(type_.map(fn(v) { v.to_string() })),
+      @JsRuntime.from_option_undef(sdp),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_get_local_description(rtcpeerconnection_self : RTCPeerConnection) -> @JsRuntime.Any =
+extern "js" fn media_rtcpeerconnection_get_local_description(
+  rtcpeerconnection_self : RTCPeerConnection,
+) -> @JsRuntime.Any =
   #| (rtcpeerconnection_self) => rtcpeerconnection_self.localDescription
 
 ///|
 /// Reads `RTCPeerConnection.prototype.localDescription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/localDescription
-pub fn RTCPeerConnection::local_description(self : RTCPeerConnection) -> RTCSessionDescription? {
-  @JsRuntime.identity_option(media_rtcpeerconnection_get_local_description(self))
+pub fn RTCPeerConnection::local_description(
+  self : RTCPeerConnection,
+) -> RTCSessionDescription? {
+  @JsRuntime.identity_option(
+    media_rtcpeerconnection_get_local_description(self),
+  )
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_get_current_local_description(rtcpeerconnection_self : RTCPeerConnection) -> @JsRuntime.Any =
+extern "js" fn media_rtcpeerconnection_get_current_local_description(
+  rtcpeerconnection_self : RTCPeerConnection,
+) -> @JsRuntime.Any =
   #| (rtcpeerconnection_self) => rtcpeerconnection_self.currentLocalDescription
 
 ///|
 /// Reads `RTCPeerConnection.prototype.currentLocalDescription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/currentLocalDescription
-pub fn RTCPeerConnection::current_local_description(self : RTCPeerConnection) -> RTCSessionDescription? {
-  @JsRuntime.identity_option(media_rtcpeerconnection_get_current_local_description(self))
+pub fn RTCPeerConnection::current_local_description(
+  self : RTCPeerConnection,
+) -> RTCSessionDescription? {
+  @JsRuntime.identity_option(
+    media_rtcpeerconnection_get_current_local_description(self),
+  )
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_get_pending_local_description(rtcpeerconnection_self : RTCPeerConnection) -> @JsRuntime.Any =
+extern "js" fn media_rtcpeerconnection_get_pending_local_description(
+  rtcpeerconnection_self : RTCPeerConnection,
+) -> @JsRuntime.Any =
   #| (rtcpeerconnection_self) => rtcpeerconnection_self.pendingLocalDescription
 
 ///|
 /// Reads `RTCPeerConnection.prototype.pendingLocalDescription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/pendingLocalDescription
-pub fn RTCPeerConnection::pending_local_description(self : RTCPeerConnection) -> RTCSessionDescription? {
-  @JsRuntime.identity_option(media_rtcpeerconnection_get_pending_local_description(self))
+pub fn RTCPeerConnection::pending_local_description(
+  self : RTCPeerConnection,
+) -> RTCSessionDescription? {
+  @JsRuntime.identity_option(
+    media_rtcpeerconnection_get_pending_local_description(self),
+  )
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_set_remote_description(rtcpeerconnection_self : RTCPeerConnection, type_ : @JsRuntime.Any, sdp : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn media_rtcpeerconnection_set_remote_description(
+  rtcpeerconnection_self : RTCPeerConnection,
+  type_ : @JsRuntime.Any,
+  sdp : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (rtcpeerconnection_self, type_, sdp) => {
   #|   const _i = {};
   #|   _i.type = type_;
@@ -4455,45 +6234,79 @@ extern "js" fn media_rtcpeerconnection_set_remote_description(rtcpeerconnection_
 ///|
 /// Calls `RTCPeerConnection.prototype.setRemoteDescription()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/setRemoteDescription
-pub async fn RTCPeerConnection::set_remote_description(self : RTCPeerConnection, type_~ : RTCSdpType, sdp? : String) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { media_rtcpeerconnection_set_remote_description(self, @JsRuntime.any(type_.to_string()), @JsRuntime.from_option_undef(sdp)) }).wait()
+pub async fn RTCPeerConnection::set_remote_description(
+  self : RTCPeerConnection,
+  type_~ : RTCSdpType,
+  sdp? : String,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    media_rtcpeerconnection_set_remote_description(
+      self,
+      @JsRuntime.any(type_.to_string()),
+      @JsRuntime.from_option_undef(sdp),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_get_remote_description(rtcpeerconnection_self : RTCPeerConnection) -> @JsRuntime.Any =
+extern "js" fn media_rtcpeerconnection_get_remote_description(
+  rtcpeerconnection_self : RTCPeerConnection,
+) -> @JsRuntime.Any =
   #| (rtcpeerconnection_self) => rtcpeerconnection_self.remoteDescription
 
 ///|
 /// Reads `RTCPeerConnection.prototype.remoteDescription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/remoteDescription
-pub fn RTCPeerConnection::remote_description(self : RTCPeerConnection) -> RTCSessionDescription? {
-  @JsRuntime.identity_option(media_rtcpeerconnection_get_remote_description(self))
+pub fn RTCPeerConnection::remote_description(
+  self : RTCPeerConnection,
+) -> RTCSessionDescription? {
+  @JsRuntime.identity_option(
+    media_rtcpeerconnection_get_remote_description(self),
+  )
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_get_current_remote_description(rtcpeerconnection_self : RTCPeerConnection) -> @JsRuntime.Any =
+extern "js" fn media_rtcpeerconnection_get_current_remote_description(
+  rtcpeerconnection_self : RTCPeerConnection,
+) -> @JsRuntime.Any =
   #| (rtcpeerconnection_self) => rtcpeerconnection_self.currentRemoteDescription
 
 ///|
 /// Reads `RTCPeerConnection.prototype.currentRemoteDescription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/currentRemoteDescription
-pub fn RTCPeerConnection::current_remote_description(self : RTCPeerConnection) -> RTCSessionDescription? {
-  @JsRuntime.identity_option(media_rtcpeerconnection_get_current_remote_description(self))
+pub fn RTCPeerConnection::current_remote_description(
+  self : RTCPeerConnection,
+) -> RTCSessionDescription? {
+  @JsRuntime.identity_option(
+    media_rtcpeerconnection_get_current_remote_description(self),
+  )
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_get_pending_remote_description(rtcpeerconnection_self : RTCPeerConnection) -> @JsRuntime.Any =
+extern "js" fn media_rtcpeerconnection_get_pending_remote_description(
+  rtcpeerconnection_self : RTCPeerConnection,
+) -> @JsRuntime.Any =
   #| (rtcpeerconnection_self) => rtcpeerconnection_self.pendingRemoteDescription
 
 ///|
 /// Reads `RTCPeerConnection.prototype.pendingRemoteDescription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/pendingRemoteDescription
-pub fn RTCPeerConnection::pending_remote_description(self : RTCPeerConnection) -> RTCSessionDescription? {
-  @JsRuntime.identity_option(media_rtcpeerconnection_get_pending_remote_description(self))
+pub fn RTCPeerConnection::pending_remote_description(
+  self : RTCPeerConnection,
+) -> RTCSessionDescription? {
+  @JsRuntime.identity_option(
+    media_rtcpeerconnection_get_pending_remote_description(self),
+  )
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_add_ice_candidate(rtcpeerconnection_self : RTCPeerConnection, candidate : @JsRuntime.Any, sdp_mid : @JsRuntime.Any, sdp_m_line_index : @JsRuntime.Any, username_fragment : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn media_rtcpeerconnection_add_ice_candidate(
+  rtcpeerconnection_self : RTCPeerConnection,
+  candidate : @JsRuntime.Any,
+  sdp_mid : @JsRuntime.Any,
+  sdp_m_line_index : @JsRuntime.Any,
+  username_fragment : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (rtcpeerconnection_self, candidate, sdp_mid, sdp_m_line_index, username_fragment) => {
   #|   let _i;
   #|   if (candidate !== undefined) (_i || (_i = {})).candidate = candidate;
@@ -4506,92 +6319,173 @@ extern "js" fn media_rtcpeerconnection_add_ice_candidate(rtcpeerconnection_self 
 ///|
 /// Calls `RTCPeerConnection.prototype.addIceCandidate()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/addIceCandidate
-pub async fn RTCPeerConnection::add_ice_candidate(self : RTCPeerConnection, candidate? : String, sdp_mid? : String, sdp_m_line_index? : Int, username_fragment? : String) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { media_rtcpeerconnection_add_ice_candidate(self, @JsRuntime.from_option_undef(candidate), @JsRuntime.from_option_undef(sdp_mid), @JsRuntime.from_option_undef(sdp_m_line_index), @JsRuntime.from_option_undef(username_fragment)) }).wait()
+pub async fn RTCPeerConnection::add_ice_candidate(
+  self : RTCPeerConnection,
+  candidate? : String,
+  sdp_mid? : String,
+  sdp_m_line_index? : Int32,
+  username_fragment? : String,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    media_rtcpeerconnection_add_ice_candidate(
+      self,
+      @JsRuntime.from_option_undef(candidate),
+      @JsRuntime.from_option_undef(sdp_mid),
+      @JsRuntime.from_option_undef(sdp_m_line_index),
+      @JsRuntime.from_option_undef(username_fragment),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_get_signaling_state(rtcpeerconnection_self : RTCPeerConnection) -> String =
+extern "js" fn media_rtcpeerconnection_get_signaling_state(
+  rtcpeerconnection_self : RTCPeerConnection,
+) -> String =
   #| (rtcpeerconnection_self) => rtcpeerconnection_self.signalingState
 
 ///|
 /// Reads `RTCPeerConnection.prototype.signalingState`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/signalingState
-pub fn RTCPeerConnection::signaling_state(self : RTCPeerConnection) -> RTCSignalingState {
-  (match RTCSignalingState::from_string(media_rtcpeerconnection_get_signaling_state(self)) { Some(v) => v; None => abort("unexpected RTCSignalingState") })
+pub fn RTCPeerConnection::signaling_state(
+  self : RTCPeerConnection,
+) -> RTCSignalingState {
+  match
+    RTCSignalingState::from_string(
+      media_rtcpeerconnection_get_signaling_state(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected RTCSignalingState")
+  }
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_get_ice_gathering_state(rtcpeerconnection_self : RTCPeerConnection) -> String =
+extern "js" fn media_rtcpeerconnection_get_ice_gathering_state(
+  rtcpeerconnection_self : RTCPeerConnection,
+) -> String =
   #| (rtcpeerconnection_self) => rtcpeerconnection_self.iceGatheringState
 
 ///|
 /// Reads `RTCPeerConnection.prototype.iceGatheringState`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/iceGatheringState
-pub fn RTCPeerConnection::ice_gathering_state(self : RTCPeerConnection) -> RTCIceGatheringState {
-  (match RTCIceGatheringState::from_string(media_rtcpeerconnection_get_ice_gathering_state(self)) { Some(v) => v; None => abort("unexpected RTCIceGatheringState") })
+pub fn RTCPeerConnection::ice_gathering_state(
+  self : RTCPeerConnection,
+) -> RTCIceGatheringState {
+  match
+    RTCIceGatheringState::from_string(
+      media_rtcpeerconnection_get_ice_gathering_state(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected RTCIceGatheringState")
+  }
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_get_ice_connection_state(rtcpeerconnection_self : RTCPeerConnection) -> String =
+extern "js" fn media_rtcpeerconnection_get_ice_connection_state(
+  rtcpeerconnection_self : RTCPeerConnection,
+) -> String =
   #| (rtcpeerconnection_self) => rtcpeerconnection_self.iceConnectionState
 
 ///|
 /// Reads `RTCPeerConnection.prototype.iceConnectionState`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/iceConnectionState
-pub fn RTCPeerConnection::ice_connection_state(self : RTCPeerConnection) -> RTCIceConnectionState {
-  (match RTCIceConnectionState::from_string(media_rtcpeerconnection_get_ice_connection_state(self)) { Some(v) => v; None => abort("unexpected RTCIceConnectionState") })
+pub fn RTCPeerConnection::ice_connection_state(
+  self : RTCPeerConnection,
+) -> RTCIceConnectionState {
+  match
+    RTCIceConnectionState::from_string(
+      media_rtcpeerconnection_get_ice_connection_state(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected RTCIceConnectionState")
+  }
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_get_connection_state(rtcpeerconnection_self : RTCPeerConnection) -> String =
+extern "js" fn media_rtcpeerconnection_get_connection_state(
+  rtcpeerconnection_self : RTCPeerConnection,
+) -> String =
   #| (rtcpeerconnection_self) => rtcpeerconnection_self.connectionState
 
 ///|
 /// Reads `RTCPeerConnection.prototype.connectionState`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/connectionState
-pub fn RTCPeerConnection::connection_state(self : RTCPeerConnection) -> RTCPeerConnectionState {
-  (match RTCPeerConnectionState::from_string(media_rtcpeerconnection_get_connection_state(self)) { Some(v) => v; None => abort("unexpected RTCPeerConnectionState") })
+pub fn RTCPeerConnection::connection_state(
+  self : RTCPeerConnection,
+) -> RTCPeerConnectionState {
+  match
+    RTCPeerConnectionState::from_string(
+      media_rtcpeerconnection_get_connection_state(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected RTCPeerConnectionState")
+  }
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_get_can_trickle_ice_candidates(rtcpeerconnection_self : RTCPeerConnection) -> @JsRuntime.Any =
+extern "js" fn media_rtcpeerconnection_get_can_trickle_ice_candidates(
+  rtcpeerconnection_self : RTCPeerConnection,
+) -> @JsRuntime.Any =
   #| (rtcpeerconnection_self) => rtcpeerconnection_self.canTrickleIceCandidates
 
 ///|
 /// Reads `RTCPeerConnection.prototype.canTrickleIceCandidates`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/canTrickleIceCandidates
-pub fn RTCPeerConnection::can_trickle_ice_candidates(self : RTCPeerConnection) -> Bool? {
-  @JsRuntime.identity_option(media_rtcpeerconnection_get_can_trickle_ice_candidates(self))
+pub fn RTCPeerConnection::can_trickle_ice_candidates(
+  self : RTCPeerConnection,
+) -> Bool? {
+  @JsRuntime.identity_option(
+    media_rtcpeerconnection_get_can_trickle_ice_candidates(self),
+  )
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_restart_ice(rtcpeerconnection_self : RTCPeerConnection) -> Unit =
+extern "js" fn media_rtcpeerconnection_restart_ice(
+  rtcpeerconnection_self : RTCPeerConnection,
+) -> Unit =
   #| (rtcpeerconnection_self) => rtcpeerconnection_self.restartIce()
 
 ///|
 /// Calls `RTCPeerConnection.prototype.restartIce()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/restartIce
-pub fn RTCPeerConnection::restart_ice(self : RTCPeerConnection) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_rtcpeerconnection_restart_ice(self)
-    @JsRuntime.undefined()
-  }))
+pub fn RTCPeerConnection::restart_ice(
+  self : RTCPeerConnection,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_rtcpeerconnection_restart_ice(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_get_configuration(rtcpeerconnection_self : RTCPeerConnection) -> @JsRuntime.Any =
+extern "js" fn media_rtcpeerconnection_get_configuration(
+  rtcpeerconnection_self : RTCPeerConnection,
+) -> @JsRuntime.Any =
   #| (rtcpeerconnection_self) => rtcpeerconnection_self.getConfiguration()
 
 ///|
 /// Calls `RTCPeerConnection.prototype.getConfiguration()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/getConfiguration
-pub fn RTCPeerConnection::get_configuration(self : RTCPeerConnection) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_rtcpeerconnection_get_configuration(self)) }))
+pub fn RTCPeerConnection::get_configuration(
+  self : RTCPeerConnection,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(media_rtcpeerconnection_get_configuration(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_set_configuration(rtcpeerconnection_self : RTCPeerConnection, ice_servers : @JsRuntime.Any, ice_transport_policy : @JsRuntime.Any, bundle_policy : @JsRuntime.Any, rtcp_mux_policy : @JsRuntime.Any, ice_candidate_pool_size : @JsRuntime.Any) -> Unit =
+extern "js" fn media_rtcpeerconnection_set_configuration(
+  rtcpeerconnection_self : RTCPeerConnection,
+  ice_servers : @JsRuntime.Any,
+  ice_transport_policy : @JsRuntime.Any,
+  bundle_policy : @JsRuntime.Any,
+  rtcp_mux_policy : @JsRuntime.Any,
+  ice_candidate_pool_size : @JsRuntime.Any,
+) -> Unit =
   #| (rtcpeerconnection_self, ice_servers, ice_transport_policy, bundle_policy, rtcp_mux_policy, ice_candidate_pool_size) => {
   #|   let _i;
   #|   if (ice_servers !== undefined) (_i || (_i = {})).iceServers = ice_servers;
@@ -4605,106 +6499,204 @@ extern "js" fn media_rtcpeerconnection_set_configuration(rtcpeerconnection_self 
 ///|
 /// Calls `RTCPeerConnection.prototype.setConfiguration()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/setConfiguration
-pub fn RTCPeerConnection::set_configuration(self : RTCPeerConnection, ice_servers? : ArrayView[@JsRuntime.Any], ice_transport_policy? : RTCIceTransportPolicy, bundle_policy? : RTCBundlePolicy, rtcp_mux_policy? : RTCRtcpMuxPolicy, ice_candidate_pool_size? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_rtcpeerconnection_set_configuration(self, @JsRuntime.from_option_undef((match ice_servers { None => None; Some(a) => Some(FixedArray::from_array(a)) })), @JsRuntime.from_option_undef(ice_transport_policy.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(bundle_policy.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(rtcp_mux_policy.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(ice_candidate_pool_size))
-    @JsRuntime.undefined()
-  }))
+pub fn RTCPeerConnection::set_configuration(
+  self : RTCPeerConnection,
+  ice_servers? : ArrayView[@JsRuntime.Any],
+  ice_transport_policy? : RTCIceTransportPolicy,
+  bundle_policy? : RTCBundlePolicy,
+  rtcp_mux_policy? : RTCRtcpMuxPolicy,
+  ice_candidate_pool_size? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_rtcpeerconnection_set_configuration(
+        self,
+        @JsRuntime.from_option_undef(
+          match ice_servers {
+            None => None
+            Some(a) => Some(FixedArray::from_array(a))
+          },
+        ),
+        @JsRuntime.from_option_undef(
+          ice_transport_policy.map(fn(v) { v.to_string() }),
+        ),
+        @JsRuntime.from_option_undef(bundle_policy.map(fn(v) { v.to_string() })),
+        @JsRuntime.from_option_undef(
+          rtcp_mux_policy.map(fn(v) { v.to_string() }),
+        ),
+        @JsRuntime.from_option_undef(ice_candidate_pool_size),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_close(rtcpeerconnection_self : RTCPeerConnection) -> Unit =
+extern "js" fn media_rtcpeerconnection_close(
+  rtcpeerconnection_self : RTCPeerConnection,
+) -> Unit =
   #| (rtcpeerconnection_self) => rtcpeerconnection_self.close()
 
 ///|
 /// Calls `RTCPeerConnection.prototype.close()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/close
-pub fn RTCPeerConnection::close(self : RTCPeerConnection) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_rtcpeerconnection_close(self)
-    @JsRuntime.undefined()
-  }))
+pub fn RTCPeerConnection::close(
+  self : RTCPeerConnection,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_rtcpeerconnection_close(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_set_onnegotiationneeded(rtcpeerconnection_self : RTCPeerConnection, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_rtcpeerconnection_set_onnegotiationneeded(
+  rtcpeerconnection_self : RTCPeerConnection,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (rtcpeerconnection_self, value) => { rtcpeerconnection_self.onnegotiationneeded = value; }
 
 ///|
 /// Sets `RTCPeerConnection.prototype.onnegotiationneeded`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/onnegotiationneeded
-pub fn RTCPeerConnection::set_onnegotiationneeded(self : RTCPeerConnection, value : (@Event.Event) -> Unit) -> Unit {
-  media_rtcpeerconnection_set_onnegotiationneeded(self, @JsRuntime.from_fn1(value))
+pub fn RTCPeerConnection::set_onnegotiationneeded(
+  self : RTCPeerConnection,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  media_rtcpeerconnection_set_onnegotiationneeded(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_set_onicecandidate(rtcpeerconnection_self : RTCPeerConnection, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_rtcpeerconnection_set_onicecandidate(
+  rtcpeerconnection_self : RTCPeerConnection,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (rtcpeerconnection_self, value) => { rtcpeerconnection_self.onicecandidate = value; }
 
 ///|
 /// Sets `RTCPeerConnection.prototype.onicecandidate`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/onicecandidate
-pub fn RTCPeerConnection::set_onicecandidate(self : RTCPeerConnection, value : (@Event.Event) -> Unit) -> Unit {
+pub fn RTCPeerConnection::set_onicecandidate(
+  self : RTCPeerConnection,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_rtcpeerconnection_set_onicecandidate(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_set_onicecandidateerror(rtcpeerconnection_self : RTCPeerConnection, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_rtcpeerconnection_set_onicecandidateerror(
+  rtcpeerconnection_self : RTCPeerConnection,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (rtcpeerconnection_self, value) => { rtcpeerconnection_self.onicecandidateerror = value; }
 
 ///|
 /// Sets `RTCPeerConnection.prototype.onicecandidateerror`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/onicecandidateerror
-pub fn RTCPeerConnection::set_onicecandidateerror(self : RTCPeerConnection, value : (@Event.Event) -> Unit) -> Unit {
-  media_rtcpeerconnection_set_onicecandidateerror(self, @JsRuntime.from_fn1(value))
+pub fn RTCPeerConnection::set_onicecandidateerror(
+  self : RTCPeerConnection,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  media_rtcpeerconnection_set_onicecandidateerror(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_set_onsignalingstatechange(rtcpeerconnection_self : RTCPeerConnection, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_rtcpeerconnection_set_onsignalingstatechange(
+  rtcpeerconnection_self : RTCPeerConnection,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (rtcpeerconnection_self, value) => { rtcpeerconnection_self.onsignalingstatechange = value; }
 
 ///|
 /// Sets `RTCPeerConnection.prototype.onsignalingstatechange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/onsignalingstatechange
-pub fn RTCPeerConnection::set_onsignalingstatechange(self : RTCPeerConnection, value : (@Event.Event) -> Unit) -> Unit {
-  media_rtcpeerconnection_set_onsignalingstatechange(self, @JsRuntime.from_fn1(value))
+pub fn RTCPeerConnection::set_onsignalingstatechange(
+  self : RTCPeerConnection,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  media_rtcpeerconnection_set_onsignalingstatechange(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_set_oniceconnectionstatechange(rtcpeerconnection_self : RTCPeerConnection, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_rtcpeerconnection_set_oniceconnectionstatechange(
+  rtcpeerconnection_self : RTCPeerConnection,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (rtcpeerconnection_self, value) => { rtcpeerconnection_self.oniceconnectionstatechange = value; }
 
 ///|
 /// Sets `RTCPeerConnection.prototype.oniceconnectionstatechange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/oniceconnectionstatechange
-pub fn RTCPeerConnection::set_oniceconnectionstatechange(self : RTCPeerConnection, value : (@Event.Event) -> Unit) -> Unit {
-  media_rtcpeerconnection_set_oniceconnectionstatechange(self, @JsRuntime.from_fn1(value))
+pub fn RTCPeerConnection::set_oniceconnectionstatechange(
+  self : RTCPeerConnection,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  media_rtcpeerconnection_set_oniceconnectionstatechange(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_set_onicegatheringstatechange(rtcpeerconnection_self : RTCPeerConnection, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_rtcpeerconnection_set_onicegatheringstatechange(
+  rtcpeerconnection_self : RTCPeerConnection,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (rtcpeerconnection_self, value) => { rtcpeerconnection_self.onicegatheringstatechange = value; }
 
 ///|
 /// Sets `RTCPeerConnection.prototype.onicegatheringstatechange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/onicegatheringstatechange
-pub fn RTCPeerConnection::set_onicegatheringstatechange(self : RTCPeerConnection, value : (@Event.Event) -> Unit) -> Unit {
-  media_rtcpeerconnection_set_onicegatheringstatechange(self, @JsRuntime.from_fn1(value))
+pub fn RTCPeerConnection::set_onicegatheringstatechange(
+  self : RTCPeerConnection,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  media_rtcpeerconnection_set_onicegatheringstatechange(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_set_onconnectionstatechange(rtcpeerconnection_self : RTCPeerConnection, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_rtcpeerconnection_set_onconnectionstatechange(
+  rtcpeerconnection_self : RTCPeerConnection,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (rtcpeerconnection_self, value) => { rtcpeerconnection_self.onconnectionstatechange = value; }
 
 ///|
 /// Sets `RTCPeerConnection.prototype.onconnectionstatechange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/onconnectionstatechange
-pub fn RTCPeerConnection::set_onconnectionstatechange(self : RTCPeerConnection, value : (@Event.Event) -> Unit) -> Unit {
-  media_rtcpeerconnection_set_onconnectionstatechange(self, @JsRuntime.from_fn1(value))
+pub fn RTCPeerConnection::set_onconnectionstatechange(
+  self : RTCPeerConnection,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  media_rtcpeerconnection_set_onconnectionstatechange(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_create_offer_with_success_callback(rtcpeerconnection_self : RTCPeerConnection, success_callback : @JsRuntime.Any, failure_callback : @JsRuntime.Any, ice_restart : @JsRuntime.Any, offer_to_receive_audio : @JsRuntime.Any, offer_to_receive_video : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn media_rtcpeerconnection_create_offer_with_success_callback(
+  rtcpeerconnection_self : RTCPeerConnection,
+  success_callback : @JsRuntime.Any,
+  failure_callback : @JsRuntime.Any,
+  ice_restart : @JsRuntime.Any,
+  offer_to_receive_audio : @JsRuntime.Any,
+  offer_to_receive_video : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (rtcpeerconnection_self, success_callback, failure_callback, ice_restart, offer_to_receive_audio, offer_to_receive_video) => {
   #|   let _i;
   #|   if (ice_restart !== undefined) (_i || (_i = {})).iceRestart = ice_restart;
@@ -4716,12 +6708,34 @@ extern "js" fn media_rtcpeerconnection_create_offer_with_success_callback(rtcpee
 ///|
 /// Calls `RTCPeerConnection.prototype.createOffer()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/createOffer
-pub async fn RTCPeerConnection::create_offer_with_success_callback(self : RTCPeerConnection, success_callback : @JsRuntime.Any, failure_callback : @JsRuntime.Any, ice_restart? : Bool, offer_to_receive_audio? : Bool, offer_to_receive_video? : Bool) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { media_rtcpeerconnection_create_offer_with_success_callback(self, success_callback, failure_callback, @JsRuntime.from_option_undef(ice_restart), @JsRuntime.from_option_undef(offer_to_receive_audio), @JsRuntime.from_option_undef(offer_to_receive_video)) }).wait()
+pub async fn RTCPeerConnection::create_offer_with_success_callback(
+  self : RTCPeerConnection,
+  success_callback : @JsRuntime.Any,
+  failure_callback : @JsRuntime.Any,
+  ice_restart? : Bool,
+  offer_to_receive_audio? : Bool,
+  offer_to_receive_video? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    media_rtcpeerconnection_create_offer_with_success_callback(
+      self,
+      success_callback,
+      failure_callback,
+      @JsRuntime.from_option_undef(ice_restart),
+      @JsRuntime.from_option_undef(offer_to_receive_audio),
+      @JsRuntime.from_option_undef(offer_to_receive_video),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_set_local_description_with_success_callback(rtcpeerconnection_self : RTCPeerConnection, type_ : @JsRuntime.Any, sdp : @JsRuntime.Any, success_callback : @JsRuntime.Any, failure_callback : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn media_rtcpeerconnection_set_local_description_with_success_callback(
+  rtcpeerconnection_self : RTCPeerConnection,
+  type_ : @JsRuntime.Any,
+  sdp : @JsRuntime.Any,
+  success_callback : @JsRuntime.Any,
+  failure_callback : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (rtcpeerconnection_self, type_, sdp, success_callback, failure_callback) => {
   #|   let _i;
   #|   if (type_ !== undefined) (_i || (_i = {})).type = type_;
@@ -4732,23 +6746,55 @@ extern "js" fn media_rtcpeerconnection_set_local_description_with_success_callba
 ///|
 /// Calls `RTCPeerConnection.prototype.setLocalDescription()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/setLocalDescription
-pub async fn RTCPeerConnection::set_local_description_with_success_callback(self : RTCPeerConnection, type_? : RTCSdpType, sdp? : String, success_callback : @JsRuntime.Any, failure_callback : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { media_rtcpeerconnection_set_local_description_with_success_callback(self, @JsRuntime.from_option_undef(type_.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(sdp), success_callback, failure_callback) }).wait()
+pub async fn RTCPeerConnection::set_local_description_with_success_callback(
+  self : RTCPeerConnection,
+  type_? : RTCSdpType,
+  sdp? : String,
+  success_callback : @JsRuntime.Any,
+  failure_callback : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    media_rtcpeerconnection_set_local_description_with_success_callback(
+      self,
+      @JsRuntime.from_option_undef(type_.map(fn(v) { v.to_string() })),
+      @JsRuntime.from_option_undef(sdp),
+      success_callback,
+      failure_callback,
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_create_answer_with_success_callback(rtcpeerconnection_self : RTCPeerConnection, success_callback : @JsRuntime.Any, failure_callback : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn media_rtcpeerconnection_create_answer_with_success_callback(
+  rtcpeerconnection_self : RTCPeerConnection,
+  success_callback : @JsRuntime.Any,
+  failure_callback : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (rtcpeerconnection_self, success_callback, failure_callback) => rtcpeerconnection_self.createAnswer(success_callback, failure_callback)
 
 ///|
 /// Calls `RTCPeerConnection.prototype.createAnswer()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/createAnswer
-pub async fn RTCPeerConnection::create_answer_with_success_callback(self : RTCPeerConnection, success_callback : @JsRuntime.Any, failure_callback : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { media_rtcpeerconnection_create_answer_with_success_callback(self, success_callback, failure_callback) }).wait()
+pub async fn RTCPeerConnection::create_answer_with_success_callback(
+  self : RTCPeerConnection,
+  success_callback : @JsRuntime.Any,
+  failure_callback : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    media_rtcpeerconnection_create_answer_with_success_callback(
+      self, success_callback, failure_callback,
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_set_remote_description_with_success_callback(rtcpeerconnection_self : RTCPeerConnection, type_ : @JsRuntime.Any, sdp : @JsRuntime.Any, success_callback : @JsRuntime.Any, failure_callback : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn media_rtcpeerconnection_set_remote_description_with_success_callback(
+  rtcpeerconnection_self : RTCPeerConnection,
+  type_ : @JsRuntime.Any,
+  sdp : @JsRuntime.Any,
+  success_callback : @JsRuntime.Any,
+  failure_callback : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (rtcpeerconnection_self, type_, sdp, success_callback, failure_callback) => {
   #|   const _i = {};
   #|   _i.type = type_;
@@ -4759,12 +6805,34 @@ extern "js" fn media_rtcpeerconnection_set_remote_description_with_success_callb
 ///|
 /// Calls `RTCPeerConnection.prototype.setRemoteDescription()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/setRemoteDescription
-pub async fn RTCPeerConnection::set_remote_description_with_success_callback(self : RTCPeerConnection, type_~ : RTCSdpType, sdp? : String, success_callback : @JsRuntime.Any, failure_callback : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { media_rtcpeerconnection_set_remote_description_with_success_callback(self, @JsRuntime.any(type_.to_string()), @JsRuntime.from_option_undef(sdp), success_callback, failure_callback) }).wait()
+pub async fn RTCPeerConnection::set_remote_description_with_success_callback(
+  self : RTCPeerConnection,
+  type_~ : RTCSdpType,
+  sdp? : String,
+  success_callback : @JsRuntime.Any,
+  failure_callback : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    media_rtcpeerconnection_set_remote_description_with_success_callback(
+      self,
+      @JsRuntime.any(type_.to_string()),
+      @JsRuntime.from_option_undef(sdp),
+      success_callback,
+      failure_callback,
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_add_ice_candidate_with_success_callback(rtcpeerconnection_self : RTCPeerConnection, candidate : @JsRuntime.Any, sdp_mid : @JsRuntime.Any, sdp_m_line_index : @JsRuntime.Any, username_fragment : @JsRuntime.Any, success_callback : @JsRuntime.Any, failure_callback : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn media_rtcpeerconnection_add_ice_candidate_with_success_callback(
+  rtcpeerconnection_self : RTCPeerConnection,
+  candidate : @JsRuntime.Any,
+  sdp_mid : @JsRuntime.Any,
+  sdp_m_line_index : @JsRuntime.Any,
+  username_fragment : @JsRuntime.Any,
+  success_callback : @JsRuntime.Any,
+  failure_callback : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (rtcpeerconnection_self, candidate, sdp_mid, sdp_m_line_index, username_fragment, success_callback, failure_callback) => {
   #|   let _i;
   #|   if (candidate !== undefined) (_i || (_i = {})).candidate = candidate;
@@ -4777,71 +6845,152 @@ extern "js" fn media_rtcpeerconnection_add_ice_candidate_with_success_callback(r
 ///|
 /// Calls `RTCPeerConnection.prototype.addIceCandidate()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/addIceCandidate
-pub async fn RTCPeerConnection::add_ice_candidate_with_success_callback(self : RTCPeerConnection, candidate? : String, sdp_mid? : String, sdp_m_line_index? : Int, username_fragment? : String, success_callback : @JsRuntime.Any, failure_callback : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { media_rtcpeerconnection_add_ice_candidate_with_success_callback(self, @JsRuntime.from_option_undef(candidate), @JsRuntime.from_option_undef(sdp_mid), @JsRuntime.from_option_undef(sdp_m_line_index), @JsRuntime.from_option_undef(username_fragment), success_callback, failure_callback) }).wait()
+pub async fn RTCPeerConnection::add_ice_candidate_with_success_callback(
+  self : RTCPeerConnection,
+  candidate? : String,
+  sdp_mid? : String,
+  sdp_m_line_index? : Int32,
+  username_fragment? : String,
+  success_callback : @JsRuntime.Any,
+  failure_callback : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    media_rtcpeerconnection_add_ice_candidate_with_success_callback(
+      self,
+      @JsRuntime.from_option_undef(candidate),
+      @JsRuntime.from_option_undef(sdp_mid),
+      @JsRuntime.from_option_undef(sdp_m_line_index),
+      @JsRuntime.from_option_undef(username_fragment),
+      success_callback,
+      failure_callback,
+    )
+  }).wait()
 }
 
 // skip RTCPeerConnection.generateCertificate: unmapped required param
+
 ///|
-extern "js" fn media_rtcpeerconnection_get_senders(rtcpeerconnection_self : RTCPeerConnection) -> FixedArray[RTCRtpSender] =
+extern "js" fn media_rtcpeerconnection_get_senders(
+  rtcpeerconnection_self : RTCPeerConnection,
+) -> FixedArray[RTCRtpSender] =
   #| (rtcpeerconnection_self) => rtcpeerconnection_self.getSenders()
 
 ///|
 /// Calls `RTCPeerConnection.prototype.getSenders()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/getSenders
-pub fn RTCPeerConnection::get_senders(self : RTCPeerConnection) -> Array[RTCRtpSender] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_rtcpeerconnection_get_senders(self)) })))
+pub fn RTCPeerConnection::get_senders(
+  self : RTCPeerConnection,
+) -> Array[RTCRtpSender] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(media_rtcpeerconnection_get_senders(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_get_receivers(rtcpeerconnection_self : RTCPeerConnection) -> FixedArray[RTCRtpReceiver] =
+extern "js" fn media_rtcpeerconnection_get_receivers(
+  rtcpeerconnection_self : RTCPeerConnection,
+) -> FixedArray[RTCRtpReceiver] =
   #| (rtcpeerconnection_self) => rtcpeerconnection_self.getReceivers()
 
 ///|
 /// Calls `RTCPeerConnection.prototype.getReceivers()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/getReceivers
-pub fn RTCPeerConnection::get_receivers(self : RTCPeerConnection) -> Array[RTCRtpReceiver] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_rtcpeerconnection_get_receivers(self)) })))
+pub fn RTCPeerConnection::get_receivers(
+  self : RTCPeerConnection,
+) -> Array[RTCRtpReceiver] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(media_rtcpeerconnection_get_receivers(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_get_transceivers(rtcpeerconnection_self : RTCPeerConnection) -> FixedArray[RTCRtpTransceiver] =
+extern "js" fn media_rtcpeerconnection_get_transceivers(
+  rtcpeerconnection_self : RTCPeerConnection,
+) -> FixedArray[RTCRtpTransceiver] =
   #| (rtcpeerconnection_self) => rtcpeerconnection_self.getTransceivers()
 
 ///|
 /// Calls `RTCPeerConnection.prototype.getTransceivers()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/getTransceivers
-pub fn RTCPeerConnection::get_transceivers(self : RTCPeerConnection) -> Array[RTCRtpTransceiver] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_rtcpeerconnection_get_transceivers(self)) })))
+pub fn RTCPeerConnection::get_transceivers(
+  self : RTCPeerConnection,
+) -> Array[RTCRtpTransceiver] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(media_rtcpeerconnection_get_transceivers(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_add_track(rtcpeerconnection_self : RTCPeerConnection, track : MediaStreamTrack, streams : FixedArray[MediaStream]) -> RTCRtpSender =
+extern "js" fn media_rtcpeerconnection_add_track(
+  rtcpeerconnection_self : RTCPeerConnection,
+  track : MediaStreamTrack,
+  streams : FixedArray[MediaStream],
+) -> RTCRtpSender =
   #| (rtcpeerconnection_self, track, streams) => rtcpeerconnection_self.addTrack(track, ...streams)
 
 ///|
 /// Calls `RTCPeerConnection.prototype.addTrack()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/addTrack
-pub fn RTCPeerConnection::add_track(self : RTCPeerConnection, track : MediaStreamTrack, streams : ArrayView[MediaStream]) -> RTCRtpSender raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_rtcpeerconnection_add_track(self, track, FixedArray::from_array(streams))) }))
+pub fn RTCPeerConnection::add_track(
+  self : RTCPeerConnection,
+  track : MediaStreamTrack,
+  streams : ArrayView[MediaStream],
+) -> RTCRtpSender raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        media_rtcpeerconnection_add_track(
+          self,
+          track,
+          FixedArray::from_array(streams),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_remove_track(rtcpeerconnection_self : RTCPeerConnection, sender : RTCRtpSender) -> Unit =
+extern "js" fn media_rtcpeerconnection_remove_track(
+  rtcpeerconnection_self : RTCPeerConnection,
+  sender : RTCRtpSender,
+) -> Unit =
   #| (rtcpeerconnection_self, sender) => rtcpeerconnection_self.removeTrack(sender)
 
 ///|
 /// Calls `RTCPeerConnection.prototype.removeTrack()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/removeTrack
-pub fn RTCPeerConnection::remove_track(self : RTCPeerConnection, sender : RTCRtpSender) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_rtcpeerconnection_remove_track(self, sender)
-    @JsRuntime.undefined()
-  }))
+pub fn RTCPeerConnection::remove_track(
+  self : RTCPeerConnection,
+  sender : RTCRtpSender,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_rtcpeerconnection_remove_track(self, sender)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_add_transceiver(rtcpeerconnection_self : RTCPeerConnection, track_or_kind : @JsRuntime.Any, direction : @JsRuntime.Any, streams : @JsRuntime.Any, send_encodings : @JsRuntime.Any) -> RTCRtpTransceiver =
+extern "js" fn media_rtcpeerconnection_add_transceiver(
+  rtcpeerconnection_self : RTCPeerConnection,
+  track_or_kind : @JsRuntime.Any,
+  direction : @JsRuntime.Any,
+  streams : @JsRuntime.Any,
+  send_encodings : @JsRuntime.Any,
+) -> RTCRtpTransceiver =
   #| (rtcpeerconnection_self, track_or_kind, direction, streams, send_encodings) => {
   #|   let _i;
   #|   if (direction !== undefined) (_i || (_i = {})).direction = direction;
@@ -4853,24 +7002,68 @@ extern "js" fn media_rtcpeerconnection_add_transceiver(rtcpeerconnection_self : 
 ///|
 /// Calls `RTCPeerConnection.prototype.addTransceiver()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/addTransceiver
-pub fn RTCPeerConnection::add_transceiver(self : RTCPeerConnection, track_or_kind : @JsRuntime.Any, direction? : RTCRtpTransceiverDirection, streams? : ArrayView[MediaStream], send_encodings? : ArrayView[@JsRuntime.Any]) -> RTCRtpTransceiver raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_rtcpeerconnection_add_transceiver(self, track_or_kind, @JsRuntime.from_option_undef(direction.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef((match streams { None => None; Some(a) => Some(FixedArray::from_array(a)) })), @JsRuntime.from_option_undef((match send_encodings { None => None; Some(a) => Some(FixedArray::from_array(a)) })))) }))
+pub fn RTCPeerConnection::add_transceiver(
+  self : RTCPeerConnection,
+  track_or_kind : @JsRuntime.Any,
+  direction? : RTCRtpTransceiverDirection,
+  streams? : ArrayView[MediaStream],
+  send_encodings? : ArrayView[@JsRuntime.Any],
+) -> RTCRtpTransceiver raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        media_rtcpeerconnection_add_transceiver(
+          self,
+          track_or_kind,
+          @JsRuntime.from_option_undef(direction.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(
+            match streams {
+              None => None
+              Some(a) => Some(FixedArray::from_array(a))
+            },
+          ),
+          @JsRuntime.from_option_undef(
+            match send_encodings {
+              None => None
+              Some(a) => Some(FixedArray::from_array(a))
+            },
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_set_ontrack(rtcpeerconnection_self : RTCPeerConnection, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_rtcpeerconnection_set_ontrack(
+  rtcpeerconnection_self : RTCPeerConnection,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (rtcpeerconnection_self, value) => { rtcpeerconnection_self.ontrack = value; }
 
 ///|
 /// Sets `RTCPeerConnection.prototype.ontrack`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/ontrack
-pub fn RTCPeerConnection::set_ontrack(self : RTCPeerConnection, value : (@Event.Event) -> Unit) -> Unit {
+pub fn RTCPeerConnection::set_ontrack(
+  self : RTCPeerConnection,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_rtcpeerconnection_set_ontrack(self, @JsRuntime.from_fn1(value))
 }
 
 // skip RTCPeerConnection.sctp: unknown interface RTCSctpTransport
+
 ///|
-extern "js" fn media_rtcpeerconnection_create_data_channel(rtcpeerconnection_self : RTCPeerConnection, label : String, ordered : @JsRuntime.Any, max_packet_life_time : @JsRuntime.Any, max_retransmits : @JsRuntime.Any, protocol : @JsRuntime.Any, negotiated : @JsRuntime.Any, id : @JsRuntime.Any) -> RTCDataChannel =
+extern "js" fn media_rtcpeerconnection_create_data_channel(
+  rtcpeerconnection_self : RTCPeerConnection,
+  label : String,
+  ordered : @JsRuntime.Any,
+  max_packet_life_time : @JsRuntime.Any,
+  max_retransmits : @JsRuntime.Any,
+  protocol : @JsRuntime.Any,
+  negotiated : @JsRuntime.Any,
+  id : @JsRuntime.Any,
+) -> RTCDataChannel =
   #| (rtcpeerconnection_self, label, ordered, max_packet_life_time, max_retransmits, protocol, negotiated, id) => {
   #|   let _i;
   #|   if (ordered !== undefined) (_i || (_i = {})).ordered = ordered;
@@ -4885,24 +7078,63 @@ extern "js" fn media_rtcpeerconnection_create_data_channel(rtcpeerconnection_sel
 ///|
 /// Calls `RTCPeerConnection.prototype.createDataChannel()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/createDataChannel
-pub fn RTCPeerConnection::create_data_channel(self : RTCPeerConnection, label : String, ordered? : Bool, max_packet_life_time? : Int, max_retransmits? : Int, protocol? : String, negotiated? : Bool, id? : Int) -> RTCDataChannel raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_rtcpeerconnection_create_data_channel(self, label, @JsRuntime.from_option_undef(ordered), @JsRuntime.from_option_undef(max_packet_life_time), @JsRuntime.from_option_undef(max_retransmits), @JsRuntime.from_option_undef(protocol), @JsRuntime.from_option_undef(negotiated), @JsRuntime.from_option_undef(id))) }))
+pub fn RTCPeerConnection::create_data_channel(
+  self : RTCPeerConnection,
+  label : String,
+  ordered? : Bool,
+  max_packet_life_time? : Int32,
+  max_retransmits? : Int32,
+  protocol? : String,
+  negotiated? : Bool,
+  id? : Int32,
+) -> RTCDataChannel raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        media_rtcpeerconnection_create_data_channel(
+          self,
+          label,
+          @JsRuntime.from_option_undef(ordered),
+          @JsRuntime.from_option_undef(max_packet_life_time),
+          @JsRuntime.from_option_undef(max_retransmits),
+          @JsRuntime.from_option_undef(protocol),
+          @JsRuntime.from_option_undef(negotiated),
+          @JsRuntime.from_option_undef(id),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_set_ondatachannel(rtcpeerconnection_self : RTCPeerConnection, value : @JsRuntime.Any) -> Unit =
+extern "js" fn media_rtcpeerconnection_set_ondatachannel(
+  rtcpeerconnection_self : RTCPeerConnection,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (rtcpeerconnection_self, value) => { rtcpeerconnection_self.ondatachannel = value; }
 
 ///|
 /// Sets `RTCPeerConnection.prototype.ondatachannel`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/ondatachannel
-pub fn RTCPeerConnection::set_ondatachannel(self : RTCPeerConnection, value : (@Event.Event) -> Unit) -> Unit {
+pub fn RTCPeerConnection::set_ondatachannel(
+  self : RTCPeerConnection,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   media_rtcpeerconnection_set_ondatachannel(self, @JsRuntime.from_fn1(value))
 }
 
 // skip RTCPeerConnection.getStats: unknown interface RTCStatsReport
+
 ///|
-extern "js" fn media_rtcpeerconnection_add_event_listener(rtcpeerconnection_self : RTCPeerConnection, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn media_rtcpeerconnection_add_event_listener(
+  rtcpeerconnection_self : RTCPeerConnection,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (rtcpeerconnection_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4915,15 +7147,38 @@ extern "js" fn media_rtcpeerconnection_add_event_listener(rtcpeerconnection_self
 ///|
 /// Calls `RTCPeerConnection.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/addEventListener
-pub fn RTCPeerConnection::add_event_listener(self : RTCPeerConnection, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_rtcpeerconnection_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn RTCPeerConnection::add_event_listener(
+  self : RTCPeerConnection,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_rtcpeerconnection_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_remove_event_listener(rtcpeerconnection_self : RTCPeerConnection, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn media_rtcpeerconnection_remove_event_listener(
+  rtcpeerconnection_self : RTCPeerConnection,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (rtcpeerconnection_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4933,22 +7188,44 @@ extern "js" fn media_rtcpeerconnection_remove_event_listener(rtcpeerconnection_s
 ///|
 /// Calls `RTCPeerConnection.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/removeEventListener
-pub fn RTCPeerConnection::remove_event_listener(self : RTCPeerConnection, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_rtcpeerconnection_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn RTCPeerConnection::remove_event_listener(
+  self : RTCPeerConnection,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_rtcpeerconnection_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_dispatch_event(rtcpeerconnection_self : RTCPeerConnection, event : @Event.Event) -> Bool =
+extern "js" fn media_rtcpeerconnection_dispatch_event(
+  rtcpeerconnection_self : RTCPeerConnection,
+  event : @Event.Event,
+) -> Bool =
   #| (rtcpeerconnection_self, event) => rtcpeerconnection_self.dispatchEvent(event)
 
 ///|
 /// Calls `RTCPeerConnection.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/dispatchEvent
-pub fn RTCPeerConnection::dispatch_event(self : RTCPeerConnection, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_rtcpeerconnection_dispatch_event(self, event)) }))
+pub fn RTCPeerConnection::dispatch_event(
+  self : RTCPeerConnection,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(media_rtcpeerconnection_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -4965,7 +7242,9 @@ pub fn RTCRtpTransceiver::as_any(self : RTCRtpTransceiver) -> @JsRuntime.Any = "
 ///|
 /// `RTCRtpTransceiver` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCRtpTransceiver
-pub impl @JsRuntime.JsValue for RTCRtpTransceiver with as_any(self : RTCRtpTransceiver) {
+pub impl @JsRuntime.JsValue for RTCRtpTransceiver with fn as_any(
+  self : RTCRtpTransceiver,
+) {
   self.as_any()
 }
 
@@ -4976,7 +7255,9 @@ extern "js" fn media_rtcrtptransceiver_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof RTCRtpTransceiver` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCRtpTransceiver
-pub fn[S : @JsRuntime.JsValue] RTCRtpTransceiver::cast(value : S) -> RTCRtpTransceiver? {
+pub fn[S : @JsRuntime.JsValue] RTCRtpTransceiver::cast(
+  value : S,
+) -> RTCRtpTransceiver? {
   let raw = value.as_any()
   if media_rtcrtptransceiver_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -4986,7 +7267,9 @@ pub fn[S : @JsRuntime.JsValue] RTCRtpTransceiver::cast(value : S) -> RTCRtpTrans
 }
 
 ///|
-extern "js" fn media_rtcrtptransceiver_get_mid(rtcrtptransceiver_self : RTCRtpTransceiver) -> @JsRuntime.Any =
+extern "js" fn media_rtcrtptransceiver_get_mid(
+  rtcrtptransceiver_self : RTCRtpTransceiver,
+) -> @JsRuntime.Any =
   #| (rtcrtptransceiver_self) => rtcrtptransceiver_self.mid
 
 ///|
@@ -4997,7 +7280,9 @@ pub fn RTCRtpTransceiver::mid(self : RTCRtpTransceiver) -> String? {
 }
 
 ///|
-extern "js" fn media_rtcrtptransceiver_get_sender(rtcrtptransceiver_self : RTCRtpTransceiver) -> RTCRtpSender =
+extern "js" fn media_rtcrtptransceiver_get_sender(
+  rtcrtptransceiver_self : RTCRtpTransceiver,
+) -> RTCRtpSender =
   #| (rtcrtptransceiver_self) => rtcrtptransceiver_self.sender
 
 ///|
@@ -5008,7 +7293,9 @@ pub fn RTCRtpTransceiver::sender(self : RTCRtpTransceiver) -> RTCRtpSender {
 }
 
 ///|
-extern "js" fn media_rtcrtptransceiver_get_receiver(rtcrtptransceiver_self : RTCRtpTransceiver) -> RTCRtpReceiver =
+extern "js" fn media_rtcrtptransceiver_get_receiver(
+  rtcrtptransceiver_self : RTCRtpTransceiver,
+) -> RTCRtpReceiver =
   #| (rtcrtptransceiver_self) => rtcrtptransceiver_self.receiver
 
 ///|
@@ -5019,64 +7306,108 @@ pub fn RTCRtpTransceiver::receiver(self : RTCRtpTransceiver) -> RTCRtpReceiver {
 }
 
 ///|
-extern "js" fn media_rtcrtptransceiver_get_direction(rtcrtptransceiver_self : RTCRtpTransceiver) -> String =
+extern "js" fn media_rtcrtptransceiver_get_direction(
+  rtcrtptransceiver_self : RTCRtpTransceiver,
+) -> String =
   #| (rtcrtptransceiver_self) => rtcrtptransceiver_self.direction
 
 ///|
 /// Reads `RTCRtpTransceiver.prototype.direction`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCRtpTransceiver/direction
-pub fn RTCRtpTransceiver::direction(self : RTCRtpTransceiver) -> RTCRtpTransceiverDirection {
-  (match RTCRtpTransceiverDirection::from_string(media_rtcrtptransceiver_get_direction(self)) { Some(v) => v; None => abort("unexpected RTCRtpTransceiverDirection") })
+pub fn RTCRtpTransceiver::direction(
+  self : RTCRtpTransceiver,
+) -> RTCRtpTransceiverDirection {
+  match
+    RTCRtpTransceiverDirection::from_string(
+      media_rtcrtptransceiver_get_direction(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected RTCRtpTransceiverDirection")
+  }
 }
 
 ///|
-extern "js" fn media_rtcrtptransceiver_set_direction(rtcrtptransceiver_self : RTCRtpTransceiver, value : String) -> Unit =
+extern "js" fn media_rtcrtptransceiver_set_direction(
+  rtcrtptransceiver_self : RTCRtpTransceiver,
+  value : String,
+) -> Unit =
   #| (rtcrtptransceiver_self, value) => { rtcrtptransceiver_self.direction = value; }
 
 ///|
 /// Sets `RTCRtpTransceiver.prototype.direction`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCRtpTransceiver/direction
-pub fn RTCRtpTransceiver::set_direction(self : RTCRtpTransceiver, value : RTCRtpTransceiverDirection) -> Unit {
+pub fn RTCRtpTransceiver::set_direction(
+  self : RTCRtpTransceiver,
+  value : RTCRtpTransceiverDirection,
+) -> Unit {
   media_rtcrtptransceiver_set_direction(self, value.to_string())
 }
 
 ///|
-extern "js" fn media_rtcrtptransceiver_get_current_direction(rtcrtptransceiver_self : RTCRtpTransceiver) -> @JsRuntime.Any =
+extern "js" fn media_rtcrtptransceiver_get_current_direction(
+  rtcrtptransceiver_self : RTCRtpTransceiver,
+) -> @JsRuntime.Any =
   #| (rtcrtptransceiver_self) => rtcrtptransceiver_self.currentDirection
 
 ///|
 /// Reads `RTCRtpTransceiver.prototype.currentDirection`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCRtpTransceiver/currentDirection
-pub fn RTCRtpTransceiver::current_direction(self : RTCRtpTransceiver) -> RTCRtpTransceiverDirection? {
-  (match (@JsRuntime.identity_option(media_rtcrtptransceiver_get_current_direction(self)) : String?) { None => None; Some(s) => RTCRtpTransceiverDirection::from_string(s) })
+pub fn RTCRtpTransceiver::current_direction(
+  self : RTCRtpTransceiver,
+) -> RTCRtpTransceiverDirection? {
+  match
+    (
+      @JsRuntime.identity_option(
+        media_rtcrtptransceiver_get_current_direction(self),
+      ) : String?) {
+    None => None
+    Some(s) => RTCRtpTransceiverDirection::from_string(s)
+  }
 }
 
 ///|
-extern "js" fn media_rtcrtptransceiver_stop(rtcrtptransceiver_self : RTCRtpTransceiver) -> Unit =
+extern "js" fn media_rtcrtptransceiver_stop(
+  rtcrtptransceiver_self : RTCRtpTransceiver,
+) -> Unit =
   #| (rtcrtptransceiver_self) => rtcrtptransceiver_self.stop()
 
 ///|
 /// Calls `RTCRtpTransceiver.prototype.stop()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCRtpTransceiver/stop
-pub fn RTCRtpTransceiver::stop(self : RTCRtpTransceiver) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_rtcrtptransceiver_stop(self)
-    @JsRuntime.undefined()
-  }))
+pub fn RTCRtpTransceiver::stop(
+  self : RTCRtpTransceiver,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_rtcrtptransceiver_stop(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_rtcrtptransceiver_set_codec_preferences(rtcrtptransceiver_self : RTCRtpTransceiver, codecs : FixedArray[@JsRuntime.Any]) -> Unit =
+extern "js" fn media_rtcrtptransceiver_set_codec_preferences(
+  rtcrtptransceiver_self : RTCRtpTransceiver,
+  codecs : FixedArray[@JsRuntime.Any],
+) -> Unit =
   #| (rtcrtptransceiver_self, codecs) => rtcrtptransceiver_self.setCodecPreferences(codecs)
 
 ///|
 /// Calls `RTCRtpTransceiver.prototype.setCodecPreferences()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCRtpTransceiver/setCodecPreferences
-pub fn RTCRtpTransceiver::set_codec_preferences(self : RTCRtpTransceiver, codecs : ArrayView[@JsRuntime.Any]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    media_rtcrtptransceiver_set_codec_preferences(self, FixedArray::from_array(codecs))
-    @JsRuntime.undefined()
-  }))
+pub fn RTCRtpTransceiver::set_codec_preferences(
+  self : RTCRtpTransceiver,
+  codecs : ArrayView[@JsRuntime.Any],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      media_rtcrtptransceiver_set_codec_preferences(
+        self,
+        FixedArray::from_array(codecs),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -5088,12 +7419,16 @@ pub type RTCSessionDescription
 ///|
 /// View this `RTCSessionDescription` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCSessionDescription
-pub fn RTCSessionDescription::as_any(self : RTCSessionDescription) -> @JsRuntime.Any = "%identity"
+pub fn RTCSessionDescription::as_any(
+  self : RTCSessionDescription,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `RTCSessionDescription` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCSessionDescription
-pub impl @JsRuntime.JsValue for RTCSessionDescription with as_any(self : RTCSessionDescription) {
+pub impl @JsRuntime.JsValue for RTCSessionDescription with fn as_any(
+  self : RTCSessionDescription,
+) {
   self.as_any()
 }
 
@@ -5104,7 +7439,9 @@ extern "js" fn media_rtcsessiondescription_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof RTCSessionDescription` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCSessionDescription
-pub fn[S : @JsRuntime.JsValue] RTCSessionDescription::cast(value : S) -> RTCSessionDescription? {
+pub fn[S : @JsRuntime.JsValue] RTCSessionDescription::cast(
+  value : S,
+) -> RTCSessionDescription? {
   let raw = value.as_any()
   if media_rtcsessiondescription_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -5114,7 +7451,10 @@ pub fn[S : @JsRuntime.JsValue] RTCSessionDescription::cast(value : S) -> RTCSess
 }
 
 ///|
-extern "js" fn media_rtcsessiondescription_new(type_ : @JsRuntime.Any, sdp : @JsRuntime.Any) -> RTCSessionDescription =
+extern "js" fn media_rtcsessiondescription_new(
+  type_ : @JsRuntime.Any,
+  sdp : @JsRuntime.Any,
+) -> RTCSessionDescription =
   #| (type_, sdp) => {
   #|   const _i = {};
   #|   _i.type = type_;
@@ -5126,24 +7466,43 @@ extern "js" fn media_rtcsessiondescription_new(type_ : @JsRuntime.Any, sdp : @Js
 /// Creates a `RTCSessionDescription` (`new RTCSessionDescription(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCSessionDescription/RTCSessionDescription
-pub fn RTCSessionDescription::new(type_~ : RTCSdpType, sdp? : String) -> RTCSessionDescription raise @JsRuntime.JsError {
+pub fn RTCSessionDescription::new(
+  type_~ : RTCSdpType,
+  sdp? : String,
+) -> RTCSessionDescription raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_rtcsessiondescription_new(@JsRuntime.any(type_.to_string()), @JsRuntime.from_option_undef(sdp))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        media_rtcsessiondescription_new(
+          @JsRuntime.any(type_.to_string()),
+          @JsRuntime.from_option_undef(sdp),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn media_rtcsessiondescription_get_type_(rtcsessiondescription_self : RTCSessionDescription) -> String =
+extern "js" fn media_rtcsessiondescription_get_type_(
+  rtcsessiondescription_self : RTCSessionDescription,
+) -> String =
   #| (rtcsessiondescription_self) => rtcsessiondescription_self.type
 
 ///|
 /// Reads `RTCSessionDescription.prototype.type`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCSessionDescription/type
 pub fn RTCSessionDescription::type_(self : RTCSessionDescription) -> RTCSdpType {
-  (match RTCSdpType::from_string(media_rtcsessiondescription_get_type_(self)) { Some(v) => v; None => abort("unexpected RTCSdpType") })
+  match RTCSdpType::from_string(media_rtcsessiondescription_get_type_(self)) {
+    Some(v) => v
+    None => abort("unexpected RTCSdpType")
+  }
 }
 
 ///|
-extern "js" fn media_rtcsessiondescription_get_sdp(rtcsessiondescription_self : RTCSessionDescription) -> String =
+extern "js" fn media_rtcsessiondescription_get_sdp(
+  rtcsessiondescription_self : RTCSessionDescription,
+) -> String =
   #| (rtcsessiondescription_self) => rtcsessiondescription_self.sdp
 
 ///|
@@ -5154,14 +7513,22 @@ pub fn RTCSessionDescription::sdp(self : RTCSessionDescription) -> String {
 }
 
 ///|
-extern "js" fn media_rtcsessiondescription_to_json(rtcsessiondescription_self : RTCSessionDescription) -> @JsRuntime.Any =
+extern "js" fn media_rtcsessiondescription_to_json(
+  rtcsessiondescription_self : RTCSessionDescription,
+) -> @JsRuntime.Any =
   #| (rtcsessiondescription_self) => rtcsessiondescription_self.toJSON()
 
 ///|
 /// Calls `RTCSessionDescription.prototype.toJSON()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCSessionDescription/toJSON
-pub fn RTCSessionDescription::to_json(self : RTCSessionDescription) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(media_rtcsessiondescription_to_json(self)) }))
+pub fn RTCSessionDescription::to_json(
+  self : RTCSessionDescription,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(media_rtcsessiondescription_to_json(self))
+    }),
+  )
 }
 
 ///|
@@ -5181,9 +7548,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_probe() {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "Media is not available on this JavaScript host",
+      "NotSupportedError", "Media is not available on this JavaScript host",
     )
   }
 }
-

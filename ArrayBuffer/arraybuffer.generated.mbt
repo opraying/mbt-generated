@@ -13,27 +13,31 @@ fn raw_buffer_source_from_any(v : @JsRuntime.Any) -> RawBufferSource = "%identit
 /// Values accepted as `BufferSource` (`Bytes`, `ArrayBuffer`, `DataView`, TypedArrays).
 /// Docs: https://tc39.es/ecma262/#sec-arraybuffer-objects
 pub(open) trait ToBufferSource {
-  to_buffer_source(Self) -> RawBufferSource
+  fn to_buffer_source(Self) -> RawBufferSource
 }
 
 ///|
 /// `Bytes` implements `ToBufferSource`.
 /// Docs: https://tc39.es/ecma262/#sec-arraybuffer-objects
-pub impl ToBufferSource for Bytes with to_buffer_source(self : Bytes) {
+pub impl ToBufferSource for Bytes with fn to_buffer_source(self : Bytes) {
   raw_buffer_source_from_any(@JsRuntime.any(self))
 }
 
 ///|
 /// `FixedArray[Byte]` implements `ToBufferSource`.
 /// Docs: https://tc39.es/ecma262/#sec-arraybuffer-objects
-pub impl ToBufferSource for FixedArray[Byte] with to_buffer_source(self : FixedArray[Byte]) {
+pub impl ToBufferSource for FixedArray[Byte] with fn to_buffer_source(
+  self : FixedArray[Byte],
+) {
   raw_buffer_source_from_any(@JsRuntime.any(self))
 }
 
 ///|
 /// `ArrayBuffer` implements `ToBufferSource`.
 /// Docs: https://tc39.es/ecma262/#sec-arraybuffer-objects
-pub impl ToBufferSource for ArrayBuffer with to_buffer_source(self : ArrayBuffer) {
+pub impl ToBufferSource for ArrayBuffer with fn to_buffer_source(
+  self : ArrayBuffer,
+) {
   raw_buffer_source_from_any(self.as_any())
 }
 
@@ -45,7 +49,9 @@ pub extend ArrayBuffer with ToBufferSource::{to_buffer_source}
 ///|
 /// `SharedArrayBuffer` implements `ToBufferSource`.
 /// Docs: https://tc39.es/ecma262/#sec-arraybuffer-objects
-pub impl ToBufferSource for SharedArrayBuffer with to_buffer_source(self : SharedArrayBuffer) {
+pub impl ToBufferSource for SharedArrayBuffer with fn to_buffer_source(
+  self : SharedArrayBuffer,
+) {
   raw_buffer_source_from_any(self.as_any())
 }
 
@@ -57,7 +63,7 @@ pub extend SharedArrayBuffer with ToBufferSource::{to_buffer_source}
 ///|
 /// `DataView` implements `ToBufferSource`.
 /// Docs: https://tc39.es/ecma262/#sec-arraybuffer-objects
-pub impl ToBufferSource for DataView with to_buffer_source(self : DataView) {
+pub impl ToBufferSource for DataView with fn to_buffer_source(self : DataView) {
   raw_buffer_source_from_any(self.as_any())
 }
 
@@ -69,7 +75,7 @@ pub extend DataView with ToBufferSource::{to_buffer_source}
 ///|
 /// `Int8Array` implements `ToBufferSource`.
 /// Docs: https://tc39.es/ecma262/#sec-arraybuffer-objects
-pub impl ToBufferSource for Int8Array with to_buffer_source(self : Int8Array) {
+pub impl ToBufferSource for Int8Array with fn to_buffer_source(self : Int8Array) {
   raw_buffer_source_from_any(self.as_any())
 }
 
@@ -81,7 +87,9 @@ pub extend Int8Array with ToBufferSource::{to_buffer_source}
 ///|
 /// `Uint8ClampedArray` implements `ToBufferSource`.
 /// Docs: https://tc39.es/ecma262/#sec-arraybuffer-objects
-pub impl ToBufferSource for Uint8ClampedArray with to_buffer_source(self : Uint8ClampedArray) {
+pub impl ToBufferSource for Uint8ClampedArray with fn to_buffer_source(
+  self : Uint8ClampedArray,
+) {
   raw_buffer_source_from_any(self.as_any())
 }
 
@@ -93,7 +101,9 @@ pub extend Uint8ClampedArray with ToBufferSource::{to_buffer_source}
 ///|
 /// `Int16Array` implements `ToBufferSource`.
 /// Docs: https://tc39.es/ecma262/#sec-arraybuffer-objects
-pub impl ToBufferSource for Int16Array with to_buffer_source(self : Int16Array) {
+pub impl ToBufferSource for Int16Array with fn to_buffer_source(
+  self : Int16Array,
+) {
   raw_buffer_source_from_any(self.as_any())
 }
 
@@ -105,7 +115,9 @@ pub extend Int16Array with ToBufferSource::{to_buffer_source}
 ///|
 /// `Uint16Array` implements `ToBufferSource`.
 /// Docs: https://tc39.es/ecma262/#sec-arraybuffer-objects
-pub impl ToBufferSource for Uint16Array with to_buffer_source(self : Uint16Array) {
+pub impl ToBufferSource for Uint16Array with fn to_buffer_source(
+  self : Uint16Array,
+) {
   raw_buffer_source_from_any(self.as_any())
 }
 
@@ -117,7 +129,9 @@ pub extend Uint16Array with ToBufferSource::{to_buffer_source}
 ///|
 /// `Int32Array` implements `ToBufferSource`.
 /// Docs: https://tc39.es/ecma262/#sec-arraybuffer-objects
-pub impl ToBufferSource for Int32Array with to_buffer_source(self : Int32Array) {
+pub impl ToBufferSource for Int32Array with fn to_buffer_source(
+  self : Int32Array,
+) {
   raw_buffer_source_from_any(self.as_any())
 }
 
@@ -129,7 +143,9 @@ pub extend Int32Array with ToBufferSource::{to_buffer_source}
 ///|
 /// `Uint32Array` implements `ToBufferSource`.
 /// Docs: https://tc39.es/ecma262/#sec-arraybuffer-objects
-pub impl ToBufferSource for Uint32Array with to_buffer_source(self : Uint32Array) {
+pub impl ToBufferSource for Uint32Array with fn to_buffer_source(
+  self : Uint32Array,
+) {
   raw_buffer_source_from_any(self.as_any())
 }
 
@@ -141,7 +157,9 @@ pub extend Uint32Array with ToBufferSource::{to_buffer_source}
 ///|
 /// `Float32Array` implements `ToBufferSource`.
 /// Docs: https://tc39.es/ecma262/#sec-arraybuffer-objects
-pub impl ToBufferSource for Float32Array with to_buffer_source(self : Float32Array) {
+pub impl ToBufferSource for Float32Array with fn to_buffer_source(
+  self : Float32Array,
+) {
   raw_buffer_source_from_any(self.as_any())
 }
 
@@ -153,7 +171,9 @@ pub extend Float32Array with ToBufferSource::{to_buffer_source}
 ///|
 /// `Float64Array` implements `ToBufferSource`.
 /// Docs: https://tc39.es/ecma262/#sec-arraybuffer-objects
-pub impl ToBufferSource for Float64Array with to_buffer_source(self : Float64Array) {
+pub impl ToBufferSource for Float64Array with fn to_buffer_source(
+  self : Float64Array,
+) {
   raw_buffer_source_from_any(self.as_any())
 }
 
@@ -165,7 +185,9 @@ pub extend Float64Array with ToBufferSource::{to_buffer_source}
 ///|
 /// `BigInt64Array` implements `ToBufferSource`.
 /// Docs: https://tc39.es/ecma262/#sec-arraybuffer-objects
-pub impl ToBufferSource for BigInt64Array with to_buffer_source(self : BigInt64Array) {
+pub impl ToBufferSource for BigInt64Array with fn to_buffer_source(
+  self : BigInt64Array,
+) {
   raw_buffer_source_from_any(self.as_any())
 }
 
@@ -177,7 +199,9 @@ pub extend BigInt64Array with ToBufferSource::{to_buffer_source}
 ///|
 /// `BigUint64Array` implements `ToBufferSource`.
 /// Docs: https://tc39.es/ecma262/#sec-arraybuffer-objects
-pub impl ToBufferSource for BigUint64Array with to_buffer_source(self : BigUint64Array) {
+pub impl ToBufferSource for BigUint64Array with fn to_buffer_source(
+  self : BigUint64Array,
+) {
   raw_buffer_source_from_any(self.as_any())
 }
 
@@ -200,7 +224,7 @@ pub fn DataView::as_any(self : DataView) -> @JsRuntime.Any = "%identity"
 ///|
 /// `DataView` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView
-pub impl @JsRuntime.JsValue for DataView with as_any(self : DataView) {
+pub impl @JsRuntime.JsValue for DataView with fn as_any(self : DataView) {
   self.as_any()
 }
 
@@ -228,22 +252,30 @@ extern "js" fn arraybuffer_dataview_new(buffer : ArrayBuffer) -> DataView =
 /// Creates a `DataView` (`new DataView(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView/DataView
 pub fn DataView::new(buffer : ArrayBuffer) -> DataView raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(arraybuffer_dataview_new(buffer)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(arraybuffer_dataview_new(buffer))
+    }),
+  )
 }
 
 ///|
-extern "js" fn arraybuffer_dataview_get_byte_length(dataview_self : DataView) -> @JsRuntime.Any =
+extern "js" fn arraybuffer_dataview_get_byte_length(
+  dataview_self : DataView,
+) -> @JsRuntime.Any =
   #| (dataview_self) => ((dataview_self.byteLength) | 0)
 
 ///|
 /// Reads `DataView.prototype.byteLength`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView/byteLength
-pub fn DataView::byte_length(self : DataView) -> Int {
+pub fn DataView::byte_length(self : DataView) -> Int32 {
   @JsRuntime.to_int32(arraybuffer_dataview_get_byte_length(self))
 }
 
 ///|
-extern "js" fn arraybuffer_dataview_get_buffer(dataview_self : DataView) -> ArrayBuffer =
+extern "js" fn arraybuffer_dataview_get_buffer(
+  dataview_self : DataView,
+) -> ArrayBuffer =
   #| (dataview_self) => dataview_self.buffer
 
 ///|
@@ -254,28 +286,50 @@ pub fn DataView::buffer(self : DataView) -> ArrayBuffer {
 }
 
 ///|
-extern "js" fn arraybuffer_dataview_get_uint8(dataview_self : DataView, byte_offset : Int) -> @JsRuntime.Any =
+extern "js" fn arraybuffer_dataview_get_uint8(
+  dataview_self : DataView,
+  byte_offset : Int32,
+) -> @JsRuntime.Any =
   #| (dataview_self, byte_offset) => ((dataview_self.getUint8(byte_offset)) | 0)
 
 ///|
 /// Calls `DataView.prototype.getUint8()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView/getUint8
-pub fn DataView::get_uint8(self : DataView, byte_offset : Int) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(arraybuffer_dataview_get_uint8(self, byte_offset)) })))
+pub fn DataView::get_uint8(
+  self : DataView,
+  byte_offset : Int32,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(arraybuffer_dataview_get_uint8(self, byte_offset))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn arraybuffer_dataview_set_uint8(dataview_self : DataView, byte_offset : Int, value : Int) -> Unit =
+extern "js" fn arraybuffer_dataview_set_uint8(
+  dataview_self : DataView,
+  byte_offset : Int32,
+  value : Int32,
+) -> Unit =
   #| (dataview_self, byte_offset, value) => dataview_self.setUint8(byte_offset, value)
 
 ///|
 /// Calls `DataView.prototype.setUint8()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView/setUint8
-pub fn DataView::set_uint8(self : DataView, byte_offset : Int, value : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    arraybuffer_dataview_set_uint8(self, byte_offset, value)
-    @JsRuntime.undefined()
-  }))
+pub fn DataView::set_uint8(
+  self : DataView,
+  byte_offset : Int32,
+  value : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      arraybuffer_dataview_set_uint8(self, byte_offset, value)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -292,7 +346,7 @@ pub fn Int8Array::as_any(self : Int8Array) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Int8Array` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Int8Array
-pub impl @JsRuntime.JsValue for Int8Array with as_any(self : Int8Array) {
+pub impl @JsRuntime.JsValue for Int8Array with fn as_any(self : Int8Array) {
   self.as_any()
 }
 
@@ -313,51 +367,71 @@ pub fn[S : @JsRuntime.JsValue] Int8Array::cast(value : S) -> Int8Array? {
 }
 
 ///|
-extern "js" fn arraybuffer_int8array_new(length : Int) -> Int8Array =
+extern "js" fn arraybuffer_int8array_new(length : Int32) -> Int8Array =
   #| (length) => new Int8Array(length)
 
 ///|
 /// Creates a `Int8Array` (`new Int8Array(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Int8Array/Int8Array
-pub fn Int8Array::new(length : Int) -> Int8Array raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(arraybuffer_int8array_new(length)) }))
+pub fn Int8Array::new(length : Int32) -> Int8Array raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(arraybuffer_int8array_new(length))
+    }),
+  )
 }
 
 ///|
-extern "js" fn arraybuffer_int8array_new_buffer_source(buffer : RawBufferSource) -> Int8Array =
+extern "js" fn arraybuffer_int8array_new_buffer_source(
+  buffer : RawBufferSource,
+) -> Int8Array =
   #| (buffer) => new Int8Array(buffer)
 
 ///|
 /// Creates a `Int8Array` (`new Int8Array(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Int8Array/Int8Array
-pub fn[B : ToBufferSource] Int8Array::from_buffer(buffer : B) -> Int8Array raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(arraybuffer_int8array_new_buffer_source(buffer.to_buffer_source())) }))
+pub fn[B : ToBufferSource] Int8Array::from_buffer(
+  buffer : B,
+) -> Int8Array raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        arraybuffer_int8array_new_buffer_source(buffer.to_buffer_source()),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn arraybuffer_int8array_get_length(int8array_self : Int8Array) -> @JsRuntime.Any =
+extern "js" fn arraybuffer_int8array_get_length(
+  int8array_self : Int8Array,
+) -> @JsRuntime.Any =
   #| (int8array_self) => ((int8array_self.length) | 0)
 
 ///|
 /// Reads `Int8Array.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Int8Array/length
-pub fn Int8Array::length(self : Int8Array) -> Int {
+pub fn Int8Array::length(self : Int8Array) -> Int32 {
   @JsRuntime.to_int32(arraybuffer_int8array_get_length(self))
 }
 
 ///|
-extern "js" fn arraybuffer_int8array_get_byte_length(int8array_self : Int8Array) -> @JsRuntime.Any =
+extern "js" fn arraybuffer_int8array_get_byte_length(
+  int8array_self : Int8Array,
+) -> @JsRuntime.Any =
   #| (int8array_self) => ((int8array_self.byteLength) | 0)
 
 ///|
 /// Reads `Int8Array.prototype.byteLength`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Int8Array/byteLength
-pub fn Int8Array::byte_length(self : Int8Array) -> Int {
+pub fn Int8Array::byte_length(self : Int8Array) -> Int32 {
   @JsRuntime.to_int32(arraybuffer_int8array_get_byte_length(self))
 }
 
 ///|
-extern "js" fn arraybuffer_int8array_get_buffer(int8array_self : Int8Array) -> ArrayBuffer =
+extern "js" fn arraybuffer_int8array_get_buffer(
+  int8array_self : Int8Array,
+) -> ArrayBuffer =
   #| (int8array_self) => int8array_self.buffer
 
 ///|
@@ -381,7 +455,7 @@ pub fn Int16Array::as_any(self : Int16Array) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Int16Array` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Int16Array
-pub impl @JsRuntime.JsValue for Int16Array with as_any(self : Int16Array) {
+pub impl @JsRuntime.JsValue for Int16Array with fn as_any(self : Int16Array) {
   self.as_any()
 }
 
@@ -402,51 +476,71 @@ pub fn[S : @JsRuntime.JsValue] Int16Array::cast(value : S) -> Int16Array? {
 }
 
 ///|
-extern "js" fn arraybuffer_int16array_new(length : Int) -> Int16Array =
+extern "js" fn arraybuffer_int16array_new(length : Int32) -> Int16Array =
   #| (length) => new Int16Array(length)
 
 ///|
 /// Creates a `Int16Array` (`new Int16Array(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Int16Array/Int16Array
-pub fn Int16Array::new(length : Int) -> Int16Array raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(arraybuffer_int16array_new(length)) }))
+pub fn Int16Array::new(length : Int32) -> Int16Array raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(arraybuffer_int16array_new(length))
+    }),
+  )
 }
 
 ///|
-extern "js" fn arraybuffer_int16array_new_buffer_source(buffer : RawBufferSource) -> Int16Array =
+extern "js" fn arraybuffer_int16array_new_buffer_source(
+  buffer : RawBufferSource,
+) -> Int16Array =
   #| (buffer) => new Int16Array(buffer)
 
 ///|
 /// Creates a `Int16Array` (`new Int16Array(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Int16Array/Int16Array
-pub fn[B : ToBufferSource] Int16Array::from_buffer(buffer : B) -> Int16Array raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(arraybuffer_int16array_new_buffer_source(buffer.to_buffer_source())) }))
+pub fn[B : ToBufferSource] Int16Array::from_buffer(
+  buffer : B,
+) -> Int16Array raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        arraybuffer_int16array_new_buffer_source(buffer.to_buffer_source()),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn arraybuffer_int16array_get_length(int16array_self : Int16Array) -> @JsRuntime.Any =
+extern "js" fn arraybuffer_int16array_get_length(
+  int16array_self : Int16Array,
+) -> @JsRuntime.Any =
   #| (int16array_self) => ((int16array_self.length) | 0)
 
 ///|
 /// Reads `Int16Array.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Int16Array/length
-pub fn Int16Array::length(self : Int16Array) -> Int {
+pub fn Int16Array::length(self : Int16Array) -> Int32 {
   @JsRuntime.to_int32(arraybuffer_int16array_get_length(self))
 }
 
 ///|
-extern "js" fn arraybuffer_int16array_get_byte_length(int16array_self : Int16Array) -> @JsRuntime.Any =
+extern "js" fn arraybuffer_int16array_get_byte_length(
+  int16array_self : Int16Array,
+) -> @JsRuntime.Any =
   #| (int16array_self) => ((int16array_self.byteLength) | 0)
 
 ///|
 /// Reads `Int16Array.prototype.byteLength`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Int16Array/byteLength
-pub fn Int16Array::byte_length(self : Int16Array) -> Int {
+pub fn Int16Array::byte_length(self : Int16Array) -> Int32 {
   @JsRuntime.to_int32(arraybuffer_int16array_get_byte_length(self))
 }
 
 ///|
-extern "js" fn arraybuffer_int16array_get_buffer(int16array_self : Int16Array) -> ArrayBuffer =
+extern "js" fn arraybuffer_int16array_get_buffer(
+  int16array_self : Int16Array,
+) -> ArrayBuffer =
   #| (int16array_self) => int16array_self.buffer
 
 ///|
@@ -470,7 +564,7 @@ pub fn Int32Array::as_any(self : Int32Array) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Int32Array` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Int32Array
-pub impl @JsRuntime.JsValue for Int32Array with as_any(self : Int32Array) {
+pub impl @JsRuntime.JsValue for Int32Array with fn as_any(self : Int32Array) {
   self.as_any()
 }
 
@@ -491,51 +585,71 @@ pub fn[S : @JsRuntime.JsValue] Int32Array::cast(value : S) -> Int32Array? {
 }
 
 ///|
-extern "js" fn arraybuffer_int32array_new(length : Int) -> Int32Array =
+extern "js" fn arraybuffer_int32array_new(length : Int32) -> Int32Array =
   #| (length) => new Int32Array(length)
 
 ///|
 /// Creates a `Int32Array` (`new Int32Array(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Int32Array/Int32Array
-pub fn Int32Array::new(length : Int) -> Int32Array raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(arraybuffer_int32array_new(length)) }))
+pub fn Int32Array::new(length : Int32) -> Int32Array raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(arraybuffer_int32array_new(length))
+    }),
+  )
 }
 
 ///|
-extern "js" fn arraybuffer_int32array_new_buffer_source(buffer : RawBufferSource) -> Int32Array =
+extern "js" fn arraybuffer_int32array_new_buffer_source(
+  buffer : RawBufferSource,
+) -> Int32Array =
   #| (buffer) => new Int32Array(buffer)
 
 ///|
 /// Creates a `Int32Array` (`new Int32Array(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Int32Array/Int32Array
-pub fn[B : ToBufferSource] Int32Array::from_buffer(buffer : B) -> Int32Array raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(arraybuffer_int32array_new_buffer_source(buffer.to_buffer_source())) }))
+pub fn[B : ToBufferSource] Int32Array::from_buffer(
+  buffer : B,
+) -> Int32Array raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        arraybuffer_int32array_new_buffer_source(buffer.to_buffer_source()),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn arraybuffer_int32array_get_length(int32array_self : Int32Array) -> @JsRuntime.Any =
+extern "js" fn arraybuffer_int32array_get_length(
+  int32array_self : Int32Array,
+) -> @JsRuntime.Any =
   #| (int32array_self) => ((int32array_self.length) | 0)
 
 ///|
 /// Reads `Int32Array.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Int32Array/length
-pub fn Int32Array::length(self : Int32Array) -> Int {
+pub fn Int32Array::length(self : Int32Array) -> Int32 {
   @JsRuntime.to_int32(arraybuffer_int32array_get_length(self))
 }
 
 ///|
-extern "js" fn arraybuffer_int32array_get_byte_length(int32array_self : Int32Array) -> @JsRuntime.Any =
+extern "js" fn arraybuffer_int32array_get_byte_length(
+  int32array_self : Int32Array,
+) -> @JsRuntime.Any =
   #| (int32array_self) => ((int32array_self.byteLength) | 0)
 
 ///|
 /// Reads `Int32Array.prototype.byteLength`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Int32Array/byteLength
-pub fn Int32Array::byte_length(self : Int32Array) -> Int {
+pub fn Int32Array::byte_length(self : Int32Array) -> Int32 {
   @JsRuntime.to_int32(arraybuffer_int32array_get_byte_length(self))
 }
 
 ///|
-extern "js" fn arraybuffer_int32array_get_buffer(int32array_self : Int32Array) -> ArrayBuffer =
+extern "js" fn arraybuffer_int32array_get_buffer(
+  int32array_self : Int32Array,
+) -> ArrayBuffer =
   #| (int32array_self) => int32array_self.buffer
 
 ///|
@@ -559,7 +673,7 @@ pub fn ArrayBuffer::as_any(self : ArrayBuffer) -> @JsRuntime.Any = "%identity"
 ///|
 /// `ArrayBuffer` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer
-pub impl @JsRuntime.JsValue for ArrayBuffer with as_any(self : ArrayBuffer) {
+pub impl @JsRuntime.JsValue for ArrayBuffer with fn as_any(self : ArrayBuffer) {
   self.as_any()
 }
 
@@ -580,36 +694,60 @@ pub fn[S : @JsRuntime.JsValue] ArrayBuffer::cast(value : S) -> ArrayBuffer? {
 }
 
 ///|
-extern "js" fn arraybuffer_arraybuffer_new(length : Int) -> ArrayBuffer =
+extern "js" fn arraybuffer_arraybuffer_new(length : Int32) -> ArrayBuffer =
   #| (length) => new ArrayBuffer(length)
 
 ///|
 /// Creates a `ArrayBuffer` (`new ArrayBuffer(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer/ArrayBuffer
-pub fn ArrayBuffer::new(length : Int) -> ArrayBuffer raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(arraybuffer_arraybuffer_new(length)) }))
+pub fn ArrayBuffer::new(length : Int32) -> ArrayBuffer raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(arraybuffer_arraybuffer_new(length))
+    }),
+  )
 }
 
 ///|
-extern "js" fn arraybuffer_arraybuffer_get_byte_length(arraybuffer_self : ArrayBuffer) -> @JsRuntime.Any =
+extern "js" fn arraybuffer_arraybuffer_get_byte_length(
+  arraybuffer_self : ArrayBuffer,
+) -> @JsRuntime.Any =
   #| (arraybuffer_self) => ((arraybuffer_self.byteLength) | 0)
 
 ///|
 /// Reads `ArrayBuffer.prototype.byteLength`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer/byteLength
-pub fn ArrayBuffer::byte_length(self : ArrayBuffer) -> Int {
+pub fn ArrayBuffer::byte_length(self : ArrayBuffer) -> Int32 {
   @JsRuntime.to_int32(arraybuffer_arraybuffer_get_byte_length(self))
 }
 
 ///|
-extern "js" fn arraybuffer_arraybuffer_slice(arraybuffer_self : ArrayBuffer, begin : Int, end : @JsRuntime.Any) -> ArrayBuffer =
+extern "js" fn arraybuffer_arraybuffer_slice(
+  arraybuffer_self : ArrayBuffer,
+  begin : Int32,
+  end : @JsRuntime.Any,
+) -> ArrayBuffer =
   #| (arraybuffer_self, begin, end) => arraybuffer_self.slice(begin, end)
 
 ///|
 /// Calls `ArrayBuffer.prototype.slice()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer/slice
-pub fn ArrayBuffer::slice(self : ArrayBuffer, begin : Int, end? : Int) -> ArrayBuffer raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(arraybuffer_arraybuffer_slice(self, begin, @JsRuntime.from_option_undef(end))) }))
+pub fn ArrayBuffer::slice(
+  self : ArrayBuffer,
+  begin : Int32,
+  end? : Int32,
+) -> ArrayBuffer raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        arraybuffer_arraybuffer_slice(
+          self,
+          begin,
+          @JsRuntime.from_option_undef(end),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -626,7 +764,7 @@ pub fn Uint16Array::as_any(self : Uint16Array) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Uint16Array` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint16Array
-pub impl @JsRuntime.JsValue for Uint16Array with as_any(self : Uint16Array) {
+pub impl @JsRuntime.JsValue for Uint16Array with fn as_any(self : Uint16Array) {
   self.as_any()
 }
 
@@ -647,51 +785,71 @@ pub fn[S : @JsRuntime.JsValue] Uint16Array::cast(value : S) -> Uint16Array? {
 }
 
 ///|
-extern "js" fn arraybuffer_uint16array_new(length : Int) -> Uint16Array =
+extern "js" fn arraybuffer_uint16array_new(length : Int32) -> Uint16Array =
   #| (length) => new Uint16Array(length)
 
 ///|
 /// Creates a `Uint16Array` (`new Uint16Array(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint16Array/Uint16Array
-pub fn Uint16Array::new(length : Int) -> Uint16Array raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(arraybuffer_uint16array_new(length)) }))
+pub fn Uint16Array::new(length : Int32) -> Uint16Array raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(arraybuffer_uint16array_new(length))
+    }),
+  )
 }
 
 ///|
-extern "js" fn arraybuffer_uint16array_new_buffer_source(buffer : RawBufferSource) -> Uint16Array =
+extern "js" fn arraybuffer_uint16array_new_buffer_source(
+  buffer : RawBufferSource,
+) -> Uint16Array =
   #| (buffer) => new Uint16Array(buffer)
 
 ///|
 /// Creates a `Uint16Array` (`new Uint16Array(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint16Array/Uint16Array
-pub fn[B : ToBufferSource] Uint16Array::from_buffer(buffer : B) -> Uint16Array raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(arraybuffer_uint16array_new_buffer_source(buffer.to_buffer_source())) }))
+pub fn[B : ToBufferSource] Uint16Array::from_buffer(
+  buffer : B,
+) -> Uint16Array raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        arraybuffer_uint16array_new_buffer_source(buffer.to_buffer_source()),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn arraybuffer_uint16array_get_length(uint16array_self : Uint16Array) -> @JsRuntime.Any =
+extern "js" fn arraybuffer_uint16array_get_length(
+  uint16array_self : Uint16Array,
+) -> @JsRuntime.Any =
   #| (uint16array_self) => ((uint16array_self.length) | 0)
 
 ///|
 /// Reads `Uint16Array.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint16Array/length
-pub fn Uint16Array::length(self : Uint16Array) -> Int {
+pub fn Uint16Array::length(self : Uint16Array) -> Int32 {
   @JsRuntime.to_int32(arraybuffer_uint16array_get_length(self))
 }
 
 ///|
-extern "js" fn arraybuffer_uint16array_get_byte_length(uint16array_self : Uint16Array) -> @JsRuntime.Any =
+extern "js" fn arraybuffer_uint16array_get_byte_length(
+  uint16array_self : Uint16Array,
+) -> @JsRuntime.Any =
   #| (uint16array_self) => ((uint16array_self.byteLength) | 0)
 
 ///|
 /// Reads `Uint16Array.prototype.byteLength`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint16Array/byteLength
-pub fn Uint16Array::byte_length(self : Uint16Array) -> Int {
+pub fn Uint16Array::byte_length(self : Uint16Array) -> Int32 {
   @JsRuntime.to_int32(arraybuffer_uint16array_get_byte_length(self))
 }
 
 ///|
-extern "js" fn arraybuffer_uint16array_get_buffer(uint16array_self : Uint16Array) -> ArrayBuffer =
+extern "js" fn arraybuffer_uint16array_get_buffer(
+  uint16array_self : Uint16Array,
+) -> ArrayBuffer =
   #| (uint16array_self) => uint16array_self.buffer
 
 ///|
@@ -715,7 +873,7 @@ pub fn Uint32Array::as_any(self : Uint32Array) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Uint32Array` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint32Array
-pub impl @JsRuntime.JsValue for Uint32Array with as_any(self : Uint32Array) {
+pub impl @JsRuntime.JsValue for Uint32Array with fn as_any(self : Uint32Array) {
   self.as_any()
 }
 
@@ -736,51 +894,71 @@ pub fn[S : @JsRuntime.JsValue] Uint32Array::cast(value : S) -> Uint32Array? {
 }
 
 ///|
-extern "js" fn arraybuffer_uint32array_new(length : Int) -> Uint32Array =
+extern "js" fn arraybuffer_uint32array_new(length : Int32) -> Uint32Array =
   #| (length) => new Uint32Array(length)
 
 ///|
 /// Creates a `Uint32Array` (`new Uint32Array(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint32Array/Uint32Array
-pub fn Uint32Array::new(length : Int) -> Uint32Array raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(arraybuffer_uint32array_new(length)) }))
+pub fn Uint32Array::new(length : Int32) -> Uint32Array raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(arraybuffer_uint32array_new(length))
+    }),
+  )
 }
 
 ///|
-extern "js" fn arraybuffer_uint32array_new_buffer_source(buffer : RawBufferSource) -> Uint32Array =
+extern "js" fn arraybuffer_uint32array_new_buffer_source(
+  buffer : RawBufferSource,
+) -> Uint32Array =
   #| (buffer) => new Uint32Array(buffer)
 
 ///|
 /// Creates a `Uint32Array` (`new Uint32Array(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint32Array/Uint32Array
-pub fn[B : ToBufferSource] Uint32Array::from_buffer(buffer : B) -> Uint32Array raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(arraybuffer_uint32array_new_buffer_source(buffer.to_buffer_source())) }))
+pub fn[B : ToBufferSource] Uint32Array::from_buffer(
+  buffer : B,
+) -> Uint32Array raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        arraybuffer_uint32array_new_buffer_source(buffer.to_buffer_source()),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn arraybuffer_uint32array_get_length(uint32array_self : Uint32Array) -> @JsRuntime.Any =
+extern "js" fn arraybuffer_uint32array_get_length(
+  uint32array_self : Uint32Array,
+) -> @JsRuntime.Any =
   #| (uint32array_self) => ((uint32array_self.length) | 0)
 
 ///|
 /// Reads `Uint32Array.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint32Array/length
-pub fn Uint32Array::length(self : Uint32Array) -> Int {
+pub fn Uint32Array::length(self : Uint32Array) -> Int32 {
   @JsRuntime.to_int32(arraybuffer_uint32array_get_length(self))
 }
 
 ///|
-extern "js" fn arraybuffer_uint32array_get_byte_length(uint32array_self : Uint32Array) -> @JsRuntime.Any =
+extern "js" fn arraybuffer_uint32array_get_byte_length(
+  uint32array_self : Uint32Array,
+) -> @JsRuntime.Any =
   #| (uint32array_self) => ((uint32array_self.byteLength) | 0)
 
 ///|
 /// Reads `Uint32Array.prototype.byteLength`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint32Array/byteLength
-pub fn Uint32Array::byte_length(self : Uint32Array) -> Int {
+pub fn Uint32Array::byte_length(self : Uint32Array) -> Int32 {
   @JsRuntime.to_int32(arraybuffer_uint32array_get_byte_length(self))
 }
 
 ///|
-extern "js" fn arraybuffer_uint32array_get_buffer(uint32array_self : Uint32Array) -> ArrayBuffer =
+extern "js" fn arraybuffer_uint32array_get_buffer(
+  uint32array_self : Uint32Array,
+) -> ArrayBuffer =
   #| (uint32array_self) => uint32array_self.buffer
 
 ///|
@@ -804,7 +982,7 @@ pub fn Float32Array::as_any(self : Float32Array) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Float32Array` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Float32Array
-pub impl @JsRuntime.JsValue for Float32Array with as_any(self : Float32Array) {
+pub impl @JsRuntime.JsValue for Float32Array with fn as_any(self : Float32Array) {
   self.as_any()
 }
 
@@ -825,51 +1003,73 @@ pub fn[S : @JsRuntime.JsValue] Float32Array::cast(value : S) -> Float32Array? {
 }
 
 ///|
-extern "js" fn arraybuffer_float32array_new(length : Int) -> Float32Array =
+extern "js" fn arraybuffer_float32array_new(length : Int32) -> Float32Array =
   #| (length) => new Float32Array(length)
 
 ///|
 /// Creates a `Float32Array` (`new Float32Array(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Float32Array/Float32Array
-pub fn Float32Array::new(length : Int) -> Float32Array raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(arraybuffer_float32array_new(length)) }))
+pub fn Float32Array::new(
+  length : Int32,
+) -> Float32Array raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(arraybuffer_float32array_new(length))
+    }),
+  )
 }
 
 ///|
-extern "js" fn arraybuffer_float32array_new_buffer_source(buffer : RawBufferSource) -> Float32Array =
+extern "js" fn arraybuffer_float32array_new_buffer_source(
+  buffer : RawBufferSource,
+) -> Float32Array =
   #| (buffer) => new Float32Array(buffer)
 
 ///|
 /// Creates a `Float32Array` (`new Float32Array(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Float32Array/Float32Array
-pub fn[B : ToBufferSource] Float32Array::from_buffer(buffer : B) -> Float32Array raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(arraybuffer_float32array_new_buffer_source(buffer.to_buffer_source())) }))
+pub fn[B : ToBufferSource] Float32Array::from_buffer(
+  buffer : B,
+) -> Float32Array raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        arraybuffer_float32array_new_buffer_source(buffer.to_buffer_source()),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn arraybuffer_float32array_get_length(float32array_self : Float32Array) -> @JsRuntime.Any =
+extern "js" fn arraybuffer_float32array_get_length(
+  float32array_self : Float32Array,
+) -> @JsRuntime.Any =
   #| (float32array_self) => ((float32array_self.length) | 0)
 
 ///|
 /// Reads `Float32Array.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Float32Array/length
-pub fn Float32Array::length(self : Float32Array) -> Int {
+pub fn Float32Array::length(self : Float32Array) -> Int32 {
   @JsRuntime.to_int32(arraybuffer_float32array_get_length(self))
 }
 
 ///|
-extern "js" fn arraybuffer_float32array_get_byte_length(float32array_self : Float32Array) -> @JsRuntime.Any =
+extern "js" fn arraybuffer_float32array_get_byte_length(
+  float32array_self : Float32Array,
+) -> @JsRuntime.Any =
   #| (float32array_self) => ((float32array_self.byteLength) | 0)
 
 ///|
 /// Reads `Float32Array.prototype.byteLength`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Float32Array/byteLength
-pub fn Float32Array::byte_length(self : Float32Array) -> Int {
+pub fn Float32Array::byte_length(self : Float32Array) -> Int32 {
   @JsRuntime.to_int32(arraybuffer_float32array_get_byte_length(self))
 }
 
 ///|
-extern "js" fn arraybuffer_float32array_get_buffer(float32array_self : Float32Array) -> ArrayBuffer =
+extern "js" fn arraybuffer_float32array_get_buffer(
+  float32array_self : Float32Array,
+) -> ArrayBuffer =
   #| (float32array_self) => float32array_self.buffer
 
 ///|
@@ -893,7 +1093,7 @@ pub fn Float64Array::as_any(self : Float64Array) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Float64Array` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Float64Array
-pub impl @JsRuntime.JsValue for Float64Array with as_any(self : Float64Array) {
+pub impl @JsRuntime.JsValue for Float64Array with fn as_any(self : Float64Array) {
   self.as_any()
 }
 
@@ -914,51 +1114,73 @@ pub fn[S : @JsRuntime.JsValue] Float64Array::cast(value : S) -> Float64Array? {
 }
 
 ///|
-extern "js" fn arraybuffer_float64array_new(length : Int) -> Float64Array =
+extern "js" fn arraybuffer_float64array_new(length : Int32) -> Float64Array =
   #| (length) => new Float64Array(length)
 
 ///|
 /// Creates a `Float64Array` (`new Float64Array(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Float64Array/Float64Array
-pub fn Float64Array::new(length : Int) -> Float64Array raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(arraybuffer_float64array_new(length)) }))
+pub fn Float64Array::new(
+  length : Int32,
+) -> Float64Array raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(arraybuffer_float64array_new(length))
+    }),
+  )
 }
 
 ///|
-extern "js" fn arraybuffer_float64array_new_buffer_source(buffer : RawBufferSource) -> Float64Array =
+extern "js" fn arraybuffer_float64array_new_buffer_source(
+  buffer : RawBufferSource,
+) -> Float64Array =
   #| (buffer) => new Float64Array(buffer)
 
 ///|
 /// Creates a `Float64Array` (`new Float64Array(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Float64Array/Float64Array
-pub fn[B : ToBufferSource] Float64Array::from_buffer(buffer : B) -> Float64Array raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(arraybuffer_float64array_new_buffer_source(buffer.to_buffer_source())) }))
+pub fn[B : ToBufferSource] Float64Array::from_buffer(
+  buffer : B,
+) -> Float64Array raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        arraybuffer_float64array_new_buffer_source(buffer.to_buffer_source()),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn arraybuffer_float64array_get_length(float64array_self : Float64Array) -> @JsRuntime.Any =
+extern "js" fn arraybuffer_float64array_get_length(
+  float64array_self : Float64Array,
+) -> @JsRuntime.Any =
   #| (float64array_self) => ((float64array_self.length) | 0)
 
 ///|
 /// Reads `Float64Array.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Float64Array/length
-pub fn Float64Array::length(self : Float64Array) -> Int {
+pub fn Float64Array::length(self : Float64Array) -> Int32 {
   @JsRuntime.to_int32(arraybuffer_float64array_get_length(self))
 }
 
 ///|
-extern "js" fn arraybuffer_float64array_get_byte_length(float64array_self : Float64Array) -> @JsRuntime.Any =
+extern "js" fn arraybuffer_float64array_get_byte_length(
+  float64array_self : Float64Array,
+) -> @JsRuntime.Any =
   #| (float64array_self) => ((float64array_self.byteLength) | 0)
 
 ///|
 /// Reads `Float64Array.prototype.byteLength`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Float64Array/byteLength
-pub fn Float64Array::byte_length(self : Float64Array) -> Int {
+pub fn Float64Array::byte_length(self : Float64Array) -> Int32 {
   @JsRuntime.to_int32(arraybuffer_float64array_get_byte_length(self))
 }
 
 ///|
-extern "js" fn arraybuffer_float64array_get_buffer(float64array_self : Float64Array) -> ArrayBuffer =
+extern "js" fn arraybuffer_float64array_get_buffer(
+  float64array_self : Float64Array,
+) -> ArrayBuffer =
   #| (float64array_self) => float64array_self.buffer
 
 ///|
@@ -982,7 +1204,9 @@ pub fn BigInt64Array::as_any(self : BigInt64Array) -> @JsRuntime.Any = "%identit
 ///|
 /// `BigInt64Array` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt64Array
-pub impl @JsRuntime.JsValue for BigInt64Array with as_any(self : BigInt64Array) {
+pub impl @JsRuntime.JsValue for BigInt64Array with fn as_any(
+  self : BigInt64Array,
+) {
   self.as_any()
 }
 
@@ -1003,51 +1227,73 @@ pub fn[S : @JsRuntime.JsValue] BigInt64Array::cast(value : S) -> BigInt64Array? 
 }
 
 ///|
-extern "js" fn arraybuffer_bigint64array_new(length : Int) -> BigInt64Array =
+extern "js" fn arraybuffer_bigint64array_new(length : Int32) -> BigInt64Array =
   #| (length) => new BigInt64Array(length)
 
 ///|
 /// Creates a `BigInt64Array` (`new BigInt64Array(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt64Array/BigInt64Array
-pub fn BigInt64Array::new(length : Int) -> BigInt64Array raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(arraybuffer_bigint64array_new(length)) }))
+pub fn BigInt64Array::new(
+  length : Int32,
+) -> BigInt64Array raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(arraybuffer_bigint64array_new(length))
+    }),
+  )
 }
 
 ///|
-extern "js" fn arraybuffer_bigint64array_new_buffer_source(buffer : RawBufferSource) -> BigInt64Array =
+extern "js" fn arraybuffer_bigint64array_new_buffer_source(
+  buffer : RawBufferSource,
+) -> BigInt64Array =
   #| (buffer) => new BigInt64Array(buffer)
 
 ///|
 /// Creates a `BigInt64Array` (`new BigInt64Array(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt64Array/BigInt64Array
-pub fn[B : ToBufferSource] BigInt64Array::from_buffer(buffer : B) -> BigInt64Array raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(arraybuffer_bigint64array_new_buffer_source(buffer.to_buffer_source())) }))
+pub fn[B : ToBufferSource] BigInt64Array::from_buffer(
+  buffer : B,
+) -> BigInt64Array raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        arraybuffer_bigint64array_new_buffer_source(buffer.to_buffer_source()),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn arraybuffer_bigint64array_get_length(bigint64array_self : BigInt64Array) -> @JsRuntime.Any =
+extern "js" fn arraybuffer_bigint64array_get_length(
+  bigint64array_self : BigInt64Array,
+) -> @JsRuntime.Any =
   #| (bigint64array_self) => ((bigint64array_self.length) | 0)
 
 ///|
 /// Reads `BigInt64Array.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt64Array/length
-pub fn BigInt64Array::length(self : BigInt64Array) -> Int {
+pub fn BigInt64Array::length(self : BigInt64Array) -> Int32 {
   @JsRuntime.to_int32(arraybuffer_bigint64array_get_length(self))
 }
 
 ///|
-extern "js" fn arraybuffer_bigint64array_get_byte_length(bigint64array_self : BigInt64Array) -> @JsRuntime.Any =
+extern "js" fn arraybuffer_bigint64array_get_byte_length(
+  bigint64array_self : BigInt64Array,
+) -> @JsRuntime.Any =
   #| (bigint64array_self) => ((bigint64array_self.byteLength) | 0)
 
 ///|
 /// Reads `BigInt64Array.prototype.byteLength`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt64Array/byteLength
-pub fn BigInt64Array::byte_length(self : BigInt64Array) -> Int {
+pub fn BigInt64Array::byte_length(self : BigInt64Array) -> Int32 {
   @JsRuntime.to_int32(arraybuffer_bigint64array_get_byte_length(self))
 }
 
 ///|
-extern "js" fn arraybuffer_bigint64array_get_buffer(bigint64array_self : BigInt64Array) -> ArrayBuffer =
+extern "js" fn arraybuffer_bigint64array_get_buffer(
+  bigint64array_self : BigInt64Array,
+) -> ArrayBuffer =
   #| (bigint64array_self) => bigint64array_self.buffer
 
 ///|
@@ -1071,7 +1317,9 @@ pub fn BigUint64Array::as_any(self : BigUint64Array) -> @JsRuntime.Any = "%ident
 ///|
 /// `BigUint64Array` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigUint64Array
-pub impl @JsRuntime.JsValue for BigUint64Array with as_any(self : BigUint64Array) {
+pub impl @JsRuntime.JsValue for BigUint64Array with fn as_any(
+  self : BigUint64Array,
+) {
   self.as_any()
 }
 
@@ -1082,7 +1330,9 @@ extern "js" fn arraybuffer_biguint64array_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof BigUint64Array` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigUint64Array
-pub fn[S : @JsRuntime.JsValue] BigUint64Array::cast(value : S) -> BigUint64Array? {
+pub fn[S : @JsRuntime.JsValue] BigUint64Array::cast(
+  value : S,
+) -> BigUint64Array? {
   let raw = value.as_any()
   if arraybuffer_biguint64array_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -1092,51 +1342,73 @@ pub fn[S : @JsRuntime.JsValue] BigUint64Array::cast(value : S) -> BigUint64Array
 }
 
 ///|
-extern "js" fn arraybuffer_biguint64array_new(length : Int) -> BigUint64Array =
+extern "js" fn arraybuffer_biguint64array_new(length : Int32) -> BigUint64Array =
   #| (length) => new BigUint64Array(length)
 
 ///|
 /// Creates a `BigUint64Array` (`new BigUint64Array(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigUint64Array/BigUint64Array
-pub fn BigUint64Array::new(length : Int) -> BigUint64Array raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(arraybuffer_biguint64array_new(length)) }))
+pub fn BigUint64Array::new(
+  length : Int32,
+) -> BigUint64Array raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(arraybuffer_biguint64array_new(length))
+    }),
+  )
 }
 
 ///|
-extern "js" fn arraybuffer_biguint64array_new_buffer_source(buffer : RawBufferSource) -> BigUint64Array =
+extern "js" fn arraybuffer_biguint64array_new_buffer_source(
+  buffer : RawBufferSource,
+) -> BigUint64Array =
   #| (buffer) => new BigUint64Array(buffer)
 
 ///|
 /// Creates a `BigUint64Array` (`new BigUint64Array(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigUint64Array/BigUint64Array
-pub fn[B : ToBufferSource] BigUint64Array::from_buffer(buffer : B) -> BigUint64Array raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(arraybuffer_biguint64array_new_buffer_source(buffer.to_buffer_source())) }))
+pub fn[B : ToBufferSource] BigUint64Array::from_buffer(
+  buffer : B,
+) -> BigUint64Array raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        arraybuffer_biguint64array_new_buffer_source(buffer.to_buffer_source()),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn arraybuffer_biguint64array_get_length(biguint64array_self : BigUint64Array) -> @JsRuntime.Any =
+extern "js" fn arraybuffer_biguint64array_get_length(
+  biguint64array_self : BigUint64Array,
+) -> @JsRuntime.Any =
   #| (biguint64array_self) => ((biguint64array_self.length) | 0)
 
 ///|
 /// Reads `BigUint64Array.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigUint64Array/length
-pub fn BigUint64Array::length(self : BigUint64Array) -> Int {
+pub fn BigUint64Array::length(self : BigUint64Array) -> Int32 {
   @JsRuntime.to_int32(arraybuffer_biguint64array_get_length(self))
 }
 
 ///|
-extern "js" fn arraybuffer_biguint64array_get_byte_length(biguint64array_self : BigUint64Array) -> @JsRuntime.Any =
+extern "js" fn arraybuffer_biguint64array_get_byte_length(
+  biguint64array_self : BigUint64Array,
+) -> @JsRuntime.Any =
   #| (biguint64array_self) => ((biguint64array_self.byteLength) | 0)
 
 ///|
 /// Reads `BigUint64Array.prototype.byteLength`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigUint64Array/byteLength
-pub fn BigUint64Array::byte_length(self : BigUint64Array) -> Int {
+pub fn BigUint64Array::byte_length(self : BigUint64Array) -> Int32 {
   @JsRuntime.to_int32(arraybuffer_biguint64array_get_byte_length(self))
 }
 
 ///|
-extern "js" fn arraybuffer_biguint64array_get_buffer(biguint64array_self : BigUint64Array) -> ArrayBuffer =
+extern "js" fn arraybuffer_biguint64array_get_buffer(
+  biguint64array_self : BigUint64Array,
+) -> ArrayBuffer =
   #| (biguint64array_self) => biguint64array_self.buffer
 
 ///|
@@ -1160,7 +1432,9 @@ pub fn SharedArrayBuffer::as_any(self : SharedArrayBuffer) -> @JsRuntime.Any = "
 ///|
 /// `SharedArrayBuffer` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer
-pub impl @JsRuntime.JsValue for SharedArrayBuffer with as_any(self : SharedArrayBuffer) {
+pub impl @JsRuntime.JsValue for SharedArrayBuffer with fn as_any(
+  self : SharedArrayBuffer,
+) {
   self.as_any()
 }
 
@@ -1171,7 +1445,9 @@ extern "js" fn arraybuffer_sharedarraybuffer_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof SharedArrayBuffer` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer
-pub fn[S : @JsRuntime.JsValue] SharedArrayBuffer::cast(value : S) -> SharedArrayBuffer? {
+pub fn[S : @JsRuntime.JsValue] SharedArrayBuffer::cast(
+  value : S,
+) -> SharedArrayBuffer? {
   let raw = value.as_any()
   if arraybuffer_sharedarraybuffer_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -1181,24 +1457,34 @@ pub fn[S : @JsRuntime.JsValue] SharedArrayBuffer::cast(value : S) -> SharedArray
 }
 
 ///|
-extern "js" fn arraybuffer_sharedarraybuffer_new(length : Int) -> SharedArrayBuffer =
+extern "js" fn arraybuffer_sharedarraybuffer_new(
+  length : Int32,
+) -> SharedArrayBuffer =
   #| (length) => new SharedArrayBuffer(length)
 
 ///|
 /// Creates a `SharedArrayBuffer` (`new SharedArrayBuffer(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer/SharedArrayBuffer
-pub fn SharedArrayBuffer::new(length : Int) -> SharedArrayBuffer raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(arraybuffer_sharedarraybuffer_new(length)) }))
+pub fn SharedArrayBuffer::new(
+  length : Int32,
+) -> SharedArrayBuffer raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(arraybuffer_sharedarraybuffer_new(length))
+    }),
+  )
 }
 
 ///|
-extern "js" fn arraybuffer_sharedarraybuffer_get_byte_length(sharedarraybuffer_self : SharedArrayBuffer) -> @JsRuntime.Any =
+extern "js" fn arraybuffer_sharedarraybuffer_get_byte_length(
+  sharedarraybuffer_self : SharedArrayBuffer,
+) -> @JsRuntime.Any =
   #| (sharedarraybuffer_self) => ((sharedarraybuffer_self.byteLength) | 0)
 
 ///|
 /// Reads `SharedArrayBuffer.prototype.byteLength`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer/byteLength
-pub fn SharedArrayBuffer::byte_length(self : SharedArrayBuffer) -> Int {
+pub fn SharedArrayBuffer::byte_length(self : SharedArrayBuffer) -> Int32 {
   @JsRuntime.to_int32(arraybuffer_sharedarraybuffer_get_byte_length(self))
 }
 
@@ -1216,7 +1502,9 @@ pub fn Uint8ClampedArray::as_any(self : Uint8ClampedArray) -> @JsRuntime.Any = "
 ///|
 /// `Uint8ClampedArray` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8ClampedArray
-pub impl @JsRuntime.JsValue for Uint8ClampedArray with as_any(self : Uint8ClampedArray) {
+pub impl @JsRuntime.JsValue for Uint8ClampedArray with fn as_any(
+  self : Uint8ClampedArray,
+) {
   self.as_any()
 }
 
@@ -1227,7 +1515,9 @@ extern "js" fn arraybuffer_uint8clampedarray_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof Uint8ClampedArray` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8ClampedArray
-pub fn[S : @JsRuntime.JsValue] Uint8ClampedArray::cast(value : S) -> Uint8ClampedArray? {
+pub fn[S : @JsRuntime.JsValue] Uint8ClampedArray::cast(
+  value : S,
+) -> Uint8ClampedArray? {
   let raw = value.as_any()
   if arraybuffer_uint8clampedarray_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -1237,51 +1527,77 @@ pub fn[S : @JsRuntime.JsValue] Uint8ClampedArray::cast(value : S) -> Uint8Clampe
 }
 
 ///|
-extern "js" fn arraybuffer_uint8clampedarray_new(length : Int) -> Uint8ClampedArray =
+extern "js" fn arraybuffer_uint8clampedarray_new(
+  length : Int32,
+) -> Uint8ClampedArray =
   #| (length) => new Uint8ClampedArray(length)
 
 ///|
 /// Creates a `Uint8ClampedArray` (`new Uint8ClampedArray(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8ClampedArray/Uint8ClampedArray
-pub fn Uint8ClampedArray::new(length : Int) -> Uint8ClampedArray raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(arraybuffer_uint8clampedarray_new(length)) }))
+pub fn Uint8ClampedArray::new(
+  length : Int32,
+) -> Uint8ClampedArray raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(arraybuffer_uint8clampedarray_new(length))
+    }),
+  )
 }
 
 ///|
-extern "js" fn arraybuffer_uint8clampedarray_new_buffer_source(buffer : RawBufferSource) -> Uint8ClampedArray =
+extern "js" fn arraybuffer_uint8clampedarray_new_buffer_source(
+  buffer : RawBufferSource,
+) -> Uint8ClampedArray =
   #| (buffer) => new Uint8ClampedArray(buffer)
 
 ///|
 /// Creates a `Uint8ClampedArray` (`new Uint8ClampedArray(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8ClampedArray/Uint8ClampedArray
-pub fn[B : ToBufferSource] Uint8ClampedArray::from_buffer(buffer : B) -> Uint8ClampedArray raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(arraybuffer_uint8clampedarray_new_buffer_source(buffer.to_buffer_source())) }))
+pub fn[B : ToBufferSource] Uint8ClampedArray::from_buffer(
+  buffer : B,
+) -> Uint8ClampedArray raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        arraybuffer_uint8clampedarray_new_buffer_source(
+          buffer.to_buffer_source(),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn arraybuffer_uint8clampedarray_get_length(uint8clampedarray_self : Uint8ClampedArray) -> @JsRuntime.Any =
+extern "js" fn arraybuffer_uint8clampedarray_get_length(
+  uint8clampedarray_self : Uint8ClampedArray,
+) -> @JsRuntime.Any =
   #| (uint8clampedarray_self) => ((uint8clampedarray_self.length) | 0)
 
 ///|
 /// Reads `Uint8ClampedArray.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8ClampedArray/length
-pub fn Uint8ClampedArray::length(self : Uint8ClampedArray) -> Int {
+pub fn Uint8ClampedArray::length(self : Uint8ClampedArray) -> Int32 {
   @JsRuntime.to_int32(arraybuffer_uint8clampedarray_get_length(self))
 }
 
 ///|
-extern "js" fn arraybuffer_uint8clampedarray_get_byte_length(uint8clampedarray_self : Uint8ClampedArray) -> @JsRuntime.Any =
+extern "js" fn arraybuffer_uint8clampedarray_get_byte_length(
+  uint8clampedarray_self : Uint8ClampedArray,
+) -> @JsRuntime.Any =
   #| (uint8clampedarray_self) => ((uint8clampedarray_self.byteLength) | 0)
 
 ///|
 /// Reads `Uint8ClampedArray.prototype.byteLength`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8ClampedArray/byteLength
-pub fn Uint8ClampedArray::byte_length(self : Uint8ClampedArray) -> Int {
+pub fn Uint8ClampedArray::byte_length(self : Uint8ClampedArray) -> Int32 {
   @JsRuntime.to_int32(arraybuffer_uint8clampedarray_get_byte_length(self))
 }
 
 ///|
-extern "js" fn arraybuffer_uint8clampedarray_get_buffer(uint8clampedarray_self : Uint8ClampedArray) -> ArrayBuffer =
+extern "js" fn arraybuffer_uint8clampedarray_get_buffer(
+  uint8clampedarray_self : Uint8ClampedArray,
+) -> ArrayBuffer =
   #| (uint8clampedarray_self) => uint8clampedarray_self.buffer
 
 ///|
@@ -1290,4 +1606,3 @@ extern "js" fn arraybuffer_uint8clampedarray_get_buffer(uint8clampedarray_self :
 pub fn Uint8ClampedArray::buffer(self : Uint8ClampedArray) -> ArrayBuffer {
   arraybuffer_uint8clampedarray_get_buffer(self)
 }
-

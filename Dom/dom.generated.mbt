@@ -24,7 +24,7 @@ pub extend CSSBoxType with @debug.Debug::{to_repr}
 ///|
 /// Format `CSSBoxType` as its WebIDL string.
 /// Docs: https://dom.spec.whatwg.org/
-pub impl Show for CSSBoxType with output(self, logger) {
+pub impl Show for CSSBoxType with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -81,7 +81,7 @@ pub extend ScrollBehavior with @debug.Debug::{to_repr}
 ///|
 /// Format `ScrollBehavior` as its WebIDL string.
 /// Docs: https://dom.spec.whatwg.org/
-pub impl Show for ScrollBehavior with output(self, logger) {
+pub impl Show for ScrollBehavior with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -135,7 +135,7 @@ pub extend ShadowRootMode with @debug.Debug::{to_repr}
 ///|
 /// Format `ShadowRootMode` as its WebIDL string.
 /// Docs: https://dom.spec.whatwg.org/
-pub impl Show for ShadowRootMode with output(self, logger) {
+pub impl Show for ShadowRootMode with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -186,7 +186,7 @@ pub extend SanitizerPresets with @debug.Debug::{to_repr}
 ///|
 /// Format `SanitizerPresets` as its WebIDL string.
 /// Docs: https://dom.spec.whatwg.org/
-pub impl Show for SanitizerPresets with output(self, logger) {
+pub impl Show for SanitizerPresets with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -236,7 +236,7 @@ pub extend AriaNotifyPriority with @debug.Debug::{to_repr}
 ///|
 /// Format `AriaNotifyPriority` as its WebIDL string.
 /// Docs: https://dom.spec.whatwg.org/
-pub impl Show for AriaNotifyPriority with output(self, logger) {
+pub impl Show for AriaNotifyPriority with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -289,7 +289,7 @@ pub extend CompositeOperation with @debug.Debug::{to_repr}
 ///|
 /// Format `CompositeOperation` as its WebIDL string.
 /// Docs: https://dom.spec.whatwg.org/
-pub impl Show for CompositeOperation with output(self, logger) {
+pub impl Show for CompositeOperation with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -344,7 +344,7 @@ pub extend DocumentReadyState with @debug.Debug::{to_repr}
 ///|
 /// Format `DocumentReadyState` as its WebIDL string.
 /// Docs: https://dom.spec.whatwg.org/
-pub impl Show for DocumentReadyState with output(self, logger) {
+pub impl Show for DocumentReadyState with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -398,7 +398,7 @@ pub extend SlotAssignmentMode with @debug.Debug::{to_repr}
 ///|
 /// Format `SlotAssignmentMode` as its WebIDL string.
 /// Docs: https://dom.spec.whatwg.org/
-pub impl Show for SlotAssignmentMode with output(self, logger) {
+pub impl Show for SlotAssignmentMode with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -452,7 +452,7 @@ pub extend ScrollLogicalPosition with @debug.Debug::{to_repr}
 ///|
 /// Format `ScrollLogicalPosition` as its WebIDL string.
 /// Docs: https://dom.spec.whatwg.org/
-pub impl Show for ScrollLogicalPosition with output(self, logger) {
+pub impl Show for ScrollLogicalPosition with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -511,7 +511,7 @@ pub extend DOMParserSupportedType with @debug.Debug::{to_repr}
 ///|
 /// Format `DOMParserSupportedType` as its WebIDL string.
 /// Docs: https://dom.spec.whatwg.org/
-pub impl Show for DOMParserSupportedType with output(self, logger) {
+pub impl Show for DOMParserSupportedType with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -523,7 +523,9 @@ pub extend DOMParserSupportedType with Show::{output}
 ///|
 /// Convert `DOMParserSupportedType` to its JavaScript string value.
 /// Docs: https://dom.spec.whatwg.org/
-pub fn DOMParserSupportedType::to_string(self : DOMParserSupportedType) -> String {
+pub fn DOMParserSupportedType::to_string(
+  self : DOMParserSupportedType,
+) -> String {
   match self {
     TextHtml => "text/html"
     TextXml => "text/xml"
@@ -536,7 +538,9 @@ pub fn DOMParserSupportedType::to_string(self : DOMParserSupportedType) -> Strin
 ///|
 /// Parse `DOMParserSupportedType` from its JavaScript string value.
 /// Docs: https://dom.spec.whatwg.org/
-pub fn DOMParserSupportedType::from_string(s : String) -> DOMParserSupportedType? {
+pub fn DOMParserSupportedType::from_string(
+  s : String,
+) -> DOMParserSupportedType? {
   match s {
     "text/html" => Some(TextHtml)
     "text/xml" => Some(TextXml)
@@ -569,7 +573,7 @@ pub extend FullscreenKeyboardLock with @debug.Debug::{to_repr}
 ///|
 /// Format `FullscreenKeyboardLock` as its WebIDL string.
 /// Docs: https://dom.spec.whatwg.org/
-pub impl Show for FullscreenKeyboardLock with output(self, logger) {
+pub impl Show for FullscreenKeyboardLock with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -581,7 +585,9 @@ pub extend FullscreenKeyboardLock with Show::{output}
 ///|
 /// Convert `FullscreenKeyboardLock` to its JavaScript string value.
 /// Docs: https://dom.spec.whatwg.org/
-pub fn FullscreenKeyboardLock::to_string(self : FullscreenKeyboardLock) -> String {
+pub fn FullscreenKeyboardLock::to_string(
+  self : FullscreenKeyboardLock,
+) -> String {
   match self {
     Browser => "browser"
     None => "none"
@@ -591,7 +597,9 @@ pub fn FullscreenKeyboardLock::to_string(self : FullscreenKeyboardLock) -> Strin
 ///|
 /// Parse `FullscreenKeyboardLock` from its JavaScript string value.
 /// Docs: https://dom.spec.whatwg.org/
-pub fn FullscreenKeyboardLock::from_string(s : String) -> FullscreenKeyboardLock? {
+pub fn FullscreenKeyboardLock::from_string(
+  s : String,
+) -> FullscreenKeyboardLock? {
   match s {
     "browser" => Some(Browser)
     "none" => Some(None)
@@ -622,7 +630,7 @@ pub extend FullscreenNavigationUI with @debug.Debug::{to_repr}
 ///|
 /// Format `FullscreenNavigationUI` as its WebIDL string.
 /// Docs: https://dom.spec.whatwg.org/
-pub impl Show for FullscreenNavigationUI with output(self, logger) {
+pub impl Show for FullscreenNavigationUI with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -634,7 +642,9 @@ pub extend FullscreenNavigationUI with Show::{output}
 ///|
 /// Convert `FullscreenNavigationUI` to its JavaScript string value.
 /// Docs: https://dom.spec.whatwg.org/
-pub fn FullscreenNavigationUI::to_string(self : FullscreenNavigationUI) -> String {
+pub fn FullscreenNavigationUI::to_string(
+  self : FullscreenNavigationUI,
+) -> String {
   match self {
     Auto => "auto"
     Show => "show"
@@ -645,7 +655,9 @@ pub fn FullscreenNavigationUI::to_string(self : FullscreenNavigationUI) -> Strin
 ///|
 /// Parse `FullscreenNavigationUI` from its JavaScript string value.
 /// Docs: https://dom.spec.whatwg.org/
-pub fn FullscreenNavigationUI::from_string(s : String) -> FullscreenNavigationUI? {
+pub fn FullscreenNavigationUI::from_string(
+  s : String,
+) -> FullscreenNavigationUI? {
   match s {
     "auto" => Some(Auto)
     "show" => Some(Show)
@@ -676,7 +688,7 @@ pub extend DocumentVisibilityState with @debug.Debug::{to_repr}
 ///|
 /// Format `DocumentVisibilityState` as its WebIDL string.
 /// Docs: https://dom.spec.whatwg.org/
-pub impl Show for DocumentVisibilityState with output(self, logger) {
+pub impl Show for DocumentVisibilityState with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -688,7 +700,9 @@ pub extend DocumentVisibilityState with Show::{output}
 ///|
 /// Convert `DocumentVisibilityState` to its JavaScript string value.
 /// Docs: https://dom.spec.whatwg.org/
-pub fn DocumentVisibilityState::to_string(self : DocumentVisibilityState) -> String {
+pub fn DocumentVisibilityState::to_string(
+  self : DocumentVisibilityState,
+) -> String {
   match self {
     Visible => "visible"
     Hidden => "hidden"
@@ -698,7 +712,9 @@ pub fn DocumentVisibilityState::to_string(self : DocumentVisibilityState) -> Str
 ///|
 /// Parse `DocumentVisibilityState` from its JavaScript string value.
 /// Docs: https://dom.spec.whatwg.org/
-pub fn DocumentVisibilityState::from_string(s : String) -> DocumentVisibilityState? {
+pub fn DocumentVisibilityState::from_string(
+  s : String,
+) -> DocumentVisibilityState? {
   match s {
     "visible" => Some(Visible)
     "hidden" => Some(Hidden)
@@ -728,7 +744,7 @@ pub extend ScrollIntoViewContainer with @debug.Debug::{to_repr}
 ///|
 /// Format `ScrollIntoViewContainer` as its WebIDL string.
 /// Docs: https://dom.spec.whatwg.org/
-pub impl Show for ScrollIntoViewContainer with output(self, logger) {
+pub impl Show for ScrollIntoViewContainer with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -740,7 +756,9 @@ pub extend ScrollIntoViewContainer with Show::{output}
 ///|
 /// Convert `ScrollIntoViewContainer` to its JavaScript string value.
 /// Docs: https://dom.spec.whatwg.org/
-pub fn ScrollIntoViewContainer::to_string(self : ScrollIntoViewContainer) -> String {
+pub fn ScrollIntoViewContainer::to_string(
+  self : ScrollIntoViewContainer,
+) -> String {
   match self {
     All => "all"
     Nearest => "nearest"
@@ -750,7 +768,9 @@ pub fn ScrollIntoViewContainer::to_string(self : ScrollIntoViewContainer) -> Str
 ///|
 /// Parse `ScrollIntoViewContainer` from its JavaScript string value.
 /// Docs: https://dom.spec.whatwg.org/
-pub fn ScrollIntoViewContainer::from_string(s : String) -> ScrollIntoViewContainer? {
+pub fn ScrollIntoViewContainer::from_string(
+  s : String,
+) -> ScrollIntoViewContainer? {
   match s {
     "all" => Some(All)
     "nearest" => Some(Nearest)
@@ -774,7 +794,7 @@ fn RawDomNode::as_any(self : RawDomNode) -> @JsRuntime.Any = "%identity"
 /// Values accepted as DOM child nodes (`String`, `Node`, `Element`, etc.).
 /// Docs: https://dom.spec.whatwg.org/
 pub(open) trait ToDomNode {
-  to_dom_node(Self) -> RawDomNode
+  fn to_dom_node(Self) -> RawDomNode
 }
 
 ///|
@@ -796,14 +816,14 @@ pub fn[T : ToDomNode] DomNodeArg::from(v : T) -> DomNodeArg {
 ///|
 /// `String` implements `ToDomNode`.
 /// Docs: https://dom.spec.whatwg.org/
-pub impl ToDomNode for String with to_dom_node(self : String) {
+pub impl ToDomNode for String with fn to_dom_node(self : String) {
   raw_dom_node_from_any(@JsRuntime.any(self))
 }
 
 ///|
 /// `Node` implements `ToDomNode`.
 /// Docs: https://dom.spec.whatwg.org/
-pub impl ToDomNode for Node with to_dom_node(self : Node) {
+pub impl ToDomNode for Node with fn to_dom_node(self : Node) {
   raw_dom_node_from_any(self.as_any())
 }
 
@@ -815,7 +835,7 @@ pub extend Node with ToDomNode::{to_dom_node}
 ///|
 /// `Element` implements `ToDomNode`.
 /// Docs: https://dom.spec.whatwg.org/
-pub impl ToDomNode for Element with to_dom_node(self : Element) {
+pub impl ToDomNode for Element with fn to_dom_node(self : Element) {
   raw_dom_node_from_any(self.as_any())
 }
 
@@ -827,7 +847,7 @@ pub extend Element with ToDomNode::{to_dom_node}
 ///|
 /// `Text` implements `ToDomNode`.
 /// Docs: https://dom.spec.whatwg.org/
-pub impl ToDomNode for Text with to_dom_node(self : Text) {
+pub impl ToDomNode for Text with fn to_dom_node(self : Text) {
   raw_dom_node_from_any(self.as_any())
 }
 
@@ -839,7 +859,7 @@ pub extend Text with ToDomNode::{to_dom_node}
 ///|
 /// `Comment` implements `ToDomNode`.
 /// Docs: https://dom.spec.whatwg.org/
-pub impl ToDomNode for Comment with to_dom_node(self : Comment) {
+pub impl ToDomNode for Comment with fn to_dom_node(self : Comment) {
   raw_dom_node_from_any(self.as_any())
 }
 
@@ -851,7 +871,9 @@ pub extend Comment with ToDomNode::{to_dom_node}
 ///|
 /// `DocumentFragment` implements `ToDomNode`.
 /// Docs: https://dom.spec.whatwg.org/
-pub impl ToDomNode for DocumentFragment with to_dom_node(self : DocumentFragment) {
+pub impl ToDomNode for DocumentFragment with fn to_dom_node(
+  self : DocumentFragment,
+) {
   raw_dom_node_from_any(self.as_any())
 }
 
@@ -863,7 +885,7 @@ pub extend DocumentFragment with ToDomNode::{to_dom_node}
 ///|
 /// `Document` implements `ToDomNode`.
 /// Docs: https://dom.spec.whatwg.org/
-pub impl ToDomNode for Document with to_dom_node(self : Document) {
+pub impl ToDomNode for Document with fn to_dom_node(self : Document) {
   raw_dom_node_from_any(self.as_any())
 }
 
@@ -875,12 +897,14 @@ pub extend Document with ToDomNode::{to_dom_node}
 ///|
 /// `DomNodeArg` implements `ToDomNode`.
 /// Docs: https://dom.spec.whatwg.org/
-pub impl ToDomNode for DomNodeArg with to_dom_node(self : DomNodeArg) {
-  raw_dom_node_from_any(match self {
-    Text(s) => @JsRuntime.any(s)
-    Node(n) => n.as_any()
-    Raw(a) => a
-  })
+pub impl ToDomNode for DomNodeArg with fn to_dom_node(self : DomNodeArg) {
+  raw_dom_node_from_any(
+    match self {
+      Text(s) => @JsRuntime.any(s)
+      Node(n) => n.as_any()
+      Raw(a) => a
+    },
+  )
 }
 
 ///|
@@ -892,7 +916,7 @@ pub extend DomNodeArg with ToDomNode::{to_dom_node}
 /// Implemented by `Node` and every interface inheriting from it.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node
 pub(open) trait IsNode {
-  as_node(Self) -> Node
+  fn as_node(Self) -> Node
 }
 
 ///|
@@ -905,7 +929,7 @@ pub fn Node::as_node(self : Node) -> Node {
 ///|
 /// `Node` is its own `IsNode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node
-pub impl IsNode for Node with as_node(self : Node) {
+pub impl IsNode for Node with fn as_node(self : Node) {
   self
 }
 
@@ -913,7 +937,7 @@ pub impl IsNode for Node with as_node(self : Node) {
 /// Implemented by `NodeRange` and every interface inheriting from it.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeRange
 pub(open) trait IsNodeRange {
-  as_node_range(Self) -> NodeRange
+  fn as_node_range(Self) -> NodeRange
 }
 
 ///|
@@ -926,7 +950,7 @@ pub fn NodeRange::as_node_range(self : NodeRange) -> NodeRange {
 ///|
 /// `NodeRange` is its own `IsNodeRange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeRange
-pub impl IsNodeRange for NodeRange with as_node_range(self : NodeRange) {
+pub impl IsNodeRange for NodeRange with fn as_node_range(self : NodeRange) {
   self
 }
 
@@ -934,7 +958,7 @@ pub impl IsNodeRange for NodeRange with as_node_range(self : NodeRange) {
 /// Implemented by `AbstractRange` and every interface inheriting from it.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AbstractRange
 pub(open) trait IsAbstractRange {
-  as_abstract_range(Self) -> AbstractRange
+  fn as_abstract_range(Self) -> AbstractRange
 }
 
 ///|
@@ -947,7 +971,9 @@ pub fn AbstractRange::as_abstract_range(self : AbstractRange) -> AbstractRange {
 ///|
 /// `AbstractRange` is its own `IsAbstractRange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AbstractRange
-pub impl IsAbstractRange for AbstractRange with as_abstract_range(self : AbstractRange) {
+pub impl IsAbstractRange for AbstractRange with fn as_abstract_range(
+  self : AbstractRange,
+) {
   self
 }
 
@@ -955,7 +981,7 @@ pub impl IsAbstractRange for AbstractRange with as_abstract_range(self : Abstrac
 /// Implemented by `CharacterData` and every interface inheriting from it.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData
 pub(open) trait IsCharacterData {
-  as_character_data(Self) -> CharacterData
+  fn as_character_data(Self) -> CharacterData
 }
 
 ///|
@@ -968,7 +994,9 @@ pub fn CharacterData::as_character_data(self : CharacterData) -> CharacterData {
 ///|
 /// `CharacterData` is its own `IsCharacterData`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData
-pub impl IsCharacterData for CharacterData with as_character_data(self : CharacterData) {
+pub impl IsCharacterData for CharacterData with fn as_character_data(
+  self : CharacterData,
+) {
   self
 }
 
@@ -976,20 +1004,24 @@ pub impl IsCharacterData for CharacterData with as_character_data(self : Charact
 /// Implemented by `DocumentFragment` and every interface inheriting from it.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment
 pub(open) trait IsDocumentFragment {
-  as_document_fragment(Self) -> DocumentFragment
+  fn as_document_fragment(Self) -> DocumentFragment
 }
 
 ///|
 /// Identity upcast (see `IsDocumentFragment`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment
-pub fn DocumentFragment::as_document_fragment(self : DocumentFragment) -> DocumentFragment {
+pub fn DocumentFragment::as_document_fragment(
+  self : DocumentFragment,
+) -> DocumentFragment {
   self
 }
 
 ///|
 /// `DocumentFragment` is its own `IsDocumentFragment`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment
-pub impl IsDocumentFragment for DocumentFragment with as_document_fragment(self : DocumentFragment) {
+pub impl IsDocumentFragment for DocumentFragment with fn as_document_fragment(
+  self : DocumentFragment,
+) {
   self
 }
 
@@ -1007,7 +1039,7 @@ pub fn Attr::as_any(self : Attr) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Attr` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Attr
-pub impl @JsRuntime.JsValue for Attr with as_any(self : Attr) {
+pub impl @JsRuntime.JsValue for Attr with fn as_any(self : Attr) {
   self.as_any()
 }
 
@@ -1019,7 +1051,7 @@ pub fn Attr::as_node(self : Attr) -> Node = "%identity"
 ///|
 /// `Attr` inherits from `Node`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Attr
-pub impl IsNode for Attr with as_node(self : Attr) {
+pub impl IsNode for Attr with fn as_node(self : Attr) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -1031,8 +1063,17 @@ pub fn Attr::as_event_target(self : Attr) -> @Event.EventTarget = "%identity"
 ///|
 /// Subscribe to `type_` events on this `Attr` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Attr
-pub fn Attr::on(self : Attr, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn Attr::on(
+  self : Attr,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -1152,7 +1193,7 @@ extern "js" fn dom_attr_get_node_type(attr_self : Attr) -> @JsRuntime.Any =
 ///|
 /// Reads `Attr.prototype.nodeType`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Attr/nodeType
-pub fn Attr::node_type(self : Attr) -> Int {
+pub fn Attr::node_type(self : Attr) -> Int32 {
   @JsRuntime.to_int32(dom_attr_get_node_type(self))
 }
 
@@ -1201,7 +1242,10 @@ pub fn Attr::owner_document(self : Attr) -> Document? {
 }
 
 ///|
-extern "js" fn dom_attr_get_root_node(attr_self : Attr, composed : @JsRuntime.Any) -> Node =
+extern "js" fn dom_attr_get_root_node(
+  attr_self : Attr,
+  composed : @JsRuntime.Any,
+) -> Node =
   #| (attr_self, composed) => {
   #|   let _i;
   #|   if (composed !== undefined) (_i || (_i = {})).composed = composed;
@@ -1211,8 +1255,17 @@ extern "js" fn dom_attr_get_root_node(attr_self : Attr, composed : @JsRuntime.An
 ///|
 /// Calls `Attr.prototype.getRootNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Attr/getRootNode
-pub fn Attr::get_root_node(self : Attr, composed? : Bool) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_attr_get_root_node(self, @JsRuntime.from_option_undef(composed))) }))
+pub fn Attr::get_root_node(
+  self : Attr,
+  composed? : Bool,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_attr_get_root_node(self, @JsRuntime.from_option_undef(composed)),
+      )
+    }),
+  )
 }
 
 ///|
@@ -1245,7 +1298,11 @@ extern "js" fn dom_attr_has_child_nodes(attr_self : Attr) -> Bool =
 /// Calls `Attr.prototype.hasChildNodes()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Attr/hasChildNodes
 pub fn Attr::has_child_nodes(self : Attr) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_attr_has_child_nodes(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_attr_has_child_nodes(self))
+    }),
+  )
 }
 
 ///|
@@ -1282,7 +1339,9 @@ pub fn Attr::last_child(self : Attr) -> Node? {
 }
 
 ///|
-extern "js" fn dom_attr_get_previous_sibling(attr_self : Attr) -> @JsRuntime.Any =
+extern "js" fn dom_attr_get_previous_sibling(
+  attr_self : Attr,
+) -> @JsRuntime.Any =
   #| (attr_self) => attr_self.previousSibling
 
 ///|
@@ -1315,7 +1374,10 @@ pub fn Attr::node_value(self : Attr) -> String? {
 }
 
 ///|
-extern "js" fn dom_attr_set_node_value(attr_self : Attr, value : String) -> Unit =
+extern "js" fn dom_attr_set_node_value(
+  attr_self : Attr,
+  value : String,
+) -> Unit =
   #| (attr_self, value) => { attr_self.nodeValue = value; }
 
 ///|
@@ -1337,7 +1399,10 @@ pub fn Attr::text_content(self : Attr) -> String? {
 }
 
 ///|
-extern "js" fn dom_attr_set_text_content(attr_self : Attr, value : String) -> Unit =
+extern "js" fn dom_attr_set_text_content(
+  attr_self : Attr,
+  value : String,
+) -> Unit =
   #| (attr_self, value) => { attr_self.textContent = value; }
 
 ///|
@@ -1355,54 +1420,100 @@ extern "js" fn dom_attr_normalize(attr_self : Attr) -> Unit =
 /// Calls `Attr.prototype.normalize()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Attr/normalize
 pub fn Attr::normalize(self : Attr) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_attr_normalize(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_attr_normalize(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_attr_clone_node(attr_self : Attr, subtree : @JsRuntime.Any) -> Node =
+extern "js" fn dom_attr_clone_node(
+  attr_self : Attr,
+  subtree : @JsRuntime.Any,
+) -> Node =
   #| (attr_self, subtree) => attr_self.cloneNode(subtree)
 
 ///|
 /// Calls `Attr.prototype.cloneNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Attr/cloneNode
-pub fn Attr::clone_node(self : Attr, subtree? : Bool) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_attr_clone_node(self, @JsRuntime.from_option_undef(subtree))) }))
+pub fn Attr::clone_node(
+  self : Attr,
+  subtree? : Bool,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_attr_clone_node(self, @JsRuntime.from_option_undef(subtree)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_attr_is_equal_node(attr_self : Attr, other_node : Node) -> Bool =
+extern "js" fn dom_attr_is_equal_node(
+  attr_self : Attr,
+  other_node : Node,
+) -> Bool =
   #| (attr_self, other_node) => attr_self.isEqualNode(other_node)
 
 ///|
 /// Calls `Attr.prototype.isEqualNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Attr/isEqualNode
-pub fn Attr::is_equal_node(self : Attr, other_node : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_attr_is_equal_node(self, other_node)) }))
+pub fn Attr::is_equal_node(
+  self : Attr,
+  other_node : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_attr_is_equal_node(self, other_node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_attr_is_same_node(attr_self : Attr, other_node : Node) -> Bool =
+extern "js" fn dom_attr_is_same_node(
+  attr_self : Attr,
+  other_node : Node,
+) -> Bool =
   #| (attr_self, other_node) => attr_self.isSameNode(other_node)
 
 ///|
 /// Calls `Attr.prototype.isSameNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Attr/isSameNode
-pub fn Attr::is_same_node(self : Attr, other_node : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_attr_is_same_node(self, other_node)) }))
+pub fn Attr::is_same_node(
+  self : Attr,
+  other_node : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_attr_is_same_node(self, other_node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_attr_compare_document_position(attr_self : Attr, other : Node) -> @JsRuntime.Any =
+extern "js" fn dom_attr_compare_document_position(
+  attr_self : Attr,
+  other : Node,
+) -> @JsRuntime.Any =
   #| (attr_self, other) => ((attr_self.compareDocumentPosition(other)) | 0)
 
 ///|
 /// Calls `Attr.prototype.compareDocumentPosition()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Attr/compareDocumentPosition
-pub fn Attr::compare_document_position(self : Attr, other : Node) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_attr_compare_document_position(self, other)) })))
+pub fn Attr::compare_document_position(
+  self : Attr,
+  other : Node,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_attr_compare_document_position(self, other))
+      }),
+    ),
+  )
 }
 
 ///|
@@ -1412,52 +1523,105 @@ extern "js" fn dom_attr_contains(attr_self : Attr, other : Node) -> Bool =
 ///|
 /// Calls `Attr.prototype.contains()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Attr/contains
-pub fn Attr::contains(self : Attr, other : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_attr_contains(self, other)) }))
+pub fn Attr::contains(
+  self : Attr,
+  other : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_attr_contains(self, other))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_attr_lookup_prefix(attr_self : Attr, namespace_ : String) -> @JsRuntime.Any =
+extern "js" fn dom_attr_lookup_prefix(
+  attr_self : Attr,
+  namespace_ : String,
+) -> @JsRuntime.Any =
   #| (attr_self, namespace_) => attr_self.lookupPrefix(namespace_)
 
 ///|
 /// Calls `Attr.prototype.lookupPrefix()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Attr/lookupPrefix
-pub fn Attr::lookup_prefix(self : Attr, namespace_ : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_attr_lookup_prefix(self, namespace_)) })))
+pub fn Attr::lookup_prefix(
+  self : Attr,
+  namespace_ : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_attr_lookup_prefix(self, namespace_))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_attr_lookup_namespace_uri(attr_self : Attr, prefix : String) -> @JsRuntime.Any =
+extern "js" fn dom_attr_lookup_namespace_uri(
+  attr_self : Attr,
+  prefix : String,
+) -> @JsRuntime.Any =
   #| (attr_self, prefix) => attr_self.lookupNamespaceURI(prefix)
 
 ///|
 /// Calls `Attr.prototype.lookupNamespaceURI()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Attr/lookupNamespaceURI
-pub fn Attr::lookup_namespace_uri(self : Attr, prefix : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_attr_lookup_namespace_uri(self, prefix)) })))
+pub fn Attr::lookup_namespace_uri(
+  self : Attr,
+  prefix : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_attr_lookup_namespace_uri(self, prefix))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_attr_is_default_namespace(attr_self : Attr, namespace_ : String) -> Bool =
+extern "js" fn dom_attr_is_default_namespace(
+  attr_self : Attr,
+  namespace_ : String,
+) -> Bool =
   #| (attr_self, namespace_) => attr_self.isDefaultNamespace(namespace_)
 
 ///|
 /// Calls `Attr.prototype.isDefaultNamespace()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Attr/isDefaultNamespace
-pub fn Attr::is_default_namespace(self : Attr, namespace_ : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_attr_is_default_namespace(self, namespace_)) }))
+pub fn Attr::is_default_namespace(
+  self : Attr,
+  namespace_ : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_attr_is_default_namespace(self, namespace_))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_attr_insert_before(attr_self : Attr, node : Node, child : Node) -> Node =
+extern "js" fn dom_attr_insert_before(
+  attr_self : Attr,
+  node : Node,
+  child : Node,
+) -> Node =
   #| (attr_self, node, child) => attr_self.insertBefore(node, child)
 
 ///|
 /// Calls `Attr.prototype.insertBefore()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Attr/insertBefore
-pub fn Attr::insert_before(self : Attr, node : Node, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_attr_insert_before(self, node, child)) }))
+pub fn Attr::insert_before(
+  self : Attr,
+  node : Node,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_attr_insert_before(self, node, child))
+    }),
+  )
 }
 
 ///|
@@ -1467,19 +1631,38 @@ extern "js" fn dom_attr_append_child(attr_self : Attr, node : Node) -> Node =
 ///|
 /// Calls `Attr.prototype.appendChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Attr/appendChild
-pub fn Attr::append_child(self : Attr, node : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_attr_append_child(self, node)) }))
+pub fn Attr::append_child(
+  self : Attr,
+  node : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_attr_append_child(self, node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_attr_replace_child(attr_self : Attr, node : Node, child : Node) -> Node =
+extern "js" fn dom_attr_replace_child(
+  attr_self : Attr,
+  node : Node,
+  child : Node,
+) -> Node =
   #| (attr_self, node, child) => attr_self.replaceChild(node, child)
 
 ///|
 /// Calls `Attr.prototype.replaceChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Attr/replaceChild
-pub fn Attr::replace_child(self : Attr, node : Node, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_attr_replace_child(self, node, child)) }))
+pub fn Attr::replace_child(
+  self : Attr,
+  node : Node,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_attr_replace_child(self, node, child))
+    }),
+  )
 }
 
 ///|
@@ -1489,12 +1672,27 @@ extern "js" fn dom_attr_remove_child(attr_self : Attr, child : Node) -> Node =
 ///|
 /// Calls `Attr.prototype.removeChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Attr/removeChild
-pub fn Attr::remove_child(self : Attr, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_attr_remove_child(self, child)) }))
+pub fn Attr::remove_child(
+  self : Attr,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_attr_remove_child(self, child))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_attr_add_event_listener(attr_self : Attr, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_attr_add_event_listener(
+  attr_self : Attr,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (attr_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1507,15 +1705,38 @@ extern "js" fn dom_attr_add_event_listener(attr_self : Attr, type_ : String, cal
 ///|
 /// Calls `Attr.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Attr/addEventListener
-pub fn Attr::add_event_listener(self : Attr, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_attr_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn Attr::add_event_listener(
+  self : Attr,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_attr_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_attr_remove_event_listener(attr_self : Attr, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_attr_remove_event_listener(
+  attr_self : Attr,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (attr_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1525,22 +1746,44 @@ extern "js" fn dom_attr_remove_event_listener(attr_self : Attr, type_ : String, 
 ///|
 /// Calls `Attr.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Attr/removeEventListener
-pub fn Attr::remove_event_listener(self : Attr, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_attr_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn Attr::remove_event_listener(
+  self : Attr,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_attr_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_attr_dispatch_event(attr_self : Attr, event : @Event.Event) -> Bool =
+extern "js" fn dom_attr_dispatch_event(
+  attr_self : Attr,
+  event : @Event.Event,
+) -> Bool =
   #| (attr_self, event) => attr_self.dispatchEvent(event)
 
 ///|
 /// Calls `Attr.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Attr/dispatchEvent
-pub fn Attr::dispatch_event(self : Attr, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_attr_dispatch_event(self, event)) }))
+pub fn Attr::dispatch_event(
+  self : Attr,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_attr_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -1557,7 +1800,7 @@ pub fn Node::as_any(self : Node) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Node` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node
-pub impl @JsRuntime.JsValue for Node with as_any(self : Node) {
+pub impl @JsRuntime.JsValue for Node with fn as_any(self : Node) {
   self.as_any()
 }
 
@@ -1590,7 +1833,7 @@ extern "js" fn dom_node_const_element_node() -> @JsRuntime.Any =
 /// The constant `Node.ELEMENT_NODE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node
-pub fn Node::element_node() -> Int raise @JsRuntime.JsError {
+pub fn Node::element_node() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_node_const_element_node())
 }
@@ -1603,7 +1846,7 @@ extern "js" fn dom_node_const_attribute_node() -> @JsRuntime.Any =
 /// The constant `Node.ATTRIBUTE_NODE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node
-pub fn Node::attribute_node() -> Int raise @JsRuntime.JsError {
+pub fn Node::attribute_node() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_node_const_attribute_node())
 }
@@ -1616,7 +1859,7 @@ extern "js" fn dom_node_const_text_node() -> @JsRuntime.Any =
 /// The constant `Node.TEXT_NODE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node
-pub fn Node::text_node() -> Int raise @JsRuntime.JsError {
+pub fn Node::text_node() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_node_const_text_node())
 }
@@ -1629,7 +1872,7 @@ extern "js" fn dom_node_const_cdata_section_node() -> @JsRuntime.Any =
 /// The constant `Node.CDATA_SECTION_NODE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node
-pub fn Node::cdata_section_node() -> Int raise @JsRuntime.JsError {
+pub fn Node::cdata_section_node() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_node_const_cdata_section_node())
 }
@@ -1642,7 +1885,7 @@ extern "js" fn dom_node_const_entity_reference_node() -> @JsRuntime.Any =
 /// The constant `Node.ENTITY_REFERENCE_NODE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node
-pub fn Node::entity_reference_node() -> Int raise @JsRuntime.JsError {
+pub fn Node::entity_reference_node() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_node_const_entity_reference_node())
 }
@@ -1655,7 +1898,7 @@ extern "js" fn dom_node_const_entity_node() -> @JsRuntime.Any =
 /// The constant `Node.ENTITY_NODE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node
-pub fn Node::entity_node() -> Int raise @JsRuntime.JsError {
+pub fn Node::entity_node() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_node_const_entity_node())
 }
@@ -1668,7 +1911,7 @@ extern "js" fn dom_node_const_processing_instruction_node() -> @JsRuntime.Any =
 /// The constant `Node.PROCESSING_INSTRUCTION_NODE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node
-pub fn Node::processing_instruction_node() -> Int raise @JsRuntime.JsError {
+pub fn Node::processing_instruction_node() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_node_const_processing_instruction_node())
 }
@@ -1681,7 +1924,7 @@ extern "js" fn dom_node_const_comment_node() -> @JsRuntime.Any =
 /// The constant `Node.COMMENT_NODE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node
-pub fn Node::comment_node() -> Int raise @JsRuntime.JsError {
+pub fn Node::comment_node() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_node_const_comment_node())
 }
@@ -1694,7 +1937,7 @@ extern "js" fn dom_node_const_document_node() -> @JsRuntime.Any =
 /// The constant `Node.DOCUMENT_NODE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node
-pub fn Node::document_node() -> Int raise @JsRuntime.JsError {
+pub fn Node::document_node() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_node_const_document_node())
 }
@@ -1707,7 +1950,7 @@ extern "js" fn dom_node_const_document_type_node() -> @JsRuntime.Any =
 /// The constant `Node.DOCUMENT_TYPE_NODE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node
-pub fn Node::document_type_node() -> Int raise @JsRuntime.JsError {
+pub fn Node::document_type_node() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_node_const_document_type_node())
 }
@@ -1720,7 +1963,7 @@ extern "js" fn dom_node_const_document_fragment_node() -> @JsRuntime.Any =
 /// The constant `Node.DOCUMENT_FRAGMENT_NODE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node
-pub fn Node::document_fragment_node() -> Int raise @JsRuntime.JsError {
+pub fn Node::document_fragment_node() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_node_const_document_fragment_node())
 }
@@ -1733,7 +1976,7 @@ extern "js" fn dom_node_const_notation_node() -> @JsRuntime.Any =
 /// The constant `Node.NOTATION_NODE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node
-pub fn Node::notation_node() -> Int raise @JsRuntime.JsError {
+pub fn Node::notation_node() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_node_const_notation_node())
 }
@@ -1745,7 +1988,7 @@ extern "js" fn dom_node_get_node_type(node_self : Node) -> @JsRuntime.Any =
 ///|
 /// Reads `Node.prototype.nodeType`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node/nodeType
-pub fn Node::node_type(self : Node) -> Int {
+pub fn Node::node_type(self : Node) -> Int32 {
   @JsRuntime.to_int32(dom_node_get_node_type(self))
 }
 
@@ -1794,7 +2037,10 @@ pub fn Node::owner_document(self : Node) -> Document? {
 }
 
 ///|
-extern "js" fn dom_node_get_root_node(node_self : Node, composed : @JsRuntime.Any) -> Node =
+extern "js" fn dom_node_get_root_node(
+  node_self : Node,
+  composed : @JsRuntime.Any,
+) -> Node =
   #| (node_self, composed) => {
   #|   let _i;
   #|   if (composed !== undefined) (_i || (_i = {})).composed = composed;
@@ -1804,8 +2050,17 @@ extern "js" fn dom_node_get_root_node(node_self : Node, composed : @JsRuntime.An
 ///|
 /// Calls `Node.prototype.getRootNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node/getRootNode
-pub fn Node::get_root_node(self : Node, composed? : Bool) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_node_get_root_node(self, @JsRuntime.from_option_undef(composed))) }))
+pub fn Node::get_root_node(
+  self : Node,
+  composed? : Bool,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_node_get_root_node(self, @JsRuntime.from_option_undef(composed)),
+      )
+    }),
+  )
 }
 
 ///|
@@ -1838,7 +2093,11 @@ extern "js" fn dom_node_has_child_nodes(node_self : Node) -> Bool =
 /// Calls `Node.prototype.hasChildNodes()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node/hasChildNodes
 pub fn Node::has_child_nodes(self : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_node_has_child_nodes(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_node_has_child_nodes(self))
+    }),
+  )
 }
 
 ///|
@@ -1875,7 +2134,9 @@ pub fn Node::last_child(self : Node) -> Node? {
 }
 
 ///|
-extern "js" fn dom_node_get_previous_sibling(node_self : Node) -> @JsRuntime.Any =
+extern "js" fn dom_node_get_previous_sibling(
+  node_self : Node,
+) -> @JsRuntime.Any =
   #| (node_self) => node_self.previousSibling
 
 ///|
@@ -1908,7 +2169,10 @@ pub fn Node::node_value(self : Node) -> String? {
 }
 
 ///|
-extern "js" fn dom_node_set_node_value(node_self : Node, value : String) -> Unit =
+extern "js" fn dom_node_set_node_value(
+  node_self : Node,
+  value : String,
+) -> Unit =
   #| (node_self, value) => { node_self.nodeValue = value; }
 
 ///|
@@ -1930,7 +2194,10 @@ pub fn Node::text_content(self : Node) -> String? {
 }
 
 ///|
-extern "js" fn dom_node_set_text_content(node_self : Node, value : String) -> Unit =
+extern "js" fn dom_node_set_text_content(
+  node_self : Node,
+  value : String,
+) -> Unit =
   #| (node_self, value) => { node_self.textContent = value; }
 
 ///|
@@ -1948,43 +2215,77 @@ extern "js" fn dom_node_normalize(node_self : Node) -> Unit =
 /// Calls `Node.prototype.normalize()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node/normalize
 pub fn Node::normalize(self : Node) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_node_normalize(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_node_normalize(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_node_clone_node(node_self : Node, subtree : @JsRuntime.Any) -> Node =
+extern "js" fn dom_node_clone_node(
+  node_self : Node,
+  subtree : @JsRuntime.Any,
+) -> Node =
   #| (node_self, subtree) => node_self.cloneNode(subtree)
 
 ///|
 /// Calls `Node.prototype.cloneNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node/cloneNode
-pub fn Node::clone_node(self : Node, subtree? : Bool) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_node_clone_node(self, @JsRuntime.from_option_undef(subtree))) }))
+pub fn Node::clone_node(
+  self : Node,
+  subtree? : Bool,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_node_clone_node(self, @JsRuntime.from_option_undef(subtree)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_node_is_equal_node(node_self : Node, other_node : Node) -> Bool =
+extern "js" fn dom_node_is_equal_node(
+  node_self : Node,
+  other_node : Node,
+) -> Bool =
   #| (node_self, other_node) => node_self.isEqualNode(other_node)
 
 ///|
 /// Calls `Node.prototype.isEqualNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node/isEqualNode
-pub fn Node::is_equal_node(self : Node, other_node : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_node_is_equal_node(self, other_node)) }))
+pub fn Node::is_equal_node(
+  self : Node,
+  other_node : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_node_is_equal_node(self, other_node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_node_is_same_node(node_self : Node, other_node : Node) -> Bool =
+extern "js" fn dom_node_is_same_node(
+  node_self : Node,
+  other_node : Node,
+) -> Bool =
   #| (node_self, other_node) => node_self.isSameNode(other_node)
 
 ///|
 /// Calls `Node.prototype.isSameNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node/isSameNode
-pub fn Node::is_same_node(self : Node, other_node : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_node_is_same_node(self, other_node)) }))
+pub fn Node::is_same_node(
+  self : Node,
+  other_node : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_node_is_same_node(self, other_node))
+    }),
+  )
 }
 
 ///|
@@ -1995,7 +2296,7 @@ extern "js" fn dom_node_const_document_position_disconnected() -> @JsRuntime.Any
 /// The constant `Node.DOCUMENT_POSITION_DISCONNECTED`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node
-pub fn Node::document_position_disconnected() -> Int raise @JsRuntime.JsError {
+pub fn Node::document_position_disconnected() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_node_const_document_position_disconnected())
 }
@@ -2008,7 +2309,7 @@ extern "js" fn dom_node_const_document_position_preceding() -> @JsRuntime.Any =
 /// The constant `Node.DOCUMENT_POSITION_PRECEDING`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node
-pub fn Node::document_position_preceding() -> Int raise @JsRuntime.JsError {
+pub fn Node::document_position_preceding() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_node_const_document_position_preceding())
 }
@@ -2021,7 +2322,7 @@ extern "js" fn dom_node_const_document_position_following() -> @JsRuntime.Any =
 /// The constant `Node.DOCUMENT_POSITION_FOLLOWING`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node
-pub fn Node::document_position_following() -> Int raise @JsRuntime.JsError {
+pub fn Node::document_position_following() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_node_const_document_position_following())
 }
@@ -2034,7 +2335,7 @@ extern "js" fn dom_node_const_document_position_contains() -> @JsRuntime.Any =
 /// The constant `Node.DOCUMENT_POSITION_CONTAINS`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node
-pub fn Node::document_position_contains() -> Int raise @JsRuntime.JsError {
+pub fn Node::document_position_contains() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_node_const_document_position_contains())
 }
@@ -2047,7 +2348,7 @@ extern "js" fn dom_node_const_document_position_contained_by() -> @JsRuntime.Any
 /// The constant `Node.DOCUMENT_POSITION_CONTAINED_BY`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node
-pub fn Node::document_position_contained_by() -> Int raise @JsRuntime.JsError {
+pub fn Node::document_position_contained_by() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_node_const_document_position_contained_by())
 }
@@ -2060,20 +2361,34 @@ extern "js" fn dom_node_const_document_position_implementation_specific() -> @Js
 /// The constant `Node.DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node
-pub fn Node::document_position_implementation_specific() -> Int raise @JsRuntime.JsError {
+pub fn Node::document_position_implementation_specific() -> Int32 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.to_int32(dom_node_const_document_position_implementation_specific())
+  @JsRuntime.to_int32(
+    dom_node_const_document_position_implementation_specific(),
+  )
 }
 
 ///|
-extern "js" fn dom_node_compare_document_position(node_self : Node, other : Node) -> @JsRuntime.Any =
+extern "js" fn dom_node_compare_document_position(
+  node_self : Node,
+  other : Node,
+) -> @JsRuntime.Any =
   #| (node_self, other) => ((node_self.compareDocumentPosition(other)) | 0)
 
 ///|
 /// Calls `Node.prototype.compareDocumentPosition()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node/compareDocumentPosition
-pub fn Node::compare_document_position(self : Node, other : Node) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_node_compare_document_position(self, other)) })))
+pub fn Node::compare_document_position(
+  self : Node,
+  other : Node,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_node_compare_document_position(self, other))
+      }),
+    ),
+  )
 }
 
 ///|
@@ -2083,52 +2398,105 @@ extern "js" fn dom_node_contains(node_self : Node, other : Node) -> Bool =
 ///|
 /// Calls `Node.prototype.contains()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node/contains
-pub fn Node::contains(self : Node, other : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_node_contains(self, other)) }))
+pub fn Node::contains(
+  self : Node,
+  other : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_node_contains(self, other))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_node_lookup_prefix(node_self : Node, namespace_ : String) -> @JsRuntime.Any =
+extern "js" fn dom_node_lookup_prefix(
+  node_self : Node,
+  namespace_ : String,
+) -> @JsRuntime.Any =
   #| (node_self, namespace_) => node_self.lookupPrefix(namespace_)
 
 ///|
 /// Calls `Node.prototype.lookupPrefix()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node/lookupPrefix
-pub fn Node::lookup_prefix(self : Node, namespace_ : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_node_lookup_prefix(self, namespace_)) })))
+pub fn Node::lookup_prefix(
+  self : Node,
+  namespace_ : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_node_lookup_prefix(self, namespace_))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_node_lookup_namespace_uri(node_self : Node, prefix : String) -> @JsRuntime.Any =
+extern "js" fn dom_node_lookup_namespace_uri(
+  node_self : Node,
+  prefix : String,
+) -> @JsRuntime.Any =
   #| (node_self, prefix) => node_self.lookupNamespaceURI(prefix)
 
 ///|
 /// Calls `Node.prototype.lookupNamespaceURI()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node/lookupNamespaceURI
-pub fn Node::lookup_namespace_uri(self : Node, prefix : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_node_lookup_namespace_uri(self, prefix)) })))
+pub fn Node::lookup_namespace_uri(
+  self : Node,
+  prefix : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_node_lookup_namespace_uri(self, prefix))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_node_is_default_namespace(node_self : Node, namespace_ : String) -> Bool =
+extern "js" fn dom_node_is_default_namespace(
+  node_self : Node,
+  namespace_ : String,
+) -> Bool =
   #| (node_self, namespace_) => node_self.isDefaultNamespace(namespace_)
 
 ///|
 /// Calls `Node.prototype.isDefaultNamespace()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node/isDefaultNamespace
-pub fn Node::is_default_namespace(self : Node, namespace_ : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_node_is_default_namespace(self, namespace_)) }))
+pub fn Node::is_default_namespace(
+  self : Node,
+  namespace_ : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_node_is_default_namespace(self, namespace_))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_node_insert_before(node_self : Node, node : Node, child : Node) -> Node =
+extern "js" fn dom_node_insert_before(
+  node_self : Node,
+  node : Node,
+  child : Node,
+) -> Node =
   #| (node_self, node, child) => node_self.insertBefore(node, child)
 
 ///|
 /// Calls `Node.prototype.insertBefore()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node/insertBefore
-pub fn Node::insert_before(self : Node, node : Node, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_node_insert_before(self, node, child)) }))
+pub fn Node::insert_before(
+  self : Node,
+  node : Node,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_node_insert_before(self, node, child))
+    }),
+  )
 }
 
 ///|
@@ -2138,19 +2506,38 @@ extern "js" fn dom_node_append_child(node_self : Node, node : Node) -> Node =
 ///|
 /// Calls `Node.prototype.appendChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node/appendChild
-pub fn Node::append_child(self : Node, node : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_node_append_child(self, node)) }))
+pub fn Node::append_child(
+  self : Node,
+  node : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_node_append_child(self, node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_node_replace_child(node_self : Node, node : Node, child : Node) -> Node =
+extern "js" fn dom_node_replace_child(
+  node_self : Node,
+  node : Node,
+  child : Node,
+) -> Node =
   #| (node_self, node, child) => node_self.replaceChild(node, child)
 
 ///|
 /// Calls `Node.prototype.replaceChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node/replaceChild
-pub fn Node::replace_child(self : Node, node : Node, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_node_replace_child(self, node, child)) }))
+pub fn Node::replace_child(
+  self : Node,
+  node : Node,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_node_replace_child(self, node, child))
+    }),
+  )
 }
 
 ///|
@@ -2160,12 +2547,27 @@ extern "js" fn dom_node_remove_child(node_self : Node, child : Node) -> Node =
 ///|
 /// Calls `Node.prototype.removeChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node/removeChild
-pub fn Node::remove_child(self : Node, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_node_remove_child(self, child)) }))
+pub fn Node::remove_child(
+  self : Node,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_node_remove_child(self, child))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_node_add_event_listener(node_self : Node, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_node_add_event_listener(
+  node_self : Node,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (node_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2178,15 +2580,38 @@ extern "js" fn dom_node_add_event_listener(node_self : Node, type_ : String, cal
 ///|
 /// Calls `Node.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node/addEventListener
-pub fn Node::add_event_listener(self : Node, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_node_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn Node::add_event_listener(
+  self : Node,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_node_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_node_remove_event_listener(node_self : Node, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_node_remove_event_listener(
+  node_self : Node,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (node_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2196,22 +2621,44 @@ extern "js" fn dom_node_remove_event_listener(node_self : Node, type_ : String, 
 ///|
 /// Calls `Node.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node/removeEventListener
-pub fn Node::remove_event_listener(self : Node, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_node_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn Node::remove_event_listener(
+  self : Node,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_node_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_node_dispatch_event(node_self : Node, event : @Event.Event) -> Bool =
+extern "js" fn dom_node_dispatch_event(
+  node_self : Node,
+  event : @Event.Event,
+) -> Bool =
   #| (node_self, event) => node_self.dispatchEvent(event)
 
 ///|
 /// Calls `Node.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node/dispatchEvent
-pub fn Node::dispatch_event(self : Node, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_node_dispatch_event(self, event)) }))
+pub fn Node::dispatch_event(
+  self : Node,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_node_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -2228,7 +2675,7 @@ pub fn Text::as_any(self : Text) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Text` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text
-pub impl @JsRuntime.JsValue for Text with as_any(self : Text) {
+pub impl @JsRuntime.JsValue for Text with fn as_any(self : Text) {
   self.as_any()
 }
 
@@ -2240,7 +2687,7 @@ pub fn Text::as_character_data(self : Text) -> CharacterData = "%identity"
 ///|
 /// `Text` inherits from `CharacterData`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text
-pub impl IsCharacterData for Text with as_character_data(self : Text) {
+pub impl IsCharacterData for Text with fn as_character_data(self : Text) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -2252,7 +2699,7 @@ pub fn Text::as_node(self : Text) -> Node = "%identity"
 ///|
 /// `Text` inherits from `Node`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text
-pub impl IsNode for Text with as_node(self : Text) {
+pub impl IsNode for Text with fn as_node(self : Text) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -2264,8 +2711,17 @@ pub fn Text::as_event_target(self : Text) -> @Event.EventTarget = "%identity"
 ///|
 /// Subscribe to `type_` events on this `Text` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text
-pub fn Text::on(self : Text, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn Text::on(
+  self : Text,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -2300,18 +2756,29 @@ extern "js" fn dom_text_new(data : @JsRuntime.Any) -> Text =
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/Text
 pub fn Text::new(data? : String) -> Text raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_new(@JsRuntime.from_option_undef(data))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_text_new(@JsRuntime.from_option_undef(data)))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_split_text(text_self : Text, offset : Int) -> Text =
+extern "js" fn dom_text_split_text(text_self : Text, offset : Int32) -> Text =
   #| (text_self, offset) => text_self.splitText(offset)
 
 ///|
 /// Calls `Text.prototype.splitText()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/splitText
-pub fn Text::split_text(self : Text, offset : Int) -> Text raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_split_text(self, offset)) }))
+pub fn Text::split_text(
+  self : Text,
+  offset : Int32,
+) -> Text raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_text_split_text(self, offset))
+    }),
+  )
 }
 
 ///|
@@ -2337,7 +2804,11 @@ pub fn Text::assigned_slot(self : Text) -> @JsRuntime.Any? {
 }
 
 ///|
-extern "js" fn dom_text_get_box_quads(text_self : Text, box : @JsRuntime.Any, relative_to : @JsRuntime.Any) -> FixedArray[@Geometry.DOMQuad] =
+extern "js" fn dom_text_get_box_quads(
+  text_self : Text,
+  box : @JsRuntime.Any,
+  relative_to : @JsRuntime.Any,
+) -> FixedArray[@Geometry.DOMQuad] =
   #| (text_self, box, relative_to) => {
   #|   let _i;
   #|   if (box !== undefined) (_i || (_i = {})).box = box;
@@ -2348,12 +2819,37 @@ extern "js" fn dom_text_get_box_quads(text_self : Text, box : @JsRuntime.Any, re
 ///|
 /// Calls `Text.prototype.getBoxQuads()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/getBoxQuads
-pub fn Text::get_box_quads(self : Text, box? : CSSBoxType, relative_to? : Node) -> Array[@Geometry.DOMQuad] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_get_box_quads(self, @JsRuntime.from_option_undef(box.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(relative_to))) })))
+pub fn Text::get_box_quads(
+  self : Text,
+  box? : CSSBoxType,
+  relative_to? : Node,
+) -> Array[@Geometry.DOMQuad] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          dom_text_get_box_quads(
+            self,
+            @JsRuntime.from_option_undef(box.map(fn(v) { v.to_string() })),
+            @JsRuntime.from_option_undef(relative_to),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_text_convert_quad_from_node(text_self : Text, p1 : @JsRuntime.Any, p2 : @JsRuntime.Any, p3 : @JsRuntime.Any, p4 : @JsRuntime.Any, from : Node, from_box : @JsRuntime.Any, to_box : @JsRuntime.Any) -> @Geometry.DOMQuad =
+extern "js" fn dom_text_convert_quad_from_node(
+  text_self : Text,
+  p1 : @JsRuntime.Any,
+  p2 : @JsRuntime.Any,
+  p3 : @JsRuntime.Any,
+  p4 : @JsRuntime.Any,
+  from : Node,
+  from_box : @JsRuntime.Any,
+  to_box : @JsRuntime.Any,
+) -> @Geometry.DOMQuad =
   #| (text_self, p1, p2, p3, p4, from, from_box, to_box) => {
   #|   let _i;
   #|   if (p1 !== undefined) (_i || (_i = {})).p1 = p1;
@@ -2369,12 +2865,42 @@ extern "js" fn dom_text_convert_quad_from_node(text_self : Text, p1 : @JsRuntime
 ///|
 /// Calls `Text.prototype.convertQuadFromNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/convertQuadFromNode
-pub fn Text::convert_quad_from_node(self : Text, p1? : @JsRuntime.Any, p2? : @JsRuntime.Any, p3? : @JsRuntime.Any, p4? : @JsRuntime.Any, from : Node, from_box? : CSSBoxType, to_box? : CSSBoxType) -> @Geometry.DOMQuad raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_convert_quad_from_node(self, @JsRuntime.from_option_undef(p1), @JsRuntime.from_option_undef(p2), @JsRuntime.from_option_undef(p3), @JsRuntime.from_option_undef(p4), from, @JsRuntime.from_option_undef(from_box.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(to_box.map(fn(v) { v.to_string() })))) }))
+pub fn Text::convert_quad_from_node(
+  self : Text,
+  p1? : @JsRuntime.Any,
+  p2? : @JsRuntime.Any,
+  p3? : @JsRuntime.Any,
+  p4? : @JsRuntime.Any,
+  from : Node,
+  from_box? : CSSBoxType,
+  to_box? : CSSBoxType,
+) -> @Geometry.DOMQuad raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_text_convert_quad_from_node(
+          self,
+          @JsRuntime.from_option_undef(p1),
+          @JsRuntime.from_option_undef(p2),
+          @JsRuntime.from_option_undef(p3),
+          @JsRuntime.from_option_undef(p4),
+          from,
+          @JsRuntime.from_option_undef(from_box.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(to_box.map(fn(v) { v.to_string() })),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_convert_rect_from_node(text_self : Text, rect : @Geometry.DOMRectReadOnly, from : Node, from_box : @JsRuntime.Any, to_box : @JsRuntime.Any) -> @Geometry.DOMQuad =
+extern "js" fn dom_text_convert_rect_from_node(
+  text_self : Text,
+  rect : @Geometry.DOMRectReadOnly,
+  from : Node,
+  from_box : @JsRuntime.Any,
+  to_box : @JsRuntime.Any,
+) -> @Geometry.DOMQuad =
   #| (text_self, rect, from, from_box, to_box) => {
   #|   let _i;
   #|   if (from_box !== undefined) (_i || (_i = {})).fromBox = from_box;
@@ -2385,12 +2911,39 @@ extern "js" fn dom_text_convert_rect_from_node(text_self : Text, rect : @Geometr
 ///|
 /// Calls `Text.prototype.convertRectFromNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/convertRectFromNode
-pub fn Text::convert_rect_from_node(self : Text, rect : @Geometry.DOMRectReadOnly, from : Node, from_box? : CSSBoxType, to_box? : CSSBoxType) -> @Geometry.DOMQuad raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_convert_rect_from_node(self, rect, from, @JsRuntime.from_option_undef(from_box.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(to_box.map(fn(v) { v.to_string() })))) }))
+pub fn Text::convert_rect_from_node(
+  self : Text,
+  rect : @Geometry.DOMRectReadOnly,
+  from : Node,
+  from_box? : CSSBoxType,
+  to_box? : CSSBoxType,
+) -> @Geometry.DOMQuad raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_text_convert_rect_from_node(
+          self,
+          rect,
+          from,
+          @JsRuntime.from_option_undef(from_box.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(to_box.map(fn(v) { v.to_string() })),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_convert_point_from_node(text_self : Text, x : @JsRuntime.Any, y : @JsRuntime.Any, z : @JsRuntime.Any, w : @JsRuntime.Any, from : Node, from_box : @JsRuntime.Any, to_box : @JsRuntime.Any) -> @Geometry.DOMPoint =
+extern "js" fn dom_text_convert_point_from_node(
+  text_self : Text,
+  x : @JsRuntime.Any,
+  y : @JsRuntime.Any,
+  z : @JsRuntime.Any,
+  w : @JsRuntime.Any,
+  from : Node,
+  from_box : @JsRuntime.Any,
+  to_box : @JsRuntime.Any,
+) -> @Geometry.DOMPoint =
   #| (text_self, x, y, z, w, from, from_box, to_box) => {
   #|   let _i;
   #|   if (x !== undefined) (_i || (_i = {})).x = x;
@@ -2406,8 +2959,32 @@ extern "js" fn dom_text_convert_point_from_node(text_self : Text, x : @JsRuntime
 ///|
 /// Calls `Text.prototype.convertPointFromNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/convertPointFromNode
-pub fn Text::convert_point_from_node(self : Text, x? : Double, y? : Double, z? : Double, w? : Double, from : Node, from_box? : CSSBoxType, to_box? : CSSBoxType) -> @Geometry.DOMPoint raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_convert_point_from_node(self, @JsRuntime.from_option_undef(x), @JsRuntime.from_option_undef(y), @JsRuntime.from_option_undef(z), @JsRuntime.from_option_undef(w), from, @JsRuntime.from_option_undef(from_box.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(to_box.map(fn(v) { v.to_string() })))) }))
+pub fn Text::convert_point_from_node(
+  self : Text,
+  x? : Double,
+  y? : Double,
+  z? : Double,
+  w? : Double,
+  from : Node,
+  from_box? : CSSBoxType,
+  to_box? : CSSBoxType,
+) -> @Geometry.DOMPoint raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_text_convert_point_from_node(
+          self,
+          @JsRuntime.from_option_undef(x),
+          @JsRuntime.from_option_undef(y),
+          @JsRuntime.from_option_undef(z),
+          @JsRuntime.from_option_undef(w),
+          from,
+          @JsRuntime.from_option_undef(from_box.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(to_box.map(fn(v) { v.to_string() })),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -2439,19 +3016,31 @@ extern "js" fn dom_text_get_length(text_self : Text) -> @JsRuntime.Any =
 ///|
 /// Reads `Text.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/length
-pub fn Text::length(self : Text) -> Int {
+pub fn Text::length(self : Text) -> Int32 {
   @JsRuntime.to_int32(dom_text_get_length(self))
 }
 
 ///|
-extern "js" fn dom_text_substring_data(text_self : Text, offset : Int, count : Int) -> String =
+extern "js" fn dom_text_substring_data(
+  text_self : Text,
+  offset : Int32,
+  count : Int32,
+) -> String =
   #| (text_self, offset, count) => text_self.substringData(offset, count)
 
 ///|
 /// Calls `Text.prototype.substringData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/substringData
-pub fn Text::substring_data(self : Text, offset : Int, count : Int) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_substring_data(self, offset, count)) }))
+pub fn Text::substring_data(
+  self : Text,
+  offset : Int32,
+  count : Int32,
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_text_substring_data(self, offset, count))
+    }),
+  )
 }
 
 ///|
@@ -2461,57 +3050,96 @@ extern "js" fn dom_text_append_data(text_self : Text, data : String) -> Unit =
 ///|
 /// Calls `Text.prototype.appendData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/appendData
-pub fn Text::append_data(self : Text, data : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_text_append_data(self, data)
-    @JsRuntime.undefined()
-  }))
+pub fn Text::append_data(
+  self : Text,
+  data : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_text_append_data(self, data)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_insert_data(text_self : Text, offset : Int, data : String) -> Unit =
+extern "js" fn dom_text_insert_data(
+  text_self : Text,
+  offset : Int32,
+  data : String,
+) -> Unit =
   #| (text_self, offset, data) => text_self.insertData(offset, data)
 
 ///|
 /// Calls `Text.prototype.insertData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/insertData
-pub fn Text::insert_data(self : Text, offset : Int, data : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_text_insert_data(self, offset, data)
-    @JsRuntime.undefined()
-  }))
+pub fn Text::insert_data(
+  self : Text,
+  offset : Int32,
+  data : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_text_insert_data(self, offset, data)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_delete_data(text_self : Text, offset : Int, count : Int) -> Unit =
+extern "js" fn dom_text_delete_data(
+  text_self : Text,
+  offset : Int32,
+  count : Int32,
+) -> Unit =
   #| (text_self, offset, count) => text_self.deleteData(offset, count)
 
 ///|
 /// Calls `Text.prototype.deleteData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/deleteData
-pub fn Text::delete_data(self : Text, offset : Int, count : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_text_delete_data(self, offset, count)
-    @JsRuntime.undefined()
-  }))
+pub fn Text::delete_data(
+  self : Text,
+  offset : Int32,
+  count : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_text_delete_data(self, offset, count)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_replace_data(text_self : Text, offset : Int, count : Int, data : String) -> Unit =
+extern "js" fn dom_text_replace_data(
+  text_self : Text,
+  offset : Int32,
+  count : Int32,
+  data : String,
+) -> Unit =
   #| (text_self, offset, count, data) => text_self.replaceData(offset, count, data)
 
 ///|
 /// Calls `Text.prototype.replaceData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/replaceData
-pub fn Text::replace_data(self : Text, offset : Int, count : Int, data : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_text_replace_data(self, offset, count, data)
-    @JsRuntime.undefined()
-  }))
+pub fn Text::replace_data(
+  self : Text,
+  offset : Int32,
+  count : Int32,
+  data : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_text_replace_data(self, offset, count, data)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_get_previous_element_sibling(text_self : Text) -> @JsRuntime.Any =
+extern "js" fn dom_text_get_previous_element_sibling(
+  text_self : Text,
+) -> @JsRuntime.Any =
   #| (text_self) => text_self.previousElementSibling
 
 ///|
@@ -2522,7 +3150,9 @@ pub fn Text::previous_element_sibling(self : Text) -> Element? {
 }
 
 ///|
-extern "js" fn dom_text_get_next_element_sibling(text_self : Text) -> @JsRuntime.Any =
+extern "js" fn dom_text_get_next_element_sibling(
+  text_self : Text,
+) -> @JsRuntime.Any =
   #| (text_self) => text_self.nextElementSibling
 
 ///|
@@ -2533,7 +3163,11 @@ pub fn Text::next_element_sibling(self : Text) -> Element? {
 }
 
 ///|
-extern "js" fn dom_text_before_html(text_self : Text, html : String, sanitizer : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_text_before_html(
+  text_self : Text,
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Unit =
   #| (text_self, html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -2543,15 +3177,25 @@ extern "js" fn dom_text_before_html(text_self : Text, html : String, sanitizer :
 ///|
 /// Calls `Text.prototype.beforeHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/beforeHTML
-pub fn Text::before_html(self : Text, html : String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_text_before_html(self, html, @JsRuntime.from_option_undef(sanitizer))
-    @JsRuntime.undefined()
-  }))
+pub fn Text::before_html(
+  self : Text,
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_text_before_html(self, html, @JsRuntime.from_option_undef(sanitizer))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_after_html(text_self : Text, html : String, sanitizer : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_text_after_html(
+  text_self : Text,
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Unit =
   #| (text_self, html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -2561,15 +3205,25 @@ extern "js" fn dom_text_after_html(text_self : Text, html : String, sanitizer : 
 ///|
 /// Calls `Text.prototype.afterHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/afterHTML
-pub fn Text::after_html(self : Text, html : String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_text_after_html(self, html, @JsRuntime.from_option_undef(sanitizer))
-    @JsRuntime.undefined()
-  }))
+pub fn Text::after_html(
+  self : Text,
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_text_after_html(self, html, @JsRuntime.from_option_undef(sanitizer))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_replace_with_html(text_self : Text, html : String, sanitizer : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_text_replace_with_html(
+  text_self : Text,
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Unit =
   #| (text_self, html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -2579,15 +3233,28 @@ extern "js" fn dom_text_replace_with_html(text_self : Text, html : String, sanit
 ///|
 /// Calls `Text.prototype.replaceWithHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/replaceWithHTML
-pub fn Text::replace_with_html(self : Text, html : String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_text_replace_with_html(self, html, @JsRuntime.from_option_undef(sanitizer))
-    @JsRuntime.undefined()
-  }))
+pub fn Text::replace_with_html(
+  self : Text,
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_text_replace_with_html(
+        self,
+        html,
+        @JsRuntime.from_option_undef(sanitizer),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_stream_before_html(text_self : Text, sanitizer : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_text_stream_before_html(
+  text_self : Text,
+  sanitizer : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (text_self, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -2597,12 +3264,27 @@ extern "js" fn dom_text_stream_before_html(text_self : Text, sanitizer : @JsRunt
 ///|
 /// Calls `Text.prototype.streamBeforeHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/streamBeforeHTML
-pub fn Text::stream_before_html(self : Text, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_stream_before_html(self, @JsRuntime.from_option_undef(sanitizer))) }))
+pub fn Text::stream_before_html(
+  self : Text,
+  sanitizer? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_text_stream_before_html(
+          self,
+          @JsRuntime.from_option_undef(sanitizer),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_stream_after_html(text_self : Text, sanitizer : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_text_stream_after_html(
+  text_self : Text,
+  sanitizer : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (text_self, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -2612,12 +3294,27 @@ extern "js" fn dom_text_stream_after_html(text_self : Text, sanitizer : @JsRunti
 ///|
 /// Calls `Text.prototype.streamAfterHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/streamAfterHTML
-pub fn Text::stream_after_html(self : Text, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_stream_after_html(self, @JsRuntime.from_option_undef(sanitizer))) }))
+pub fn Text::stream_after_html(
+  self : Text,
+  sanitizer? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_text_stream_after_html(
+          self,
+          @JsRuntime.from_option_undef(sanitizer),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_stream_replace_with_html(text_self : Text, sanitizer : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_text_stream_replace_with_html(
+  text_self : Text,
+  sanitizer : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (text_self, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -2627,125 +3324,257 @@ extern "js" fn dom_text_stream_replace_with_html(text_self : Text, sanitizer : @
 ///|
 /// Calls `Text.prototype.streamReplaceWithHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/streamReplaceWithHTML
-pub fn Text::stream_replace_with_html(self : Text, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_stream_replace_with_html(self, @JsRuntime.from_option_undef(sanitizer))) }))
+pub fn Text::stream_replace_with_html(
+  self : Text,
+  sanitizer? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_text_stream_replace_with_html(
+          self,
+          @JsRuntime.from_option_undef(sanitizer),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_before_html_unsafe(text_self : Text, html : String, options : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_text_before_html_unsafe(
+  text_self : Text,
+  html : String,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (text_self, html, options) => text_self.beforeHTMLUnsafe(html, options)
 
 ///|
 /// Calls `Text.prototype.beforeHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/beforeHTMLUnsafe
-pub fn Text::before_html_unsafe(self : Text, html : String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_text_before_html_unsafe(self, html, @JsRuntime.from_option_undef(options))
-    @JsRuntime.undefined()
-  }))
+pub fn Text::before_html_unsafe(
+  self : Text,
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_text_before_html_unsafe(
+        self,
+        html,
+        @JsRuntime.from_option_undef(options),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_after_html_unsafe(text_self : Text, html : String, options : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_text_after_html_unsafe(
+  text_self : Text,
+  html : String,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (text_self, html, options) => text_self.afterHTMLUnsafe(html, options)
 
 ///|
 /// Calls `Text.prototype.afterHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/afterHTMLUnsafe
-pub fn Text::after_html_unsafe(self : Text, html : String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_text_after_html_unsafe(self, html, @JsRuntime.from_option_undef(options))
-    @JsRuntime.undefined()
-  }))
+pub fn Text::after_html_unsafe(
+  self : Text,
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_text_after_html_unsafe(
+        self,
+        html,
+        @JsRuntime.from_option_undef(options),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_replace_with_html_unsafe(text_self : Text, html : String, options : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_text_replace_with_html_unsafe(
+  text_self : Text,
+  html : String,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (text_self, html, options) => text_self.replaceWithHTMLUnsafe(html, options)
 
 ///|
 /// Calls `Text.prototype.replaceWithHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/replaceWithHTMLUnsafe
-pub fn Text::replace_with_html_unsafe(self : Text, html : String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_text_replace_with_html_unsafe(self, html, @JsRuntime.from_option_undef(options))
-    @JsRuntime.undefined()
-  }))
+pub fn Text::replace_with_html_unsafe(
+  self : Text,
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_text_replace_with_html_unsafe(
+        self,
+        html,
+        @JsRuntime.from_option_undef(options),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_stream_before_html_unsafe(text_self : Text, options : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_text_stream_before_html_unsafe(
+  text_self : Text,
+  options : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (text_self, options) => text_self.streamBeforeHTMLUnsafe(options)
 
 ///|
 /// Calls `Text.prototype.streamBeforeHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/streamBeforeHTMLUnsafe
-pub fn Text::stream_before_html_unsafe(self : Text, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_stream_before_html_unsafe(self, @JsRuntime.from_option_undef(options))) }))
+pub fn Text::stream_before_html_unsafe(
+  self : Text,
+  options? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_text_stream_before_html_unsafe(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_stream_after_html_unsafe(text_self : Text, options : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_text_stream_after_html_unsafe(
+  text_self : Text,
+  options : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (text_self, options) => text_self.streamAfterHTMLUnsafe(options)
 
 ///|
 /// Calls `Text.prototype.streamAfterHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/streamAfterHTMLUnsafe
-pub fn Text::stream_after_html_unsafe(self : Text, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_stream_after_html_unsafe(self, @JsRuntime.from_option_undef(options))) }))
+pub fn Text::stream_after_html_unsafe(
+  self : Text,
+  options? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_text_stream_after_html_unsafe(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_stream_replace_with_html_unsafe(text_self : Text, options : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_text_stream_replace_with_html_unsafe(
+  text_self : Text,
+  options : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (text_self, options) => text_self.streamReplaceWithHTMLUnsafe(options)
 
 ///|
 /// Calls `Text.prototype.streamReplaceWithHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/streamReplaceWithHTMLUnsafe
-pub fn Text::stream_replace_with_html_unsafe(self : Text, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_stream_replace_with_html_unsafe(self, @JsRuntime.from_option_undef(options))) }))
+pub fn Text::stream_replace_with_html_unsafe(
+  self : Text,
+  options? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_text_stream_replace_with_html_unsafe(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_before(text_self : Text, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_text_before(
+  text_self : Text,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (text_self, nodes) => text_self.before(...nodes)
 
 ///|
 /// Calls `Text.prototype.before()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/before
-pub fn Text::before(self : Text, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_text_before(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn Text::before(
+  self : Text,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_text_before(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_after(text_self : Text, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_text_after(
+  text_self : Text,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (text_self, nodes) => text_self.after(...nodes)
 
 ///|
 /// Calls `Text.prototype.after()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/after
-pub fn Text::after(self : Text, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_text_after(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn Text::after(
+  self : Text,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_text_after(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_replace_with(text_self : Text, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_text_replace_with(
+  text_self : Text,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (text_self, nodes) => text_self.replaceWith(...nodes)
 
 ///|
 /// Calls `Text.prototype.replaceWith()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/replaceWith
-pub fn Text::replace_with(self : Text, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_text_replace_with(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn Text::replace_with(
+  self : Text,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_text_replace_with(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -2756,10 +3585,12 @@ extern "js" fn dom_text_remove(text_self : Text) -> Unit =
 /// Calls `Text.prototype.remove()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/remove
 pub fn Text::remove(self : Text) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_text_remove(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_text_remove(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -2769,7 +3600,7 @@ extern "js" fn dom_text_get_node_type(text_self : Text) -> @JsRuntime.Any =
 ///|
 /// Reads `Text.prototype.nodeType`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/nodeType
-pub fn Text::node_type(self : Text) -> Int {
+pub fn Text::node_type(self : Text) -> Int32 {
   @JsRuntime.to_int32(dom_text_get_node_type(self))
 }
 
@@ -2818,7 +3649,10 @@ pub fn Text::owner_document(self : Text) -> Document? {
 }
 
 ///|
-extern "js" fn dom_text_get_root_node(text_self : Text, composed : @JsRuntime.Any) -> Node =
+extern "js" fn dom_text_get_root_node(
+  text_self : Text,
+  composed : @JsRuntime.Any,
+) -> Node =
   #| (text_self, composed) => {
   #|   let _i;
   #|   if (composed !== undefined) (_i || (_i = {})).composed = composed;
@@ -2828,8 +3662,17 @@ extern "js" fn dom_text_get_root_node(text_self : Text, composed : @JsRuntime.An
 ///|
 /// Calls `Text.prototype.getRootNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/getRootNode
-pub fn Text::get_root_node(self : Text, composed? : Bool) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_get_root_node(self, @JsRuntime.from_option_undef(composed))) }))
+pub fn Text::get_root_node(
+  self : Text,
+  composed? : Bool,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_text_get_root_node(self, @JsRuntime.from_option_undef(composed)),
+      )
+    }),
+  )
 }
 
 ///|
@@ -2862,7 +3705,11 @@ extern "js" fn dom_text_has_child_nodes(text_self : Text) -> Bool =
 /// Calls `Text.prototype.hasChildNodes()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/hasChildNodes
 pub fn Text::has_child_nodes(self : Text) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_has_child_nodes(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_text_has_child_nodes(self))
+    }),
+  )
 }
 
 ///|
@@ -2899,7 +3746,9 @@ pub fn Text::last_child(self : Text) -> Node? {
 }
 
 ///|
-extern "js" fn dom_text_get_previous_sibling(text_self : Text) -> @JsRuntime.Any =
+extern "js" fn dom_text_get_previous_sibling(
+  text_self : Text,
+) -> @JsRuntime.Any =
   #| (text_self) => text_self.previousSibling
 
 ///|
@@ -2932,7 +3781,10 @@ pub fn Text::node_value(self : Text) -> String? {
 }
 
 ///|
-extern "js" fn dom_text_set_node_value(text_self : Text, value : String) -> Unit =
+extern "js" fn dom_text_set_node_value(
+  text_self : Text,
+  value : String,
+) -> Unit =
   #| (text_self, value) => { text_self.nodeValue = value; }
 
 ///|
@@ -2954,7 +3806,10 @@ pub fn Text::text_content(self : Text) -> String? {
 }
 
 ///|
-extern "js" fn dom_text_set_text_content(text_self : Text, value : String) -> Unit =
+extern "js" fn dom_text_set_text_content(
+  text_self : Text,
+  value : String,
+) -> Unit =
   #| (text_self, value) => { text_self.textContent = value; }
 
 ///|
@@ -2972,54 +3827,100 @@ extern "js" fn dom_text_normalize(text_self : Text) -> Unit =
 /// Calls `Text.prototype.normalize()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/normalize
 pub fn Text::normalize(self : Text) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_text_normalize(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_text_normalize(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_clone_node(text_self : Text, subtree : @JsRuntime.Any) -> Node =
+extern "js" fn dom_text_clone_node(
+  text_self : Text,
+  subtree : @JsRuntime.Any,
+) -> Node =
   #| (text_self, subtree) => text_self.cloneNode(subtree)
 
 ///|
 /// Calls `Text.prototype.cloneNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/cloneNode
-pub fn Text::clone_node(self : Text, subtree? : Bool) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_clone_node(self, @JsRuntime.from_option_undef(subtree))) }))
+pub fn Text::clone_node(
+  self : Text,
+  subtree? : Bool,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_text_clone_node(self, @JsRuntime.from_option_undef(subtree)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_is_equal_node(text_self : Text, other_node : Node) -> Bool =
+extern "js" fn dom_text_is_equal_node(
+  text_self : Text,
+  other_node : Node,
+) -> Bool =
   #| (text_self, other_node) => text_self.isEqualNode(other_node)
 
 ///|
 /// Calls `Text.prototype.isEqualNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/isEqualNode
-pub fn Text::is_equal_node(self : Text, other_node : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_is_equal_node(self, other_node)) }))
+pub fn Text::is_equal_node(
+  self : Text,
+  other_node : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_text_is_equal_node(self, other_node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_is_same_node(text_self : Text, other_node : Node) -> Bool =
+extern "js" fn dom_text_is_same_node(
+  text_self : Text,
+  other_node : Node,
+) -> Bool =
   #| (text_self, other_node) => text_self.isSameNode(other_node)
 
 ///|
 /// Calls `Text.prototype.isSameNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/isSameNode
-pub fn Text::is_same_node(self : Text, other_node : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_is_same_node(self, other_node)) }))
+pub fn Text::is_same_node(
+  self : Text,
+  other_node : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_text_is_same_node(self, other_node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_compare_document_position(text_self : Text, other : Node) -> @JsRuntime.Any =
+extern "js" fn dom_text_compare_document_position(
+  text_self : Text,
+  other : Node,
+) -> @JsRuntime.Any =
   #| (text_self, other) => ((text_self.compareDocumentPosition(other)) | 0)
 
 ///|
 /// Calls `Text.prototype.compareDocumentPosition()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/compareDocumentPosition
-pub fn Text::compare_document_position(self : Text, other : Node) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_compare_document_position(self, other)) })))
+pub fn Text::compare_document_position(
+  self : Text,
+  other : Node,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_text_compare_document_position(self, other))
+      }),
+    ),
+  )
 }
 
 ///|
@@ -3029,52 +3930,105 @@ extern "js" fn dom_text_contains(text_self : Text, other : Node) -> Bool =
 ///|
 /// Calls `Text.prototype.contains()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/contains
-pub fn Text::contains(self : Text, other : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_contains(self, other)) }))
+pub fn Text::contains(
+  self : Text,
+  other : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_text_contains(self, other))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_lookup_prefix(text_self : Text, namespace_ : String) -> @JsRuntime.Any =
+extern "js" fn dom_text_lookup_prefix(
+  text_self : Text,
+  namespace_ : String,
+) -> @JsRuntime.Any =
   #| (text_self, namespace_) => text_self.lookupPrefix(namespace_)
 
 ///|
 /// Calls `Text.prototype.lookupPrefix()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/lookupPrefix
-pub fn Text::lookup_prefix(self : Text, namespace_ : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_lookup_prefix(self, namespace_)) })))
+pub fn Text::lookup_prefix(
+  self : Text,
+  namespace_ : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_text_lookup_prefix(self, namespace_))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_text_lookup_namespace_uri(text_self : Text, prefix : String) -> @JsRuntime.Any =
+extern "js" fn dom_text_lookup_namespace_uri(
+  text_self : Text,
+  prefix : String,
+) -> @JsRuntime.Any =
   #| (text_self, prefix) => text_self.lookupNamespaceURI(prefix)
 
 ///|
 /// Calls `Text.prototype.lookupNamespaceURI()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/lookupNamespaceURI
-pub fn Text::lookup_namespace_uri(self : Text, prefix : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_lookup_namespace_uri(self, prefix)) })))
+pub fn Text::lookup_namespace_uri(
+  self : Text,
+  prefix : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_text_lookup_namespace_uri(self, prefix))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_text_is_default_namespace(text_self : Text, namespace_ : String) -> Bool =
+extern "js" fn dom_text_is_default_namespace(
+  text_self : Text,
+  namespace_ : String,
+) -> Bool =
   #| (text_self, namespace_) => text_self.isDefaultNamespace(namespace_)
 
 ///|
 /// Calls `Text.prototype.isDefaultNamespace()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/isDefaultNamespace
-pub fn Text::is_default_namespace(self : Text, namespace_ : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_is_default_namespace(self, namespace_)) }))
+pub fn Text::is_default_namespace(
+  self : Text,
+  namespace_ : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_text_is_default_namespace(self, namespace_))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_insert_before(text_self : Text, node : Node, child : Node) -> Node =
+extern "js" fn dom_text_insert_before(
+  text_self : Text,
+  node : Node,
+  child : Node,
+) -> Node =
   #| (text_self, node, child) => text_self.insertBefore(node, child)
 
 ///|
 /// Calls `Text.prototype.insertBefore()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/insertBefore
-pub fn Text::insert_before(self : Text, node : Node, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_insert_before(self, node, child)) }))
+pub fn Text::insert_before(
+  self : Text,
+  node : Node,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_text_insert_before(self, node, child))
+    }),
+  )
 }
 
 ///|
@@ -3084,19 +4038,38 @@ extern "js" fn dom_text_append_child(text_self : Text, node : Node) -> Node =
 ///|
 /// Calls `Text.prototype.appendChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/appendChild
-pub fn Text::append_child(self : Text, node : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_append_child(self, node)) }))
+pub fn Text::append_child(
+  self : Text,
+  node : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_text_append_child(self, node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_replace_child(text_self : Text, node : Node, child : Node) -> Node =
+extern "js" fn dom_text_replace_child(
+  text_self : Text,
+  node : Node,
+  child : Node,
+) -> Node =
   #| (text_self, node, child) => text_self.replaceChild(node, child)
 
 ///|
 /// Calls `Text.prototype.replaceChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/replaceChild
-pub fn Text::replace_child(self : Text, node : Node, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_replace_child(self, node, child)) }))
+pub fn Text::replace_child(
+  self : Text,
+  node : Node,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_text_replace_child(self, node, child))
+    }),
+  )
 }
 
 ///|
@@ -3106,12 +4079,27 @@ extern "js" fn dom_text_remove_child(text_self : Text, child : Node) -> Node =
 ///|
 /// Calls `Text.prototype.removeChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/removeChild
-pub fn Text::remove_child(self : Text, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_remove_child(self, child)) }))
+pub fn Text::remove_child(
+  self : Text,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_text_remove_child(self, child))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_add_event_listener(text_self : Text, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_text_add_event_listener(
+  text_self : Text,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (text_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -3124,15 +4112,38 @@ extern "js" fn dom_text_add_event_listener(text_self : Text, type_ : String, cal
 ///|
 /// Calls `Text.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/addEventListener
-pub fn Text::add_event_listener(self : Text, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_text_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn Text::add_event_listener(
+  self : Text,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_text_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_remove_event_listener(text_self : Text, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_text_remove_event_listener(
+  text_self : Text,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (text_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -3142,22 +4153,44 @@ extern "js" fn dom_text_remove_event_listener(text_self : Text, type_ : String, 
 ///|
 /// Calls `Text.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/removeEventListener
-pub fn Text::remove_event_listener(self : Text, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_text_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn Text::remove_event_listener(
+  self : Text,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_text_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_text_dispatch_event(text_self : Text, event : @Event.Event) -> Bool =
+extern "js" fn dom_text_dispatch_event(
+  text_self : Text,
+  event : @Event.Event,
+) -> Bool =
   #| (text_self, event) => text_self.dispatchEvent(event)
 
 ///|
 /// Calls `Text.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/dispatchEvent
-pub fn Text::dispatch_event(self : Text, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_text_dispatch_event(self, event)) }))
+pub fn Text::dispatch_event(
+  self : Text,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_text_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -3174,7 +4207,7 @@ pub fn Range::as_any(self : Range) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Range` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range
-pub impl @JsRuntime.JsValue for Range with as_any(self : Range) {
+pub impl @JsRuntime.JsValue for Range with fn as_any(self : Range) {
   self.as_any()
 }
 
@@ -3186,7 +4219,7 @@ pub fn Range::as_node_range(self : Range) -> NodeRange = "%identity"
 ///|
 /// `Range` inherits from `NodeRange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range
-pub impl IsNodeRange for Range with as_node_range(self : Range) {
+pub impl IsNodeRange for Range with fn as_node_range(self : Range) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -3198,7 +4231,7 @@ pub fn Range::as_abstract_range(self : Range) -> AbstractRange = "%identity"
 ///|
 /// `Range` inherits from `AbstractRange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range
-pub impl IsAbstractRange for Range with as_abstract_range(self : Range) {
+pub impl IsAbstractRange for Range with fn as_abstract_range(self : Range) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -3228,11 +4261,15 @@ extern "js" fn dom_range_new() -> Range =
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range/Range
 pub fn Range::new() -> Range raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_range_new()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_range_new()) }),
+  )
 }
 
 ///|
-extern "js" fn dom_range_get_common_ancestor_container(range_self : Range) -> Node =
+extern "js" fn dom_range_get_common_ancestor_container(
+  range_self : Range,
+) -> Node =
   #| (range_self) => range_self.commonAncestorContainer
 
 ///|
@@ -3243,73 +4280,117 @@ pub fn Range::common_ancestor_container(self : Range) -> Node {
 }
 
 ///|
-extern "js" fn dom_range_set_start(range_self : Range, node : Node, offset : Int) -> Unit =
+extern "js" fn dom_range_set_start(
+  range_self : Range,
+  node : Node,
+  offset : Int32,
+) -> Unit =
   #| (range_self, node, offset) => range_self.setStart(node, offset)
 
 ///|
 /// Calls `Range.prototype.setStart()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range/setStart
-pub fn Range::set_start(self : Range, node : Node, offset : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_range_set_start(self, node, offset)
-    @JsRuntime.undefined()
-  }))
+pub fn Range::set_start(
+  self : Range,
+  node : Node,
+  offset : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_range_set_start(self, node, offset)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_range_set_end(range_self : Range, node : Node, offset : Int) -> Unit =
+extern "js" fn dom_range_set_end(
+  range_self : Range,
+  node : Node,
+  offset : Int32,
+) -> Unit =
   #| (range_self, node, offset) => range_self.setEnd(node, offset)
 
 ///|
 /// Calls `Range.prototype.setEnd()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range/setEnd
-pub fn Range::set_end(self : Range, node : Node, offset : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_range_set_end(self, node, offset)
-    @JsRuntime.undefined()
-  }))
+pub fn Range::set_end(
+  self : Range,
+  node : Node,
+  offset : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_range_set_end(self, node, offset)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_range_set_start_before(range_self : Range, node : Node) -> Unit =
+extern "js" fn dom_range_set_start_before(
+  range_self : Range,
+  node : Node,
+) -> Unit =
   #| (range_self, node) => range_self.setStartBefore(node)
 
 ///|
 /// Calls `Range.prototype.setStartBefore()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range/setStartBefore
-pub fn Range::set_start_before(self : Range, node : Node) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_range_set_start_before(self, node)
-    @JsRuntime.undefined()
-  }))
+pub fn Range::set_start_before(
+  self : Range,
+  node : Node,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_range_set_start_before(self, node)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_range_set_start_after(range_self : Range, node : Node) -> Unit =
+extern "js" fn dom_range_set_start_after(
+  range_self : Range,
+  node : Node,
+) -> Unit =
   #| (range_self, node) => range_self.setStartAfter(node)
 
 ///|
 /// Calls `Range.prototype.setStartAfter()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range/setStartAfter
-pub fn Range::set_start_after(self : Range, node : Node) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_range_set_start_after(self, node)
-    @JsRuntime.undefined()
-  }))
+pub fn Range::set_start_after(
+  self : Range,
+  node : Node,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_range_set_start_after(self, node)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_range_set_end_before(range_self : Range, node : Node) -> Unit =
+extern "js" fn dom_range_set_end_before(
+  range_self : Range,
+  node : Node,
+) -> Unit =
   #| (range_self, node) => range_self.setEndBefore(node)
 
 ///|
 /// Calls `Range.prototype.setEndBefore()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range/setEndBefore
-pub fn Range::set_end_before(self : Range, node : Node) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_range_set_end_before(self, node)
-    @JsRuntime.undefined()
-  }))
+pub fn Range::set_end_before(
+  self : Range,
+  node : Node,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_range_set_end_before(self, node)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -3319,25 +4400,38 @@ extern "js" fn dom_range_set_end_after(range_self : Range, node : Node) -> Unit 
 ///|
 /// Calls `Range.prototype.setEndAfter()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range/setEndAfter
-pub fn Range::set_end_after(self : Range, node : Node) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_range_set_end_after(self, node)
-    @JsRuntime.undefined()
-  }))
+pub fn Range::set_end_after(
+  self : Range,
+  node : Node,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_range_set_end_after(self, node)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_range_collapse(range_self : Range, to_start : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_range_collapse(
+  range_self : Range,
+  to_start : @JsRuntime.Any,
+) -> Unit =
   #| (range_self, to_start) => range_self.collapse(to_start)
 
 ///|
 /// Calls `Range.prototype.collapse()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range/collapse
-pub fn Range::collapse(self : Range, to_start? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_range_collapse(self, @JsRuntime.from_option_undef(to_start))
-    @JsRuntime.undefined()
-  }))
+pub fn Range::collapse(
+  self : Range,
+  to_start? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_range_collapse(self, @JsRuntime.from_option_undef(to_start))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -3347,25 +4441,38 @@ extern "js" fn dom_range_select_node(range_self : Range, node : Node) -> Unit =
 ///|
 /// Calls `Range.prototype.selectNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range/selectNode
-pub fn Range::select_node(self : Range, node : Node) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_range_select_node(self, node)
-    @JsRuntime.undefined()
-  }))
+pub fn Range::select_node(
+  self : Range,
+  node : Node,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_range_select_node(self, node)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_range_select_node_contents(range_self : Range, node : Node) -> Unit =
+extern "js" fn dom_range_select_node_contents(
+  range_self : Range,
+  node : Node,
+) -> Unit =
   #| (range_self, node) => range_self.selectNodeContents(node)
 
 ///|
 /// Calls `Range.prototype.selectNodeContents()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range/selectNodeContents
-pub fn Range::select_node_contents(self : Range, node : Node) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_range_select_node_contents(self, node)
-    @JsRuntime.undefined()
-  }))
+pub fn Range::select_node_contents(
+  self : Range,
+  node : Node,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_range_select_node_contents(self, node)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -3376,7 +4483,7 @@ extern "js" fn dom_range_const_start_to_start() -> @JsRuntime.Any =
 /// The constant `Range.START_TO_START`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range
-pub fn Range::start_to_start() -> Int raise @JsRuntime.JsError {
+pub fn Range::start_to_start() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_range_const_start_to_start())
 }
@@ -3389,7 +4496,7 @@ extern "js" fn dom_range_const_start_to_end() -> @JsRuntime.Any =
 /// The constant `Range.START_TO_END`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range
-pub fn Range::start_to_end() -> Int raise @JsRuntime.JsError {
+pub fn Range::start_to_end() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_range_const_start_to_end())
 }
@@ -3402,7 +4509,7 @@ extern "js" fn dom_range_const_end_to_end() -> @JsRuntime.Any =
 /// The constant `Range.END_TO_END`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range
-pub fn Range::end_to_end() -> Int raise @JsRuntime.JsError {
+pub fn Range::end_to_end() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_range_const_end_to_end())
 }
@@ -3415,20 +4522,36 @@ extern "js" fn dom_range_const_end_to_start() -> @JsRuntime.Any =
 /// The constant `Range.END_TO_START`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range
-pub fn Range::end_to_start() -> Int raise @JsRuntime.JsError {
+pub fn Range::end_to_start() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_range_const_end_to_start())
 }
 
 ///|
-extern "js" fn dom_range_compare_boundary_points(range_self : Range, how : Int, source_range : Range) -> @JsRuntime.Any =
+extern "js" fn dom_range_compare_boundary_points(
+  range_self : Range,
+  how : Int32,
+  source_range : Range,
+) -> @JsRuntime.Any =
   #| (range_self, how, source_range) => ((range_self.compareBoundaryPoints(how, source_range)) | 0)
 
 ///|
 /// Calls `Range.prototype.compareBoundaryPoints()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range/compareBoundaryPoints
-pub fn Range::compare_boundary_points(self : Range, how : Int, source_range : Range) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_range_compare_boundary_points(self, how, source_range)) })))
+pub fn Range::compare_boundary_points(
+  self : Range,
+  how : Int32,
+  source_range : Range,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          dom_range_compare_boundary_points(self, how, source_range),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
@@ -3439,21 +4562,31 @@ extern "js" fn dom_range_delete_contents(range_self : Range) -> Unit =
 /// Calls `Range.prototype.deleteContents()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range/deleteContents
 pub fn Range::delete_contents(self : Range) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_range_delete_contents(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_range_delete_contents(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_range_extract_contents(range_self : Range) -> DocumentFragment =
+extern "js" fn dom_range_extract_contents(
+  range_self : Range,
+) -> DocumentFragment =
   #| (range_self) => range_self.extractContents()
 
 ///|
 /// Calls `Range.prototype.extractContents()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range/extractContents
-pub fn Range::extract_contents(self : Range) -> DocumentFragment raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_range_extract_contents(self)) }))
+pub fn Range::extract_contents(
+  self : Range,
+) -> DocumentFragment raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_range_extract_contents(self))
+    }),
+  )
 }
 
 ///|
@@ -3463,8 +4596,14 @@ extern "js" fn dom_range_clone_contents(range_self : Range) -> DocumentFragment 
 ///|
 /// Calls `Range.prototype.cloneContents()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range/cloneContents
-pub fn Range::clone_contents(self : Range) -> DocumentFragment raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_range_clone_contents(self)) }))
+pub fn Range::clone_contents(
+  self : Range,
+) -> DocumentFragment raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_range_clone_contents(self))
+    }),
+  )
 }
 
 ///|
@@ -3474,25 +4613,38 @@ extern "js" fn dom_range_insert_node(range_self : Range, node : Node) -> Unit =
 ///|
 /// Calls `Range.prototype.insertNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range/insertNode
-pub fn Range::insert_node(self : Range, node : Node) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_range_insert_node(self, node)
-    @JsRuntime.undefined()
-  }))
+pub fn Range::insert_node(
+  self : Range,
+  node : Node,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_range_insert_node(self, node)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_range_surround_contents(range_self : Range, new_parent : Node) -> Unit =
+extern "js" fn dom_range_surround_contents(
+  range_self : Range,
+  new_parent : Node,
+) -> Unit =
   #| (range_self, new_parent) => range_self.surroundContents(new_parent)
 
 ///|
 /// Calls `Range.prototype.surroundContents()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range/surroundContents
-pub fn Range::surround_contents(self : Range, new_parent : Node) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_range_surround_contents(self, new_parent)
-    @JsRuntime.undefined()
-  }))
+pub fn Range::surround_contents(
+  self : Range,
+  new_parent : Node,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_range_surround_contents(self, new_parent)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -3503,7 +4655,9 @@ extern "js" fn dom_range_clone_range(range_self : Range) -> Range =
 /// Calls `Range.prototype.cloneRange()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range/cloneRange
 pub fn Range::clone_range(self : Range) -> Range raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_range_clone_range(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_range_clone_range(self)) }),
+  )
 }
 
 ///|
@@ -3514,77 +4668,142 @@ extern "js" fn dom_range_detach(range_self : Range) -> Unit =
 /// Calls `Range.prototype.detach()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range/detach
 pub fn Range::detach(self : Range) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_range_detach(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_range_detach(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_range_is_point_in_range(range_self : Range, node : Node, offset : Int) -> Bool =
+extern "js" fn dom_range_is_point_in_range(
+  range_self : Range,
+  node : Node,
+  offset : Int32,
+) -> Bool =
   #| (range_self, node, offset) => range_self.isPointInRange(node, offset)
 
 ///|
 /// Calls `Range.prototype.isPointInRange()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range/isPointInRange
-pub fn Range::is_point_in_range(self : Range, node : Node, offset : Int) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_range_is_point_in_range(self, node, offset)) }))
+pub fn Range::is_point_in_range(
+  self : Range,
+  node : Node,
+  offset : Int32,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_range_is_point_in_range(self, node, offset))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_range_compare_point(range_self : Range, node : Node, offset : Int) -> @JsRuntime.Any =
+extern "js" fn dom_range_compare_point(
+  range_self : Range,
+  node : Node,
+  offset : Int32,
+) -> @JsRuntime.Any =
   #| (range_self, node, offset) => ((range_self.comparePoint(node, offset)) | 0)
 
 ///|
 /// Calls `Range.prototype.comparePoint()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range/comparePoint
-pub fn Range::compare_point(self : Range, node : Node, offset : Int) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_range_compare_point(self, node, offset)) })))
+pub fn Range::compare_point(
+  self : Range,
+  node : Node,
+  offset : Int32,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_range_compare_point(self, node, offset))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_range_intersects_node(range_self : Range, node : Node) -> Bool =
+extern "js" fn dom_range_intersects_node(
+  range_self : Range,
+  node : Node,
+) -> Bool =
   #| (range_self, node) => range_self.intersectsNode(node)
 
 ///|
 /// Calls `Range.prototype.intersectsNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range/intersectsNode
-pub fn Range::intersects_node(self : Range, node : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_range_intersects_node(self, node)) }))
+pub fn Range::intersects_node(
+  self : Range,
+  node : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_range_intersects_node(self, node))
+    }),
+  )
 }
 
 // skip Range.stringifier: special stringifier
+
 ///|
-extern "js" fn dom_range_create_contextual_fragment(range_self : Range, string : String) -> DocumentFragment =
+extern "js" fn dom_range_create_contextual_fragment(
+  range_self : Range,
+  string : String,
+) -> DocumentFragment =
   #| (range_self, string) => range_self.createContextualFragment(string)
 
 ///|
 /// Calls `Range.prototype.createContextualFragment()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range/createContextualFragment
-pub fn Range::create_contextual_fragment(self : Range, string : String) -> DocumentFragment raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_range_create_contextual_fragment(self, string)) }))
+pub fn Range::create_contextual_fragment(
+  self : Range,
+  string : String,
+) -> DocumentFragment raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_range_create_contextual_fragment(self, string))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_range_get_client_rects(range_self : Range) -> @Geometry.DOMRectList =
+extern "js" fn dom_range_get_client_rects(
+  range_self : Range,
+) -> @Geometry.DOMRectList =
   #| (range_self) => range_self.getClientRects()
 
 ///|
 /// Calls `Range.prototype.getClientRects()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range/getClientRects
-pub fn Range::get_client_rects(self : Range) -> @Geometry.DOMRectList raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_range_get_client_rects(self)) }))
+pub fn Range::get_client_rects(
+  self : Range,
+) -> @Geometry.DOMRectList raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_range_get_client_rects(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_range_get_bounding_client_rect(range_self : Range) -> @Geometry.DOMRect =
+extern "js" fn dom_range_get_bounding_client_rect(
+  range_self : Range,
+) -> @Geometry.DOMRect =
   #| (range_self) => range_self.getBoundingClientRect()
 
 ///|
 /// Calls `Range.prototype.getBoundingClientRect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range/getBoundingClientRect
-pub fn Range::get_bounding_client_rect(self : Range) -> @Geometry.DOMRect raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_range_get_bounding_client_rect(self)) }))
+pub fn Range::get_bounding_client_rect(
+  self : Range,
+) -> @Geometry.DOMRect raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_range_get_bounding_client_rect(self))
+    }),
+  )
 }
 
 ///|
@@ -3616,7 +4835,7 @@ extern "js" fn dom_range_get_start_offset(range_self : Range) -> @JsRuntime.Any 
 ///|
 /// Reads `Range.prototype.startOffset`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range/startOffset
-pub fn Range::start_offset(self : Range) -> Int {
+pub fn Range::start_offset(self : Range) -> Int32 {
   @JsRuntime.to_int32(dom_range_get_start_offset(self))
 }
 
@@ -3627,7 +4846,7 @@ extern "js" fn dom_range_get_end_offset(range_self : Range) -> @JsRuntime.Any =
 ///|
 /// Reads `Range.prototype.endOffset`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Range/endOffset
-pub fn Range::end_offset(self : Range) -> Int {
+pub fn Range::end_offset(self : Range) -> Int32 {
   @JsRuntime.to_int32(dom_range_get_end_offset(self))
 }
 
@@ -3656,7 +4875,7 @@ pub fn Comment::as_any(self : Comment) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Comment` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment
-pub impl @JsRuntime.JsValue for Comment with as_any(self : Comment) {
+pub impl @JsRuntime.JsValue for Comment with fn as_any(self : Comment) {
   self.as_any()
 }
 
@@ -3668,7 +4887,7 @@ pub fn Comment::as_character_data(self : Comment) -> CharacterData = "%identity"
 ///|
 /// `Comment` inherits from `CharacterData`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment
-pub impl IsCharacterData for Comment with as_character_data(self : Comment) {
+pub impl IsCharacterData for Comment with fn as_character_data(self : Comment) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -3680,7 +4899,7 @@ pub fn Comment::as_node(self : Comment) -> Node = "%identity"
 ///|
 /// `Comment` inherits from `Node`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment
-pub impl IsNode for Comment with as_node(self : Comment) {
+pub impl IsNode for Comment with fn as_node(self : Comment) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -3692,8 +4911,17 @@ pub fn Comment::as_event_target(self : Comment) -> @Event.EventTarget = "%identi
 ///|
 /// Subscribe to `type_` events on this `Comment` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment
-pub fn Comment::on(self : Comment, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn Comment::on(
+  self : Comment,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -3728,7 +4956,11 @@ extern "js" fn dom_comment_new(data : @JsRuntime.Any) -> Comment =
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/Comment
 pub fn Comment::new(data? : String) -> Comment raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_comment_new(@JsRuntime.from_option_undef(data))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_comment_new(@JsRuntime.from_option_undef(data)))
+    }),
+  )
 }
 
 ///|
@@ -3743,7 +4975,10 @@ pub fn Comment::data(self : Comment) -> String {
 }
 
 ///|
-extern "js" fn dom_comment_set_data(comment_self : Comment, value : String) -> Unit =
+extern "js" fn dom_comment_set_data(
+  comment_self : Comment,
+  value : String,
+) -> Unit =
   #| (comment_self, value) => { comment_self.data = value; }
 
 ///|
@@ -3760,79 +4995,133 @@ extern "js" fn dom_comment_get_length(comment_self : Comment) -> @JsRuntime.Any 
 ///|
 /// Reads `Comment.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/length
-pub fn Comment::length(self : Comment) -> Int {
+pub fn Comment::length(self : Comment) -> Int32 {
   @JsRuntime.to_int32(dom_comment_get_length(self))
 }
 
 ///|
-extern "js" fn dom_comment_substring_data(comment_self : Comment, offset : Int, count : Int) -> String =
+extern "js" fn dom_comment_substring_data(
+  comment_self : Comment,
+  offset : Int32,
+  count : Int32,
+) -> String =
   #| (comment_self, offset, count) => comment_self.substringData(offset, count)
 
 ///|
 /// Calls `Comment.prototype.substringData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/substringData
-pub fn Comment::substring_data(self : Comment, offset : Int, count : Int) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_comment_substring_data(self, offset, count)) }))
+pub fn Comment::substring_data(
+  self : Comment,
+  offset : Int32,
+  count : Int32,
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_comment_substring_data(self, offset, count))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_append_data(comment_self : Comment, data : String) -> Unit =
+extern "js" fn dom_comment_append_data(
+  comment_self : Comment,
+  data : String,
+) -> Unit =
   #| (comment_self, data) => comment_self.appendData(data)
 
 ///|
 /// Calls `Comment.prototype.appendData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/appendData
-pub fn Comment::append_data(self : Comment, data : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_comment_append_data(self, data)
-    @JsRuntime.undefined()
-  }))
+pub fn Comment::append_data(
+  self : Comment,
+  data : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_comment_append_data(self, data)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_insert_data(comment_self : Comment, offset : Int, data : String) -> Unit =
+extern "js" fn dom_comment_insert_data(
+  comment_self : Comment,
+  offset : Int32,
+  data : String,
+) -> Unit =
   #| (comment_self, offset, data) => comment_self.insertData(offset, data)
 
 ///|
 /// Calls `Comment.prototype.insertData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/insertData
-pub fn Comment::insert_data(self : Comment, offset : Int, data : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_comment_insert_data(self, offset, data)
-    @JsRuntime.undefined()
-  }))
+pub fn Comment::insert_data(
+  self : Comment,
+  offset : Int32,
+  data : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_comment_insert_data(self, offset, data)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_delete_data(comment_self : Comment, offset : Int, count : Int) -> Unit =
+extern "js" fn dom_comment_delete_data(
+  comment_self : Comment,
+  offset : Int32,
+  count : Int32,
+) -> Unit =
   #| (comment_self, offset, count) => comment_self.deleteData(offset, count)
 
 ///|
 /// Calls `Comment.prototype.deleteData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/deleteData
-pub fn Comment::delete_data(self : Comment, offset : Int, count : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_comment_delete_data(self, offset, count)
-    @JsRuntime.undefined()
-  }))
+pub fn Comment::delete_data(
+  self : Comment,
+  offset : Int32,
+  count : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_comment_delete_data(self, offset, count)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_replace_data(comment_self : Comment, offset : Int, count : Int, data : String) -> Unit =
+extern "js" fn dom_comment_replace_data(
+  comment_self : Comment,
+  offset : Int32,
+  count : Int32,
+  data : String,
+) -> Unit =
   #| (comment_self, offset, count, data) => comment_self.replaceData(offset, count, data)
 
 ///|
 /// Calls `Comment.prototype.replaceData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/replaceData
-pub fn Comment::replace_data(self : Comment, offset : Int, count : Int, data : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_comment_replace_data(self, offset, count, data)
-    @JsRuntime.undefined()
-  }))
+pub fn Comment::replace_data(
+  self : Comment,
+  offset : Int32,
+  count : Int32,
+  data : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_comment_replace_data(self, offset, count, data)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_get_previous_element_sibling(comment_self : Comment) -> @JsRuntime.Any =
+extern "js" fn dom_comment_get_previous_element_sibling(
+  comment_self : Comment,
+) -> @JsRuntime.Any =
   #| (comment_self) => comment_self.previousElementSibling
 
 ///|
@@ -3843,7 +5132,9 @@ pub fn Comment::previous_element_sibling(self : Comment) -> Element? {
 }
 
 ///|
-extern "js" fn dom_comment_get_next_element_sibling(comment_self : Comment) -> @JsRuntime.Any =
+extern "js" fn dom_comment_get_next_element_sibling(
+  comment_self : Comment,
+) -> @JsRuntime.Any =
   #| (comment_self) => comment_self.nextElementSibling
 
 ///|
@@ -3854,7 +5145,11 @@ pub fn Comment::next_element_sibling(self : Comment) -> Element? {
 }
 
 ///|
-extern "js" fn dom_comment_before_html(comment_self : Comment, html : String, sanitizer : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_comment_before_html(
+  comment_self : Comment,
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Unit =
   #| (comment_self, html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -3864,15 +5159,29 @@ extern "js" fn dom_comment_before_html(comment_self : Comment, html : String, sa
 ///|
 /// Calls `Comment.prototype.beforeHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/beforeHTML
-pub fn Comment::before_html(self : Comment, html : String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_comment_before_html(self, html, @JsRuntime.from_option_undef(sanitizer))
-    @JsRuntime.undefined()
-  }))
+pub fn Comment::before_html(
+  self : Comment,
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_comment_before_html(
+        self,
+        html,
+        @JsRuntime.from_option_undef(sanitizer),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_after_html(comment_self : Comment, html : String, sanitizer : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_comment_after_html(
+  comment_self : Comment,
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Unit =
   #| (comment_self, html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -3882,15 +5191,29 @@ extern "js" fn dom_comment_after_html(comment_self : Comment, html : String, san
 ///|
 /// Calls `Comment.prototype.afterHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/afterHTML
-pub fn Comment::after_html(self : Comment, html : String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_comment_after_html(self, html, @JsRuntime.from_option_undef(sanitizer))
-    @JsRuntime.undefined()
-  }))
+pub fn Comment::after_html(
+  self : Comment,
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_comment_after_html(
+        self,
+        html,
+        @JsRuntime.from_option_undef(sanitizer),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_replace_with_html(comment_self : Comment, html : String, sanitizer : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_comment_replace_with_html(
+  comment_self : Comment,
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Unit =
   #| (comment_self, html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -3900,15 +5223,28 @@ extern "js" fn dom_comment_replace_with_html(comment_self : Comment, html : Stri
 ///|
 /// Calls `Comment.prototype.replaceWithHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/replaceWithHTML
-pub fn Comment::replace_with_html(self : Comment, html : String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_comment_replace_with_html(self, html, @JsRuntime.from_option_undef(sanitizer))
-    @JsRuntime.undefined()
-  }))
+pub fn Comment::replace_with_html(
+  self : Comment,
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_comment_replace_with_html(
+        self,
+        html,
+        @JsRuntime.from_option_undef(sanitizer),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_stream_before_html(comment_self : Comment, sanitizer : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_comment_stream_before_html(
+  comment_self : Comment,
+  sanitizer : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (comment_self, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -3918,12 +5254,27 @@ extern "js" fn dom_comment_stream_before_html(comment_self : Comment, sanitizer 
 ///|
 /// Calls `Comment.prototype.streamBeforeHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/streamBeforeHTML
-pub fn Comment::stream_before_html(self : Comment, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_comment_stream_before_html(self, @JsRuntime.from_option_undef(sanitizer))) }))
+pub fn Comment::stream_before_html(
+  self : Comment,
+  sanitizer? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_comment_stream_before_html(
+          self,
+          @JsRuntime.from_option_undef(sanitizer),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_stream_after_html(comment_self : Comment, sanitizer : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_comment_stream_after_html(
+  comment_self : Comment,
+  sanitizer : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (comment_self, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -3933,12 +5284,27 @@ extern "js" fn dom_comment_stream_after_html(comment_self : Comment, sanitizer :
 ///|
 /// Calls `Comment.prototype.streamAfterHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/streamAfterHTML
-pub fn Comment::stream_after_html(self : Comment, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_comment_stream_after_html(self, @JsRuntime.from_option_undef(sanitizer))) }))
+pub fn Comment::stream_after_html(
+  self : Comment,
+  sanitizer? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_comment_stream_after_html(
+          self,
+          @JsRuntime.from_option_undef(sanitizer),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_stream_replace_with_html(comment_self : Comment, sanitizer : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_comment_stream_replace_with_html(
+  comment_self : Comment,
+  sanitizer : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (comment_self, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -3948,125 +5314,257 @@ extern "js" fn dom_comment_stream_replace_with_html(comment_self : Comment, sani
 ///|
 /// Calls `Comment.prototype.streamReplaceWithHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/streamReplaceWithHTML
-pub fn Comment::stream_replace_with_html(self : Comment, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_comment_stream_replace_with_html(self, @JsRuntime.from_option_undef(sanitizer))) }))
+pub fn Comment::stream_replace_with_html(
+  self : Comment,
+  sanitizer? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_comment_stream_replace_with_html(
+          self,
+          @JsRuntime.from_option_undef(sanitizer),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_before_html_unsafe(comment_self : Comment, html : String, options : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_comment_before_html_unsafe(
+  comment_self : Comment,
+  html : String,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (comment_self, html, options) => comment_self.beforeHTMLUnsafe(html, options)
 
 ///|
 /// Calls `Comment.prototype.beforeHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/beforeHTMLUnsafe
-pub fn Comment::before_html_unsafe(self : Comment, html : String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_comment_before_html_unsafe(self, html, @JsRuntime.from_option_undef(options))
-    @JsRuntime.undefined()
-  }))
+pub fn Comment::before_html_unsafe(
+  self : Comment,
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_comment_before_html_unsafe(
+        self,
+        html,
+        @JsRuntime.from_option_undef(options),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_after_html_unsafe(comment_self : Comment, html : String, options : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_comment_after_html_unsafe(
+  comment_self : Comment,
+  html : String,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (comment_self, html, options) => comment_self.afterHTMLUnsafe(html, options)
 
 ///|
 /// Calls `Comment.prototype.afterHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/afterHTMLUnsafe
-pub fn Comment::after_html_unsafe(self : Comment, html : String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_comment_after_html_unsafe(self, html, @JsRuntime.from_option_undef(options))
-    @JsRuntime.undefined()
-  }))
+pub fn Comment::after_html_unsafe(
+  self : Comment,
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_comment_after_html_unsafe(
+        self,
+        html,
+        @JsRuntime.from_option_undef(options),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_replace_with_html_unsafe(comment_self : Comment, html : String, options : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_comment_replace_with_html_unsafe(
+  comment_self : Comment,
+  html : String,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (comment_self, html, options) => comment_self.replaceWithHTMLUnsafe(html, options)
 
 ///|
 /// Calls `Comment.prototype.replaceWithHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/replaceWithHTMLUnsafe
-pub fn Comment::replace_with_html_unsafe(self : Comment, html : String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_comment_replace_with_html_unsafe(self, html, @JsRuntime.from_option_undef(options))
-    @JsRuntime.undefined()
-  }))
+pub fn Comment::replace_with_html_unsafe(
+  self : Comment,
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_comment_replace_with_html_unsafe(
+        self,
+        html,
+        @JsRuntime.from_option_undef(options),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_stream_before_html_unsafe(comment_self : Comment, options : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_comment_stream_before_html_unsafe(
+  comment_self : Comment,
+  options : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (comment_self, options) => comment_self.streamBeforeHTMLUnsafe(options)
 
 ///|
 /// Calls `Comment.prototype.streamBeforeHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/streamBeforeHTMLUnsafe
-pub fn Comment::stream_before_html_unsafe(self : Comment, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_comment_stream_before_html_unsafe(self, @JsRuntime.from_option_undef(options))) }))
+pub fn Comment::stream_before_html_unsafe(
+  self : Comment,
+  options? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_comment_stream_before_html_unsafe(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_stream_after_html_unsafe(comment_self : Comment, options : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_comment_stream_after_html_unsafe(
+  comment_self : Comment,
+  options : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (comment_self, options) => comment_self.streamAfterHTMLUnsafe(options)
 
 ///|
 /// Calls `Comment.prototype.streamAfterHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/streamAfterHTMLUnsafe
-pub fn Comment::stream_after_html_unsafe(self : Comment, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_comment_stream_after_html_unsafe(self, @JsRuntime.from_option_undef(options))) }))
+pub fn Comment::stream_after_html_unsafe(
+  self : Comment,
+  options? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_comment_stream_after_html_unsafe(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_stream_replace_with_html_unsafe(comment_self : Comment, options : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_comment_stream_replace_with_html_unsafe(
+  comment_self : Comment,
+  options : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (comment_self, options) => comment_self.streamReplaceWithHTMLUnsafe(options)
 
 ///|
 /// Calls `Comment.prototype.streamReplaceWithHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/streamReplaceWithHTMLUnsafe
-pub fn Comment::stream_replace_with_html_unsafe(self : Comment, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_comment_stream_replace_with_html_unsafe(self, @JsRuntime.from_option_undef(options))) }))
+pub fn Comment::stream_replace_with_html_unsafe(
+  self : Comment,
+  options? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_comment_stream_replace_with_html_unsafe(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_before(comment_self : Comment, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_comment_before(
+  comment_self : Comment,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (comment_self, nodes) => comment_self.before(...nodes)
 
 ///|
 /// Calls `Comment.prototype.before()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/before
-pub fn Comment::before(self : Comment, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_comment_before(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn Comment::before(
+  self : Comment,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_comment_before(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_after(comment_self : Comment, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_comment_after(
+  comment_self : Comment,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (comment_self, nodes) => comment_self.after(...nodes)
 
 ///|
 /// Calls `Comment.prototype.after()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/after
-pub fn Comment::after(self : Comment, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_comment_after(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn Comment::after(
+  self : Comment,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_comment_after(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_replace_with(comment_self : Comment, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_comment_replace_with(
+  comment_self : Comment,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (comment_self, nodes) => comment_self.replaceWith(...nodes)
 
 ///|
 /// Calls `Comment.prototype.replaceWith()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/replaceWith
-pub fn Comment::replace_with(self : Comment, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_comment_replace_with(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn Comment::replace_with(
+  self : Comment,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_comment_replace_with(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -4077,20 +5575,24 @@ extern "js" fn dom_comment_remove(comment_self : Comment) -> Unit =
 /// Calls `Comment.prototype.remove()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/remove
 pub fn Comment::remove(self : Comment) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_comment_remove(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_comment_remove(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_get_node_type(comment_self : Comment) -> @JsRuntime.Any =
+extern "js" fn dom_comment_get_node_type(
+  comment_self : Comment,
+) -> @JsRuntime.Any =
   #| (comment_self) => ((comment_self.nodeType) | 0)
 
 ///|
 /// Reads `Comment.prototype.nodeType`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/nodeType
-pub fn Comment::node_type(self : Comment) -> Int {
+pub fn Comment::node_type(self : Comment) -> Int32 {
   @JsRuntime.to_int32(dom_comment_get_node_type(self))
 }
 
@@ -4128,7 +5630,9 @@ pub fn Comment::is_connected(self : Comment) -> Bool {
 }
 
 ///|
-extern "js" fn dom_comment_get_owner_document(comment_self : Comment) -> @JsRuntime.Any =
+extern "js" fn dom_comment_get_owner_document(
+  comment_self : Comment,
+) -> @JsRuntime.Any =
   #| (comment_self) => comment_self.ownerDocument
 
 ///|
@@ -4139,7 +5643,10 @@ pub fn Comment::owner_document(self : Comment) -> Document? {
 }
 
 ///|
-extern "js" fn dom_comment_get_root_node(comment_self : Comment, composed : @JsRuntime.Any) -> Node =
+extern "js" fn dom_comment_get_root_node(
+  comment_self : Comment,
+  composed : @JsRuntime.Any,
+) -> Node =
   #| (comment_self, composed) => {
   #|   let _i;
   #|   if (composed !== undefined) (_i || (_i = {})).composed = composed;
@@ -4149,12 +5656,23 @@ extern "js" fn dom_comment_get_root_node(comment_self : Comment, composed : @JsR
 ///|
 /// Calls `Comment.prototype.getRootNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/getRootNode
-pub fn Comment::get_root_node(self : Comment, composed? : Bool) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_comment_get_root_node(self, @JsRuntime.from_option_undef(composed))) }))
+pub fn Comment::get_root_node(
+  self : Comment,
+  composed? : Bool,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_comment_get_root_node(self, @JsRuntime.from_option_undef(composed)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_get_parent_node(comment_self : Comment) -> @JsRuntime.Any =
+extern "js" fn dom_comment_get_parent_node(
+  comment_self : Comment,
+) -> @JsRuntime.Any =
   #| (comment_self) => comment_self.parentNode
 
 ///|
@@ -4165,7 +5683,9 @@ pub fn Comment::parent_node(self : Comment) -> Node? {
 }
 
 ///|
-extern "js" fn dom_comment_get_parent_element(comment_self : Comment) -> @JsRuntime.Any =
+extern "js" fn dom_comment_get_parent_element(
+  comment_self : Comment,
+) -> @JsRuntime.Any =
   #| (comment_self) => comment_self.parentElement
 
 ///|
@@ -4182,8 +5702,14 @@ extern "js" fn dom_comment_has_child_nodes(comment_self : Comment) -> Bool =
 ///|
 /// Calls `Comment.prototype.hasChildNodes()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/hasChildNodes
-pub fn Comment::has_child_nodes(self : Comment) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_comment_has_child_nodes(self)) }))
+pub fn Comment::has_child_nodes(
+  self : Comment,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_comment_has_child_nodes(self))
+    }),
+  )
 }
 
 ///|
@@ -4198,7 +5724,9 @@ pub fn Comment::child_nodes(self : Comment) -> NodeList {
 }
 
 ///|
-extern "js" fn dom_comment_get_first_child(comment_self : Comment) -> @JsRuntime.Any =
+extern "js" fn dom_comment_get_first_child(
+  comment_self : Comment,
+) -> @JsRuntime.Any =
   #| (comment_self) => comment_self.firstChild
 
 ///|
@@ -4209,7 +5737,9 @@ pub fn Comment::first_child(self : Comment) -> Node? {
 }
 
 ///|
-extern "js" fn dom_comment_get_last_child(comment_self : Comment) -> @JsRuntime.Any =
+extern "js" fn dom_comment_get_last_child(
+  comment_self : Comment,
+) -> @JsRuntime.Any =
   #| (comment_self) => comment_self.lastChild
 
 ///|
@@ -4220,7 +5750,9 @@ pub fn Comment::last_child(self : Comment) -> Node? {
 }
 
 ///|
-extern "js" fn dom_comment_get_previous_sibling(comment_self : Comment) -> @JsRuntime.Any =
+extern "js" fn dom_comment_get_previous_sibling(
+  comment_self : Comment,
+) -> @JsRuntime.Any =
   #| (comment_self) => comment_self.previousSibling
 
 ///|
@@ -4231,7 +5763,9 @@ pub fn Comment::previous_sibling(self : Comment) -> Node? {
 }
 
 ///|
-extern "js" fn dom_comment_get_next_sibling(comment_self : Comment) -> @JsRuntime.Any =
+extern "js" fn dom_comment_get_next_sibling(
+  comment_self : Comment,
+) -> @JsRuntime.Any =
   #| (comment_self) => comment_self.nextSibling
 
 ///|
@@ -4242,7 +5776,9 @@ pub fn Comment::next_sibling(self : Comment) -> Node? {
 }
 
 ///|
-extern "js" fn dom_comment_get_node_value(comment_self : Comment) -> @JsRuntime.Any =
+extern "js" fn dom_comment_get_node_value(
+  comment_self : Comment,
+) -> @JsRuntime.Any =
   #| (comment_self) => comment_self.nodeValue
 
 ///|
@@ -4253,7 +5789,10 @@ pub fn Comment::node_value(self : Comment) -> String? {
 }
 
 ///|
-extern "js" fn dom_comment_set_node_value(comment_self : Comment, value : String) -> Unit =
+extern "js" fn dom_comment_set_node_value(
+  comment_self : Comment,
+  value : String,
+) -> Unit =
   #| (comment_self, value) => { comment_self.nodeValue = value; }
 
 ///|
@@ -4264,7 +5803,9 @@ pub fn Comment::set_node_value(self : Comment, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_comment_get_text_content(comment_self : Comment) -> @JsRuntime.Any =
+extern "js" fn dom_comment_get_text_content(
+  comment_self : Comment,
+) -> @JsRuntime.Any =
   #| (comment_self) => comment_self.textContent
 
 ///|
@@ -4275,7 +5816,10 @@ pub fn Comment::text_content(self : Comment) -> String? {
 }
 
 ///|
-extern "js" fn dom_comment_set_text_content(comment_self : Comment, value : String) -> Unit =
+extern "js" fn dom_comment_set_text_content(
+  comment_self : Comment,
+  value : String,
+) -> Unit =
   #| (comment_self, value) => { comment_self.textContent = value; }
 
 ///|
@@ -4293,146 +5837,288 @@ extern "js" fn dom_comment_normalize(comment_self : Comment) -> Unit =
 /// Calls `Comment.prototype.normalize()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/normalize
 pub fn Comment::normalize(self : Comment) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_comment_normalize(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_comment_normalize(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_clone_node(comment_self : Comment, subtree : @JsRuntime.Any) -> Node =
+extern "js" fn dom_comment_clone_node(
+  comment_self : Comment,
+  subtree : @JsRuntime.Any,
+) -> Node =
   #| (comment_self, subtree) => comment_self.cloneNode(subtree)
 
 ///|
 /// Calls `Comment.prototype.cloneNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/cloneNode
-pub fn Comment::clone_node(self : Comment, subtree? : Bool) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_comment_clone_node(self, @JsRuntime.from_option_undef(subtree))) }))
+pub fn Comment::clone_node(
+  self : Comment,
+  subtree? : Bool,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_comment_clone_node(self, @JsRuntime.from_option_undef(subtree)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_is_equal_node(comment_self : Comment, other_node : Node) -> Bool =
+extern "js" fn dom_comment_is_equal_node(
+  comment_self : Comment,
+  other_node : Node,
+) -> Bool =
   #| (comment_self, other_node) => comment_self.isEqualNode(other_node)
 
 ///|
 /// Calls `Comment.prototype.isEqualNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/isEqualNode
-pub fn Comment::is_equal_node(self : Comment, other_node : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_comment_is_equal_node(self, other_node)) }))
+pub fn Comment::is_equal_node(
+  self : Comment,
+  other_node : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_comment_is_equal_node(self, other_node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_is_same_node(comment_self : Comment, other_node : Node) -> Bool =
+extern "js" fn dom_comment_is_same_node(
+  comment_self : Comment,
+  other_node : Node,
+) -> Bool =
   #| (comment_self, other_node) => comment_self.isSameNode(other_node)
 
 ///|
 /// Calls `Comment.prototype.isSameNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/isSameNode
-pub fn Comment::is_same_node(self : Comment, other_node : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_comment_is_same_node(self, other_node)) }))
+pub fn Comment::is_same_node(
+  self : Comment,
+  other_node : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_comment_is_same_node(self, other_node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_compare_document_position(comment_self : Comment, other : Node) -> @JsRuntime.Any =
+extern "js" fn dom_comment_compare_document_position(
+  comment_self : Comment,
+  other : Node,
+) -> @JsRuntime.Any =
   #| (comment_self, other) => ((comment_self.compareDocumentPosition(other)) | 0)
 
 ///|
 /// Calls `Comment.prototype.compareDocumentPosition()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/compareDocumentPosition
-pub fn Comment::compare_document_position(self : Comment, other : Node) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_comment_compare_document_position(self, other)) })))
+pub fn Comment::compare_document_position(
+  self : Comment,
+  other : Node,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_comment_compare_document_position(self, other))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_contains(comment_self : Comment, other : Node) -> Bool =
+extern "js" fn dom_comment_contains(
+  comment_self : Comment,
+  other : Node,
+) -> Bool =
   #| (comment_self, other) => comment_self.contains(other)
 
 ///|
 /// Calls `Comment.prototype.contains()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/contains
-pub fn Comment::contains(self : Comment, other : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_comment_contains(self, other)) }))
+pub fn Comment::contains(
+  self : Comment,
+  other : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_comment_contains(self, other))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_lookup_prefix(comment_self : Comment, namespace_ : String) -> @JsRuntime.Any =
+extern "js" fn dom_comment_lookup_prefix(
+  comment_self : Comment,
+  namespace_ : String,
+) -> @JsRuntime.Any =
   #| (comment_self, namespace_) => comment_self.lookupPrefix(namespace_)
 
 ///|
 /// Calls `Comment.prototype.lookupPrefix()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/lookupPrefix
-pub fn Comment::lookup_prefix(self : Comment, namespace_ : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_comment_lookup_prefix(self, namespace_)) })))
+pub fn Comment::lookup_prefix(
+  self : Comment,
+  namespace_ : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_comment_lookup_prefix(self, namespace_))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_lookup_namespace_uri(comment_self : Comment, prefix : String) -> @JsRuntime.Any =
+extern "js" fn dom_comment_lookup_namespace_uri(
+  comment_self : Comment,
+  prefix : String,
+) -> @JsRuntime.Any =
   #| (comment_self, prefix) => comment_self.lookupNamespaceURI(prefix)
 
 ///|
 /// Calls `Comment.prototype.lookupNamespaceURI()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/lookupNamespaceURI
-pub fn Comment::lookup_namespace_uri(self : Comment, prefix : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_comment_lookup_namespace_uri(self, prefix)) })))
+pub fn Comment::lookup_namespace_uri(
+  self : Comment,
+  prefix : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_comment_lookup_namespace_uri(self, prefix))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_is_default_namespace(comment_self : Comment, namespace_ : String) -> Bool =
+extern "js" fn dom_comment_is_default_namespace(
+  comment_self : Comment,
+  namespace_ : String,
+) -> Bool =
   #| (comment_self, namespace_) => comment_self.isDefaultNamespace(namespace_)
 
 ///|
 /// Calls `Comment.prototype.isDefaultNamespace()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/isDefaultNamespace
-pub fn Comment::is_default_namespace(self : Comment, namespace_ : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_comment_is_default_namespace(self, namespace_)) }))
+pub fn Comment::is_default_namespace(
+  self : Comment,
+  namespace_ : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_comment_is_default_namespace(self, namespace_))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_insert_before(comment_self : Comment, node : Node, child : Node) -> Node =
+extern "js" fn dom_comment_insert_before(
+  comment_self : Comment,
+  node : Node,
+  child : Node,
+) -> Node =
   #| (comment_self, node, child) => comment_self.insertBefore(node, child)
 
 ///|
 /// Calls `Comment.prototype.insertBefore()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/insertBefore
-pub fn Comment::insert_before(self : Comment, node : Node, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_comment_insert_before(self, node, child)) }))
+pub fn Comment::insert_before(
+  self : Comment,
+  node : Node,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_comment_insert_before(self, node, child))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_append_child(comment_self : Comment, node : Node) -> Node =
+extern "js" fn dom_comment_append_child(
+  comment_self : Comment,
+  node : Node,
+) -> Node =
   #| (comment_self, node) => comment_self.appendChild(node)
 
 ///|
 /// Calls `Comment.prototype.appendChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/appendChild
-pub fn Comment::append_child(self : Comment, node : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_comment_append_child(self, node)) }))
+pub fn Comment::append_child(
+  self : Comment,
+  node : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_comment_append_child(self, node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_replace_child(comment_self : Comment, node : Node, child : Node) -> Node =
+extern "js" fn dom_comment_replace_child(
+  comment_self : Comment,
+  node : Node,
+  child : Node,
+) -> Node =
   #| (comment_self, node, child) => comment_self.replaceChild(node, child)
 
 ///|
 /// Calls `Comment.prototype.replaceChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/replaceChild
-pub fn Comment::replace_child(self : Comment, node : Node, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_comment_replace_child(self, node, child)) }))
+pub fn Comment::replace_child(
+  self : Comment,
+  node : Node,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_comment_replace_child(self, node, child))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_remove_child(comment_self : Comment, child : Node) -> Node =
+extern "js" fn dom_comment_remove_child(
+  comment_self : Comment,
+  child : Node,
+) -> Node =
   #| (comment_self, child) => comment_self.removeChild(child)
 
 ///|
 /// Calls `Comment.prototype.removeChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/removeChild
-pub fn Comment::remove_child(self : Comment, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_comment_remove_child(self, child)) }))
+pub fn Comment::remove_child(
+  self : Comment,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_comment_remove_child(self, child))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_add_event_listener(comment_self : Comment, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_comment_add_event_listener(
+  comment_self : Comment,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (comment_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4445,15 +6131,38 @@ extern "js" fn dom_comment_add_event_listener(comment_self : Comment, type_ : St
 ///|
 /// Calls `Comment.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/addEventListener
-pub fn Comment::add_event_listener(self : Comment, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_comment_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn Comment::add_event_listener(
+  self : Comment,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_comment_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_remove_event_listener(comment_self : Comment, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_comment_remove_event_listener(
+  comment_self : Comment,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (comment_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4463,22 +6172,44 @@ extern "js" fn dom_comment_remove_event_listener(comment_self : Comment, type_ :
 ///|
 /// Calls `Comment.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/removeEventListener
-pub fn Comment::remove_event_listener(self : Comment, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_comment_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn Comment::remove_event_listener(
+  self : Comment,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_comment_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_comment_dispatch_event(comment_self : Comment, event : @Event.Event) -> Bool =
+extern "js" fn dom_comment_dispatch_event(
+  comment_self : Comment,
+  event : @Event.Event,
+) -> Bool =
   #| (comment_self, event) => comment_self.dispatchEvent(event)
 
 ///|
 /// Calls `Comment.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/dispatchEvent
-pub fn Comment::dispatch_event(self : Comment, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_comment_dispatch_event(self, event)) }))
+pub fn Comment::dispatch_event(
+  self : Comment,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_comment_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -4495,7 +6226,7 @@ pub fn Element::as_any(self : Element) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Element` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element
-pub impl @JsRuntime.JsValue for Element with as_any(self : Element) {
+pub impl @JsRuntime.JsValue for Element with fn as_any(self : Element) {
   self.as_any()
 }
 
@@ -4507,7 +6238,7 @@ pub fn Element::as_node(self : Element) -> Node = "%identity"
 ///|
 /// `Element` inherits from `Node`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element
-pub impl IsNode for Element with as_node(self : Element) {
+pub impl IsNode for Element with fn as_node(self : Element) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -4533,7 +6264,9 @@ pub fn[S : @JsRuntime.JsValue] Element::cast(value : S) -> Element? {
 }
 
 ///|
-extern "js" fn dom_element_get_namespace_uri(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_namespace_uri(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.namespaceURI
 
 ///|
@@ -4588,7 +6321,10 @@ pub fn Element::id(self : Element) -> String {
 }
 
 ///|
-extern "js" fn dom_element_set_id(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_id(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.id = value; }
 
 ///|
@@ -4610,7 +6346,10 @@ pub fn Element::class_name(self : Element) -> String {
 }
 
 ///|
-extern "js" fn dom_element_set_class_name(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_class_name(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.className = value; }
 
 ///|
@@ -4621,7 +6360,9 @@ pub fn Element::set_class_name(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_class_list(element_self : Element) -> DOMTokenList =
+extern "js" fn dom_element_get_class_list(
+  element_self : Element,
+) -> DOMTokenList =
   #| (element_self) => element_self.classList
 
 ///|
@@ -4643,7 +6384,10 @@ pub fn Element::slot(self : Element) -> String {
 }
 
 ///|
-extern "js" fn dom_element_set_slot(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_slot(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.slot = value; }
 
 ///|
@@ -4661,11 +6405,17 @@ extern "js" fn dom_element_has_attributes(element_self : Element) -> Bool =
 /// Calls `Element.prototype.hasAttributes()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/hasAttributes
 pub fn Element::has_attributes(self : Element) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_has_attributes(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_element_has_attributes(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_get_attributes(element_self : Element) -> NamedNodeMap =
+extern "js" fn dom_element_get_attributes(
+  element_self : Element,
+) -> NamedNodeMap =
   #| (element_self) => element_self.attributes
 
 ///|
@@ -4676,184 +6426,374 @@ pub fn Element::attributes(self : Element) -> NamedNodeMap {
 }
 
 ///|
-extern "js" fn dom_element_get_attribute_names(element_self : Element) -> FixedArray[String] =
+extern "js" fn dom_element_get_attribute_names(
+  element_self : Element,
+) -> FixedArray[String] =
   #| (element_self) => element_self.getAttributeNames()
 
 ///|
 /// Calls `Element.prototype.getAttributeNames()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/getAttributeNames
-pub fn Element::get_attribute_names(self : Element) -> Array[String] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_get_attribute_names(self)) })))
+pub fn Element::get_attribute_names(
+  self : Element,
+) -> Array[String] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_element_get_attribute_names(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_element_get_attribute(element_self : Element, qualified_name : String) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_attribute(
+  element_self : Element,
+  qualified_name : String,
+) -> @JsRuntime.Any =
   #| (element_self, qualified_name) => element_self.getAttribute(qualified_name)
 
 ///|
 /// Calls `Element.prototype.getAttribute()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/getAttribute
-pub fn Element::get_attribute(self : Element, qualified_name : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_get_attribute(self, qualified_name)) })))
+pub fn Element::get_attribute(
+  self : Element,
+  qualified_name : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_element_get_attribute(self, qualified_name))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_element_get_attribute_ns(element_self : Element, namespace_ : String, local_name : String) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_attribute_ns(
+  element_self : Element,
+  namespace_ : String,
+  local_name : String,
+) -> @JsRuntime.Any =
   #| (element_self, namespace_, local_name) => element_self.getAttributeNS(namespace_, local_name)
 
 ///|
 /// Calls `Element.prototype.getAttributeNS()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/getAttributeNS
-pub fn Element::get_attribute_ns(self : Element, namespace_ : String, local_name : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_get_attribute_ns(self, namespace_, local_name)) })))
+pub fn Element::get_attribute_ns(
+  self : Element,
+  namespace_ : String,
+  local_name : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          dom_element_get_attribute_ns(self, namespace_, local_name),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_element_set_attribute(element_self : Element, qualified_name : String, value : String) -> Unit =
+extern "js" fn dom_element_set_attribute(
+  element_self : Element,
+  qualified_name : String,
+  value : String,
+) -> Unit =
   #| (element_self, qualified_name, value) => element_self.setAttribute(qualified_name, value)
 
 ///|
 /// Calls `Element.prototype.setAttribute()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/setAttribute
-pub fn Element::set_attribute(self : Element, qualified_name : String, value : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_set_attribute(self, qualified_name, value)
-    @JsRuntime.undefined()
-  }))
+pub fn Element::set_attribute(
+  self : Element,
+  qualified_name : String,
+  value : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_set_attribute(self, qualified_name, value)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_set_attribute_ns(element_self : Element, namespace_ : String, qualified_name : String, value : String) -> Unit =
+extern "js" fn dom_element_set_attribute_ns(
+  element_self : Element,
+  namespace_ : String,
+  qualified_name : String,
+  value : String,
+) -> Unit =
   #| (element_self, namespace_, qualified_name, value) => element_self.setAttributeNS(namespace_, qualified_name, value)
 
 ///|
 /// Calls `Element.prototype.setAttributeNS()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/setAttributeNS
-pub fn Element::set_attribute_ns(self : Element, namespace_ : String, qualified_name : String, value : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_set_attribute_ns(self, namespace_, qualified_name, value)
-    @JsRuntime.undefined()
-  }))
+pub fn Element::set_attribute_ns(
+  self : Element,
+  namespace_ : String,
+  qualified_name : String,
+  value : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_set_attribute_ns(self, namespace_, qualified_name, value)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_remove_attribute(element_self : Element, qualified_name : String) -> Unit =
+extern "js" fn dom_element_remove_attribute(
+  element_self : Element,
+  qualified_name : String,
+) -> Unit =
   #| (element_self, qualified_name) => element_self.removeAttribute(qualified_name)
 
 ///|
 /// Calls `Element.prototype.removeAttribute()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/removeAttribute
-pub fn Element::remove_attribute(self : Element, qualified_name : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_remove_attribute(self, qualified_name)
-    @JsRuntime.undefined()
-  }))
+pub fn Element::remove_attribute(
+  self : Element,
+  qualified_name : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_remove_attribute(self, qualified_name)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_remove_attribute_ns(element_self : Element, namespace_ : String, local_name : String) -> Unit =
+extern "js" fn dom_element_remove_attribute_ns(
+  element_self : Element,
+  namespace_ : String,
+  local_name : String,
+) -> Unit =
   #| (element_self, namespace_, local_name) => element_self.removeAttributeNS(namespace_, local_name)
 
 ///|
 /// Calls `Element.prototype.removeAttributeNS()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/removeAttributeNS
-pub fn Element::remove_attribute_ns(self : Element, namespace_ : String, local_name : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_remove_attribute_ns(self, namespace_, local_name)
-    @JsRuntime.undefined()
-  }))
+pub fn Element::remove_attribute_ns(
+  self : Element,
+  namespace_ : String,
+  local_name : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_remove_attribute_ns(self, namespace_, local_name)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_toggle_attribute(element_self : Element, qualified_name : String, force : @JsRuntime.Any) -> Bool =
+extern "js" fn dom_element_toggle_attribute(
+  element_self : Element,
+  qualified_name : String,
+  force : @JsRuntime.Any,
+) -> Bool =
   #| (element_self, qualified_name, force) => element_self.toggleAttribute(qualified_name, force)
 
 ///|
 /// Calls `Element.prototype.toggleAttribute()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/toggleAttribute
-pub fn Element::toggle_attribute(self : Element, qualified_name : String, force? : Bool) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_toggle_attribute(self, qualified_name, @JsRuntime.from_option_undef(force))) }))
+pub fn Element::toggle_attribute(
+  self : Element,
+  qualified_name : String,
+  force? : Bool,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_element_toggle_attribute(
+          self,
+          qualified_name,
+          @JsRuntime.from_option_undef(force),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_has_attribute(element_self : Element, qualified_name : String) -> Bool =
+extern "js" fn dom_element_has_attribute(
+  element_self : Element,
+  qualified_name : String,
+) -> Bool =
   #| (element_self, qualified_name) => element_self.hasAttribute(qualified_name)
 
 ///|
 /// Calls `Element.prototype.hasAttribute()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/hasAttribute
-pub fn Element::has_attribute(self : Element, qualified_name : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_has_attribute(self, qualified_name)) }))
+pub fn Element::has_attribute(
+  self : Element,
+  qualified_name : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_element_has_attribute(self, qualified_name))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_has_attribute_ns(element_self : Element, namespace_ : String, local_name : String) -> Bool =
+extern "js" fn dom_element_has_attribute_ns(
+  element_self : Element,
+  namespace_ : String,
+  local_name : String,
+) -> Bool =
   #| (element_self, namespace_, local_name) => element_self.hasAttributeNS(namespace_, local_name)
 
 ///|
 /// Calls `Element.prototype.hasAttributeNS()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/hasAttributeNS
-pub fn Element::has_attribute_ns(self : Element, namespace_ : String, local_name : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_has_attribute_ns(self, namespace_, local_name)) }))
+pub fn Element::has_attribute_ns(
+  self : Element,
+  namespace_ : String,
+  local_name : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_element_has_attribute_ns(self, namespace_, local_name),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_get_attribute_node(element_self : Element, qualified_name : String) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_attribute_node(
+  element_self : Element,
+  qualified_name : String,
+) -> @JsRuntime.Any =
   #| (element_self, qualified_name) => element_self.getAttributeNode(qualified_name)
 
 ///|
 /// Calls `Element.prototype.getAttributeNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/getAttributeNode
-pub fn Element::get_attribute_node(self : Element, qualified_name : String) -> Attr? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_get_attribute_node(self, qualified_name)) })))
+pub fn Element::get_attribute_node(
+  self : Element,
+  qualified_name : String,
+) -> Attr? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_element_get_attribute_node(self, qualified_name))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_element_get_attribute_node_ns(element_self : Element, namespace_ : String, local_name : String) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_attribute_node_ns(
+  element_self : Element,
+  namespace_ : String,
+  local_name : String,
+) -> @JsRuntime.Any =
   #| (element_self, namespace_, local_name) => element_self.getAttributeNodeNS(namespace_, local_name)
 
 ///|
 /// Calls `Element.prototype.getAttributeNodeNS()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/getAttributeNodeNS
-pub fn Element::get_attribute_node_ns(self : Element, namespace_ : String, local_name : String) -> Attr? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_get_attribute_node_ns(self, namespace_, local_name)) })))
+pub fn Element::get_attribute_node_ns(
+  self : Element,
+  namespace_ : String,
+  local_name : String,
+) -> Attr? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          dom_element_get_attribute_node_ns(self, namespace_, local_name),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_element_set_attribute_node(element_self : Element, attr : Attr) -> @JsRuntime.Any =
+extern "js" fn dom_element_set_attribute_node(
+  element_self : Element,
+  attr : Attr,
+) -> @JsRuntime.Any =
   #| (element_self, attr) => element_self.setAttributeNode(attr)
 
 ///|
 /// Calls `Element.prototype.setAttributeNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/setAttributeNode
-pub fn Element::set_attribute_node(self : Element, attr : Attr) -> Attr? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_set_attribute_node(self, attr)) })))
+pub fn Element::set_attribute_node(
+  self : Element,
+  attr : Attr,
+) -> Attr? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_element_set_attribute_node(self, attr))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_element_set_attribute_node_ns(element_self : Element, attr : Attr) -> @JsRuntime.Any =
+extern "js" fn dom_element_set_attribute_node_ns(
+  element_self : Element,
+  attr : Attr,
+) -> @JsRuntime.Any =
   #| (element_self, attr) => element_self.setAttributeNodeNS(attr)
 
 ///|
 /// Calls `Element.prototype.setAttributeNodeNS()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/setAttributeNodeNS
-pub fn Element::set_attribute_node_ns(self : Element, attr : Attr) -> Attr? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_set_attribute_node_ns(self, attr)) })))
+pub fn Element::set_attribute_node_ns(
+  self : Element,
+  attr : Attr,
+) -> Attr? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_element_set_attribute_node_ns(self, attr))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_element_remove_attribute_node(element_self : Element, attr : Attr) -> Attr =
+extern "js" fn dom_element_remove_attribute_node(
+  element_self : Element,
+  attr : Attr,
+) -> Attr =
   #| (element_self, attr) => element_self.removeAttributeNode(attr)
 
 ///|
 /// Calls `Element.prototype.removeAttributeNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/removeAttributeNode
-pub fn Element::remove_attribute_node(self : Element, attr : Attr) -> Attr raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_remove_attribute_node(self, attr)) }))
+pub fn Element::remove_attribute_node(
+  self : Element,
+  attr : Attr,
+) -> Attr raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_element_remove_attribute_node(self, attr))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_attach_shadow(element_self : Element, mode : @JsRuntime.Any, delegates_focus : @JsRuntime.Any, serializable : @JsRuntime.Any, slot_assignment : @JsRuntime.Any, clonable : @JsRuntime.Any, custom_element_registry : @JsRuntime.Any) -> ShadowRoot =
+extern "js" fn dom_element_attach_shadow(
+  element_self : Element,
+  mode : @JsRuntime.Any,
+  delegates_focus : @JsRuntime.Any,
+  serializable : @JsRuntime.Any,
+  slot_assignment : @JsRuntime.Any,
+  clonable : @JsRuntime.Any,
+  custom_element_registry : @JsRuntime.Any,
+) -> ShadowRoot =
   #| (element_self, mode, delegates_focus, serializable, slot_assignment, clonable, custom_element_registry) => {
   #|   const _i = {};
   #|   _i.mode = mode;
@@ -4868,12 +6808,38 @@ extern "js" fn dom_element_attach_shadow(element_self : Element, mode : @JsRunti
 ///|
 /// Calls `Element.prototype.attachShadow()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/attachShadow
-pub fn Element::attach_shadow(self : Element, mode~ : ShadowRootMode, delegates_focus? : Bool, serializable? : Bool, slot_assignment? : SlotAssignmentMode, clonable? : Bool, custom_element_registry? : @JsRuntime.Any) -> ShadowRoot raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_attach_shadow(self, @JsRuntime.any(mode.to_string()), @JsRuntime.from_option_undef(delegates_focus), @JsRuntime.from_option_undef(serializable), @JsRuntime.from_option_undef(slot_assignment.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(clonable), @JsRuntime.from_option_undef(custom_element_registry))) }))
+pub fn Element::attach_shadow(
+  self : Element,
+  mode~ : ShadowRootMode,
+  delegates_focus? : Bool,
+  serializable? : Bool,
+  slot_assignment? : SlotAssignmentMode,
+  clonable? : Bool,
+  custom_element_registry? : @JsRuntime.Any,
+) -> ShadowRoot raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_element_attach_shadow(
+          self,
+          @JsRuntime.any(mode.to_string()),
+          @JsRuntime.from_option_undef(delegates_focus),
+          @JsRuntime.from_option_undef(serializable),
+          @JsRuntime.from_option_undef(
+            slot_assignment.map(fn(v) { v.to_string() }),
+          ),
+          @JsRuntime.from_option_undef(clonable),
+          @JsRuntime.from_option_undef(custom_element_registry),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_get_shadow_root(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_shadow_root(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.shadowRoot
 
 ///|
@@ -4884,7 +6850,9 @@ pub fn Element::shadow_root(self : Element) -> ShadowRoot? {
 }
 
 ///|
-extern "js" fn dom_element_get_custom_element_registry(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_custom_element_registry(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.customElementRegistry
 
 ///|
@@ -4895,98 +6863,198 @@ pub fn Element::custom_element_registry(self : Element) -> @JsRuntime.Any? {
 }
 
 ///|
-extern "js" fn dom_element_closest(element_self : Element, selectors : String) -> @JsRuntime.Any =
+extern "js" fn dom_element_closest(
+  element_self : Element,
+  selectors : String,
+) -> @JsRuntime.Any =
   #| (element_self, selectors) => element_self.closest(selectors)
 
 ///|
 /// Calls `Element.prototype.closest()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/closest
-pub fn Element::closest(self : Element, selectors : String) -> Element? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_closest(self, selectors)) })))
+pub fn Element::closest(
+  self : Element,
+  selectors : String,
+) -> Element? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_element_closest(self, selectors))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_element_matches(element_self : Element, selectors : String) -> Bool =
+extern "js" fn dom_element_matches(
+  element_self : Element,
+  selectors : String,
+) -> Bool =
   #| (element_self, selectors) => element_self.matches(selectors)
 
 ///|
 /// Calls `Element.prototype.matches()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/matches
-pub fn Element::matches(self : Element, selectors : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_matches(self, selectors)) }))
+pub fn Element::matches(
+  self : Element,
+  selectors : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_element_matches(self, selectors))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_webkit_matches_selector(element_self : Element, selectors : String) -> Bool =
+extern "js" fn dom_element_webkit_matches_selector(
+  element_self : Element,
+  selectors : String,
+) -> Bool =
   #| (element_self, selectors) => element_self.webkitMatchesSelector(selectors)
 
 ///|
 /// Calls `Element.prototype.webkitMatchesSelector()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/webkitMatchesSelector
-pub fn Element::webkit_matches_selector(self : Element, selectors : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_webkit_matches_selector(self, selectors)) }))
+pub fn Element::webkit_matches_selector(
+  self : Element,
+  selectors : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_element_webkit_matches_selector(self, selectors))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_get_elements_by_tag_name(element_self : Element, qualified_name : String) -> HTMLCollection =
+extern "js" fn dom_element_get_elements_by_tag_name(
+  element_self : Element,
+  qualified_name : String,
+) -> HTMLCollection =
   #| (element_self, qualified_name) => element_self.getElementsByTagName(qualified_name)
 
 ///|
 /// Calls `Element.prototype.getElementsByTagName()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/getElementsByTagName
-pub fn Element::get_elements_by_tag_name(self : Element, qualified_name : String) -> HTMLCollection raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_get_elements_by_tag_name(self, qualified_name)) }))
+pub fn Element::get_elements_by_tag_name(
+  self : Element,
+  qualified_name : String,
+) -> HTMLCollection raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_element_get_elements_by_tag_name(self, qualified_name),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_get_elements_by_tag_name_ns(element_self : Element, namespace_ : String, local_name : String) -> HTMLCollection =
+extern "js" fn dom_element_get_elements_by_tag_name_ns(
+  element_self : Element,
+  namespace_ : String,
+  local_name : String,
+) -> HTMLCollection =
   #| (element_self, namespace_, local_name) => element_self.getElementsByTagNameNS(namespace_, local_name)
 
 ///|
 /// Calls `Element.prototype.getElementsByTagNameNS()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/getElementsByTagNameNS
-pub fn Element::get_elements_by_tag_name_ns(self : Element, namespace_ : String, local_name : String) -> HTMLCollection raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_get_elements_by_tag_name_ns(self, namespace_, local_name)) }))
+pub fn Element::get_elements_by_tag_name_ns(
+  self : Element,
+  namespace_ : String,
+  local_name : String,
+) -> HTMLCollection raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_element_get_elements_by_tag_name_ns(self, namespace_, local_name),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_get_elements_by_class_name(element_self : Element, class_names : String) -> HTMLCollection =
+extern "js" fn dom_element_get_elements_by_class_name(
+  element_self : Element,
+  class_names : String,
+) -> HTMLCollection =
   #| (element_self, class_names) => element_self.getElementsByClassName(class_names)
 
 ///|
 /// Calls `Element.prototype.getElementsByClassName()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/getElementsByClassName
-pub fn Element::get_elements_by_class_name(self : Element, class_names : String) -> HTMLCollection raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_get_elements_by_class_name(self, class_names)) }))
+pub fn Element::get_elements_by_class_name(
+  self : Element,
+  class_names : String,
+) -> HTMLCollection raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_element_get_elements_by_class_name(self, class_names),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_insert_adjacent_element(element_self : Element, where_ : String, element : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_insert_adjacent_element(
+  element_self : Element,
+  where_ : String,
+  element : Element,
+) -> @JsRuntime.Any =
   #| (element_self, where_, element) => element_self.insertAdjacentElement(where_, element)
 
 ///|
 /// Calls `Element.prototype.insertAdjacentElement()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/insertAdjacentElement
-pub fn Element::insert_adjacent_element(self : Element, where_ : String, element : Element) -> Element? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_insert_adjacent_element(self, where_, element)) })))
+pub fn Element::insert_adjacent_element(
+  self : Element,
+  where_ : String,
+  element : Element,
+) -> Element? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          dom_element_insert_adjacent_element(self, where_, element),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_element_insert_adjacent_text(element_self : Element, where_ : String, data : String) -> Unit =
+extern "js" fn dom_element_insert_adjacent_text(
+  element_self : Element,
+  where_ : String,
+  data : String,
+) -> Unit =
   #| (element_self, where_, data) => element_self.insertAdjacentText(where_, data)
 
 ///|
 /// Calls `Element.prototype.insertAdjacentText()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/insertAdjacentText
-pub fn Element::insert_adjacent_text(self : Element, where_ : String, data : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_insert_adjacent_text(self, where_, data)
-    @JsRuntime.undefined()
-  }))
+pub fn Element::insert_adjacent_text(
+  self : Element,
+  where_ : String,
+  data : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_insert_adjacent_text(self, where_, data)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_set_html(element_self : Element, html : String, sanitizer : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_element_set_html(
+  element_self : Element,
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Unit =
   #| (element_self, html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -4996,15 +7064,25 @@ extern "js" fn dom_element_set_html(element_self : Element, html : String, sanit
 ///|
 /// Calls `Element.prototype.setHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/setHTML
-pub fn Element::set_html(self : Element, html : String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_set_html(self, html, @JsRuntime.from_option_undef(sanitizer))
-    @JsRuntime.undefined()
-  }))
+pub fn Element::set_html(
+  self : Element,
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_set_html(self, html, @JsRuntime.from_option_undef(sanitizer))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_append_html(element_self : Element, html : String, sanitizer : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_element_append_html(
+  element_self : Element,
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Unit =
   #| (element_self, html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -5014,15 +7092,29 @@ extern "js" fn dom_element_append_html(element_self : Element, html : String, sa
 ///|
 /// Calls `Element.prototype.appendHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/appendHTML
-pub fn Element::append_html(self : Element, html : String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_append_html(self, html, @JsRuntime.from_option_undef(sanitizer))
-    @JsRuntime.undefined()
-  }))
+pub fn Element::append_html(
+  self : Element,
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_append_html(
+        self,
+        html,
+        @JsRuntime.from_option_undef(sanitizer),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_prepend_html(element_self : Element, html : String, sanitizer : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_element_prepend_html(
+  element_self : Element,
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Unit =
   #| (element_self, html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -5032,15 +7124,28 @@ extern "js" fn dom_element_prepend_html(element_self : Element, html : String, s
 ///|
 /// Calls `Element.prototype.prependHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/prependHTML
-pub fn Element::prepend_html(self : Element, html : String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_prepend_html(self, html, @JsRuntime.from_option_undef(sanitizer))
-    @JsRuntime.undefined()
-  }))
+pub fn Element::prepend_html(
+  self : Element,
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_prepend_html(
+        self,
+        html,
+        @JsRuntime.from_option_undef(sanitizer),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_stream_html(element_self : Element, sanitizer : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_element_stream_html(
+  element_self : Element,
+  sanitizer : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (element_self, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -5050,12 +7155,24 @@ extern "js" fn dom_element_stream_html(element_self : Element, sanitizer : @JsRu
 ///|
 /// Calls `Element.prototype.streamHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/streamHTML
-pub fn Element::stream_html(self : Element, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_stream_html(self, @JsRuntime.from_option_undef(sanitizer))) }))
+pub fn Element::stream_html(
+  self : Element,
+  sanitizer? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_element_stream_html(self, @JsRuntime.from_option_undef(sanitizer)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_stream_append_html(element_self : Element, sanitizer : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_element_stream_append_html(
+  element_self : Element,
+  sanitizer : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (element_self, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -5065,12 +7182,27 @@ extern "js" fn dom_element_stream_append_html(element_self : Element, sanitizer 
 ///|
 /// Calls `Element.prototype.streamAppendHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/streamAppendHTML
-pub fn Element::stream_append_html(self : Element, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_stream_append_html(self, @JsRuntime.from_option_undef(sanitizer))) }))
+pub fn Element::stream_append_html(
+  self : Element,
+  sanitizer? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_element_stream_append_html(
+          self,
+          @JsRuntime.from_option_undef(sanitizer),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_stream_prepend_html(element_self : Element, sanitizer : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_element_stream_prepend_html(
+  element_self : Element,
+  sanitizer : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (element_self, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -5080,87 +7212,190 @@ extern "js" fn dom_element_stream_prepend_html(element_self : Element, sanitizer
 ///|
 /// Calls `Element.prototype.streamPrependHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/streamPrependHTML
-pub fn Element::stream_prepend_html(self : Element, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_stream_prepend_html(self, @JsRuntime.from_option_undef(sanitizer))) }))
+pub fn Element::stream_prepend_html(
+  self : Element,
+  sanitizer? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_element_stream_prepend_html(
+          self,
+          @JsRuntime.from_option_undef(sanitizer),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_set_html_unsafe(element_self : Element, html : String, options : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_element_set_html_unsafe(
+  element_self : Element,
+  html : String,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (element_self, html, options) => element_self.setHTMLUnsafe(html, options)
 
 ///|
 /// Calls `Element.prototype.setHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/setHTMLUnsafe
-pub fn Element::set_html_unsafe(self : Element, html : String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_set_html_unsafe(self, html, @JsRuntime.from_option_undef(options))
-    @JsRuntime.undefined()
-  }))
+pub fn Element::set_html_unsafe(
+  self : Element,
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_set_html_unsafe(
+        self,
+        html,
+        @JsRuntime.from_option_undef(options),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_append_html_unsafe(element_self : Element, html : String, options : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_element_append_html_unsafe(
+  element_self : Element,
+  html : String,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (element_self, html, options) => element_self.appendHTMLUnsafe(html, options)
 
 ///|
 /// Calls `Element.prototype.appendHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/appendHTMLUnsafe
-pub fn Element::append_html_unsafe(self : Element, html : String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_append_html_unsafe(self, html, @JsRuntime.from_option_undef(options))
-    @JsRuntime.undefined()
-  }))
+pub fn Element::append_html_unsafe(
+  self : Element,
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_append_html_unsafe(
+        self,
+        html,
+        @JsRuntime.from_option_undef(options),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_prepend_html_unsafe(element_self : Element, html : String, options : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_element_prepend_html_unsafe(
+  element_self : Element,
+  html : String,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (element_self, html, options) => element_self.prependHTMLUnsafe(html, options)
 
 ///|
 /// Calls `Element.prototype.prependHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/prependHTMLUnsafe
-pub fn Element::prepend_html_unsafe(self : Element, html : String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_prepend_html_unsafe(self, html, @JsRuntime.from_option_undef(options))
-    @JsRuntime.undefined()
-  }))
+pub fn Element::prepend_html_unsafe(
+  self : Element,
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_prepend_html_unsafe(
+        self,
+        html,
+        @JsRuntime.from_option_undef(options),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_stream_html_unsafe(element_self : Element, options : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_element_stream_html_unsafe(
+  element_self : Element,
+  options : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (element_self, options) => element_self.streamHTMLUnsafe(options)
 
 ///|
 /// Calls `Element.prototype.streamHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/streamHTMLUnsafe
-pub fn Element::stream_html_unsafe(self : Element, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_stream_html_unsafe(self, @JsRuntime.from_option_undef(options))) }))
+pub fn Element::stream_html_unsafe(
+  self : Element,
+  options? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_element_stream_html_unsafe(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_stream_append_html_unsafe(element_self : Element, options : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_element_stream_append_html_unsafe(
+  element_self : Element,
+  options : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (element_self, options) => element_self.streamAppendHTMLUnsafe(options)
 
 ///|
 /// Calls `Element.prototype.streamAppendHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/streamAppendHTMLUnsafe
-pub fn Element::stream_append_html_unsafe(self : Element, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_stream_append_html_unsafe(self, @JsRuntime.from_option_undef(options))) }))
+pub fn Element::stream_append_html_unsafe(
+  self : Element,
+  options? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_element_stream_append_html_unsafe(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_stream_prepend_html_unsafe(element_self : Element, options : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_element_stream_prepend_html_unsafe(
+  element_self : Element,
+  options : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (element_self, options) => element_self.streamPrependHTMLUnsafe(options)
 
 ///|
 /// Calls `Element.prototype.streamPrependHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/streamPrependHTMLUnsafe
-pub fn Element::stream_prepend_html_unsafe(self : Element, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_stream_prepend_html_unsafe(self, @JsRuntime.from_option_undef(options))) }))
+pub fn Element::stream_prepend_html_unsafe(
+  self : Element,
+  options? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_element_stream_prepend_html_unsafe(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_get_html(element_self : Element, serializable_shadow_roots : @JsRuntime.Any, shadow_roots : @JsRuntime.Any) -> String =
+extern "js" fn dom_element_get_html(
+  element_self : Element,
+  serializable_shadow_roots : @JsRuntime.Any,
+  shadow_roots : @JsRuntime.Any,
+) -> String =
   #| (element_self, serializable_shadow_roots, shadow_roots) => {
   #|   let _i;
   #|   if (serializable_shadow_roots !== undefined) (_i || (_i = {})).serializableShadowRoots = serializable_shadow_roots;
@@ -5171,8 +7406,27 @@ extern "js" fn dom_element_get_html(element_self : Element, serializable_shadow_
 ///|
 /// Calls `Element.prototype.getHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/getHTML
-pub fn Element::get_html(self : Element, serializable_shadow_roots? : Bool, shadow_roots? : ArrayView[ShadowRoot]) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_get_html(self, @JsRuntime.from_option_undef(serializable_shadow_roots), @JsRuntime.from_option_undef((match shadow_roots { None => None; Some(a) => Some(FixedArray::from_array(a)) })))) }))
+pub fn Element::get_html(
+  self : Element,
+  serializable_shadow_roots? : Bool,
+  shadow_roots? : ArrayView[ShadowRoot],
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_element_get_html(
+          self,
+          @JsRuntime.from_option_undef(serializable_shadow_roots),
+          @JsRuntime.from_option_undef(
+            match shadow_roots {
+              None => None
+              Some(a) => Some(FixedArray::from_array(a))
+            },
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -5187,7 +7441,10 @@ pub fn Element::inner_html(self : Element) -> String {
 }
 
 ///|
-extern "js" fn dom_element_set_inner_html(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_inner_html(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.innerHTML = value; }
 
 ///|
@@ -5209,7 +7466,10 @@ pub fn Element::outer_html(self : Element) -> String {
 }
 
 ///|
-extern "js" fn dom_element_set_outer_html(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_outer_html(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.outerHTML = value; }
 
 ///|
@@ -5220,43 +7480,76 @@ pub fn Element::set_outer_html(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_insert_adjacent_html(element_self : Element, position : String, string : String) -> Unit =
+extern "js" fn dom_element_insert_adjacent_html(
+  element_self : Element,
+  position : String,
+  string : String,
+) -> Unit =
   #| (element_self, position, string) => element_self.insertAdjacentHTML(position, string)
 
 ///|
 /// Calls `Element.prototype.insertAdjacentHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/insertAdjacentHTML
-pub fn Element::insert_adjacent_html(self : Element, position : String, string : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_insert_adjacent_html(self, position, string)
-    @JsRuntime.undefined()
-  }))
+pub fn Element::insert_adjacent_html(
+  self : Element,
+  position : String,
+  string : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_insert_adjacent_html(self, position, string)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_get_client_rects(element_self : Element) -> @Geometry.DOMRectList =
+extern "js" fn dom_element_get_client_rects(
+  element_self : Element,
+) -> @Geometry.DOMRectList =
   #| (element_self) => element_self.getClientRects()
 
 ///|
 /// Calls `Element.prototype.getClientRects()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/getClientRects
-pub fn Element::get_client_rects(self : Element) -> @Geometry.DOMRectList raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_get_client_rects(self)) }))
+pub fn Element::get_client_rects(
+  self : Element,
+) -> @Geometry.DOMRectList raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_element_get_client_rects(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_get_bounding_client_rect(element_self : Element) -> @Geometry.DOMRect =
+extern "js" fn dom_element_get_bounding_client_rect(
+  element_self : Element,
+) -> @Geometry.DOMRect =
   #| (element_self) => element_self.getBoundingClientRect()
 
 ///|
 /// Calls `Element.prototype.getBoundingClientRect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect
-pub fn Element::get_bounding_client_rect(self : Element) -> @Geometry.DOMRect raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_get_bounding_client_rect(self)) }))
+pub fn Element::get_bounding_client_rect(
+  self : Element,
+) -> @Geometry.DOMRect raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_element_get_bounding_client_rect(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_check_visibility(element_self : Element, check_opacity : @JsRuntime.Any, check_visibility_css : @JsRuntime.Any, content_visibility_auto : @JsRuntime.Any, opacity_property : @JsRuntime.Any, visibility_property : @JsRuntime.Any) -> Bool =
+extern "js" fn dom_element_check_visibility(
+  element_self : Element,
+  check_opacity : @JsRuntime.Any,
+  check_visibility_css : @JsRuntime.Any,
+  content_visibility_auto : @JsRuntime.Any,
+  opacity_property : @JsRuntime.Any,
+  visibility_property : @JsRuntime.Any,
+) -> Bool =
   #| (element_self, check_opacity, check_visibility_css, content_visibility_auto, opacity_property, visibility_property) => {
   #|   let _i;
   #|   if (check_opacity !== undefined) (_i || (_i = {})).checkOpacity = check_opacity;
@@ -5270,26 +7563,59 @@ extern "js" fn dom_element_check_visibility(element_self : Element, check_opacit
 ///|
 /// Calls `Element.prototype.checkVisibility()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/checkVisibility
-pub fn Element::check_visibility(self : Element, check_opacity? : Bool, check_visibility_css? : Bool, content_visibility_auto? : Bool, opacity_property? : Bool, visibility_property? : Bool) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_check_visibility(self, @JsRuntime.from_option_undef(check_opacity), @JsRuntime.from_option_undef(check_visibility_css), @JsRuntime.from_option_undef(content_visibility_auto), @JsRuntime.from_option_undef(opacity_property), @JsRuntime.from_option_undef(visibility_property))) }))
+pub fn Element::check_visibility(
+  self : Element,
+  check_opacity? : Bool,
+  check_visibility_css? : Bool,
+  content_visibility_auto? : Bool,
+  opacity_property? : Bool,
+  visibility_property? : Bool,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_element_check_visibility(
+          self,
+          @JsRuntime.from_option_undef(check_opacity),
+          @JsRuntime.from_option_undef(check_visibility_css),
+          @JsRuntime.from_option_undef(content_visibility_auto),
+          @JsRuntime.from_option_undef(opacity_property),
+          @JsRuntime.from_option_undef(visibility_property),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_scroll_into_view(element_self : Element, arg : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_element_scroll_into_view(
+  element_self : Element,
+  arg : @JsRuntime.Any,
+) -> Unit =
   #| (element_self, arg) => element_self.scrollIntoView(arg)
 
 ///|
 /// Calls `Element.prototype.scrollIntoView()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView
-pub fn Element::scroll_into_view(self : Element, arg? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_scroll_into_view(self, @JsRuntime.from_option_undef(arg))
-    @JsRuntime.undefined()
-  }))
+pub fn Element::scroll_into_view(
+  self : Element,
+  arg? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_scroll_into_view(self, @JsRuntime.from_option_undef(arg))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_scroll(element_self : Element, behavior : @JsRuntime.Any, left : @JsRuntime.Any, top : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_element_scroll(
+  element_self : Element,
+  behavior : @JsRuntime.Any,
+  left : @JsRuntime.Any,
+  top : @JsRuntime.Any,
+) -> Unit =
   #| (element_self, behavior, left, top) => {
   #|   let _i;
   #|   if (behavior !== undefined) (_i || (_i = {})).behavior = behavior;
@@ -5301,29 +7627,56 @@ extern "js" fn dom_element_scroll(element_self : Element, behavior : @JsRuntime.
 ///|
 /// Calls `Element.prototype.scroll()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/scroll
-pub fn Element::scroll(self : Element, behavior? : ScrollBehavior, left? : Double, top? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_scroll(self, @JsRuntime.from_option_undef(behavior.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(left), @JsRuntime.from_option_undef(top))
-    @JsRuntime.undefined()
-  }))
+pub fn Element::scroll(
+  self : Element,
+  behavior? : ScrollBehavior,
+  left? : Double,
+  top? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_scroll(
+        self,
+        @JsRuntime.from_option_undef(behavior.map(fn(v) { v.to_string() })),
+        @JsRuntime.from_option_undef(left),
+        @JsRuntime.from_option_undef(top),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_scroll_double(element_self : Element, x : Double, y : Double) -> Unit =
+extern "js" fn dom_element_scroll_double(
+  element_self : Element,
+  x : Double,
+  y : Double,
+) -> Unit =
   #| (element_self, x, y) => element_self.scroll(x, y)
 
 ///|
 /// Calls `Element.prototype.scroll()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/scroll
-pub fn Element::scroll_double(self : Element, x : Double, y : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_scroll_double(self, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn Element::scroll_double(
+  self : Element,
+  x : Double,
+  y : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_scroll_double(self, x, y)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_scroll_to(element_self : Element, behavior : @JsRuntime.Any, left : @JsRuntime.Any, top : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_element_scroll_to(
+  element_self : Element,
+  behavior : @JsRuntime.Any,
+  left : @JsRuntime.Any,
+  top : @JsRuntime.Any,
+) -> Unit =
   #| (element_self, behavior, left, top) => {
   #|   let _i;
   #|   if (behavior !== undefined) (_i || (_i = {})).behavior = behavior;
@@ -5335,29 +7688,56 @@ extern "js" fn dom_element_scroll_to(element_self : Element, behavior : @JsRunti
 ///|
 /// Calls `Element.prototype.scrollTo()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollTo
-pub fn Element::scroll_to(self : Element, behavior? : ScrollBehavior, left? : Double, top? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_scroll_to(self, @JsRuntime.from_option_undef(behavior.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(left), @JsRuntime.from_option_undef(top))
-    @JsRuntime.undefined()
-  }))
+pub fn Element::scroll_to(
+  self : Element,
+  behavior? : ScrollBehavior,
+  left? : Double,
+  top? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_scroll_to(
+        self,
+        @JsRuntime.from_option_undef(behavior.map(fn(v) { v.to_string() })),
+        @JsRuntime.from_option_undef(left),
+        @JsRuntime.from_option_undef(top),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_scroll_to_double(element_self : Element, x : Double, y : Double) -> Unit =
+extern "js" fn dom_element_scroll_to_double(
+  element_self : Element,
+  x : Double,
+  y : Double,
+) -> Unit =
   #| (element_self, x, y) => element_self.scrollTo(x, y)
 
 ///|
 /// Calls `Element.prototype.scrollTo()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollTo
-pub fn Element::scroll_to_double(self : Element, x : Double, y : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_scroll_to_double(self, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn Element::scroll_to_double(
+  self : Element,
+  x : Double,
+  y : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_scroll_to_double(self, x, y)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_scroll_by(element_self : Element, behavior : @JsRuntime.Any, left : @JsRuntime.Any, top : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_element_scroll_by(
+  element_self : Element,
+  behavior : @JsRuntime.Any,
+  left : @JsRuntime.Any,
+  top : @JsRuntime.Any,
+) -> Unit =
   #| (element_self, behavior, left, top) => {
   #|   let _i;
   #|   if (behavior !== undefined) (_i || (_i = {})).behavior = behavior;
@@ -5369,25 +7749,47 @@ extern "js" fn dom_element_scroll_by(element_self : Element, behavior : @JsRunti
 ///|
 /// Calls `Element.prototype.scrollBy()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollBy
-pub fn Element::scroll_by(self : Element, behavior? : ScrollBehavior, left? : Double, top? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_scroll_by(self, @JsRuntime.from_option_undef(behavior.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(left), @JsRuntime.from_option_undef(top))
-    @JsRuntime.undefined()
-  }))
+pub fn Element::scroll_by(
+  self : Element,
+  behavior? : ScrollBehavior,
+  left? : Double,
+  top? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_scroll_by(
+        self,
+        @JsRuntime.from_option_undef(behavior.map(fn(v) { v.to_string() })),
+        @JsRuntime.from_option_undef(left),
+        @JsRuntime.from_option_undef(top),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_scroll_by_double(element_self : Element, x : Double, y : Double) -> Unit =
+extern "js" fn dom_element_scroll_by_double(
+  element_self : Element,
+  x : Double,
+  y : Double,
+) -> Unit =
   #| (element_self, x, y) => element_self.scrollBy(x, y)
 
 ///|
 /// Calls `Element.prototype.scrollBy()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollBy
-pub fn Element::scroll_by_double(self : Element, x : Double, y : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_scroll_by_double(self, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn Element::scroll_by_double(
+  self : Element,
+  x : Double,
+  y : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_scroll_by_double(self, x, y)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -5402,7 +7804,10 @@ pub fn Element::scroll_top(self : Element) -> Double {
 }
 
 ///|
-extern "js" fn dom_element_set_scroll_top(element_self : Element, value : Double) -> Unit =
+extern "js" fn dom_element_set_scroll_top(
+  element_self : Element,
+  value : Double,
+) -> Unit =
   #| (element_self, value) => { element_self.scrollTop = value; }
 
 ///|
@@ -5424,7 +7829,10 @@ pub fn Element::scroll_left(self : Element) -> Double {
 }
 
 ///|
-extern "js" fn dom_element_set_scroll_left(element_self : Element, value : Double) -> Unit =
+extern "js" fn dom_element_set_scroll_left(
+  element_self : Element,
+  value : Double,
+) -> Unit =
   #| (element_self, value) => { element_self.scrollLeft = value; }
 
 ///|
@@ -5435,73 +7843,87 @@ pub fn Element::set_scroll_left(self : Element, value : Double) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_scroll_width(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_scroll_width(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => ((element_self.scrollWidth) | 0)
 
 ///|
 /// Reads `Element.prototype.scrollWidth`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollWidth
-pub fn Element::scroll_width(self : Element) -> Int {
+pub fn Element::scroll_width(self : Element) -> Int32 {
   @JsRuntime.to_int32(dom_element_get_scroll_width(self))
 }
 
 ///|
-extern "js" fn dom_element_get_scroll_height(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_scroll_height(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => ((element_self.scrollHeight) | 0)
 
 ///|
 /// Reads `Element.prototype.scrollHeight`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollHeight
-pub fn Element::scroll_height(self : Element) -> Int {
+pub fn Element::scroll_height(self : Element) -> Int32 {
   @JsRuntime.to_int32(dom_element_get_scroll_height(self))
 }
 
 ///|
-extern "js" fn dom_element_get_client_top(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_client_top(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => ((element_self.clientTop) | 0)
 
 ///|
 /// Reads `Element.prototype.clientTop`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/clientTop
-pub fn Element::client_top(self : Element) -> Int {
+pub fn Element::client_top(self : Element) -> Int32 {
   @JsRuntime.to_int32(dom_element_get_client_top(self))
 }
 
 ///|
-extern "js" fn dom_element_get_client_left(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_client_left(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => ((element_self.clientLeft) | 0)
 
 ///|
 /// Reads `Element.prototype.clientLeft`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/clientLeft
-pub fn Element::client_left(self : Element) -> Int {
+pub fn Element::client_left(self : Element) -> Int32 {
   @JsRuntime.to_int32(dom_element_get_client_left(self))
 }
 
 ///|
-extern "js" fn dom_element_get_client_width(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_client_width(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => ((element_self.clientWidth) | 0)
 
 ///|
 /// Reads `Element.prototype.clientWidth`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/clientWidth
-pub fn Element::client_width(self : Element) -> Int {
+pub fn Element::client_width(self : Element) -> Int32 {
   @JsRuntime.to_int32(dom_element_get_client_width(self))
 }
 
 ///|
-extern "js" fn dom_element_get_client_height(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_client_height(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => ((element_self.clientHeight) | 0)
 
 ///|
 /// Reads `Element.prototype.clientHeight`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/clientHeight
-pub fn Element::client_height(self : Element) -> Int {
+pub fn Element::client_height(self : Element) -> Int32 {
   @JsRuntime.to_int32(dom_element_get_client_height(self))
 }
 
 ///|
-extern "js" fn dom_element_get_current_css_zoom(element_self : Element) -> Double =
+extern "js" fn dom_element_get_current_css_zoom(
+  element_self : Element,
+) -> Double =
   #| (element_self) => element_self.currentCSSZoom
 
 ///|
@@ -5512,46 +7934,76 @@ pub fn Element::current_css_zoom(self : Element) -> Double {
 }
 
 ///|
-extern "js" fn dom_element_set_pointer_capture(element_self : Element, pointer_id : Int) -> Unit =
+extern "js" fn dom_element_set_pointer_capture(
+  element_self : Element,
+  pointer_id : Int32,
+) -> Unit =
   #| (element_self, pointer_id) => element_self.setPointerCapture(pointer_id)
 
 ///|
 /// Calls `Element.prototype.setPointerCapture()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture
-pub fn Element::set_pointer_capture(self : Element, pointer_id : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_set_pointer_capture(self, pointer_id)
-    @JsRuntime.undefined()
-  }))
+pub fn Element::set_pointer_capture(
+  self : Element,
+  pointer_id : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_set_pointer_capture(self, pointer_id)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_release_pointer_capture(element_self : Element, pointer_id : Int) -> Unit =
+extern "js" fn dom_element_release_pointer_capture(
+  element_self : Element,
+  pointer_id : Int32,
+) -> Unit =
   #| (element_self, pointer_id) => element_self.releasePointerCapture(pointer_id)
 
 ///|
 /// Calls `Element.prototype.releasePointerCapture()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/releasePointerCapture
-pub fn Element::release_pointer_capture(self : Element, pointer_id : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_release_pointer_capture(self, pointer_id)
-    @JsRuntime.undefined()
-  }))
+pub fn Element::release_pointer_capture(
+  self : Element,
+  pointer_id : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_release_pointer_capture(self, pointer_id)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_has_pointer_capture(element_self : Element, pointer_id : Int) -> Bool =
+extern "js" fn dom_element_has_pointer_capture(
+  element_self : Element,
+  pointer_id : Int32,
+) -> Bool =
   #| (element_self, pointer_id) => element_self.hasPointerCapture(pointer_id)
 
 ///|
 /// Calls `Element.prototype.hasPointerCapture()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/hasPointerCapture
-pub fn Element::has_pointer_capture(self : Element, pointer_id : Int) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_has_pointer_capture(self, pointer_id)) }))
+pub fn Element::has_pointer_capture(
+  self : Element,
+  pointer_id : Int32,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_element_has_pointer_capture(self, pointer_id))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_request_fullscreen(element_self : Element, keyboard_lock : @JsRuntime.Any, navigation_ui : @JsRuntime.Any) -> @JsRuntime.Promise[Unit] =
+extern "js" fn dom_element_request_fullscreen(
+  element_self : Element,
+  keyboard_lock : @JsRuntime.Any,
+  navigation_ui : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Unit] =
   #| (element_self, keyboard_lock, navigation_ui) => {
   #|   let _i;
   #|   if (keyboard_lock !== undefined) (_i || (_i = {})).keyboardLock = keyboard_lock;
@@ -5562,34 +8014,58 @@ extern "js" fn dom_element_request_fullscreen(element_self : Element, keyboard_l
 ///|
 /// Calls `Element.prototype.requestFullscreen()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/requestFullscreen
-pub async fn Element::request_fullscreen(self : Element, keyboard_lock? : FullscreenKeyboardLock, navigation_ui? : FullscreenNavigationUI) -> Unit raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { dom_element_request_fullscreen(self, @JsRuntime.from_option_undef(keyboard_lock.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(navigation_ui.map(fn(v) { v.to_string() }))) }).wait()
+pub async fn Element::request_fullscreen(
+  self : Element,
+  keyboard_lock? : FullscreenKeyboardLock,
+  navigation_ui? : FullscreenNavigationUI,
+) -> Unit raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    dom_element_request_fullscreen(
+      self,
+      @JsRuntime.from_option_undef(keyboard_lock.map(fn(v) { v.to_string() })),
+      @JsRuntime.from_option_undef(navigation_ui.map(fn(v) { v.to_string() })),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn dom_element_set_onfullscreenchange(element_self : Element, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_element_set_onfullscreenchange(
+  element_self : Element,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (element_self, value) => { element_self.onfullscreenchange = value; }
 
 ///|
 /// Sets `Element.prototype.onfullscreenchange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/onfullscreenchange
-pub fn Element::set_onfullscreenchange(self : Element, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Element::set_onfullscreenchange(
+  self : Element,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_element_set_onfullscreenchange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_element_set_onfullscreenerror(element_self : Element, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_element_set_onfullscreenerror(
+  element_self : Element,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (element_self, value) => { element_self.onfullscreenerror = value; }
 
 ///|
 /// Sets `Element.prototype.onfullscreenerror`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/onfullscreenerror
-pub fn Element::set_onfullscreenerror(self : Element, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Element::set_onfullscreenerror(
+  self : Element,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_element_set_onfullscreenerror(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_element_get_children(element_self : Element) -> HTMLCollection =
+extern "js" fn dom_element_get_children(
+  element_self : Element,
+) -> HTMLCollection =
   #| (element_self) => element_self.children
 
 ///|
@@ -5600,7 +8076,9 @@ pub fn Element::children(self : Element) -> HTMLCollection {
 }
 
 ///|
-extern "js" fn dom_element_get_first_element_child(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_first_element_child(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.firstElementChild
 
 ///|
@@ -5611,7 +8089,9 @@ pub fn Element::first_element_child(self : Element) -> Element? {
 }
 
 ///|
-extern "js" fn dom_element_get_last_element_child(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_last_element_child(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.lastElementChild
 
 ///|
@@ -5622,96 +8102,165 @@ pub fn Element::last_element_child(self : Element) -> Element? {
 }
 
 ///|
-extern "js" fn dom_element_get_child_element_count(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_child_element_count(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => ((element_self.childElementCount) | 0)
 
 ///|
 /// Reads `Element.prototype.childElementCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/childElementCount
-pub fn Element::child_element_count(self : Element) -> Int {
+pub fn Element::child_element_count(self : Element) -> Int32 {
   @JsRuntime.to_int32(dom_element_get_child_element_count(self))
 }
 
 ///|
-extern "js" fn dom_element_prepend(element_self : Element, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_element_prepend(
+  element_self : Element,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (element_self, nodes) => element_self.prepend(...nodes)
 
 ///|
 /// Calls `Element.prototype.prepend()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/prepend
-pub fn Element::prepend(self : Element, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_prepend(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn Element::prepend(
+  self : Element,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_prepend(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_append(element_self : Element, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_element_append(
+  element_self : Element,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (element_self, nodes) => element_self.append(...nodes)
 
 ///|
 /// Calls `Element.prototype.append()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/append
-pub fn Element::append(self : Element, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_append(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn Element::append(
+  self : Element,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_append(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_replace_children(element_self : Element, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_element_replace_children(
+  element_self : Element,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (element_self, nodes) => element_self.replaceChildren(...nodes)
 
 ///|
 /// Calls `Element.prototype.replaceChildren()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/replaceChildren
-pub fn Element::replace_children(self : Element, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_replace_children(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn Element::replace_children(
+  self : Element,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_replace_children(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_move_before(element_self : Element, node : Node, child : Node) -> Unit =
+extern "js" fn dom_element_move_before(
+  element_self : Element,
+  node : Node,
+  child : Node,
+) -> Unit =
   #| (element_self, node, child) => element_self.moveBefore(node, child)
 
 ///|
 /// Calls `Element.prototype.moveBefore()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/moveBefore
-pub fn Element::move_before(self : Element, node : Node, child : Node) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_move_before(self, node, child)
-    @JsRuntime.undefined()
-  }))
+pub fn Element::move_before(
+  self : Element,
+  node : Node,
+  child : Node,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_move_before(self, node, child)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_query_selector(element_self : Element, selectors : String) -> @JsRuntime.Any =
+extern "js" fn dom_element_query_selector(
+  element_self : Element,
+  selectors : String,
+) -> @JsRuntime.Any =
   #| (element_self, selectors) => element_self.querySelector(selectors)
 
 ///|
 /// Calls `Element.prototype.querySelector()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/querySelector
-pub fn Element::query_selector(self : Element, selectors : String) -> Element? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_query_selector(self, selectors)) })))
+pub fn Element::query_selector(
+  self : Element,
+  selectors : String,
+) -> Element? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_element_query_selector(self, selectors))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_element_query_selector_all(element_self : Element, selectors : String) -> NodeList =
+extern "js" fn dom_element_query_selector_all(
+  element_self : Element,
+  selectors : String,
+) -> NodeList =
   #| (element_self, selectors) => element_self.querySelectorAll(selectors)
 
 ///|
 /// Calls `Element.prototype.querySelectorAll()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/querySelectorAll
-pub fn Element::query_selector_all(self : Element, selectors : String) -> NodeList raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_query_selector_all(self, selectors)) }))
+pub fn Element::query_selector_all(
+  self : Element,
+  selectors : String,
+) -> NodeList raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_element_query_selector_all(self, selectors))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_get_previous_element_sibling(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_previous_element_sibling(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.previousElementSibling
 
 ///|
@@ -5722,7 +8271,9 @@ pub fn Element::previous_element_sibling(self : Element) -> Element? {
 }
 
 ///|
-extern "js" fn dom_element_get_next_element_sibling(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_next_element_sibling(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.nextElementSibling
 
 ///|
@@ -5733,7 +8284,11 @@ pub fn Element::next_element_sibling(self : Element) -> Element? {
 }
 
 ///|
-extern "js" fn dom_element_before_html(element_self : Element, html : String, sanitizer : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_element_before_html(
+  element_self : Element,
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Unit =
   #| (element_self, html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -5743,15 +8298,29 @@ extern "js" fn dom_element_before_html(element_self : Element, html : String, sa
 ///|
 /// Calls `Element.prototype.beforeHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/beforeHTML
-pub fn Element::before_html(self : Element, html : String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_before_html(self, html, @JsRuntime.from_option_undef(sanitizer))
-    @JsRuntime.undefined()
-  }))
+pub fn Element::before_html(
+  self : Element,
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_before_html(
+        self,
+        html,
+        @JsRuntime.from_option_undef(sanitizer),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_after_html(element_self : Element, html : String, sanitizer : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_element_after_html(
+  element_self : Element,
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Unit =
   #| (element_self, html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -5761,15 +8330,29 @@ extern "js" fn dom_element_after_html(element_self : Element, html : String, san
 ///|
 /// Calls `Element.prototype.afterHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/afterHTML
-pub fn Element::after_html(self : Element, html : String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_after_html(self, html, @JsRuntime.from_option_undef(sanitizer))
-    @JsRuntime.undefined()
-  }))
+pub fn Element::after_html(
+  self : Element,
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_after_html(
+        self,
+        html,
+        @JsRuntime.from_option_undef(sanitizer),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_replace_with_html(element_self : Element, html : String, sanitizer : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_element_replace_with_html(
+  element_self : Element,
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Unit =
   #| (element_self, html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -5779,15 +8362,28 @@ extern "js" fn dom_element_replace_with_html(element_self : Element, html : Stri
 ///|
 /// Calls `Element.prototype.replaceWithHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/replaceWithHTML
-pub fn Element::replace_with_html(self : Element, html : String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_replace_with_html(self, html, @JsRuntime.from_option_undef(sanitizer))
-    @JsRuntime.undefined()
-  }))
+pub fn Element::replace_with_html(
+  self : Element,
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_replace_with_html(
+        self,
+        html,
+        @JsRuntime.from_option_undef(sanitizer),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_stream_before_html(element_self : Element, sanitizer : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_element_stream_before_html(
+  element_self : Element,
+  sanitizer : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (element_self, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -5797,12 +8393,27 @@ extern "js" fn dom_element_stream_before_html(element_self : Element, sanitizer 
 ///|
 /// Calls `Element.prototype.streamBeforeHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/streamBeforeHTML
-pub fn Element::stream_before_html(self : Element, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_stream_before_html(self, @JsRuntime.from_option_undef(sanitizer))) }))
+pub fn Element::stream_before_html(
+  self : Element,
+  sanitizer? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_element_stream_before_html(
+          self,
+          @JsRuntime.from_option_undef(sanitizer),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_stream_after_html(element_self : Element, sanitizer : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_element_stream_after_html(
+  element_self : Element,
+  sanitizer : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (element_self, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -5812,12 +8423,27 @@ extern "js" fn dom_element_stream_after_html(element_self : Element, sanitizer :
 ///|
 /// Calls `Element.prototype.streamAfterHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/streamAfterHTML
-pub fn Element::stream_after_html(self : Element, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_stream_after_html(self, @JsRuntime.from_option_undef(sanitizer))) }))
+pub fn Element::stream_after_html(
+  self : Element,
+  sanitizer? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_element_stream_after_html(
+          self,
+          @JsRuntime.from_option_undef(sanitizer),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_stream_replace_with_html(element_self : Element, sanitizer : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_element_stream_replace_with_html(
+  element_self : Element,
+  sanitizer : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (element_self, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -5827,125 +8453,257 @@ extern "js" fn dom_element_stream_replace_with_html(element_self : Element, sani
 ///|
 /// Calls `Element.prototype.streamReplaceWithHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/streamReplaceWithHTML
-pub fn Element::stream_replace_with_html(self : Element, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_stream_replace_with_html(self, @JsRuntime.from_option_undef(sanitizer))) }))
+pub fn Element::stream_replace_with_html(
+  self : Element,
+  sanitizer? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_element_stream_replace_with_html(
+          self,
+          @JsRuntime.from_option_undef(sanitizer),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_before_html_unsafe(element_self : Element, html : String, options : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_element_before_html_unsafe(
+  element_self : Element,
+  html : String,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (element_self, html, options) => element_self.beforeHTMLUnsafe(html, options)
 
 ///|
 /// Calls `Element.prototype.beforeHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/beforeHTMLUnsafe
-pub fn Element::before_html_unsafe(self : Element, html : String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_before_html_unsafe(self, html, @JsRuntime.from_option_undef(options))
-    @JsRuntime.undefined()
-  }))
+pub fn Element::before_html_unsafe(
+  self : Element,
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_before_html_unsafe(
+        self,
+        html,
+        @JsRuntime.from_option_undef(options),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_after_html_unsafe(element_self : Element, html : String, options : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_element_after_html_unsafe(
+  element_self : Element,
+  html : String,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (element_self, html, options) => element_self.afterHTMLUnsafe(html, options)
 
 ///|
 /// Calls `Element.prototype.afterHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/afterHTMLUnsafe
-pub fn Element::after_html_unsafe(self : Element, html : String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_after_html_unsafe(self, html, @JsRuntime.from_option_undef(options))
-    @JsRuntime.undefined()
-  }))
+pub fn Element::after_html_unsafe(
+  self : Element,
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_after_html_unsafe(
+        self,
+        html,
+        @JsRuntime.from_option_undef(options),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_replace_with_html_unsafe(element_self : Element, html : String, options : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_element_replace_with_html_unsafe(
+  element_self : Element,
+  html : String,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (element_self, html, options) => element_self.replaceWithHTMLUnsafe(html, options)
 
 ///|
 /// Calls `Element.prototype.replaceWithHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/replaceWithHTMLUnsafe
-pub fn Element::replace_with_html_unsafe(self : Element, html : String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_replace_with_html_unsafe(self, html, @JsRuntime.from_option_undef(options))
-    @JsRuntime.undefined()
-  }))
+pub fn Element::replace_with_html_unsafe(
+  self : Element,
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_replace_with_html_unsafe(
+        self,
+        html,
+        @JsRuntime.from_option_undef(options),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_stream_before_html_unsafe(element_self : Element, options : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_element_stream_before_html_unsafe(
+  element_self : Element,
+  options : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (element_self, options) => element_self.streamBeforeHTMLUnsafe(options)
 
 ///|
 /// Calls `Element.prototype.streamBeforeHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/streamBeforeHTMLUnsafe
-pub fn Element::stream_before_html_unsafe(self : Element, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_stream_before_html_unsafe(self, @JsRuntime.from_option_undef(options))) }))
+pub fn Element::stream_before_html_unsafe(
+  self : Element,
+  options? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_element_stream_before_html_unsafe(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_stream_after_html_unsafe(element_self : Element, options : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_element_stream_after_html_unsafe(
+  element_self : Element,
+  options : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (element_self, options) => element_self.streamAfterHTMLUnsafe(options)
 
 ///|
 /// Calls `Element.prototype.streamAfterHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/streamAfterHTMLUnsafe
-pub fn Element::stream_after_html_unsafe(self : Element, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_stream_after_html_unsafe(self, @JsRuntime.from_option_undef(options))) }))
+pub fn Element::stream_after_html_unsafe(
+  self : Element,
+  options? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_element_stream_after_html_unsafe(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_stream_replace_with_html_unsafe(element_self : Element, options : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_element_stream_replace_with_html_unsafe(
+  element_self : Element,
+  options : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (element_self, options) => element_self.streamReplaceWithHTMLUnsafe(options)
 
 ///|
 /// Calls `Element.prototype.streamReplaceWithHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/streamReplaceWithHTMLUnsafe
-pub fn Element::stream_replace_with_html_unsafe(self : Element, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_stream_replace_with_html_unsafe(self, @JsRuntime.from_option_undef(options))) }))
+pub fn Element::stream_replace_with_html_unsafe(
+  self : Element,
+  options? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_element_stream_replace_with_html_unsafe(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_before(element_self : Element, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_element_before(
+  element_self : Element,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (element_self, nodes) => element_self.before(...nodes)
 
 ///|
 /// Calls `Element.prototype.before()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/before
-pub fn Element::before(self : Element, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_before(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn Element::before(
+  self : Element,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_before(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_after(element_self : Element, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_element_after(
+  element_self : Element,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (element_self, nodes) => element_self.after(...nodes)
 
 ///|
 /// Calls `Element.prototype.after()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/after
-pub fn Element::after(self : Element, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_after(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn Element::after(
+  self : Element,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_after(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_replace_with(element_self : Element, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_element_replace_with(
+  element_self : Element,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (element_self, nodes) => element_self.replaceWith(...nodes)
 
 ///|
 /// Calls `Element.prototype.replaceWith()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/replaceWith
-pub fn Element::replace_with(self : Element, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_replace_with(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn Element::replace_with(
+  self : Element,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_replace_with(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -5956,14 +8714,18 @@ extern "js" fn dom_element_remove(element_self : Element) -> Unit =
 /// Calls `Element.prototype.remove()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/remove
 pub fn Element::remove(self : Element) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_remove(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_remove(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_get_assigned_slot(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_assigned_slot(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.assignedSlot
 
 ///|
@@ -5974,7 +8736,11 @@ pub fn Element::assigned_slot(self : Element) -> @JsRuntime.Any? {
 }
 
 ///|
-extern "js" fn dom_element_get_box_quads(element_self : Element, box : @JsRuntime.Any, relative_to : @JsRuntime.Any) -> FixedArray[@Geometry.DOMQuad] =
+extern "js" fn dom_element_get_box_quads(
+  element_self : Element,
+  box : @JsRuntime.Any,
+  relative_to : @JsRuntime.Any,
+) -> FixedArray[@Geometry.DOMQuad] =
   #| (element_self, box, relative_to) => {
   #|   let _i;
   #|   if (box !== undefined) (_i || (_i = {})).box = box;
@@ -5985,12 +8751,37 @@ extern "js" fn dom_element_get_box_quads(element_self : Element, box : @JsRuntim
 ///|
 /// Calls `Element.prototype.getBoxQuads()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoxQuads
-pub fn Element::get_box_quads(self : Element, box? : CSSBoxType, relative_to? : Node) -> Array[@Geometry.DOMQuad] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_get_box_quads(self, @JsRuntime.from_option_undef(box.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(relative_to))) })))
+pub fn Element::get_box_quads(
+  self : Element,
+  box? : CSSBoxType,
+  relative_to? : Node,
+) -> Array[@Geometry.DOMQuad] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          dom_element_get_box_quads(
+            self,
+            @JsRuntime.from_option_undef(box.map(fn(v) { v.to_string() })),
+            @JsRuntime.from_option_undef(relative_to),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_element_convert_quad_from_node(element_self : Element, p1 : @JsRuntime.Any, p2 : @JsRuntime.Any, p3 : @JsRuntime.Any, p4 : @JsRuntime.Any, from : Node, from_box : @JsRuntime.Any, to_box : @JsRuntime.Any) -> @Geometry.DOMQuad =
+extern "js" fn dom_element_convert_quad_from_node(
+  element_self : Element,
+  p1 : @JsRuntime.Any,
+  p2 : @JsRuntime.Any,
+  p3 : @JsRuntime.Any,
+  p4 : @JsRuntime.Any,
+  from : Node,
+  from_box : @JsRuntime.Any,
+  to_box : @JsRuntime.Any,
+) -> @Geometry.DOMQuad =
   #| (element_self, p1, p2, p3, p4, from, from_box, to_box) => {
   #|   let _i;
   #|   if (p1 !== undefined) (_i || (_i = {})).p1 = p1;
@@ -6006,12 +8797,42 @@ extern "js" fn dom_element_convert_quad_from_node(element_self : Element, p1 : @
 ///|
 /// Calls `Element.prototype.convertQuadFromNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/convertQuadFromNode
-pub fn Element::convert_quad_from_node(self : Element, p1? : @JsRuntime.Any, p2? : @JsRuntime.Any, p3? : @JsRuntime.Any, p4? : @JsRuntime.Any, from : Node, from_box? : CSSBoxType, to_box? : CSSBoxType) -> @Geometry.DOMQuad raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_convert_quad_from_node(self, @JsRuntime.from_option_undef(p1), @JsRuntime.from_option_undef(p2), @JsRuntime.from_option_undef(p3), @JsRuntime.from_option_undef(p4), from, @JsRuntime.from_option_undef(from_box.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(to_box.map(fn(v) { v.to_string() })))) }))
+pub fn Element::convert_quad_from_node(
+  self : Element,
+  p1? : @JsRuntime.Any,
+  p2? : @JsRuntime.Any,
+  p3? : @JsRuntime.Any,
+  p4? : @JsRuntime.Any,
+  from : Node,
+  from_box? : CSSBoxType,
+  to_box? : CSSBoxType,
+) -> @Geometry.DOMQuad raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_element_convert_quad_from_node(
+          self,
+          @JsRuntime.from_option_undef(p1),
+          @JsRuntime.from_option_undef(p2),
+          @JsRuntime.from_option_undef(p3),
+          @JsRuntime.from_option_undef(p4),
+          from,
+          @JsRuntime.from_option_undef(from_box.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(to_box.map(fn(v) { v.to_string() })),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_convert_rect_from_node(element_self : Element, rect : @Geometry.DOMRectReadOnly, from : Node, from_box : @JsRuntime.Any, to_box : @JsRuntime.Any) -> @Geometry.DOMQuad =
+extern "js" fn dom_element_convert_rect_from_node(
+  element_self : Element,
+  rect : @Geometry.DOMRectReadOnly,
+  from : Node,
+  from_box : @JsRuntime.Any,
+  to_box : @JsRuntime.Any,
+) -> @Geometry.DOMQuad =
   #| (element_self, rect, from, from_box, to_box) => {
   #|   let _i;
   #|   if (from_box !== undefined) (_i || (_i = {})).fromBox = from_box;
@@ -6022,12 +8843,39 @@ extern "js" fn dom_element_convert_rect_from_node(element_self : Element, rect :
 ///|
 /// Calls `Element.prototype.convertRectFromNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/convertRectFromNode
-pub fn Element::convert_rect_from_node(self : Element, rect : @Geometry.DOMRectReadOnly, from : Node, from_box? : CSSBoxType, to_box? : CSSBoxType) -> @Geometry.DOMQuad raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_convert_rect_from_node(self, rect, from, @JsRuntime.from_option_undef(from_box.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(to_box.map(fn(v) { v.to_string() })))) }))
+pub fn Element::convert_rect_from_node(
+  self : Element,
+  rect : @Geometry.DOMRectReadOnly,
+  from : Node,
+  from_box? : CSSBoxType,
+  to_box? : CSSBoxType,
+) -> @Geometry.DOMQuad raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_element_convert_rect_from_node(
+          self,
+          rect,
+          from,
+          @JsRuntime.from_option_undef(from_box.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(to_box.map(fn(v) { v.to_string() })),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_convert_point_from_node(element_self : Element, x : @JsRuntime.Any, y : @JsRuntime.Any, z : @JsRuntime.Any, w : @JsRuntime.Any, from : Node, from_box : @JsRuntime.Any, to_box : @JsRuntime.Any) -> @Geometry.DOMPoint =
+extern "js" fn dom_element_convert_point_from_node(
+  element_self : Element,
+  x : @JsRuntime.Any,
+  y : @JsRuntime.Any,
+  z : @JsRuntime.Any,
+  w : @JsRuntime.Any,
+  from : Node,
+  from_box : @JsRuntime.Any,
+  to_box : @JsRuntime.Any,
+) -> @Geometry.DOMPoint =
   #| (element_self, x, y, z, w, from, from_box, to_box) => {
   #|   let _i;
   #|   if (x !== undefined) (_i || (_i = {})).x = x;
@@ -6043,23 +8891,69 @@ extern "js" fn dom_element_convert_point_from_node(element_self : Element, x : @
 ///|
 /// Calls `Element.prototype.convertPointFromNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/convertPointFromNode
-pub fn Element::convert_point_from_node(self : Element, x? : Double, y? : Double, z? : Double, w? : Double, from : Node, from_box? : CSSBoxType, to_box? : CSSBoxType) -> @Geometry.DOMPoint raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_convert_point_from_node(self, @JsRuntime.from_option_undef(x), @JsRuntime.from_option_undef(y), @JsRuntime.from_option_undef(z), @JsRuntime.from_option_undef(w), from, @JsRuntime.from_option_undef(from_box.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(to_box.map(fn(v) { v.to_string() })))) }))
+pub fn Element::convert_point_from_node(
+  self : Element,
+  x? : Double,
+  y? : Double,
+  z? : Double,
+  w? : Double,
+  from : Node,
+  from_box? : CSSBoxType,
+  to_box? : CSSBoxType,
+) -> @Geometry.DOMPoint raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_element_convert_point_from_node(
+          self,
+          @JsRuntime.from_option_undef(x),
+          @JsRuntime.from_option_undef(y),
+          @JsRuntime.from_option_undef(z),
+          @JsRuntime.from_option_undef(w),
+          from,
+          @JsRuntime.from_option_undef(from_box.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(to_box.map(fn(v) { v.to_string() })),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_animate(element_self : Element, keyframes : @JsRuntime.Any, options : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn dom_element_animate(
+  element_self : Element,
+  keyframes : @JsRuntime.Any,
+  options : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (element_self, keyframes, options) => element_self.animate(keyframes, options)
 
 ///|
 /// Calls `Element.prototype.animate()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/animate
-pub fn Element::animate(self : Element, keyframes : @JsRuntime.Any, options? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_animate(self, keyframes, @JsRuntime.from_option_undef(options))) }))
+pub fn Element::animate(
+  self : Element,
+  keyframes : @JsRuntime.Any,
+  options? : @JsRuntime.Any,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_element_animate(
+          self,
+          keyframes,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_get_animations(element_self : Element, subtree : @JsRuntime.Any, pseudo_element : @JsRuntime.Any) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn dom_element_get_animations(
+  element_self : Element,
+  subtree : @JsRuntime.Any,
+  pseudo_element : @JsRuntime.Any,
+) -> FixedArray[@JsRuntime.Any] =
   #| (element_self, subtree, pseudo_element) => {
   #|   let _i;
   #|   if (subtree !== undefined) (_i || (_i = {})).subtree = subtree;
@@ -6070,8 +8964,24 @@ extern "js" fn dom_element_get_animations(element_self : Element, subtree : @JsR
 ///|
 /// Calls `Element.prototype.getAnimations()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/getAnimations
-pub fn Element::get_animations(self : Element, subtree? : Bool, pseudo_element? : String) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_get_animations(self, @JsRuntime.from_option_undef(subtree), @JsRuntime.from_option_undef(pseudo_element))) })))
+pub fn Element::get_animations(
+  self : Element,
+  subtree? : Bool,
+  pseudo_element? : String,
+) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          dom_element_get_animations(
+            self,
+            @JsRuntime.from_option_undef(subtree),
+            @JsRuntime.from_option_undef(pseudo_element),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
@@ -6086,7 +8996,10 @@ pub fn Element::role(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_role(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_role(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.role = value; }
 
 ///|
@@ -6097,29 +9010,41 @@ pub fn Element::set_role(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_active_descendant_element(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_active_descendant_element(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaActiveDescendantElement
 
 ///|
 /// Reads `Element.prototype.ariaActiveDescendantElement`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaActiveDescendantElement
 pub fn Element::aria_active_descendant_element(self : Element) -> Element? {
-  @JsRuntime.identity_option(dom_element_get_aria_active_descendant_element(self))
+  @JsRuntime.identity_option(
+    dom_element_get_aria_active_descendant_element(self),
+  )
 }
 
 ///|
-extern "js" fn dom_element_set_aria_active_descendant_element(element_self : Element, value : Element) -> Unit =
+extern "js" fn dom_element_set_aria_active_descendant_element(
+  element_self : Element,
+  value : Element,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaActiveDescendantElement = value; }
 
 ///|
 /// Sets `Element.prototype.ariaActiveDescendantElement`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaActiveDescendantElement
-pub fn Element::set_aria_active_descendant_element(self : Element, value : Element) -> Unit {
+pub fn Element::set_aria_active_descendant_element(
+  self : Element,
+  value : Element,
+) -> Unit {
   dom_element_set_aria_active_descendant_element(self, value)
 }
 
 ///|
-extern "js" fn dom_element_get_aria_atomic(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_atomic(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaAtomic
 
 ///|
@@ -6130,7 +9055,10 @@ pub fn Element::aria_atomic(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_atomic(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_atomic(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaAtomic = value; }
 
 ///|
@@ -6141,7 +9069,9 @@ pub fn Element::set_aria_atomic(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_auto_complete(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_auto_complete(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaAutoComplete
 
 ///|
@@ -6152,7 +9082,10 @@ pub fn Element::aria_auto_complete(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_auto_complete(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_auto_complete(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaAutoComplete = value; }
 
 ///|
@@ -6163,7 +9096,9 @@ pub fn Element::set_aria_auto_complete(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_braille_label(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_braille_label(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaBrailleLabel
 
 ///|
@@ -6174,7 +9109,10 @@ pub fn Element::aria_braille_label(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_braille_label(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_braille_label(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaBrailleLabel = value; }
 
 ///|
@@ -6185,29 +9123,41 @@ pub fn Element::set_aria_braille_label(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_braille_role_description(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_braille_role_description(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaBrailleRoleDescription
 
 ///|
 /// Reads `Element.prototype.ariaBrailleRoleDescription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaBrailleRoleDescription
 pub fn Element::aria_braille_role_description(self : Element) -> String? {
-  @JsRuntime.identity_option(dom_element_get_aria_braille_role_description(self))
+  @JsRuntime.identity_option(
+    dom_element_get_aria_braille_role_description(self),
+  )
 }
 
 ///|
-extern "js" fn dom_element_set_aria_braille_role_description(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_braille_role_description(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaBrailleRoleDescription = value; }
 
 ///|
 /// Sets `Element.prototype.ariaBrailleRoleDescription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaBrailleRoleDescription
-pub fn Element::set_aria_braille_role_description(self : Element, value : String) -> Unit {
+pub fn Element::set_aria_braille_role_description(
+  self : Element,
+  value : String,
+) -> Unit {
   dom_element_set_aria_braille_role_description(self, value)
 }
 
 ///|
-extern "js" fn dom_element_get_aria_busy(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_busy(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaBusy
 
 ///|
@@ -6218,7 +9168,10 @@ pub fn Element::aria_busy(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_busy(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_busy(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaBusy = value; }
 
 ///|
@@ -6229,7 +9182,9 @@ pub fn Element::set_aria_busy(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_checked(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_checked(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaChecked
 
 ///|
@@ -6240,7 +9195,10 @@ pub fn Element::aria_checked(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_checked(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_checked(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaChecked = value; }
 
 ///|
@@ -6251,7 +9209,9 @@ pub fn Element::set_aria_checked(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_col_count(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_col_count(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaColCount
 
 ///|
@@ -6262,7 +9222,10 @@ pub fn Element::aria_col_count(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_col_count(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_col_count(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaColCount = value; }
 
 ///|
@@ -6273,7 +9236,9 @@ pub fn Element::set_aria_col_count(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_col_index(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_col_index(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaColIndex
 
 ///|
@@ -6284,7 +9249,10 @@ pub fn Element::aria_col_index(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_col_index(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_col_index(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaColIndex = value; }
 
 ///|
@@ -6295,7 +9263,9 @@ pub fn Element::set_aria_col_index(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_col_index_text(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_col_index_text(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaColIndexText
 
 ///|
@@ -6306,7 +9276,10 @@ pub fn Element::aria_col_index_text(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_col_index_text(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_col_index_text(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaColIndexText = value; }
 
 ///|
@@ -6317,7 +9290,9 @@ pub fn Element::set_aria_col_index_text(self : Element, value : String) -> Unit 
 }
 
 ///|
-extern "js" fn dom_element_get_aria_col_span(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_col_span(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaColSpan
 
 ///|
@@ -6328,7 +9303,10 @@ pub fn Element::aria_col_span(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_col_span(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_col_span(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaColSpan = value; }
 
 ///|
@@ -6339,29 +9317,45 @@ pub fn Element::set_aria_col_span(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_controls_elements(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_controls_elements(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaControlsElements
 
 ///|
 /// Reads `Element.prototype.ariaControlsElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaControlsElements
 pub fn Element::aria_controls_elements(self : Element) -> Array[Element]? {
-  (match (@JsRuntime.identity_option(dom_element_get_aria_controls_elements(self)) : FixedArray[Element]?) { None => None; Some(fa) => Some(Array::from_fixed_array(fa)) })
+  match
+    (
+      @JsRuntime.identity_option(dom_element_get_aria_controls_elements(self)) :
+      FixedArray[Element]?) {
+    None => None
+    Some(fa) => Some(Array::from_fixed_array(fa))
+  }
 }
 
 ///|
-extern "js" fn dom_element_set_aria_controls_elements(element_self : Element, value : FixedArray[Element]) -> Unit =
+extern "js" fn dom_element_set_aria_controls_elements(
+  element_self : Element,
+  value : FixedArray[Element],
+) -> Unit =
   #| (element_self, value) => { element_self.ariaControlsElements = value; }
 
 ///|
 /// Sets `Element.prototype.ariaControlsElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaControlsElements
-pub fn Element::set_aria_controls_elements(self : Element, value : ArrayView[Element]) -> Unit {
+pub fn Element::set_aria_controls_elements(
+  self : Element,
+  value : ArrayView[Element],
+) -> Unit {
   dom_element_set_aria_controls_elements(self, FixedArray::from_array(value))
 }
 
 ///|
-extern "js" fn dom_element_get_aria_current(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_current(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaCurrent
 
 ///|
@@ -6372,7 +9366,10 @@ pub fn Element::aria_current(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_current(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_current(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaCurrent = value; }
 
 ///|
@@ -6383,29 +9380,49 @@ pub fn Element::set_aria_current(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_described_by_elements(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_described_by_elements(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaDescribedByElements
 
 ///|
 /// Reads `Element.prototype.ariaDescribedByElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaDescribedByElements
 pub fn Element::aria_described_by_elements(self : Element) -> Array[Element]? {
-  (match (@JsRuntime.identity_option(dom_element_get_aria_described_by_elements(self)) : FixedArray[Element]?) { None => None; Some(fa) => Some(Array::from_fixed_array(fa)) })
+  match
+    (
+      @JsRuntime.identity_option(
+        dom_element_get_aria_described_by_elements(self),
+      ) : FixedArray[Element]?) {
+    None => None
+    Some(fa) => Some(Array::from_fixed_array(fa))
+  }
 }
 
 ///|
-extern "js" fn dom_element_set_aria_described_by_elements(element_self : Element, value : FixedArray[Element]) -> Unit =
+extern "js" fn dom_element_set_aria_described_by_elements(
+  element_self : Element,
+  value : FixedArray[Element],
+) -> Unit =
   #| (element_self, value) => { element_self.ariaDescribedByElements = value; }
 
 ///|
 /// Sets `Element.prototype.ariaDescribedByElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaDescribedByElements
-pub fn Element::set_aria_described_by_elements(self : Element, value : ArrayView[Element]) -> Unit {
-  dom_element_set_aria_described_by_elements(self, FixedArray::from_array(value))
+pub fn Element::set_aria_described_by_elements(
+  self : Element,
+  value : ArrayView[Element],
+) -> Unit {
+  dom_element_set_aria_described_by_elements(
+    self,
+    FixedArray::from_array(value),
+  )
 }
 
 ///|
-extern "js" fn dom_element_get_aria_description(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_description(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaDescription
 
 ///|
@@ -6416,7 +9433,10 @@ pub fn Element::aria_description(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_description(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_description(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaDescription = value; }
 
 ///|
@@ -6427,29 +9447,45 @@ pub fn Element::set_aria_description(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_details_elements(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_details_elements(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaDetailsElements
 
 ///|
 /// Reads `Element.prototype.ariaDetailsElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaDetailsElements
 pub fn Element::aria_details_elements(self : Element) -> Array[Element]? {
-  (match (@JsRuntime.identity_option(dom_element_get_aria_details_elements(self)) : FixedArray[Element]?) { None => None; Some(fa) => Some(Array::from_fixed_array(fa)) })
+  match
+    (
+      @JsRuntime.identity_option(dom_element_get_aria_details_elements(self)) :
+      FixedArray[Element]?) {
+    None => None
+    Some(fa) => Some(Array::from_fixed_array(fa))
+  }
 }
 
 ///|
-extern "js" fn dom_element_set_aria_details_elements(element_self : Element, value : FixedArray[Element]) -> Unit =
+extern "js" fn dom_element_set_aria_details_elements(
+  element_self : Element,
+  value : FixedArray[Element],
+) -> Unit =
   #| (element_self, value) => { element_self.ariaDetailsElements = value; }
 
 ///|
 /// Sets `Element.prototype.ariaDetailsElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaDetailsElements
-pub fn Element::set_aria_details_elements(self : Element, value : ArrayView[Element]) -> Unit {
+pub fn Element::set_aria_details_elements(
+  self : Element,
+  value : ArrayView[Element],
+) -> Unit {
   dom_element_set_aria_details_elements(self, FixedArray::from_array(value))
 }
 
 ///|
-extern "js" fn dom_element_get_aria_disabled(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_disabled(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaDisabled
 
 ///|
@@ -6460,7 +9496,10 @@ pub fn Element::aria_disabled(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_disabled(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_disabled(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaDisabled = value; }
 
 ///|
@@ -6471,29 +9510,49 @@ pub fn Element::set_aria_disabled(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_error_message_elements(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_error_message_elements(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaErrorMessageElements
 
 ///|
 /// Reads `Element.prototype.ariaErrorMessageElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaErrorMessageElements
 pub fn Element::aria_error_message_elements(self : Element) -> Array[Element]? {
-  (match (@JsRuntime.identity_option(dom_element_get_aria_error_message_elements(self)) : FixedArray[Element]?) { None => None; Some(fa) => Some(Array::from_fixed_array(fa)) })
+  match
+    (
+      @JsRuntime.identity_option(
+        dom_element_get_aria_error_message_elements(self),
+      ) : FixedArray[Element]?) {
+    None => None
+    Some(fa) => Some(Array::from_fixed_array(fa))
+  }
 }
 
 ///|
-extern "js" fn dom_element_set_aria_error_message_elements(element_self : Element, value : FixedArray[Element]) -> Unit =
+extern "js" fn dom_element_set_aria_error_message_elements(
+  element_self : Element,
+  value : FixedArray[Element],
+) -> Unit =
   #| (element_self, value) => { element_self.ariaErrorMessageElements = value; }
 
 ///|
 /// Sets `Element.prototype.ariaErrorMessageElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaErrorMessageElements
-pub fn Element::set_aria_error_message_elements(self : Element, value : ArrayView[Element]) -> Unit {
-  dom_element_set_aria_error_message_elements(self, FixedArray::from_array(value))
+pub fn Element::set_aria_error_message_elements(
+  self : Element,
+  value : ArrayView[Element],
+) -> Unit {
+  dom_element_set_aria_error_message_elements(
+    self,
+    FixedArray::from_array(value),
+  )
 }
 
 ///|
-extern "js" fn dom_element_get_aria_expanded(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_expanded(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaExpanded
 
 ///|
@@ -6504,7 +9563,10 @@ pub fn Element::aria_expanded(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_expanded(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_expanded(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaExpanded = value; }
 
 ///|
@@ -6515,29 +9577,45 @@ pub fn Element::set_aria_expanded(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_flow_to_elements(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_flow_to_elements(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaFlowToElements
 
 ///|
 /// Reads `Element.prototype.ariaFlowToElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaFlowToElements
 pub fn Element::aria_flow_to_elements(self : Element) -> Array[Element]? {
-  (match (@JsRuntime.identity_option(dom_element_get_aria_flow_to_elements(self)) : FixedArray[Element]?) { None => None; Some(fa) => Some(Array::from_fixed_array(fa)) })
+  match
+    (
+      @JsRuntime.identity_option(dom_element_get_aria_flow_to_elements(self)) :
+      FixedArray[Element]?) {
+    None => None
+    Some(fa) => Some(Array::from_fixed_array(fa))
+  }
 }
 
 ///|
-extern "js" fn dom_element_set_aria_flow_to_elements(element_self : Element, value : FixedArray[Element]) -> Unit =
+extern "js" fn dom_element_set_aria_flow_to_elements(
+  element_self : Element,
+  value : FixedArray[Element],
+) -> Unit =
   #| (element_self, value) => { element_self.ariaFlowToElements = value; }
 
 ///|
 /// Sets `Element.prototype.ariaFlowToElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaFlowToElements
-pub fn Element::set_aria_flow_to_elements(self : Element, value : ArrayView[Element]) -> Unit {
+pub fn Element::set_aria_flow_to_elements(
+  self : Element,
+  value : ArrayView[Element],
+) -> Unit {
   dom_element_set_aria_flow_to_elements(self, FixedArray::from_array(value))
 }
 
 ///|
-extern "js" fn dom_element_get_aria_has_popup(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_has_popup(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaHasPopup
 
 ///|
@@ -6548,7 +9626,10 @@ pub fn Element::aria_has_popup(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_has_popup(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_has_popup(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaHasPopup = value; }
 
 ///|
@@ -6559,7 +9640,9 @@ pub fn Element::set_aria_has_popup(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_hidden(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_hidden(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaHidden
 
 ///|
@@ -6570,7 +9653,10 @@ pub fn Element::aria_hidden(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_hidden(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_hidden(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaHidden = value; }
 
 ///|
@@ -6581,7 +9667,9 @@ pub fn Element::set_aria_hidden(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_invalid(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_invalid(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaInvalid
 
 ///|
@@ -6592,7 +9680,10 @@ pub fn Element::aria_invalid(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_invalid(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_invalid(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaInvalid = value; }
 
 ///|
@@ -6603,7 +9694,9 @@ pub fn Element::set_aria_invalid(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_key_shortcuts(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_key_shortcuts(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaKeyShortcuts
 
 ///|
@@ -6614,7 +9707,10 @@ pub fn Element::aria_key_shortcuts(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_key_shortcuts(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_key_shortcuts(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaKeyShortcuts = value; }
 
 ///|
@@ -6625,7 +9721,9 @@ pub fn Element::set_aria_key_shortcuts(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_label(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_label(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaLabel
 
 ///|
@@ -6636,7 +9734,10 @@ pub fn Element::aria_label(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_label(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_label(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaLabel = value; }
 
 ///|
@@ -6647,29 +9748,46 @@ pub fn Element::set_aria_label(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_labelled_by_elements(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_labelled_by_elements(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaLabelledByElements
 
 ///|
 /// Reads `Element.prototype.ariaLabelledByElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaLabelledByElements
 pub fn Element::aria_labelled_by_elements(self : Element) -> Array[Element]? {
-  (match (@JsRuntime.identity_option(dom_element_get_aria_labelled_by_elements(self)) : FixedArray[Element]?) { None => None; Some(fa) => Some(Array::from_fixed_array(fa)) })
+  match
+    (
+      @JsRuntime.identity_option(
+        dom_element_get_aria_labelled_by_elements(self),
+      ) : FixedArray[Element]?) {
+    None => None
+    Some(fa) => Some(Array::from_fixed_array(fa))
+  }
 }
 
 ///|
-extern "js" fn dom_element_set_aria_labelled_by_elements(element_self : Element, value : FixedArray[Element]) -> Unit =
+extern "js" fn dom_element_set_aria_labelled_by_elements(
+  element_self : Element,
+  value : FixedArray[Element],
+) -> Unit =
   #| (element_self, value) => { element_self.ariaLabelledByElements = value; }
 
 ///|
 /// Sets `Element.prototype.ariaLabelledByElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaLabelledByElements
-pub fn Element::set_aria_labelled_by_elements(self : Element, value : ArrayView[Element]) -> Unit {
+pub fn Element::set_aria_labelled_by_elements(
+  self : Element,
+  value : ArrayView[Element],
+) -> Unit {
   dom_element_set_aria_labelled_by_elements(self, FixedArray::from_array(value))
 }
 
 ///|
-extern "js" fn dom_element_get_aria_level(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_level(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaLevel
 
 ///|
@@ -6680,7 +9798,10 @@ pub fn Element::aria_level(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_level(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_level(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaLevel = value; }
 
 ///|
@@ -6691,7 +9812,9 @@ pub fn Element::set_aria_level(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_live(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_live(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaLive
 
 ///|
@@ -6702,7 +9825,10 @@ pub fn Element::aria_live(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_live(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_live(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaLive = value; }
 
 ///|
@@ -6713,7 +9839,9 @@ pub fn Element::set_aria_live(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_modal(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_modal(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaModal
 
 ///|
@@ -6724,7 +9852,10 @@ pub fn Element::aria_modal(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_modal(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_modal(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaModal = value; }
 
 ///|
@@ -6735,7 +9866,9 @@ pub fn Element::set_aria_modal(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_multi_line(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_multi_line(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaMultiLine
 
 ///|
@@ -6746,7 +9879,10 @@ pub fn Element::aria_multi_line(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_multi_line(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_multi_line(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaMultiLine = value; }
 
 ///|
@@ -6757,7 +9893,9 @@ pub fn Element::set_aria_multi_line(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_multi_selectable(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_multi_selectable(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaMultiSelectable
 
 ///|
@@ -6768,18 +9906,26 @@ pub fn Element::aria_multi_selectable(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_multi_selectable(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_multi_selectable(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaMultiSelectable = value; }
 
 ///|
 /// Sets `Element.prototype.ariaMultiSelectable`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaMultiSelectable
-pub fn Element::set_aria_multi_selectable(self : Element, value : String) -> Unit {
+pub fn Element::set_aria_multi_selectable(
+  self : Element,
+  value : String,
+) -> Unit {
   dom_element_set_aria_multi_selectable(self, value)
 }
 
 ///|
-extern "js" fn dom_element_get_aria_orientation(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_orientation(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaOrientation
 
 ///|
@@ -6790,7 +9936,10 @@ pub fn Element::aria_orientation(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_orientation(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_orientation(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaOrientation = value; }
 
 ///|
@@ -6801,29 +9950,45 @@ pub fn Element::set_aria_orientation(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_owns_elements(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_owns_elements(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaOwnsElements
 
 ///|
 /// Reads `Element.prototype.ariaOwnsElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaOwnsElements
 pub fn Element::aria_owns_elements(self : Element) -> Array[Element]? {
-  (match (@JsRuntime.identity_option(dom_element_get_aria_owns_elements(self)) : FixedArray[Element]?) { None => None; Some(fa) => Some(Array::from_fixed_array(fa)) })
+  match
+    (
+      @JsRuntime.identity_option(dom_element_get_aria_owns_elements(self)) :
+      FixedArray[Element]?) {
+    None => None
+    Some(fa) => Some(Array::from_fixed_array(fa))
+  }
 }
 
 ///|
-extern "js" fn dom_element_set_aria_owns_elements(element_self : Element, value : FixedArray[Element]) -> Unit =
+extern "js" fn dom_element_set_aria_owns_elements(
+  element_self : Element,
+  value : FixedArray[Element],
+) -> Unit =
   #| (element_self, value) => { element_self.ariaOwnsElements = value; }
 
 ///|
 /// Sets `Element.prototype.ariaOwnsElements`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaOwnsElements
-pub fn Element::set_aria_owns_elements(self : Element, value : ArrayView[Element]) -> Unit {
+pub fn Element::set_aria_owns_elements(
+  self : Element,
+  value : ArrayView[Element],
+) -> Unit {
   dom_element_set_aria_owns_elements(self, FixedArray::from_array(value))
 }
 
 ///|
-extern "js" fn dom_element_get_aria_placeholder(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_placeholder(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaPlaceholder
 
 ///|
@@ -6834,7 +9999,10 @@ pub fn Element::aria_placeholder(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_placeholder(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_placeholder(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaPlaceholder = value; }
 
 ///|
@@ -6845,7 +10013,9 @@ pub fn Element::set_aria_placeholder(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_pos_in_set(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_pos_in_set(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaPosInSet
 
 ///|
@@ -6856,7 +10026,10 @@ pub fn Element::aria_pos_in_set(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_pos_in_set(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_pos_in_set(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaPosInSet = value; }
 
 ///|
@@ -6867,7 +10040,9 @@ pub fn Element::set_aria_pos_in_set(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_pressed(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_pressed(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaPressed
 
 ///|
@@ -6878,7 +10053,10 @@ pub fn Element::aria_pressed(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_pressed(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_pressed(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaPressed = value; }
 
 ///|
@@ -6889,7 +10067,9 @@ pub fn Element::set_aria_pressed(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_read_only(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_read_only(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaReadOnly
 
 ///|
@@ -6900,7 +10080,10 @@ pub fn Element::aria_read_only(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_read_only(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_read_only(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaReadOnly = value; }
 
 ///|
@@ -6911,7 +10094,9 @@ pub fn Element::set_aria_read_only(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_relevant(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_relevant(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaRelevant
 
 ///|
@@ -6922,7 +10107,10 @@ pub fn Element::aria_relevant(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_relevant(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_relevant(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaRelevant = value; }
 
 ///|
@@ -6933,7 +10121,9 @@ pub fn Element::set_aria_relevant(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_required(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_required(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaRequired
 
 ///|
@@ -6944,7 +10134,10 @@ pub fn Element::aria_required(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_required(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_required(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaRequired = value; }
 
 ///|
@@ -6955,7 +10148,9 @@ pub fn Element::set_aria_required(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_role_description(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_role_description(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaRoleDescription
 
 ///|
@@ -6966,18 +10161,26 @@ pub fn Element::aria_role_description(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_role_description(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_role_description(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaRoleDescription = value; }
 
 ///|
 /// Sets `Element.prototype.ariaRoleDescription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaRoleDescription
-pub fn Element::set_aria_role_description(self : Element, value : String) -> Unit {
+pub fn Element::set_aria_role_description(
+  self : Element,
+  value : String,
+) -> Unit {
   dom_element_set_aria_role_description(self, value)
 }
 
 ///|
-extern "js" fn dom_element_get_aria_row_count(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_row_count(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaRowCount
 
 ///|
@@ -6988,7 +10191,10 @@ pub fn Element::aria_row_count(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_row_count(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_row_count(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaRowCount = value; }
 
 ///|
@@ -6999,7 +10205,9 @@ pub fn Element::set_aria_row_count(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_row_index(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_row_index(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaRowIndex
 
 ///|
@@ -7010,7 +10218,10 @@ pub fn Element::aria_row_index(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_row_index(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_row_index(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaRowIndex = value; }
 
 ///|
@@ -7021,7 +10232,9 @@ pub fn Element::set_aria_row_index(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_row_index_text(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_row_index_text(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaRowIndexText
 
 ///|
@@ -7032,7 +10245,10 @@ pub fn Element::aria_row_index_text(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_row_index_text(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_row_index_text(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaRowIndexText = value; }
 
 ///|
@@ -7043,7 +10259,9 @@ pub fn Element::set_aria_row_index_text(self : Element, value : String) -> Unit 
 }
 
 ///|
-extern "js" fn dom_element_get_aria_row_span(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_row_span(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaRowSpan
 
 ///|
@@ -7054,7 +10272,10 @@ pub fn Element::aria_row_span(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_row_span(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_row_span(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaRowSpan = value; }
 
 ///|
@@ -7065,7 +10286,9 @@ pub fn Element::set_aria_row_span(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_selected(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_selected(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaSelected
 
 ///|
@@ -7076,7 +10299,10 @@ pub fn Element::aria_selected(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_selected(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_selected(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaSelected = value; }
 
 ///|
@@ -7087,7 +10313,9 @@ pub fn Element::set_aria_selected(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_set_size(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_set_size(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaSetSize
 
 ///|
@@ -7098,7 +10326,10 @@ pub fn Element::aria_set_size(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_set_size(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_set_size(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaSetSize = value; }
 
 ///|
@@ -7109,7 +10340,9 @@ pub fn Element::set_aria_set_size(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_sort(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_sort(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaSort
 
 ///|
@@ -7120,7 +10353,10 @@ pub fn Element::aria_sort(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_sort(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_sort(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaSort = value; }
 
 ///|
@@ -7131,7 +10367,9 @@ pub fn Element::set_aria_sort(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_value_max(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_value_max(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaValueMax
 
 ///|
@@ -7142,7 +10380,10 @@ pub fn Element::aria_value_max(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_value_max(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_value_max(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaValueMax = value; }
 
 ///|
@@ -7153,7 +10394,9 @@ pub fn Element::set_aria_value_max(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_value_min(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_value_min(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaValueMin
 
 ///|
@@ -7164,7 +10407,10 @@ pub fn Element::aria_value_min(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_value_min(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_value_min(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaValueMin = value; }
 
 ///|
@@ -7175,7 +10421,9 @@ pub fn Element::set_aria_value_min(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_value_now(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_value_now(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaValueNow
 
 ///|
@@ -7186,7 +10434,10 @@ pub fn Element::aria_value_now(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_value_now(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_value_now(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaValueNow = value; }
 
 ///|
@@ -7197,7 +10448,9 @@ pub fn Element::set_aria_value_now(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_aria_value_text(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_aria_value_text(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ariaValueText
 
 ///|
@@ -7208,7 +10461,10 @@ pub fn Element::aria_value_text(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_aria_value_text(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_aria_value_text(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.ariaValueText = value; }
 
 ///|
@@ -7219,7 +10475,11 @@ pub fn Element::set_aria_value_text(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_aria_notify(element_self : Element, announcement : String, priority : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_element_aria_notify(
+  element_self : Element,
+  announcement : String,
+  priority : @JsRuntime.Any,
+) -> Unit =
   #| (element_self, announcement, priority) => {
   #|   let _i;
   #|   if (priority !== undefined) (_i || (_i = {})).priority = priority;
@@ -7229,21 +10489,33 @@ extern "js" fn dom_element_aria_notify(element_self : Element, announcement : St
 ///|
 /// Calls `Element.prototype.ariaNotify()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaNotify
-pub fn Element::aria_notify(self : Element, announcement : String, priority? : AriaNotifyPriority) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_aria_notify(self, announcement, @JsRuntime.from_option_undef(priority.map(fn(v) { v.to_string() })))
-    @JsRuntime.undefined()
-  }))
+pub fn Element::aria_notify(
+  self : Element,
+  announcement : String,
+  priority? : AriaNotifyPriority,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_aria_notify(
+        self,
+        announcement,
+        @JsRuntime.from_option_undef(priority.map(fn(v) { v.to_string() })),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_get_node_type(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_node_type(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => ((element_self.nodeType) | 0)
 
 ///|
 /// Reads `Element.prototype.nodeType`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/nodeType
-pub fn Element::node_type(self : Element) -> Int {
+pub fn Element::node_type(self : Element) -> Int32 {
   @JsRuntime.to_int32(dom_element_get_node_type(self))
 }
 
@@ -7281,7 +10553,9 @@ pub fn Element::is_connected(self : Element) -> Bool {
 }
 
 ///|
-extern "js" fn dom_element_get_owner_document(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_owner_document(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.ownerDocument
 
 ///|
@@ -7292,7 +10566,10 @@ pub fn Element::owner_document(self : Element) -> Document? {
 }
 
 ///|
-extern "js" fn dom_element_get_root_node(element_self : Element, composed : @JsRuntime.Any) -> Node =
+extern "js" fn dom_element_get_root_node(
+  element_self : Element,
+  composed : @JsRuntime.Any,
+) -> Node =
   #| (element_self, composed) => {
   #|   let _i;
   #|   if (composed !== undefined) (_i || (_i = {})).composed = composed;
@@ -7302,12 +10579,23 @@ extern "js" fn dom_element_get_root_node(element_self : Element, composed : @JsR
 ///|
 /// Calls `Element.prototype.getRootNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/getRootNode
-pub fn Element::get_root_node(self : Element, composed? : Bool) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_get_root_node(self, @JsRuntime.from_option_undef(composed))) }))
+pub fn Element::get_root_node(
+  self : Element,
+  composed? : Bool,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_element_get_root_node(self, @JsRuntime.from_option_undef(composed)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_get_parent_node(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_parent_node(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.parentNode
 
 ///|
@@ -7318,7 +10606,9 @@ pub fn Element::parent_node(self : Element) -> Node? {
 }
 
 ///|
-extern "js" fn dom_element_get_parent_element(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_parent_element(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.parentElement
 
 ///|
@@ -7335,8 +10625,14 @@ extern "js" fn dom_element_has_child_nodes(element_self : Element) -> Bool =
 ///|
 /// Calls `Element.prototype.hasChildNodes()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/hasChildNodes
-pub fn Element::has_child_nodes(self : Element) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_has_child_nodes(self)) }))
+pub fn Element::has_child_nodes(
+  self : Element,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_element_has_child_nodes(self))
+    }),
+  )
 }
 
 ///|
@@ -7351,7 +10647,9 @@ pub fn Element::child_nodes(self : Element) -> NodeList {
 }
 
 ///|
-extern "js" fn dom_element_get_first_child(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_first_child(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.firstChild
 
 ///|
@@ -7362,7 +10660,9 @@ pub fn Element::first_child(self : Element) -> Node? {
 }
 
 ///|
-extern "js" fn dom_element_get_last_child(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_last_child(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.lastChild
 
 ///|
@@ -7373,7 +10673,9 @@ pub fn Element::last_child(self : Element) -> Node? {
 }
 
 ///|
-extern "js" fn dom_element_get_previous_sibling(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_previous_sibling(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.previousSibling
 
 ///|
@@ -7384,7 +10686,9 @@ pub fn Element::previous_sibling(self : Element) -> Node? {
 }
 
 ///|
-extern "js" fn dom_element_get_next_sibling(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_next_sibling(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.nextSibling
 
 ///|
@@ -7395,7 +10699,9 @@ pub fn Element::next_sibling(self : Element) -> Node? {
 }
 
 ///|
-extern "js" fn dom_element_get_node_value(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_node_value(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.nodeValue
 
 ///|
@@ -7406,7 +10712,10 @@ pub fn Element::node_value(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_node_value(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_node_value(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.nodeValue = value; }
 
 ///|
@@ -7417,7 +10726,9 @@ pub fn Element::set_node_value(self : Element, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_element_get_text_content(element_self : Element) -> @JsRuntime.Any =
+extern "js" fn dom_element_get_text_content(
+  element_self : Element,
+) -> @JsRuntime.Any =
   #| (element_self) => element_self.textContent
 
 ///|
@@ -7428,7 +10739,10 @@ pub fn Element::text_content(self : Element) -> String? {
 }
 
 ///|
-extern "js" fn dom_element_set_text_content(element_self : Element, value : String) -> Unit =
+extern "js" fn dom_element_set_text_content(
+  element_self : Element,
+  value : String,
+) -> Unit =
   #| (element_self, value) => { element_self.textContent = value; }
 
 ///|
@@ -7446,146 +10760,288 @@ extern "js" fn dom_element_normalize(element_self : Element) -> Unit =
 /// Calls `Element.prototype.normalize()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/normalize
 pub fn Element::normalize(self : Element) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_normalize(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_normalize(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_clone_node(element_self : Element, subtree : @JsRuntime.Any) -> Node =
+extern "js" fn dom_element_clone_node(
+  element_self : Element,
+  subtree : @JsRuntime.Any,
+) -> Node =
   #| (element_self, subtree) => element_self.cloneNode(subtree)
 
 ///|
 /// Calls `Element.prototype.cloneNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/cloneNode
-pub fn Element::clone_node(self : Element, subtree? : Bool) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_clone_node(self, @JsRuntime.from_option_undef(subtree))) }))
+pub fn Element::clone_node(
+  self : Element,
+  subtree? : Bool,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_element_clone_node(self, @JsRuntime.from_option_undef(subtree)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_is_equal_node(element_self : Element, other_node : Node) -> Bool =
+extern "js" fn dom_element_is_equal_node(
+  element_self : Element,
+  other_node : Node,
+) -> Bool =
   #| (element_self, other_node) => element_self.isEqualNode(other_node)
 
 ///|
 /// Calls `Element.prototype.isEqualNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/isEqualNode
-pub fn Element::is_equal_node(self : Element, other_node : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_is_equal_node(self, other_node)) }))
+pub fn Element::is_equal_node(
+  self : Element,
+  other_node : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_element_is_equal_node(self, other_node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_is_same_node(element_self : Element, other_node : Node) -> Bool =
+extern "js" fn dom_element_is_same_node(
+  element_self : Element,
+  other_node : Node,
+) -> Bool =
   #| (element_self, other_node) => element_self.isSameNode(other_node)
 
 ///|
 /// Calls `Element.prototype.isSameNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/isSameNode
-pub fn Element::is_same_node(self : Element, other_node : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_is_same_node(self, other_node)) }))
+pub fn Element::is_same_node(
+  self : Element,
+  other_node : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_element_is_same_node(self, other_node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_compare_document_position(element_self : Element, other : Node) -> @JsRuntime.Any =
+extern "js" fn dom_element_compare_document_position(
+  element_self : Element,
+  other : Node,
+) -> @JsRuntime.Any =
   #| (element_self, other) => ((element_self.compareDocumentPosition(other)) | 0)
 
 ///|
 /// Calls `Element.prototype.compareDocumentPosition()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/compareDocumentPosition
-pub fn Element::compare_document_position(self : Element, other : Node) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_compare_document_position(self, other)) })))
+pub fn Element::compare_document_position(
+  self : Element,
+  other : Node,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_element_compare_document_position(self, other))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_element_contains(element_self : Element, other : Node) -> Bool =
+extern "js" fn dom_element_contains(
+  element_self : Element,
+  other : Node,
+) -> Bool =
   #| (element_self, other) => element_self.contains(other)
 
 ///|
 /// Calls `Element.prototype.contains()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/contains
-pub fn Element::contains(self : Element, other : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_contains(self, other)) }))
+pub fn Element::contains(
+  self : Element,
+  other : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_element_contains(self, other))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_lookup_prefix(element_self : Element, namespace_ : String) -> @JsRuntime.Any =
+extern "js" fn dom_element_lookup_prefix(
+  element_self : Element,
+  namespace_ : String,
+) -> @JsRuntime.Any =
   #| (element_self, namespace_) => element_self.lookupPrefix(namespace_)
 
 ///|
 /// Calls `Element.prototype.lookupPrefix()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/lookupPrefix
-pub fn Element::lookup_prefix(self : Element, namespace_ : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_lookup_prefix(self, namespace_)) })))
+pub fn Element::lookup_prefix(
+  self : Element,
+  namespace_ : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_element_lookup_prefix(self, namespace_))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_element_lookup_namespace_uri(element_self : Element, prefix : String) -> @JsRuntime.Any =
+extern "js" fn dom_element_lookup_namespace_uri(
+  element_self : Element,
+  prefix : String,
+) -> @JsRuntime.Any =
   #| (element_self, prefix) => element_self.lookupNamespaceURI(prefix)
 
 ///|
 /// Calls `Element.prototype.lookupNamespaceURI()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/lookupNamespaceURI
-pub fn Element::lookup_namespace_uri(self : Element, prefix : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_lookup_namespace_uri(self, prefix)) })))
+pub fn Element::lookup_namespace_uri(
+  self : Element,
+  prefix : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_element_lookup_namespace_uri(self, prefix))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_element_is_default_namespace(element_self : Element, namespace_ : String) -> Bool =
+extern "js" fn dom_element_is_default_namespace(
+  element_self : Element,
+  namespace_ : String,
+) -> Bool =
   #| (element_self, namespace_) => element_self.isDefaultNamespace(namespace_)
 
 ///|
 /// Calls `Element.prototype.isDefaultNamespace()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/isDefaultNamespace
-pub fn Element::is_default_namespace(self : Element, namespace_ : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_is_default_namespace(self, namespace_)) }))
+pub fn Element::is_default_namespace(
+  self : Element,
+  namespace_ : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_element_is_default_namespace(self, namespace_))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_insert_before(element_self : Element, node : Node, child : Node) -> Node =
+extern "js" fn dom_element_insert_before(
+  element_self : Element,
+  node : Node,
+  child : Node,
+) -> Node =
   #| (element_self, node, child) => element_self.insertBefore(node, child)
 
 ///|
 /// Calls `Element.prototype.insertBefore()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/insertBefore
-pub fn Element::insert_before(self : Element, node : Node, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_insert_before(self, node, child)) }))
+pub fn Element::insert_before(
+  self : Element,
+  node : Node,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_element_insert_before(self, node, child))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_append_child(element_self : Element, node : Node) -> Node =
+extern "js" fn dom_element_append_child(
+  element_self : Element,
+  node : Node,
+) -> Node =
   #| (element_self, node) => element_self.appendChild(node)
 
 ///|
 /// Calls `Element.prototype.appendChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/appendChild
-pub fn Element::append_child(self : Element, node : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_append_child(self, node)) }))
+pub fn Element::append_child(
+  self : Element,
+  node : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_element_append_child(self, node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_replace_child(element_self : Element, node : Node, child : Node) -> Node =
+extern "js" fn dom_element_replace_child(
+  element_self : Element,
+  node : Node,
+  child : Node,
+) -> Node =
   #| (element_self, node, child) => element_self.replaceChild(node, child)
 
 ///|
 /// Calls `Element.prototype.replaceChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/replaceChild
-pub fn Element::replace_child(self : Element, node : Node, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_replace_child(self, node, child)) }))
+pub fn Element::replace_child(
+  self : Element,
+  node : Node,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_element_replace_child(self, node, child))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_remove_child(element_self : Element, child : Node) -> Node =
+extern "js" fn dom_element_remove_child(
+  element_self : Element,
+  child : Node,
+) -> Node =
   #| (element_self, child) => element_self.removeChild(child)
 
 ///|
 /// Calls `Element.prototype.removeChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/removeChild
-pub fn Element::remove_child(self : Element, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_remove_child(self, child)) }))
+pub fn Element::remove_child(
+  self : Element,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_element_remove_child(self, child))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_add_event_listener(element_self : Element, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_element_add_event_listener(
+  element_self : Element,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (element_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -7598,15 +11054,38 @@ extern "js" fn dom_element_add_event_listener(element_self : Element, type_ : St
 ///|
 /// Calls `Element.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/addEventListener
-pub fn Element::add_event_listener(self : Element, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn Element::add_event_listener(
+  self : Element,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_remove_event_listener(element_self : Element, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_element_remove_event_listener(
+  element_self : Element,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (element_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -7616,22 +11095,44 @@ extern "js" fn dom_element_remove_event_listener(element_self : Element, type_ :
 ///|
 /// Calls `Element.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/removeEventListener
-pub fn Element::remove_event_listener(self : Element, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_element_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn Element::remove_event_listener(
+  self : Element,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_element_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_element_dispatch_event(element_self : Element, event : @Event.Event) -> Bool =
+extern "js" fn dom_element_dispatch_event(
+  element_self : Element,
+  event : @Event.Event,
+) -> Bool =
   #| (element_self, event) => element_self.dispatchEvent(event)
 
 ///|
 /// Calls `Element.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/dispatchEvent
-pub fn Element::dispatch_event(self : Element, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_element_dispatch_event(self, event)) }))
+pub fn Element::dispatch_event(
+  self : Element,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_element_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -7648,7 +11149,7 @@ pub fn Document::as_any(self : Document) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Document` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document
-pub impl @JsRuntime.JsValue for Document with as_any(self : Document) {
+pub impl @JsRuntime.JsValue for Document with fn as_any(self : Document) {
   self.as_any()
 }
 
@@ -7660,7 +11161,7 @@ pub fn Document::as_node(self : Document) -> Node = "%identity"
 ///|
 /// `Document` inherits from `Node`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document
-pub impl IsNode for Document with as_node(self : Document) {
+pub impl IsNode for Document with fn as_node(self : Document) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -7695,10 +11196,13 @@ extern "js" fn dom_document_new() -> Document =
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/Document
 pub fn Document::new() -> Document raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_new()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_new()) }),
+  )
 }
 
 // skip Document.implementation: unknown interface DOMImplementation
+
 ///|
 extern "js" fn dom_document_get_url(document_self : Document) -> String =
   #| (document_self) => document_self.URL
@@ -7711,7 +11215,9 @@ pub fn Document::url(self : Document) -> String {
 }
 
 ///|
-extern "js" fn dom_document_get_document_uri(document_self : Document) -> String =
+extern "js" fn dom_document_get_document_uri(
+  document_self : Document,
+) -> String =
   #| (document_self) => document_self.documentURI
 
 ///|
@@ -7733,7 +11239,9 @@ pub fn Document::compat_mode(self : Document) -> String {
 }
 
 ///|
-extern "js" fn dom_document_get_character_set(document_self : Document) -> String =
+extern "js" fn dom_document_get_character_set(
+  document_self : Document,
+) -> String =
   #| (document_self) => document_self.characterSet
 
 ///|
@@ -7755,7 +11263,9 @@ pub fn Document::charset(self : Document) -> String {
 }
 
 ///|
-extern "js" fn dom_document_get_input_encoding(document_self : Document) -> String =
+extern "js" fn dom_document_get_input_encoding(
+  document_self : Document,
+) -> String =
   #| (document_self) => document_self.inputEncoding
 
 ///|
@@ -7766,7 +11276,9 @@ pub fn Document::input_encoding(self : Document) -> String {
 }
 
 ///|
-extern "js" fn dom_document_get_content_type(document_self : Document) -> String =
+extern "js" fn dom_document_get_content_type(
+  document_self : Document,
+) -> String =
   #| (document_self) => document_self.contentType
 
 ///|
@@ -7777,7 +11289,9 @@ pub fn Document::content_type(self : Document) -> String {
 }
 
 ///|
-extern "js" fn dom_document_get_doctype(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_doctype(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => document_self.doctype
 
 ///|
@@ -7788,7 +11302,9 @@ pub fn Document::doctype(self : Document) -> DocumentType? {
 }
 
 ///|
-extern "js" fn dom_document_get_document_element(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_document_element(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => document_self.documentElement
 
 ///|
@@ -7799,158 +11315,340 @@ pub fn Document::document_element(self : Document) -> Element? {
 }
 
 ///|
-extern "js" fn dom_document_get_elements_by_tag_name(document_self : Document, qualified_name : String) -> HTMLCollection =
+extern "js" fn dom_document_get_elements_by_tag_name(
+  document_self : Document,
+  qualified_name : String,
+) -> HTMLCollection =
   #| (document_self, qualified_name) => document_self.getElementsByTagName(qualified_name)
 
 ///|
 /// Calls `Document.prototype.getElementsByTagName()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementsByTagName
-pub fn Document::get_elements_by_tag_name(self : Document, qualified_name : String) -> HTMLCollection raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_get_elements_by_tag_name(self, qualified_name)) }))
+pub fn Document::get_elements_by_tag_name(
+  self : Document,
+  qualified_name : String,
+) -> HTMLCollection raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_document_get_elements_by_tag_name(self, qualified_name),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_get_elements_by_tag_name_ns(document_self : Document, namespace_ : String, local_name : String) -> HTMLCollection =
+extern "js" fn dom_document_get_elements_by_tag_name_ns(
+  document_self : Document,
+  namespace_ : String,
+  local_name : String,
+) -> HTMLCollection =
   #| (document_self, namespace_, local_name) => document_self.getElementsByTagNameNS(namespace_, local_name)
 
 ///|
 /// Calls `Document.prototype.getElementsByTagNameNS()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementsByTagNameNS
-pub fn Document::get_elements_by_tag_name_ns(self : Document, namespace_ : String, local_name : String) -> HTMLCollection raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_get_elements_by_tag_name_ns(self, namespace_, local_name)) }))
+pub fn Document::get_elements_by_tag_name_ns(
+  self : Document,
+  namespace_ : String,
+  local_name : String,
+) -> HTMLCollection raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_document_get_elements_by_tag_name_ns(self, namespace_, local_name),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_get_elements_by_class_name(document_self : Document, class_names : String) -> HTMLCollection =
+extern "js" fn dom_document_get_elements_by_class_name(
+  document_self : Document,
+  class_names : String,
+) -> HTMLCollection =
   #| (document_self, class_names) => document_self.getElementsByClassName(class_names)
 
 ///|
 /// Calls `Document.prototype.getElementsByClassName()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementsByClassName
-pub fn Document::get_elements_by_class_name(self : Document, class_names : String) -> HTMLCollection raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_get_elements_by_class_name(self, class_names)) }))
+pub fn Document::get_elements_by_class_name(
+  self : Document,
+  class_names : String,
+) -> HTMLCollection raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_document_get_elements_by_class_name(self, class_names),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_create_element(document_self : Document, local_name : String, options : @JsRuntime.Any) -> Element =
+extern "js" fn dom_document_create_element(
+  document_self : Document,
+  local_name : String,
+  options : @JsRuntime.Any,
+) -> Element =
   #| (document_self, local_name, options) => document_self.createElement(local_name, options)
 
 ///|
 /// Calls `Document.prototype.createElement()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement
-pub fn Document::create_element(self : Document, local_name : String, options? : @JsRuntime.Any) -> Element raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_create_element(self, local_name, @JsRuntime.from_option_undef(options))) }))
+pub fn Document::create_element(
+  self : Document,
+  local_name : String,
+  options? : @JsRuntime.Any,
+) -> Element raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_document_create_element(
+          self,
+          local_name,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_create_element_ns(document_self : Document, namespace_ : String, qualified_name : String, options : @JsRuntime.Any) -> Element =
+extern "js" fn dom_document_create_element_ns(
+  document_self : Document,
+  namespace_ : String,
+  qualified_name : String,
+  options : @JsRuntime.Any,
+) -> Element =
   #| (document_self, namespace_, qualified_name, options) => document_self.createElementNS(namespace_, qualified_name, options)
 
 ///|
 /// Calls `Document.prototype.createElementNS()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/createElementNS
-pub fn Document::create_element_ns(self : Document, namespace_ : String, qualified_name : String, options? : @JsRuntime.Any) -> Element raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_create_element_ns(self, namespace_, qualified_name, @JsRuntime.from_option_undef(options))) }))
+pub fn Document::create_element_ns(
+  self : Document,
+  namespace_ : String,
+  qualified_name : String,
+  options? : @JsRuntime.Any,
+) -> Element raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_document_create_element_ns(
+          self,
+          namespace_,
+          qualified_name,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_create_document_fragment(document_self : Document) -> DocumentFragment =
+extern "js" fn dom_document_create_document_fragment(
+  document_self : Document,
+) -> DocumentFragment =
   #| (document_self) => document_self.createDocumentFragment()
 
 ///|
 /// Calls `Document.prototype.createDocumentFragment()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/createDocumentFragment
-pub fn Document::create_document_fragment(self : Document) -> DocumentFragment raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_create_document_fragment(self)) }))
+pub fn Document::create_document_fragment(
+  self : Document,
+) -> DocumentFragment raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_document_create_document_fragment(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_create_text_node(document_self : Document, data : String) -> Text =
+extern "js" fn dom_document_create_text_node(
+  document_self : Document,
+  data : String,
+) -> Text =
   #| (document_self, data) => document_self.createTextNode(data)
 
 ///|
 /// Calls `Document.prototype.createTextNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/createTextNode
-pub fn Document::create_text_node(self : Document, data : String) -> Text raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_create_text_node(self, data)) }))
+pub fn Document::create_text_node(
+  self : Document,
+  data : String,
+) -> Text raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_document_create_text_node(self, data))
+    }),
+  )
 }
 
 // skip Document.createCDATASection: unknown interface CDATASection
+
 ///|
-extern "js" fn dom_document_create_comment(document_self : Document, data : String) -> Comment =
+extern "js" fn dom_document_create_comment(
+  document_self : Document,
+  data : String,
+) -> Comment =
   #| (document_self, data) => document_self.createComment(data)
 
 ///|
 /// Calls `Document.prototype.createComment()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/createComment
-pub fn Document::create_comment(self : Document, data : String) -> Comment raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_create_comment(self, data)) }))
+pub fn Document::create_comment(
+  self : Document,
+  data : String,
+) -> Comment raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_document_create_comment(self, data))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_create_processing_instruction(document_self : Document, target : String, data : String) -> ProcessingInstruction =
+extern "js" fn dom_document_create_processing_instruction(
+  document_self : Document,
+  target : String,
+  data : String,
+) -> ProcessingInstruction =
   #| (document_self, target, data) => document_self.createProcessingInstruction(target, data)
 
 ///|
 /// Calls `Document.prototype.createProcessingInstruction()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/createProcessingInstruction
-pub fn Document::create_processing_instruction(self : Document, target : String, data : String) -> ProcessingInstruction raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_create_processing_instruction(self, target, data)) }))
+pub fn Document::create_processing_instruction(
+  self : Document,
+  target : String,
+  data : String,
+) -> ProcessingInstruction raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_document_create_processing_instruction(self, target, data),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_import_node(document_self : Document, node : Node, options : @JsRuntime.Any) -> Node =
+extern "js" fn dom_document_import_node(
+  document_self : Document,
+  node : Node,
+  options : @JsRuntime.Any,
+) -> Node =
   #| (document_self, node, options) => document_self.importNode(node, options)
 
 ///|
 /// Calls `Document.prototype.importNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/importNode
-pub fn Document::import_node(self : Document, node : Node, options? : @JsRuntime.Any) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_import_node(self, node, @JsRuntime.from_option_undef(options))) }))
+pub fn Document::import_node(
+  self : Document,
+  node : Node,
+  options? : @JsRuntime.Any,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_document_import_node(
+          self,
+          node,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_adopt_node(document_self : Document, node : Node) -> Node =
+extern "js" fn dom_document_adopt_node(
+  document_self : Document,
+  node : Node,
+) -> Node =
   #| (document_self, node) => document_self.adoptNode(node)
 
 ///|
 /// Calls `Document.prototype.adoptNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/adoptNode
-pub fn Document::adopt_node(self : Document, node : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_adopt_node(self, node)) }))
+pub fn Document::adopt_node(
+  self : Document,
+  node : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_document_adopt_node(self, node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_create_attribute(document_self : Document, local_name : String) -> Attr =
+extern "js" fn dom_document_create_attribute(
+  document_self : Document,
+  local_name : String,
+) -> Attr =
   #| (document_self, local_name) => document_self.createAttribute(local_name)
 
 ///|
 /// Calls `Document.prototype.createAttribute()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/createAttribute
-pub fn Document::create_attribute(self : Document, local_name : String) -> Attr raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_create_attribute(self, local_name)) }))
+pub fn Document::create_attribute(
+  self : Document,
+  local_name : String,
+) -> Attr raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_document_create_attribute(self, local_name))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_create_attribute_ns(document_self : Document, namespace_ : String, qualified_name : String) -> Attr =
+extern "js" fn dom_document_create_attribute_ns(
+  document_self : Document,
+  namespace_ : String,
+  qualified_name : String,
+) -> Attr =
   #| (document_self, namespace_, qualified_name) => document_self.createAttributeNS(namespace_, qualified_name)
 
 ///|
 /// Calls `Document.prototype.createAttributeNS()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/createAttributeNS
-pub fn Document::create_attribute_ns(self : Document, namespace_ : String, qualified_name : String) -> Attr raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_create_attribute_ns(self, namespace_, qualified_name)) }))
+pub fn Document::create_attribute_ns(
+  self : Document,
+  namespace_ : String,
+  qualified_name : String,
+) -> Attr raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_document_create_attribute_ns(self, namespace_, qualified_name),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_create_event(document_self : Document, interface : String) -> @Event.Event =
+extern "js" fn dom_document_create_event(
+  document_self : Document,
+  interface : String,
+) -> @Event.Event =
   #| (document_self, interface) => document_self.createEvent(interface)
 
 ///|
 /// Calls `Document.prototype.createEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/createEvent
-pub fn Document::create_event(self : Document, interface : String) -> @Event.Event raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_create_event(self, interface)) }))
+pub fn Document::create_event(
+  self : Document,
+  interface : String,
+) -> @Event.Event raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_document_create_event(self, interface))
+    }),
+  )
 }
 
 ///|
@@ -7960,47 +11658,113 @@ extern "js" fn dom_document_create_range(document_self : Document) -> Range =
 ///|
 /// Calls `Document.prototype.createRange()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/createRange
-pub fn Document::create_range(self : Document) -> Range raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_create_range(self)) }))
+pub fn Document::create_range(
+  self : Document,
+) -> Range raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_document_create_range(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_create_node_iterator(document_self : Document, root : Node, what_to_show : @JsRuntime.Any, filter : @JsRuntime.Any) -> NodeIterator =
+extern "js" fn dom_document_create_node_iterator(
+  document_self : Document,
+  root : Node,
+  what_to_show : @JsRuntime.Any,
+  filter : @JsRuntime.Any,
+) -> NodeIterator =
   #| (document_self, root, what_to_show, filter) => document_self.createNodeIterator(root, what_to_show, filter)
 
 ///|
 /// Calls `Document.prototype.createNodeIterator()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/createNodeIterator
-pub fn Document::create_node_iterator(self : Document, root : Node, what_to_show? : Int, filter? : NodeFilter) -> NodeIterator raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_create_node_iterator(self, root, @JsRuntime.from_option_undef(what_to_show), @JsRuntime.from_option_undef(filter))) }))
+pub fn Document::create_node_iterator(
+  self : Document,
+  root : Node,
+  what_to_show? : Int32,
+  filter? : NodeFilter,
+) -> NodeIterator raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_document_create_node_iterator(
+          self,
+          root,
+          @JsRuntime.from_option_undef(what_to_show),
+          @JsRuntime.from_option_undef(filter),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_create_tree_walker(document_self : Document, root : Node, what_to_show : @JsRuntime.Any, filter : @JsRuntime.Any) -> TreeWalker =
+extern "js" fn dom_document_create_tree_walker(
+  document_self : Document,
+  root : Node,
+  what_to_show : @JsRuntime.Any,
+  filter : @JsRuntime.Any,
+) -> TreeWalker =
   #| (document_self, root, what_to_show, filter) => document_self.createTreeWalker(root, what_to_show, filter)
 
 ///|
 /// Calls `Document.prototype.createTreeWalker()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/createTreeWalker
-pub fn Document::create_tree_walker(self : Document, root : Node, what_to_show? : Int, filter? : NodeFilter) -> TreeWalker raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_create_tree_walker(self, root, @JsRuntime.from_option_undef(what_to_show), @JsRuntime.from_option_undef(filter))) }))
+pub fn Document::create_tree_walker(
+  self : Document,
+  root : Node,
+  what_to_show? : Int32,
+  filter? : NodeFilter,
+) -> TreeWalker raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_document_create_tree_walker(
+          self,
+          root,
+          @JsRuntime.from_option_undef(what_to_show),
+          @JsRuntime.from_option_undef(filter),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_parse_html_unsafe(html : String, options : @JsRuntime.Any) -> Document =
+extern "js" fn dom_document_parse_html_unsafe(
+  html : String,
+  options : @JsRuntime.Any,
+) -> Document =
   #| (html, options) => Document.parseHTMLUnsafe(html, options)
 
 ///|
 /// Calls `Document.parseHTMLUnsafe()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/parseHTMLUnsafe_static
-pub fn Document::parse_html_unsafe(html : String, options? : @JsRuntime.Any) -> Document raise @JsRuntime.JsError {
+pub fn Document::parse_html_unsafe(
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Document raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_parse_html_unsafe(html, @JsRuntime.from_option_undef(options))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_document_parse_html_unsafe(
+          html,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_parse_html(html : String, sanitizer : @JsRuntime.Any) -> Document =
+extern "js" fn dom_document_parse_html(
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Document =
   #| (html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -8011,13 +11775,24 @@ extern "js" fn dom_document_parse_html(html : String, sanitizer : @JsRuntime.Any
 /// Calls `Document.parseHTML()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/parseHTML_static
-pub fn Document::parse_html(html : String, sanitizer? : @JsRuntime.Any) -> Document raise @JsRuntime.JsError {
+pub fn Document::parse_html(
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Document raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_parse_html(html, @JsRuntime.from_option_undef(sanitizer))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_document_parse_html(html, @JsRuntime.from_option_undef(sanitizer)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_get_location(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_location(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => document_self.location
 
 ///|
@@ -8039,7 +11814,10 @@ pub fn Document::domain(self : Document) -> String {
 }
 
 ///|
-extern "js" fn dom_document_set_domain(document_self : Document, value : String) -> Unit =
+extern "js" fn dom_document_set_domain(
+  document_self : Document,
+  value : String,
+) -> Unit =
   #| (document_self, value) => { document_self.domain = value; }
 
 ///|
@@ -8072,7 +11850,10 @@ pub fn Document::cookie(self : Document) -> String {
 }
 
 ///|
-extern "js" fn dom_document_set_cookie(document_self : Document, value : String) -> Unit =
+extern "js" fn dom_document_set_cookie(
+  document_self : Document,
+  value : String,
+) -> Unit =
   #| (document_self, value) => { document_self.cookie = value; }
 
 ///|
@@ -8083,7 +11864,9 @@ pub fn Document::set_cookie(self : Document, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_document_get_last_modified(document_self : Document) -> String =
+extern "js" fn dom_document_get_last_modified(
+  document_self : Document,
+) -> String =
   #| (document_self) => document_self.lastModified
 
 ///|
@@ -8101,10 +11884,14 @@ extern "js" fn dom_document_get_ready_state(document_self : Document) -> String 
 /// Reads `Document.prototype.readyState`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/readyState
 pub fn Document::ready_state(self : Document) -> DocumentReadyState {
-  (match DocumentReadyState::from_string(dom_document_get_ready_state(self)) { Some(v) => v; None => abort("unexpected DocumentReadyState") })
+  match DocumentReadyState::from_string(dom_document_get_ready_state(self)) {
+    Some(v) => v
+    None => abort("unexpected DocumentReadyState")
+  }
 }
 
 // skip Document.getter: special getter
+
 ///|
 extern "js" fn dom_document_get_title(document_self : Document) -> String =
   #| (document_self) => document_self.title
@@ -8117,7 +11904,10 @@ pub fn Document::title(self : Document) -> String {
 }
 
 ///|
-extern "js" fn dom_document_set_title(document_self : Document, value : String) -> Unit =
+extern "js" fn dom_document_set_title(
+  document_self : Document,
+  value : String,
+) -> Unit =
   #| (document_self, value) => { document_self.title = value; }
 
 ///|
@@ -8139,7 +11929,10 @@ pub fn Document::dir(self : Document) -> String {
 }
 
 ///|
-extern "js" fn dom_document_set_dir(document_self : Document, value : String) -> Unit =
+extern "js" fn dom_document_set_dir(
+  document_self : Document,
+  value : String,
+) -> Unit =
   #| (document_self, value) => { document_self.dir = value; }
 
 ///|
@@ -8150,7 +11943,9 @@ pub fn Document::set_dir(self : Document, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_document_get_body(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_body(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => document_self.body
 
 ///|
@@ -8161,7 +11956,10 @@ pub fn Document::body(self : Document) -> @JsRuntime.Any? {
 }
 
 ///|
-extern "js" fn dom_document_set_body(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_body(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.body = value; }
 
 ///|
@@ -8172,8 +11970,11 @@ pub fn Document::set_body(self : Document, value : @JsRuntime.Any) -> Unit {
 }
 
 // skip Document.head: unknown interface HTMLHeadElement
+
 ///|
-extern "js" fn dom_document_get_images(document_self : Document) -> HTMLCollection =
+extern "js" fn dom_document_get_images(
+  document_self : Document,
+) -> HTMLCollection =
   #| (document_self) => document_self.images
 
 ///|
@@ -8184,7 +11985,9 @@ pub fn Document::images(self : Document) -> HTMLCollection {
 }
 
 ///|
-extern "js" fn dom_document_get_embeds(document_self : Document) -> HTMLCollection =
+extern "js" fn dom_document_get_embeds(
+  document_self : Document,
+) -> HTMLCollection =
   #| (document_self) => document_self.embeds
 
 ///|
@@ -8195,7 +11998,9 @@ pub fn Document::embeds(self : Document) -> HTMLCollection {
 }
 
 ///|
-extern "js" fn dom_document_get_plugins(document_self : Document) -> HTMLCollection =
+extern "js" fn dom_document_get_plugins(
+  document_self : Document,
+) -> HTMLCollection =
   #| (document_self) => document_self.plugins
 
 ///|
@@ -8206,7 +12011,9 @@ pub fn Document::plugins(self : Document) -> HTMLCollection {
 }
 
 ///|
-extern "js" fn dom_document_get_links(document_self : Document) -> HTMLCollection =
+extern "js" fn dom_document_get_links(
+  document_self : Document,
+) -> HTMLCollection =
   #| (document_self) => document_self.links
 
 ///|
@@ -8217,7 +12024,9 @@ pub fn Document::links(self : Document) -> HTMLCollection {
 }
 
 ///|
-extern "js" fn dom_document_get_forms(document_self : Document) -> HTMLCollection =
+extern "js" fn dom_document_get_forms(
+  document_self : Document,
+) -> HTMLCollection =
   #| (document_self) => document_self.forms
 
 ///|
@@ -8228,7 +12037,9 @@ pub fn Document::forms(self : Document) -> HTMLCollection {
 }
 
 ///|
-extern "js" fn dom_document_get_scripts(document_self : Document) -> HTMLCollection =
+extern "js" fn dom_document_get_scripts(
+  document_self : Document,
+) -> HTMLCollection =
   #| (document_self) => document_self.scripts
 
 ///|
@@ -8239,18 +12050,30 @@ pub fn Document::scripts(self : Document) -> HTMLCollection {
 }
 
 ///|
-extern "js" fn dom_document_get_elements_by_name(document_self : Document, element_name : String) -> NodeList =
+extern "js" fn dom_document_get_elements_by_name(
+  document_self : Document,
+  element_name : String,
+) -> NodeList =
   #| (document_self, element_name) => document_self.getElementsByName(element_name)
 
 ///|
 /// Calls `Document.prototype.getElementsByName()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementsByName
-pub fn Document::get_elements_by_name(self : Document, element_name : String) -> NodeList raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_get_elements_by_name(self, element_name)) }))
+pub fn Document::get_elements_by_name(
+  self : Document,
+  element_name : String,
+) -> NodeList raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_document_get_elements_by_name(self, element_name))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_get_current_script(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_current_script(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => document_self.currentScript
 
 ///|
@@ -8261,25 +12084,59 @@ pub fn Document::current_script(self : Document) -> @JsRuntime.Any? {
 }
 
 ///|
-extern "js" fn dom_document_open(document_self : Document, unused1 : @JsRuntime.Any, unused2 : @JsRuntime.Any) -> Document =
+extern "js" fn dom_document_open(
+  document_self : Document,
+  unused1 : @JsRuntime.Any,
+  unused2 : @JsRuntime.Any,
+) -> Document =
   #| (document_self, unused1, unused2) => document_self.open(unused1, unused2)
 
 ///|
 /// Calls `Document.prototype.open()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/open
-pub fn Document::open(self : Document, unused1? : String, unused2? : String) -> Document raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_open(self, @JsRuntime.from_option_undef(unused1), @JsRuntime.from_option_undef(unused2))) }))
+pub fn Document::open(
+  self : Document,
+  unused1? : String,
+  unused2? : String,
+) -> Document raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_document_open(
+          self,
+          @JsRuntime.from_option_undef(unused1),
+          @JsRuntime.from_option_undef(unused2),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_open_string(document_self : Document, url : String, name : String, features : String) -> @JsRuntime.Any =
+extern "js" fn dom_document_open_string(
+  document_self : Document,
+  url : String,
+  name : String,
+  features : String,
+) -> @JsRuntime.Any =
   #| (document_self, url, name, features) => document_self.open(url, name, features)
 
 ///|
 /// Calls `Document.prototype.open()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/open
-pub fn Document::open_string(self : Document, url : String, name : String, features : String) -> @JsRuntime.Any? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_open_string(self, url, name, features)) })))
+pub fn Document::open_string(
+  self : Document,
+  url : String,
+  name : String,
+  features : String,
+) -> @JsRuntime.Any? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_document_open_string(self, url, name, features))
+      }),
+    ),
+  )
 }
 
 ///|
@@ -8290,42 +12147,62 @@ extern "js" fn dom_document_close(document_self : Document) -> Unit =
 /// Calls `Document.prototype.close()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/close
 pub fn Document::close(self : Document) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_document_close(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_document_close(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_write(document_self : Document, text : FixedArray[String]) -> Unit =
+extern "js" fn dom_document_write(
+  document_self : Document,
+  text : FixedArray[String],
+) -> Unit =
   #| (document_self, text) => document_self.write(...text)
 
 ///|
 /// Calls `Document.prototype.write()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/write
-pub fn Document::write(self : Document, text : ArrayView[String]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_document_write(self, FixedArray::from_array(text))
-    @JsRuntime.undefined()
-  }))
+pub fn Document::write(
+  self : Document,
+  text : ArrayView[String],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_document_write(self, FixedArray::from_array(text))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_writeln(document_self : Document, text : FixedArray[String]) -> Unit =
+extern "js" fn dom_document_writeln(
+  document_self : Document,
+  text : FixedArray[String],
+) -> Unit =
   #| (document_self, text) => document_self.writeln(...text)
 
 ///|
 /// Calls `Document.prototype.writeln()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/writeln
-pub fn Document::writeln(self : Document, text : ArrayView[String]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_document_writeln(self, FixedArray::from_array(text))
-    @JsRuntime.undefined()
-  }))
+pub fn Document::writeln(
+  self : Document,
+  text : ArrayView[String],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_document_writeln(self, FixedArray::from_array(text))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_get_default_view(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_default_view(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => document_self.defaultView
 
 ///|
@@ -8343,7 +12220,9 @@ extern "js" fn dom_document_has_focus(document_self : Document) -> Bool =
 /// Calls `Document.prototype.hasFocus()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/hasFocus
 pub fn Document::has_focus(self : Document) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_has_focus(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_has_focus(self)) }),
+  )
 }
 
 ///|
@@ -8358,7 +12237,10 @@ pub fn Document::design_mode(self : Document) -> String {
 }
 
 ///|
-extern "js" fn dom_document_set_design_mode(document_self : Document, value : String) -> Unit =
+extern "js" fn dom_document_set_design_mode(
+  document_self : Document,
+  value : String,
+) -> Unit =
   #| (document_self, value) => { document_self.designMode = value; }
 
 ///|
@@ -8369,69 +12251,140 @@ pub fn Document::set_design_mode(self : Document, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_document_exec_command(document_self : Document, command_id : String, show_ui : @JsRuntime.Any, value : @JsRuntime.Any) -> Bool =
+extern "js" fn dom_document_exec_command(
+  document_self : Document,
+  command_id : String,
+  show_ui : @JsRuntime.Any,
+  value : @JsRuntime.Any,
+) -> Bool =
   #| (document_self, command_id, show_ui, value) => document_self.execCommand(command_id, show_ui, value)
 
 ///|
 /// Calls `Document.prototype.execCommand()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/execCommand
-pub fn Document::exec_command(self : Document, command_id : String, show_ui? : Bool, value? : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_exec_command(self, command_id, @JsRuntime.from_option_undef(show_ui), @JsRuntime.from_option_undef(value))) }))
+pub fn Document::exec_command(
+  self : Document,
+  command_id : String,
+  show_ui? : Bool,
+  value? : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_document_exec_command(
+          self,
+          command_id,
+          @JsRuntime.from_option_undef(show_ui),
+          @JsRuntime.from_option_undef(value),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_query_command_enabled(document_self : Document, command_id : String) -> Bool =
+extern "js" fn dom_document_query_command_enabled(
+  document_self : Document,
+  command_id : String,
+) -> Bool =
   #| (document_self, command_id) => document_self.queryCommandEnabled(command_id)
 
 ///|
 /// Calls `Document.prototype.queryCommandEnabled()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/queryCommandEnabled
-pub fn Document::query_command_enabled(self : Document, command_id : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_query_command_enabled(self, command_id)) }))
+pub fn Document::query_command_enabled(
+  self : Document,
+  command_id : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_document_query_command_enabled(self, command_id))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_query_command_indeterm(document_self : Document, command_id : String) -> Bool =
+extern "js" fn dom_document_query_command_indeterm(
+  document_self : Document,
+  command_id : String,
+) -> Bool =
   #| (document_self, command_id) => document_self.queryCommandIndeterm(command_id)
 
 ///|
 /// Calls `Document.prototype.queryCommandIndeterm()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/queryCommandIndeterm
-pub fn Document::query_command_indeterm(self : Document, command_id : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_query_command_indeterm(self, command_id)) }))
+pub fn Document::query_command_indeterm(
+  self : Document,
+  command_id : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_document_query_command_indeterm(self, command_id))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_query_command_state(document_self : Document, command_id : String) -> Bool =
+extern "js" fn dom_document_query_command_state(
+  document_self : Document,
+  command_id : String,
+) -> Bool =
   #| (document_self, command_id) => document_self.queryCommandState(command_id)
 
 ///|
 /// Calls `Document.prototype.queryCommandState()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/queryCommandState
-pub fn Document::query_command_state(self : Document, command_id : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_query_command_state(self, command_id)) }))
+pub fn Document::query_command_state(
+  self : Document,
+  command_id : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_document_query_command_state(self, command_id))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_query_command_supported(document_self : Document, command_id : String) -> Bool =
+extern "js" fn dom_document_query_command_supported(
+  document_self : Document,
+  command_id : String,
+) -> Bool =
   #| (document_self, command_id) => document_self.queryCommandSupported(command_id)
 
 ///|
 /// Calls `Document.prototype.queryCommandSupported()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/queryCommandSupported
-pub fn Document::query_command_supported(self : Document, command_id : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_query_command_supported(self, command_id)) }))
+pub fn Document::query_command_supported(
+  self : Document,
+  command_id : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_document_query_command_supported(self, command_id))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_query_command_value(document_self : Document, command_id : String) -> String =
+extern "js" fn dom_document_query_command_value(
+  document_self : Document,
+  command_id : String,
+) -> String =
   #| (document_self, command_id) => document_self.queryCommandValue(command_id)
 
 ///|
 /// Calls `Document.prototype.queryCommandValue()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/queryCommandValue
-pub fn Document::query_command_value(self : Document, command_id : String) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_query_command_value(self, command_id)) }))
+pub fn Document::query_command_value(
+  self : Document,
+  command_id : String,
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_document_query_command_value(self, command_id))
+    }),
+  )
 }
 
 ///|
@@ -8446,35 +12399,55 @@ pub fn Document::hidden(self : Document) -> Bool {
 }
 
 ///|
-extern "js" fn dom_document_get_visibility_state(document_self : Document) -> String =
+extern "js" fn dom_document_get_visibility_state(
+  document_self : Document,
+) -> String =
   #| (document_self) => document_self.visibilityState
 
 ///|
 /// Reads `Document.prototype.visibilityState`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilityState
 pub fn Document::visibility_state(self : Document) -> DocumentVisibilityState {
-  (match DocumentVisibilityState::from_string(dom_document_get_visibility_state(self)) { Some(v) => v; None => abort("unexpected DocumentVisibilityState") })
+  match
+    DocumentVisibilityState::from_string(
+      dom_document_get_visibility_state(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected DocumentVisibilityState")
+  }
 }
 
 ///|
-extern "js" fn dom_document_set_onreadystatechange(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onreadystatechange(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onreadystatechange = value; }
 
 ///|
 /// Sets `Document.prototype.onreadystatechange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onreadystatechange
-pub fn Document::set_onreadystatechange(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onreadystatechange(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onreadystatechange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onvisibilitychange(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onvisibilitychange(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onvisibilitychange = value; }
 
 ///|
 /// Sets `Document.prototype.onvisibilitychange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onvisibilitychange
-pub fn Document::set_onvisibilitychange(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onvisibilitychange(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onvisibilitychange(self, @JsRuntime.from_fn1(value))
 }
 
@@ -8490,7 +12463,10 @@ pub fn Document::fg_color(self : Document) -> String {
 }
 
 ///|
-extern "js" fn dom_document_set_fg_color(document_self : Document, value : String) -> Unit =
+extern "js" fn dom_document_set_fg_color(
+  document_self : Document,
+  value : String,
+) -> Unit =
   #| (document_self, value) => { document_self.fgColor = value; }
 
 ///|
@@ -8512,7 +12488,10 @@ pub fn Document::link_color(self : Document) -> String {
 }
 
 ///|
-extern "js" fn dom_document_set_link_color(document_self : Document, value : String) -> Unit =
+extern "js" fn dom_document_set_link_color(
+  document_self : Document,
+  value : String,
+) -> Unit =
   #| (document_self, value) => { document_self.linkColor = value; }
 
 ///|
@@ -8534,7 +12513,10 @@ pub fn Document::vlink_color(self : Document) -> String {
 }
 
 ///|
-extern "js" fn dom_document_set_vlink_color(document_self : Document, value : String) -> Unit =
+extern "js" fn dom_document_set_vlink_color(
+  document_self : Document,
+  value : String,
+) -> Unit =
   #| (document_self, value) => { document_self.vlinkColor = value; }
 
 ///|
@@ -8556,7 +12538,10 @@ pub fn Document::alink_color(self : Document) -> String {
 }
 
 ///|
-extern "js" fn dom_document_set_alink_color(document_self : Document, value : String) -> Unit =
+extern "js" fn dom_document_set_alink_color(
+  document_self : Document,
+  value : String,
+) -> Unit =
   #| (document_self, value) => { document_self.alinkColor = value; }
 
 ///|
@@ -8578,7 +12563,10 @@ pub fn Document::bg_color(self : Document) -> String {
 }
 
 ///|
-extern "js" fn dom_document_set_bg_color(document_self : Document, value : String) -> Unit =
+extern "js" fn dom_document_set_bg_color(
+  document_self : Document,
+  value : String,
+) -> Unit =
   #| (document_self, value) => { document_self.bgColor = value; }
 
 ///|
@@ -8589,7 +12577,9 @@ pub fn Document::set_bg_color(self : Document, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_document_get_anchors(document_self : Document) -> HTMLCollection =
+extern "js" fn dom_document_get_anchors(
+  document_self : Document,
+) -> HTMLCollection =
   #| (document_self) => document_self.anchors
 
 ///|
@@ -8600,7 +12590,9 @@ pub fn Document::anchors(self : Document) -> HTMLCollection {
 }
 
 ///|
-extern "js" fn dom_document_get_applets(document_self : Document) -> HTMLCollection =
+extern "js" fn dom_document_get_applets(
+  document_self : Document,
+) -> HTMLCollection =
   #| (document_self) => document_self.applets
 
 ///|
@@ -8618,10 +12610,12 @@ extern "js" fn dom_document_clear(document_self : Document) -> Unit =
 /// Calls `Document.prototype.clear()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/clear
 pub fn Document::clear(self : Document) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_document_clear(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_document_clear(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -8631,11 +12625,15 @@ extern "js" fn dom_document_capture_events(document_self : Document) -> Unit =
 ///|
 /// Calls `Document.prototype.captureEvents()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/captureEvents
-pub fn Document::capture_events(self : Document) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_document_capture_events(self)
-    @JsRuntime.undefined()
-  }))
+pub fn Document::capture_events(
+  self : Document,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_document_capture_events(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -8645,39 +12643,75 @@ extern "js" fn dom_document_release_events(document_self : Document) -> Unit =
 ///|
 /// Calls `Document.prototype.releaseEvents()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/releaseEvents
-pub fn Document::release_events(self : Document) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_document_release_events(self)
-    @JsRuntime.undefined()
-  }))
+pub fn Document::release_events(
+  self : Document,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_document_release_events(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 // skip Document.all: unknown interface HTMLAllCollection
+
 ///|
-extern "js" fn dom_document_element_from_point(document_self : Document, x : Double, y : Double) -> @JsRuntime.Any =
+extern "js" fn dom_document_element_from_point(
+  document_self : Document,
+  x : Double,
+  y : Double,
+) -> @JsRuntime.Any =
   #| (document_self, x, y) => document_self.elementFromPoint(x, y)
 
 ///|
 /// Calls `Document.prototype.elementFromPoint()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/elementFromPoint
-pub fn Document::element_from_point(self : Document, x : Double, y : Double) -> Element? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_element_from_point(self, x, y)) })))
+pub fn Document::element_from_point(
+  self : Document,
+  x : Double,
+  y : Double,
+) -> Element? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_document_element_from_point(self, x, y))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_document_elements_from_point(document_self : Document, x : Double, y : Double) -> FixedArray[Element] =
+extern "js" fn dom_document_elements_from_point(
+  document_self : Document,
+  x : Double,
+  y : Double,
+) -> FixedArray[Element] =
   #| (document_self, x, y) => document_self.elementsFromPoint(x, y)
 
 ///|
 /// Calls `Document.prototype.elementsFromPoint()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/elementsFromPoint
-pub fn Document::elements_from_point(self : Document, x : Double, y : Double) -> Array[Element] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_elements_from_point(self, x, y)) })))
+pub fn Document::elements_from_point(
+  self : Document,
+  x : Double,
+  y : Double,
+) -> Array[Element] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_document_elements_from_point(self, x, y))
+      }),
+    ),
+  )
 }
 
 // skip Document.caretPositionFromPoint: unknown interface CaretPosition
+
 ///|
-extern "js" fn dom_document_get_scrolling_element(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_scrolling_element(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => document_self.scrollingElement
 
 ///|
@@ -8688,18 +12722,30 @@ pub fn Document::scrolling_element(self : Document) -> Element? {
 }
 
 ///|
-extern "js" fn dom_document_get_selection(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_selection(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => document_self.getSelection()
 
 ///|
 /// Calls `Document.prototype.getSelection()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/getSelection
-pub fn Document::get_selection(self : Document) -> Selection? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_get_selection(self)) })))
+pub fn Document::get_selection(
+  self : Document,
+) -> Selection? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_document_get_selection(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_document_get_timeline(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_timeline(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => document_self.timeline
 
 ///|
@@ -8710,7 +12756,9 @@ pub fn Document::timeline(self : Document) -> @JsRuntime.Any {
 }
 
 ///|
-extern "js" fn dom_document_get_root_element(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_root_element(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => document_self.rootElement
 
 ///|
@@ -8721,7 +12769,9 @@ pub fn Document::root_element(self : Document) -> @JsRuntime.Any? {
 }
 
 ///|
-extern "js" fn dom_document_get_fullscreen_enabled(document_self : Document) -> Bool =
+extern "js" fn dom_document_get_fullscreen_enabled(
+  document_self : Document,
+) -> Bool =
   #| (document_self) => document_self.fullscreenEnabled
 
 ///|
@@ -8743,51 +12793,81 @@ pub fn Document::fullscreen(self : Document) -> Bool {
 }
 
 ///|
-extern "js" fn dom_document_exit_fullscreen(document_self : Document) -> @JsRuntime.Promise[Unit] =
+extern "js" fn dom_document_exit_fullscreen(
+  document_self : Document,
+) -> @JsRuntime.Promise[Unit] =
   #| (document_self) => document_self.exitFullscreen()
 
 ///|
 /// Calls `Document.prototype.exitFullscreen()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/exitFullscreen
-pub async fn Document::exit_fullscreen(self : Document) -> Unit raise @JsRuntime.JsError {
+pub async fn Document::exit_fullscreen(
+  self : Document,
+) -> Unit raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { dom_document_exit_fullscreen(self) }).wait()
 }
 
 ///|
-extern "js" fn dom_document_set_onfullscreenchange(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onfullscreenchange(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onfullscreenchange = value; }
 
 ///|
 /// Sets `Document.prototype.onfullscreenchange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onfullscreenchange
-pub fn Document::set_onfullscreenchange(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onfullscreenchange(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onfullscreenchange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onfullscreenerror(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onfullscreenerror(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onfullscreenerror = value; }
 
 ///|
 /// Sets `Document.prototype.onfullscreenerror`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onfullscreenerror
-pub fn Document::set_onfullscreenerror(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onfullscreenerror(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onfullscreenerror(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_get_element_by_id(document_self : Document, element_id : String) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_element_by_id(
+  document_self : Document,
+  element_id : String,
+) -> @JsRuntime.Any =
   #| (document_self, element_id) => document_self.getElementById(element_id)
 
 ///|
 /// Calls `Document.prototype.getElementById()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementById
-pub fn Document::get_element_by_id(self : Document, element_id : String) -> Element? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_get_element_by_id(self, element_id)) })))
+pub fn Document::get_element_by_id(
+  self : Document,
+  element_id : String,
+) -> Element? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_document_get_element_by_id(self, element_id))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_document_get_custom_element_registry(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_custom_element_registry(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => document_self.customElementRegistry
 
 ///|
@@ -8798,7 +12878,9 @@ pub fn Document::custom_element_registry(self : Document) -> @JsRuntime.Any? {
 }
 
 ///|
-extern "js" fn dom_document_get_active_element(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_active_element(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => document_self.activeElement
 
 ///|
@@ -8809,7 +12891,9 @@ pub fn Document::active_element(self : Document) -> Element? {
 }
 
 ///|
-extern "js" fn dom_document_get_style_sheets(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_style_sheets(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => document_self.styleSheets
 
 ///|
@@ -8820,7 +12904,9 @@ pub fn Document::style_sheets(self : Document) -> @JsRuntime.Any {
 }
 
 ///|
-extern "js" fn dom_document_get_adopted_style_sheets(document_self : Document) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn dom_document_get_adopted_style_sheets(
+  document_self : Document,
+) -> FixedArray[@JsRuntime.Any] =
   #| (document_self) => document_self.adoptedStyleSheets
 
 ///|
@@ -8831,29 +12917,47 @@ pub fn Document::adopted_style_sheets(self : Document) -> Array[@JsRuntime.Any] 
 }
 
 ///|
-extern "js" fn dom_document_set_adopted_style_sheets(document_self : Document, value : FixedArray[@JsRuntime.Any]) -> Unit =
+extern "js" fn dom_document_set_adopted_style_sheets(
+  document_self : Document,
+  value : FixedArray[@JsRuntime.Any],
+) -> Unit =
   #| (document_self, value) => { document_self.adoptedStyleSheets = value; }
 
 ///|
 /// Sets `Document.prototype.adoptedStyleSheets`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/adoptedStyleSheets
-pub fn Document::set_adopted_style_sheets(self : Document, value : ArrayView[@JsRuntime.Any]) -> Unit {
+pub fn Document::set_adopted_style_sheets(
+  self : Document,
+  value : ArrayView[@JsRuntime.Any],
+) -> Unit {
   dom_document_set_adopted_style_sheets(self, FixedArray::from_array(value))
 }
 
 ///|
-extern "js" fn dom_document_get_animations(document_self : Document) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn dom_document_get_animations(
+  document_self : Document,
+) -> FixedArray[@JsRuntime.Any] =
   #| (document_self) => document_self.getAnimations()
 
 ///|
 /// Calls `Document.prototype.getAnimations()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/getAnimations
-pub fn Document::get_animations(self : Document) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_get_animations(self)) })))
+pub fn Document::get_animations(
+  self : Document,
+) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_document_get_animations(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_document_get_fullscreen_element(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_fullscreen_element(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => document_self.fullscreenElement
 
 ///|
@@ -8864,7 +12968,9 @@ pub fn Document::fullscreen_element(self : Document) -> Element? {
 }
 
 ///|
-extern "js" fn dom_document_get_children(document_self : Document) -> HTMLCollection =
+extern "js" fn dom_document_get_children(
+  document_self : Document,
+) -> HTMLCollection =
   #| (document_self) => document_self.children
 
 ///|
@@ -8875,7 +12981,9 @@ pub fn Document::children(self : Document) -> HTMLCollection {
 }
 
 ///|
-extern "js" fn dom_document_get_first_element_child(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_first_element_child(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => document_self.firstElementChild
 
 ///|
@@ -8886,7 +12994,9 @@ pub fn Document::first_element_child(self : Document) -> Element? {
 }
 
 ///|
-extern "js" fn dom_document_get_last_element_child(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_last_element_child(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => document_self.lastElementChild
 
 ///|
@@ -8897,439 +13007,701 @@ pub fn Document::last_element_child(self : Document) -> Element? {
 }
 
 ///|
-extern "js" fn dom_document_get_child_element_count(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_child_element_count(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => ((document_self.childElementCount) | 0)
 
 ///|
 /// Reads `Document.prototype.childElementCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/childElementCount
-pub fn Document::child_element_count(self : Document) -> Int {
+pub fn Document::child_element_count(self : Document) -> Int32 {
   @JsRuntime.to_int32(dom_document_get_child_element_count(self))
 }
 
 ///|
-extern "js" fn dom_document_prepend(document_self : Document, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_document_prepend(
+  document_self : Document,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (document_self, nodes) => document_self.prepend(...nodes)
 
 ///|
 /// Calls `Document.prototype.prepend()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/prepend
-pub fn Document::prepend(self : Document, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_document_prepend(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn Document::prepend(
+  self : Document,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_document_prepend(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_append(document_self : Document, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_document_append(
+  document_self : Document,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (document_self, nodes) => document_self.append(...nodes)
 
 ///|
 /// Calls `Document.prototype.append()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/append
-pub fn Document::append(self : Document, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_document_append(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn Document::append(
+  self : Document,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_document_append(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_replace_children(document_self : Document, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_document_replace_children(
+  document_self : Document,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (document_self, nodes) => document_self.replaceChildren(...nodes)
 
 ///|
 /// Calls `Document.prototype.replaceChildren()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/replaceChildren
-pub fn Document::replace_children(self : Document, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_document_replace_children(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn Document::replace_children(
+  self : Document,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_document_replace_children(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_move_before(document_self : Document, node : Node, child : Node) -> Unit =
+extern "js" fn dom_document_move_before(
+  document_self : Document,
+  node : Node,
+  child : Node,
+) -> Unit =
   #| (document_self, node, child) => document_self.moveBefore(node, child)
 
 ///|
 /// Calls `Document.prototype.moveBefore()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/moveBefore
-pub fn Document::move_before(self : Document, node : Node, child : Node) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_document_move_before(self, node, child)
-    @JsRuntime.undefined()
-  }))
+pub fn Document::move_before(
+  self : Document,
+  node : Node,
+  child : Node,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_document_move_before(self, node, child)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_query_selector(document_self : Document, selectors : String) -> @JsRuntime.Any =
+extern "js" fn dom_document_query_selector(
+  document_self : Document,
+  selectors : String,
+) -> @JsRuntime.Any =
   #| (document_self, selectors) => document_self.querySelector(selectors)
 
 ///|
 /// Calls `Document.prototype.querySelector()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector
-pub fn Document::query_selector(self : Document, selectors : String) -> Element? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_query_selector(self, selectors)) })))
+pub fn Document::query_selector(
+  self : Document,
+  selectors : String,
+) -> Element? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_document_query_selector(self, selectors))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_document_query_selector_all(document_self : Document, selectors : String) -> NodeList =
+extern "js" fn dom_document_query_selector_all(
+  document_self : Document,
+  selectors : String,
+) -> NodeList =
   #| (document_self, selectors) => document_self.querySelectorAll(selectors)
 
 ///|
 /// Calls `Document.prototype.querySelectorAll()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll
-pub fn Document::query_selector_all(self : Document, selectors : String) -> NodeList raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_query_selector_all(self, selectors)) }))
+pub fn Document::query_selector_all(
+  self : Document,
+  selectors : String,
+) -> NodeList raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_document_query_selector_all(self, selectors))
+    }),
+  )
 }
 
 // skip Document.createExpression: unknown interface XPathExpression
+
 ///|
-extern "js" fn dom_document_create_ns_resolver(document_self : Document, node_resolver : Node) -> Node =
+extern "js" fn dom_document_create_ns_resolver(
+  document_self : Document,
+  node_resolver : Node,
+) -> Node =
   #| (document_self, node_resolver) => document_self.createNSResolver(node_resolver)
 
 ///|
 /// Calls `Document.prototype.createNSResolver()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/createNSResolver
-pub fn Document::create_ns_resolver(self : Document, node_resolver : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_create_ns_resolver(self, node_resolver)) }))
+pub fn Document::create_ns_resolver(
+  self : Document,
+  node_resolver : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_document_create_ns_resolver(self, node_resolver))
+    }),
+  )
 }
 
 // skip Document.evaluate: unknown interface XPathResult
+
 ///|
-extern "js" fn dom_document_set_onabort(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onabort(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onabort = value; }
 
 ///|
 /// Sets `Document.prototype.onabort`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onabort
-pub fn Document::set_onabort(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onabort(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onabort(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onauxclick(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onauxclick(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onauxclick = value; }
 
 ///|
 /// Sets `Document.prototype.onauxclick`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onauxclick
-pub fn Document::set_onauxclick(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onauxclick(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onauxclick(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onbeforeinput(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onbeforeinput(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onbeforeinput = value; }
 
 ///|
 /// Sets `Document.prototype.onbeforeinput`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onbeforeinput
-pub fn Document::set_onbeforeinput(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onbeforeinput(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onbeforeinput(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onbeforematch(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onbeforematch(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onbeforematch = value; }
 
 ///|
 /// Sets `Document.prototype.onbeforematch`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onbeforematch
-pub fn Document::set_onbeforematch(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onbeforematch(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onbeforematch(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onbeforetoggle(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onbeforetoggle(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onbeforetoggle = value; }
 
 ///|
 /// Sets `Document.prototype.onbeforetoggle`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onbeforetoggle
-pub fn Document::set_onbeforetoggle(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onbeforetoggle(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onbeforetoggle(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onblur(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onblur(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onblur = value; }
 
 ///|
 /// Sets `Document.prototype.onblur`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onblur
-pub fn Document::set_onblur(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onblur(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onblur(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_oncancel(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_oncancel(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.oncancel = value; }
 
 ///|
 /// Sets `Document.prototype.oncancel`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/oncancel
-pub fn Document::set_oncancel(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_oncancel(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_oncancel(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_oncanplay(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_oncanplay(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.oncanplay = value; }
 
 ///|
 /// Sets `Document.prototype.oncanplay`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/oncanplay
-pub fn Document::set_oncanplay(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_oncanplay(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_oncanplay(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_oncanplaythrough(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_oncanplaythrough(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.oncanplaythrough = value; }
 
 ///|
 /// Sets `Document.prototype.oncanplaythrough`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/oncanplaythrough
-pub fn Document::set_oncanplaythrough(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_oncanplaythrough(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_oncanplaythrough(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onchange(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onchange(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onchange = value; }
 
 ///|
 /// Sets `Document.prototype.onchange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onchange
-pub fn Document::set_onchange(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onchange(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onchange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onclick(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onclick(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onclick = value; }
 
 ///|
 /// Sets `Document.prototype.onclick`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onclick
-pub fn Document::set_onclick(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onclick(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onclick(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onclose(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onclose(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onclose = value; }
 
 ///|
 /// Sets `Document.prototype.onclose`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onclose
-pub fn Document::set_onclose(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onclose(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onclose(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_oncommand(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_oncommand(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.oncommand = value; }
 
 ///|
 /// Sets `Document.prototype.oncommand`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/oncommand
-pub fn Document::set_oncommand(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_oncommand(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_oncommand(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_oncontextlost(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_oncontextlost(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.oncontextlost = value; }
 
 ///|
 /// Sets `Document.prototype.oncontextlost`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/oncontextlost
-pub fn Document::set_oncontextlost(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_oncontextlost(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_oncontextlost(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_oncontextmenu(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_oncontextmenu(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.oncontextmenu = value; }
 
 ///|
 /// Sets `Document.prototype.oncontextmenu`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/oncontextmenu
-pub fn Document::set_oncontextmenu(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_oncontextmenu(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_oncontextmenu(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_oncontextrestored(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_oncontextrestored(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.oncontextrestored = value; }
 
 ///|
 /// Sets `Document.prototype.oncontextrestored`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/oncontextrestored
-pub fn Document::set_oncontextrestored(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_oncontextrestored(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_oncontextrestored(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_oncopy(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_oncopy(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.oncopy = value; }
 
 ///|
 /// Sets `Document.prototype.oncopy`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/oncopy
-pub fn Document::set_oncopy(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_oncopy(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_oncopy(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_oncuechange(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_oncuechange(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.oncuechange = value; }
 
 ///|
 /// Sets `Document.prototype.oncuechange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/oncuechange
-pub fn Document::set_oncuechange(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_oncuechange(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_oncuechange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_oncut(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_oncut(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.oncut = value; }
 
 ///|
 /// Sets `Document.prototype.oncut`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/oncut
-pub fn Document::set_oncut(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_oncut(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_oncut(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_ondblclick(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_ondblclick(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.ondblclick = value; }
 
 ///|
 /// Sets `Document.prototype.ondblclick`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/ondblclick
-pub fn Document::set_ondblclick(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_ondblclick(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_ondblclick(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_ondrag(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_ondrag(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.ondrag = value; }
 
 ///|
 /// Sets `Document.prototype.ondrag`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/ondrag
-pub fn Document::set_ondrag(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_ondrag(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_ondrag(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_ondragend(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_ondragend(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.ondragend = value; }
 
 ///|
 /// Sets `Document.prototype.ondragend`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/ondragend
-pub fn Document::set_ondragend(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_ondragend(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_ondragend(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_ondragenter(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_ondragenter(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.ondragenter = value; }
 
 ///|
 /// Sets `Document.prototype.ondragenter`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/ondragenter
-pub fn Document::set_ondragenter(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_ondragenter(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_ondragenter(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_ondragleave(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_ondragleave(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.ondragleave = value; }
 
 ///|
 /// Sets `Document.prototype.ondragleave`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/ondragleave
-pub fn Document::set_ondragleave(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_ondragleave(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_ondragleave(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_ondragover(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_ondragover(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.ondragover = value; }
 
 ///|
 /// Sets `Document.prototype.ondragover`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/ondragover
-pub fn Document::set_ondragover(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_ondragover(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_ondragover(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_ondragstart(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_ondragstart(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.ondragstart = value; }
 
 ///|
 /// Sets `Document.prototype.ondragstart`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/ondragstart
-pub fn Document::set_ondragstart(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_ondragstart(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_ondragstart(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_ondrop(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_ondrop(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.ondrop = value; }
 
 ///|
 /// Sets `Document.prototype.ondrop`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/ondrop
-pub fn Document::set_ondrop(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_ondrop(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_ondrop(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_ondurationchange(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_ondurationchange(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.ondurationchange = value; }
 
 ///|
 /// Sets `Document.prototype.ondurationchange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/ondurationchange
-pub fn Document::set_ondurationchange(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_ondurationchange(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_ondurationchange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onemptied(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onemptied(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onemptied = value; }
 
 ///|
 /// Sets `Document.prototype.onemptied`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onemptied
-pub fn Document::set_onemptied(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onemptied(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onemptied(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onended(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onended(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onended = value; }
 
 ///|
 /// Sets `Document.prototype.onended`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onended
-pub fn Document::set_onended(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onended(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onended(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onerror(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onerror(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onerror = value; }
 
 ///|
@@ -9340,777 +13712,1201 @@ pub fn Document::set_onerror(self : Document, value : @JsRuntime.Any) -> Unit {
 }
 
 ///|
-extern "js" fn dom_document_set_onfocus(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onfocus(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onfocus = value; }
 
 ///|
 /// Sets `Document.prototype.onfocus`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onfocus
-pub fn Document::set_onfocus(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onfocus(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onfocus(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onformdata(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onformdata(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onformdata = value; }
 
 ///|
 /// Sets `Document.prototype.onformdata`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onformdata
-pub fn Document::set_onformdata(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onformdata(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onformdata(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_oninput(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_oninput(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.oninput = value; }
 
 ///|
 /// Sets `Document.prototype.oninput`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/oninput
-pub fn Document::set_oninput(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_oninput(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_oninput(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_oninvalid(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_oninvalid(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.oninvalid = value; }
 
 ///|
 /// Sets `Document.prototype.oninvalid`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/oninvalid
-pub fn Document::set_oninvalid(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_oninvalid(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_oninvalid(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onkeydown(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onkeydown(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onkeydown = value; }
 
 ///|
 /// Sets `Document.prototype.onkeydown`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onkeydown
-pub fn Document::set_onkeydown(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onkeydown(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onkeydown(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onkeypress(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onkeypress(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onkeypress = value; }
 
 ///|
 /// Sets `Document.prototype.onkeypress`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onkeypress
-pub fn Document::set_onkeypress(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onkeypress(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onkeypress(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onkeyup(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onkeyup(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onkeyup = value; }
 
 ///|
 /// Sets `Document.prototype.onkeyup`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onkeyup
-pub fn Document::set_onkeyup(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onkeyup(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onkeyup(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onload(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onload(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onload = value; }
 
 ///|
 /// Sets `Document.prototype.onload`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onload
-pub fn Document::set_onload(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onload(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onload(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onloadeddata(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onloadeddata(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onloadeddata = value; }
 
 ///|
 /// Sets `Document.prototype.onloadeddata`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onloadeddata
-pub fn Document::set_onloadeddata(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onloadeddata(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onloadeddata(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onloadedmetadata(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onloadedmetadata(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onloadedmetadata = value; }
 
 ///|
 /// Sets `Document.prototype.onloadedmetadata`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onloadedmetadata
-pub fn Document::set_onloadedmetadata(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onloadedmetadata(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onloadedmetadata(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onloadstart(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onloadstart(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onloadstart = value; }
 
 ///|
 /// Sets `Document.prototype.onloadstart`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onloadstart
-pub fn Document::set_onloadstart(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onloadstart(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onloadstart(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onmousedown(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onmousedown(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onmousedown = value; }
 
 ///|
 /// Sets `Document.prototype.onmousedown`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onmousedown
-pub fn Document::set_onmousedown(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onmousedown(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onmousedown(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onmouseenter(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onmouseenter(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onmouseenter = value; }
 
 ///|
 /// Sets `Document.prototype.onmouseenter`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onmouseenter
-pub fn Document::set_onmouseenter(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onmouseenter(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onmouseenter(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onmouseleave(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onmouseleave(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onmouseleave = value; }
 
 ///|
 /// Sets `Document.prototype.onmouseleave`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onmouseleave
-pub fn Document::set_onmouseleave(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onmouseleave(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onmouseleave(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onmousemove(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onmousemove(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onmousemove = value; }
 
 ///|
 /// Sets `Document.prototype.onmousemove`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onmousemove
-pub fn Document::set_onmousemove(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onmousemove(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onmousemove(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onmouseout(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onmouseout(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onmouseout = value; }
 
 ///|
 /// Sets `Document.prototype.onmouseout`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onmouseout
-pub fn Document::set_onmouseout(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onmouseout(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onmouseout(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onmouseover(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onmouseover(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onmouseover = value; }
 
 ///|
 /// Sets `Document.prototype.onmouseover`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onmouseover
-pub fn Document::set_onmouseover(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onmouseover(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onmouseover(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onmouseup(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onmouseup(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onmouseup = value; }
 
 ///|
 /// Sets `Document.prototype.onmouseup`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onmouseup
-pub fn Document::set_onmouseup(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onmouseup(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onmouseup(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onpaste(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onpaste(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onpaste = value; }
 
 ///|
 /// Sets `Document.prototype.onpaste`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onpaste
-pub fn Document::set_onpaste(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onpaste(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onpaste(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onpause(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onpause(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onpause = value; }
 
 ///|
 /// Sets `Document.prototype.onpause`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onpause
-pub fn Document::set_onpause(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onpause(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onpause(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onplay(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onplay(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onplay = value; }
 
 ///|
 /// Sets `Document.prototype.onplay`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onplay
-pub fn Document::set_onplay(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onplay(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onplay(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onplaying(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onplaying(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onplaying = value; }
 
 ///|
 /// Sets `Document.prototype.onplaying`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onplaying
-pub fn Document::set_onplaying(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onplaying(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onplaying(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onprogress(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onprogress(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onprogress = value; }
 
 ///|
 /// Sets `Document.prototype.onprogress`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onprogress
-pub fn Document::set_onprogress(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onprogress(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onprogress(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onratechange(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onratechange(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onratechange = value; }
 
 ///|
 /// Sets `Document.prototype.onratechange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onratechange
-pub fn Document::set_onratechange(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onratechange(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onratechange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onreset(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onreset(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onreset = value; }
 
 ///|
 /// Sets `Document.prototype.onreset`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onreset
-pub fn Document::set_onreset(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onreset(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onreset(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onresize(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onresize(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onresize = value; }
 
 ///|
 /// Sets `Document.prototype.onresize`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onresize
-pub fn Document::set_onresize(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onresize(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onresize(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onscroll(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onscroll(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onscroll = value; }
 
 ///|
 /// Sets `Document.prototype.onscroll`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onscroll
-pub fn Document::set_onscroll(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onscroll(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onscroll(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onscrollend(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onscrollend(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onscrollend = value; }
 
 ///|
 /// Sets `Document.prototype.onscrollend`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onscrollend
-pub fn Document::set_onscrollend(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onscrollend(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onscrollend(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onsecuritypolicyviolation(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onsecuritypolicyviolation(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onsecuritypolicyviolation = value; }
 
 ///|
 /// Sets `Document.prototype.onsecuritypolicyviolation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onsecuritypolicyviolation
-pub fn Document::set_onsecuritypolicyviolation(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onsecuritypolicyviolation(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onsecuritypolicyviolation(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onseeked(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onseeked(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onseeked = value; }
 
 ///|
 /// Sets `Document.prototype.onseeked`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onseeked
-pub fn Document::set_onseeked(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onseeked(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onseeked(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onseeking(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onseeking(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onseeking = value; }
 
 ///|
 /// Sets `Document.prototype.onseeking`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onseeking
-pub fn Document::set_onseeking(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onseeking(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onseeking(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onselect(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onselect(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onselect = value; }
 
 ///|
 /// Sets `Document.prototype.onselect`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onselect
-pub fn Document::set_onselect(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onselect(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onselect(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onslotchange(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onslotchange(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onslotchange = value; }
 
 ///|
 /// Sets `Document.prototype.onslotchange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onslotchange
-pub fn Document::set_onslotchange(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onslotchange(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onslotchange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onstalled(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onstalled(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onstalled = value; }
 
 ///|
 /// Sets `Document.prototype.onstalled`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onstalled
-pub fn Document::set_onstalled(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onstalled(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onstalled(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onsubmit(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onsubmit(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onsubmit = value; }
 
 ///|
 /// Sets `Document.prototype.onsubmit`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onsubmit
-pub fn Document::set_onsubmit(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onsubmit(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onsubmit(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onsuspend(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onsuspend(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onsuspend = value; }
 
 ///|
 /// Sets `Document.prototype.onsuspend`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onsuspend
-pub fn Document::set_onsuspend(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onsuspend(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onsuspend(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_ontimeupdate(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_ontimeupdate(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.ontimeupdate = value; }
 
 ///|
 /// Sets `Document.prototype.ontimeupdate`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/ontimeupdate
-pub fn Document::set_ontimeupdate(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_ontimeupdate(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_ontimeupdate(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_ontoggle(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_ontoggle(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.ontoggle = value; }
 
 ///|
 /// Sets `Document.prototype.ontoggle`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/ontoggle
-pub fn Document::set_ontoggle(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_ontoggle(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_ontoggle(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onvolumechange(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onvolumechange(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onvolumechange = value; }
 
 ///|
 /// Sets `Document.prototype.onvolumechange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onvolumechange
-pub fn Document::set_onvolumechange(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onvolumechange(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onvolumechange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onwaiting(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onwaiting(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onwaiting = value; }
 
 ///|
 /// Sets `Document.prototype.onwaiting`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onwaiting
-pub fn Document::set_onwaiting(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onwaiting(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onwaiting(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onwebkitanimationend(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onwebkitanimationend(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onwebkitanimationend = value; }
 
 ///|
 /// Sets `Document.prototype.onwebkitanimationend`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onwebkitanimationend
-pub fn Document::set_onwebkitanimationend(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onwebkitanimationend(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onwebkitanimationend(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onwebkitanimationiteration(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onwebkitanimationiteration(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onwebkitanimationiteration = value; }
 
 ///|
 /// Sets `Document.prototype.onwebkitanimationiteration`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onwebkitanimationiteration
-pub fn Document::set_onwebkitanimationiteration(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onwebkitanimationiteration(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onwebkitanimationiteration(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onwebkitanimationstart(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onwebkitanimationstart(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onwebkitanimationstart = value; }
 
 ///|
 /// Sets `Document.prototype.onwebkitanimationstart`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onwebkitanimationstart
-pub fn Document::set_onwebkitanimationstart(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onwebkitanimationstart(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onwebkitanimationstart(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onwebkittransitionend(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onwebkittransitionend(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onwebkittransitionend = value; }
 
 ///|
 /// Sets `Document.prototype.onwebkittransitionend`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onwebkittransitionend
-pub fn Document::set_onwebkittransitionend(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onwebkittransitionend(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onwebkittransitionend(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onwheel(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onwheel(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onwheel = value; }
 
 ///|
 /// Sets `Document.prototype.onwheel`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onwheel
-pub fn Document::set_onwheel(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onwheel(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onwheel(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onanimationstart(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onanimationstart(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onanimationstart = value; }
 
 ///|
 /// Sets `Document.prototype.onanimationstart`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onanimationstart
-pub fn Document::set_onanimationstart(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onanimationstart(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onanimationstart(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onanimationiteration(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onanimationiteration(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onanimationiteration = value; }
 
 ///|
 /// Sets `Document.prototype.onanimationiteration`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onanimationiteration
-pub fn Document::set_onanimationiteration(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onanimationiteration(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onanimationiteration(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onanimationend(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onanimationend(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onanimationend = value; }
 
 ///|
 /// Sets `Document.prototype.onanimationend`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onanimationend
-pub fn Document::set_onanimationend(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onanimationend(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onanimationend(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onanimationcancel(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onanimationcancel(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onanimationcancel = value; }
 
 ///|
 /// Sets `Document.prototype.onanimationcancel`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onanimationcancel
-pub fn Document::set_onanimationcancel(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onanimationcancel(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onanimationcancel(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_ontransitionrun(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_ontransitionrun(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.ontransitionrun = value; }
 
 ///|
 /// Sets `Document.prototype.ontransitionrun`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/ontransitionrun
-pub fn Document::set_ontransitionrun(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_ontransitionrun(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_ontransitionrun(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_ontransitionstart(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_ontransitionstart(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.ontransitionstart = value; }
 
 ///|
 /// Sets `Document.prototype.ontransitionstart`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/ontransitionstart
-pub fn Document::set_ontransitionstart(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_ontransitionstart(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_ontransitionstart(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_ontransitionend(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_ontransitionend(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.ontransitionend = value; }
 
 ///|
 /// Sets `Document.prototype.ontransitionend`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/ontransitionend
-pub fn Document::set_ontransitionend(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_ontransitionend(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_ontransitionend(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_ontransitioncancel(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_ontransitioncancel(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.ontransitioncancel = value; }
 
 ///|
 /// Sets `Document.prototype.ontransitioncancel`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/ontransitioncancel
-pub fn Document::set_ontransitioncancel(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_ontransitioncancel(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_ontransitioncancel(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onpointerover(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onpointerover(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onpointerover = value; }
 
 ///|
 /// Sets `Document.prototype.onpointerover`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onpointerover
-pub fn Document::set_onpointerover(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onpointerover(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onpointerover(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onpointerenter(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onpointerenter(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onpointerenter = value; }
 
 ///|
 /// Sets `Document.prototype.onpointerenter`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onpointerenter
-pub fn Document::set_onpointerenter(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onpointerenter(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onpointerenter(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onpointerdown(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onpointerdown(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onpointerdown = value; }
 
 ///|
 /// Sets `Document.prototype.onpointerdown`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onpointerdown
-pub fn Document::set_onpointerdown(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onpointerdown(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onpointerdown(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onpointermove(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onpointermove(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onpointermove = value; }
 
 ///|
 /// Sets `Document.prototype.onpointermove`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onpointermove
-pub fn Document::set_onpointermove(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onpointermove(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onpointermove(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onpointerrawupdate(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onpointerrawupdate(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onpointerrawupdate = value; }
 
 ///|
 /// Sets `Document.prototype.onpointerrawupdate`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onpointerrawupdate
-pub fn Document::set_onpointerrawupdate(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onpointerrawupdate(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onpointerrawupdate(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onpointerup(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onpointerup(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onpointerup = value; }
 
 ///|
 /// Sets `Document.prototype.onpointerup`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onpointerup
-pub fn Document::set_onpointerup(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onpointerup(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onpointerup(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onpointercancel(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onpointercancel(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onpointercancel = value; }
 
 ///|
 /// Sets `Document.prototype.onpointercancel`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onpointercancel
-pub fn Document::set_onpointercancel(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onpointercancel(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onpointercancel(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onpointerout(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onpointerout(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onpointerout = value; }
 
 ///|
 /// Sets `Document.prototype.onpointerout`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onpointerout
-pub fn Document::set_onpointerout(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onpointerout(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onpointerout(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onpointerleave(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onpointerleave(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onpointerleave = value; }
 
 ///|
 /// Sets `Document.prototype.onpointerleave`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onpointerleave
-pub fn Document::set_onpointerleave(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onpointerleave(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onpointerleave(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_ongotpointercapture(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_ongotpointercapture(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.ongotpointercapture = value; }
 
 ///|
 /// Sets `Document.prototype.ongotpointercapture`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/ongotpointercapture
-pub fn Document::set_ongotpointercapture(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_ongotpointercapture(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_ongotpointercapture(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onlostpointercapture(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onlostpointercapture(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onlostpointercapture = value; }
 
 ///|
 /// Sets `Document.prototype.onlostpointercapture`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onlostpointercapture
-pub fn Document::set_onlostpointercapture(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onlostpointercapture(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onlostpointercapture(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_ontouchstart(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_ontouchstart(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.ontouchstart = value; }
 
 ///|
 /// Sets `Document.prototype.ontouchstart`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/ontouchstart
-pub fn Document::set_ontouchstart(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_ontouchstart(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_ontouchstart(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_ontouchend(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_ontouchend(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.ontouchend = value; }
 
 ///|
 /// Sets `Document.prototype.ontouchend`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/ontouchend
-pub fn Document::set_ontouchend(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_ontouchend(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_ontouchend(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_ontouchmove(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_ontouchmove(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.ontouchmove = value; }
 
 ///|
 /// Sets `Document.prototype.ontouchmove`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/ontouchmove
-pub fn Document::set_ontouchmove(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_ontouchmove(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_ontouchmove(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_ontouchcancel(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_ontouchcancel(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.ontouchcancel = value; }
 
 ///|
 /// Sets `Document.prototype.ontouchcancel`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/ontouchcancel
-pub fn Document::set_ontouchcancel(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_ontouchcancel(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_ontouchcancel(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onselectstart(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onselectstart(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onselectstart = value; }
 
 ///|
 /// Sets `Document.prototype.onselectstart`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onselectstart
-pub fn Document::set_onselectstart(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onselectstart(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onselectstart(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_set_onselectionchange(document_self : Document, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_set_onselectionchange(
+  document_self : Document,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, value) => { document_self.onselectionchange = value; }
 
 ///|
 /// Sets `Document.prototype.onselectionchange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/onselectionchange
-pub fn Document::set_onselectionchange(self : Document, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Document::set_onselectionchange(
+  self : Document,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_document_set_onselectionchange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_document_get_box_quads(document_self : Document, box : @JsRuntime.Any, relative_to : @JsRuntime.Any) -> FixedArray[@Geometry.DOMQuad] =
+extern "js" fn dom_document_get_box_quads(
+  document_self : Document,
+  box : @JsRuntime.Any,
+  relative_to : @JsRuntime.Any,
+) -> FixedArray[@Geometry.DOMQuad] =
   #| (document_self, box, relative_to) => {
   #|   let _i;
   #|   if (box !== undefined) (_i || (_i = {})).box = box;
@@ -10121,12 +14917,37 @@ extern "js" fn dom_document_get_box_quads(document_self : Document, box : @JsRun
 ///|
 /// Calls `Document.prototype.getBoxQuads()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/getBoxQuads
-pub fn Document::get_box_quads(self : Document, box? : CSSBoxType, relative_to? : Node) -> Array[@Geometry.DOMQuad] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_get_box_quads(self, @JsRuntime.from_option_undef(box.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(relative_to))) })))
+pub fn Document::get_box_quads(
+  self : Document,
+  box? : CSSBoxType,
+  relative_to? : Node,
+) -> Array[@Geometry.DOMQuad] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          dom_document_get_box_quads(
+            self,
+            @JsRuntime.from_option_undef(box.map(fn(v) { v.to_string() })),
+            @JsRuntime.from_option_undef(relative_to),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_document_convert_quad_from_node(document_self : Document, p1 : @JsRuntime.Any, p2 : @JsRuntime.Any, p3 : @JsRuntime.Any, p4 : @JsRuntime.Any, from : Node, from_box : @JsRuntime.Any, to_box : @JsRuntime.Any) -> @Geometry.DOMQuad =
+extern "js" fn dom_document_convert_quad_from_node(
+  document_self : Document,
+  p1 : @JsRuntime.Any,
+  p2 : @JsRuntime.Any,
+  p3 : @JsRuntime.Any,
+  p4 : @JsRuntime.Any,
+  from : Node,
+  from_box : @JsRuntime.Any,
+  to_box : @JsRuntime.Any,
+) -> @Geometry.DOMQuad =
   #| (document_self, p1, p2, p3, p4, from, from_box, to_box) => {
   #|   let _i;
   #|   if (p1 !== undefined) (_i || (_i = {})).p1 = p1;
@@ -10142,12 +14963,42 @@ extern "js" fn dom_document_convert_quad_from_node(document_self : Document, p1 
 ///|
 /// Calls `Document.prototype.convertQuadFromNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/convertQuadFromNode
-pub fn Document::convert_quad_from_node(self : Document, p1? : @JsRuntime.Any, p2? : @JsRuntime.Any, p3? : @JsRuntime.Any, p4? : @JsRuntime.Any, from : Node, from_box? : CSSBoxType, to_box? : CSSBoxType) -> @Geometry.DOMQuad raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_convert_quad_from_node(self, @JsRuntime.from_option_undef(p1), @JsRuntime.from_option_undef(p2), @JsRuntime.from_option_undef(p3), @JsRuntime.from_option_undef(p4), from, @JsRuntime.from_option_undef(from_box.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(to_box.map(fn(v) { v.to_string() })))) }))
+pub fn Document::convert_quad_from_node(
+  self : Document,
+  p1? : @JsRuntime.Any,
+  p2? : @JsRuntime.Any,
+  p3? : @JsRuntime.Any,
+  p4? : @JsRuntime.Any,
+  from : Node,
+  from_box? : CSSBoxType,
+  to_box? : CSSBoxType,
+) -> @Geometry.DOMQuad raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_document_convert_quad_from_node(
+          self,
+          @JsRuntime.from_option_undef(p1),
+          @JsRuntime.from_option_undef(p2),
+          @JsRuntime.from_option_undef(p3),
+          @JsRuntime.from_option_undef(p4),
+          from,
+          @JsRuntime.from_option_undef(from_box.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(to_box.map(fn(v) { v.to_string() })),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_convert_rect_from_node(document_self : Document, rect : @Geometry.DOMRectReadOnly, from : Node, from_box : @JsRuntime.Any, to_box : @JsRuntime.Any) -> @Geometry.DOMQuad =
+extern "js" fn dom_document_convert_rect_from_node(
+  document_self : Document,
+  rect : @Geometry.DOMRectReadOnly,
+  from : Node,
+  from_box : @JsRuntime.Any,
+  to_box : @JsRuntime.Any,
+) -> @Geometry.DOMQuad =
   #| (document_self, rect, from, from_box, to_box) => {
   #|   let _i;
   #|   if (from_box !== undefined) (_i || (_i = {})).fromBox = from_box;
@@ -10158,12 +15009,39 @@ extern "js" fn dom_document_convert_rect_from_node(document_self : Document, rec
 ///|
 /// Calls `Document.prototype.convertRectFromNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/convertRectFromNode
-pub fn Document::convert_rect_from_node(self : Document, rect : @Geometry.DOMRectReadOnly, from : Node, from_box? : CSSBoxType, to_box? : CSSBoxType) -> @Geometry.DOMQuad raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_convert_rect_from_node(self, rect, from, @JsRuntime.from_option_undef(from_box.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(to_box.map(fn(v) { v.to_string() })))) }))
+pub fn Document::convert_rect_from_node(
+  self : Document,
+  rect : @Geometry.DOMRectReadOnly,
+  from : Node,
+  from_box? : CSSBoxType,
+  to_box? : CSSBoxType,
+) -> @Geometry.DOMQuad raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_document_convert_rect_from_node(
+          self,
+          rect,
+          from,
+          @JsRuntime.from_option_undef(from_box.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(to_box.map(fn(v) { v.to_string() })),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_convert_point_from_node(document_self : Document, x : @JsRuntime.Any, y : @JsRuntime.Any, z : @JsRuntime.Any, w : @JsRuntime.Any, from : Node, from_box : @JsRuntime.Any, to_box : @JsRuntime.Any) -> @Geometry.DOMPoint =
+extern "js" fn dom_document_convert_point_from_node(
+  document_self : Document,
+  x : @JsRuntime.Any,
+  y : @JsRuntime.Any,
+  z : @JsRuntime.Any,
+  w : @JsRuntime.Any,
+  from : Node,
+  from_box : @JsRuntime.Any,
+  to_box : @JsRuntime.Any,
+) -> @Geometry.DOMPoint =
   #| (document_self, x, y, z, w, from, from_box, to_box) => {
   #|   let _i;
   #|   if (x !== undefined) (_i || (_i = {})).x = x;
@@ -10179,12 +15057,38 @@ extern "js" fn dom_document_convert_point_from_node(document_self : Document, x 
 ///|
 /// Calls `Document.prototype.convertPointFromNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/convertPointFromNode
-pub fn Document::convert_point_from_node(self : Document, x? : Double, y? : Double, z? : Double, w? : Double, from : Node, from_box? : CSSBoxType, to_box? : CSSBoxType) -> @Geometry.DOMPoint raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_convert_point_from_node(self, @JsRuntime.from_option_undef(x), @JsRuntime.from_option_undef(y), @JsRuntime.from_option_undef(z), @JsRuntime.from_option_undef(w), from, @JsRuntime.from_option_undef(from_box.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(to_box.map(fn(v) { v.to_string() })))) }))
+pub fn Document::convert_point_from_node(
+  self : Document,
+  x? : Double,
+  y? : Double,
+  z? : Double,
+  w? : Double,
+  from : Node,
+  from_box? : CSSBoxType,
+  to_box? : CSSBoxType,
+) -> @Geometry.DOMPoint raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_document_convert_point_from_node(
+          self,
+          @JsRuntime.from_option_undef(x),
+          @JsRuntime.from_option_undef(y),
+          @JsRuntime.from_option_undef(z),
+          @JsRuntime.from_option_undef(w),
+          from,
+          @JsRuntime.from_option_undef(from_box.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(to_box.map(fn(v) { v.to_string() })),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_get_fonts(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_fonts(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => document_self.fonts
 
 ///|
@@ -10195,7 +15099,11 @@ pub fn Document::fonts(self : Document) -> @JsRuntime.Any {
 }
 
 ///|
-extern "js" fn dom_document_aria_notify(document_self : Document, announcement : String, priority : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_aria_notify(
+  document_self : Document,
+  announcement : String,
+  priority : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, announcement, priority) => {
   #|   let _i;
   #|   if (priority !== undefined) (_i || (_i = {})).priority = priority;
@@ -10205,21 +15113,33 @@ extern "js" fn dom_document_aria_notify(document_self : Document, announcement :
 ///|
 /// Calls `Document.prototype.ariaNotify()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/ariaNotify
-pub fn Document::aria_notify(self : Document, announcement : String, priority? : AriaNotifyPriority) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_document_aria_notify(self, announcement, @JsRuntime.from_option_undef(priority.map(fn(v) { v.to_string() })))
-    @JsRuntime.undefined()
-  }))
+pub fn Document::aria_notify(
+  self : Document,
+  announcement : String,
+  priority? : AriaNotifyPriority,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_document_aria_notify(
+        self,
+        announcement,
+        @JsRuntime.from_option_undef(priority.map(fn(v) { v.to_string() })),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_get_node_type(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_node_type(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => ((document_self.nodeType) | 0)
 
 ///|
 /// Reads `Document.prototype.nodeType`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/nodeType
-pub fn Document::node_type(self : Document) -> Int {
+pub fn Document::node_type(self : Document) -> Int32 {
   @JsRuntime.to_int32(dom_document_get_node_type(self))
 }
 
@@ -10257,7 +15177,9 @@ pub fn Document::is_connected(self : Document) -> Bool {
 }
 
 ///|
-extern "js" fn dom_document_get_owner_document(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_owner_document(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => document_self.ownerDocument
 
 ///|
@@ -10268,7 +15190,10 @@ pub fn Document::owner_document(self : Document) -> Document? {
 }
 
 ///|
-extern "js" fn dom_document_get_root_node(document_self : Document, composed : @JsRuntime.Any) -> Node =
+extern "js" fn dom_document_get_root_node(
+  document_self : Document,
+  composed : @JsRuntime.Any,
+) -> Node =
   #| (document_self, composed) => {
   #|   let _i;
   #|   if (composed !== undefined) (_i || (_i = {})).composed = composed;
@@ -10278,12 +15203,23 @@ extern "js" fn dom_document_get_root_node(document_self : Document, composed : @
 ///|
 /// Calls `Document.prototype.getRootNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/getRootNode
-pub fn Document::get_root_node(self : Document, composed? : Bool) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_get_root_node(self, @JsRuntime.from_option_undef(composed))) }))
+pub fn Document::get_root_node(
+  self : Document,
+  composed? : Bool,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_document_get_root_node(self, @JsRuntime.from_option_undef(composed)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_get_parent_node(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_parent_node(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => document_self.parentNode
 
 ///|
@@ -10294,7 +15230,9 @@ pub fn Document::parent_node(self : Document) -> Node? {
 }
 
 ///|
-extern "js" fn dom_document_get_parent_element(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_parent_element(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => document_self.parentElement
 
 ///|
@@ -10311,12 +15249,20 @@ extern "js" fn dom_document_has_child_nodes(document_self : Document) -> Bool =
 ///|
 /// Calls `Document.prototype.hasChildNodes()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/hasChildNodes
-pub fn Document::has_child_nodes(self : Document) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_has_child_nodes(self)) }))
+pub fn Document::has_child_nodes(
+  self : Document,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_document_has_child_nodes(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_get_child_nodes(document_self : Document) -> NodeList =
+extern "js" fn dom_document_get_child_nodes(
+  document_self : Document,
+) -> NodeList =
   #| (document_self) => document_self.childNodes
 
 ///|
@@ -10327,7 +15273,9 @@ pub fn Document::child_nodes(self : Document) -> NodeList {
 }
 
 ///|
-extern "js" fn dom_document_get_first_child(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_first_child(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => document_self.firstChild
 
 ///|
@@ -10338,7 +15286,9 @@ pub fn Document::first_child(self : Document) -> Node? {
 }
 
 ///|
-extern "js" fn dom_document_get_last_child(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_last_child(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => document_self.lastChild
 
 ///|
@@ -10349,7 +15299,9 @@ pub fn Document::last_child(self : Document) -> Node? {
 }
 
 ///|
-extern "js" fn dom_document_get_previous_sibling(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_previous_sibling(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => document_self.previousSibling
 
 ///|
@@ -10360,7 +15312,9 @@ pub fn Document::previous_sibling(self : Document) -> Node? {
 }
 
 ///|
-extern "js" fn dom_document_get_next_sibling(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_next_sibling(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => document_self.nextSibling
 
 ///|
@@ -10371,7 +15325,9 @@ pub fn Document::next_sibling(self : Document) -> Node? {
 }
 
 ///|
-extern "js" fn dom_document_get_node_value(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_node_value(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => document_self.nodeValue
 
 ///|
@@ -10382,7 +15338,10 @@ pub fn Document::node_value(self : Document) -> String? {
 }
 
 ///|
-extern "js" fn dom_document_set_node_value(document_self : Document, value : String) -> Unit =
+extern "js" fn dom_document_set_node_value(
+  document_self : Document,
+  value : String,
+) -> Unit =
   #| (document_self, value) => { document_self.nodeValue = value; }
 
 ///|
@@ -10393,7 +15352,9 @@ pub fn Document::set_node_value(self : Document, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_document_get_text_content(document_self : Document) -> @JsRuntime.Any =
+extern "js" fn dom_document_get_text_content(
+  document_self : Document,
+) -> @JsRuntime.Any =
   #| (document_self) => document_self.textContent
 
 ///|
@@ -10404,7 +15365,10 @@ pub fn Document::text_content(self : Document) -> String? {
 }
 
 ///|
-extern "js" fn dom_document_set_text_content(document_self : Document, value : String) -> Unit =
+extern "js" fn dom_document_set_text_content(
+  document_self : Document,
+  value : String,
+) -> Unit =
   #| (document_self, value) => { document_self.textContent = value; }
 
 ///|
@@ -10422,146 +15386,288 @@ extern "js" fn dom_document_normalize(document_self : Document) -> Unit =
 /// Calls `Document.prototype.normalize()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/normalize
 pub fn Document::normalize(self : Document) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_document_normalize(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_document_normalize(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_clone_node(document_self : Document, subtree : @JsRuntime.Any) -> Node =
+extern "js" fn dom_document_clone_node(
+  document_self : Document,
+  subtree : @JsRuntime.Any,
+) -> Node =
   #| (document_self, subtree) => document_self.cloneNode(subtree)
 
 ///|
 /// Calls `Document.prototype.cloneNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/cloneNode
-pub fn Document::clone_node(self : Document, subtree? : Bool) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_clone_node(self, @JsRuntime.from_option_undef(subtree))) }))
+pub fn Document::clone_node(
+  self : Document,
+  subtree? : Bool,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_document_clone_node(self, @JsRuntime.from_option_undef(subtree)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_is_equal_node(document_self : Document, other_node : Node) -> Bool =
+extern "js" fn dom_document_is_equal_node(
+  document_self : Document,
+  other_node : Node,
+) -> Bool =
   #| (document_self, other_node) => document_self.isEqualNode(other_node)
 
 ///|
 /// Calls `Document.prototype.isEqualNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/isEqualNode
-pub fn Document::is_equal_node(self : Document, other_node : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_is_equal_node(self, other_node)) }))
+pub fn Document::is_equal_node(
+  self : Document,
+  other_node : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_document_is_equal_node(self, other_node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_is_same_node(document_self : Document, other_node : Node) -> Bool =
+extern "js" fn dom_document_is_same_node(
+  document_self : Document,
+  other_node : Node,
+) -> Bool =
   #| (document_self, other_node) => document_self.isSameNode(other_node)
 
 ///|
 /// Calls `Document.prototype.isSameNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/isSameNode
-pub fn Document::is_same_node(self : Document, other_node : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_is_same_node(self, other_node)) }))
+pub fn Document::is_same_node(
+  self : Document,
+  other_node : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_document_is_same_node(self, other_node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_compare_document_position(document_self : Document, other : Node) -> @JsRuntime.Any =
+extern "js" fn dom_document_compare_document_position(
+  document_self : Document,
+  other : Node,
+) -> @JsRuntime.Any =
   #| (document_self, other) => ((document_self.compareDocumentPosition(other)) | 0)
 
 ///|
 /// Calls `Document.prototype.compareDocumentPosition()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/compareDocumentPosition
-pub fn Document::compare_document_position(self : Document, other : Node) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_compare_document_position(self, other)) })))
+pub fn Document::compare_document_position(
+  self : Document,
+  other : Node,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_document_compare_document_position(self, other))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_document_contains(document_self : Document, other : Node) -> Bool =
+extern "js" fn dom_document_contains(
+  document_self : Document,
+  other : Node,
+) -> Bool =
   #| (document_self, other) => document_self.contains(other)
 
 ///|
 /// Calls `Document.prototype.contains()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/contains
-pub fn Document::contains(self : Document, other : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_contains(self, other)) }))
+pub fn Document::contains(
+  self : Document,
+  other : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_document_contains(self, other))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_lookup_prefix(document_self : Document, namespace_ : String) -> @JsRuntime.Any =
+extern "js" fn dom_document_lookup_prefix(
+  document_self : Document,
+  namespace_ : String,
+) -> @JsRuntime.Any =
   #| (document_self, namespace_) => document_self.lookupPrefix(namespace_)
 
 ///|
 /// Calls `Document.prototype.lookupPrefix()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/lookupPrefix
-pub fn Document::lookup_prefix(self : Document, namespace_ : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_lookup_prefix(self, namespace_)) })))
+pub fn Document::lookup_prefix(
+  self : Document,
+  namespace_ : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_document_lookup_prefix(self, namespace_))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_document_lookup_namespace_uri(document_self : Document, prefix : String) -> @JsRuntime.Any =
+extern "js" fn dom_document_lookup_namespace_uri(
+  document_self : Document,
+  prefix : String,
+) -> @JsRuntime.Any =
   #| (document_self, prefix) => document_self.lookupNamespaceURI(prefix)
 
 ///|
 /// Calls `Document.prototype.lookupNamespaceURI()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/lookupNamespaceURI
-pub fn Document::lookup_namespace_uri(self : Document, prefix : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_lookup_namespace_uri(self, prefix)) })))
+pub fn Document::lookup_namespace_uri(
+  self : Document,
+  prefix : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_document_lookup_namespace_uri(self, prefix))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_document_is_default_namespace(document_self : Document, namespace_ : String) -> Bool =
+extern "js" fn dom_document_is_default_namespace(
+  document_self : Document,
+  namespace_ : String,
+) -> Bool =
   #| (document_self, namespace_) => document_self.isDefaultNamespace(namespace_)
 
 ///|
 /// Calls `Document.prototype.isDefaultNamespace()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/isDefaultNamespace
-pub fn Document::is_default_namespace(self : Document, namespace_ : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_is_default_namespace(self, namespace_)) }))
+pub fn Document::is_default_namespace(
+  self : Document,
+  namespace_ : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_document_is_default_namespace(self, namespace_))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_insert_before(document_self : Document, node : Node, child : Node) -> Node =
+extern "js" fn dom_document_insert_before(
+  document_self : Document,
+  node : Node,
+  child : Node,
+) -> Node =
   #| (document_self, node, child) => document_self.insertBefore(node, child)
 
 ///|
 /// Calls `Document.prototype.insertBefore()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/insertBefore
-pub fn Document::insert_before(self : Document, node : Node, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_insert_before(self, node, child)) }))
+pub fn Document::insert_before(
+  self : Document,
+  node : Node,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_document_insert_before(self, node, child))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_append_child(document_self : Document, node : Node) -> Node =
+extern "js" fn dom_document_append_child(
+  document_self : Document,
+  node : Node,
+) -> Node =
   #| (document_self, node) => document_self.appendChild(node)
 
 ///|
 /// Calls `Document.prototype.appendChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/appendChild
-pub fn Document::append_child(self : Document, node : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_append_child(self, node)) }))
+pub fn Document::append_child(
+  self : Document,
+  node : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_document_append_child(self, node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_replace_child(document_self : Document, node : Node, child : Node) -> Node =
+extern "js" fn dom_document_replace_child(
+  document_self : Document,
+  node : Node,
+  child : Node,
+) -> Node =
   #| (document_self, node, child) => document_self.replaceChild(node, child)
 
 ///|
 /// Calls `Document.prototype.replaceChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/replaceChild
-pub fn Document::replace_child(self : Document, node : Node, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_replace_child(self, node, child)) }))
+pub fn Document::replace_child(
+  self : Document,
+  node : Node,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_document_replace_child(self, node, child))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_remove_child(document_self : Document, child : Node) -> Node =
+extern "js" fn dom_document_remove_child(
+  document_self : Document,
+  child : Node,
+) -> Node =
   #| (document_self, child) => document_self.removeChild(child)
 
 ///|
 /// Calls `Document.prototype.removeChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/removeChild
-pub fn Document::remove_child(self : Document, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_remove_child(self, child)) }))
+pub fn Document::remove_child(
+  self : Document,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_document_remove_child(self, child))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_add_event_listener(document_self : Document, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_add_event_listener(
+  document_self : Document,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -10574,15 +15680,38 @@ extern "js" fn dom_document_add_event_listener(document_self : Document, type_ :
 ///|
 /// Calls `Document.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/addEventListener
-pub fn Document::add_event_listener(self : Document, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_document_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn Document::add_event_listener(
+  self : Document,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_document_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_remove_event_listener(document_self : Document, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_remove_event_listener(
+  document_self : Document,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (document_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -10592,22 +15721,44 @@ extern "js" fn dom_document_remove_event_listener(document_self : Document, type
 ///|
 /// Calls `Document.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/removeEventListener
-pub fn Document::remove_event_listener(self : Document, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_document_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn Document::remove_event_listener(
+  self : Document,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_document_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_document_dispatch_event(document_self : Document, event : @Event.Event) -> Bool =
+extern "js" fn dom_document_dispatch_event(
+  document_self : Document,
+  event : @Event.Event,
+) -> Bool =
   #| (document_self, event) => document_self.dispatchEvent(event)
 
 ///|
 /// Calls `Document.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/dispatchEvent
-pub fn Document::dispatch_event(self : Document, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_document_dispatch_event(self, event)) }))
+pub fn Document::dispatch_event(
+  self : Document,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_document_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -10624,7 +15775,7 @@ pub fn FileList::as_any(self : FileList) -> @JsRuntime.Any = "%identity"
 ///|
 /// `FileList` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileList
-pub impl @JsRuntime.JsValue for FileList with as_any(self : FileList) {
+pub impl @JsRuntime.JsValue for FileList with fn as_any(self : FileList) {
   self.as_any()
 }
 
@@ -10645,25 +15796,30 @@ pub fn[S : @JsRuntime.JsValue] FileList::cast(value : S) -> FileList? {
 }
 
 ///|
-extern "js" fn dom_filelist_idx_item(filelist_self : FileList, index : Int) -> @JsRuntime.Any =
+extern "js" fn dom_filelist_idx_item(
+  filelist_self : FileList,
+  index : Int32,
+) -> @JsRuntime.Any =
   #| (filelist_self, index) => filelist_self.item(index)
 
 ///|
 /// Calls `FileList.prototype.item()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileList/item
 #alias("_[_]")
-pub fn FileList::item(self : FileList, index : Int) -> @Blob.File? {
+pub fn FileList::item(self : FileList, index : Int32) -> @Blob.File? {
   @JsRuntime.identity_option(dom_filelist_idx_item(self, index))
 }
 
 ///|
-extern "js" fn dom_filelist_get_length(filelist_self : FileList) -> @JsRuntime.Any =
+extern "js" fn dom_filelist_get_length(
+  filelist_self : FileList,
+) -> @JsRuntime.Any =
   #| (filelist_self) => ((filelist_self.length) | 0)
 
 ///|
 /// Reads `FileList.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileList/length
-pub fn FileList::length(self : FileList) -> Int {
+pub fn FileList::length(self : FileList) -> Int32 {
   @JsRuntime.to_int32(dom_filelist_get_length(self))
 }
 
@@ -10681,7 +15837,7 @@ pub fn NodeList::as_any(self : NodeList) -> @JsRuntime.Any = "%identity"
 ///|
 /// `NodeList` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeList
-pub impl @JsRuntime.JsValue for NodeList with as_any(self : NodeList) {
+pub impl @JsRuntime.JsValue for NodeList with fn as_any(self : NodeList) {
   self.as_any()
 }
 
@@ -10702,25 +15858,30 @@ pub fn[S : @JsRuntime.JsValue] NodeList::cast(value : S) -> NodeList? {
 }
 
 ///|
-extern "js" fn dom_nodelist_idx_item(nodelist_self : NodeList, index : Int) -> @JsRuntime.Any =
+extern "js" fn dom_nodelist_idx_item(
+  nodelist_self : NodeList,
+  index : Int32,
+) -> @JsRuntime.Any =
   #| (nodelist_self, index) => nodelist_self.item(index)
 
 ///|
 /// Calls `NodeList.prototype.item()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeList/item
 #alias("_[_]")
-pub fn NodeList::item(self : NodeList, index : Int) -> Node? {
+pub fn NodeList::item(self : NodeList, index : Int32) -> Node? {
   @JsRuntime.identity_option(dom_nodelist_idx_item(self, index))
 }
 
 ///|
-extern "js" fn dom_nodelist_get_length(nodelist_self : NodeList) -> @JsRuntime.Any =
+extern "js" fn dom_nodelist_get_length(
+  nodelist_self : NodeList,
+) -> @JsRuntime.Any =
   #| (nodelist_self) => ((nodelist_self.length) | 0)
 
 ///|
 /// Reads `NodeList.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeList/length
-pub fn NodeList::length(self : NodeList) -> Int {
+pub fn NodeList::length(self : NodeList) -> Int32 {
   @JsRuntime.to_int32(dom_nodelist_get_length(self))
 }
 
@@ -10745,7 +15906,7 @@ pub fn DOMParser::as_any(self : DOMParser) -> @JsRuntime.Any = "%identity"
 ///|
 /// `DOMParser` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMParser
-pub impl @JsRuntime.JsValue for DOMParser with as_any(self : DOMParser) {
+pub impl @JsRuntime.JsValue for DOMParser with fn as_any(self : DOMParser) {
   self.as_any()
 }
 
@@ -10775,18 +15936,34 @@ extern "js" fn dom_domparser_new() -> DOMParser =
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMParser/DOMParser
 pub fn DOMParser::new() -> DOMParser raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_domparser_new()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_domparser_new()) }),
+  )
 }
 
 ///|
-extern "js" fn dom_domparser_parse_from_string(domparser_self : DOMParser, string : String, type_ : String) -> Document =
+extern "js" fn dom_domparser_parse_from_string(
+  domparser_self : DOMParser,
+  string : String,
+  type_ : String,
+) -> Document =
   #| (domparser_self, string, type_) => domparser_self.parseFromString(string, type_)
 
 ///|
 /// Calls `DOMParser.prototype.parseFromString()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMParser/parseFromString
-pub fn DOMParser::parse_from_string(self : DOMParser, string : String, type_ : DOMParserSupportedType) -> Document raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_domparser_parse_from_string(self, string, type_.to_string())) }))
+pub fn DOMParser::parse_from_string(
+  self : DOMParser,
+  string : String,
+  type_ : DOMParserSupportedType,
+) -> Document raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_domparser_parse_from_string(self, string, type_.to_string()),
+      )
+    }),
+  )
 }
 
 ///|
@@ -10803,7 +15980,7 @@ pub fn NodeRange::as_any(self : NodeRange) -> @JsRuntime.Any = "%identity"
 ///|
 /// `NodeRange` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeRange
-pub impl @JsRuntime.JsValue for NodeRange with as_any(self : NodeRange) {
+pub impl @JsRuntime.JsValue for NodeRange with fn as_any(self : NodeRange) {
   self.as_any()
 }
 
@@ -10815,7 +15992,9 @@ pub fn NodeRange::as_abstract_range(self : NodeRange) -> AbstractRange = "%ident
 ///|
 /// `NodeRange` inherits from `AbstractRange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeRange
-pub impl IsAbstractRange for NodeRange with as_abstract_range(self : NodeRange) {
+pub impl IsAbstractRange for NodeRange with fn as_abstract_range(
+  self : NodeRange,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -10836,7 +16015,9 @@ pub fn[S : @JsRuntime.JsValue] NodeRange::cast(value : S) -> NodeRange? {
 }
 
 ///|
-extern "js" fn dom_noderange_get_start_container(noderange_self : NodeRange) -> Node =
+extern "js" fn dom_noderange_get_start_container(
+  noderange_self : NodeRange,
+) -> Node =
   #| (noderange_self) => noderange_self.startContainer
 
 ///|
@@ -10847,7 +16028,9 @@ pub fn NodeRange::start_container(self : NodeRange) -> Node {
 }
 
 ///|
-extern "js" fn dom_noderange_get_end_container(noderange_self : NodeRange) -> Node =
+extern "js" fn dom_noderange_get_end_container(
+  noderange_self : NodeRange,
+) -> Node =
   #| (noderange_self) => noderange_self.endContainer
 
 ///|
@@ -10858,24 +16041,28 @@ pub fn NodeRange::end_container(self : NodeRange) -> Node {
 }
 
 ///|
-extern "js" fn dom_noderange_get_start_offset(noderange_self : NodeRange) -> @JsRuntime.Any =
+extern "js" fn dom_noderange_get_start_offset(
+  noderange_self : NodeRange,
+) -> @JsRuntime.Any =
   #| (noderange_self) => ((noderange_self.startOffset) | 0)
 
 ///|
 /// Reads `NodeRange.prototype.startOffset`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeRange/startOffset
-pub fn NodeRange::start_offset(self : NodeRange) -> Int {
+pub fn NodeRange::start_offset(self : NodeRange) -> Int32 {
   @JsRuntime.to_int32(dom_noderange_get_start_offset(self))
 }
 
 ///|
-extern "js" fn dom_noderange_get_end_offset(noderange_self : NodeRange) -> @JsRuntime.Any =
+extern "js" fn dom_noderange_get_end_offset(
+  noderange_self : NodeRange,
+) -> @JsRuntime.Any =
   #| (noderange_self) => ((noderange_self.endOffset) | 0)
 
 ///|
 /// Reads `NodeRange.prototype.endOffset`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeRange/endOffset
-pub fn NodeRange::end_offset(self : NodeRange) -> Int {
+pub fn NodeRange::end_offset(self : NodeRange) -> Int32 {
   @JsRuntime.to_int32(dom_noderange_get_end_offset(self))
 }
 
@@ -10904,7 +16091,7 @@ pub fn Selection::as_any(self : Selection) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Selection` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Selection
-pub impl @JsRuntime.JsValue for Selection with as_any(self : Selection) {
+pub impl @JsRuntime.JsValue for Selection with fn as_any(self : Selection) {
   self.as_any()
 }
 
@@ -10925,7 +16112,9 @@ pub fn[S : @JsRuntime.JsValue] Selection::cast(value : S) -> Selection? {
 }
 
 ///|
-extern "js" fn dom_selection_get_anchor_node(selection_self : Selection) -> @JsRuntime.Any =
+extern "js" fn dom_selection_get_anchor_node(
+  selection_self : Selection,
+) -> @JsRuntime.Any =
   #| (selection_self) => selection_self.anchorNode
 
 ///|
@@ -10936,18 +16125,22 @@ pub fn Selection::anchor_node(self : Selection) -> Node? {
 }
 
 ///|
-extern "js" fn dom_selection_get_anchor_offset(selection_self : Selection) -> @JsRuntime.Any =
+extern "js" fn dom_selection_get_anchor_offset(
+  selection_self : Selection,
+) -> @JsRuntime.Any =
   #| (selection_self) => ((selection_self.anchorOffset) | 0)
 
 ///|
 /// Reads `Selection.prototype.anchorOffset`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Selection/anchorOffset
-pub fn Selection::anchor_offset(self : Selection) -> Int {
+pub fn Selection::anchor_offset(self : Selection) -> Int32 {
   @JsRuntime.to_int32(dom_selection_get_anchor_offset(self))
 }
 
 ///|
-extern "js" fn dom_selection_get_focus_node(selection_self : Selection) -> @JsRuntime.Any =
+extern "js" fn dom_selection_get_focus_node(
+  selection_self : Selection,
+) -> @JsRuntime.Any =
   #| (selection_self) => selection_self.focusNode
 
 ///|
@@ -10958,18 +16151,22 @@ pub fn Selection::focus_node(self : Selection) -> Node? {
 }
 
 ///|
-extern "js" fn dom_selection_get_focus_offset(selection_self : Selection) -> @JsRuntime.Any =
+extern "js" fn dom_selection_get_focus_offset(
+  selection_self : Selection,
+) -> @JsRuntime.Any =
   #| (selection_self) => ((selection_self.focusOffset) | 0)
 
 ///|
 /// Reads `Selection.prototype.focusOffset`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Selection/focusOffset
-pub fn Selection::focus_offset(self : Selection) -> Int {
+pub fn Selection::focus_offset(self : Selection) -> Int32 {
   @JsRuntime.to_int32(dom_selection_get_focus_offset(self))
 }
 
 ///|
-extern "js" fn dom_selection_get_is_collapsed(selection_self : Selection) -> Bool =
+extern "js" fn dom_selection_get_is_collapsed(
+  selection_self : Selection,
+) -> Bool =
   #| (selection_self) => selection_self.isCollapsed
 
 ///|
@@ -10980,13 +16177,15 @@ pub fn Selection::is_collapsed(self : Selection) -> Bool {
 }
 
 ///|
-extern "js" fn dom_selection_get_range_count(selection_self : Selection) -> @JsRuntime.Any =
+extern "js" fn dom_selection_get_range_count(
+  selection_self : Selection,
+) -> @JsRuntime.Any =
   #| (selection_self) => ((selection_self.rangeCount) | 0)
 
 ///|
 /// Reads `Selection.prototype.rangeCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Selection/rangeCount
-pub fn Selection::range_count(self : Selection) -> Int {
+pub fn Selection::range_count(self : Selection) -> Int32 {
   @JsRuntime.to_int32(dom_selection_get_range_count(self))
 }
 
@@ -11002,7 +16201,9 @@ pub fn Selection::type_(self : Selection) -> String {
 }
 
 ///|
-extern "js" fn dom_selection_get_direction(selection_self : Selection) -> String =
+extern "js" fn dom_selection_get_direction(
+  selection_self : Selection,
+) -> String =
   #| (selection_self) => selection_self.direction
 
 ///|
@@ -11013,56 +16214,88 @@ pub fn Selection::direction(self : Selection) -> String {
 }
 
 ///|
-extern "js" fn dom_selection_get_range_at(selection_self : Selection, index : Int) -> Range =
+extern "js" fn dom_selection_get_range_at(
+  selection_self : Selection,
+  index : Int32,
+) -> Range =
   #| (selection_self, index) => selection_self.getRangeAt(index)
 
 ///|
 /// Calls `Selection.prototype.getRangeAt()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Selection/getRangeAt
-pub fn Selection::get_range_at(self : Selection, index : Int) -> Range raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_selection_get_range_at(self, index)) }))
+pub fn Selection::get_range_at(
+  self : Selection,
+  index : Int32,
+) -> Range raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_selection_get_range_at(self, index))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_selection_add_range(selection_self : Selection, range : Range) -> Unit =
+extern "js" fn dom_selection_add_range(
+  selection_self : Selection,
+  range : Range,
+) -> Unit =
   #| (selection_self, range) => selection_self.addRange(range)
 
 ///|
 /// Calls `Selection.prototype.addRange()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Selection/addRange
-pub fn Selection::add_range(self : Selection, range : Range) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_selection_add_range(self, range)
-    @JsRuntime.undefined()
-  }))
+pub fn Selection::add_range(
+  self : Selection,
+  range : Range,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_selection_add_range(self, range)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_selection_remove_range(selection_self : Selection, range : Range) -> Unit =
+extern "js" fn dom_selection_remove_range(
+  selection_self : Selection,
+  range : Range,
+) -> Unit =
   #| (selection_self, range) => selection_self.removeRange(range)
 
 ///|
 /// Calls `Selection.prototype.removeRange()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Selection/removeRange
-pub fn Selection::remove_range(self : Selection, range : Range) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_selection_remove_range(self, range)
-    @JsRuntime.undefined()
-  }))
+pub fn Selection::remove_range(
+  self : Selection,
+  range : Range,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_selection_remove_range(self, range)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_selection_remove_all_ranges(selection_self : Selection) -> Unit =
+extern "js" fn dom_selection_remove_all_ranges(
+  selection_self : Selection,
+) -> Unit =
   #| (selection_self) => selection_self.removeAllRanges()
 
 ///|
 /// Calls `Selection.prototype.removeAllRanges()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Selection/removeAllRanges
-pub fn Selection::remove_all_ranges(self : Selection) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_selection_remove_all_ranges(self)
-    @JsRuntime.undefined()
-  }))
+pub fn Selection::remove_all_ranges(
+  self : Selection,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_selection_remove_all_ranges(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -11073,14 +16306,19 @@ extern "js" fn dom_selection_empty(selection_self : Selection) -> Unit =
 /// Calls `Selection.prototype.empty()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Selection/empty
 pub fn Selection::empty(self : Selection) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_selection_empty(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_selection_empty(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_selection_get_composed_ranges(selection_self : Selection, shadow_roots : @JsRuntime.Any) -> FixedArray[StaticRange] =
+extern "js" fn dom_selection_get_composed_ranges(
+  selection_self : Selection,
+  shadow_roots : @JsRuntime.Any,
+) -> FixedArray[StaticRange] =
   #| (selection_self, shadow_roots) => {
   #|   let _i;
   #|   if (shadow_roots !== undefined) (_i || (_i = {})).shadowRoots = shadow_roots;
@@ -11090,148 +16328,279 @@ extern "js" fn dom_selection_get_composed_ranges(selection_self : Selection, sha
 ///|
 /// Calls `Selection.prototype.getComposedRanges()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Selection/getComposedRanges
-pub fn Selection::get_composed_ranges(self : Selection, shadow_roots? : ArrayView[ShadowRoot]) -> Array[StaticRange] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_selection_get_composed_ranges(self, @JsRuntime.from_option_undef((match shadow_roots { None => None; Some(a) => Some(FixedArray::from_array(a)) })))) })))
+pub fn Selection::get_composed_ranges(
+  self : Selection,
+  shadow_roots? : ArrayView[ShadowRoot],
+) -> Array[StaticRange] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          dom_selection_get_composed_ranges(
+            self,
+            @JsRuntime.from_option_undef(
+              match shadow_roots {
+                None => None
+                Some(a) => Some(FixedArray::from_array(a))
+              },
+            ),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_selection_collapse(selection_self : Selection, node : Node, offset : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_selection_collapse(
+  selection_self : Selection,
+  node : Node,
+  offset : @JsRuntime.Any,
+) -> Unit =
   #| (selection_self, node, offset) => selection_self.collapse(node, offset)
 
 ///|
 /// Calls `Selection.prototype.collapse()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Selection/collapse
-pub fn Selection::collapse(self : Selection, node : Node, offset? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_selection_collapse(self, node, @JsRuntime.from_option_undef(offset))
-    @JsRuntime.undefined()
-  }))
+pub fn Selection::collapse(
+  self : Selection,
+  node : Node,
+  offset? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_selection_collapse(self, node, @JsRuntime.from_option_undef(offset))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_selection_set_position(selection_self : Selection, node : Node, offset : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_selection_set_position(
+  selection_self : Selection,
+  node : Node,
+  offset : @JsRuntime.Any,
+) -> Unit =
   #| (selection_self, node, offset) => selection_self.setPosition(node, offset)
 
 ///|
 /// Calls `Selection.prototype.setPosition()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Selection/setPosition
-pub fn Selection::set_position(self : Selection, node : Node, offset? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_selection_set_position(self, node, @JsRuntime.from_option_undef(offset))
-    @JsRuntime.undefined()
-  }))
+pub fn Selection::set_position(
+  self : Selection,
+  node : Node,
+  offset? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_selection_set_position(
+        self,
+        node,
+        @JsRuntime.from_option_undef(offset),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_selection_collapse_to_start(selection_self : Selection) -> Unit =
+extern "js" fn dom_selection_collapse_to_start(
+  selection_self : Selection,
+) -> Unit =
   #| (selection_self) => selection_self.collapseToStart()
 
 ///|
 /// Calls `Selection.prototype.collapseToStart()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Selection/collapseToStart
-pub fn Selection::collapse_to_start(self : Selection) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_selection_collapse_to_start(self)
-    @JsRuntime.undefined()
-  }))
+pub fn Selection::collapse_to_start(
+  self : Selection,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_selection_collapse_to_start(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_selection_collapse_to_end(selection_self : Selection) -> Unit =
+extern "js" fn dom_selection_collapse_to_end(
+  selection_self : Selection,
+) -> Unit =
   #| (selection_self) => selection_self.collapseToEnd()
 
 ///|
 /// Calls `Selection.prototype.collapseToEnd()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Selection/collapseToEnd
-pub fn Selection::collapse_to_end(self : Selection) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_selection_collapse_to_end(self)
-    @JsRuntime.undefined()
-  }))
+pub fn Selection::collapse_to_end(
+  self : Selection,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_selection_collapse_to_end(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_selection_extend_(selection_self : Selection, node : Node, offset : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_selection_extend_(
+  selection_self : Selection,
+  node : Node,
+  offset : @JsRuntime.Any,
+) -> Unit =
   #| (selection_self, node, offset) => selection_self.extend(node, offset)
 
 ///|
 /// Calls `Selection.prototype.extend()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Selection/extend
-pub fn Selection::extend_(self : Selection, node : Node, offset? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_selection_extend_(self, node, @JsRuntime.from_option_undef(offset))
-    @JsRuntime.undefined()
-  }))
+pub fn Selection::extend_(
+  self : Selection,
+  node : Node,
+  offset? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_selection_extend_(self, node, @JsRuntime.from_option_undef(offset))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_selection_set_base_and_extent(selection_self : Selection, anchor_node : Node, anchor_offset : Int, focus_node : Node, focus_offset : Int) -> Unit =
+extern "js" fn dom_selection_set_base_and_extent(
+  selection_self : Selection,
+  anchor_node : Node,
+  anchor_offset : Int32,
+  focus_node : Node,
+  focus_offset : Int32,
+) -> Unit =
   #| (selection_self, anchor_node, anchor_offset, focus_node, focus_offset) => selection_self.setBaseAndExtent(anchor_node, anchor_offset, focus_node, focus_offset)
 
 ///|
 /// Calls `Selection.prototype.setBaseAndExtent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Selection/setBaseAndExtent
-pub fn Selection::set_base_and_extent(self : Selection, anchor_node : Node, anchor_offset : Int, focus_node : Node, focus_offset : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_selection_set_base_and_extent(self, anchor_node, anchor_offset, focus_node, focus_offset)
-    @JsRuntime.undefined()
-  }))
+pub fn Selection::set_base_and_extent(
+  self : Selection,
+  anchor_node : Node,
+  anchor_offset : Int32,
+  focus_node : Node,
+  focus_offset : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_selection_set_base_and_extent(
+        self, anchor_node, anchor_offset, focus_node, focus_offset,
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_selection_select_all_children(selection_self : Selection, node : Node) -> Unit =
+extern "js" fn dom_selection_select_all_children(
+  selection_self : Selection,
+  node : Node,
+) -> Unit =
   #| (selection_self, node) => selection_self.selectAllChildren(node)
 
 ///|
 /// Calls `Selection.prototype.selectAllChildren()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Selection/selectAllChildren
-pub fn Selection::select_all_children(self : Selection, node : Node) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_selection_select_all_children(self, node)
-    @JsRuntime.undefined()
-  }))
+pub fn Selection::select_all_children(
+  self : Selection,
+  node : Node,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_selection_select_all_children(self, node)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_selection_modify(selection_self : Selection, alter : @JsRuntime.Any, direction : @JsRuntime.Any, granularity : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_selection_modify(
+  selection_self : Selection,
+  alter : @JsRuntime.Any,
+  direction : @JsRuntime.Any,
+  granularity : @JsRuntime.Any,
+) -> Unit =
   #| (selection_self, alter, direction, granularity) => selection_self.modify(alter, direction, granularity)
 
 ///|
 /// Calls `Selection.prototype.modify()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Selection/modify
-pub fn Selection::modify(self : Selection, alter? : String, direction? : String, granularity? : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_selection_modify(self, @JsRuntime.from_option_undef(alter), @JsRuntime.from_option_undef(direction), @JsRuntime.from_option_undef(granularity))
-    @JsRuntime.undefined()
-  }))
+pub fn Selection::modify(
+  self : Selection,
+  alter? : String,
+  direction? : String,
+  granularity? : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_selection_modify(
+        self,
+        @JsRuntime.from_option_undef(alter),
+        @JsRuntime.from_option_undef(direction),
+        @JsRuntime.from_option_undef(granularity),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_selection_delete_from_document(selection_self : Selection) -> Unit =
+extern "js" fn dom_selection_delete_from_document(
+  selection_self : Selection,
+) -> Unit =
   #| (selection_self) => selection_self.deleteFromDocument()
 
 ///|
 /// Calls `Selection.prototype.deleteFromDocument()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Selection/deleteFromDocument
-pub fn Selection::delete_from_document(self : Selection) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_selection_delete_from_document(self)
-    @JsRuntime.undefined()
-  }))
+pub fn Selection::delete_from_document(
+  self : Selection,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_selection_delete_from_document(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_selection_contains_node(selection_self : Selection, node : Node, allow_partial_containment : @JsRuntime.Any) -> Bool =
+extern "js" fn dom_selection_contains_node(
+  selection_self : Selection,
+  node : Node,
+  allow_partial_containment : @JsRuntime.Any,
+) -> Bool =
   #| (selection_self, node, allow_partial_containment) => selection_self.containsNode(node, allow_partial_containment)
 
 ///|
 /// Calls `Selection.prototype.containsNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Selection/containsNode
-pub fn Selection::contains_node(self : Selection, node : Node, allow_partial_containment? : Bool) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_selection_contains_node(self, node, @JsRuntime.from_option_undef(allow_partial_containment))) }))
+pub fn Selection::contains_node(
+  self : Selection,
+  node : Node,
+  allow_partial_containment? : Bool,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_selection_contains_node(
+          self,
+          node,
+          @JsRuntime.from_option_undef(allow_partial_containment),
+        ),
+      )
+    }),
+  )
 }
 
 // skip Selection.stringifier: special stringifier
+
 ///|
 /// Opaque handle to a JavaScript `NodeFilter`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeFilter
@@ -11246,7 +16615,7 @@ pub fn NodeFilter::as_any(self : NodeFilter) -> @JsRuntime.Any = "%identity"
 ///|
 /// `NodeFilter` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeFilter
-pub impl @JsRuntime.JsValue for NodeFilter with as_any(self : NodeFilter) {
+pub impl @JsRuntime.JsValue for NodeFilter with fn as_any(self : NodeFilter) {
   self.as_any()
 }
 
@@ -11274,7 +16643,7 @@ extern "js" fn dom_nodefilter_const_filter_accept() -> @JsRuntime.Any =
 /// The constant `NodeFilter.FILTER_ACCEPT`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeFilter
-pub fn NodeFilter::filter_accept() -> Int raise @JsRuntime.JsError {
+pub fn NodeFilter::filter_accept() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_nodefilter_const_filter_accept())
 }
@@ -11287,7 +16656,7 @@ extern "js" fn dom_nodefilter_const_filter_reject() -> @JsRuntime.Any =
 /// The constant `NodeFilter.FILTER_REJECT`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeFilter
-pub fn NodeFilter::filter_reject() -> Int raise @JsRuntime.JsError {
+pub fn NodeFilter::filter_reject() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_nodefilter_const_filter_reject())
 }
@@ -11300,7 +16669,7 @@ extern "js" fn dom_nodefilter_const_filter_skip() -> @JsRuntime.Any =
 /// The constant `NodeFilter.FILTER_SKIP`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeFilter
-pub fn NodeFilter::filter_skip() -> Int raise @JsRuntime.JsError {
+pub fn NodeFilter::filter_skip() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_nodefilter_const_filter_skip())
 }
@@ -11313,7 +16682,7 @@ extern "js" fn dom_nodefilter_const_show_all() -> @JsRuntime.Any =
 /// The constant `NodeFilter.SHOW_ALL`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeFilter
-pub fn NodeFilter::show_all() -> Int raise @JsRuntime.JsError {
+pub fn NodeFilter::show_all() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_nodefilter_const_show_all())
 }
@@ -11326,7 +16695,7 @@ extern "js" fn dom_nodefilter_const_show_element() -> @JsRuntime.Any =
 /// The constant `NodeFilter.SHOW_ELEMENT`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeFilter
-pub fn NodeFilter::show_element() -> Int raise @JsRuntime.JsError {
+pub fn NodeFilter::show_element() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_nodefilter_const_show_element())
 }
@@ -11339,7 +16708,7 @@ extern "js" fn dom_nodefilter_const_show_attribute() -> @JsRuntime.Any =
 /// The constant `NodeFilter.SHOW_ATTRIBUTE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeFilter
-pub fn NodeFilter::show_attribute() -> Int raise @JsRuntime.JsError {
+pub fn NodeFilter::show_attribute() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_nodefilter_const_show_attribute())
 }
@@ -11352,7 +16721,7 @@ extern "js" fn dom_nodefilter_const_show_text() -> @JsRuntime.Any =
 /// The constant `NodeFilter.SHOW_TEXT`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeFilter
-pub fn NodeFilter::show_text() -> Int raise @JsRuntime.JsError {
+pub fn NodeFilter::show_text() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_nodefilter_const_show_text())
 }
@@ -11365,7 +16734,7 @@ extern "js" fn dom_nodefilter_const_show_cdata_section() -> @JsRuntime.Any =
 /// The constant `NodeFilter.SHOW_CDATA_SECTION`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeFilter
-pub fn NodeFilter::show_cdata_section() -> Int raise @JsRuntime.JsError {
+pub fn NodeFilter::show_cdata_section() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_nodefilter_const_show_cdata_section())
 }
@@ -11378,7 +16747,7 @@ extern "js" fn dom_nodefilter_const_show_entity_reference() -> @JsRuntime.Any =
 /// The constant `NodeFilter.SHOW_ENTITY_REFERENCE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeFilter
-pub fn NodeFilter::show_entity_reference() -> Int raise @JsRuntime.JsError {
+pub fn NodeFilter::show_entity_reference() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_nodefilter_const_show_entity_reference())
 }
@@ -11391,7 +16760,7 @@ extern "js" fn dom_nodefilter_const_show_entity() -> @JsRuntime.Any =
 /// The constant `NodeFilter.SHOW_ENTITY`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeFilter
-pub fn NodeFilter::show_entity() -> Int raise @JsRuntime.JsError {
+pub fn NodeFilter::show_entity() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_nodefilter_const_show_entity())
 }
@@ -11404,7 +16773,7 @@ extern "js" fn dom_nodefilter_const_show_processing_instruction() -> @JsRuntime.
 /// The constant `NodeFilter.SHOW_PROCESSING_INSTRUCTION`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeFilter
-pub fn NodeFilter::show_processing_instruction() -> Int raise @JsRuntime.JsError {
+pub fn NodeFilter::show_processing_instruction() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_nodefilter_const_show_processing_instruction())
 }
@@ -11417,7 +16786,7 @@ extern "js" fn dom_nodefilter_const_show_comment() -> @JsRuntime.Any =
 /// The constant `NodeFilter.SHOW_COMMENT`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeFilter
-pub fn NodeFilter::show_comment() -> Int raise @JsRuntime.JsError {
+pub fn NodeFilter::show_comment() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_nodefilter_const_show_comment())
 }
@@ -11430,7 +16799,7 @@ extern "js" fn dom_nodefilter_const_show_document() -> @JsRuntime.Any =
 /// The constant `NodeFilter.SHOW_DOCUMENT`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeFilter
-pub fn NodeFilter::show_document() -> Int raise @JsRuntime.JsError {
+pub fn NodeFilter::show_document() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_nodefilter_const_show_document())
 }
@@ -11443,7 +16812,7 @@ extern "js" fn dom_nodefilter_const_show_document_type() -> @JsRuntime.Any =
 /// The constant `NodeFilter.SHOW_DOCUMENT_TYPE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeFilter
-pub fn NodeFilter::show_document_type() -> Int raise @JsRuntime.JsError {
+pub fn NodeFilter::show_document_type() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_nodefilter_const_show_document_type())
 }
@@ -11456,7 +16825,7 @@ extern "js" fn dom_nodefilter_const_show_document_fragment() -> @JsRuntime.Any =
 /// The constant `NodeFilter.SHOW_DOCUMENT_FRAGMENT`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeFilter
-pub fn NodeFilter::show_document_fragment() -> Int raise @JsRuntime.JsError {
+pub fn NodeFilter::show_document_fragment() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_nodefilter_const_show_document_fragment())
 }
@@ -11469,20 +16838,32 @@ extern "js" fn dom_nodefilter_const_show_notation() -> @JsRuntime.Any =
 /// The constant `NodeFilter.SHOW_NOTATION`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeFilter
-pub fn NodeFilter::show_notation() -> Int raise @JsRuntime.JsError {
+pub fn NodeFilter::show_notation() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(dom_nodefilter_const_show_notation())
 }
 
 ///|
-extern "js" fn dom_nodefilter_accept_node(nodefilter_self : NodeFilter, node : Node) -> @JsRuntime.Any =
+extern "js" fn dom_nodefilter_accept_node(
+  nodefilter_self : NodeFilter,
+  node : Node,
+) -> @JsRuntime.Any =
   #| (nodefilter_self, node) => ((nodefilter_self.acceptNode(node)) | 0)
 
 ///|
 /// Calls `NodeFilter.prototype.acceptNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeFilter/acceptNode
-pub fn NodeFilter::accept_node(self : NodeFilter, node : Node) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_nodefilter_accept_node(self, node)) })))
+pub fn NodeFilter::accept_node(
+  self : NodeFilter,
+  node : Node,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_nodefilter_accept_node(self, node))
+      }),
+    ),
+  )
 }
 
 ///|
@@ -11499,7 +16880,7 @@ pub fn ShadowRoot::as_any(self : ShadowRoot) -> @JsRuntime.Any = "%identity"
 ///|
 /// `ShadowRoot` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot
-pub impl @JsRuntime.JsValue for ShadowRoot with as_any(self : ShadowRoot) {
+pub impl @JsRuntime.JsValue for ShadowRoot with fn as_any(self : ShadowRoot) {
   self.as_any()
 }
 
@@ -11511,7 +16892,9 @@ pub fn ShadowRoot::as_document_fragment(self : ShadowRoot) -> DocumentFragment =
 ///|
 /// `ShadowRoot` inherits from `DocumentFragment`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot
-pub impl IsDocumentFragment for ShadowRoot with as_document_fragment(self : ShadowRoot) {
+pub impl IsDocumentFragment for ShadowRoot with fn as_document_fragment(
+  self : ShadowRoot,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -11523,7 +16906,7 @@ pub fn ShadowRoot::as_node(self : ShadowRoot) -> Node = "%identity"
 ///|
 /// `ShadowRoot` inherits from `Node`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot
-pub impl IsNode for ShadowRoot with as_node(self : ShadowRoot) {
+pub impl IsNode for ShadowRoot with fn as_node(self : ShadowRoot) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -11535,8 +16918,17 @@ pub fn ShadowRoot::as_event_target(self : ShadowRoot) -> @Event.EventTarget = "%
 ///|
 /// Subscribe to `type_` events on this `ShadowRoot` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot
-pub fn ShadowRoot::on(self : ShadowRoot, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn ShadowRoot::on(
+  self : ShadowRoot,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -11569,11 +16961,16 @@ extern "js" fn dom_shadowroot_get_mode(shadowroot_self : ShadowRoot) -> String =
 /// Reads `ShadowRoot.prototype.mode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/mode
 pub fn ShadowRoot::mode(self : ShadowRoot) -> ShadowRootMode {
-  (match ShadowRootMode::from_string(dom_shadowroot_get_mode(self)) { Some(v) => v; None => abort("unexpected ShadowRootMode") })
+  match ShadowRootMode::from_string(dom_shadowroot_get_mode(self)) {
+    Some(v) => v
+    None => abort("unexpected ShadowRootMode")
+  }
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_delegates_focus(shadowroot_self : ShadowRoot) -> Bool =
+extern "js" fn dom_shadowroot_get_delegates_focus(
+  shadowroot_self : ShadowRoot,
+) -> Bool =
   #| (shadowroot_self) => shadowroot_self.delegatesFocus
 
 ///|
@@ -11584,7 +16981,9 @@ pub fn ShadowRoot::delegates_focus(self : ShadowRoot) -> Bool {
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_serializable(shadowroot_self : ShadowRoot) -> Bool =
+extern "js" fn dom_shadowroot_get_serializable(
+  shadowroot_self : ShadowRoot,
+) -> Bool =
   #| (shadowroot_self) => shadowroot_self.serializable
 
 ///|
@@ -11595,18 +16994,26 @@ pub fn ShadowRoot::serializable(self : ShadowRoot) -> Bool {
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_slot_assignment(shadowroot_self : ShadowRoot) -> String =
+extern "js" fn dom_shadowroot_get_slot_assignment(
+  shadowroot_self : ShadowRoot,
+) -> String =
   #| (shadowroot_self) => shadowroot_self.slotAssignment
 
 ///|
 /// Reads `ShadowRoot.prototype.slotAssignment`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/slotAssignment
 pub fn ShadowRoot::slot_assignment(self : ShadowRoot) -> SlotAssignmentMode {
-  (match SlotAssignmentMode::from_string(dom_shadowroot_get_slot_assignment(self)) { Some(v) => v; None => abort("unexpected SlotAssignmentMode") })
+  match
+    SlotAssignmentMode::from_string(dom_shadowroot_get_slot_assignment(self)) {
+    Some(v) => v
+    None => abort("unexpected SlotAssignmentMode")
+  }
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_clonable(shadowroot_self : ShadowRoot) -> Bool =
+extern "js" fn dom_shadowroot_get_clonable(
+  shadowroot_self : ShadowRoot,
+) -> Bool =
   #| (shadowroot_self) => shadowroot_self.clonable
 
 ///|
@@ -11628,18 +17035,28 @@ pub fn ShadowRoot::host(self : ShadowRoot) -> Element {
 }
 
 ///|
-extern "js" fn dom_shadowroot_set_onslotchange(shadowroot_self : ShadowRoot, value : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_shadowroot_set_onslotchange(
+  shadowroot_self : ShadowRoot,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (shadowroot_self, value) => { shadowroot_self.onslotchange = value; }
 
 ///|
 /// Sets `ShadowRoot.prototype.onslotchange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/onslotchange
-pub fn ShadowRoot::set_onslotchange(self : ShadowRoot, value : (@Event.Event) -> Unit) -> Unit {
+pub fn ShadowRoot::set_onslotchange(
+  self : ShadowRoot,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   dom_shadowroot_set_onslotchange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn dom_shadowroot_set_html(shadowroot_self : ShadowRoot, html : String, sanitizer : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_shadowroot_set_html(
+  shadowroot_self : ShadowRoot,
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Unit =
   #| (shadowroot_self, html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -11649,15 +17066,29 @@ extern "js" fn dom_shadowroot_set_html(shadowroot_self : ShadowRoot, html : Stri
 ///|
 /// Calls `ShadowRoot.prototype.setHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/setHTML
-pub fn ShadowRoot::set_html(self : ShadowRoot, html : String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_shadowroot_set_html(self, html, @JsRuntime.from_option_undef(sanitizer))
-    @JsRuntime.undefined()
-  }))
+pub fn ShadowRoot::set_html(
+  self : ShadowRoot,
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_shadowroot_set_html(
+        self,
+        html,
+        @JsRuntime.from_option_undef(sanitizer),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_append_html(shadowroot_self : ShadowRoot, html : String, sanitizer : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_shadowroot_append_html(
+  shadowroot_self : ShadowRoot,
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Unit =
   #| (shadowroot_self, html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -11667,15 +17098,29 @@ extern "js" fn dom_shadowroot_append_html(shadowroot_self : ShadowRoot, html : S
 ///|
 /// Calls `ShadowRoot.prototype.appendHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/appendHTML
-pub fn ShadowRoot::append_html(self : ShadowRoot, html : String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_shadowroot_append_html(self, html, @JsRuntime.from_option_undef(sanitizer))
-    @JsRuntime.undefined()
-  }))
+pub fn ShadowRoot::append_html(
+  self : ShadowRoot,
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_shadowroot_append_html(
+        self,
+        html,
+        @JsRuntime.from_option_undef(sanitizer),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_prepend_html(shadowroot_self : ShadowRoot, html : String, sanitizer : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_shadowroot_prepend_html(
+  shadowroot_self : ShadowRoot,
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Unit =
   #| (shadowroot_self, html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -11685,15 +17130,28 @@ extern "js" fn dom_shadowroot_prepend_html(shadowroot_self : ShadowRoot, html : 
 ///|
 /// Calls `ShadowRoot.prototype.prependHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/prependHTML
-pub fn ShadowRoot::prepend_html(self : ShadowRoot, html : String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_shadowroot_prepend_html(self, html, @JsRuntime.from_option_undef(sanitizer))
-    @JsRuntime.undefined()
-  }))
+pub fn ShadowRoot::prepend_html(
+  self : ShadowRoot,
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_shadowroot_prepend_html(
+        self,
+        html,
+        @JsRuntime.from_option_undef(sanitizer),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_stream_html(shadowroot_self : ShadowRoot, sanitizer : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_shadowroot_stream_html(
+  shadowroot_self : ShadowRoot,
+  sanitizer : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (shadowroot_self, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -11703,12 +17161,27 @@ extern "js" fn dom_shadowroot_stream_html(shadowroot_self : ShadowRoot, sanitize
 ///|
 /// Calls `ShadowRoot.prototype.streamHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/streamHTML
-pub fn ShadowRoot::stream_html(self : ShadowRoot, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_shadowroot_stream_html(self, @JsRuntime.from_option_undef(sanitizer))) }))
+pub fn ShadowRoot::stream_html(
+  self : ShadowRoot,
+  sanitizer? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_shadowroot_stream_html(
+          self,
+          @JsRuntime.from_option_undef(sanitizer),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_stream_append_html(shadowroot_self : ShadowRoot, sanitizer : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_shadowroot_stream_append_html(
+  shadowroot_self : ShadowRoot,
+  sanitizer : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (shadowroot_self, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -11718,12 +17191,27 @@ extern "js" fn dom_shadowroot_stream_append_html(shadowroot_self : ShadowRoot, s
 ///|
 /// Calls `ShadowRoot.prototype.streamAppendHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/streamAppendHTML
-pub fn ShadowRoot::stream_append_html(self : ShadowRoot, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_shadowroot_stream_append_html(self, @JsRuntime.from_option_undef(sanitizer))) }))
+pub fn ShadowRoot::stream_append_html(
+  self : ShadowRoot,
+  sanitizer? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_shadowroot_stream_append_html(
+          self,
+          @JsRuntime.from_option_undef(sanitizer),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_stream_prepend_html(shadowroot_self : ShadowRoot, sanitizer : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_shadowroot_stream_prepend_html(
+  shadowroot_self : ShadowRoot,
+  sanitizer : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (shadowroot_self, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -11733,87 +17221,190 @@ extern "js" fn dom_shadowroot_stream_prepend_html(shadowroot_self : ShadowRoot, 
 ///|
 /// Calls `ShadowRoot.prototype.streamPrependHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/streamPrependHTML
-pub fn ShadowRoot::stream_prepend_html(self : ShadowRoot, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_shadowroot_stream_prepend_html(self, @JsRuntime.from_option_undef(sanitizer))) }))
+pub fn ShadowRoot::stream_prepend_html(
+  self : ShadowRoot,
+  sanitizer? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_shadowroot_stream_prepend_html(
+          self,
+          @JsRuntime.from_option_undef(sanitizer),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_set_html_unsafe(shadowroot_self : ShadowRoot, html : String, options : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_shadowroot_set_html_unsafe(
+  shadowroot_self : ShadowRoot,
+  html : String,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (shadowroot_self, html, options) => shadowroot_self.setHTMLUnsafe(html, options)
 
 ///|
 /// Calls `ShadowRoot.prototype.setHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/setHTMLUnsafe
-pub fn ShadowRoot::set_html_unsafe(self : ShadowRoot, html : String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_shadowroot_set_html_unsafe(self, html, @JsRuntime.from_option_undef(options))
-    @JsRuntime.undefined()
-  }))
+pub fn ShadowRoot::set_html_unsafe(
+  self : ShadowRoot,
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_shadowroot_set_html_unsafe(
+        self,
+        html,
+        @JsRuntime.from_option_undef(options),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_append_html_unsafe(shadowroot_self : ShadowRoot, html : String, options : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_shadowroot_append_html_unsafe(
+  shadowroot_self : ShadowRoot,
+  html : String,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (shadowroot_self, html, options) => shadowroot_self.appendHTMLUnsafe(html, options)
 
 ///|
 /// Calls `ShadowRoot.prototype.appendHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/appendHTMLUnsafe
-pub fn ShadowRoot::append_html_unsafe(self : ShadowRoot, html : String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_shadowroot_append_html_unsafe(self, html, @JsRuntime.from_option_undef(options))
-    @JsRuntime.undefined()
-  }))
+pub fn ShadowRoot::append_html_unsafe(
+  self : ShadowRoot,
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_shadowroot_append_html_unsafe(
+        self,
+        html,
+        @JsRuntime.from_option_undef(options),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_prepend_html_unsafe(shadowroot_self : ShadowRoot, html : String, options : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_shadowroot_prepend_html_unsafe(
+  shadowroot_self : ShadowRoot,
+  html : String,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (shadowroot_self, html, options) => shadowroot_self.prependHTMLUnsafe(html, options)
 
 ///|
 /// Calls `ShadowRoot.prototype.prependHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/prependHTMLUnsafe
-pub fn ShadowRoot::prepend_html_unsafe(self : ShadowRoot, html : String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_shadowroot_prepend_html_unsafe(self, html, @JsRuntime.from_option_undef(options))
-    @JsRuntime.undefined()
-  }))
+pub fn ShadowRoot::prepend_html_unsafe(
+  self : ShadowRoot,
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_shadowroot_prepend_html_unsafe(
+        self,
+        html,
+        @JsRuntime.from_option_undef(options),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_stream_html_unsafe(shadowroot_self : ShadowRoot, options : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_shadowroot_stream_html_unsafe(
+  shadowroot_self : ShadowRoot,
+  options : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (shadowroot_self, options) => shadowroot_self.streamHTMLUnsafe(options)
 
 ///|
 /// Calls `ShadowRoot.prototype.streamHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/streamHTMLUnsafe
-pub fn ShadowRoot::stream_html_unsafe(self : ShadowRoot, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_shadowroot_stream_html_unsafe(self, @JsRuntime.from_option_undef(options))) }))
+pub fn ShadowRoot::stream_html_unsafe(
+  self : ShadowRoot,
+  options? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_shadowroot_stream_html_unsafe(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_stream_append_html_unsafe(shadowroot_self : ShadowRoot, options : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_shadowroot_stream_append_html_unsafe(
+  shadowroot_self : ShadowRoot,
+  options : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (shadowroot_self, options) => shadowroot_self.streamAppendHTMLUnsafe(options)
 
 ///|
 /// Calls `ShadowRoot.prototype.streamAppendHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/streamAppendHTMLUnsafe
-pub fn ShadowRoot::stream_append_html_unsafe(self : ShadowRoot, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_shadowroot_stream_append_html_unsafe(self, @JsRuntime.from_option_undef(options))) }))
+pub fn ShadowRoot::stream_append_html_unsafe(
+  self : ShadowRoot,
+  options? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_shadowroot_stream_append_html_unsafe(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_stream_prepend_html_unsafe(shadowroot_self : ShadowRoot, options : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_shadowroot_stream_prepend_html_unsafe(
+  shadowroot_self : ShadowRoot,
+  options : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (shadowroot_self, options) => shadowroot_self.streamPrependHTMLUnsafe(options)
 
 ///|
 /// Calls `ShadowRoot.prototype.streamPrependHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/streamPrependHTMLUnsafe
-pub fn ShadowRoot::stream_prepend_html_unsafe(self : ShadowRoot, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_shadowroot_stream_prepend_html_unsafe(self, @JsRuntime.from_option_undef(options))) }))
+pub fn ShadowRoot::stream_prepend_html_unsafe(
+  self : ShadowRoot,
+  options? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_shadowroot_stream_prepend_html_unsafe(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_html(shadowroot_self : ShadowRoot, serializable_shadow_roots : @JsRuntime.Any, shadow_roots : @JsRuntime.Any) -> String =
+extern "js" fn dom_shadowroot_get_html(
+  shadowroot_self : ShadowRoot,
+  serializable_shadow_roots : @JsRuntime.Any,
+  shadow_roots : @JsRuntime.Any,
+) -> String =
   #| (shadowroot_self, serializable_shadow_roots, shadow_roots) => {
   #|   let _i;
   #|   if (serializable_shadow_roots !== undefined) (_i || (_i = {})).serializableShadowRoots = serializable_shadow_roots;
@@ -11824,12 +17415,33 @@ extern "js" fn dom_shadowroot_get_html(shadowroot_self : ShadowRoot, serializabl
 ///|
 /// Calls `ShadowRoot.prototype.getHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/getHTML
-pub fn ShadowRoot::get_html(self : ShadowRoot, serializable_shadow_roots? : Bool, shadow_roots? : ArrayView[ShadowRoot]) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_shadowroot_get_html(self, @JsRuntime.from_option_undef(serializable_shadow_roots), @JsRuntime.from_option_undef((match shadow_roots { None => None; Some(a) => Some(FixedArray::from_array(a)) })))) }))
+pub fn ShadowRoot::get_html(
+  self : ShadowRoot,
+  serializable_shadow_roots? : Bool,
+  shadow_roots? : ArrayView[ShadowRoot],
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_shadowroot_get_html(
+          self,
+          @JsRuntime.from_option_undef(serializable_shadow_roots),
+          @JsRuntime.from_option_undef(
+            match shadow_roots {
+              None => None
+              Some(a) => Some(FixedArray::from_array(a))
+            },
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_inner_html(shadowroot_self : ShadowRoot) -> String =
+extern "js" fn dom_shadowroot_get_inner_html(
+  shadowroot_self : ShadowRoot,
+) -> String =
   #| (shadowroot_self) => shadowroot_self.innerHTML
 
 ///|
@@ -11840,7 +17452,10 @@ pub fn ShadowRoot::inner_html(self : ShadowRoot) -> String {
 }
 
 ///|
-extern "js" fn dom_shadowroot_set_inner_html(shadowroot_self : ShadowRoot, value : String) -> Unit =
+extern "js" fn dom_shadowroot_set_inner_html(
+  shadowroot_self : ShadowRoot,
+  value : String,
+) -> Unit =
   #| (shadowroot_self, value) => { shadowroot_self.innerHTML = value; }
 
 ///|
@@ -11851,18 +17466,24 @@ pub fn ShadowRoot::set_inner_html(self : ShadowRoot, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_custom_element_registry(shadowroot_self : ShadowRoot) -> @JsRuntime.Any =
+extern "js" fn dom_shadowroot_get_custom_element_registry(
+  shadowroot_self : ShadowRoot,
+) -> @JsRuntime.Any =
   #| (shadowroot_self) => shadowroot_self.customElementRegistry
 
 ///|
 /// Reads `ShadowRoot.prototype.customElementRegistry`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/customElementRegistry
-pub fn ShadowRoot::custom_element_registry(self : ShadowRoot) -> @JsRuntime.Any? {
+pub fn ShadowRoot::custom_element_registry(
+  self : ShadowRoot,
+) -> @JsRuntime.Any? {
   @JsRuntime.identity_option(dom_shadowroot_get_custom_element_registry(self))
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_active_element(shadowroot_self : ShadowRoot) -> @JsRuntime.Any =
+extern "js" fn dom_shadowroot_get_active_element(
+  shadowroot_self : ShadowRoot,
+) -> @JsRuntime.Any =
   #| (shadowroot_self) => shadowroot_self.activeElement
 
 ///|
@@ -11873,7 +17494,9 @@ pub fn ShadowRoot::active_element(self : ShadowRoot) -> Element? {
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_style_sheets(shadowroot_self : ShadowRoot) -> @JsRuntime.Any =
+extern "js" fn dom_shadowroot_get_style_sheets(
+  shadowroot_self : ShadowRoot,
+) -> @JsRuntime.Any =
   #| (shadowroot_self) => shadowroot_self.styleSheets
 
 ///|
@@ -11884,40 +17507,62 @@ pub fn ShadowRoot::style_sheets(self : ShadowRoot) -> @JsRuntime.Any {
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_adopted_style_sheets(shadowroot_self : ShadowRoot) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn dom_shadowroot_get_adopted_style_sheets(
+  shadowroot_self : ShadowRoot,
+) -> FixedArray[@JsRuntime.Any] =
   #| (shadowroot_self) => shadowroot_self.adoptedStyleSheets
 
 ///|
 /// Reads `ShadowRoot.prototype.adoptedStyleSheets`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/adoptedStyleSheets
-pub fn ShadowRoot::adopted_style_sheets(self : ShadowRoot) -> Array[@JsRuntime.Any] {
+pub fn ShadowRoot::adopted_style_sheets(
+  self : ShadowRoot,
+) -> Array[@JsRuntime.Any] {
   Array::from_fixed_array(dom_shadowroot_get_adopted_style_sheets(self))
 }
 
 ///|
-extern "js" fn dom_shadowroot_set_adopted_style_sheets(shadowroot_self : ShadowRoot, value : FixedArray[@JsRuntime.Any]) -> Unit =
+extern "js" fn dom_shadowroot_set_adopted_style_sheets(
+  shadowroot_self : ShadowRoot,
+  value : FixedArray[@JsRuntime.Any],
+) -> Unit =
   #| (shadowroot_self, value) => { shadowroot_self.adoptedStyleSheets = value; }
 
 ///|
 /// Sets `ShadowRoot.prototype.adoptedStyleSheets`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/adoptedStyleSheets
-pub fn ShadowRoot::set_adopted_style_sheets(self : ShadowRoot, value : ArrayView[@JsRuntime.Any]) -> Unit {
+pub fn ShadowRoot::set_adopted_style_sheets(
+  self : ShadowRoot,
+  value : ArrayView[@JsRuntime.Any],
+) -> Unit {
   dom_shadowroot_set_adopted_style_sheets(self, FixedArray::from_array(value))
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_animations(shadowroot_self : ShadowRoot) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn dom_shadowroot_get_animations(
+  shadowroot_self : ShadowRoot,
+) -> FixedArray[@JsRuntime.Any] =
   #| (shadowroot_self) => shadowroot_self.getAnimations()
 
 ///|
 /// Calls `ShadowRoot.prototype.getAnimations()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/getAnimations
-pub fn ShadowRoot::get_animations(self : ShadowRoot) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_shadowroot_get_animations(self)) })))
+pub fn ShadowRoot::get_animations(
+  self : ShadowRoot,
+) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_shadowroot_get_animations(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_fullscreen_element(shadowroot_self : ShadowRoot) -> @JsRuntime.Any =
+extern "js" fn dom_shadowroot_get_fullscreen_element(
+  shadowroot_self : ShadowRoot,
+) -> @JsRuntime.Any =
   #| (shadowroot_self) => shadowroot_self.fullscreenElement
 
 ///|
@@ -11928,18 +17573,32 @@ pub fn ShadowRoot::fullscreen_element(self : ShadowRoot) -> Element? {
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_element_by_id(shadowroot_self : ShadowRoot, element_id : String) -> @JsRuntime.Any =
+extern "js" fn dom_shadowroot_get_element_by_id(
+  shadowroot_self : ShadowRoot,
+  element_id : String,
+) -> @JsRuntime.Any =
   #| (shadowroot_self, element_id) => shadowroot_self.getElementById(element_id)
 
 ///|
 /// Calls `ShadowRoot.prototype.getElementById()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/getElementById
-pub fn ShadowRoot::get_element_by_id(self : ShadowRoot, element_id : String) -> Element? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_shadowroot_get_element_by_id(self, element_id)) })))
+pub fn ShadowRoot::get_element_by_id(
+  self : ShadowRoot,
+  element_id : String,
+) -> Element? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_shadowroot_get_element_by_id(self, element_id))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_children(shadowroot_self : ShadowRoot) -> HTMLCollection =
+extern "js" fn dom_shadowroot_get_children(
+  shadowroot_self : ShadowRoot,
+) -> HTMLCollection =
   #| (shadowroot_self) => shadowroot_self.children
 
 ///|
@@ -11950,7 +17609,9 @@ pub fn ShadowRoot::children(self : ShadowRoot) -> HTMLCollection {
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_first_element_child(shadowroot_self : ShadowRoot) -> @JsRuntime.Any =
+extern "js" fn dom_shadowroot_get_first_element_child(
+  shadowroot_self : ShadowRoot,
+) -> @JsRuntime.Any =
   #| (shadowroot_self) => shadowroot_self.firstElementChild
 
 ///|
@@ -11961,7 +17622,9 @@ pub fn ShadowRoot::first_element_child(self : ShadowRoot) -> Element? {
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_last_element_child(shadowroot_self : ShadowRoot) -> @JsRuntime.Any =
+extern "js" fn dom_shadowroot_get_last_element_child(
+  shadowroot_self : ShadowRoot,
+) -> @JsRuntime.Any =
   #| (shadowroot_self) => shadowroot_self.lastElementChild
 
 ///|
@@ -11972,107 +17635,178 @@ pub fn ShadowRoot::last_element_child(self : ShadowRoot) -> Element? {
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_child_element_count(shadowroot_self : ShadowRoot) -> @JsRuntime.Any =
+extern "js" fn dom_shadowroot_get_child_element_count(
+  shadowroot_self : ShadowRoot,
+) -> @JsRuntime.Any =
   #| (shadowroot_self) => ((shadowroot_self.childElementCount) | 0)
 
 ///|
 /// Reads `ShadowRoot.prototype.childElementCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/childElementCount
-pub fn ShadowRoot::child_element_count(self : ShadowRoot) -> Int {
+pub fn ShadowRoot::child_element_count(self : ShadowRoot) -> Int32 {
   @JsRuntime.to_int32(dom_shadowroot_get_child_element_count(self))
 }
 
 ///|
-extern "js" fn dom_shadowroot_prepend(shadowroot_self : ShadowRoot, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_shadowroot_prepend(
+  shadowroot_self : ShadowRoot,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (shadowroot_self, nodes) => shadowroot_self.prepend(...nodes)
 
 ///|
 /// Calls `ShadowRoot.prototype.prepend()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/prepend
-pub fn ShadowRoot::prepend(self : ShadowRoot, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_shadowroot_prepend(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn ShadowRoot::prepend(
+  self : ShadowRoot,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_shadowroot_prepend(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_append(shadowroot_self : ShadowRoot, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_shadowroot_append(
+  shadowroot_self : ShadowRoot,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (shadowroot_self, nodes) => shadowroot_self.append(...nodes)
 
 ///|
 /// Calls `ShadowRoot.prototype.append()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/append
-pub fn ShadowRoot::append(self : ShadowRoot, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_shadowroot_append(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn ShadowRoot::append(
+  self : ShadowRoot,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_shadowroot_append(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_replace_children(shadowroot_self : ShadowRoot, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_shadowroot_replace_children(
+  shadowroot_self : ShadowRoot,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (shadowroot_self, nodes) => shadowroot_self.replaceChildren(...nodes)
 
 ///|
 /// Calls `ShadowRoot.prototype.replaceChildren()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/replaceChildren
-pub fn ShadowRoot::replace_children(self : ShadowRoot, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_shadowroot_replace_children(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn ShadowRoot::replace_children(
+  self : ShadowRoot,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_shadowroot_replace_children(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_move_before(shadowroot_self : ShadowRoot, node : Node, child : Node) -> Unit =
+extern "js" fn dom_shadowroot_move_before(
+  shadowroot_self : ShadowRoot,
+  node : Node,
+  child : Node,
+) -> Unit =
   #| (shadowroot_self, node, child) => shadowroot_self.moveBefore(node, child)
 
 ///|
 /// Calls `ShadowRoot.prototype.moveBefore()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/moveBefore
-pub fn ShadowRoot::move_before(self : ShadowRoot, node : Node, child : Node) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_shadowroot_move_before(self, node, child)
-    @JsRuntime.undefined()
-  }))
+pub fn ShadowRoot::move_before(
+  self : ShadowRoot,
+  node : Node,
+  child : Node,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_shadowroot_move_before(self, node, child)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_query_selector(shadowroot_self : ShadowRoot, selectors : String) -> @JsRuntime.Any =
+extern "js" fn dom_shadowroot_query_selector(
+  shadowroot_self : ShadowRoot,
+  selectors : String,
+) -> @JsRuntime.Any =
   #| (shadowroot_self, selectors) => shadowroot_self.querySelector(selectors)
 
 ///|
 /// Calls `ShadowRoot.prototype.querySelector()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/querySelector
-pub fn ShadowRoot::query_selector(self : ShadowRoot, selectors : String) -> Element? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_shadowroot_query_selector(self, selectors)) })))
+pub fn ShadowRoot::query_selector(
+  self : ShadowRoot,
+  selectors : String,
+) -> Element? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_shadowroot_query_selector(self, selectors))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_query_selector_all(shadowroot_self : ShadowRoot, selectors : String) -> NodeList =
+extern "js" fn dom_shadowroot_query_selector_all(
+  shadowroot_self : ShadowRoot,
+  selectors : String,
+) -> NodeList =
   #| (shadowroot_self, selectors) => shadowroot_self.querySelectorAll(selectors)
 
 ///|
 /// Calls `ShadowRoot.prototype.querySelectorAll()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/querySelectorAll
-pub fn ShadowRoot::query_selector_all(self : ShadowRoot, selectors : String) -> NodeList raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_shadowroot_query_selector_all(self, selectors)) }))
+pub fn ShadowRoot::query_selector_all(
+  self : ShadowRoot,
+  selectors : String,
+) -> NodeList raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_shadowroot_query_selector_all(self, selectors))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_node_type(shadowroot_self : ShadowRoot) -> @JsRuntime.Any =
+extern "js" fn dom_shadowroot_get_node_type(
+  shadowroot_self : ShadowRoot,
+) -> @JsRuntime.Any =
   #| (shadowroot_self) => ((shadowroot_self.nodeType) | 0)
 
 ///|
 /// Reads `ShadowRoot.prototype.nodeType`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/nodeType
-pub fn ShadowRoot::node_type(self : ShadowRoot) -> Int {
+pub fn ShadowRoot::node_type(self : ShadowRoot) -> Int32 {
   @JsRuntime.to_int32(dom_shadowroot_get_node_type(self))
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_node_name(shadowroot_self : ShadowRoot) -> String =
+extern "js" fn dom_shadowroot_get_node_name(
+  shadowroot_self : ShadowRoot,
+) -> String =
   #| (shadowroot_self) => shadowroot_self.nodeName
 
 ///|
@@ -12083,7 +17817,9 @@ pub fn ShadowRoot::node_name(self : ShadowRoot) -> String {
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_base_uri(shadowroot_self : ShadowRoot) -> String =
+extern "js" fn dom_shadowroot_get_base_uri(
+  shadowroot_self : ShadowRoot,
+) -> String =
   #| (shadowroot_self) => shadowroot_self.baseURI
 
 ///|
@@ -12094,7 +17830,9 @@ pub fn ShadowRoot::base_uri(self : ShadowRoot) -> String {
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_is_connected(shadowroot_self : ShadowRoot) -> Bool =
+extern "js" fn dom_shadowroot_get_is_connected(
+  shadowroot_self : ShadowRoot,
+) -> Bool =
   #| (shadowroot_self) => shadowroot_self.isConnected
 
 ///|
@@ -12105,7 +17843,9 @@ pub fn ShadowRoot::is_connected(self : ShadowRoot) -> Bool {
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_owner_document(shadowroot_self : ShadowRoot) -> @JsRuntime.Any =
+extern "js" fn dom_shadowroot_get_owner_document(
+  shadowroot_self : ShadowRoot,
+) -> @JsRuntime.Any =
   #| (shadowroot_self) => shadowroot_self.ownerDocument
 
 ///|
@@ -12116,7 +17856,10 @@ pub fn ShadowRoot::owner_document(self : ShadowRoot) -> Document? {
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_root_node(shadowroot_self : ShadowRoot, composed : @JsRuntime.Any) -> Node =
+extern "js" fn dom_shadowroot_get_root_node(
+  shadowroot_self : ShadowRoot,
+  composed : @JsRuntime.Any,
+) -> Node =
   #| (shadowroot_self, composed) => {
   #|   let _i;
   #|   if (composed !== undefined) (_i || (_i = {})).composed = composed;
@@ -12126,12 +17869,26 @@ extern "js" fn dom_shadowroot_get_root_node(shadowroot_self : ShadowRoot, compos
 ///|
 /// Calls `ShadowRoot.prototype.getRootNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/getRootNode
-pub fn ShadowRoot::get_root_node(self : ShadowRoot, composed? : Bool) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_shadowroot_get_root_node(self, @JsRuntime.from_option_undef(composed))) }))
+pub fn ShadowRoot::get_root_node(
+  self : ShadowRoot,
+  composed? : Bool,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_shadowroot_get_root_node(
+          self,
+          @JsRuntime.from_option_undef(composed),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_parent_node(shadowroot_self : ShadowRoot) -> @JsRuntime.Any =
+extern "js" fn dom_shadowroot_get_parent_node(
+  shadowroot_self : ShadowRoot,
+) -> @JsRuntime.Any =
   #| (shadowroot_self) => shadowroot_self.parentNode
 
 ///|
@@ -12142,7 +17899,9 @@ pub fn ShadowRoot::parent_node(self : ShadowRoot) -> Node? {
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_parent_element(shadowroot_self : ShadowRoot) -> @JsRuntime.Any =
+extern "js" fn dom_shadowroot_get_parent_element(
+  shadowroot_self : ShadowRoot,
+) -> @JsRuntime.Any =
   #| (shadowroot_self) => shadowroot_self.parentElement
 
 ///|
@@ -12153,18 +17912,28 @@ pub fn ShadowRoot::parent_element(self : ShadowRoot) -> Element? {
 }
 
 ///|
-extern "js" fn dom_shadowroot_has_child_nodes(shadowroot_self : ShadowRoot) -> Bool =
+extern "js" fn dom_shadowroot_has_child_nodes(
+  shadowroot_self : ShadowRoot,
+) -> Bool =
   #| (shadowroot_self) => shadowroot_self.hasChildNodes()
 
 ///|
 /// Calls `ShadowRoot.prototype.hasChildNodes()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/hasChildNodes
-pub fn ShadowRoot::has_child_nodes(self : ShadowRoot) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_shadowroot_has_child_nodes(self)) }))
+pub fn ShadowRoot::has_child_nodes(
+  self : ShadowRoot,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_shadowroot_has_child_nodes(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_child_nodes(shadowroot_self : ShadowRoot) -> NodeList =
+extern "js" fn dom_shadowroot_get_child_nodes(
+  shadowroot_self : ShadowRoot,
+) -> NodeList =
   #| (shadowroot_self) => shadowroot_self.childNodes
 
 ///|
@@ -12175,7 +17944,9 @@ pub fn ShadowRoot::child_nodes(self : ShadowRoot) -> NodeList {
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_first_child(shadowroot_self : ShadowRoot) -> @JsRuntime.Any =
+extern "js" fn dom_shadowroot_get_first_child(
+  shadowroot_self : ShadowRoot,
+) -> @JsRuntime.Any =
   #| (shadowroot_self) => shadowroot_self.firstChild
 
 ///|
@@ -12186,7 +17957,9 @@ pub fn ShadowRoot::first_child(self : ShadowRoot) -> Node? {
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_last_child(shadowroot_self : ShadowRoot) -> @JsRuntime.Any =
+extern "js" fn dom_shadowroot_get_last_child(
+  shadowroot_self : ShadowRoot,
+) -> @JsRuntime.Any =
   #| (shadowroot_self) => shadowroot_self.lastChild
 
 ///|
@@ -12197,7 +17970,9 @@ pub fn ShadowRoot::last_child(self : ShadowRoot) -> Node? {
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_previous_sibling(shadowroot_self : ShadowRoot) -> @JsRuntime.Any =
+extern "js" fn dom_shadowroot_get_previous_sibling(
+  shadowroot_self : ShadowRoot,
+) -> @JsRuntime.Any =
   #| (shadowroot_self) => shadowroot_self.previousSibling
 
 ///|
@@ -12208,7 +17983,9 @@ pub fn ShadowRoot::previous_sibling(self : ShadowRoot) -> Node? {
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_next_sibling(shadowroot_self : ShadowRoot) -> @JsRuntime.Any =
+extern "js" fn dom_shadowroot_get_next_sibling(
+  shadowroot_self : ShadowRoot,
+) -> @JsRuntime.Any =
   #| (shadowroot_self) => shadowroot_self.nextSibling
 
 ///|
@@ -12219,7 +17996,9 @@ pub fn ShadowRoot::next_sibling(self : ShadowRoot) -> Node? {
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_node_value(shadowroot_self : ShadowRoot) -> @JsRuntime.Any =
+extern "js" fn dom_shadowroot_get_node_value(
+  shadowroot_self : ShadowRoot,
+) -> @JsRuntime.Any =
   #| (shadowroot_self) => shadowroot_self.nodeValue
 
 ///|
@@ -12230,7 +18009,10 @@ pub fn ShadowRoot::node_value(self : ShadowRoot) -> String? {
 }
 
 ///|
-extern "js" fn dom_shadowroot_set_node_value(shadowroot_self : ShadowRoot, value : String) -> Unit =
+extern "js" fn dom_shadowroot_set_node_value(
+  shadowroot_self : ShadowRoot,
+  value : String,
+) -> Unit =
   #| (shadowroot_self, value) => { shadowroot_self.nodeValue = value; }
 
 ///|
@@ -12241,7 +18023,9 @@ pub fn ShadowRoot::set_node_value(self : ShadowRoot, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_shadowroot_get_text_content(shadowroot_self : ShadowRoot) -> @JsRuntime.Any =
+extern "js" fn dom_shadowroot_get_text_content(
+  shadowroot_self : ShadowRoot,
+) -> @JsRuntime.Any =
   #| (shadowroot_self) => shadowroot_self.textContent
 
 ///|
@@ -12252,7 +18036,10 @@ pub fn ShadowRoot::text_content(self : ShadowRoot) -> String? {
 }
 
 ///|
-extern "js" fn dom_shadowroot_set_text_content(shadowroot_self : ShadowRoot, value : String) -> Unit =
+extern "js" fn dom_shadowroot_set_text_content(
+  shadowroot_self : ShadowRoot,
+  value : String,
+) -> Unit =
   #| (shadowroot_self, value) => { shadowroot_self.textContent = value; }
 
 ///|
@@ -12269,147 +18056,291 @@ extern "js" fn dom_shadowroot_normalize(shadowroot_self : ShadowRoot) -> Unit =
 ///|
 /// Calls `ShadowRoot.prototype.normalize()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/normalize
-pub fn ShadowRoot::normalize(self : ShadowRoot) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_shadowroot_normalize(self)
-    @JsRuntime.undefined()
-  }))
+pub fn ShadowRoot::normalize(
+  self : ShadowRoot,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_shadowroot_normalize(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_clone_node(shadowroot_self : ShadowRoot, subtree : @JsRuntime.Any) -> Node =
+extern "js" fn dom_shadowroot_clone_node(
+  shadowroot_self : ShadowRoot,
+  subtree : @JsRuntime.Any,
+) -> Node =
   #| (shadowroot_self, subtree) => shadowroot_self.cloneNode(subtree)
 
 ///|
 /// Calls `ShadowRoot.prototype.cloneNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/cloneNode
-pub fn ShadowRoot::clone_node(self : ShadowRoot, subtree? : Bool) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_shadowroot_clone_node(self, @JsRuntime.from_option_undef(subtree))) }))
+pub fn ShadowRoot::clone_node(
+  self : ShadowRoot,
+  subtree? : Bool,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_shadowroot_clone_node(self, @JsRuntime.from_option_undef(subtree)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_is_equal_node(shadowroot_self : ShadowRoot, other_node : Node) -> Bool =
+extern "js" fn dom_shadowroot_is_equal_node(
+  shadowroot_self : ShadowRoot,
+  other_node : Node,
+) -> Bool =
   #| (shadowroot_self, other_node) => shadowroot_self.isEqualNode(other_node)
 
 ///|
 /// Calls `ShadowRoot.prototype.isEqualNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/isEqualNode
-pub fn ShadowRoot::is_equal_node(self : ShadowRoot, other_node : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_shadowroot_is_equal_node(self, other_node)) }))
+pub fn ShadowRoot::is_equal_node(
+  self : ShadowRoot,
+  other_node : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_shadowroot_is_equal_node(self, other_node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_is_same_node(shadowroot_self : ShadowRoot, other_node : Node) -> Bool =
+extern "js" fn dom_shadowroot_is_same_node(
+  shadowroot_self : ShadowRoot,
+  other_node : Node,
+) -> Bool =
   #| (shadowroot_self, other_node) => shadowroot_self.isSameNode(other_node)
 
 ///|
 /// Calls `ShadowRoot.prototype.isSameNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/isSameNode
-pub fn ShadowRoot::is_same_node(self : ShadowRoot, other_node : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_shadowroot_is_same_node(self, other_node)) }))
+pub fn ShadowRoot::is_same_node(
+  self : ShadowRoot,
+  other_node : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_shadowroot_is_same_node(self, other_node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_compare_document_position(shadowroot_self : ShadowRoot, other : Node) -> @JsRuntime.Any =
+extern "js" fn dom_shadowroot_compare_document_position(
+  shadowroot_self : ShadowRoot,
+  other : Node,
+) -> @JsRuntime.Any =
   #| (shadowroot_self, other) => ((shadowroot_self.compareDocumentPosition(other)) | 0)
 
 ///|
 /// Calls `ShadowRoot.prototype.compareDocumentPosition()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/compareDocumentPosition
-pub fn ShadowRoot::compare_document_position(self : ShadowRoot, other : Node) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_shadowroot_compare_document_position(self, other)) })))
+pub fn ShadowRoot::compare_document_position(
+  self : ShadowRoot,
+  other : Node,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_shadowroot_compare_document_position(self, other))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_contains(shadowroot_self : ShadowRoot, other : Node) -> Bool =
+extern "js" fn dom_shadowroot_contains(
+  shadowroot_self : ShadowRoot,
+  other : Node,
+) -> Bool =
   #| (shadowroot_self, other) => shadowroot_self.contains(other)
 
 ///|
 /// Calls `ShadowRoot.prototype.contains()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/contains
-pub fn ShadowRoot::contains(self : ShadowRoot, other : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_shadowroot_contains(self, other)) }))
+pub fn ShadowRoot::contains(
+  self : ShadowRoot,
+  other : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_shadowroot_contains(self, other))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_lookup_prefix(shadowroot_self : ShadowRoot, namespace_ : String) -> @JsRuntime.Any =
+extern "js" fn dom_shadowroot_lookup_prefix(
+  shadowroot_self : ShadowRoot,
+  namespace_ : String,
+) -> @JsRuntime.Any =
   #| (shadowroot_self, namespace_) => shadowroot_self.lookupPrefix(namespace_)
 
 ///|
 /// Calls `ShadowRoot.prototype.lookupPrefix()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/lookupPrefix
-pub fn ShadowRoot::lookup_prefix(self : ShadowRoot, namespace_ : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_shadowroot_lookup_prefix(self, namespace_)) })))
+pub fn ShadowRoot::lookup_prefix(
+  self : ShadowRoot,
+  namespace_ : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_shadowroot_lookup_prefix(self, namespace_))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_lookup_namespace_uri(shadowroot_self : ShadowRoot, prefix : String) -> @JsRuntime.Any =
+extern "js" fn dom_shadowroot_lookup_namespace_uri(
+  shadowroot_self : ShadowRoot,
+  prefix : String,
+) -> @JsRuntime.Any =
   #| (shadowroot_self, prefix) => shadowroot_self.lookupNamespaceURI(prefix)
 
 ///|
 /// Calls `ShadowRoot.prototype.lookupNamespaceURI()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/lookupNamespaceURI
-pub fn ShadowRoot::lookup_namespace_uri(self : ShadowRoot, prefix : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_shadowroot_lookup_namespace_uri(self, prefix)) })))
+pub fn ShadowRoot::lookup_namespace_uri(
+  self : ShadowRoot,
+  prefix : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_shadowroot_lookup_namespace_uri(self, prefix))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_is_default_namespace(shadowroot_self : ShadowRoot, namespace_ : String) -> Bool =
+extern "js" fn dom_shadowroot_is_default_namespace(
+  shadowroot_self : ShadowRoot,
+  namespace_ : String,
+) -> Bool =
   #| (shadowroot_self, namespace_) => shadowroot_self.isDefaultNamespace(namespace_)
 
 ///|
 /// Calls `ShadowRoot.prototype.isDefaultNamespace()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/isDefaultNamespace
-pub fn ShadowRoot::is_default_namespace(self : ShadowRoot, namespace_ : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_shadowroot_is_default_namespace(self, namespace_)) }))
+pub fn ShadowRoot::is_default_namespace(
+  self : ShadowRoot,
+  namespace_ : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_shadowroot_is_default_namespace(self, namespace_))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_insert_before(shadowroot_self : ShadowRoot, node : Node, child : Node) -> Node =
+extern "js" fn dom_shadowroot_insert_before(
+  shadowroot_self : ShadowRoot,
+  node : Node,
+  child : Node,
+) -> Node =
   #| (shadowroot_self, node, child) => shadowroot_self.insertBefore(node, child)
 
 ///|
 /// Calls `ShadowRoot.prototype.insertBefore()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/insertBefore
-pub fn ShadowRoot::insert_before(self : ShadowRoot, node : Node, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_shadowroot_insert_before(self, node, child)) }))
+pub fn ShadowRoot::insert_before(
+  self : ShadowRoot,
+  node : Node,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_shadowroot_insert_before(self, node, child))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_append_child(shadowroot_self : ShadowRoot, node : Node) -> Node =
+extern "js" fn dom_shadowroot_append_child(
+  shadowroot_self : ShadowRoot,
+  node : Node,
+) -> Node =
   #| (shadowroot_self, node) => shadowroot_self.appendChild(node)
 
 ///|
 /// Calls `ShadowRoot.prototype.appendChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/appendChild
-pub fn ShadowRoot::append_child(self : ShadowRoot, node : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_shadowroot_append_child(self, node)) }))
+pub fn ShadowRoot::append_child(
+  self : ShadowRoot,
+  node : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_shadowroot_append_child(self, node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_replace_child(shadowroot_self : ShadowRoot, node : Node, child : Node) -> Node =
+extern "js" fn dom_shadowroot_replace_child(
+  shadowroot_self : ShadowRoot,
+  node : Node,
+  child : Node,
+) -> Node =
   #| (shadowroot_self, node, child) => shadowroot_self.replaceChild(node, child)
 
 ///|
 /// Calls `ShadowRoot.prototype.replaceChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/replaceChild
-pub fn ShadowRoot::replace_child(self : ShadowRoot, node : Node, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_shadowroot_replace_child(self, node, child)) }))
+pub fn ShadowRoot::replace_child(
+  self : ShadowRoot,
+  node : Node,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_shadowroot_replace_child(self, node, child))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_remove_child(shadowroot_self : ShadowRoot, child : Node) -> Node =
+extern "js" fn dom_shadowroot_remove_child(
+  shadowroot_self : ShadowRoot,
+  child : Node,
+) -> Node =
   #| (shadowroot_self, child) => shadowroot_self.removeChild(child)
 
 ///|
 /// Calls `ShadowRoot.prototype.removeChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/removeChild
-pub fn ShadowRoot::remove_child(self : ShadowRoot, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_shadowroot_remove_child(self, child)) }))
+pub fn ShadowRoot::remove_child(
+  self : ShadowRoot,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_shadowroot_remove_child(self, child))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_add_event_listener(shadowroot_self : ShadowRoot, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_shadowroot_add_event_listener(
+  shadowroot_self : ShadowRoot,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (shadowroot_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -12422,15 +18353,38 @@ extern "js" fn dom_shadowroot_add_event_listener(shadowroot_self : ShadowRoot, t
 ///|
 /// Calls `ShadowRoot.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/addEventListener
-pub fn ShadowRoot::add_event_listener(self : ShadowRoot, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_shadowroot_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn ShadowRoot::add_event_listener(
+  self : ShadowRoot,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_shadowroot_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_remove_event_listener(shadowroot_self : ShadowRoot, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_shadowroot_remove_event_listener(
+  shadowroot_self : ShadowRoot,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (shadowroot_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -12440,22 +18394,44 @@ extern "js" fn dom_shadowroot_remove_event_listener(shadowroot_self : ShadowRoot
 ///|
 /// Calls `ShadowRoot.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/removeEventListener
-pub fn ShadowRoot::remove_event_listener(self : ShadowRoot, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_shadowroot_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn ShadowRoot::remove_event_listener(
+  self : ShadowRoot,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_shadowroot_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_shadowroot_dispatch_event(shadowroot_self : ShadowRoot, event : @Event.Event) -> Bool =
+extern "js" fn dom_shadowroot_dispatch_event(
+  shadowroot_self : ShadowRoot,
+  event : @Event.Event,
+) -> Bool =
   #| (shadowroot_self, event) => shadowroot_self.dispatchEvent(event)
 
 ///|
 /// Calls `ShadowRoot.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/dispatchEvent
-pub fn ShadowRoot::dispatch_event(self : ShadowRoot, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_shadowroot_dispatch_event(self, event)) }))
+pub fn ShadowRoot::dispatch_event(
+  self : ShadowRoot,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_shadowroot_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -12472,7 +18448,7 @@ pub fn TreeWalker::as_any(self : TreeWalker) -> @JsRuntime.Any = "%identity"
 ///|
 /// `TreeWalker` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TreeWalker
-pub impl @JsRuntime.JsValue for TreeWalker with as_any(self : TreeWalker) {
+pub impl @JsRuntime.JsValue for TreeWalker with fn as_any(self : TreeWalker) {
   self.as_any()
 }
 
@@ -12504,18 +18480,22 @@ pub fn TreeWalker::root(self : TreeWalker) -> Node {
 }
 
 ///|
-extern "js" fn dom_treewalker_get_what_to_show(treewalker_self : TreeWalker) -> @JsRuntime.Any =
+extern "js" fn dom_treewalker_get_what_to_show(
+  treewalker_self : TreeWalker,
+) -> @JsRuntime.Any =
   #| (treewalker_self) => ((treewalker_self.whatToShow) | 0)
 
 ///|
 /// Reads `TreeWalker.prototype.whatToShow`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TreeWalker/whatToShow
-pub fn TreeWalker::what_to_show(self : TreeWalker) -> Int {
+pub fn TreeWalker::what_to_show(self : TreeWalker) -> Int32 {
   @JsRuntime.to_int32(dom_treewalker_get_what_to_show(self))
 }
 
 ///|
-extern "js" fn dom_treewalker_get_filter(treewalker_self : TreeWalker) -> @JsRuntime.Any =
+extern "js" fn dom_treewalker_get_filter(
+  treewalker_self : TreeWalker,
+) -> @JsRuntime.Any =
   #| (treewalker_self) => treewalker_self.filter
 
 ///|
@@ -12526,7 +18506,9 @@ pub fn TreeWalker::filter(self : TreeWalker) -> NodeFilter? {
 }
 
 ///|
-extern "js" fn dom_treewalker_get_current_node(treewalker_self : TreeWalker) -> Node =
+extern "js" fn dom_treewalker_get_current_node(
+  treewalker_self : TreeWalker,
+) -> Node =
   #| (treewalker_self) => treewalker_self.currentNode
 
 ///|
@@ -12537,7 +18519,10 @@ pub fn TreeWalker::current_node(self : TreeWalker) -> Node {
 }
 
 ///|
-extern "js" fn dom_treewalker_set_current_node(treewalker_self : TreeWalker, value : Node) -> Unit =
+extern "js" fn dom_treewalker_set_current_node(
+  treewalker_self : TreeWalker,
+  value : Node,
+) -> Unit =
   #| (treewalker_self, value) => { treewalker_self.currentNode = value; }
 
 ///|
@@ -12548,80 +18533,150 @@ pub fn TreeWalker::set_current_node(self : TreeWalker, value : Node) -> Unit {
 }
 
 ///|
-extern "js" fn dom_treewalker_parent_node(treewalker_self : TreeWalker) -> @JsRuntime.Any =
+extern "js" fn dom_treewalker_parent_node(
+  treewalker_self : TreeWalker,
+) -> @JsRuntime.Any =
   #| (treewalker_self) => treewalker_self.parentNode()
 
 ///|
 /// Calls `TreeWalker.prototype.parentNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TreeWalker/parentNode
-pub fn TreeWalker::parent_node(self : TreeWalker) -> Node? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_treewalker_parent_node(self)) })))
+pub fn TreeWalker::parent_node(
+  self : TreeWalker,
+) -> Node? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_treewalker_parent_node(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_treewalker_first_child(treewalker_self : TreeWalker) -> @JsRuntime.Any =
+extern "js" fn dom_treewalker_first_child(
+  treewalker_self : TreeWalker,
+) -> @JsRuntime.Any =
   #| (treewalker_self) => treewalker_self.firstChild()
 
 ///|
 /// Calls `TreeWalker.prototype.firstChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TreeWalker/firstChild
-pub fn TreeWalker::first_child(self : TreeWalker) -> Node? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_treewalker_first_child(self)) })))
+pub fn TreeWalker::first_child(
+  self : TreeWalker,
+) -> Node? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_treewalker_first_child(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_treewalker_last_child(treewalker_self : TreeWalker) -> @JsRuntime.Any =
+extern "js" fn dom_treewalker_last_child(
+  treewalker_self : TreeWalker,
+) -> @JsRuntime.Any =
   #| (treewalker_self) => treewalker_self.lastChild()
 
 ///|
 /// Calls `TreeWalker.prototype.lastChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TreeWalker/lastChild
-pub fn TreeWalker::last_child(self : TreeWalker) -> Node? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_treewalker_last_child(self)) })))
+pub fn TreeWalker::last_child(
+  self : TreeWalker,
+) -> Node? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_treewalker_last_child(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_treewalker_previous_sibling(treewalker_self : TreeWalker) -> @JsRuntime.Any =
+extern "js" fn dom_treewalker_previous_sibling(
+  treewalker_self : TreeWalker,
+) -> @JsRuntime.Any =
   #| (treewalker_self) => treewalker_self.previousSibling()
 
 ///|
 /// Calls `TreeWalker.prototype.previousSibling()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TreeWalker/previousSibling
-pub fn TreeWalker::previous_sibling(self : TreeWalker) -> Node? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_treewalker_previous_sibling(self)) })))
+pub fn TreeWalker::previous_sibling(
+  self : TreeWalker,
+) -> Node? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_treewalker_previous_sibling(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_treewalker_next_sibling(treewalker_self : TreeWalker) -> @JsRuntime.Any =
+extern "js" fn dom_treewalker_next_sibling(
+  treewalker_self : TreeWalker,
+) -> @JsRuntime.Any =
   #| (treewalker_self) => treewalker_self.nextSibling()
 
 ///|
 /// Calls `TreeWalker.prototype.nextSibling()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TreeWalker/nextSibling
-pub fn TreeWalker::next_sibling(self : TreeWalker) -> Node? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_treewalker_next_sibling(self)) })))
+pub fn TreeWalker::next_sibling(
+  self : TreeWalker,
+) -> Node? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_treewalker_next_sibling(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_treewalker_previous_node(treewalker_self : TreeWalker) -> @JsRuntime.Any =
+extern "js" fn dom_treewalker_previous_node(
+  treewalker_self : TreeWalker,
+) -> @JsRuntime.Any =
   #| (treewalker_self) => treewalker_self.previousNode()
 
 ///|
 /// Calls `TreeWalker.prototype.previousNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TreeWalker/previousNode
-pub fn TreeWalker::previous_node(self : TreeWalker) -> Node? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_treewalker_previous_node(self)) })))
+pub fn TreeWalker::previous_node(
+  self : TreeWalker,
+) -> Node? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_treewalker_previous_node(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_treewalker_next_node(treewalker_self : TreeWalker) -> @JsRuntime.Any =
+extern "js" fn dom_treewalker_next_node(
+  treewalker_self : TreeWalker,
+) -> @JsRuntime.Any =
   #| (treewalker_self) => treewalker_self.nextNode()
 
 ///|
 /// Calls `TreeWalker.prototype.nextNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TreeWalker/nextNode
-pub fn TreeWalker::next_node(self : TreeWalker) -> Node? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_treewalker_next_node(self)) })))
+pub fn TreeWalker::next_node(
+  self : TreeWalker,
+) -> Node? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_treewalker_next_node(self))
+      }),
+    ),
+  )
 }
 
 ///|
@@ -12638,7 +18693,7 @@ pub fn StaticRange::as_any(self : StaticRange) -> @JsRuntime.Any = "%identity"
 ///|
 /// `StaticRange` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StaticRange
-pub impl @JsRuntime.JsValue for StaticRange with as_any(self : StaticRange) {
+pub impl @JsRuntime.JsValue for StaticRange with fn as_any(self : StaticRange) {
   self.as_any()
 }
 
@@ -12650,7 +18705,7 @@ pub fn StaticRange::as_node_range(self : StaticRange) -> NodeRange = "%identity"
 ///|
 /// `StaticRange` inherits from `NodeRange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StaticRange
-pub impl IsNodeRange for StaticRange with as_node_range(self : StaticRange) {
+pub impl IsNodeRange for StaticRange with fn as_node_range(self : StaticRange) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -12662,7 +18717,9 @@ pub fn StaticRange::as_abstract_range(self : StaticRange) -> AbstractRange = "%i
 ///|
 /// `StaticRange` inherits from `AbstractRange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StaticRange
-pub impl IsAbstractRange for StaticRange with as_abstract_range(self : StaticRange) {
+pub impl IsAbstractRange for StaticRange with fn as_abstract_range(
+  self : StaticRange,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -12683,7 +18740,12 @@ pub fn[S : @JsRuntime.JsValue] StaticRange::cast(value : S) -> StaticRange? {
 }
 
 ///|
-extern "js" fn dom_staticrange_new(start_container : @JsRuntime.Any, start_offset : @JsRuntime.Any, end_container : @JsRuntime.Any, end_offset : @JsRuntime.Any) -> StaticRange =
+extern "js" fn dom_staticrange_new(
+  start_container : @JsRuntime.Any,
+  start_offset : @JsRuntime.Any,
+  end_container : @JsRuntime.Any,
+  end_offset : @JsRuntime.Any,
+) -> StaticRange =
   #| (start_container, start_offset, end_container, end_offset) => {
   #|   const _i = {};
   #|   _i.startContainer = start_container;
@@ -12697,13 +18759,31 @@ extern "js" fn dom_staticrange_new(start_container : @JsRuntime.Any, start_offse
 /// Creates a `StaticRange` (`new StaticRange(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StaticRange/StaticRange
-pub fn StaticRange::new(start_container~ : Node, start_offset~ : Int, end_container~ : Node, end_offset~ : Int) -> StaticRange raise @JsRuntime.JsError {
+pub fn StaticRange::new(
+  start_container~ : Node,
+  start_offset~ : Int32,
+  end_container~ : Node,
+  end_offset~ : Int32,
+) -> StaticRange raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_staticrange_new(@JsRuntime.any(start_container), @JsRuntime.any(start_offset), @JsRuntime.any(end_container), @JsRuntime.any(end_offset))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_staticrange_new(
+          @JsRuntime.any(start_container),
+          @JsRuntime.any(start_offset),
+          @JsRuntime.any(end_container),
+          @JsRuntime.any(end_offset),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_staticrange_get_start_container(staticrange_self : StaticRange) -> Node =
+extern "js" fn dom_staticrange_get_start_container(
+  staticrange_self : StaticRange,
+) -> Node =
   #| (staticrange_self) => staticrange_self.startContainer
 
 ///|
@@ -12714,7 +18794,9 @@ pub fn StaticRange::start_container(self : StaticRange) -> Node {
 }
 
 ///|
-extern "js" fn dom_staticrange_get_end_container(staticrange_self : StaticRange) -> Node =
+extern "js" fn dom_staticrange_get_end_container(
+  staticrange_self : StaticRange,
+) -> Node =
   #| (staticrange_self) => staticrange_self.endContainer
 
 ///|
@@ -12725,29 +18807,35 @@ pub fn StaticRange::end_container(self : StaticRange) -> Node {
 }
 
 ///|
-extern "js" fn dom_staticrange_get_start_offset(staticrange_self : StaticRange) -> @JsRuntime.Any =
+extern "js" fn dom_staticrange_get_start_offset(
+  staticrange_self : StaticRange,
+) -> @JsRuntime.Any =
   #| (staticrange_self) => ((staticrange_self.startOffset) | 0)
 
 ///|
 /// Reads `StaticRange.prototype.startOffset`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StaticRange/startOffset
-pub fn StaticRange::start_offset(self : StaticRange) -> Int {
+pub fn StaticRange::start_offset(self : StaticRange) -> Int32 {
   @JsRuntime.to_int32(dom_staticrange_get_start_offset(self))
 }
 
 ///|
-extern "js" fn dom_staticrange_get_end_offset(staticrange_self : StaticRange) -> @JsRuntime.Any =
+extern "js" fn dom_staticrange_get_end_offset(
+  staticrange_self : StaticRange,
+) -> @JsRuntime.Any =
   #| (staticrange_self) => ((staticrange_self.endOffset) | 0)
 
 ///|
 /// Reads `StaticRange.prototype.endOffset`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StaticRange/endOffset
-pub fn StaticRange::end_offset(self : StaticRange) -> Int {
+pub fn StaticRange::end_offset(self : StaticRange) -> Int32 {
   @JsRuntime.to_int32(dom_staticrange_get_end_offset(self))
 }
 
 ///|
-extern "js" fn dom_staticrange_get_collapsed(staticrange_self : StaticRange) -> Bool =
+extern "js" fn dom_staticrange_get_collapsed(
+  staticrange_self : StaticRange,
+) -> Bool =
   #| (staticrange_self) => staticrange_self.collapsed
 
 ///|
@@ -12771,7 +18859,7 @@ pub fn DOMTokenList::as_any(self : DOMTokenList) -> @JsRuntime.Any = "%identity"
 ///|
 /// `DOMTokenList` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMTokenList
-pub impl @JsRuntime.JsValue for DOMTokenList with as_any(self : DOMTokenList) {
+pub impl @JsRuntime.JsValue for DOMTokenList with fn as_any(self : DOMTokenList) {
   self.as_any()
 }
 
@@ -12792,102 +18880,175 @@ pub fn[S : @JsRuntime.JsValue] DOMTokenList::cast(value : S) -> DOMTokenList? {
 }
 
 ///|
-extern "js" fn dom_domtokenlist_get_length(domtokenlist_self : DOMTokenList) -> @JsRuntime.Any =
+extern "js" fn dom_domtokenlist_get_length(
+  domtokenlist_self : DOMTokenList,
+) -> @JsRuntime.Any =
   #| (domtokenlist_self) => ((domtokenlist_self.length) | 0)
 
 ///|
 /// Reads `DOMTokenList.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMTokenList/length
-pub fn DOMTokenList::length(self : DOMTokenList) -> Int {
+pub fn DOMTokenList::length(self : DOMTokenList) -> Int32 {
   @JsRuntime.to_int32(dom_domtokenlist_get_length(self))
 }
 
 ///|
-extern "js" fn dom_domtokenlist_idx_item(domtokenlist_self : DOMTokenList, index : Int) -> @JsRuntime.Any =
+extern "js" fn dom_domtokenlist_idx_item(
+  domtokenlist_self : DOMTokenList,
+  index : Int32,
+) -> @JsRuntime.Any =
   #| (domtokenlist_self, index) => domtokenlist_self.item(index)
 
 ///|
 /// Calls `DOMTokenList.prototype.item()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMTokenList/item
 #alias("_[_]")
-pub fn DOMTokenList::item(self : DOMTokenList, index : Int) -> String? {
+pub fn DOMTokenList::item(self : DOMTokenList, index : Int32) -> String? {
   @JsRuntime.identity_option(dom_domtokenlist_idx_item(self, index))
 }
 
 ///|
-extern "js" fn dom_domtokenlist_contains(domtokenlist_self : DOMTokenList, token : String) -> Bool =
+extern "js" fn dom_domtokenlist_contains(
+  domtokenlist_self : DOMTokenList,
+  token : String,
+) -> Bool =
   #| (domtokenlist_self, token) => domtokenlist_self.contains(token)
 
 ///|
 /// Calls `DOMTokenList.prototype.contains()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMTokenList/contains
-pub fn DOMTokenList::contains(self : DOMTokenList, token : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_domtokenlist_contains(self, token)) }))
+pub fn DOMTokenList::contains(
+  self : DOMTokenList,
+  token : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_domtokenlist_contains(self, token))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_domtokenlist_add(domtokenlist_self : DOMTokenList, tokens : FixedArray[String]) -> Unit =
+extern "js" fn dom_domtokenlist_add(
+  domtokenlist_self : DOMTokenList,
+  tokens : FixedArray[String],
+) -> Unit =
   #| (domtokenlist_self, tokens) => domtokenlist_self.add(...tokens)
 
 ///|
 /// Calls `DOMTokenList.prototype.add()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMTokenList/add
-pub fn DOMTokenList::add(self : DOMTokenList, tokens : ArrayView[String]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_domtokenlist_add(self, FixedArray::from_array(tokens))
-    @JsRuntime.undefined()
-  }))
+pub fn DOMTokenList::add(
+  self : DOMTokenList,
+  tokens : ArrayView[String],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_domtokenlist_add(self, FixedArray::from_array(tokens))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_domtokenlist_remove(domtokenlist_self : DOMTokenList, tokens : FixedArray[String]) -> Unit =
+extern "js" fn dom_domtokenlist_remove(
+  domtokenlist_self : DOMTokenList,
+  tokens : FixedArray[String],
+) -> Unit =
   #| (domtokenlist_self, tokens) => domtokenlist_self.remove(...tokens)
 
 ///|
 /// Calls `DOMTokenList.prototype.remove()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMTokenList/remove
-pub fn DOMTokenList::remove(self : DOMTokenList, tokens : ArrayView[String]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_domtokenlist_remove(self, FixedArray::from_array(tokens))
-    @JsRuntime.undefined()
-  }))
+pub fn DOMTokenList::remove(
+  self : DOMTokenList,
+  tokens : ArrayView[String],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_domtokenlist_remove(self, FixedArray::from_array(tokens))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_domtokenlist_toggle(domtokenlist_self : DOMTokenList, token : String, force : @JsRuntime.Any) -> Bool =
+extern "js" fn dom_domtokenlist_toggle(
+  domtokenlist_self : DOMTokenList,
+  token : String,
+  force : @JsRuntime.Any,
+) -> Bool =
   #| (domtokenlist_self, token, force) => domtokenlist_self.toggle(token, force)
 
 ///|
 /// Calls `DOMTokenList.prototype.toggle()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMTokenList/toggle
-pub fn DOMTokenList::toggle(self : DOMTokenList, token : String, force? : Bool) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_domtokenlist_toggle(self, token, @JsRuntime.from_option_undef(force))) }))
+pub fn DOMTokenList::toggle(
+  self : DOMTokenList,
+  token : String,
+  force? : Bool,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_domtokenlist_toggle(
+          self,
+          token,
+          @JsRuntime.from_option_undef(force),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_domtokenlist_replace(domtokenlist_self : DOMTokenList, token : String, new_token : String) -> Bool =
+extern "js" fn dom_domtokenlist_replace(
+  domtokenlist_self : DOMTokenList,
+  token : String,
+  new_token : String,
+) -> Bool =
   #| (domtokenlist_self, token, new_token) => domtokenlist_self.replace(token, new_token)
 
 ///|
 /// Calls `DOMTokenList.prototype.replace()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMTokenList/replace
-pub fn DOMTokenList::replace(self : DOMTokenList, token : String, new_token : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_domtokenlist_replace(self, token, new_token)) }))
+pub fn DOMTokenList::replace(
+  self : DOMTokenList,
+  token : String,
+  new_token : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_domtokenlist_replace(self, token, new_token))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_domtokenlist_supports(domtokenlist_self : DOMTokenList, token : String) -> Bool =
+extern "js" fn dom_domtokenlist_supports(
+  domtokenlist_self : DOMTokenList,
+  token : String,
+) -> Bool =
   #| (domtokenlist_self, token) => domtokenlist_self.supports(token)
 
 ///|
 /// Calls `DOMTokenList.prototype.supports()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMTokenList/supports
-pub fn DOMTokenList::supports(self : DOMTokenList, token : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_domtokenlist_supports(self, token)) }))
+pub fn DOMTokenList::supports(
+  self : DOMTokenList,
+  token : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_domtokenlist_supports(self, token))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_domtokenlist_get_value(domtokenlist_self : DOMTokenList) -> String =
+extern "js" fn dom_domtokenlist_get_value(
+  domtokenlist_self : DOMTokenList,
+) -> String =
   #| (domtokenlist_self) => domtokenlist_self.value
 
 ///|
@@ -12898,7 +19059,10 @@ pub fn DOMTokenList::value(self : DOMTokenList) -> String {
 }
 
 ///|
-extern "js" fn dom_domtokenlist_set_value(domtokenlist_self : DOMTokenList, value : String) -> Unit =
+extern "js" fn dom_domtokenlist_set_value(
+  domtokenlist_self : DOMTokenList,
+  value : String,
+) -> Unit =
   #| (domtokenlist_self, value) => { domtokenlist_self.value = value; }
 
 ///|
@@ -12929,7 +19093,7 @@ pub fn DocumentType::as_any(self : DocumentType) -> @JsRuntime.Any = "%identity"
 ///|
 /// `DocumentType` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType
-pub impl @JsRuntime.JsValue for DocumentType with as_any(self : DocumentType) {
+pub impl @JsRuntime.JsValue for DocumentType with fn as_any(self : DocumentType) {
   self.as_any()
 }
 
@@ -12941,7 +19105,7 @@ pub fn DocumentType::as_node(self : DocumentType) -> Node = "%identity"
 ///|
 /// `DocumentType` inherits from `Node`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType
-pub impl IsNode for DocumentType with as_node(self : DocumentType) {
+pub impl IsNode for DocumentType with fn as_node(self : DocumentType) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -12953,8 +19117,17 @@ pub fn DocumentType::as_event_target(self : DocumentType) -> @Event.EventTarget 
 ///|
 /// Subscribe to `type_` events on this `DocumentType` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType
-pub fn DocumentType::on(self : DocumentType, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn DocumentType::on(
+  self : DocumentType,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -12980,7 +19153,9 @@ pub fn[S : @JsRuntime.JsValue] DocumentType::cast(value : S) -> DocumentType? {
 }
 
 ///|
-extern "js" fn dom_documenttype_get_name(documenttype_self : DocumentType) -> String =
+extern "js" fn dom_documenttype_get_name(
+  documenttype_self : DocumentType,
+) -> String =
   #| (documenttype_self) => documenttype_self.name
 
 ///|
@@ -12991,7 +19166,9 @@ pub fn DocumentType::name(self : DocumentType) -> String {
 }
 
 ///|
-extern "js" fn dom_documenttype_get_public_id(documenttype_self : DocumentType) -> String =
+extern "js" fn dom_documenttype_get_public_id(
+  documenttype_self : DocumentType,
+) -> String =
   #| (documenttype_self) => documenttype_self.publicId
 
 ///|
@@ -13002,7 +19179,9 @@ pub fn DocumentType::public_id(self : DocumentType) -> String {
 }
 
 ///|
-extern "js" fn dom_documenttype_get_system_id(documenttype_self : DocumentType) -> String =
+extern "js" fn dom_documenttype_get_system_id(
+  documenttype_self : DocumentType,
+) -> String =
   #| (documenttype_self) => documenttype_self.systemId
 
 ///|
@@ -13013,74 +19192,117 @@ pub fn DocumentType::system_id(self : DocumentType) -> String {
 }
 
 ///|
-extern "js" fn dom_documenttype_before(documenttype_self : DocumentType, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_documenttype_before(
+  documenttype_self : DocumentType,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (documenttype_self, nodes) => documenttype_self.before(...nodes)
 
 ///|
 /// Calls `DocumentType.prototype.before()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType/before
-pub fn DocumentType::before(self : DocumentType, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_documenttype_before(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn DocumentType::before(
+  self : DocumentType,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_documenttype_before(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documenttype_after(documenttype_self : DocumentType, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_documenttype_after(
+  documenttype_self : DocumentType,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (documenttype_self, nodes) => documenttype_self.after(...nodes)
 
 ///|
 /// Calls `DocumentType.prototype.after()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType/after
-pub fn DocumentType::after(self : DocumentType, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_documenttype_after(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn DocumentType::after(
+  self : DocumentType,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_documenttype_after(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documenttype_replace_with(documenttype_self : DocumentType, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_documenttype_replace_with(
+  documenttype_self : DocumentType,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (documenttype_self, nodes) => documenttype_self.replaceWith(...nodes)
 
 ///|
 /// Calls `DocumentType.prototype.replaceWith()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType/replaceWith
-pub fn DocumentType::replace_with(self : DocumentType, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_documenttype_replace_with(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn DocumentType::replace_with(
+  self : DocumentType,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_documenttype_replace_with(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documenttype_remove(documenttype_self : DocumentType) -> Unit =
+extern "js" fn dom_documenttype_remove(
+  documenttype_self : DocumentType,
+) -> Unit =
   #| (documenttype_self) => documenttype_self.remove()
 
 ///|
 /// Calls `DocumentType.prototype.remove()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType/remove
-pub fn DocumentType::remove(self : DocumentType) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_documenttype_remove(self)
-    @JsRuntime.undefined()
-  }))
+pub fn DocumentType::remove(
+  self : DocumentType,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_documenttype_remove(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documenttype_get_node_type(documenttype_self : DocumentType) -> @JsRuntime.Any =
+extern "js" fn dom_documenttype_get_node_type(
+  documenttype_self : DocumentType,
+) -> @JsRuntime.Any =
   #| (documenttype_self) => ((documenttype_self.nodeType) | 0)
 
 ///|
 /// Reads `DocumentType.prototype.nodeType`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType/nodeType
-pub fn DocumentType::node_type(self : DocumentType) -> Int {
+pub fn DocumentType::node_type(self : DocumentType) -> Int32 {
   @JsRuntime.to_int32(dom_documenttype_get_node_type(self))
 }
 
 ///|
-extern "js" fn dom_documenttype_get_node_name(documenttype_self : DocumentType) -> String =
+extern "js" fn dom_documenttype_get_node_name(
+  documenttype_self : DocumentType,
+) -> String =
   #| (documenttype_self) => documenttype_self.nodeName
 
 ///|
@@ -13091,7 +19313,9 @@ pub fn DocumentType::node_name(self : DocumentType) -> String {
 }
 
 ///|
-extern "js" fn dom_documenttype_get_base_uri(documenttype_self : DocumentType) -> String =
+extern "js" fn dom_documenttype_get_base_uri(
+  documenttype_self : DocumentType,
+) -> String =
   #| (documenttype_self) => documenttype_self.baseURI
 
 ///|
@@ -13102,7 +19326,9 @@ pub fn DocumentType::base_uri(self : DocumentType) -> String {
 }
 
 ///|
-extern "js" fn dom_documenttype_get_is_connected(documenttype_self : DocumentType) -> Bool =
+extern "js" fn dom_documenttype_get_is_connected(
+  documenttype_self : DocumentType,
+) -> Bool =
   #| (documenttype_self) => documenttype_self.isConnected
 
 ///|
@@ -13113,7 +19339,9 @@ pub fn DocumentType::is_connected(self : DocumentType) -> Bool {
 }
 
 ///|
-extern "js" fn dom_documenttype_get_owner_document(documenttype_self : DocumentType) -> @JsRuntime.Any =
+extern "js" fn dom_documenttype_get_owner_document(
+  documenttype_self : DocumentType,
+) -> @JsRuntime.Any =
   #| (documenttype_self) => documenttype_self.ownerDocument
 
 ///|
@@ -13124,7 +19352,10 @@ pub fn DocumentType::owner_document(self : DocumentType) -> Document? {
 }
 
 ///|
-extern "js" fn dom_documenttype_get_root_node(documenttype_self : DocumentType, composed : @JsRuntime.Any) -> Node =
+extern "js" fn dom_documenttype_get_root_node(
+  documenttype_self : DocumentType,
+  composed : @JsRuntime.Any,
+) -> Node =
   #| (documenttype_self, composed) => {
   #|   let _i;
   #|   if (composed !== undefined) (_i || (_i = {})).composed = composed;
@@ -13134,12 +19365,26 @@ extern "js" fn dom_documenttype_get_root_node(documenttype_self : DocumentType, 
 ///|
 /// Calls `DocumentType.prototype.getRootNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType/getRootNode
-pub fn DocumentType::get_root_node(self : DocumentType, composed? : Bool) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documenttype_get_root_node(self, @JsRuntime.from_option_undef(composed))) }))
+pub fn DocumentType::get_root_node(
+  self : DocumentType,
+  composed? : Bool,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_documenttype_get_root_node(
+          self,
+          @JsRuntime.from_option_undef(composed),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documenttype_get_parent_node(documenttype_self : DocumentType) -> @JsRuntime.Any =
+extern "js" fn dom_documenttype_get_parent_node(
+  documenttype_self : DocumentType,
+) -> @JsRuntime.Any =
   #| (documenttype_self) => documenttype_self.parentNode
 
 ///|
@@ -13150,7 +19395,9 @@ pub fn DocumentType::parent_node(self : DocumentType) -> Node? {
 }
 
 ///|
-extern "js" fn dom_documenttype_get_parent_element(documenttype_self : DocumentType) -> @JsRuntime.Any =
+extern "js" fn dom_documenttype_get_parent_element(
+  documenttype_self : DocumentType,
+) -> @JsRuntime.Any =
   #| (documenttype_self) => documenttype_self.parentElement
 
 ///|
@@ -13161,18 +19408,28 @@ pub fn DocumentType::parent_element(self : DocumentType) -> Element? {
 }
 
 ///|
-extern "js" fn dom_documenttype_has_child_nodes(documenttype_self : DocumentType) -> Bool =
+extern "js" fn dom_documenttype_has_child_nodes(
+  documenttype_self : DocumentType,
+) -> Bool =
   #| (documenttype_self) => documenttype_self.hasChildNodes()
 
 ///|
 /// Calls `DocumentType.prototype.hasChildNodes()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType/hasChildNodes
-pub fn DocumentType::has_child_nodes(self : DocumentType) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documenttype_has_child_nodes(self)) }))
+pub fn DocumentType::has_child_nodes(
+  self : DocumentType,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_documenttype_has_child_nodes(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documenttype_get_child_nodes(documenttype_self : DocumentType) -> NodeList =
+extern "js" fn dom_documenttype_get_child_nodes(
+  documenttype_self : DocumentType,
+) -> NodeList =
   #| (documenttype_self) => documenttype_self.childNodes
 
 ///|
@@ -13183,7 +19440,9 @@ pub fn DocumentType::child_nodes(self : DocumentType) -> NodeList {
 }
 
 ///|
-extern "js" fn dom_documenttype_get_first_child(documenttype_self : DocumentType) -> @JsRuntime.Any =
+extern "js" fn dom_documenttype_get_first_child(
+  documenttype_self : DocumentType,
+) -> @JsRuntime.Any =
   #| (documenttype_self) => documenttype_self.firstChild
 
 ///|
@@ -13194,7 +19453,9 @@ pub fn DocumentType::first_child(self : DocumentType) -> Node? {
 }
 
 ///|
-extern "js" fn dom_documenttype_get_last_child(documenttype_self : DocumentType) -> @JsRuntime.Any =
+extern "js" fn dom_documenttype_get_last_child(
+  documenttype_self : DocumentType,
+) -> @JsRuntime.Any =
   #| (documenttype_self) => documenttype_self.lastChild
 
 ///|
@@ -13205,7 +19466,9 @@ pub fn DocumentType::last_child(self : DocumentType) -> Node? {
 }
 
 ///|
-extern "js" fn dom_documenttype_get_previous_sibling(documenttype_self : DocumentType) -> @JsRuntime.Any =
+extern "js" fn dom_documenttype_get_previous_sibling(
+  documenttype_self : DocumentType,
+) -> @JsRuntime.Any =
   #| (documenttype_self) => documenttype_self.previousSibling
 
 ///|
@@ -13216,7 +19479,9 @@ pub fn DocumentType::previous_sibling(self : DocumentType) -> Node? {
 }
 
 ///|
-extern "js" fn dom_documenttype_get_next_sibling(documenttype_self : DocumentType) -> @JsRuntime.Any =
+extern "js" fn dom_documenttype_get_next_sibling(
+  documenttype_self : DocumentType,
+) -> @JsRuntime.Any =
   #| (documenttype_self) => documenttype_self.nextSibling
 
 ///|
@@ -13227,7 +19492,9 @@ pub fn DocumentType::next_sibling(self : DocumentType) -> Node? {
 }
 
 ///|
-extern "js" fn dom_documenttype_get_node_value(documenttype_self : DocumentType) -> @JsRuntime.Any =
+extern "js" fn dom_documenttype_get_node_value(
+  documenttype_self : DocumentType,
+) -> @JsRuntime.Any =
   #| (documenttype_self) => documenttype_self.nodeValue
 
 ///|
@@ -13238,18 +19505,26 @@ pub fn DocumentType::node_value(self : DocumentType) -> String? {
 }
 
 ///|
-extern "js" fn dom_documenttype_set_node_value(documenttype_self : DocumentType, value : String) -> Unit =
+extern "js" fn dom_documenttype_set_node_value(
+  documenttype_self : DocumentType,
+  value : String,
+) -> Unit =
   #| (documenttype_self, value) => { documenttype_self.nodeValue = value; }
 
 ///|
 /// Sets `DocumentType.prototype.nodeValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType/nodeValue
-pub fn DocumentType::set_node_value(self : DocumentType, value : String) -> Unit {
+pub fn DocumentType::set_node_value(
+  self : DocumentType,
+  value : String,
+) -> Unit {
   dom_documenttype_set_node_value(self, value)
 }
 
 ///|
-extern "js" fn dom_documenttype_get_text_content(documenttype_self : DocumentType) -> @JsRuntime.Any =
+extern "js" fn dom_documenttype_get_text_content(
+  documenttype_self : DocumentType,
+) -> @JsRuntime.Any =
   #| (documenttype_self) => documenttype_self.textContent
 
 ///|
@@ -13260,164 +19535,318 @@ pub fn DocumentType::text_content(self : DocumentType) -> String? {
 }
 
 ///|
-extern "js" fn dom_documenttype_set_text_content(documenttype_self : DocumentType, value : String) -> Unit =
+extern "js" fn dom_documenttype_set_text_content(
+  documenttype_self : DocumentType,
+  value : String,
+) -> Unit =
   #| (documenttype_self, value) => { documenttype_self.textContent = value; }
 
 ///|
 /// Sets `DocumentType.prototype.textContent`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType/textContent
-pub fn DocumentType::set_text_content(self : DocumentType, value : String) -> Unit {
+pub fn DocumentType::set_text_content(
+  self : DocumentType,
+  value : String,
+) -> Unit {
   dom_documenttype_set_text_content(self, value)
 }
 
 ///|
-extern "js" fn dom_documenttype_normalize(documenttype_self : DocumentType) -> Unit =
+extern "js" fn dom_documenttype_normalize(
+  documenttype_self : DocumentType,
+) -> Unit =
   #| (documenttype_self) => documenttype_self.normalize()
 
 ///|
 /// Calls `DocumentType.prototype.normalize()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType/normalize
-pub fn DocumentType::normalize(self : DocumentType) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_documenttype_normalize(self)
-    @JsRuntime.undefined()
-  }))
+pub fn DocumentType::normalize(
+  self : DocumentType,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_documenttype_normalize(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documenttype_clone_node(documenttype_self : DocumentType, subtree : @JsRuntime.Any) -> Node =
+extern "js" fn dom_documenttype_clone_node(
+  documenttype_self : DocumentType,
+  subtree : @JsRuntime.Any,
+) -> Node =
   #| (documenttype_self, subtree) => documenttype_self.cloneNode(subtree)
 
 ///|
 /// Calls `DocumentType.prototype.cloneNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType/cloneNode
-pub fn DocumentType::clone_node(self : DocumentType, subtree? : Bool) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documenttype_clone_node(self, @JsRuntime.from_option_undef(subtree))) }))
+pub fn DocumentType::clone_node(
+  self : DocumentType,
+  subtree? : Bool,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_documenttype_clone_node(self, @JsRuntime.from_option_undef(subtree)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documenttype_is_equal_node(documenttype_self : DocumentType, other_node : Node) -> Bool =
+extern "js" fn dom_documenttype_is_equal_node(
+  documenttype_self : DocumentType,
+  other_node : Node,
+) -> Bool =
   #| (documenttype_self, other_node) => documenttype_self.isEqualNode(other_node)
 
 ///|
 /// Calls `DocumentType.prototype.isEqualNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType/isEqualNode
-pub fn DocumentType::is_equal_node(self : DocumentType, other_node : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documenttype_is_equal_node(self, other_node)) }))
+pub fn DocumentType::is_equal_node(
+  self : DocumentType,
+  other_node : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_documenttype_is_equal_node(self, other_node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documenttype_is_same_node(documenttype_self : DocumentType, other_node : Node) -> Bool =
+extern "js" fn dom_documenttype_is_same_node(
+  documenttype_self : DocumentType,
+  other_node : Node,
+) -> Bool =
   #| (documenttype_self, other_node) => documenttype_self.isSameNode(other_node)
 
 ///|
 /// Calls `DocumentType.prototype.isSameNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType/isSameNode
-pub fn DocumentType::is_same_node(self : DocumentType, other_node : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documenttype_is_same_node(self, other_node)) }))
+pub fn DocumentType::is_same_node(
+  self : DocumentType,
+  other_node : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_documenttype_is_same_node(self, other_node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documenttype_compare_document_position(documenttype_self : DocumentType, other : Node) -> @JsRuntime.Any =
+extern "js" fn dom_documenttype_compare_document_position(
+  documenttype_self : DocumentType,
+  other : Node,
+) -> @JsRuntime.Any =
   #| (documenttype_self, other) => ((documenttype_self.compareDocumentPosition(other)) | 0)
 
 ///|
 /// Calls `DocumentType.prototype.compareDocumentPosition()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType/compareDocumentPosition
-pub fn DocumentType::compare_document_position(self : DocumentType, other : Node) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documenttype_compare_document_position(self, other)) })))
+pub fn DocumentType::compare_document_position(
+  self : DocumentType,
+  other : Node,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          dom_documenttype_compare_document_position(self, other),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_documenttype_contains(documenttype_self : DocumentType, other : Node) -> Bool =
+extern "js" fn dom_documenttype_contains(
+  documenttype_self : DocumentType,
+  other : Node,
+) -> Bool =
   #| (documenttype_self, other) => documenttype_self.contains(other)
 
 ///|
 /// Calls `DocumentType.prototype.contains()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType/contains
-pub fn DocumentType::contains(self : DocumentType, other : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documenttype_contains(self, other)) }))
+pub fn DocumentType::contains(
+  self : DocumentType,
+  other : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_documenttype_contains(self, other))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documenttype_lookup_prefix(documenttype_self : DocumentType, namespace_ : String) -> @JsRuntime.Any =
+extern "js" fn dom_documenttype_lookup_prefix(
+  documenttype_self : DocumentType,
+  namespace_ : String,
+) -> @JsRuntime.Any =
   #| (documenttype_self, namespace_) => documenttype_self.lookupPrefix(namespace_)
 
 ///|
 /// Calls `DocumentType.prototype.lookupPrefix()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType/lookupPrefix
-pub fn DocumentType::lookup_prefix(self : DocumentType, namespace_ : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documenttype_lookup_prefix(self, namespace_)) })))
+pub fn DocumentType::lookup_prefix(
+  self : DocumentType,
+  namespace_ : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_documenttype_lookup_prefix(self, namespace_))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_documenttype_lookup_namespace_uri(documenttype_self : DocumentType, prefix : String) -> @JsRuntime.Any =
+extern "js" fn dom_documenttype_lookup_namespace_uri(
+  documenttype_self : DocumentType,
+  prefix : String,
+) -> @JsRuntime.Any =
   #| (documenttype_self, prefix) => documenttype_self.lookupNamespaceURI(prefix)
 
 ///|
 /// Calls `DocumentType.prototype.lookupNamespaceURI()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType/lookupNamespaceURI
-pub fn DocumentType::lookup_namespace_uri(self : DocumentType, prefix : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documenttype_lookup_namespace_uri(self, prefix)) })))
+pub fn DocumentType::lookup_namespace_uri(
+  self : DocumentType,
+  prefix : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_documenttype_lookup_namespace_uri(self, prefix))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_documenttype_is_default_namespace(documenttype_self : DocumentType, namespace_ : String) -> Bool =
+extern "js" fn dom_documenttype_is_default_namespace(
+  documenttype_self : DocumentType,
+  namespace_ : String,
+) -> Bool =
   #| (documenttype_self, namespace_) => documenttype_self.isDefaultNamespace(namespace_)
 
 ///|
 /// Calls `DocumentType.prototype.isDefaultNamespace()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType/isDefaultNamespace
-pub fn DocumentType::is_default_namespace(self : DocumentType, namespace_ : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documenttype_is_default_namespace(self, namespace_)) }))
+pub fn DocumentType::is_default_namespace(
+  self : DocumentType,
+  namespace_ : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_documenttype_is_default_namespace(self, namespace_))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documenttype_insert_before(documenttype_self : DocumentType, node : Node, child : Node) -> Node =
+extern "js" fn dom_documenttype_insert_before(
+  documenttype_self : DocumentType,
+  node : Node,
+  child : Node,
+) -> Node =
   #| (documenttype_self, node, child) => documenttype_self.insertBefore(node, child)
 
 ///|
 /// Calls `DocumentType.prototype.insertBefore()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType/insertBefore
-pub fn DocumentType::insert_before(self : DocumentType, node : Node, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documenttype_insert_before(self, node, child)) }))
+pub fn DocumentType::insert_before(
+  self : DocumentType,
+  node : Node,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_documenttype_insert_before(self, node, child))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documenttype_append_child(documenttype_self : DocumentType, node : Node) -> Node =
+extern "js" fn dom_documenttype_append_child(
+  documenttype_self : DocumentType,
+  node : Node,
+) -> Node =
   #| (documenttype_self, node) => documenttype_self.appendChild(node)
 
 ///|
 /// Calls `DocumentType.prototype.appendChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType/appendChild
-pub fn DocumentType::append_child(self : DocumentType, node : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documenttype_append_child(self, node)) }))
+pub fn DocumentType::append_child(
+  self : DocumentType,
+  node : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_documenttype_append_child(self, node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documenttype_replace_child(documenttype_self : DocumentType, node : Node, child : Node) -> Node =
+extern "js" fn dom_documenttype_replace_child(
+  documenttype_self : DocumentType,
+  node : Node,
+  child : Node,
+) -> Node =
   #| (documenttype_self, node, child) => documenttype_self.replaceChild(node, child)
 
 ///|
 /// Calls `DocumentType.prototype.replaceChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType/replaceChild
-pub fn DocumentType::replace_child(self : DocumentType, node : Node, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documenttype_replace_child(self, node, child)) }))
+pub fn DocumentType::replace_child(
+  self : DocumentType,
+  node : Node,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_documenttype_replace_child(self, node, child))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documenttype_remove_child(documenttype_self : DocumentType, child : Node) -> Node =
+extern "js" fn dom_documenttype_remove_child(
+  documenttype_self : DocumentType,
+  child : Node,
+) -> Node =
   #| (documenttype_self, child) => documenttype_self.removeChild(child)
 
 ///|
 /// Calls `DocumentType.prototype.removeChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType/removeChild
-pub fn DocumentType::remove_child(self : DocumentType, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documenttype_remove_child(self, child)) }))
+pub fn DocumentType::remove_child(
+  self : DocumentType,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_documenttype_remove_child(self, child))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documenttype_add_event_listener(documenttype_self : DocumentType, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_documenttype_add_event_listener(
+  documenttype_self : DocumentType,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (documenttype_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -13430,15 +19859,38 @@ extern "js" fn dom_documenttype_add_event_listener(documenttype_self : DocumentT
 ///|
 /// Calls `DocumentType.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType/addEventListener
-pub fn DocumentType::add_event_listener(self : DocumentType, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_documenttype_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn DocumentType::add_event_listener(
+  self : DocumentType,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_documenttype_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documenttype_remove_event_listener(documenttype_self : DocumentType, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_documenttype_remove_event_listener(
+  documenttype_self : DocumentType,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (documenttype_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -13448,22 +19900,44 @@ extern "js" fn dom_documenttype_remove_event_listener(documenttype_self : Docume
 ///|
 /// Calls `DocumentType.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType/removeEventListener
-pub fn DocumentType::remove_event_listener(self : DocumentType, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_documenttype_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn DocumentType::remove_event_listener(
+  self : DocumentType,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_documenttype_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documenttype_dispatch_event(documenttype_self : DocumentType, event : @Event.Event) -> Bool =
+extern "js" fn dom_documenttype_dispatch_event(
+  documenttype_self : DocumentType,
+  event : @Event.Event,
+) -> Bool =
   #| (documenttype_self, event) => documenttype_self.dispatchEvent(event)
 
 ///|
 /// Calls `DocumentType.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType/dispatchEvent
-pub fn DocumentType::dispatch_event(self : DocumentType, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documenttype_dispatch_event(self, event)) }))
+pub fn DocumentType::dispatch_event(
+  self : DocumentType,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_documenttype_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -13480,7 +19954,7 @@ pub fn NamedNodeMap::as_any(self : NamedNodeMap) -> @JsRuntime.Any = "%identity"
 ///|
 /// `NamedNodeMap` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NamedNodeMap
-pub impl @JsRuntime.JsValue for NamedNodeMap with as_any(self : NamedNodeMap) {
+pub impl @JsRuntime.JsValue for NamedNodeMap with fn as_any(self : NamedNodeMap) {
   self.as_any()
 }
 
@@ -13501,92 +19975,175 @@ pub fn[S : @JsRuntime.JsValue] NamedNodeMap::cast(value : S) -> NamedNodeMap? {
 }
 
 ///|
-extern "js" fn dom_namednodemap_get_length(namednodemap_self : NamedNodeMap) -> @JsRuntime.Any =
+extern "js" fn dom_namednodemap_get_length(
+  namednodemap_self : NamedNodeMap,
+) -> @JsRuntime.Any =
   #| (namednodemap_self) => ((namednodemap_self.length) | 0)
 
 ///|
 /// Reads `NamedNodeMap.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NamedNodeMap/length
-pub fn NamedNodeMap::length(self : NamedNodeMap) -> Int {
+pub fn NamedNodeMap::length(self : NamedNodeMap) -> Int32 {
   @JsRuntime.to_int32(dom_namednodemap_get_length(self))
 }
 
 ///|
-extern "js" fn dom_namednodemap_idx_item(namednodemap_self : NamedNodeMap, index : Int) -> @JsRuntime.Any =
+extern "js" fn dom_namednodemap_idx_item(
+  namednodemap_self : NamedNodeMap,
+  index : Int32,
+) -> @JsRuntime.Any =
   #| (namednodemap_self, index) => namednodemap_self.item(index)
 
 ///|
 /// Calls `NamedNodeMap.prototype.item()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NamedNodeMap/item
 #alias("_[_]")
-pub fn NamedNodeMap::item(self : NamedNodeMap, index : Int) -> Attr? {
+pub fn NamedNodeMap::item(self : NamedNodeMap, index : Int32) -> Attr? {
   @JsRuntime.identity_option(dom_namednodemap_idx_item(self, index))
 }
 
 ///|
-extern "js" fn dom_namednodemap_get_named_item(namednodemap_self : NamedNodeMap, qualified_name : String) -> @JsRuntime.Any =
+extern "js" fn dom_namednodemap_get_named_item(
+  namednodemap_self : NamedNodeMap,
+  qualified_name : String,
+) -> @JsRuntime.Any =
   #| (namednodemap_self, qualified_name) => namednodemap_self.getNamedItem(qualified_name)
 
 ///|
 /// Calls `NamedNodeMap.prototype.getNamedItem()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NamedNodeMap/getNamedItem
-pub fn NamedNodeMap::get_named_item(self : NamedNodeMap, qualified_name : String) -> Attr? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_namednodemap_get_named_item(self, qualified_name)) })))
+pub fn NamedNodeMap::get_named_item(
+  self : NamedNodeMap,
+  qualified_name : String,
+) -> Attr? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_namednodemap_get_named_item(self, qualified_name))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_namednodemap_get_named_item_ns(namednodemap_self : NamedNodeMap, namespace_ : String, local_name : String) -> @JsRuntime.Any =
+extern "js" fn dom_namednodemap_get_named_item_ns(
+  namednodemap_self : NamedNodeMap,
+  namespace_ : String,
+  local_name : String,
+) -> @JsRuntime.Any =
   #| (namednodemap_self, namespace_, local_name) => namednodemap_self.getNamedItemNS(namespace_, local_name)
 
 ///|
 /// Calls `NamedNodeMap.prototype.getNamedItemNS()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NamedNodeMap/getNamedItemNS
-pub fn NamedNodeMap::get_named_item_ns(self : NamedNodeMap, namespace_ : String, local_name : String) -> Attr? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_namednodemap_get_named_item_ns(self, namespace_, local_name)) })))
+pub fn NamedNodeMap::get_named_item_ns(
+  self : NamedNodeMap,
+  namespace_ : String,
+  local_name : String,
+) -> Attr? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          dom_namednodemap_get_named_item_ns(self, namespace_, local_name),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_namednodemap_set_named_item(namednodemap_self : NamedNodeMap, attr : Attr) -> @JsRuntime.Any =
+extern "js" fn dom_namednodemap_set_named_item(
+  namednodemap_self : NamedNodeMap,
+  attr : Attr,
+) -> @JsRuntime.Any =
   #| (namednodemap_self, attr) => namednodemap_self.setNamedItem(attr)
 
 ///|
 /// Calls `NamedNodeMap.prototype.setNamedItem()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NamedNodeMap/setNamedItem
-pub fn NamedNodeMap::set_named_item(self : NamedNodeMap, attr : Attr) -> Attr? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_namednodemap_set_named_item(self, attr)) })))
+pub fn NamedNodeMap::set_named_item(
+  self : NamedNodeMap,
+  attr : Attr,
+) -> Attr? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_namednodemap_set_named_item(self, attr))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_namednodemap_set_named_item_ns(namednodemap_self : NamedNodeMap, attr : Attr) -> @JsRuntime.Any =
+extern "js" fn dom_namednodemap_set_named_item_ns(
+  namednodemap_self : NamedNodeMap,
+  attr : Attr,
+) -> @JsRuntime.Any =
   #| (namednodemap_self, attr) => namednodemap_self.setNamedItemNS(attr)
 
 ///|
 /// Calls `NamedNodeMap.prototype.setNamedItemNS()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NamedNodeMap/setNamedItemNS
-pub fn NamedNodeMap::set_named_item_ns(self : NamedNodeMap, attr : Attr) -> Attr? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_namednodemap_set_named_item_ns(self, attr)) })))
+pub fn NamedNodeMap::set_named_item_ns(
+  self : NamedNodeMap,
+  attr : Attr,
+) -> Attr? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_namednodemap_set_named_item_ns(self, attr))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_namednodemap_remove_named_item(namednodemap_self : NamedNodeMap, qualified_name : String) -> Attr =
+extern "js" fn dom_namednodemap_remove_named_item(
+  namednodemap_self : NamedNodeMap,
+  qualified_name : String,
+) -> Attr =
   #| (namednodemap_self, qualified_name) => namednodemap_self.removeNamedItem(qualified_name)
 
 ///|
 /// Calls `NamedNodeMap.prototype.removeNamedItem()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NamedNodeMap/removeNamedItem
-pub fn NamedNodeMap::remove_named_item(self : NamedNodeMap, qualified_name : String) -> Attr raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_namednodemap_remove_named_item(self, qualified_name)) }))
+pub fn NamedNodeMap::remove_named_item(
+  self : NamedNodeMap,
+  qualified_name : String,
+) -> Attr raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_namednodemap_remove_named_item(self, qualified_name),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_namednodemap_remove_named_item_ns(namednodemap_self : NamedNodeMap, namespace_ : String, local_name : String) -> Attr =
+extern "js" fn dom_namednodemap_remove_named_item_ns(
+  namednodemap_self : NamedNodeMap,
+  namespace_ : String,
+  local_name : String,
+) -> Attr =
   #| (namednodemap_self, namespace_, local_name) => namednodemap_self.removeNamedItemNS(namespace_, local_name)
 
 ///|
 /// Calls `NamedNodeMap.prototype.removeNamedItemNS()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NamedNodeMap/removeNamedItemNS
-pub fn NamedNodeMap::remove_named_item_ns(self : NamedNodeMap, namespace_ : String, local_name : String) -> Attr raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_namednodemap_remove_named_item_ns(self, namespace_, local_name)) }))
+pub fn NamedNodeMap::remove_named_item_ns(
+  self : NamedNodeMap,
+  namespace_ : String,
+  local_name : String,
+) -> Attr raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_namednodemap_remove_named_item_ns(self, namespace_, local_name),
+      )
+    }),
+  )
 }
 
 ///|
@@ -13603,7 +20160,7 @@ pub fn NodeIterator::as_any(self : NodeIterator) -> @JsRuntime.Any = "%identity"
 ///|
 /// `NodeIterator` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeIterator
-pub impl @JsRuntime.JsValue for NodeIterator with as_any(self : NodeIterator) {
+pub impl @JsRuntime.JsValue for NodeIterator with fn as_any(self : NodeIterator) {
   self.as_any()
 }
 
@@ -13624,7 +20181,9 @@ pub fn[S : @JsRuntime.JsValue] NodeIterator::cast(value : S) -> NodeIterator? {
 }
 
 ///|
-extern "js" fn dom_nodeiterator_get_root(nodeiterator_self : NodeIterator) -> Node =
+extern "js" fn dom_nodeiterator_get_root(
+  nodeiterator_self : NodeIterator,
+) -> Node =
   #| (nodeiterator_self) => nodeiterator_self.root
 
 ///|
@@ -13635,7 +20194,9 @@ pub fn NodeIterator::root(self : NodeIterator) -> Node {
 }
 
 ///|
-extern "js" fn dom_nodeiterator_get_reference_node(nodeiterator_self : NodeIterator) -> Node =
+extern "js" fn dom_nodeiterator_get_reference_node(
+  nodeiterator_self : NodeIterator,
+) -> Node =
   #| (nodeiterator_self) => nodeiterator_self.referenceNode
 
 ///|
@@ -13646,7 +20207,9 @@ pub fn NodeIterator::reference_node(self : NodeIterator) -> Node {
 }
 
 ///|
-extern "js" fn dom_nodeiterator_get_pointer_before_reference_node(nodeiterator_self : NodeIterator) -> Bool =
+extern "js" fn dom_nodeiterator_get_pointer_before_reference_node(
+  nodeiterator_self : NodeIterator,
+) -> Bool =
   #| (nodeiterator_self) => nodeiterator_self.pointerBeforeReferenceNode
 
 ///|
@@ -13657,18 +20220,22 @@ pub fn NodeIterator::pointer_before_reference_node(self : NodeIterator) -> Bool 
 }
 
 ///|
-extern "js" fn dom_nodeiterator_get_what_to_show(nodeiterator_self : NodeIterator) -> @JsRuntime.Any =
+extern "js" fn dom_nodeiterator_get_what_to_show(
+  nodeiterator_self : NodeIterator,
+) -> @JsRuntime.Any =
   #| (nodeiterator_self) => ((nodeiterator_self.whatToShow) | 0)
 
 ///|
 /// Reads `NodeIterator.prototype.whatToShow`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeIterator/whatToShow
-pub fn NodeIterator::what_to_show(self : NodeIterator) -> Int {
+pub fn NodeIterator::what_to_show(self : NodeIterator) -> Int32 {
   @JsRuntime.to_int32(dom_nodeiterator_get_what_to_show(self))
 }
 
 ///|
-extern "js" fn dom_nodeiterator_get_filter(nodeiterator_self : NodeIterator) -> @JsRuntime.Any =
+extern "js" fn dom_nodeiterator_get_filter(
+  nodeiterator_self : NodeIterator,
+) -> @JsRuntime.Any =
   #| (nodeiterator_self) => nodeiterator_self.filter
 
 ///|
@@ -13679,39 +20246,65 @@ pub fn NodeIterator::filter(self : NodeIterator) -> NodeFilter? {
 }
 
 ///|
-extern "js" fn dom_nodeiterator_next_node(nodeiterator_self : NodeIterator) -> @JsRuntime.Any =
+extern "js" fn dom_nodeiterator_next_node(
+  nodeiterator_self : NodeIterator,
+) -> @JsRuntime.Any =
   #| (nodeiterator_self) => nodeiterator_self.nextNode()
 
 ///|
 /// Calls `NodeIterator.prototype.nextNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeIterator/nextNode
-pub fn NodeIterator::next_node(self : NodeIterator) -> Node? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_nodeiterator_next_node(self)) })))
+pub fn NodeIterator::next_node(
+  self : NodeIterator,
+) -> Node? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_nodeiterator_next_node(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_nodeiterator_previous_node(nodeiterator_self : NodeIterator) -> @JsRuntime.Any =
+extern "js" fn dom_nodeiterator_previous_node(
+  nodeiterator_self : NodeIterator,
+) -> @JsRuntime.Any =
   #| (nodeiterator_self) => nodeiterator_self.previousNode()
 
 ///|
 /// Calls `NodeIterator.prototype.previousNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeIterator/previousNode
-pub fn NodeIterator::previous_node(self : NodeIterator) -> Node? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_nodeiterator_previous_node(self)) })))
+pub fn NodeIterator::previous_node(
+  self : NodeIterator,
+) -> Node? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_nodeiterator_previous_node(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_nodeiterator_detach(nodeiterator_self : NodeIterator) -> Unit =
+extern "js" fn dom_nodeiterator_detach(
+  nodeiterator_self : NodeIterator,
+) -> Unit =
   #| (nodeiterator_self) => nodeiterator_self.detach()
 
 ///|
 /// Calls `NodeIterator.prototype.detach()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/NodeIterator/detach
-pub fn NodeIterator::detach(self : NodeIterator) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_nodeiterator_detach(self)
-    @JsRuntime.undefined()
-  }))
+pub fn NodeIterator::detach(
+  self : NodeIterator,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_nodeiterator_detach(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -13728,7 +20321,9 @@ pub fn AbstractRange::as_any(self : AbstractRange) -> @JsRuntime.Any = "%identit
 ///|
 /// `AbstractRange` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AbstractRange
-pub impl @JsRuntime.JsValue for AbstractRange with as_any(self : AbstractRange) {
+pub impl @JsRuntime.JsValue for AbstractRange with fn as_any(
+  self : AbstractRange,
+) {
   self.as_any()
 }
 
@@ -13749,29 +20344,35 @@ pub fn[S : @JsRuntime.JsValue] AbstractRange::cast(value : S) -> AbstractRange? 
 }
 
 ///|
-extern "js" fn dom_abstractrange_get_start_offset(abstractrange_self : AbstractRange) -> @JsRuntime.Any =
+extern "js" fn dom_abstractrange_get_start_offset(
+  abstractrange_self : AbstractRange,
+) -> @JsRuntime.Any =
   #| (abstractrange_self) => ((abstractrange_self.startOffset) | 0)
 
 ///|
 /// Reads `AbstractRange.prototype.startOffset`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AbstractRange/startOffset
-pub fn AbstractRange::start_offset(self : AbstractRange) -> Int {
+pub fn AbstractRange::start_offset(self : AbstractRange) -> Int32 {
   @JsRuntime.to_int32(dom_abstractrange_get_start_offset(self))
 }
 
 ///|
-extern "js" fn dom_abstractrange_get_end_offset(abstractrange_self : AbstractRange) -> @JsRuntime.Any =
+extern "js" fn dom_abstractrange_get_end_offset(
+  abstractrange_self : AbstractRange,
+) -> @JsRuntime.Any =
   #| (abstractrange_self) => ((abstractrange_self.endOffset) | 0)
 
 ///|
 /// Reads `AbstractRange.prototype.endOffset`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AbstractRange/endOffset
-pub fn AbstractRange::end_offset(self : AbstractRange) -> Int {
+pub fn AbstractRange::end_offset(self : AbstractRange) -> Int32 {
   @JsRuntime.to_int32(dom_abstractrange_get_end_offset(self))
 }
 
 ///|
-extern "js" fn dom_abstractrange_get_collapsed(abstractrange_self : AbstractRange) -> Bool =
+extern "js" fn dom_abstractrange_get_collapsed(
+  abstractrange_self : AbstractRange,
+) -> Bool =
   #| (abstractrange_self) => abstractrange_self.collapsed
 
 ///|
@@ -13795,7 +20396,9 @@ pub fn CharacterData::as_any(self : CharacterData) -> @JsRuntime.Any = "%identit
 ///|
 /// `CharacterData` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData
-pub impl @JsRuntime.JsValue for CharacterData with as_any(self : CharacterData) {
+pub impl @JsRuntime.JsValue for CharacterData with fn as_any(
+  self : CharacterData,
+) {
   self.as_any()
 }
 
@@ -13807,20 +20410,31 @@ pub fn CharacterData::as_node(self : CharacterData) -> Node = "%identity"
 ///|
 /// `CharacterData` inherits from `Node`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData
-pub impl IsNode for CharacterData with as_node(self : CharacterData) {
+pub impl IsNode for CharacterData with fn as_node(self : CharacterData) {
   @JsRuntime.from_any(self.as_any())
 }
 
 ///|
 /// Upcast to `EventTarget` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData
-pub fn CharacterData::as_event_target(self : CharacterData) -> @Event.EventTarget = "%identity"
+pub fn CharacterData::as_event_target(
+  self : CharacterData,
+) -> @Event.EventTarget = "%identity"
 
 ///|
 /// Subscribe to `type_` events on this `CharacterData` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData
-pub fn CharacterData::on(self : CharacterData, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn CharacterData::on(
+  self : CharacterData,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -13846,7 +20460,9 @@ pub fn[S : @JsRuntime.JsValue] CharacterData::cast(value : S) -> CharacterData? 
 }
 
 ///|
-extern "js" fn dom_characterdata_get_data(characterdata_self : CharacterData) -> String =
+extern "js" fn dom_characterdata_get_data(
+  characterdata_self : CharacterData,
+) -> String =
   #| (characterdata_self) => characterdata_self.data
 
 ///|
@@ -13857,7 +20473,10 @@ pub fn CharacterData::data(self : CharacterData) -> String {
 }
 
 ///|
-extern "js" fn dom_characterdata_set_data(characterdata_self : CharacterData, value : String) -> Unit =
+extern "js" fn dom_characterdata_set_data(
+  characterdata_self : CharacterData,
+  value : String,
+) -> Unit =
   #| (characterdata_self, value) => { characterdata_self.data = value; }
 
 ///|
@@ -13868,96 +20487,158 @@ pub fn CharacterData::set_data(self : CharacterData, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn dom_characterdata_get_length(characterdata_self : CharacterData) -> @JsRuntime.Any =
+extern "js" fn dom_characterdata_get_length(
+  characterdata_self : CharacterData,
+) -> @JsRuntime.Any =
   #| (characterdata_self) => ((characterdata_self.length) | 0)
 
 ///|
 /// Reads `CharacterData.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/length
-pub fn CharacterData::length(self : CharacterData) -> Int {
+pub fn CharacterData::length(self : CharacterData) -> Int32 {
   @JsRuntime.to_int32(dom_characterdata_get_length(self))
 }
 
 ///|
-extern "js" fn dom_characterdata_substring_data(characterdata_self : CharacterData, offset : Int, count : Int) -> String =
+extern "js" fn dom_characterdata_substring_data(
+  characterdata_self : CharacterData,
+  offset : Int32,
+  count : Int32,
+) -> String =
   #| (characterdata_self, offset, count) => characterdata_self.substringData(offset, count)
 
 ///|
 /// Calls `CharacterData.prototype.substringData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/substringData
-pub fn CharacterData::substring_data(self : CharacterData, offset : Int, count : Int) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_characterdata_substring_data(self, offset, count)) }))
+pub fn CharacterData::substring_data(
+  self : CharacterData,
+  offset : Int32,
+  count : Int32,
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_characterdata_substring_data(self, offset, count))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_append_data(characterdata_self : CharacterData, data : String) -> Unit =
+extern "js" fn dom_characterdata_append_data(
+  characterdata_self : CharacterData,
+  data : String,
+) -> Unit =
   #| (characterdata_self, data) => characterdata_self.appendData(data)
 
 ///|
 /// Calls `CharacterData.prototype.appendData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/appendData
-pub fn CharacterData::append_data(self : CharacterData, data : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_characterdata_append_data(self, data)
-    @JsRuntime.undefined()
-  }))
+pub fn CharacterData::append_data(
+  self : CharacterData,
+  data : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_characterdata_append_data(self, data)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_insert_data(characterdata_self : CharacterData, offset : Int, data : String) -> Unit =
+extern "js" fn dom_characterdata_insert_data(
+  characterdata_self : CharacterData,
+  offset : Int32,
+  data : String,
+) -> Unit =
   #| (characterdata_self, offset, data) => characterdata_self.insertData(offset, data)
 
 ///|
 /// Calls `CharacterData.prototype.insertData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/insertData
-pub fn CharacterData::insert_data(self : CharacterData, offset : Int, data : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_characterdata_insert_data(self, offset, data)
-    @JsRuntime.undefined()
-  }))
+pub fn CharacterData::insert_data(
+  self : CharacterData,
+  offset : Int32,
+  data : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_characterdata_insert_data(self, offset, data)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_delete_data(characterdata_self : CharacterData, offset : Int, count : Int) -> Unit =
+extern "js" fn dom_characterdata_delete_data(
+  characterdata_self : CharacterData,
+  offset : Int32,
+  count : Int32,
+) -> Unit =
   #| (characterdata_self, offset, count) => characterdata_self.deleteData(offset, count)
 
 ///|
 /// Calls `CharacterData.prototype.deleteData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/deleteData
-pub fn CharacterData::delete_data(self : CharacterData, offset : Int, count : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_characterdata_delete_data(self, offset, count)
-    @JsRuntime.undefined()
-  }))
+pub fn CharacterData::delete_data(
+  self : CharacterData,
+  offset : Int32,
+  count : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_characterdata_delete_data(self, offset, count)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_replace_data(characterdata_self : CharacterData, offset : Int, count : Int, data : String) -> Unit =
+extern "js" fn dom_characterdata_replace_data(
+  characterdata_self : CharacterData,
+  offset : Int32,
+  count : Int32,
+  data : String,
+) -> Unit =
   #| (characterdata_self, offset, count, data) => characterdata_self.replaceData(offset, count, data)
 
 ///|
 /// Calls `CharacterData.prototype.replaceData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/replaceData
-pub fn CharacterData::replace_data(self : CharacterData, offset : Int, count : Int, data : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_characterdata_replace_data(self, offset, count, data)
-    @JsRuntime.undefined()
-  }))
+pub fn CharacterData::replace_data(
+  self : CharacterData,
+  offset : Int32,
+  count : Int32,
+  data : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_characterdata_replace_data(self, offset, count, data)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_get_previous_element_sibling(characterdata_self : CharacterData) -> @JsRuntime.Any =
+extern "js" fn dom_characterdata_get_previous_element_sibling(
+  characterdata_self : CharacterData,
+) -> @JsRuntime.Any =
   #| (characterdata_self) => characterdata_self.previousElementSibling
 
 ///|
 /// Reads `CharacterData.prototype.previousElementSibling`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/previousElementSibling
-pub fn CharacterData::previous_element_sibling(self : CharacterData) -> Element? {
-  @JsRuntime.identity_option(dom_characterdata_get_previous_element_sibling(self))
+pub fn CharacterData::previous_element_sibling(
+  self : CharacterData,
+) -> Element? {
+  @JsRuntime.identity_option(
+    dom_characterdata_get_previous_element_sibling(self),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_get_next_element_sibling(characterdata_self : CharacterData) -> @JsRuntime.Any =
+extern "js" fn dom_characterdata_get_next_element_sibling(
+  characterdata_self : CharacterData,
+) -> @JsRuntime.Any =
   #| (characterdata_self) => characterdata_self.nextElementSibling
 
 ///|
@@ -13968,7 +20649,11 @@ pub fn CharacterData::next_element_sibling(self : CharacterData) -> Element? {
 }
 
 ///|
-extern "js" fn dom_characterdata_before_html(characterdata_self : CharacterData, html : String, sanitizer : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_characterdata_before_html(
+  characterdata_self : CharacterData,
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Unit =
   #| (characterdata_self, html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -13978,15 +20663,29 @@ extern "js" fn dom_characterdata_before_html(characterdata_self : CharacterData,
 ///|
 /// Calls `CharacterData.prototype.beforeHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/beforeHTML
-pub fn CharacterData::before_html(self : CharacterData, html : String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_characterdata_before_html(self, html, @JsRuntime.from_option_undef(sanitizer))
-    @JsRuntime.undefined()
-  }))
+pub fn CharacterData::before_html(
+  self : CharacterData,
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_characterdata_before_html(
+        self,
+        html,
+        @JsRuntime.from_option_undef(sanitizer),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_after_html(characterdata_self : CharacterData, html : String, sanitizer : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_characterdata_after_html(
+  characterdata_self : CharacterData,
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Unit =
   #| (characterdata_self, html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -13996,15 +20695,29 @@ extern "js" fn dom_characterdata_after_html(characterdata_self : CharacterData, 
 ///|
 /// Calls `CharacterData.prototype.afterHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/afterHTML
-pub fn CharacterData::after_html(self : CharacterData, html : String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_characterdata_after_html(self, html, @JsRuntime.from_option_undef(sanitizer))
-    @JsRuntime.undefined()
-  }))
+pub fn CharacterData::after_html(
+  self : CharacterData,
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_characterdata_after_html(
+        self,
+        html,
+        @JsRuntime.from_option_undef(sanitizer),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_replace_with_html(characterdata_self : CharacterData, html : String, sanitizer : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_characterdata_replace_with_html(
+  characterdata_self : CharacterData,
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Unit =
   #| (characterdata_self, html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -14014,15 +20727,28 @@ extern "js" fn dom_characterdata_replace_with_html(characterdata_self : Characte
 ///|
 /// Calls `CharacterData.prototype.replaceWithHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/replaceWithHTML
-pub fn CharacterData::replace_with_html(self : CharacterData, html : String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_characterdata_replace_with_html(self, html, @JsRuntime.from_option_undef(sanitizer))
-    @JsRuntime.undefined()
-  }))
+pub fn CharacterData::replace_with_html(
+  self : CharacterData,
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_characterdata_replace_with_html(
+        self,
+        html,
+        @JsRuntime.from_option_undef(sanitizer),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_stream_before_html(characterdata_self : CharacterData, sanitizer : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_characterdata_stream_before_html(
+  characterdata_self : CharacterData,
+  sanitizer : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (characterdata_self, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -14032,12 +20758,27 @@ extern "js" fn dom_characterdata_stream_before_html(characterdata_self : Charact
 ///|
 /// Calls `CharacterData.prototype.streamBeforeHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/streamBeforeHTML
-pub fn CharacterData::stream_before_html(self : CharacterData, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_characterdata_stream_before_html(self, @JsRuntime.from_option_undef(sanitizer))) }))
+pub fn CharacterData::stream_before_html(
+  self : CharacterData,
+  sanitizer? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_characterdata_stream_before_html(
+          self,
+          @JsRuntime.from_option_undef(sanitizer),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_stream_after_html(characterdata_self : CharacterData, sanitizer : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_characterdata_stream_after_html(
+  characterdata_self : CharacterData,
+  sanitizer : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (characterdata_self, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -14047,12 +20788,27 @@ extern "js" fn dom_characterdata_stream_after_html(characterdata_self : Characte
 ///|
 /// Calls `CharacterData.prototype.streamAfterHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/streamAfterHTML
-pub fn CharacterData::stream_after_html(self : CharacterData, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_characterdata_stream_after_html(self, @JsRuntime.from_option_undef(sanitizer))) }))
+pub fn CharacterData::stream_after_html(
+  self : CharacterData,
+  sanitizer? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_characterdata_stream_after_html(
+          self,
+          @JsRuntime.from_option_undef(sanitizer),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_stream_replace_with_html(characterdata_self : CharacterData, sanitizer : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_characterdata_stream_replace_with_html(
+  characterdata_self : CharacterData,
+  sanitizer : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (characterdata_self, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -14062,154 +20818,296 @@ extern "js" fn dom_characterdata_stream_replace_with_html(characterdata_self : C
 ///|
 /// Calls `CharacterData.prototype.streamReplaceWithHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/streamReplaceWithHTML
-pub fn CharacterData::stream_replace_with_html(self : CharacterData, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_characterdata_stream_replace_with_html(self, @JsRuntime.from_option_undef(sanitizer))) }))
+pub fn CharacterData::stream_replace_with_html(
+  self : CharacterData,
+  sanitizer? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_characterdata_stream_replace_with_html(
+          self,
+          @JsRuntime.from_option_undef(sanitizer),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_before_html_unsafe(characterdata_self : CharacterData, html : String, options : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_characterdata_before_html_unsafe(
+  characterdata_self : CharacterData,
+  html : String,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (characterdata_self, html, options) => characterdata_self.beforeHTMLUnsafe(html, options)
 
 ///|
 /// Calls `CharacterData.prototype.beforeHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/beforeHTMLUnsafe
-pub fn CharacterData::before_html_unsafe(self : CharacterData, html : String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_characterdata_before_html_unsafe(self, html, @JsRuntime.from_option_undef(options))
-    @JsRuntime.undefined()
-  }))
+pub fn CharacterData::before_html_unsafe(
+  self : CharacterData,
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_characterdata_before_html_unsafe(
+        self,
+        html,
+        @JsRuntime.from_option_undef(options),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_after_html_unsafe(characterdata_self : CharacterData, html : String, options : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_characterdata_after_html_unsafe(
+  characterdata_self : CharacterData,
+  html : String,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (characterdata_self, html, options) => characterdata_self.afterHTMLUnsafe(html, options)
 
 ///|
 /// Calls `CharacterData.prototype.afterHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/afterHTMLUnsafe
-pub fn CharacterData::after_html_unsafe(self : CharacterData, html : String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_characterdata_after_html_unsafe(self, html, @JsRuntime.from_option_undef(options))
-    @JsRuntime.undefined()
-  }))
+pub fn CharacterData::after_html_unsafe(
+  self : CharacterData,
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_characterdata_after_html_unsafe(
+        self,
+        html,
+        @JsRuntime.from_option_undef(options),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_replace_with_html_unsafe(characterdata_self : CharacterData, html : String, options : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_characterdata_replace_with_html_unsafe(
+  characterdata_self : CharacterData,
+  html : String,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (characterdata_self, html, options) => characterdata_self.replaceWithHTMLUnsafe(html, options)
 
 ///|
 /// Calls `CharacterData.prototype.replaceWithHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/replaceWithHTMLUnsafe
-pub fn CharacterData::replace_with_html_unsafe(self : CharacterData, html : String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_characterdata_replace_with_html_unsafe(self, html, @JsRuntime.from_option_undef(options))
-    @JsRuntime.undefined()
-  }))
+pub fn CharacterData::replace_with_html_unsafe(
+  self : CharacterData,
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_characterdata_replace_with_html_unsafe(
+        self,
+        html,
+        @JsRuntime.from_option_undef(options),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_stream_before_html_unsafe(characterdata_self : CharacterData, options : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_characterdata_stream_before_html_unsafe(
+  characterdata_self : CharacterData,
+  options : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (characterdata_self, options) => characterdata_self.streamBeforeHTMLUnsafe(options)
 
 ///|
 /// Calls `CharacterData.prototype.streamBeforeHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/streamBeforeHTMLUnsafe
-pub fn CharacterData::stream_before_html_unsafe(self : CharacterData, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_characterdata_stream_before_html_unsafe(self, @JsRuntime.from_option_undef(options))) }))
+pub fn CharacterData::stream_before_html_unsafe(
+  self : CharacterData,
+  options? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_characterdata_stream_before_html_unsafe(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_stream_after_html_unsafe(characterdata_self : CharacterData, options : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_characterdata_stream_after_html_unsafe(
+  characterdata_self : CharacterData,
+  options : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (characterdata_self, options) => characterdata_self.streamAfterHTMLUnsafe(options)
 
 ///|
 /// Calls `CharacterData.prototype.streamAfterHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/streamAfterHTMLUnsafe
-pub fn CharacterData::stream_after_html_unsafe(self : CharacterData, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_characterdata_stream_after_html_unsafe(self, @JsRuntime.from_option_undef(options))) }))
+pub fn CharacterData::stream_after_html_unsafe(
+  self : CharacterData,
+  options? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_characterdata_stream_after_html_unsafe(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_stream_replace_with_html_unsafe(characterdata_self : CharacterData, options : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_characterdata_stream_replace_with_html_unsafe(
+  characterdata_self : CharacterData,
+  options : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (characterdata_self, options) => characterdata_self.streamReplaceWithHTMLUnsafe(options)
 
 ///|
 /// Calls `CharacterData.prototype.streamReplaceWithHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/streamReplaceWithHTMLUnsafe
-pub fn CharacterData::stream_replace_with_html_unsafe(self : CharacterData, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_characterdata_stream_replace_with_html_unsafe(self, @JsRuntime.from_option_undef(options))) }))
+pub fn CharacterData::stream_replace_with_html_unsafe(
+  self : CharacterData,
+  options? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_characterdata_stream_replace_with_html_unsafe(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_before(characterdata_self : CharacterData, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_characterdata_before(
+  characterdata_self : CharacterData,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (characterdata_self, nodes) => characterdata_self.before(...nodes)
 
 ///|
 /// Calls `CharacterData.prototype.before()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/before
-pub fn CharacterData::before(self : CharacterData, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_characterdata_before(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn CharacterData::before(
+  self : CharacterData,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_characterdata_before(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_after(characterdata_self : CharacterData, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_characterdata_after(
+  characterdata_self : CharacterData,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (characterdata_self, nodes) => characterdata_self.after(...nodes)
 
 ///|
 /// Calls `CharacterData.prototype.after()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/after
-pub fn CharacterData::after(self : CharacterData, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_characterdata_after(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn CharacterData::after(
+  self : CharacterData,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_characterdata_after(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_replace_with(characterdata_self : CharacterData, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_characterdata_replace_with(
+  characterdata_self : CharacterData,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (characterdata_self, nodes) => characterdata_self.replaceWith(...nodes)
 
 ///|
 /// Calls `CharacterData.prototype.replaceWith()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/replaceWith
-pub fn CharacterData::replace_with(self : CharacterData, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_characterdata_replace_with(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn CharacterData::replace_with(
+  self : CharacterData,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_characterdata_replace_with(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_remove(characterdata_self : CharacterData) -> Unit =
+extern "js" fn dom_characterdata_remove(
+  characterdata_self : CharacterData,
+) -> Unit =
   #| (characterdata_self) => characterdata_self.remove()
 
 ///|
 /// Calls `CharacterData.prototype.remove()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/remove
-pub fn CharacterData::remove(self : CharacterData) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_characterdata_remove(self)
-    @JsRuntime.undefined()
-  }))
+pub fn CharacterData::remove(
+  self : CharacterData,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_characterdata_remove(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_get_node_type(characterdata_self : CharacterData) -> @JsRuntime.Any =
+extern "js" fn dom_characterdata_get_node_type(
+  characterdata_self : CharacterData,
+) -> @JsRuntime.Any =
   #| (characterdata_self) => ((characterdata_self.nodeType) | 0)
 
 ///|
 /// Reads `CharacterData.prototype.nodeType`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/nodeType
-pub fn CharacterData::node_type(self : CharacterData) -> Int {
+pub fn CharacterData::node_type(self : CharacterData) -> Int32 {
   @JsRuntime.to_int32(dom_characterdata_get_node_type(self))
 }
 
 ///|
-extern "js" fn dom_characterdata_get_node_name(characterdata_self : CharacterData) -> String =
+extern "js" fn dom_characterdata_get_node_name(
+  characterdata_self : CharacterData,
+) -> String =
   #| (characterdata_self) => characterdata_self.nodeName
 
 ///|
@@ -14220,7 +21118,9 @@ pub fn CharacterData::node_name(self : CharacterData) -> String {
 }
 
 ///|
-extern "js" fn dom_characterdata_get_base_uri(characterdata_self : CharacterData) -> String =
+extern "js" fn dom_characterdata_get_base_uri(
+  characterdata_self : CharacterData,
+) -> String =
   #| (characterdata_self) => characterdata_self.baseURI
 
 ///|
@@ -14231,7 +21131,9 @@ pub fn CharacterData::base_uri(self : CharacterData) -> String {
 }
 
 ///|
-extern "js" fn dom_characterdata_get_is_connected(characterdata_self : CharacterData) -> Bool =
+extern "js" fn dom_characterdata_get_is_connected(
+  characterdata_self : CharacterData,
+) -> Bool =
   #| (characterdata_self) => characterdata_self.isConnected
 
 ///|
@@ -14242,7 +21144,9 @@ pub fn CharacterData::is_connected(self : CharacterData) -> Bool {
 }
 
 ///|
-extern "js" fn dom_characterdata_get_owner_document(characterdata_self : CharacterData) -> @JsRuntime.Any =
+extern "js" fn dom_characterdata_get_owner_document(
+  characterdata_self : CharacterData,
+) -> @JsRuntime.Any =
   #| (characterdata_self) => characterdata_self.ownerDocument
 
 ///|
@@ -14253,7 +21157,10 @@ pub fn CharacterData::owner_document(self : CharacterData) -> Document? {
 }
 
 ///|
-extern "js" fn dom_characterdata_get_root_node(characterdata_self : CharacterData, composed : @JsRuntime.Any) -> Node =
+extern "js" fn dom_characterdata_get_root_node(
+  characterdata_self : CharacterData,
+  composed : @JsRuntime.Any,
+) -> Node =
   #| (characterdata_self, composed) => {
   #|   let _i;
   #|   if (composed !== undefined) (_i || (_i = {})).composed = composed;
@@ -14263,12 +21170,26 @@ extern "js" fn dom_characterdata_get_root_node(characterdata_self : CharacterDat
 ///|
 /// Calls `CharacterData.prototype.getRootNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/getRootNode
-pub fn CharacterData::get_root_node(self : CharacterData, composed? : Bool) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_characterdata_get_root_node(self, @JsRuntime.from_option_undef(composed))) }))
+pub fn CharacterData::get_root_node(
+  self : CharacterData,
+  composed? : Bool,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_characterdata_get_root_node(
+          self,
+          @JsRuntime.from_option_undef(composed),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_get_parent_node(characterdata_self : CharacterData) -> @JsRuntime.Any =
+extern "js" fn dom_characterdata_get_parent_node(
+  characterdata_self : CharacterData,
+) -> @JsRuntime.Any =
   #| (characterdata_self) => characterdata_self.parentNode
 
 ///|
@@ -14279,7 +21200,9 @@ pub fn CharacterData::parent_node(self : CharacterData) -> Node? {
 }
 
 ///|
-extern "js" fn dom_characterdata_get_parent_element(characterdata_self : CharacterData) -> @JsRuntime.Any =
+extern "js" fn dom_characterdata_get_parent_element(
+  characterdata_self : CharacterData,
+) -> @JsRuntime.Any =
   #| (characterdata_self) => characterdata_self.parentElement
 
 ///|
@@ -14290,18 +21213,28 @@ pub fn CharacterData::parent_element(self : CharacterData) -> Element? {
 }
 
 ///|
-extern "js" fn dom_characterdata_has_child_nodes(characterdata_self : CharacterData) -> Bool =
+extern "js" fn dom_characterdata_has_child_nodes(
+  characterdata_self : CharacterData,
+) -> Bool =
   #| (characterdata_self) => characterdata_self.hasChildNodes()
 
 ///|
 /// Calls `CharacterData.prototype.hasChildNodes()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/hasChildNodes
-pub fn CharacterData::has_child_nodes(self : CharacterData) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_characterdata_has_child_nodes(self)) }))
+pub fn CharacterData::has_child_nodes(
+  self : CharacterData,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_characterdata_has_child_nodes(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_get_child_nodes(characterdata_self : CharacterData) -> NodeList =
+extern "js" fn dom_characterdata_get_child_nodes(
+  characterdata_self : CharacterData,
+) -> NodeList =
   #| (characterdata_self) => characterdata_self.childNodes
 
 ///|
@@ -14312,7 +21245,9 @@ pub fn CharacterData::child_nodes(self : CharacterData) -> NodeList {
 }
 
 ///|
-extern "js" fn dom_characterdata_get_first_child(characterdata_self : CharacterData) -> @JsRuntime.Any =
+extern "js" fn dom_characterdata_get_first_child(
+  characterdata_self : CharacterData,
+) -> @JsRuntime.Any =
   #| (characterdata_self) => characterdata_self.firstChild
 
 ///|
@@ -14323,7 +21258,9 @@ pub fn CharacterData::first_child(self : CharacterData) -> Node? {
 }
 
 ///|
-extern "js" fn dom_characterdata_get_last_child(characterdata_self : CharacterData) -> @JsRuntime.Any =
+extern "js" fn dom_characterdata_get_last_child(
+  characterdata_self : CharacterData,
+) -> @JsRuntime.Any =
   #| (characterdata_self) => characterdata_self.lastChild
 
 ///|
@@ -14334,7 +21271,9 @@ pub fn CharacterData::last_child(self : CharacterData) -> Node? {
 }
 
 ///|
-extern "js" fn dom_characterdata_get_previous_sibling(characterdata_self : CharacterData) -> @JsRuntime.Any =
+extern "js" fn dom_characterdata_get_previous_sibling(
+  characterdata_self : CharacterData,
+) -> @JsRuntime.Any =
   #| (characterdata_self) => characterdata_self.previousSibling
 
 ///|
@@ -14345,7 +21284,9 @@ pub fn CharacterData::previous_sibling(self : CharacterData) -> Node? {
 }
 
 ///|
-extern "js" fn dom_characterdata_get_next_sibling(characterdata_self : CharacterData) -> @JsRuntime.Any =
+extern "js" fn dom_characterdata_get_next_sibling(
+  characterdata_self : CharacterData,
+) -> @JsRuntime.Any =
   #| (characterdata_self) => characterdata_self.nextSibling
 
 ///|
@@ -14356,7 +21297,9 @@ pub fn CharacterData::next_sibling(self : CharacterData) -> Node? {
 }
 
 ///|
-extern "js" fn dom_characterdata_get_node_value(characterdata_self : CharacterData) -> @JsRuntime.Any =
+extern "js" fn dom_characterdata_get_node_value(
+  characterdata_self : CharacterData,
+) -> @JsRuntime.Any =
   #| (characterdata_self) => characterdata_self.nodeValue
 
 ///|
@@ -14367,18 +21310,26 @@ pub fn CharacterData::node_value(self : CharacterData) -> String? {
 }
 
 ///|
-extern "js" fn dom_characterdata_set_node_value(characterdata_self : CharacterData, value : String) -> Unit =
+extern "js" fn dom_characterdata_set_node_value(
+  characterdata_self : CharacterData,
+  value : String,
+) -> Unit =
   #| (characterdata_self, value) => { characterdata_self.nodeValue = value; }
 
 ///|
 /// Sets `CharacterData.prototype.nodeValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/nodeValue
-pub fn CharacterData::set_node_value(self : CharacterData, value : String) -> Unit {
+pub fn CharacterData::set_node_value(
+  self : CharacterData,
+  value : String,
+) -> Unit {
   dom_characterdata_set_node_value(self, value)
 }
 
 ///|
-extern "js" fn dom_characterdata_get_text_content(characterdata_self : CharacterData) -> @JsRuntime.Any =
+extern "js" fn dom_characterdata_get_text_content(
+  characterdata_self : CharacterData,
+) -> @JsRuntime.Any =
   #| (characterdata_self) => characterdata_self.textContent
 
 ///|
@@ -14389,164 +21340,323 @@ pub fn CharacterData::text_content(self : CharacterData) -> String? {
 }
 
 ///|
-extern "js" fn dom_characterdata_set_text_content(characterdata_self : CharacterData, value : String) -> Unit =
+extern "js" fn dom_characterdata_set_text_content(
+  characterdata_self : CharacterData,
+  value : String,
+) -> Unit =
   #| (characterdata_self, value) => { characterdata_self.textContent = value; }
 
 ///|
 /// Sets `CharacterData.prototype.textContent`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/textContent
-pub fn CharacterData::set_text_content(self : CharacterData, value : String) -> Unit {
+pub fn CharacterData::set_text_content(
+  self : CharacterData,
+  value : String,
+) -> Unit {
   dom_characterdata_set_text_content(self, value)
 }
 
 ///|
-extern "js" fn dom_characterdata_normalize(characterdata_self : CharacterData) -> Unit =
+extern "js" fn dom_characterdata_normalize(
+  characterdata_self : CharacterData,
+) -> Unit =
   #| (characterdata_self) => characterdata_self.normalize()
 
 ///|
 /// Calls `CharacterData.prototype.normalize()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/normalize
-pub fn CharacterData::normalize(self : CharacterData) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_characterdata_normalize(self)
-    @JsRuntime.undefined()
-  }))
+pub fn CharacterData::normalize(
+  self : CharacterData,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_characterdata_normalize(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_clone_node(characterdata_self : CharacterData, subtree : @JsRuntime.Any) -> Node =
+extern "js" fn dom_characterdata_clone_node(
+  characterdata_self : CharacterData,
+  subtree : @JsRuntime.Any,
+) -> Node =
   #| (characterdata_self, subtree) => characterdata_self.cloneNode(subtree)
 
 ///|
 /// Calls `CharacterData.prototype.cloneNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/cloneNode
-pub fn CharacterData::clone_node(self : CharacterData, subtree? : Bool) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_characterdata_clone_node(self, @JsRuntime.from_option_undef(subtree))) }))
+pub fn CharacterData::clone_node(
+  self : CharacterData,
+  subtree? : Bool,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_characterdata_clone_node(
+          self,
+          @JsRuntime.from_option_undef(subtree),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_is_equal_node(characterdata_self : CharacterData, other_node : Node) -> Bool =
+extern "js" fn dom_characterdata_is_equal_node(
+  characterdata_self : CharacterData,
+  other_node : Node,
+) -> Bool =
   #| (characterdata_self, other_node) => characterdata_self.isEqualNode(other_node)
 
 ///|
 /// Calls `CharacterData.prototype.isEqualNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/isEqualNode
-pub fn CharacterData::is_equal_node(self : CharacterData, other_node : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_characterdata_is_equal_node(self, other_node)) }))
+pub fn CharacterData::is_equal_node(
+  self : CharacterData,
+  other_node : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_characterdata_is_equal_node(self, other_node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_is_same_node(characterdata_self : CharacterData, other_node : Node) -> Bool =
+extern "js" fn dom_characterdata_is_same_node(
+  characterdata_self : CharacterData,
+  other_node : Node,
+) -> Bool =
   #| (characterdata_self, other_node) => characterdata_self.isSameNode(other_node)
 
 ///|
 /// Calls `CharacterData.prototype.isSameNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/isSameNode
-pub fn CharacterData::is_same_node(self : CharacterData, other_node : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_characterdata_is_same_node(self, other_node)) }))
+pub fn CharacterData::is_same_node(
+  self : CharacterData,
+  other_node : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_characterdata_is_same_node(self, other_node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_compare_document_position(characterdata_self : CharacterData, other : Node) -> @JsRuntime.Any =
+extern "js" fn dom_characterdata_compare_document_position(
+  characterdata_self : CharacterData,
+  other : Node,
+) -> @JsRuntime.Any =
   #| (characterdata_self, other) => ((characterdata_self.compareDocumentPosition(other)) | 0)
 
 ///|
 /// Calls `CharacterData.prototype.compareDocumentPosition()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/compareDocumentPosition
-pub fn CharacterData::compare_document_position(self : CharacterData, other : Node) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_characterdata_compare_document_position(self, other)) })))
+pub fn CharacterData::compare_document_position(
+  self : CharacterData,
+  other : Node,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          dom_characterdata_compare_document_position(self, other),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_contains(characterdata_self : CharacterData, other : Node) -> Bool =
+extern "js" fn dom_characterdata_contains(
+  characterdata_self : CharacterData,
+  other : Node,
+) -> Bool =
   #| (characterdata_self, other) => characterdata_self.contains(other)
 
 ///|
 /// Calls `CharacterData.prototype.contains()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/contains
-pub fn CharacterData::contains(self : CharacterData, other : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_characterdata_contains(self, other)) }))
+pub fn CharacterData::contains(
+  self : CharacterData,
+  other : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_characterdata_contains(self, other))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_lookup_prefix(characterdata_self : CharacterData, namespace_ : String) -> @JsRuntime.Any =
+extern "js" fn dom_characterdata_lookup_prefix(
+  characterdata_self : CharacterData,
+  namespace_ : String,
+) -> @JsRuntime.Any =
   #| (characterdata_self, namespace_) => characterdata_self.lookupPrefix(namespace_)
 
 ///|
 /// Calls `CharacterData.prototype.lookupPrefix()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/lookupPrefix
-pub fn CharacterData::lookup_prefix(self : CharacterData, namespace_ : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_characterdata_lookup_prefix(self, namespace_)) })))
+pub fn CharacterData::lookup_prefix(
+  self : CharacterData,
+  namespace_ : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_characterdata_lookup_prefix(self, namespace_))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_lookup_namespace_uri(characterdata_self : CharacterData, prefix : String) -> @JsRuntime.Any =
+extern "js" fn dom_characterdata_lookup_namespace_uri(
+  characterdata_self : CharacterData,
+  prefix : String,
+) -> @JsRuntime.Any =
   #| (characterdata_self, prefix) => characterdata_self.lookupNamespaceURI(prefix)
 
 ///|
 /// Calls `CharacterData.prototype.lookupNamespaceURI()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/lookupNamespaceURI
-pub fn CharacterData::lookup_namespace_uri(self : CharacterData, prefix : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_characterdata_lookup_namespace_uri(self, prefix)) })))
+pub fn CharacterData::lookup_namespace_uri(
+  self : CharacterData,
+  prefix : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_characterdata_lookup_namespace_uri(self, prefix))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_is_default_namespace(characterdata_self : CharacterData, namespace_ : String) -> Bool =
+extern "js" fn dom_characterdata_is_default_namespace(
+  characterdata_self : CharacterData,
+  namespace_ : String,
+) -> Bool =
   #| (characterdata_self, namespace_) => characterdata_self.isDefaultNamespace(namespace_)
 
 ///|
 /// Calls `CharacterData.prototype.isDefaultNamespace()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/isDefaultNamespace
-pub fn CharacterData::is_default_namespace(self : CharacterData, namespace_ : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_characterdata_is_default_namespace(self, namespace_)) }))
+pub fn CharacterData::is_default_namespace(
+  self : CharacterData,
+  namespace_ : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_characterdata_is_default_namespace(self, namespace_),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_insert_before(characterdata_self : CharacterData, node : Node, child : Node) -> Node =
+extern "js" fn dom_characterdata_insert_before(
+  characterdata_self : CharacterData,
+  node : Node,
+  child : Node,
+) -> Node =
   #| (characterdata_self, node, child) => characterdata_self.insertBefore(node, child)
 
 ///|
 /// Calls `CharacterData.prototype.insertBefore()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/insertBefore
-pub fn CharacterData::insert_before(self : CharacterData, node : Node, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_characterdata_insert_before(self, node, child)) }))
+pub fn CharacterData::insert_before(
+  self : CharacterData,
+  node : Node,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_characterdata_insert_before(self, node, child))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_append_child(characterdata_self : CharacterData, node : Node) -> Node =
+extern "js" fn dom_characterdata_append_child(
+  characterdata_self : CharacterData,
+  node : Node,
+) -> Node =
   #| (characterdata_self, node) => characterdata_self.appendChild(node)
 
 ///|
 /// Calls `CharacterData.prototype.appendChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/appendChild
-pub fn CharacterData::append_child(self : CharacterData, node : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_characterdata_append_child(self, node)) }))
+pub fn CharacterData::append_child(
+  self : CharacterData,
+  node : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_characterdata_append_child(self, node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_replace_child(characterdata_self : CharacterData, node : Node, child : Node) -> Node =
+extern "js" fn dom_characterdata_replace_child(
+  characterdata_self : CharacterData,
+  node : Node,
+  child : Node,
+) -> Node =
   #| (characterdata_self, node, child) => characterdata_self.replaceChild(node, child)
 
 ///|
 /// Calls `CharacterData.prototype.replaceChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/replaceChild
-pub fn CharacterData::replace_child(self : CharacterData, node : Node, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_characterdata_replace_child(self, node, child)) }))
+pub fn CharacterData::replace_child(
+  self : CharacterData,
+  node : Node,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_characterdata_replace_child(self, node, child))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_remove_child(characterdata_self : CharacterData, child : Node) -> Node =
+extern "js" fn dom_characterdata_remove_child(
+  characterdata_self : CharacterData,
+  child : Node,
+) -> Node =
   #| (characterdata_self, child) => characterdata_self.removeChild(child)
 
 ///|
 /// Calls `CharacterData.prototype.removeChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/removeChild
-pub fn CharacterData::remove_child(self : CharacterData, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_characterdata_remove_child(self, child)) }))
+pub fn CharacterData::remove_child(
+  self : CharacterData,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_characterdata_remove_child(self, child))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_add_event_listener(characterdata_self : CharacterData, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_characterdata_add_event_listener(
+  characterdata_self : CharacterData,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (characterdata_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -14559,15 +21669,38 @@ extern "js" fn dom_characterdata_add_event_listener(characterdata_self : Charact
 ///|
 /// Calls `CharacterData.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/addEventListener
-pub fn CharacterData::add_event_listener(self : CharacterData, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_characterdata_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn CharacterData::add_event_listener(
+  self : CharacterData,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_characterdata_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_remove_event_listener(characterdata_self : CharacterData, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_characterdata_remove_event_listener(
+  characterdata_self : CharacterData,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (characterdata_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -14577,22 +21710,44 @@ extern "js" fn dom_characterdata_remove_event_listener(characterdata_self : Char
 ///|
 /// Calls `CharacterData.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/removeEventListener
-pub fn CharacterData::remove_event_listener(self : CharacterData, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_characterdata_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn CharacterData::remove_event_listener(
+  self : CharacterData,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_characterdata_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_characterdata_dispatch_event(characterdata_self : CharacterData, event : @Event.Event) -> Bool =
+extern "js" fn dom_characterdata_dispatch_event(
+  characterdata_self : CharacterData,
+  event : @Event.Event,
+) -> Bool =
   #| (characterdata_self, event) => characterdata_self.dispatchEvent(event)
 
 ///|
 /// Calls `CharacterData.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/dispatchEvent
-pub fn CharacterData::dispatch_event(self : CharacterData, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_characterdata_dispatch_event(self, event)) }))
+pub fn CharacterData::dispatch_event(
+  self : CharacterData,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_characterdata_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -14609,7 +21764,9 @@ pub fn DOMStringList::as_any(self : DOMStringList) -> @JsRuntime.Any = "%identit
 ///|
 /// `DOMStringList` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMStringList
-pub impl @JsRuntime.JsValue for DOMStringList with as_any(self : DOMStringList) {
+pub impl @JsRuntime.JsValue for DOMStringList with fn as_any(
+  self : DOMStringList,
+) {
   self.as_any()
 }
 
@@ -14630,37 +21787,52 @@ pub fn[S : @JsRuntime.JsValue] DOMStringList::cast(value : S) -> DOMStringList? 
 }
 
 ///|
-extern "js" fn dom_domstringlist_get_length(domstringlist_self : DOMStringList) -> @JsRuntime.Any =
+extern "js" fn dom_domstringlist_get_length(
+  domstringlist_self : DOMStringList,
+) -> @JsRuntime.Any =
   #| (domstringlist_self) => ((domstringlist_self.length) | 0)
 
 ///|
 /// Reads `DOMStringList.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMStringList/length
-pub fn DOMStringList::length(self : DOMStringList) -> Int {
+pub fn DOMStringList::length(self : DOMStringList) -> Int32 {
   @JsRuntime.to_int32(dom_domstringlist_get_length(self))
 }
 
 ///|
-extern "js" fn dom_domstringlist_idx_item(domstringlist_self : DOMStringList, index : Int) -> @JsRuntime.Any =
+extern "js" fn dom_domstringlist_idx_item(
+  domstringlist_self : DOMStringList,
+  index : Int32,
+) -> @JsRuntime.Any =
   #| (domstringlist_self, index) => domstringlist_self.item(index)
 
 ///|
 /// Calls `DOMStringList.prototype.item()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMStringList/item
 #alias("_[_]")
-pub fn DOMStringList::item(self : DOMStringList, index : Int) -> String? {
+pub fn DOMStringList::item(self : DOMStringList, index : Int32) -> String? {
   @JsRuntime.identity_option(dom_domstringlist_idx_item(self, index))
 }
 
 ///|
-extern "js" fn dom_domstringlist_contains(domstringlist_self : DOMStringList, string : String) -> Bool =
+extern "js" fn dom_domstringlist_contains(
+  domstringlist_self : DOMStringList,
+  string : String,
+) -> Bool =
   #| (domstringlist_self, string) => domstringlist_self.contains(string)
 
 ///|
 /// Calls `DOMStringList.prototype.contains()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DOMStringList/contains
-pub fn DOMStringList::contains(self : DOMStringList, string : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_domstringlist_contains(self, string)) }))
+pub fn DOMStringList::contains(
+  self : DOMStringList,
+  string : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_domstringlist_contains(self, string))
+    }),
+  )
 }
 
 ///|
@@ -14677,7 +21849,9 @@ pub fn HTMLCollection::as_any(self : HTMLCollection) -> @JsRuntime.Any = "%ident
 ///|
 /// `HTMLCollection` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCollection
-pub impl @JsRuntime.JsValue for HTMLCollection with as_any(self : HTMLCollection) {
+pub impl @JsRuntime.JsValue for HTMLCollection with fn as_any(
+  self : HTMLCollection,
+) {
   self.as_any()
 }
 
@@ -14688,7 +21862,9 @@ extern "js" fn dom_htmlcollection_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof HTMLCollection` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCollection
-pub fn[S : @JsRuntime.JsValue] HTMLCollection::cast(value : S) -> HTMLCollection? {
+pub fn[S : @JsRuntime.JsValue] HTMLCollection::cast(
+  value : S,
+) -> HTMLCollection? {
   let raw = value.as_any()
   if dom_htmlcollection_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -14698,37 +21874,54 @@ pub fn[S : @JsRuntime.JsValue] HTMLCollection::cast(value : S) -> HTMLCollection
 }
 
 ///|
-extern "js" fn dom_htmlcollection_get_length(htmlcollection_self : HTMLCollection) -> @JsRuntime.Any =
+extern "js" fn dom_htmlcollection_get_length(
+  htmlcollection_self : HTMLCollection,
+) -> @JsRuntime.Any =
   #| (htmlcollection_self) => ((htmlcollection_self.length) | 0)
 
 ///|
 /// Reads `HTMLCollection.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCollection/length
-pub fn HTMLCollection::length(self : HTMLCollection) -> Int {
+pub fn HTMLCollection::length(self : HTMLCollection) -> Int32 {
   @JsRuntime.to_int32(dom_htmlcollection_get_length(self))
 }
 
 ///|
-extern "js" fn dom_htmlcollection_idx_item(htmlcollection_self : HTMLCollection, index : Int) -> @JsRuntime.Any =
+extern "js" fn dom_htmlcollection_idx_item(
+  htmlcollection_self : HTMLCollection,
+  index : Int32,
+) -> @JsRuntime.Any =
   #| (htmlcollection_self, index) => htmlcollection_self.item(index)
 
 ///|
 /// Calls `HTMLCollection.prototype.item()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCollection/item
 #alias("_[_]")
-pub fn HTMLCollection::item(self : HTMLCollection, index : Int) -> Element? {
+pub fn HTMLCollection::item(self : HTMLCollection, index : Int32) -> Element? {
   @JsRuntime.identity_option(dom_htmlcollection_idx_item(self, index))
 }
 
 ///|
-extern "js" fn dom_htmlcollection_named_item(htmlcollection_self : HTMLCollection, name : String) -> @JsRuntime.Any =
+extern "js" fn dom_htmlcollection_named_item(
+  htmlcollection_self : HTMLCollection,
+  name : String,
+) -> @JsRuntime.Any =
   #| (htmlcollection_self, name) => htmlcollection_self.namedItem(name)
 
 ///|
 /// Calls `HTMLCollection.prototype.namedItem()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCollection/namedItem
-pub fn HTMLCollection::named_item(self : HTMLCollection, name : String) -> Element? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_htmlcollection_named_item(self, name)) })))
+pub fn HTMLCollection::named_item(
+  self : HTMLCollection,
+  name : String,
+) -> Element? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_htmlcollection_named_item(self, name))
+      }),
+    ),
+  )
 }
 
 ///|
@@ -14745,7 +21938,9 @@ pub fn MutationRecord::as_any(self : MutationRecord) -> @JsRuntime.Any = "%ident
 ///|
 /// `MutationRecord` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord
-pub impl @JsRuntime.JsValue for MutationRecord with as_any(self : MutationRecord) {
+pub impl @JsRuntime.JsValue for MutationRecord with fn as_any(
+  self : MutationRecord,
+) {
   self.as_any()
 }
 
@@ -14756,7 +21951,9 @@ extern "js" fn dom_mutationrecord_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof MutationRecord` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord
-pub fn[S : @JsRuntime.JsValue] MutationRecord::cast(value : S) -> MutationRecord? {
+pub fn[S : @JsRuntime.JsValue] MutationRecord::cast(
+  value : S,
+) -> MutationRecord? {
   let raw = value.as_any()
   if dom_mutationrecord_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -14766,7 +21963,9 @@ pub fn[S : @JsRuntime.JsValue] MutationRecord::cast(value : S) -> MutationRecord
 }
 
 ///|
-extern "js" fn dom_mutationrecord_get_type_(mutationrecord_self : MutationRecord) -> String =
+extern "js" fn dom_mutationrecord_get_type_(
+  mutationrecord_self : MutationRecord,
+) -> String =
   #| (mutationrecord_self) => mutationrecord_self.type
 
 ///|
@@ -14777,7 +21976,9 @@ pub fn MutationRecord::type_(self : MutationRecord) -> String {
 }
 
 ///|
-extern "js" fn dom_mutationrecord_get_target(mutationrecord_self : MutationRecord) -> Node =
+extern "js" fn dom_mutationrecord_get_target(
+  mutationrecord_self : MutationRecord,
+) -> Node =
   #| (mutationrecord_self) => mutationrecord_self.target
 
 ///|
@@ -14788,7 +21989,9 @@ pub fn MutationRecord::target(self : MutationRecord) -> Node {
 }
 
 ///|
-extern "js" fn dom_mutationrecord_get_added_nodes(mutationrecord_self : MutationRecord) -> NodeList =
+extern "js" fn dom_mutationrecord_get_added_nodes(
+  mutationrecord_self : MutationRecord,
+) -> NodeList =
   #| (mutationrecord_self) => mutationrecord_self.addedNodes
 
 ///|
@@ -14799,7 +22002,9 @@ pub fn MutationRecord::added_nodes(self : MutationRecord) -> NodeList {
 }
 
 ///|
-extern "js" fn dom_mutationrecord_get_removed_nodes(mutationrecord_self : MutationRecord) -> NodeList =
+extern "js" fn dom_mutationrecord_get_removed_nodes(
+  mutationrecord_self : MutationRecord,
+) -> NodeList =
   #| (mutationrecord_self) => mutationrecord_self.removedNodes
 
 ///|
@@ -14810,7 +22015,9 @@ pub fn MutationRecord::removed_nodes(self : MutationRecord) -> NodeList {
 }
 
 ///|
-extern "js" fn dom_mutationrecord_get_previous_sibling(mutationrecord_self : MutationRecord) -> @JsRuntime.Any =
+extern "js" fn dom_mutationrecord_get_previous_sibling(
+  mutationrecord_self : MutationRecord,
+) -> @JsRuntime.Any =
   #| (mutationrecord_self) => mutationrecord_self.previousSibling
 
 ///|
@@ -14821,7 +22028,9 @@ pub fn MutationRecord::previous_sibling(self : MutationRecord) -> Node? {
 }
 
 ///|
-extern "js" fn dom_mutationrecord_get_next_sibling(mutationrecord_self : MutationRecord) -> @JsRuntime.Any =
+extern "js" fn dom_mutationrecord_get_next_sibling(
+  mutationrecord_self : MutationRecord,
+) -> @JsRuntime.Any =
   #| (mutationrecord_self) => mutationrecord_self.nextSibling
 
 ///|
@@ -14832,7 +22041,9 @@ pub fn MutationRecord::next_sibling(self : MutationRecord) -> Node? {
 }
 
 ///|
-extern "js" fn dom_mutationrecord_get_attribute_name(mutationrecord_self : MutationRecord) -> @JsRuntime.Any =
+extern "js" fn dom_mutationrecord_get_attribute_name(
+  mutationrecord_self : MutationRecord,
+) -> @JsRuntime.Any =
   #| (mutationrecord_self) => mutationrecord_self.attributeName
 
 ///|
@@ -14843,7 +22054,9 @@ pub fn MutationRecord::attribute_name(self : MutationRecord) -> String? {
 }
 
 ///|
-extern "js" fn dom_mutationrecord_get_attribute_namespace(mutationrecord_self : MutationRecord) -> @JsRuntime.Any =
+extern "js" fn dom_mutationrecord_get_attribute_namespace(
+  mutationrecord_self : MutationRecord,
+) -> @JsRuntime.Any =
   #| (mutationrecord_self) => mutationrecord_self.attributeNamespace
 
 ///|
@@ -14854,7 +22067,9 @@ pub fn MutationRecord::attribute_namespace(self : MutationRecord) -> String? {
 }
 
 ///|
-extern "js" fn dom_mutationrecord_get_old_value(mutationrecord_self : MutationRecord) -> @JsRuntime.Any =
+extern "js" fn dom_mutationrecord_get_old_value(
+  mutationrecord_self : MutationRecord,
+) -> @JsRuntime.Any =
   #| (mutationrecord_self) => mutationrecord_self.oldValue
 
 ///|
@@ -14878,7 +22093,9 @@ pub fn DocumentFragment::as_any(self : DocumentFragment) -> @JsRuntime.Any = "%i
 ///|
 /// `DocumentFragment` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment
-pub impl @JsRuntime.JsValue for DocumentFragment with as_any(self : DocumentFragment) {
+pub impl @JsRuntime.JsValue for DocumentFragment with fn as_any(
+  self : DocumentFragment,
+) {
   self.as_any()
 }
 
@@ -14890,20 +22107,31 @@ pub fn DocumentFragment::as_node(self : DocumentFragment) -> Node = "%identity"
 ///|
 /// `DocumentFragment` inherits from `Node`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment
-pub impl IsNode for DocumentFragment with as_node(self : DocumentFragment) {
+pub impl IsNode for DocumentFragment with fn as_node(self : DocumentFragment) {
   @JsRuntime.from_any(self.as_any())
 }
 
 ///|
 /// Upcast to `EventTarget` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment
-pub fn DocumentFragment::as_event_target(self : DocumentFragment) -> @Event.EventTarget = "%identity"
+pub fn DocumentFragment::as_event_target(
+  self : DocumentFragment,
+) -> @Event.EventTarget = "%identity"
 
 ///|
 /// Subscribe to `type_` events on this `DocumentFragment` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment
-pub fn DocumentFragment::on(self : DocumentFragment, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn DocumentFragment::on(
+  self : DocumentFragment,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -14919,7 +22147,9 @@ extern "js" fn dom_documentfragment_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof DocumentFragment` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment
-pub fn[S : @JsRuntime.JsValue] DocumentFragment::cast(value : S) -> DocumentFragment? {
+pub fn[S : @JsRuntime.JsValue] DocumentFragment::cast(
+  value : S,
+) -> DocumentFragment? {
   let raw = value.as_any()
   if dom_documentfragment_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -14938,22 +22168,40 @@ extern "js" fn dom_documentfragment_new() -> DocumentFragment =
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/DocumentFragment
 pub fn DocumentFragment::new() -> DocumentFragment raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documentfragment_new()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documentfragment_new()) }),
+  )
 }
 
 ///|
-extern "js" fn dom_documentfragment_get_element_by_id(documentfragment_self : DocumentFragment, element_id : String) -> @JsRuntime.Any =
+extern "js" fn dom_documentfragment_get_element_by_id(
+  documentfragment_self : DocumentFragment,
+  element_id : String,
+) -> @JsRuntime.Any =
   #| (documentfragment_self, element_id) => documentfragment_self.getElementById(element_id)
 
 ///|
 /// Calls `DocumentFragment.prototype.getElementById()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/getElementById
-pub fn DocumentFragment::get_element_by_id(self : DocumentFragment, element_id : String) -> Element? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documentfragment_get_element_by_id(self, element_id)) })))
+pub fn DocumentFragment::get_element_by_id(
+  self : DocumentFragment,
+  element_id : String,
+) -> Element? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          dom_documentfragment_get_element_by_id(self, element_id),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_documentfragment_get_children(documentfragment_self : DocumentFragment) -> HTMLCollection =
+extern "js" fn dom_documentfragment_get_children(
+  documentfragment_self : DocumentFragment,
+) -> HTMLCollection =
   #| (documentfragment_self) => documentfragment_self.children
 
 ///|
@@ -14964,129 +22212,210 @@ pub fn DocumentFragment::children(self : DocumentFragment) -> HTMLCollection {
 }
 
 ///|
-extern "js" fn dom_documentfragment_get_first_element_child(documentfragment_self : DocumentFragment) -> @JsRuntime.Any =
+extern "js" fn dom_documentfragment_get_first_element_child(
+  documentfragment_self : DocumentFragment,
+) -> @JsRuntime.Any =
   #| (documentfragment_self) => documentfragment_self.firstElementChild
 
 ///|
 /// Reads `DocumentFragment.prototype.firstElementChild`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/firstElementChild
-pub fn DocumentFragment::first_element_child(self : DocumentFragment) -> Element? {
+pub fn DocumentFragment::first_element_child(
+  self : DocumentFragment,
+) -> Element? {
   @JsRuntime.identity_option(dom_documentfragment_get_first_element_child(self))
 }
 
 ///|
-extern "js" fn dom_documentfragment_get_last_element_child(documentfragment_self : DocumentFragment) -> @JsRuntime.Any =
+extern "js" fn dom_documentfragment_get_last_element_child(
+  documentfragment_self : DocumentFragment,
+) -> @JsRuntime.Any =
   #| (documentfragment_self) => documentfragment_self.lastElementChild
 
 ///|
 /// Reads `DocumentFragment.prototype.lastElementChild`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/lastElementChild
-pub fn DocumentFragment::last_element_child(self : DocumentFragment) -> Element? {
+pub fn DocumentFragment::last_element_child(
+  self : DocumentFragment,
+) -> Element? {
   @JsRuntime.identity_option(dom_documentfragment_get_last_element_child(self))
 }
 
 ///|
-extern "js" fn dom_documentfragment_get_child_element_count(documentfragment_self : DocumentFragment) -> @JsRuntime.Any =
+extern "js" fn dom_documentfragment_get_child_element_count(
+  documentfragment_self : DocumentFragment,
+) -> @JsRuntime.Any =
   #| (documentfragment_self) => ((documentfragment_self.childElementCount) | 0)
 
 ///|
 /// Reads `DocumentFragment.prototype.childElementCount`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/childElementCount
-pub fn DocumentFragment::child_element_count(self : DocumentFragment) -> Int {
+pub fn DocumentFragment::child_element_count(self : DocumentFragment) -> Int32 {
   @JsRuntime.to_int32(dom_documentfragment_get_child_element_count(self))
 }
 
 ///|
-extern "js" fn dom_documentfragment_prepend(documentfragment_self : DocumentFragment, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_documentfragment_prepend(
+  documentfragment_self : DocumentFragment,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (documentfragment_self, nodes) => documentfragment_self.prepend(...nodes)
 
 ///|
 /// Calls `DocumentFragment.prototype.prepend()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/prepend
-pub fn DocumentFragment::prepend(self : DocumentFragment, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_documentfragment_prepend(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn DocumentFragment::prepend(
+  self : DocumentFragment,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_documentfragment_prepend(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documentfragment_append(documentfragment_self : DocumentFragment, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_documentfragment_append(
+  documentfragment_self : DocumentFragment,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (documentfragment_self, nodes) => documentfragment_self.append(...nodes)
 
 ///|
 /// Calls `DocumentFragment.prototype.append()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/append
-pub fn DocumentFragment::append(self : DocumentFragment, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_documentfragment_append(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn DocumentFragment::append(
+  self : DocumentFragment,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_documentfragment_append(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documentfragment_replace_children(documentfragment_self : DocumentFragment, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_documentfragment_replace_children(
+  documentfragment_self : DocumentFragment,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (documentfragment_self, nodes) => documentfragment_self.replaceChildren(...nodes)
 
 ///|
 /// Calls `DocumentFragment.prototype.replaceChildren()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/replaceChildren
-pub fn DocumentFragment::replace_children(self : DocumentFragment, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_documentfragment_replace_children(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn DocumentFragment::replace_children(
+  self : DocumentFragment,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_documentfragment_replace_children(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documentfragment_move_before(documentfragment_self : DocumentFragment, node : Node, child : Node) -> Unit =
+extern "js" fn dom_documentfragment_move_before(
+  documentfragment_self : DocumentFragment,
+  node : Node,
+  child : Node,
+) -> Unit =
   #| (documentfragment_self, node, child) => documentfragment_self.moveBefore(node, child)
 
 ///|
 /// Calls `DocumentFragment.prototype.moveBefore()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/moveBefore
-pub fn DocumentFragment::move_before(self : DocumentFragment, node : Node, child : Node) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_documentfragment_move_before(self, node, child)
-    @JsRuntime.undefined()
-  }))
+pub fn DocumentFragment::move_before(
+  self : DocumentFragment,
+  node : Node,
+  child : Node,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_documentfragment_move_before(self, node, child)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documentfragment_query_selector(documentfragment_self : DocumentFragment, selectors : String) -> @JsRuntime.Any =
+extern "js" fn dom_documentfragment_query_selector(
+  documentfragment_self : DocumentFragment,
+  selectors : String,
+) -> @JsRuntime.Any =
   #| (documentfragment_self, selectors) => documentfragment_self.querySelector(selectors)
 
 ///|
 /// Calls `DocumentFragment.prototype.querySelector()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/querySelector
-pub fn DocumentFragment::query_selector(self : DocumentFragment, selectors : String) -> Element? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documentfragment_query_selector(self, selectors)) })))
+pub fn DocumentFragment::query_selector(
+  self : DocumentFragment,
+  selectors : String,
+) -> Element? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_documentfragment_query_selector(self, selectors))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_documentfragment_query_selector_all(documentfragment_self : DocumentFragment, selectors : String) -> NodeList =
+extern "js" fn dom_documentfragment_query_selector_all(
+  documentfragment_self : DocumentFragment,
+  selectors : String,
+) -> NodeList =
   #| (documentfragment_self, selectors) => documentfragment_self.querySelectorAll(selectors)
 
 ///|
 /// Calls `DocumentFragment.prototype.querySelectorAll()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/querySelectorAll
-pub fn DocumentFragment::query_selector_all(self : DocumentFragment, selectors : String) -> NodeList raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documentfragment_query_selector_all(self, selectors)) }))
+pub fn DocumentFragment::query_selector_all(
+  self : DocumentFragment,
+  selectors : String,
+) -> NodeList raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_documentfragment_query_selector_all(self, selectors),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documentfragment_get_node_type(documentfragment_self : DocumentFragment) -> @JsRuntime.Any =
+extern "js" fn dom_documentfragment_get_node_type(
+  documentfragment_self : DocumentFragment,
+) -> @JsRuntime.Any =
   #| (documentfragment_self) => ((documentfragment_self.nodeType) | 0)
 
 ///|
 /// Reads `DocumentFragment.prototype.nodeType`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/nodeType
-pub fn DocumentFragment::node_type(self : DocumentFragment) -> Int {
+pub fn DocumentFragment::node_type(self : DocumentFragment) -> Int32 {
   @JsRuntime.to_int32(dom_documentfragment_get_node_type(self))
 }
 
 ///|
-extern "js" fn dom_documentfragment_get_node_name(documentfragment_self : DocumentFragment) -> String =
+extern "js" fn dom_documentfragment_get_node_name(
+  documentfragment_self : DocumentFragment,
+) -> String =
   #| (documentfragment_self) => documentfragment_self.nodeName
 
 ///|
@@ -15097,7 +22426,9 @@ pub fn DocumentFragment::node_name(self : DocumentFragment) -> String {
 }
 
 ///|
-extern "js" fn dom_documentfragment_get_base_uri(documentfragment_self : DocumentFragment) -> String =
+extern "js" fn dom_documentfragment_get_base_uri(
+  documentfragment_self : DocumentFragment,
+) -> String =
   #| (documentfragment_self) => documentfragment_self.baseURI
 
 ///|
@@ -15108,7 +22439,9 @@ pub fn DocumentFragment::base_uri(self : DocumentFragment) -> String {
 }
 
 ///|
-extern "js" fn dom_documentfragment_get_is_connected(documentfragment_self : DocumentFragment) -> Bool =
+extern "js" fn dom_documentfragment_get_is_connected(
+  documentfragment_self : DocumentFragment,
+) -> Bool =
   #| (documentfragment_self) => documentfragment_self.isConnected
 
 ///|
@@ -15119,7 +22452,9 @@ pub fn DocumentFragment::is_connected(self : DocumentFragment) -> Bool {
 }
 
 ///|
-extern "js" fn dom_documentfragment_get_owner_document(documentfragment_self : DocumentFragment) -> @JsRuntime.Any =
+extern "js" fn dom_documentfragment_get_owner_document(
+  documentfragment_self : DocumentFragment,
+) -> @JsRuntime.Any =
   #| (documentfragment_self) => documentfragment_self.ownerDocument
 
 ///|
@@ -15130,7 +22465,10 @@ pub fn DocumentFragment::owner_document(self : DocumentFragment) -> Document? {
 }
 
 ///|
-extern "js" fn dom_documentfragment_get_root_node(documentfragment_self : DocumentFragment, composed : @JsRuntime.Any) -> Node =
+extern "js" fn dom_documentfragment_get_root_node(
+  documentfragment_self : DocumentFragment,
+  composed : @JsRuntime.Any,
+) -> Node =
   #| (documentfragment_self, composed) => {
   #|   let _i;
   #|   if (composed !== undefined) (_i || (_i = {})).composed = composed;
@@ -15140,12 +22478,26 @@ extern "js" fn dom_documentfragment_get_root_node(documentfragment_self : Docume
 ///|
 /// Calls `DocumentFragment.prototype.getRootNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/getRootNode
-pub fn DocumentFragment::get_root_node(self : DocumentFragment, composed? : Bool) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documentfragment_get_root_node(self, @JsRuntime.from_option_undef(composed))) }))
+pub fn DocumentFragment::get_root_node(
+  self : DocumentFragment,
+  composed? : Bool,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_documentfragment_get_root_node(
+          self,
+          @JsRuntime.from_option_undef(composed),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documentfragment_get_parent_node(documentfragment_self : DocumentFragment) -> @JsRuntime.Any =
+extern "js" fn dom_documentfragment_get_parent_node(
+  documentfragment_self : DocumentFragment,
+) -> @JsRuntime.Any =
   #| (documentfragment_self) => documentfragment_self.parentNode
 
 ///|
@@ -15156,7 +22508,9 @@ pub fn DocumentFragment::parent_node(self : DocumentFragment) -> Node? {
 }
 
 ///|
-extern "js" fn dom_documentfragment_get_parent_element(documentfragment_self : DocumentFragment) -> @JsRuntime.Any =
+extern "js" fn dom_documentfragment_get_parent_element(
+  documentfragment_self : DocumentFragment,
+) -> @JsRuntime.Any =
   #| (documentfragment_self) => documentfragment_self.parentElement
 
 ///|
@@ -15167,18 +22521,28 @@ pub fn DocumentFragment::parent_element(self : DocumentFragment) -> Element? {
 }
 
 ///|
-extern "js" fn dom_documentfragment_has_child_nodes(documentfragment_self : DocumentFragment) -> Bool =
+extern "js" fn dom_documentfragment_has_child_nodes(
+  documentfragment_self : DocumentFragment,
+) -> Bool =
   #| (documentfragment_self) => documentfragment_self.hasChildNodes()
 
 ///|
 /// Calls `DocumentFragment.prototype.hasChildNodes()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/hasChildNodes
-pub fn DocumentFragment::has_child_nodes(self : DocumentFragment) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documentfragment_has_child_nodes(self)) }))
+pub fn DocumentFragment::has_child_nodes(
+  self : DocumentFragment,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_documentfragment_has_child_nodes(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documentfragment_get_child_nodes(documentfragment_self : DocumentFragment) -> NodeList =
+extern "js" fn dom_documentfragment_get_child_nodes(
+  documentfragment_self : DocumentFragment,
+) -> NodeList =
   #| (documentfragment_self) => documentfragment_self.childNodes
 
 ///|
@@ -15189,7 +22553,9 @@ pub fn DocumentFragment::child_nodes(self : DocumentFragment) -> NodeList {
 }
 
 ///|
-extern "js" fn dom_documentfragment_get_first_child(documentfragment_self : DocumentFragment) -> @JsRuntime.Any =
+extern "js" fn dom_documentfragment_get_first_child(
+  documentfragment_self : DocumentFragment,
+) -> @JsRuntime.Any =
   #| (documentfragment_self) => documentfragment_self.firstChild
 
 ///|
@@ -15200,7 +22566,9 @@ pub fn DocumentFragment::first_child(self : DocumentFragment) -> Node? {
 }
 
 ///|
-extern "js" fn dom_documentfragment_get_last_child(documentfragment_self : DocumentFragment) -> @JsRuntime.Any =
+extern "js" fn dom_documentfragment_get_last_child(
+  documentfragment_self : DocumentFragment,
+) -> @JsRuntime.Any =
   #| (documentfragment_self) => documentfragment_self.lastChild
 
 ///|
@@ -15211,7 +22579,9 @@ pub fn DocumentFragment::last_child(self : DocumentFragment) -> Node? {
 }
 
 ///|
-extern "js" fn dom_documentfragment_get_previous_sibling(documentfragment_self : DocumentFragment) -> @JsRuntime.Any =
+extern "js" fn dom_documentfragment_get_previous_sibling(
+  documentfragment_self : DocumentFragment,
+) -> @JsRuntime.Any =
   #| (documentfragment_self) => documentfragment_self.previousSibling
 
 ///|
@@ -15222,7 +22592,9 @@ pub fn DocumentFragment::previous_sibling(self : DocumentFragment) -> Node? {
 }
 
 ///|
-extern "js" fn dom_documentfragment_get_next_sibling(documentfragment_self : DocumentFragment) -> @JsRuntime.Any =
+extern "js" fn dom_documentfragment_get_next_sibling(
+  documentfragment_self : DocumentFragment,
+) -> @JsRuntime.Any =
   #| (documentfragment_self) => documentfragment_self.nextSibling
 
 ///|
@@ -15233,7 +22605,9 @@ pub fn DocumentFragment::next_sibling(self : DocumentFragment) -> Node? {
 }
 
 ///|
-extern "js" fn dom_documentfragment_get_node_value(documentfragment_self : DocumentFragment) -> @JsRuntime.Any =
+extern "js" fn dom_documentfragment_get_node_value(
+  documentfragment_self : DocumentFragment,
+) -> @JsRuntime.Any =
   #| (documentfragment_self) => documentfragment_self.nodeValue
 
 ///|
@@ -15244,18 +22618,26 @@ pub fn DocumentFragment::node_value(self : DocumentFragment) -> String? {
 }
 
 ///|
-extern "js" fn dom_documentfragment_set_node_value(documentfragment_self : DocumentFragment, value : String) -> Unit =
+extern "js" fn dom_documentfragment_set_node_value(
+  documentfragment_self : DocumentFragment,
+  value : String,
+) -> Unit =
   #| (documentfragment_self, value) => { documentfragment_self.nodeValue = value; }
 
 ///|
 /// Sets `DocumentFragment.prototype.nodeValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/nodeValue
-pub fn DocumentFragment::set_node_value(self : DocumentFragment, value : String) -> Unit {
+pub fn DocumentFragment::set_node_value(
+  self : DocumentFragment,
+  value : String,
+) -> Unit {
   dom_documentfragment_set_node_value(self, value)
 }
 
 ///|
-extern "js" fn dom_documentfragment_get_text_content(documentfragment_self : DocumentFragment) -> @JsRuntime.Any =
+extern "js" fn dom_documentfragment_get_text_content(
+  documentfragment_self : DocumentFragment,
+) -> @JsRuntime.Any =
   #| (documentfragment_self) => documentfragment_self.textContent
 
 ///|
@@ -15266,164 +22648,325 @@ pub fn DocumentFragment::text_content(self : DocumentFragment) -> String? {
 }
 
 ///|
-extern "js" fn dom_documentfragment_set_text_content(documentfragment_self : DocumentFragment, value : String) -> Unit =
+extern "js" fn dom_documentfragment_set_text_content(
+  documentfragment_self : DocumentFragment,
+  value : String,
+) -> Unit =
   #| (documentfragment_self, value) => { documentfragment_self.textContent = value; }
 
 ///|
 /// Sets `DocumentFragment.prototype.textContent`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/textContent
-pub fn DocumentFragment::set_text_content(self : DocumentFragment, value : String) -> Unit {
+pub fn DocumentFragment::set_text_content(
+  self : DocumentFragment,
+  value : String,
+) -> Unit {
   dom_documentfragment_set_text_content(self, value)
 }
 
 ///|
-extern "js" fn dom_documentfragment_normalize(documentfragment_self : DocumentFragment) -> Unit =
+extern "js" fn dom_documentfragment_normalize(
+  documentfragment_self : DocumentFragment,
+) -> Unit =
   #| (documentfragment_self) => documentfragment_self.normalize()
 
 ///|
 /// Calls `DocumentFragment.prototype.normalize()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/normalize
-pub fn DocumentFragment::normalize(self : DocumentFragment) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_documentfragment_normalize(self)
-    @JsRuntime.undefined()
-  }))
+pub fn DocumentFragment::normalize(
+  self : DocumentFragment,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_documentfragment_normalize(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documentfragment_clone_node(documentfragment_self : DocumentFragment, subtree : @JsRuntime.Any) -> Node =
+extern "js" fn dom_documentfragment_clone_node(
+  documentfragment_self : DocumentFragment,
+  subtree : @JsRuntime.Any,
+) -> Node =
   #| (documentfragment_self, subtree) => documentfragment_self.cloneNode(subtree)
 
 ///|
 /// Calls `DocumentFragment.prototype.cloneNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/cloneNode
-pub fn DocumentFragment::clone_node(self : DocumentFragment, subtree? : Bool) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documentfragment_clone_node(self, @JsRuntime.from_option_undef(subtree))) }))
+pub fn DocumentFragment::clone_node(
+  self : DocumentFragment,
+  subtree? : Bool,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_documentfragment_clone_node(
+          self,
+          @JsRuntime.from_option_undef(subtree),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documentfragment_is_equal_node(documentfragment_self : DocumentFragment, other_node : Node) -> Bool =
+extern "js" fn dom_documentfragment_is_equal_node(
+  documentfragment_self : DocumentFragment,
+  other_node : Node,
+) -> Bool =
   #| (documentfragment_self, other_node) => documentfragment_self.isEqualNode(other_node)
 
 ///|
 /// Calls `DocumentFragment.prototype.isEqualNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/isEqualNode
-pub fn DocumentFragment::is_equal_node(self : DocumentFragment, other_node : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documentfragment_is_equal_node(self, other_node)) }))
+pub fn DocumentFragment::is_equal_node(
+  self : DocumentFragment,
+  other_node : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_documentfragment_is_equal_node(self, other_node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documentfragment_is_same_node(documentfragment_self : DocumentFragment, other_node : Node) -> Bool =
+extern "js" fn dom_documentfragment_is_same_node(
+  documentfragment_self : DocumentFragment,
+  other_node : Node,
+) -> Bool =
   #| (documentfragment_self, other_node) => documentfragment_self.isSameNode(other_node)
 
 ///|
 /// Calls `DocumentFragment.prototype.isSameNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/isSameNode
-pub fn DocumentFragment::is_same_node(self : DocumentFragment, other_node : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documentfragment_is_same_node(self, other_node)) }))
+pub fn DocumentFragment::is_same_node(
+  self : DocumentFragment,
+  other_node : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_documentfragment_is_same_node(self, other_node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documentfragment_compare_document_position(documentfragment_self : DocumentFragment, other : Node) -> @JsRuntime.Any =
+extern "js" fn dom_documentfragment_compare_document_position(
+  documentfragment_self : DocumentFragment,
+  other : Node,
+) -> @JsRuntime.Any =
   #| (documentfragment_self, other) => ((documentfragment_self.compareDocumentPosition(other)) | 0)
 
 ///|
 /// Calls `DocumentFragment.prototype.compareDocumentPosition()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/compareDocumentPosition
-pub fn DocumentFragment::compare_document_position(self : DocumentFragment, other : Node) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documentfragment_compare_document_position(self, other)) })))
+pub fn DocumentFragment::compare_document_position(
+  self : DocumentFragment,
+  other : Node,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          dom_documentfragment_compare_document_position(self, other),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_documentfragment_contains(documentfragment_self : DocumentFragment, other : Node) -> Bool =
+extern "js" fn dom_documentfragment_contains(
+  documentfragment_self : DocumentFragment,
+  other : Node,
+) -> Bool =
   #| (documentfragment_self, other) => documentfragment_self.contains(other)
 
 ///|
 /// Calls `DocumentFragment.prototype.contains()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/contains
-pub fn DocumentFragment::contains(self : DocumentFragment, other : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documentfragment_contains(self, other)) }))
+pub fn DocumentFragment::contains(
+  self : DocumentFragment,
+  other : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_documentfragment_contains(self, other))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documentfragment_lookup_prefix(documentfragment_self : DocumentFragment, namespace_ : String) -> @JsRuntime.Any =
+extern "js" fn dom_documentfragment_lookup_prefix(
+  documentfragment_self : DocumentFragment,
+  namespace_ : String,
+) -> @JsRuntime.Any =
   #| (documentfragment_self, namespace_) => documentfragment_self.lookupPrefix(namespace_)
 
 ///|
 /// Calls `DocumentFragment.prototype.lookupPrefix()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/lookupPrefix
-pub fn DocumentFragment::lookup_prefix(self : DocumentFragment, namespace_ : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documentfragment_lookup_prefix(self, namespace_)) })))
+pub fn DocumentFragment::lookup_prefix(
+  self : DocumentFragment,
+  namespace_ : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_documentfragment_lookup_prefix(self, namespace_))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_documentfragment_lookup_namespace_uri(documentfragment_self : DocumentFragment, prefix : String) -> @JsRuntime.Any =
+extern "js" fn dom_documentfragment_lookup_namespace_uri(
+  documentfragment_self : DocumentFragment,
+  prefix : String,
+) -> @JsRuntime.Any =
   #| (documentfragment_self, prefix) => documentfragment_self.lookupNamespaceURI(prefix)
 
 ///|
 /// Calls `DocumentFragment.prototype.lookupNamespaceURI()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/lookupNamespaceURI
-pub fn DocumentFragment::lookup_namespace_uri(self : DocumentFragment, prefix : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documentfragment_lookup_namespace_uri(self, prefix)) })))
+pub fn DocumentFragment::lookup_namespace_uri(
+  self : DocumentFragment,
+  prefix : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          dom_documentfragment_lookup_namespace_uri(self, prefix),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_documentfragment_is_default_namespace(documentfragment_self : DocumentFragment, namespace_ : String) -> Bool =
+extern "js" fn dom_documentfragment_is_default_namespace(
+  documentfragment_self : DocumentFragment,
+  namespace_ : String,
+) -> Bool =
   #| (documentfragment_self, namespace_) => documentfragment_self.isDefaultNamespace(namespace_)
 
 ///|
 /// Calls `DocumentFragment.prototype.isDefaultNamespace()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/isDefaultNamespace
-pub fn DocumentFragment::is_default_namespace(self : DocumentFragment, namespace_ : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documentfragment_is_default_namespace(self, namespace_)) }))
+pub fn DocumentFragment::is_default_namespace(
+  self : DocumentFragment,
+  namespace_ : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_documentfragment_is_default_namespace(self, namespace_),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documentfragment_insert_before(documentfragment_self : DocumentFragment, node : Node, child : Node) -> Node =
+extern "js" fn dom_documentfragment_insert_before(
+  documentfragment_self : DocumentFragment,
+  node : Node,
+  child : Node,
+) -> Node =
   #| (documentfragment_self, node, child) => documentfragment_self.insertBefore(node, child)
 
 ///|
 /// Calls `DocumentFragment.prototype.insertBefore()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/insertBefore
-pub fn DocumentFragment::insert_before(self : DocumentFragment, node : Node, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documentfragment_insert_before(self, node, child)) }))
+pub fn DocumentFragment::insert_before(
+  self : DocumentFragment,
+  node : Node,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_documentfragment_insert_before(self, node, child))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documentfragment_append_child(documentfragment_self : DocumentFragment, node : Node) -> Node =
+extern "js" fn dom_documentfragment_append_child(
+  documentfragment_self : DocumentFragment,
+  node : Node,
+) -> Node =
   #| (documentfragment_self, node) => documentfragment_self.appendChild(node)
 
 ///|
 /// Calls `DocumentFragment.prototype.appendChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/appendChild
-pub fn DocumentFragment::append_child(self : DocumentFragment, node : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documentfragment_append_child(self, node)) }))
+pub fn DocumentFragment::append_child(
+  self : DocumentFragment,
+  node : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_documentfragment_append_child(self, node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documentfragment_replace_child(documentfragment_self : DocumentFragment, node : Node, child : Node) -> Node =
+extern "js" fn dom_documentfragment_replace_child(
+  documentfragment_self : DocumentFragment,
+  node : Node,
+  child : Node,
+) -> Node =
   #| (documentfragment_self, node, child) => documentfragment_self.replaceChild(node, child)
 
 ///|
 /// Calls `DocumentFragment.prototype.replaceChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/replaceChild
-pub fn DocumentFragment::replace_child(self : DocumentFragment, node : Node, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documentfragment_replace_child(self, node, child)) }))
+pub fn DocumentFragment::replace_child(
+  self : DocumentFragment,
+  node : Node,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_documentfragment_replace_child(self, node, child))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documentfragment_remove_child(documentfragment_self : DocumentFragment, child : Node) -> Node =
+extern "js" fn dom_documentfragment_remove_child(
+  documentfragment_self : DocumentFragment,
+  child : Node,
+) -> Node =
   #| (documentfragment_self, child) => documentfragment_self.removeChild(child)
 
 ///|
 /// Calls `DocumentFragment.prototype.removeChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/removeChild
-pub fn DocumentFragment::remove_child(self : DocumentFragment, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documentfragment_remove_child(self, child)) }))
+pub fn DocumentFragment::remove_child(
+  self : DocumentFragment,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_documentfragment_remove_child(self, child))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documentfragment_add_event_listener(documentfragment_self : DocumentFragment, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_documentfragment_add_event_listener(
+  documentfragment_self : DocumentFragment,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (documentfragment_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -15436,15 +22979,38 @@ extern "js" fn dom_documentfragment_add_event_listener(documentfragment_self : D
 ///|
 /// Calls `DocumentFragment.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/addEventListener
-pub fn DocumentFragment::add_event_listener(self : DocumentFragment, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_documentfragment_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn DocumentFragment::add_event_listener(
+  self : DocumentFragment,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_documentfragment_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documentfragment_remove_event_listener(documentfragment_self : DocumentFragment, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_documentfragment_remove_event_listener(
+  documentfragment_self : DocumentFragment,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (documentfragment_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -15454,22 +23020,44 @@ extern "js" fn dom_documentfragment_remove_event_listener(documentfragment_self 
 ///|
 /// Calls `DocumentFragment.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/removeEventListener
-pub fn DocumentFragment::remove_event_listener(self : DocumentFragment, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_documentfragment_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn DocumentFragment::remove_event_listener(
+  self : DocumentFragment,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_documentfragment_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_documentfragment_dispatch_event(documentfragment_self : DocumentFragment, event : @Event.Event) -> Bool =
+extern "js" fn dom_documentfragment_dispatch_event(
+  documentfragment_self : DocumentFragment,
+  event : @Event.Event,
+) -> Bool =
   #| (documentfragment_self, event) => documentfragment_self.dispatchEvent(event)
 
 ///|
 /// Calls `DocumentFragment.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/dispatchEvent
-pub fn DocumentFragment::dispatch_event(self : DocumentFragment, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_documentfragment_dispatch_event(self, event)) }))
+pub fn DocumentFragment::dispatch_event(
+  self : DocumentFragment,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_documentfragment_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -15486,7 +23074,9 @@ pub fn MutationObserver::as_any(self : MutationObserver) -> @JsRuntime.Any = "%i
 ///|
 /// `MutationObserver` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver
-pub impl @JsRuntime.JsValue for MutationObserver with as_any(self : MutationObserver) {
+pub impl @JsRuntime.JsValue for MutationObserver with fn as_any(
+  self : MutationObserver,
+) {
   self.as_any()
 }
 
@@ -15497,7 +23087,9 @@ extern "js" fn dom_mutationobserver_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof MutationObserver` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver
-pub fn[S : @JsRuntime.JsValue] MutationObserver::cast(value : S) -> MutationObserver? {
+pub fn[S : @JsRuntime.JsValue] MutationObserver::cast(
+  value : S,
+) -> MutationObserver? {
   let raw = value.as_any()
   if dom_mutationobserver_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -15507,20 +23099,38 @@ pub fn[S : @JsRuntime.JsValue] MutationObserver::cast(value : S) -> MutationObse
 }
 
 ///|
-extern "js" fn dom_mutationobserver_new(callback : @JsRuntime.Any) -> MutationObserver =
+extern "js" fn dom_mutationobserver_new(
+  callback : @JsRuntime.Any,
+) -> MutationObserver =
   #| (callback) => new MutationObserver(callback)
 
 ///|
 /// Creates a `MutationObserver` (`new MutationObserver(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver/MutationObserver
-pub fn MutationObserver::new(callback : @JsRuntime.Any) -> MutationObserver raise @JsRuntime.JsError {
+pub fn MutationObserver::new(
+  callback : @JsRuntime.Any,
+) -> MutationObserver raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_mutationobserver_new(callback)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_mutationobserver_new(callback))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_mutationobserver_observe(mutationobserver_self : MutationObserver, target : Node, child_list : @JsRuntime.Any, attributes : @JsRuntime.Any, character_data : @JsRuntime.Any, subtree : @JsRuntime.Any, attribute_old_value : @JsRuntime.Any, character_data_old_value : @JsRuntime.Any, attribute_filter : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_mutationobserver_observe(
+  mutationobserver_self : MutationObserver,
+  target : Node,
+  child_list : @JsRuntime.Any,
+  attributes : @JsRuntime.Any,
+  character_data : @JsRuntime.Any,
+  subtree : @JsRuntime.Any,
+  attribute_old_value : @JsRuntime.Any,
+  character_data_old_value : @JsRuntime.Any,
+  attribute_filter : @JsRuntime.Any,
+) -> Unit =
   #| (mutationobserver_self, target, child_list, attributes, character_data, subtree, attribute_old_value, character_data_old_value, attribute_filter) => {
   #|   let _i;
   #|   if (child_list !== undefined) (_i || (_i = {})).childList = child_list;
@@ -15536,36 +23146,79 @@ extern "js" fn dom_mutationobserver_observe(mutationobserver_self : MutationObse
 ///|
 /// Calls `MutationObserver.prototype.observe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver/observe
-pub fn MutationObserver::observe(self : MutationObserver, target : Node, child_list? : Bool, attributes? : Bool, character_data? : Bool, subtree? : Bool, attribute_old_value? : Bool, character_data_old_value? : Bool, attribute_filter? : ArrayView[String]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_mutationobserver_observe(self, target, @JsRuntime.from_option_undef(child_list), @JsRuntime.from_option_undef(attributes), @JsRuntime.from_option_undef(character_data), @JsRuntime.from_option_undef(subtree), @JsRuntime.from_option_undef(attribute_old_value), @JsRuntime.from_option_undef(character_data_old_value), @JsRuntime.from_option_undef((match attribute_filter { None => None; Some(a) => Some(FixedArray::from_array(a)) })))
-    @JsRuntime.undefined()
-  }))
+pub fn MutationObserver::observe(
+  self : MutationObserver,
+  target : Node,
+  child_list? : Bool,
+  attributes? : Bool,
+  character_data? : Bool,
+  subtree? : Bool,
+  attribute_old_value? : Bool,
+  character_data_old_value? : Bool,
+  attribute_filter? : ArrayView[String],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_mutationobserver_observe(
+        self,
+        target,
+        @JsRuntime.from_option_undef(child_list),
+        @JsRuntime.from_option_undef(attributes),
+        @JsRuntime.from_option_undef(character_data),
+        @JsRuntime.from_option_undef(subtree),
+        @JsRuntime.from_option_undef(attribute_old_value),
+        @JsRuntime.from_option_undef(character_data_old_value),
+        @JsRuntime.from_option_undef(
+          match attribute_filter {
+            None => None
+            Some(a) => Some(FixedArray::from_array(a))
+          },
+        ),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_mutationobserver_disconnect(mutationobserver_self : MutationObserver) -> Unit =
+extern "js" fn dom_mutationobserver_disconnect(
+  mutationobserver_self : MutationObserver,
+) -> Unit =
   #| (mutationobserver_self) => mutationobserver_self.disconnect()
 
 ///|
 /// Calls `MutationObserver.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver/disconnect
-pub fn MutationObserver::disconnect(self : MutationObserver) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_mutationobserver_disconnect(self)
-    @JsRuntime.undefined()
-  }))
+pub fn MutationObserver::disconnect(
+  self : MutationObserver,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_mutationobserver_disconnect(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_mutationobserver_take_records(mutationobserver_self : MutationObserver) -> FixedArray[MutationRecord] =
+extern "js" fn dom_mutationobserver_take_records(
+  mutationobserver_self : MutationObserver,
+) -> FixedArray[MutationRecord] =
   #| (mutationobserver_self) => mutationobserver_self.takeRecords()
 
 ///|
 /// Calls `MutationObserver.prototype.takeRecords()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver/takeRecords
-pub fn MutationObserver::take_records(self : MutationObserver) -> Array[MutationRecord] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_mutationobserver_take_records(self)) })))
+pub fn MutationObserver::take_records(
+  self : MutationObserver,
+) -> Array[MutationRecord] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_mutationobserver_take_records(self))
+      }),
+    ),
+  )
 }
 
 ///|
@@ -15577,24 +23230,32 @@ pub type ProcessingInstruction
 ///|
 /// View this `ProcessingInstruction` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction
-pub fn ProcessingInstruction::as_any(self : ProcessingInstruction) -> @JsRuntime.Any = "%identity"
+pub fn ProcessingInstruction::as_any(
+  self : ProcessingInstruction,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `ProcessingInstruction` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction
-pub impl @JsRuntime.JsValue for ProcessingInstruction with as_any(self : ProcessingInstruction) {
+pub impl @JsRuntime.JsValue for ProcessingInstruction with fn as_any(
+  self : ProcessingInstruction,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `CharacterData` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction
-pub fn ProcessingInstruction::as_character_data(self : ProcessingInstruction) -> CharacterData = "%identity"
+pub fn ProcessingInstruction::as_character_data(
+  self : ProcessingInstruction,
+) -> CharacterData = "%identity"
 
 ///|
 /// `ProcessingInstruction` inherits from `CharacterData`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction
-pub impl IsCharacterData for ProcessingInstruction with as_character_data(self : ProcessingInstruction) {
+pub impl IsCharacterData for ProcessingInstruction with fn as_character_data(
+  self : ProcessingInstruction,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -15606,20 +23267,33 @@ pub fn ProcessingInstruction::as_node(self : ProcessingInstruction) -> Node = "%
 ///|
 /// `ProcessingInstruction` inherits from `Node`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction
-pub impl IsNode for ProcessingInstruction with as_node(self : ProcessingInstruction) {
+pub impl IsNode for ProcessingInstruction with fn as_node(
+  self : ProcessingInstruction,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
 ///|
 /// Upcast to `EventTarget` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction
-pub fn ProcessingInstruction::as_event_target(self : ProcessingInstruction) -> @Event.EventTarget = "%identity"
+pub fn ProcessingInstruction::as_event_target(
+  self : ProcessingInstruction,
+) -> @Event.EventTarget = "%identity"
 
 ///|
 /// Subscribe to `type_` events on this `ProcessingInstruction` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction
-pub fn ProcessingInstruction::on(self : ProcessingInstruction, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn ProcessingInstruction::on(
+  self : ProcessingInstruction,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -15635,7 +23309,9 @@ extern "js" fn dom_processinginstruction_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof ProcessingInstruction` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction
-pub fn[S : @JsRuntime.JsValue] ProcessingInstruction::cast(value : S) -> ProcessingInstruction? {
+pub fn[S : @JsRuntime.JsValue] ProcessingInstruction::cast(
+  value : S,
+) -> ProcessingInstruction? {
   let raw = value.as_any()
   if dom_processinginstruction_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -15645,20 +23321,37 @@ pub fn[S : @JsRuntime.JsValue] ProcessingInstruction::cast(value : S) -> Process
 }
 
 ///|
-extern "js" fn dom_processinginstruction_new(target : String, data : @JsRuntime.Any) -> ProcessingInstruction =
+extern "js" fn dom_processinginstruction_new(
+  target : String,
+  data : @JsRuntime.Any,
+) -> ProcessingInstruction =
   #| (target, data) => new ProcessingInstruction(target, data)
 
 ///|
 /// Creates a `ProcessingInstruction` (`new ProcessingInstruction(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/ProcessingInstruction
-pub fn ProcessingInstruction::new(target : String, data? : String) -> ProcessingInstruction raise @JsRuntime.JsError {
+pub fn ProcessingInstruction::new(
+  target : String,
+  data? : String,
+) -> ProcessingInstruction raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_new(target, @JsRuntime.from_option_undef(data))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_processinginstruction_new(
+          target,
+          @JsRuntime.from_option_undef(data),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_get_target(processinginstruction_self : ProcessingInstruction) -> String =
+extern "js" fn dom_processinginstruction_get_target(
+  processinginstruction_self : ProcessingInstruction,
+) -> String =
   #| (processinginstruction_self) => processinginstruction_self.target
 
 ///|
@@ -15669,101 +23362,183 @@ pub fn ProcessingInstruction::target(self : ProcessingInstruction) -> String {
 }
 
 ///|
-extern "js" fn dom_processinginstruction_has_attributes(processinginstruction_self : ProcessingInstruction) -> Bool =
+extern "js" fn dom_processinginstruction_has_attributes(
+  processinginstruction_self : ProcessingInstruction,
+) -> Bool =
   #| (processinginstruction_self) => processinginstruction_self.hasAttributes()
 
 ///|
 /// Calls `ProcessingInstruction.prototype.hasAttributes()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/hasAttributes
-pub fn ProcessingInstruction::has_attributes(self : ProcessingInstruction) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_has_attributes(self)) }))
+pub fn ProcessingInstruction::has_attributes(
+  self : ProcessingInstruction,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_processinginstruction_has_attributes(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_get_attribute_names(processinginstruction_self : ProcessingInstruction) -> FixedArray[String] =
+extern "js" fn dom_processinginstruction_get_attribute_names(
+  processinginstruction_self : ProcessingInstruction,
+) -> FixedArray[String] =
   #| (processinginstruction_self) => processinginstruction_self.getAttributeNames()
 
 ///|
 /// Calls `ProcessingInstruction.prototype.getAttributeNames()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/getAttributeNames
-pub fn ProcessingInstruction::get_attribute_names(self : ProcessingInstruction) -> Array[String] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_get_attribute_names(self)) })))
+pub fn ProcessingInstruction::get_attribute_names(
+  self : ProcessingInstruction,
+) -> Array[String] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_processinginstruction_get_attribute_names(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_get_attribute(processinginstruction_self : ProcessingInstruction, name : String) -> @JsRuntime.Any =
+extern "js" fn dom_processinginstruction_get_attribute(
+  processinginstruction_self : ProcessingInstruction,
+  name : String,
+) -> @JsRuntime.Any =
   #| (processinginstruction_self, name) => processinginstruction_self.getAttribute(name)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.getAttribute()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/getAttribute
-pub fn ProcessingInstruction::get_attribute(self : ProcessingInstruction, name : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_get_attribute(self, name)) })))
+pub fn ProcessingInstruction::get_attribute(
+  self : ProcessingInstruction,
+  name : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(dom_processinginstruction_get_attribute(self, name))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_set_attribute(processinginstruction_self : ProcessingInstruction, name : String, value : String) -> Unit =
+extern "js" fn dom_processinginstruction_set_attribute(
+  processinginstruction_self : ProcessingInstruction,
+  name : String,
+  value : String,
+) -> Unit =
   #| (processinginstruction_self, name, value) => processinginstruction_self.setAttribute(name, value)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.setAttribute()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/setAttribute
-pub fn ProcessingInstruction::set_attribute(self : ProcessingInstruction, name : String, value : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_processinginstruction_set_attribute(self, name, value)
-    @JsRuntime.undefined()
-  }))
+pub fn ProcessingInstruction::set_attribute(
+  self : ProcessingInstruction,
+  name : String,
+  value : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_processinginstruction_set_attribute(self, name, value)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_remove_attribute(processinginstruction_self : ProcessingInstruction, name : String) -> Unit =
+extern "js" fn dom_processinginstruction_remove_attribute(
+  processinginstruction_self : ProcessingInstruction,
+  name : String,
+) -> Unit =
   #| (processinginstruction_self, name) => processinginstruction_self.removeAttribute(name)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.removeAttribute()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/removeAttribute
-pub fn ProcessingInstruction::remove_attribute(self : ProcessingInstruction, name : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_processinginstruction_remove_attribute(self, name)
-    @JsRuntime.undefined()
-  }))
+pub fn ProcessingInstruction::remove_attribute(
+  self : ProcessingInstruction,
+  name : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_processinginstruction_remove_attribute(self, name)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_toggle_attribute(processinginstruction_self : ProcessingInstruction, name : String, force : @JsRuntime.Any) -> Bool =
+extern "js" fn dom_processinginstruction_toggle_attribute(
+  processinginstruction_self : ProcessingInstruction,
+  name : String,
+  force : @JsRuntime.Any,
+) -> Bool =
   #| (processinginstruction_self, name, force) => processinginstruction_self.toggleAttribute(name, force)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.toggleAttribute()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/toggleAttribute
-pub fn ProcessingInstruction::toggle_attribute(self : ProcessingInstruction, name : String, force? : Bool) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_toggle_attribute(self, name, @JsRuntime.from_option_undef(force))) }))
+pub fn ProcessingInstruction::toggle_attribute(
+  self : ProcessingInstruction,
+  name : String,
+  force? : Bool,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_processinginstruction_toggle_attribute(
+          self,
+          name,
+          @JsRuntime.from_option_undef(force),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_has_attribute(processinginstruction_self : ProcessingInstruction, name : String) -> Bool =
+extern "js" fn dom_processinginstruction_has_attribute(
+  processinginstruction_self : ProcessingInstruction,
+  name : String,
+) -> Bool =
   #| (processinginstruction_self, name) => processinginstruction_self.hasAttribute(name)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.hasAttribute()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/hasAttribute
-pub fn ProcessingInstruction::has_attribute(self : ProcessingInstruction, name : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_has_attribute(self, name)) }))
+pub fn ProcessingInstruction::has_attribute(
+  self : ProcessingInstruction,
+  name : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_processinginstruction_has_attribute(self, name))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_get_sheet(processinginstruction_self : ProcessingInstruction) -> @JsRuntime.Any =
+extern "js" fn dom_processinginstruction_get_sheet(
+  processinginstruction_self : ProcessingInstruction,
+) -> @JsRuntime.Any =
   #| (processinginstruction_self) => processinginstruction_self.sheet
 
 ///|
 /// Reads `ProcessingInstruction.prototype.sheet`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/sheet
-pub fn ProcessingInstruction::sheet(self : ProcessingInstruction) -> @JsRuntime.Any? {
+pub fn ProcessingInstruction::sheet(
+  self : ProcessingInstruction,
+) -> @JsRuntime.Any? {
   @JsRuntime.identity_option(dom_processinginstruction_get_sheet(self))
 }
 
 ///|
-extern "js" fn dom_processinginstruction_get_data(processinginstruction_self : ProcessingInstruction) -> String =
+extern "js" fn dom_processinginstruction_get_data(
+  processinginstruction_self : ProcessingInstruction,
+) -> String =
   #| (processinginstruction_self) => processinginstruction_self.data
 
 ///|
@@ -15774,118 +23549,196 @@ pub fn ProcessingInstruction::data(self : ProcessingInstruction) -> String {
 }
 
 ///|
-extern "js" fn dom_processinginstruction_set_data(processinginstruction_self : ProcessingInstruction, value : String) -> Unit =
+extern "js" fn dom_processinginstruction_set_data(
+  processinginstruction_self : ProcessingInstruction,
+  value : String,
+) -> Unit =
   #| (processinginstruction_self, value) => { processinginstruction_self.data = value; }
 
 ///|
 /// Sets `ProcessingInstruction.prototype.data`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/data
-pub fn ProcessingInstruction::set_data(self : ProcessingInstruction, value : String) -> Unit {
+pub fn ProcessingInstruction::set_data(
+  self : ProcessingInstruction,
+  value : String,
+) -> Unit {
   dom_processinginstruction_set_data(self, value)
 }
 
 ///|
-extern "js" fn dom_processinginstruction_get_length(processinginstruction_self : ProcessingInstruction) -> @JsRuntime.Any =
+extern "js" fn dom_processinginstruction_get_length(
+  processinginstruction_self : ProcessingInstruction,
+) -> @JsRuntime.Any =
   #| (processinginstruction_self) => ((processinginstruction_self.length) | 0)
 
 ///|
 /// Reads `ProcessingInstruction.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/length
-pub fn ProcessingInstruction::length(self : ProcessingInstruction) -> Int {
+pub fn ProcessingInstruction::length(self : ProcessingInstruction) -> Int32 {
   @JsRuntime.to_int32(dom_processinginstruction_get_length(self))
 }
 
 ///|
-extern "js" fn dom_processinginstruction_substring_data(processinginstruction_self : ProcessingInstruction, offset : Int, count : Int) -> String =
+extern "js" fn dom_processinginstruction_substring_data(
+  processinginstruction_self : ProcessingInstruction,
+  offset : Int32,
+  count : Int32,
+) -> String =
   #| (processinginstruction_self, offset, count) => processinginstruction_self.substringData(offset, count)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.substringData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/substringData
-pub fn ProcessingInstruction::substring_data(self : ProcessingInstruction, offset : Int, count : Int) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_substring_data(self, offset, count)) }))
+pub fn ProcessingInstruction::substring_data(
+  self : ProcessingInstruction,
+  offset : Int32,
+  count : Int32,
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_processinginstruction_substring_data(self, offset, count),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_append_data(processinginstruction_self : ProcessingInstruction, data : String) -> Unit =
+extern "js" fn dom_processinginstruction_append_data(
+  processinginstruction_self : ProcessingInstruction,
+  data : String,
+) -> Unit =
   #| (processinginstruction_self, data) => processinginstruction_self.appendData(data)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.appendData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/appendData
-pub fn ProcessingInstruction::append_data(self : ProcessingInstruction, data : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_processinginstruction_append_data(self, data)
-    @JsRuntime.undefined()
-  }))
+pub fn ProcessingInstruction::append_data(
+  self : ProcessingInstruction,
+  data : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_processinginstruction_append_data(self, data)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_insert_data(processinginstruction_self : ProcessingInstruction, offset : Int, data : String) -> Unit =
+extern "js" fn dom_processinginstruction_insert_data(
+  processinginstruction_self : ProcessingInstruction,
+  offset : Int32,
+  data : String,
+) -> Unit =
   #| (processinginstruction_self, offset, data) => processinginstruction_self.insertData(offset, data)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.insertData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/insertData
-pub fn ProcessingInstruction::insert_data(self : ProcessingInstruction, offset : Int, data : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_processinginstruction_insert_data(self, offset, data)
-    @JsRuntime.undefined()
-  }))
+pub fn ProcessingInstruction::insert_data(
+  self : ProcessingInstruction,
+  offset : Int32,
+  data : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_processinginstruction_insert_data(self, offset, data)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_delete_data(processinginstruction_self : ProcessingInstruction, offset : Int, count : Int) -> Unit =
+extern "js" fn dom_processinginstruction_delete_data(
+  processinginstruction_self : ProcessingInstruction,
+  offset : Int32,
+  count : Int32,
+) -> Unit =
   #| (processinginstruction_self, offset, count) => processinginstruction_self.deleteData(offset, count)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.deleteData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/deleteData
-pub fn ProcessingInstruction::delete_data(self : ProcessingInstruction, offset : Int, count : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_processinginstruction_delete_data(self, offset, count)
-    @JsRuntime.undefined()
-  }))
+pub fn ProcessingInstruction::delete_data(
+  self : ProcessingInstruction,
+  offset : Int32,
+  count : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_processinginstruction_delete_data(self, offset, count)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_replace_data(processinginstruction_self : ProcessingInstruction, offset : Int, count : Int, data : String) -> Unit =
+extern "js" fn dom_processinginstruction_replace_data(
+  processinginstruction_self : ProcessingInstruction,
+  offset : Int32,
+  count : Int32,
+  data : String,
+) -> Unit =
   #| (processinginstruction_self, offset, count, data) => processinginstruction_self.replaceData(offset, count, data)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.replaceData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/replaceData
-pub fn ProcessingInstruction::replace_data(self : ProcessingInstruction, offset : Int, count : Int, data : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_processinginstruction_replace_data(self, offset, count, data)
-    @JsRuntime.undefined()
-  }))
+pub fn ProcessingInstruction::replace_data(
+  self : ProcessingInstruction,
+  offset : Int32,
+  count : Int32,
+  data : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_processinginstruction_replace_data(self, offset, count, data)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_get_previous_element_sibling(processinginstruction_self : ProcessingInstruction) -> @JsRuntime.Any =
+extern "js" fn dom_processinginstruction_get_previous_element_sibling(
+  processinginstruction_self : ProcessingInstruction,
+) -> @JsRuntime.Any =
   #| (processinginstruction_self) => processinginstruction_self.previousElementSibling
 
 ///|
 /// Reads `ProcessingInstruction.prototype.previousElementSibling`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/previousElementSibling
-pub fn ProcessingInstruction::previous_element_sibling(self : ProcessingInstruction) -> Element? {
-  @JsRuntime.identity_option(dom_processinginstruction_get_previous_element_sibling(self))
+pub fn ProcessingInstruction::previous_element_sibling(
+  self : ProcessingInstruction,
+) -> Element? {
+  @JsRuntime.identity_option(
+    dom_processinginstruction_get_previous_element_sibling(self),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_get_next_element_sibling(processinginstruction_self : ProcessingInstruction) -> @JsRuntime.Any =
+extern "js" fn dom_processinginstruction_get_next_element_sibling(
+  processinginstruction_self : ProcessingInstruction,
+) -> @JsRuntime.Any =
   #| (processinginstruction_self) => processinginstruction_self.nextElementSibling
 
 ///|
 /// Reads `ProcessingInstruction.prototype.nextElementSibling`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/nextElementSibling
-pub fn ProcessingInstruction::next_element_sibling(self : ProcessingInstruction) -> Element? {
-  @JsRuntime.identity_option(dom_processinginstruction_get_next_element_sibling(self))
+pub fn ProcessingInstruction::next_element_sibling(
+  self : ProcessingInstruction,
+) -> Element? {
+  @JsRuntime.identity_option(
+    dom_processinginstruction_get_next_element_sibling(self),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_before_html(processinginstruction_self : ProcessingInstruction, html : String, sanitizer : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_processinginstruction_before_html(
+  processinginstruction_self : ProcessingInstruction,
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Unit =
   #| (processinginstruction_self, html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -15895,15 +23748,29 @@ extern "js" fn dom_processinginstruction_before_html(processinginstruction_self 
 ///|
 /// Calls `ProcessingInstruction.prototype.beforeHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/beforeHTML
-pub fn ProcessingInstruction::before_html(self : ProcessingInstruction, html : String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_processinginstruction_before_html(self, html, @JsRuntime.from_option_undef(sanitizer))
-    @JsRuntime.undefined()
-  }))
+pub fn ProcessingInstruction::before_html(
+  self : ProcessingInstruction,
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_processinginstruction_before_html(
+        self,
+        html,
+        @JsRuntime.from_option_undef(sanitizer),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_after_html(processinginstruction_self : ProcessingInstruction, html : String, sanitizer : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_processinginstruction_after_html(
+  processinginstruction_self : ProcessingInstruction,
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Unit =
   #| (processinginstruction_self, html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -15913,15 +23780,29 @@ extern "js" fn dom_processinginstruction_after_html(processinginstruction_self :
 ///|
 /// Calls `ProcessingInstruction.prototype.afterHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/afterHTML
-pub fn ProcessingInstruction::after_html(self : ProcessingInstruction, html : String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_processinginstruction_after_html(self, html, @JsRuntime.from_option_undef(sanitizer))
-    @JsRuntime.undefined()
-  }))
+pub fn ProcessingInstruction::after_html(
+  self : ProcessingInstruction,
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_processinginstruction_after_html(
+        self,
+        html,
+        @JsRuntime.from_option_undef(sanitizer),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_replace_with_html(processinginstruction_self : ProcessingInstruction, html : String, sanitizer : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_processinginstruction_replace_with_html(
+  processinginstruction_self : ProcessingInstruction,
+  html : String,
+  sanitizer : @JsRuntime.Any,
+) -> Unit =
   #| (processinginstruction_self, html, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -15931,15 +23812,28 @@ extern "js" fn dom_processinginstruction_replace_with_html(processinginstruction
 ///|
 /// Calls `ProcessingInstruction.prototype.replaceWithHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/replaceWithHTML
-pub fn ProcessingInstruction::replace_with_html(self : ProcessingInstruction, html : String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_processinginstruction_replace_with_html(self, html, @JsRuntime.from_option_undef(sanitizer))
-    @JsRuntime.undefined()
-  }))
+pub fn ProcessingInstruction::replace_with_html(
+  self : ProcessingInstruction,
+  html : String,
+  sanitizer? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_processinginstruction_replace_with_html(
+        self,
+        html,
+        @JsRuntime.from_option_undef(sanitizer),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_stream_before_html(processinginstruction_self : ProcessingInstruction, sanitizer : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_processinginstruction_stream_before_html(
+  processinginstruction_self : ProcessingInstruction,
+  sanitizer : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (processinginstruction_self, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -15949,12 +23843,27 @@ extern "js" fn dom_processinginstruction_stream_before_html(processinginstructio
 ///|
 /// Calls `ProcessingInstruction.prototype.streamBeforeHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/streamBeforeHTML
-pub fn ProcessingInstruction::stream_before_html(self : ProcessingInstruction, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_stream_before_html(self, @JsRuntime.from_option_undef(sanitizer))) }))
+pub fn ProcessingInstruction::stream_before_html(
+  self : ProcessingInstruction,
+  sanitizer? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_processinginstruction_stream_before_html(
+          self,
+          @JsRuntime.from_option_undef(sanitizer),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_stream_after_html(processinginstruction_self : ProcessingInstruction, sanitizer : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_processinginstruction_stream_after_html(
+  processinginstruction_self : ProcessingInstruction,
+  sanitizer : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (processinginstruction_self, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -15964,12 +23873,27 @@ extern "js" fn dom_processinginstruction_stream_after_html(processinginstruction
 ///|
 /// Calls `ProcessingInstruction.prototype.streamAfterHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/streamAfterHTML
-pub fn ProcessingInstruction::stream_after_html(self : ProcessingInstruction, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_stream_after_html(self, @JsRuntime.from_option_undef(sanitizer))) }))
+pub fn ProcessingInstruction::stream_after_html(
+  self : ProcessingInstruction,
+  sanitizer? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_processinginstruction_stream_after_html(
+          self,
+          @JsRuntime.from_option_undef(sanitizer),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_stream_replace_with_html(processinginstruction_self : ProcessingInstruction, sanitizer : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_processinginstruction_stream_replace_with_html(
+  processinginstruction_self : ProcessingInstruction,
+  sanitizer : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (processinginstruction_self, sanitizer) => {
   #|   let _i;
   #|   if (sanitizer !== undefined) (_i || (_i = {})).sanitizer = sanitizer;
@@ -15979,154 +23903,296 @@ extern "js" fn dom_processinginstruction_stream_replace_with_html(processinginst
 ///|
 /// Calls `ProcessingInstruction.prototype.streamReplaceWithHTML()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/streamReplaceWithHTML
-pub fn ProcessingInstruction::stream_replace_with_html(self : ProcessingInstruction, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_stream_replace_with_html(self, @JsRuntime.from_option_undef(sanitizer))) }))
+pub fn ProcessingInstruction::stream_replace_with_html(
+  self : ProcessingInstruction,
+  sanitizer? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_processinginstruction_stream_replace_with_html(
+          self,
+          @JsRuntime.from_option_undef(sanitizer),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_before_html_unsafe(processinginstruction_self : ProcessingInstruction, html : String, options : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_processinginstruction_before_html_unsafe(
+  processinginstruction_self : ProcessingInstruction,
+  html : String,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (processinginstruction_self, html, options) => processinginstruction_self.beforeHTMLUnsafe(html, options)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.beforeHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/beforeHTMLUnsafe
-pub fn ProcessingInstruction::before_html_unsafe(self : ProcessingInstruction, html : String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_processinginstruction_before_html_unsafe(self, html, @JsRuntime.from_option_undef(options))
-    @JsRuntime.undefined()
-  }))
+pub fn ProcessingInstruction::before_html_unsafe(
+  self : ProcessingInstruction,
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_processinginstruction_before_html_unsafe(
+        self,
+        html,
+        @JsRuntime.from_option_undef(options),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_after_html_unsafe(processinginstruction_self : ProcessingInstruction, html : String, options : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_processinginstruction_after_html_unsafe(
+  processinginstruction_self : ProcessingInstruction,
+  html : String,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (processinginstruction_self, html, options) => processinginstruction_self.afterHTMLUnsafe(html, options)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.afterHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/afterHTMLUnsafe
-pub fn ProcessingInstruction::after_html_unsafe(self : ProcessingInstruction, html : String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_processinginstruction_after_html_unsafe(self, html, @JsRuntime.from_option_undef(options))
-    @JsRuntime.undefined()
-  }))
+pub fn ProcessingInstruction::after_html_unsafe(
+  self : ProcessingInstruction,
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_processinginstruction_after_html_unsafe(
+        self,
+        html,
+        @JsRuntime.from_option_undef(options),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_replace_with_html_unsafe(processinginstruction_self : ProcessingInstruction, html : String, options : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_processinginstruction_replace_with_html_unsafe(
+  processinginstruction_self : ProcessingInstruction,
+  html : String,
+  options : @JsRuntime.Any,
+) -> Unit =
   #| (processinginstruction_self, html, options) => processinginstruction_self.replaceWithHTMLUnsafe(html, options)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.replaceWithHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/replaceWithHTMLUnsafe
-pub fn ProcessingInstruction::replace_with_html_unsafe(self : ProcessingInstruction, html : String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_processinginstruction_replace_with_html_unsafe(self, html, @JsRuntime.from_option_undef(options))
-    @JsRuntime.undefined()
-  }))
+pub fn ProcessingInstruction::replace_with_html_unsafe(
+  self : ProcessingInstruction,
+  html : String,
+  options? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_processinginstruction_replace_with_html_unsafe(
+        self,
+        html,
+        @JsRuntime.from_option_undef(options),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_stream_before_html_unsafe(processinginstruction_self : ProcessingInstruction, options : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_processinginstruction_stream_before_html_unsafe(
+  processinginstruction_self : ProcessingInstruction,
+  options : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (processinginstruction_self, options) => processinginstruction_self.streamBeforeHTMLUnsafe(options)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.streamBeforeHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/streamBeforeHTMLUnsafe
-pub fn ProcessingInstruction::stream_before_html_unsafe(self : ProcessingInstruction, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_stream_before_html_unsafe(self, @JsRuntime.from_option_undef(options))) }))
+pub fn ProcessingInstruction::stream_before_html_unsafe(
+  self : ProcessingInstruction,
+  options? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_processinginstruction_stream_before_html_unsafe(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_stream_after_html_unsafe(processinginstruction_self : ProcessingInstruction, options : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_processinginstruction_stream_after_html_unsafe(
+  processinginstruction_self : ProcessingInstruction,
+  options : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (processinginstruction_self, options) => processinginstruction_self.streamAfterHTMLUnsafe(options)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.streamAfterHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/streamAfterHTMLUnsafe
-pub fn ProcessingInstruction::stream_after_html_unsafe(self : ProcessingInstruction, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_stream_after_html_unsafe(self, @JsRuntime.from_option_undef(options))) }))
+pub fn ProcessingInstruction::stream_after_html_unsafe(
+  self : ProcessingInstruction,
+  options? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_processinginstruction_stream_after_html_unsafe(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_stream_replace_with_html_unsafe(processinginstruction_self : ProcessingInstruction, options : @JsRuntime.Any) -> @Streams.WritableStream =
+extern "js" fn dom_processinginstruction_stream_replace_with_html_unsafe(
+  processinginstruction_self : ProcessingInstruction,
+  options : @JsRuntime.Any,
+) -> @Streams.WritableStream =
   #| (processinginstruction_self, options) => processinginstruction_self.streamReplaceWithHTMLUnsafe(options)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.streamReplaceWithHTMLUnsafe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/streamReplaceWithHTMLUnsafe
-pub fn ProcessingInstruction::stream_replace_with_html_unsafe(self : ProcessingInstruction, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_stream_replace_with_html_unsafe(self, @JsRuntime.from_option_undef(options))) }))
+pub fn ProcessingInstruction::stream_replace_with_html_unsafe(
+  self : ProcessingInstruction,
+  options? : @JsRuntime.Any,
+) -> @Streams.WritableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_processinginstruction_stream_replace_with_html_unsafe(
+          self,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_before(processinginstruction_self : ProcessingInstruction, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_processinginstruction_before(
+  processinginstruction_self : ProcessingInstruction,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (processinginstruction_self, nodes) => processinginstruction_self.before(...nodes)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.before()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/before
-pub fn ProcessingInstruction::before(self : ProcessingInstruction, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_processinginstruction_before(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn ProcessingInstruction::before(
+  self : ProcessingInstruction,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_processinginstruction_before(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_after(processinginstruction_self : ProcessingInstruction, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_processinginstruction_after(
+  processinginstruction_self : ProcessingInstruction,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (processinginstruction_self, nodes) => processinginstruction_self.after(...nodes)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.after()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/after
-pub fn ProcessingInstruction::after(self : ProcessingInstruction, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_processinginstruction_after(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn ProcessingInstruction::after(
+  self : ProcessingInstruction,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_processinginstruction_after(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_replace_with(processinginstruction_self : ProcessingInstruction, nodes : FixedArray[RawDomNode]) -> Unit =
+extern "js" fn dom_processinginstruction_replace_with(
+  processinginstruction_self : ProcessingInstruction,
+  nodes : FixedArray[RawDomNode],
+) -> Unit =
   #| (processinginstruction_self, nodes) => processinginstruction_self.replaceWith(...nodes)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.replaceWith()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/replaceWith
-pub fn ProcessingInstruction::replace_with(self : ProcessingInstruction, nodes : ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_processinginstruction_replace_with(self, FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }))
-    @JsRuntime.undefined()
-  }))
+pub fn ProcessingInstruction::replace_with(
+  self : ProcessingInstruction,
+  nodes : ArrayView[DomNodeArg],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_processinginstruction_replace_with(
+        self,
+        FixedArray::makei(nodes.length(), fn(i) { nodes[i].to_dom_node() }),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_remove(processinginstruction_self : ProcessingInstruction) -> Unit =
+extern "js" fn dom_processinginstruction_remove(
+  processinginstruction_self : ProcessingInstruction,
+) -> Unit =
   #| (processinginstruction_self) => processinginstruction_self.remove()
 
 ///|
 /// Calls `ProcessingInstruction.prototype.remove()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/remove
-pub fn ProcessingInstruction::remove(self : ProcessingInstruction) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_processinginstruction_remove(self)
-    @JsRuntime.undefined()
-  }))
+pub fn ProcessingInstruction::remove(
+  self : ProcessingInstruction,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_processinginstruction_remove(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_get_node_type(processinginstruction_self : ProcessingInstruction) -> @JsRuntime.Any =
+extern "js" fn dom_processinginstruction_get_node_type(
+  processinginstruction_self : ProcessingInstruction,
+) -> @JsRuntime.Any =
   #| (processinginstruction_self) => ((processinginstruction_self.nodeType) | 0)
 
 ///|
 /// Reads `ProcessingInstruction.prototype.nodeType`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/nodeType
-pub fn ProcessingInstruction::node_type(self : ProcessingInstruction) -> Int {
+pub fn ProcessingInstruction::node_type(self : ProcessingInstruction) -> Int32 {
   @JsRuntime.to_int32(dom_processinginstruction_get_node_type(self))
 }
 
 ///|
-extern "js" fn dom_processinginstruction_get_node_name(processinginstruction_self : ProcessingInstruction) -> String =
+extern "js" fn dom_processinginstruction_get_node_name(
+  processinginstruction_self : ProcessingInstruction,
+) -> String =
   #| (processinginstruction_self) => processinginstruction_self.nodeName
 
 ///|
@@ -16137,7 +24203,9 @@ pub fn ProcessingInstruction::node_name(self : ProcessingInstruction) -> String 
 }
 
 ///|
-extern "js" fn dom_processinginstruction_get_base_uri(processinginstruction_self : ProcessingInstruction) -> String =
+extern "js" fn dom_processinginstruction_get_base_uri(
+  processinginstruction_self : ProcessingInstruction,
+) -> String =
   #| (processinginstruction_self) => processinginstruction_self.baseURI
 
 ///|
@@ -16148,29 +24216,40 @@ pub fn ProcessingInstruction::base_uri(self : ProcessingInstruction) -> String {
 }
 
 ///|
-extern "js" fn dom_processinginstruction_get_is_connected(processinginstruction_self : ProcessingInstruction) -> Bool =
+extern "js" fn dom_processinginstruction_get_is_connected(
+  processinginstruction_self : ProcessingInstruction,
+) -> Bool =
   #| (processinginstruction_self) => processinginstruction_self.isConnected
 
 ///|
 /// Reads `ProcessingInstruction.prototype.isConnected`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/isConnected
-pub fn ProcessingInstruction::is_connected(self : ProcessingInstruction) -> Bool {
+pub fn ProcessingInstruction::is_connected(
+  self : ProcessingInstruction,
+) -> Bool {
   dom_processinginstruction_get_is_connected(self)
 }
 
 ///|
-extern "js" fn dom_processinginstruction_get_owner_document(processinginstruction_self : ProcessingInstruction) -> @JsRuntime.Any =
+extern "js" fn dom_processinginstruction_get_owner_document(
+  processinginstruction_self : ProcessingInstruction,
+) -> @JsRuntime.Any =
   #| (processinginstruction_self) => processinginstruction_self.ownerDocument
 
 ///|
 /// Reads `ProcessingInstruction.prototype.ownerDocument`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/ownerDocument
-pub fn ProcessingInstruction::owner_document(self : ProcessingInstruction) -> Document? {
+pub fn ProcessingInstruction::owner_document(
+  self : ProcessingInstruction,
+) -> Document? {
   @JsRuntime.identity_option(dom_processinginstruction_get_owner_document(self))
 }
 
 ///|
-extern "js" fn dom_processinginstruction_get_root_node(processinginstruction_self : ProcessingInstruction, composed : @JsRuntime.Any) -> Node =
+extern "js" fn dom_processinginstruction_get_root_node(
+  processinginstruction_self : ProcessingInstruction,
+  composed : @JsRuntime.Any,
+) -> Node =
   #| (processinginstruction_self, composed) => {
   #|   let _i;
   #|   if (composed !== undefined) (_i || (_i = {})).composed = composed;
@@ -16180,67 +24259,105 @@ extern "js" fn dom_processinginstruction_get_root_node(processinginstruction_sel
 ///|
 /// Calls `ProcessingInstruction.prototype.getRootNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/getRootNode
-pub fn ProcessingInstruction::get_root_node(self : ProcessingInstruction, composed? : Bool) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_get_root_node(self, @JsRuntime.from_option_undef(composed))) }))
+pub fn ProcessingInstruction::get_root_node(
+  self : ProcessingInstruction,
+  composed? : Bool,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_processinginstruction_get_root_node(
+          self,
+          @JsRuntime.from_option_undef(composed),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_get_parent_node(processinginstruction_self : ProcessingInstruction) -> @JsRuntime.Any =
+extern "js" fn dom_processinginstruction_get_parent_node(
+  processinginstruction_self : ProcessingInstruction,
+) -> @JsRuntime.Any =
   #| (processinginstruction_self) => processinginstruction_self.parentNode
 
 ///|
 /// Reads `ProcessingInstruction.prototype.parentNode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/parentNode
-pub fn ProcessingInstruction::parent_node(self : ProcessingInstruction) -> Node? {
+pub fn ProcessingInstruction::parent_node(
+  self : ProcessingInstruction,
+) -> Node? {
   @JsRuntime.identity_option(dom_processinginstruction_get_parent_node(self))
 }
 
 ///|
-extern "js" fn dom_processinginstruction_get_parent_element(processinginstruction_self : ProcessingInstruction) -> @JsRuntime.Any =
+extern "js" fn dom_processinginstruction_get_parent_element(
+  processinginstruction_self : ProcessingInstruction,
+) -> @JsRuntime.Any =
   #| (processinginstruction_self) => processinginstruction_self.parentElement
 
 ///|
 /// Reads `ProcessingInstruction.prototype.parentElement`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/parentElement
-pub fn ProcessingInstruction::parent_element(self : ProcessingInstruction) -> Element? {
+pub fn ProcessingInstruction::parent_element(
+  self : ProcessingInstruction,
+) -> Element? {
   @JsRuntime.identity_option(dom_processinginstruction_get_parent_element(self))
 }
 
 ///|
-extern "js" fn dom_processinginstruction_has_child_nodes(processinginstruction_self : ProcessingInstruction) -> Bool =
+extern "js" fn dom_processinginstruction_has_child_nodes(
+  processinginstruction_self : ProcessingInstruction,
+) -> Bool =
   #| (processinginstruction_self) => processinginstruction_self.hasChildNodes()
 
 ///|
 /// Calls `ProcessingInstruction.prototype.hasChildNodes()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/hasChildNodes
-pub fn ProcessingInstruction::has_child_nodes(self : ProcessingInstruction) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_has_child_nodes(self)) }))
+pub fn ProcessingInstruction::has_child_nodes(
+  self : ProcessingInstruction,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_processinginstruction_has_child_nodes(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_get_child_nodes(processinginstruction_self : ProcessingInstruction) -> NodeList =
+extern "js" fn dom_processinginstruction_get_child_nodes(
+  processinginstruction_self : ProcessingInstruction,
+) -> NodeList =
   #| (processinginstruction_self) => processinginstruction_self.childNodes
 
 ///|
 /// Reads `ProcessingInstruction.prototype.childNodes`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/childNodes
-pub fn ProcessingInstruction::child_nodes(self : ProcessingInstruction) -> NodeList {
+pub fn ProcessingInstruction::child_nodes(
+  self : ProcessingInstruction,
+) -> NodeList {
   dom_processinginstruction_get_child_nodes(self)
 }
 
 ///|
-extern "js" fn dom_processinginstruction_get_first_child(processinginstruction_self : ProcessingInstruction) -> @JsRuntime.Any =
+extern "js" fn dom_processinginstruction_get_first_child(
+  processinginstruction_self : ProcessingInstruction,
+) -> @JsRuntime.Any =
   #| (processinginstruction_self) => processinginstruction_self.firstChild
 
 ///|
 /// Reads `ProcessingInstruction.prototype.firstChild`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/firstChild
-pub fn ProcessingInstruction::first_child(self : ProcessingInstruction) -> Node? {
+pub fn ProcessingInstruction::first_child(
+  self : ProcessingInstruction,
+) -> Node? {
   @JsRuntime.identity_option(dom_processinginstruction_get_first_child(self))
 }
 
 ///|
-extern "js" fn dom_processinginstruction_get_last_child(processinginstruction_self : ProcessingInstruction) -> @JsRuntime.Any =
+extern "js" fn dom_processinginstruction_get_last_child(
+  processinginstruction_self : ProcessingInstruction,
+) -> @JsRuntime.Any =
   #| (processinginstruction_self) => processinginstruction_self.lastChild
 
 ///|
@@ -16251,219 +24368,414 @@ pub fn ProcessingInstruction::last_child(self : ProcessingInstruction) -> Node? 
 }
 
 ///|
-extern "js" fn dom_processinginstruction_get_previous_sibling(processinginstruction_self : ProcessingInstruction) -> @JsRuntime.Any =
+extern "js" fn dom_processinginstruction_get_previous_sibling(
+  processinginstruction_self : ProcessingInstruction,
+) -> @JsRuntime.Any =
   #| (processinginstruction_self) => processinginstruction_self.previousSibling
 
 ///|
 /// Reads `ProcessingInstruction.prototype.previousSibling`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/previousSibling
-pub fn ProcessingInstruction::previous_sibling(self : ProcessingInstruction) -> Node? {
-  @JsRuntime.identity_option(dom_processinginstruction_get_previous_sibling(self))
+pub fn ProcessingInstruction::previous_sibling(
+  self : ProcessingInstruction,
+) -> Node? {
+  @JsRuntime.identity_option(
+    dom_processinginstruction_get_previous_sibling(self),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_get_next_sibling(processinginstruction_self : ProcessingInstruction) -> @JsRuntime.Any =
+extern "js" fn dom_processinginstruction_get_next_sibling(
+  processinginstruction_self : ProcessingInstruction,
+) -> @JsRuntime.Any =
   #| (processinginstruction_self) => processinginstruction_self.nextSibling
 
 ///|
 /// Reads `ProcessingInstruction.prototype.nextSibling`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/nextSibling
-pub fn ProcessingInstruction::next_sibling(self : ProcessingInstruction) -> Node? {
+pub fn ProcessingInstruction::next_sibling(
+  self : ProcessingInstruction,
+) -> Node? {
   @JsRuntime.identity_option(dom_processinginstruction_get_next_sibling(self))
 }
 
 ///|
-extern "js" fn dom_processinginstruction_get_node_value(processinginstruction_self : ProcessingInstruction) -> @JsRuntime.Any =
+extern "js" fn dom_processinginstruction_get_node_value(
+  processinginstruction_self : ProcessingInstruction,
+) -> @JsRuntime.Any =
   #| (processinginstruction_self) => processinginstruction_self.nodeValue
 
 ///|
 /// Reads `ProcessingInstruction.prototype.nodeValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/nodeValue
-pub fn ProcessingInstruction::node_value(self : ProcessingInstruction) -> String? {
+pub fn ProcessingInstruction::node_value(
+  self : ProcessingInstruction,
+) -> String? {
   @JsRuntime.identity_option(dom_processinginstruction_get_node_value(self))
 }
 
 ///|
-extern "js" fn dom_processinginstruction_set_node_value(processinginstruction_self : ProcessingInstruction, value : String) -> Unit =
+extern "js" fn dom_processinginstruction_set_node_value(
+  processinginstruction_self : ProcessingInstruction,
+  value : String,
+) -> Unit =
   #| (processinginstruction_self, value) => { processinginstruction_self.nodeValue = value; }
 
 ///|
 /// Sets `ProcessingInstruction.prototype.nodeValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/nodeValue
-pub fn ProcessingInstruction::set_node_value(self : ProcessingInstruction, value : String) -> Unit {
+pub fn ProcessingInstruction::set_node_value(
+  self : ProcessingInstruction,
+  value : String,
+) -> Unit {
   dom_processinginstruction_set_node_value(self, value)
 }
 
 ///|
-extern "js" fn dom_processinginstruction_get_text_content(processinginstruction_self : ProcessingInstruction) -> @JsRuntime.Any =
+extern "js" fn dom_processinginstruction_get_text_content(
+  processinginstruction_self : ProcessingInstruction,
+) -> @JsRuntime.Any =
   #| (processinginstruction_self) => processinginstruction_self.textContent
 
 ///|
 /// Reads `ProcessingInstruction.prototype.textContent`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/textContent
-pub fn ProcessingInstruction::text_content(self : ProcessingInstruction) -> String? {
+pub fn ProcessingInstruction::text_content(
+  self : ProcessingInstruction,
+) -> String? {
   @JsRuntime.identity_option(dom_processinginstruction_get_text_content(self))
 }
 
 ///|
-extern "js" fn dom_processinginstruction_set_text_content(processinginstruction_self : ProcessingInstruction, value : String) -> Unit =
+extern "js" fn dom_processinginstruction_set_text_content(
+  processinginstruction_self : ProcessingInstruction,
+  value : String,
+) -> Unit =
   #| (processinginstruction_self, value) => { processinginstruction_self.textContent = value; }
 
 ///|
 /// Sets `ProcessingInstruction.prototype.textContent`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/textContent
-pub fn ProcessingInstruction::set_text_content(self : ProcessingInstruction, value : String) -> Unit {
+pub fn ProcessingInstruction::set_text_content(
+  self : ProcessingInstruction,
+  value : String,
+) -> Unit {
   dom_processinginstruction_set_text_content(self, value)
 }
 
 ///|
-extern "js" fn dom_processinginstruction_normalize(processinginstruction_self : ProcessingInstruction) -> Unit =
+extern "js" fn dom_processinginstruction_normalize(
+  processinginstruction_self : ProcessingInstruction,
+) -> Unit =
   #| (processinginstruction_self) => processinginstruction_self.normalize()
 
 ///|
 /// Calls `ProcessingInstruction.prototype.normalize()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/normalize
-pub fn ProcessingInstruction::normalize(self : ProcessingInstruction) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_processinginstruction_normalize(self)
-    @JsRuntime.undefined()
-  }))
+pub fn ProcessingInstruction::normalize(
+  self : ProcessingInstruction,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_processinginstruction_normalize(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_clone_node(processinginstruction_self : ProcessingInstruction, subtree : @JsRuntime.Any) -> Node =
+extern "js" fn dom_processinginstruction_clone_node(
+  processinginstruction_self : ProcessingInstruction,
+  subtree : @JsRuntime.Any,
+) -> Node =
   #| (processinginstruction_self, subtree) => processinginstruction_self.cloneNode(subtree)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.cloneNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/cloneNode
-pub fn ProcessingInstruction::clone_node(self : ProcessingInstruction, subtree? : Bool) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_clone_node(self, @JsRuntime.from_option_undef(subtree))) }))
+pub fn ProcessingInstruction::clone_node(
+  self : ProcessingInstruction,
+  subtree? : Bool,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_processinginstruction_clone_node(
+          self,
+          @JsRuntime.from_option_undef(subtree),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_is_equal_node(processinginstruction_self : ProcessingInstruction, other_node : Node) -> Bool =
+extern "js" fn dom_processinginstruction_is_equal_node(
+  processinginstruction_self : ProcessingInstruction,
+  other_node : Node,
+) -> Bool =
   #| (processinginstruction_self, other_node) => processinginstruction_self.isEqualNode(other_node)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.isEqualNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/isEqualNode
-pub fn ProcessingInstruction::is_equal_node(self : ProcessingInstruction, other_node : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_is_equal_node(self, other_node)) }))
+pub fn ProcessingInstruction::is_equal_node(
+  self : ProcessingInstruction,
+  other_node : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_processinginstruction_is_equal_node(self, other_node),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_is_same_node(processinginstruction_self : ProcessingInstruction, other_node : Node) -> Bool =
+extern "js" fn dom_processinginstruction_is_same_node(
+  processinginstruction_self : ProcessingInstruction,
+  other_node : Node,
+) -> Bool =
   #| (processinginstruction_self, other_node) => processinginstruction_self.isSameNode(other_node)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.isSameNode()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/isSameNode
-pub fn ProcessingInstruction::is_same_node(self : ProcessingInstruction, other_node : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_is_same_node(self, other_node)) }))
+pub fn ProcessingInstruction::is_same_node(
+  self : ProcessingInstruction,
+  other_node : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_processinginstruction_is_same_node(self, other_node),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_compare_document_position(processinginstruction_self : ProcessingInstruction, other : Node) -> @JsRuntime.Any =
+extern "js" fn dom_processinginstruction_compare_document_position(
+  processinginstruction_self : ProcessingInstruction,
+  other : Node,
+) -> @JsRuntime.Any =
   #| (processinginstruction_self, other) => ((processinginstruction_self.compareDocumentPosition(other)) | 0)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.compareDocumentPosition()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/compareDocumentPosition
-pub fn ProcessingInstruction::compare_document_position(self : ProcessingInstruction, other : Node) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_compare_document_position(self, other)) })))
+pub fn ProcessingInstruction::compare_document_position(
+  self : ProcessingInstruction,
+  other : Node,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          dom_processinginstruction_compare_document_position(self, other),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_contains(processinginstruction_self : ProcessingInstruction, other : Node) -> Bool =
+extern "js" fn dom_processinginstruction_contains(
+  processinginstruction_self : ProcessingInstruction,
+  other : Node,
+) -> Bool =
   #| (processinginstruction_self, other) => processinginstruction_self.contains(other)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.contains()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/contains
-pub fn ProcessingInstruction::contains(self : ProcessingInstruction, other : Node) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_contains(self, other)) }))
+pub fn ProcessingInstruction::contains(
+  self : ProcessingInstruction,
+  other : Node,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_processinginstruction_contains(self, other))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_lookup_prefix(processinginstruction_self : ProcessingInstruction, namespace_ : String) -> @JsRuntime.Any =
+extern "js" fn dom_processinginstruction_lookup_prefix(
+  processinginstruction_self : ProcessingInstruction,
+  namespace_ : String,
+) -> @JsRuntime.Any =
   #| (processinginstruction_self, namespace_) => processinginstruction_self.lookupPrefix(namespace_)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.lookupPrefix()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/lookupPrefix
-pub fn ProcessingInstruction::lookup_prefix(self : ProcessingInstruction, namespace_ : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_lookup_prefix(self, namespace_)) })))
+pub fn ProcessingInstruction::lookup_prefix(
+  self : ProcessingInstruction,
+  namespace_ : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          dom_processinginstruction_lookup_prefix(self, namespace_),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_lookup_namespace_uri(processinginstruction_self : ProcessingInstruction, prefix : String) -> @JsRuntime.Any =
+extern "js" fn dom_processinginstruction_lookup_namespace_uri(
+  processinginstruction_self : ProcessingInstruction,
+  prefix : String,
+) -> @JsRuntime.Any =
   #| (processinginstruction_self, prefix) => processinginstruction_self.lookupNamespaceURI(prefix)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.lookupNamespaceURI()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/lookupNamespaceURI
-pub fn ProcessingInstruction::lookup_namespace_uri(self : ProcessingInstruction, prefix : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_lookup_namespace_uri(self, prefix)) })))
+pub fn ProcessingInstruction::lookup_namespace_uri(
+  self : ProcessingInstruction,
+  prefix : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          dom_processinginstruction_lookup_namespace_uri(self, prefix),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_is_default_namespace(processinginstruction_self : ProcessingInstruction, namespace_ : String) -> Bool =
+extern "js" fn dom_processinginstruction_is_default_namespace(
+  processinginstruction_self : ProcessingInstruction,
+  namespace_ : String,
+) -> Bool =
   #| (processinginstruction_self, namespace_) => processinginstruction_self.isDefaultNamespace(namespace_)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.isDefaultNamespace()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/isDefaultNamespace
-pub fn ProcessingInstruction::is_default_namespace(self : ProcessingInstruction, namespace_ : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_is_default_namespace(self, namespace_)) }))
+pub fn ProcessingInstruction::is_default_namespace(
+  self : ProcessingInstruction,
+  namespace_ : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_processinginstruction_is_default_namespace(self, namespace_),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_insert_before(processinginstruction_self : ProcessingInstruction, node : Node, child : Node) -> Node =
+extern "js" fn dom_processinginstruction_insert_before(
+  processinginstruction_self : ProcessingInstruction,
+  node : Node,
+  child : Node,
+) -> Node =
   #| (processinginstruction_self, node, child) => processinginstruction_self.insertBefore(node, child)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.insertBefore()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/insertBefore
-pub fn ProcessingInstruction::insert_before(self : ProcessingInstruction, node : Node, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_insert_before(self, node, child)) }))
+pub fn ProcessingInstruction::insert_before(
+  self : ProcessingInstruction,
+  node : Node,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_processinginstruction_insert_before(self, node, child),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_append_child(processinginstruction_self : ProcessingInstruction, node : Node) -> Node =
+extern "js" fn dom_processinginstruction_append_child(
+  processinginstruction_self : ProcessingInstruction,
+  node : Node,
+) -> Node =
   #| (processinginstruction_self, node) => processinginstruction_self.appendChild(node)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.appendChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/appendChild
-pub fn ProcessingInstruction::append_child(self : ProcessingInstruction, node : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_append_child(self, node)) }))
+pub fn ProcessingInstruction::append_child(
+  self : ProcessingInstruction,
+  node : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_processinginstruction_append_child(self, node))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_replace_child(processinginstruction_self : ProcessingInstruction, node : Node, child : Node) -> Node =
+extern "js" fn dom_processinginstruction_replace_child(
+  processinginstruction_self : ProcessingInstruction,
+  node : Node,
+  child : Node,
+) -> Node =
   #| (processinginstruction_self, node, child) => processinginstruction_self.replaceChild(node, child)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.replaceChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/replaceChild
-pub fn ProcessingInstruction::replace_child(self : ProcessingInstruction, node : Node, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_replace_child(self, node, child)) }))
+pub fn ProcessingInstruction::replace_child(
+  self : ProcessingInstruction,
+  node : Node,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        dom_processinginstruction_replace_child(self, node, child),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_remove_child(processinginstruction_self : ProcessingInstruction, child : Node) -> Node =
+extern "js" fn dom_processinginstruction_remove_child(
+  processinginstruction_self : ProcessingInstruction,
+  child : Node,
+) -> Node =
   #| (processinginstruction_self, child) => processinginstruction_self.removeChild(child)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.removeChild()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/removeChild
-pub fn ProcessingInstruction::remove_child(self : ProcessingInstruction, child : Node) -> Node raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_remove_child(self, child)) }))
+pub fn ProcessingInstruction::remove_child(
+  self : ProcessingInstruction,
+  child : Node,
+) -> Node raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_processinginstruction_remove_child(self, child))
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_add_event_listener(processinginstruction_self : ProcessingInstruction, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_processinginstruction_add_event_listener(
+  processinginstruction_self : ProcessingInstruction,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (processinginstruction_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -16476,15 +24788,38 @@ extern "js" fn dom_processinginstruction_add_event_listener(processinginstructio
 ///|
 /// Calls `ProcessingInstruction.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/addEventListener
-pub fn ProcessingInstruction::add_event_listener(self : ProcessingInstruction, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_processinginstruction_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn ProcessingInstruction::add_event_listener(
+  self : ProcessingInstruction,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_processinginstruction_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_remove_event_listener(processinginstruction_self : ProcessingInstruction, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_processinginstruction_remove_event_listener(
+  processinginstruction_self : ProcessingInstruction,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (processinginstruction_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -16494,22 +24829,44 @@ extern "js" fn dom_processinginstruction_remove_event_listener(processinginstruc
 ///|
 /// Calls `ProcessingInstruction.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/removeEventListener
-pub fn ProcessingInstruction::remove_event_listener(self : ProcessingInstruction, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    dom_processinginstruction_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn ProcessingInstruction::remove_event_listener(
+  self : ProcessingInstruction,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      dom_processinginstruction_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn dom_processinginstruction_dispatch_event(processinginstruction_self : ProcessingInstruction, event : @Event.Event) -> Bool =
+extern "js" fn dom_processinginstruction_dispatch_event(
+  processinginstruction_self : ProcessingInstruction,
+  event : @Event.Event,
+) -> Bool =
   #| (processinginstruction_self, event) => processinginstruction_self.dispatchEvent(event)
 
 ///|
 /// Calls `ProcessingInstruction.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/dispatchEvent
-pub fn ProcessingInstruction::dispatch_event(self : ProcessingInstruction, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(dom_processinginstruction_dispatch_event(self, event)) }))
+pub fn ProcessingInstruction::dispatch_event(
+  self : ProcessingInstruction,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(dom_processinginstruction_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -16529,9 +24886,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_probe() {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "Dom is not available on this JavaScript host",
+      "NotSupportedError", "Dom is not available on this JavaScript host",
     )
   }
 }
-

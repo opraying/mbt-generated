@@ -25,7 +25,7 @@ pub extend FillMode with @debug.Debug::{to_repr}
 ///|
 /// Format `FillMode` as its WebIDL string.
 /// Docs: https://drafts.csswg.org/web-animations-1/
-pub impl Show for FillMode with output(self, logger) {
+pub impl Show for FillMode with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -85,7 +85,7 @@ pub extend PlaybackDirection with @debug.Debug::{to_repr}
 ///|
 /// Format `PlaybackDirection` as its WebIDL string.
 /// Docs: https://drafts.csswg.org/web-animations-1/
-pub impl Show for PlaybackDirection with output(self, logger) {
+pub impl Show for PlaybackDirection with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -143,7 +143,7 @@ pub extend AnimationPlayState with @debug.Debug::{to_repr}
 ///|
 /// Format `AnimationPlayState` as its WebIDL string.
 /// Docs: https://drafts.csswg.org/web-animations-1/
-pub impl Show for AnimationPlayState with output(self, logger) {
+pub impl Show for AnimationPlayState with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -200,7 +200,7 @@ pub extend AnimationReplaceState with @debug.Debug::{to_repr}
 ///|
 /// Format `AnimationReplaceState` as its WebIDL string.
 /// Docs: https://drafts.csswg.org/web-animations-1/
-pub impl Show for AnimationReplaceState with output(self, logger) {
+pub impl Show for AnimationReplaceState with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -254,7 +254,7 @@ pub extend IterationCompositeOperation with @debug.Debug::{to_repr}
 ///|
 /// Format `IterationCompositeOperation` as its WebIDL string.
 /// Docs: https://drafts.csswg.org/web-animations-1/
-pub impl Show for IterationCompositeOperation with output(self, logger) {
+pub impl Show for IterationCompositeOperation with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -266,7 +266,9 @@ pub extend IterationCompositeOperation with Show::{output}
 ///|
 /// Convert `IterationCompositeOperation` to its JavaScript string value.
 /// Docs: https://drafts.csswg.org/web-animations-1/
-pub fn IterationCompositeOperation::to_string(self : IterationCompositeOperation) -> String {
+pub fn IterationCompositeOperation::to_string(
+  self : IterationCompositeOperation,
+) -> String {
   match self {
     Replace => "replace"
     Accumulate => "accumulate"
@@ -276,7 +278,9 @@ pub fn IterationCompositeOperation::to_string(self : IterationCompositeOperation
 ///|
 /// Parse `IterationCompositeOperation` from its JavaScript string value.
 /// Docs: https://drafts.csswg.org/web-animations-1/
-pub fn IterationCompositeOperation::from_string(s : String) -> IterationCompositeOperation? {
+pub fn IterationCompositeOperation::from_string(
+  s : String,
+) -> IterationCompositeOperation? {
   match s {
     "replace" => Some(Replace)
     "accumulate" => Some(Accumulate)
@@ -288,20 +292,24 @@ pub fn IterationCompositeOperation::from_string(s : String) -> IterationComposit
 /// Implemented by `AnimationEffect` and every interface inheriting from it.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationEffect
 pub(open) trait IsAnimationEffect {
-  as_animation_effect(Self) -> AnimationEffect
+  fn as_animation_effect(Self) -> AnimationEffect
 }
 
 ///|
 /// Identity upcast (see `IsAnimationEffect`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationEffect
-pub fn AnimationEffect::as_animation_effect(self : AnimationEffect) -> AnimationEffect {
+pub fn AnimationEffect::as_animation_effect(
+  self : AnimationEffect,
+) -> AnimationEffect {
   self
 }
 
 ///|
 /// `AnimationEffect` is its own `IsAnimationEffect`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationEffect
-pub impl IsAnimationEffect for AnimationEffect with as_animation_effect(self : AnimationEffect) {
+pub impl IsAnimationEffect for AnimationEffect with fn as_animation_effect(
+  self : AnimationEffect,
+) {
   self
 }
 
@@ -309,20 +317,24 @@ pub impl IsAnimationEffect for AnimationEffect with as_animation_effect(self : A
 /// Implemented by `AnimationTimeline` and every interface inheriting from it.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationTimeline
 pub(open) trait IsAnimationTimeline {
-  as_animation_timeline(Self) -> AnimationTimeline
+  fn as_animation_timeline(Self) -> AnimationTimeline
 }
 
 ///|
 /// Identity upcast (see `IsAnimationTimeline`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationTimeline
-pub fn AnimationTimeline::as_animation_timeline(self : AnimationTimeline) -> AnimationTimeline {
+pub fn AnimationTimeline::as_animation_timeline(
+  self : AnimationTimeline,
+) -> AnimationTimeline {
   self
 }
 
 ///|
 /// `AnimationTimeline` is its own `IsAnimationTimeline`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationTimeline
-pub impl IsAnimationTimeline for AnimationTimeline with as_animation_timeline(self : AnimationTimeline) {
+pub impl IsAnimationTimeline for AnimationTimeline with fn as_animation_timeline(
+  self : AnimationTimeline,
+) {
   self
 }
 
@@ -340,7 +352,7 @@ pub fn Animation::as_any(self : Animation) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Animation` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Animation
-pub impl @JsRuntime.JsValue for Animation with as_any(self : Animation) {
+pub impl @JsRuntime.JsValue for Animation with fn as_any(self : Animation) {
   self.as_any()
 }
 
@@ -352,8 +364,17 @@ pub fn Animation::as_event_target(self : Animation) -> @Event.EventTarget = "%id
 ///|
 /// Subscribe to `type_` events on this `Animation` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Animation
-pub fn Animation::on(self : Animation, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn Animation::on(
+  self : Animation,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -379,16 +400,31 @@ pub fn[S : @JsRuntime.JsValue] Animation::cast(value : S) -> Animation? {
 }
 
 ///|
-extern "js" fn animation_animation_new(effect : @JsRuntime.Any, timeline : @JsRuntime.Any) -> Animation =
+extern "js" fn animation_animation_new(
+  effect : @JsRuntime.Any,
+  timeline : @JsRuntime.Any,
+) -> Animation =
   #| (effect, timeline) => new Animation(effect, timeline)
 
 ///|
 /// Creates a `Animation` (`new Animation(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Animation/Animation
-pub fn Animation::new(effect? : AnimationEffect, timeline? : AnimationTimeline) -> Animation raise @JsRuntime.JsError {
+pub fn Animation::new(
+  effect? : AnimationEffect,
+  timeline? : AnimationTimeline,
+) -> Animation raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(animation_animation_new(@JsRuntime.from_option_undef(effect), @JsRuntime.from_option_undef(timeline))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        animation_animation_new(
+          @JsRuntime.from_option_undef(effect),
+          @JsRuntime.from_option_undef(timeline),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -403,7 +439,10 @@ pub fn Animation::id(self : Animation) -> String {
 }
 
 ///|
-extern "js" fn animation_animation_set_id(animation_self : Animation, value : String) -> Unit =
+extern "js" fn animation_animation_set_id(
+  animation_self : Animation,
+  value : String,
+) -> Unit =
   #| (animation_self, value) => { animation_self.id = value; }
 
 ///|
@@ -414,7 +453,9 @@ pub fn Animation::set_id(self : Animation, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn animation_animation_get_effect(animation_self : Animation) -> @JsRuntime.Any =
+extern "js" fn animation_animation_get_effect(
+  animation_self : Animation,
+) -> @JsRuntime.Any =
   #| (animation_self) => animation_self.effect
 
 ///|
@@ -425,7 +466,10 @@ pub fn Animation::effect(self : Animation) -> AnimationEffect? {
 }
 
 ///|
-extern "js" fn animation_animation_set_effect(animation_self : Animation, value : AnimationEffect) -> Unit =
+extern "js" fn animation_animation_set_effect(
+  animation_self : Animation,
+  value : AnimationEffect,
+) -> Unit =
   #| (animation_self, value) => { animation_self.effect = value; }
 
 ///|
@@ -436,7 +480,9 @@ pub fn Animation::set_effect(self : Animation, value : AnimationEffect) -> Unit 
 }
 
 ///|
-extern "js" fn animation_animation_get_timeline(animation_self : Animation) -> @JsRuntime.Any =
+extern "js" fn animation_animation_get_timeline(
+  animation_self : Animation,
+) -> @JsRuntime.Any =
   #| (animation_self) => animation_self.timeline
 
 ///|
@@ -447,18 +493,26 @@ pub fn Animation::timeline(self : Animation) -> AnimationTimeline? {
 }
 
 ///|
-extern "js" fn animation_animation_set_timeline(animation_self : Animation, value : AnimationTimeline) -> Unit =
+extern "js" fn animation_animation_set_timeline(
+  animation_self : Animation,
+  value : AnimationTimeline,
+) -> Unit =
   #| (animation_self, value) => { animation_self.timeline = value; }
 
 ///|
 /// Sets `Animation.prototype.timeline`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Animation/timeline
-pub fn Animation::set_timeline(self : Animation, value : AnimationTimeline) -> Unit {
+pub fn Animation::set_timeline(
+  self : Animation,
+  value : AnimationTimeline,
+) -> Unit {
   animation_animation_set_timeline(self, value)
 }
 
 ///|
-extern "js" fn animation_animation_get_playback_rate(animation_self : Animation) -> Double =
+extern "js" fn animation_animation_get_playback_rate(
+  animation_self : Animation,
+) -> Double =
   #| (animation_self) => animation_self.playbackRate
 
 ///|
@@ -469,7 +523,10 @@ pub fn Animation::playback_rate(self : Animation) -> Double {
 }
 
 ///|
-extern "js" fn animation_animation_set_playback_rate(animation_self : Animation, value : Double) -> Unit =
+extern "js" fn animation_animation_set_playback_rate(
+  animation_self : Animation,
+  value : Double,
+) -> Unit =
   #| (animation_self, value) => { animation_self.playbackRate = value; }
 
 ///|
@@ -480,29 +537,45 @@ pub fn Animation::set_playback_rate(self : Animation, value : Double) -> Unit {
 }
 
 ///|
-extern "js" fn animation_animation_get_play_state(animation_self : Animation) -> String =
+extern "js" fn animation_animation_get_play_state(
+  animation_self : Animation,
+) -> String =
   #| (animation_self) => animation_self.playState
 
 ///|
 /// Reads `Animation.prototype.playState`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Animation/playState
 pub fn Animation::play_state(self : Animation) -> AnimationPlayState {
-  (match AnimationPlayState::from_string(animation_animation_get_play_state(self)) { Some(v) => v; None => abort("unexpected AnimationPlayState") })
+  match
+    AnimationPlayState::from_string(animation_animation_get_play_state(self)) {
+    Some(v) => v
+    None => abort("unexpected AnimationPlayState")
+  }
 }
 
 ///|
-extern "js" fn animation_animation_get_replace_state(animation_self : Animation) -> String =
+extern "js" fn animation_animation_get_replace_state(
+  animation_self : Animation,
+) -> String =
   #| (animation_self) => animation_self.replaceState
 
 ///|
 /// Reads `Animation.prototype.replaceState`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Animation/replaceState
 pub fn Animation::replace_state(self : Animation) -> AnimationReplaceState {
-  (match AnimationReplaceState::from_string(animation_animation_get_replace_state(self)) { Some(v) => v; None => abort("unexpected AnimationReplaceState") })
+  match
+    AnimationReplaceState::from_string(
+      animation_animation_get_replace_state(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected AnimationReplaceState")
+  }
 }
 
 ///|
-extern "js" fn animation_animation_get_pending(animation_self : Animation) -> Bool =
+extern "js" fn animation_animation_get_pending(
+  animation_self : Animation,
+) -> Bool =
   #| (animation_self) => animation_self.pending
 
 ///|
@@ -513,57 +586,83 @@ pub fn Animation::pending(self : Animation) -> Bool {
 }
 
 ///|
-extern "js" fn animation_animation_get_ready(animation_self : Animation) -> @JsRuntime.Promise[Animation] =
+extern "js" fn animation_animation_get_ready(
+  animation_self : Animation,
+) -> @JsRuntime.Promise[Animation] =
   #| (animation_self) => animation_self.ready
 
 ///|
 /// Reads `Animation.prototype.ready`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Animation/ready
-pub async fn Animation::ready(self : Animation) -> Animation raise @JsRuntime.JsError {
+pub async fn Animation::ready(
+  self : Animation,
+) -> Animation raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { animation_animation_get_ready(self) }).wait()
 }
 
 ///|
-extern "js" fn animation_animation_get_finished(animation_self : Animation) -> @JsRuntime.Promise[Animation] =
+extern "js" fn animation_animation_get_finished(
+  animation_self : Animation,
+) -> @JsRuntime.Promise[Animation] =
   #| (animation_self) => animation_self.finished
 
 ///|
 /// Reads `Animation.prototype.finished`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Animation/finished
-pub async fn Animation::finished(self : Animation) -> Animation raise @JsRuntime.JsError {
+pub async fn Animation::finished(
+  self : Animation,
+) -> Animation raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { animation_animation_get_finished(self) }).wait()
 }
 
 ///|
-extern "js" fn animation_animation_set_onfinish(animation_self : Animation, value : @JsRuntime.Any) -> Unit =
+extern "js" fn animation_animation_set_onfinish(
+  animation_self : Animation,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (animation_self, value) => { animation_self.onfinish = value; }
 
 ///|
 /// Sets `Animation.prototype.onfinish`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Animation/onfinish
-pub fn Animation::set_onfinish(self : Animation, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Animation::set_onfinish(
+  self : Animation,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   animation_animation_set_onfinish(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn animation_animation_set_oncancel(animation_self : Animation, value : @JsRuntime.Any) -> Unit =
+extern "js" fn animation_animation_set_oncancel(
+  animation_self : Animation,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (animation_self, value) => { animation_self.oncancel = value; }
 
 ///|
 /// Sets `Animation.prototype.oncancel`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Animation/oncancel
-pub fn Animation::set_oncancel(self : Animation, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Animation::set_oncancel(
+  self : Animation,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   animation_animation_set_oncancel(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn animation_animation_set_onremove(animation_self : Animation, value : @JsRuntime.Any) -> Unit =
+extern "js" fn animation_animation_set_onremove(
+  animation_self : Animation,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (animation_self, value) => { animation_self.onremove = value; }
 
 ///|
 /// Sets `Animation.prototype.onremove`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Animation/onremove
-pub fn Animation::set_onremove(self : Animation, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Animation::set_onremove(
+  self : Animation,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   animation_animation_set_onremove(self, @JsRuntime.from_fn1(value))
 }
 
@@ -575,10 +674,12 @@ extern "js" fn animation_animation_cancel(animation_self : Animation) -> Unit =
 /// Calls `Animation.prototype.cancel()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Animation/cancel
 pub fn Animation::cancel(self : Animation) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    animation_animation_cancel(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      animation_animation_cancel(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -589,10 +690,12 @@ extern "js" fn animation_animation_finish(animation_self : Animation) -> Unit =
 /// Calls `Animation.prototype.finish()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Animation/finish
 pub fn Animation::finish(self : Animation) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    animation_animation_finish(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      animation_animation_finish(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -603,10 +706,12 @@ extern "js" fn animation_animation_play(animation_self : Animation) -> Unit =
 /// Calls `Animation.prototype.play()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Animation/play
 pub fn Animation::play(self : Animation) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    animation_animation_play(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      animation_animation_play(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -617,24 +722,34 @@ extern "js" fn animation_animation_pause(animation_self : Animation) -> Unit =
 /// Calls `Animation.prototype.pause()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Animation/pause
 pub fn Animation::pause(self : Animation) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    animation_animation_pause(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      animation_animation_pause(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn animation_animation_update_playback_rate(animation_self : Animation, playback_rate : Double) -> Unit =
+extern "js" fn animation_animation_update_playback_rate(
+  animation_self : Animation,
+  playback_rate : Double,
+) -> Unit =
   #| (animation_self, playback_rate) => animation_self.updatePlaybackRate(playback_rate)
 
 ///|
 /// Calls `Animation.prototype.updatePlaybackRate()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Animation/updatePlaybackRate
-pub fn Animation::update_playback_rate(self : Animation, playback_rate : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    animation_animation_update_playback_rate(self, playback_rate)
-    @JsRuntime.undefined()
-  }))
+pub fn Animation::update_playback_rate(
+  self : Animation,
+  playback_rate : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      animation_animation_update_playback_rate(self, playback_rate)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -645,10 +760,12 @@ extern "js" fn animation_animation_reverse(animation_self : Animation) -> Unit =
 /// Calls `Animation.prototype.reverse()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Animation/reverse
 pub fn Animation::reverse(self : Animation) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    animation_animation_reverse(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      animation_animation_reverse(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -659,28 +776,38 @@ extern "js" fn animation_animation_persist(animation_self : Animation) -> Unit =
 /// Calls `Animation.prototype.persist()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Animation/persist
 pub fn Animation::persist(self : Animation) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    animation_animation_persist(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      animation_animation_persist(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn animation_animation_commit_styles(animation_self : Animation) -> Unit =
+extern "js" fn animation_animation_commit_styles(
+  animation_self : Animation,
+) -> Unit =
   #| (animation_self) => animation_self.commitStyles()
 
 ///|
 /// Calls `Animation.prototype.commitStyles()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Animation/commitStyles
-pub fn Animation::commit_styles(self : Animation) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    animation_animation_commit_styles(self)
-    @JsRuntime.undefined()
-  }))
+pub fn Animation::commit_styles(
+  self : Animation,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      animation_animation_commit_styles(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn animation_animation_get_start_time(animation_self : Animation) -> @JsRuntime.Any =
+extern "js" fn animation_animation_get_start_time(
+  animation_self : Animation,
+) -> @JsRuntime.Any =
   #| (animation_self) => animation_self.startTime
 
 ///|
@@ -691,7 +818,10 @@ pub fn Animation::start_time(self : Animation) -> Double? {
 }
 
 ///|
-extern "js" fn animation_animation_set_start_time(animation_self : Animation, value : Double) -> Unit =
+extern "js" fn animation_animation_set_start_time(
+  animation_self : Animation,
+  value : Double,
+) -> Unit =
   #| (animation_self, value) => { animation_self.startTime = value; }
 
 ///|
@@ -702,7 +832,9 @@ pub fn Animation::set_start_time(self : Animation, value : Double) -> Unit {
 }
 
 ///|
-extern "js" fn animation_animation_get_current_time(animation_self : Animation) -> @JsRuntime.Any =
+extern "js" fn animation_animation_get_current_time(
+  animation_self : Animation,
+) -> @JsRuntime.Any =
   #| (animation_self) => animation_self.currentTime
 
 ///|
@@ -713,7 +845,10 @@ pub fn Animation::current_time(self : Animation) -> Double? {
 }
 
 ///|
-extern "js" fn animation_animation_set_current_time(animation_self : Animation, value : Double) -> Unit =
+extern "js" fn animation_animation_set_current_time(
+  animation_self : Animation,
+  value : Double,
+) -> Unit =
   #| (animation_self, value) => { animation_self.currentTime = value; }
 
 ///|
@@ -724,8 +859,11 @@ pub fn Animation::set_current_time(self : Animation, value : Double) -> Unit {
 }
 
 // skip Animation.trigger: unknown interface AnimationTrigger
+
 ///|
-extern "js" fn animation_animation_get_overall_progress(animation_self : Animation) -> @JsRuntime.Any =
+extern "js" fn animation_animation_get_overall_progress(
+  animation_self : Animation,
+) -> @JsRuntime.Any =
   #| (animation_self) => animation_self.overallProgress
 
 ///|
@@ -736,7 +874,15 @@ pub fn Animation::overall_progress(self : Animation) -> Double? {
 }
 
 ///|
-extern "js" fn animation_animation_add_event_listener(animation_self : Animation, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn animation_animation_add_event_listener(
+  animation_self : Animation,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (animation_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -749,15 +895,38 @@ extern "js" fn animation_animation_add_event_listener(animation_self : Animation
 ///|
 /// Calls `Animation.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Animation/addEventListener
-pub fn Animation::add_event_listener(self : Animation, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    animation_animation_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn Animation::add_event_listener(
+  self : Animation,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      animation_animation_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn animation_animation_remove_event_listener(animation_self : Animation, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn animation_animation_remove_event_listener(
+  animation_self : Animation,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (animation_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -767,22 +936,44 @@ extern "js" fn animation_animation_remove_event_listener(animation_self : Animat
 ///|
 /// Calls `Animation.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Animation/removeEventListener
-pub fn Animation::remove_event_listener(self : Animation, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    animation_animation_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn Animation::remove_event_listener(
+  self : Animation,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      animation_animation_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn animation_animation_dispatch_event(animation_self : Animation, event : @Event.Event) -> Bool =
+extern "js" fn animation_animation_dispatch_event(
+  animation_self : Animation,
+  event : @Event.Event,
+) -> Bool =
   #| (animation_self, event) => animation_self.dispatchEvent(event)
 
 ///|
 /// Calls `Animation.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Animation/dispatchEvent
-pub fn Animation::dispatch_event(self : Animation, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(animation_animation_dispatch_event(self, event)) }))
+pub fn Animation::dispatch_event(
+  self : Animation,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(animation_animation_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -799,19 +990,25 @@ pub fn KeyframeEffect::as_any(self : KeyframeEffect) -> @JsRuntime.Any = "%ident
 ///|
 /// `KeyframeEffect` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyframeEffect
-pub impl @JsRuntime.JsValue for KeyframeEffect with as_any(self : KeyframeEffect) {
+pub impl @JsRuntime.JsValue for KeyframeEffect with fn as_any(
+  self : KeyframeEffect,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `AnimationEffect` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyframeEffect
-pub fn KeyframeEffect::as_animation_effect(self : KeyframeEffect) -> AnimationEffect = "%identity"
+pub fn KeyframeEffect::as_animation_effect(
+  self : KeyframeEffect,
+) -> AnimationEffect = "%identity"
 
 ///|
 /// `KeyframeEffect` inherits from `AnimationEffect`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyframeEffect
-pub impl IsAnimationEffect for KeyframeEffect with as_animation_effect(self : KeyframeEffect) {
+pub impl IsAnimationEffect for KeyframeEffect with fn as_animation_effect(
+  self : KeyframeEffect,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -822,7 +1019,9 @@ extern "js" fn animation_keyframeeffect_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof KeyframeEffect` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyframeEffect
-pub fn[S : @JsRuntime.JsValue] KeyframeEffect::cast(value : S) -> KeyframeEffect? {
+pub fn[S : @JsRuntime.JsValue] KeyframeEffect::cast(
+  value : S,
+) -> KeyframeEffect? {
   let raw = value.as_any()
   if animation_keyframeeffect_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -832,33 +1031,61 @@ pub fn[S : @JsRuntime.JsValue] KeyframeEffect::cast(value : S) -> KeyframeEffect
 }
 
 ///|
-extern "js" fn animation_keyframeeffect_new(target : @Dom.Element, keyframes : @JsRuntime.Any, options : @JsRuntime.Any) -> KeyframeEffect =
+extern "js" fn animation_keyframeeffect_new(
+  target : @Dom.Element,
+  keyframes : @JsRuntime.Any,
+  options : @JsRuntime.Any,
+) -> KeyframeEffect =
   #| (target, keyframes, options) => new KeyframeEffect(target, keyframes, options)
 
 ///|
 /// Creates a `KeyframeEffect` (`new KeyframeEffect(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyframeEffect/KeyframeEffect
-pub fn KeyframeEffect::new(target : @Dom.Element, keyframes : @JsRuntime.Any, options? : @JsRuntime.Any) -> KeyframeEffect raise @JsRuntime.JsError {
+pub fn KeyframeEffect::new(
+  target : @Dom.Element,
+  keyframes : @JsRuntime.Any,
+  options? : @JsRuntime.Any,
+) -> KeyframeEffect raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(animation_keyframeeffect_new(target, keyframes, @JsRuntime.from_option_undef(options))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        animation_keyframeeffect_new(
+          target,
+          keyframes,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn animation_keyframeeffect_new_keyframe_effect(source : KeyframeEffect) -> KeyframeEffect =
+extern "js" fn animation_keyframeeffect_new_keyframe_effect(
+  source : KeyframeEffect,
+) -> KeyframeEffect =
   #| (source) => new KeyframeEffect(source)
 
 ///|
 /// Creates a `KeyframeEffect` (`new KeyframeEffect(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyframeEffect/KeyframeEffect
-pub fn KeyframeEffect::from_keyframe_effect(source : KeyframeEffect) -> KeyframeEffect raise @JsRuntime.JsError {
+pub fn KeyframeEffect::from_keyframe_effect(
+  source : KeyframeEffect,
+) -> KeyframeEffect raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(animation_keyframeeffect_new_keyframe_effect(source)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(animation_keyframeeffect_new_keyframe_effect(source))
+    }),
+  )
 }
 
 ///|
-extern "js" fn animation_keyframeeffect_get_target(keyframeeffect_self : KeyframeEffect) -> @JsRuntime.Any =
+extern "js" fn animation_keyframeeffect_get_target(
+  keyframeeffect_self : KeyframeEffect,
+) -> @JsRuntime.Any =
   #| (keyframeeffect_self) => keyframeeffect_self.target
 
 ///|
@@ -869,18 +1096,26 @@ pub fn KeyframeEffect::target(self : KeyframeEffect) -> @Dom.Element? {
 }
 
 ///|
-extern "js" fn animation_keyframeeffect_set_target(keyframeeffect_self : KeyframeEffect, value : @Dom.Element) -> Unit =
+extern "js" fn animation_keyframeeffect_set_target(
+  keyframeeffect_self : KeyframeEffect,
+  value : @Dom.Element,
+) -> Unit =
   #| (keyframeeffect_self, value) => { keyframeeffect_self.target = value; }
 
 ///|
 /// Sets `KeyframeEffect.prototype.target`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyframeEffect/target
-pub fn KeyframeEffect::set_target(self : KeyframeEffect, value : @Dom.Element) -> Unit {
+pub fn KeyframeEffect::set_target(
+  self : KeyframeEffect,
+  value : @Dom.Element,
+) -> Unit {
   animation_keyframeeffect_set_target(self, value)
 }
 
 ///|
-extern "js" fn animation_keyframeeffect_get_pseudo_element(keyframeeffect_self : KeyframeEffect) -> @JsRuntime.Any =
+extern "js" fn animation_keyframeeffect_get_pseudo_element(
+  keyframeeffect_self : KeyframeEffect,
+) -> @JsRuntime.Any =
   #| (keyframeeffect_self) => keyframeeffect_self.pseudoElement
 
 ///|
@@ -891,109 +1126,192 @@ pub fn KeyframeEffect::pseudo_element(self : KeyframeEffect) -> String? {
 }
 
 ///|
-extern "js" fn animation_keyframeeffect_set_pseudo_element(keyframeeffect_self : KeyframeEffect, value : String) -> Unit =
+extern "js" fn animation_keyframeeffect_set_pseudo_element(
+  keyframeeffect_self : KeyframeEffect,
+  value : String,
+) -> Unit =
   #| (keyframeeffect_self, value) => { keyframeeffect_self.pseudoElement = value; }
 
 ///|
 /// Sets `KeyframeEffect.prototype.pseudoElement`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyframeEffect/pseudoElement
-pub fn KeyframeEffect::set_pseudo_element(self : KeyframeEffect, value : String) -> Unit {
+pub fn KeyframeEffect::set_pseudo_element(
+  self : KeyframeEffect,
+  value : String,
+) -> Unit {
   animation_keyframeeffect_set_pseudo_element(self, value)
 }
 
 ///|
-extern "js" fn animation_keyframeeffect_get_composite(keyframeeffect_self : KeyframeEffect) -> String =
+extern "js" fn animation_keyframeeffect_get_composite(
+  keyframeeffect_self : KeyframeEffect,
+) -> String =
   #| (keyframeeffect_self) => keyframeeffect_self.composite
 
 ///|
 /// Reads `KeyframeEffect.prototype.composite`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyframeEffect/composite
-pub fn KeyframeEffect::composite(self : KeyframeEffect) -> @Dom.CompositeOperation {
-  (match @Dom.CompositeOperation::from_string(animation_keyframeeffect_get_composite(self)) { Some(v) => v; None => abort("unexpected @Dom.CompositeOperation") })
+pub fn KeyframeEffect::composite(
+  self : KeyframeEffect,
+) -> @Dom.CompositeOperation {
+  match
+    @Dom.CompositeOperation::from_string(
+      animation_keyframeeffect_get_composite(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected @Dom.CompositeOperation")
+  }
 }
 
 ///|
-extern "js" fn animation_keyframeeffect_set_composite(keyframeeffect_self : KeyframeEffect, value : String) -> Unit =
+extern "js" fn animation_keyframeeffect_set_composite(
+  keyframeeffect_self : KeyframeEffect,
+  value : String,
+) -> Unit =
   #| (keyframeeffect_self, value) => { keyframeeffect_self.composite = value; }
 
 ///|
 /// Sets `KeyframeEffect.prototype.composite`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyframeEffect/composite
-pub fn KeyframeEffect::set_composite(self : KeyframeEffect, value : @Dom.CompositeOperation) -> Unit {
+pub fn KeyframeEffect::set_composite(
+  self : KeyframeEffect,
+  value : @Dom.CompositeOperation,
+) -> Unit {
   animation_keyframeeffect_set_composite(self, value.to_string())
 }
 
 ///|
-extern "js" fn animation_keyframeeffect_get_keyframes(keyframeeffect_self : KeyframeEffect) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn animation_keyframeeffect_get_keyframes(
+  keyframeeffect_self : KeyframeEffect,
+) -> FixedArray[@JsRuntime.Any] =
   #| (keyframeeffect_self) => keyframeeffect_self.getKeyframes()
 
 ///|
 /// Calls `KeyframeEffect.prototype.getKeyframes()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyframeEffect/getKeyframes
-pub fn KeyframeEffect::get_keyframes(self : KeyframeEffect) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(animation_keyframeeffect_get_keyframes(self)) })))
+pub fn KeyframeEffect::get_keyframes(
+  self : KeyframeEffect,
+) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(animation_keyframeeffect_get_keyframes(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn animation_keyframeeffect_set_keyframes(keyframeeffect_self : KeyframeEffect, keyframes : @JsRuntime.Any) -> Unit =
+extern "js" fn animation_keyframeeffect_set_keyframes(
+  keyframeeffect_self : KeyframeEffect,
+  keyframes : @JsRuntime.Any,
+) -> Unit =
   #| (keyframeeffect_self, keyframes) => keyframeeffect_self.setKeyframes(keyframes)
 
 ///|
 /// Calls `KeyframeEffect.prototype.setKeyframes()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyframeEffect/setKeyframes
-pub fn KeyframeEffect::set_keyframes(self : KeyframeEffect, keyframes : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    animation_keyframeeffect_set_keyframes(self, keyframes)
-    @JsRuntime.undefined()
-  }))
+pub fn KeyframeEffect::set_keyframes(
+  self : KeyframeEffect,
+  keyframes : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      animation_keyframeeffect_set_keyframes(self, keyframes)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn animation_keyframeeffect_get_iteration_composite(keyframeeffect_self : KeyframeEffect) -> String =
+extern "js" fn animation_keyframeeffect_get_iteration_composite(
+  keyframeeffect_self : KeyframeEffect,
+) -> String =
   #| (keyframeeffect_self) => keyframeeffect_self.iterationComposite
 
 ///|
 /// Reads `KeyframeEffect.prototype.iterationComposite`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyframeEffect/iterationComposite
-pub fn KeyframeEffect::iteration_composite(self : KeyframeEffect) -> IterationCompositeOperation {
-  (match IterationCompositeOperation::from_string(animation_keyframeeffect_get_iteration_composite(self)) { Some(v) => v; None => abort("unexpected IterationCompositeOperation") })
+pub fn KeyframeEffect::iteration_composite(
+  self : KeyframeEffect,
+) -> IterationCompositeOperation {
+  match
+    IterationCompositeOperation::from_string(
+      animation_keyframeeffect_get_iteration_composite(self),
+    ) {
+    Some(v) => v
+    None => abort("unexpected IterationCompositeOperation")
+  }
 }
 
 ///|
-extern "js" fn animation_keyframeeffect_set_iteration_composite(keyframeeffect_self : KeyframeEffect, value : String) -> Unit =
+extern "js" fn animation_keyframeeffect_set_iteration_composite(
+  keyframeeffect_self : KeyframeEffect,
+  value : String,
+) -> Unit =
   #| (keyframeeffect_self, value) => { keyframeeffect_self.iterationComposite = value; }
 
 ///|
 /// Sets `KeyframeEffect.prototype.iterationComposite`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyframeEffect/iterationComposite
-pub fn KeyframeEffect::set_iteration_composite(self : KeyframeEffect, value : IterationCompositeOperation) -> Unit {
+pub fn KeyframeEffect::set_iteration_composite(
+  self : KeyframeEffect,
+  value : IterationCompositeOperation,
+) -> Unit {
   animation_keyframeeffect_set_iteration_composite(self, value.to_string())
 }
 
 ///|
-extern "js" fn animation_keyframeeffect_get_timing(keyframeeffect_self : KeyframeEffect) -> @JsRuntime.Any =
+extern "js" fn animation_keyframeeffect_get_timing(
+  keyframeeffect_self : KeyframeEffect,
+) -> @JsRuntime.Any =
   #| (keyframeeffect_self) => keyframeeffect_self.getTiming()
 
 ///|
 /// Calls `KeyframeEffect.prototype.getTiming()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyframeEffect/getTiming
-pub fn KeyframeEffect::get_timing(self : KeyframeEffect) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(animation_keyframeeffect_get_timing(self)) }))
+pub fn KeyframeEffect::get_timing(
+  self : KeyframeEffect,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(animation_keyframeeffect_get_timing(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn animation_keyframeeffect_get_computed_timing(keyframeeffect_self : KeyframeEffect) -> @JsRuntime.Any =
+extern "js" fn animation_keyframeeffect_get_computed_timing(
+  keyframeeffect_self : KeyframeEffect,
+) -> @JsRuntime.Any =
   #| (keyframeeffect_self) => keyframeeffect_self.getComputedTiming()
 
 ///|
 /// Calls `KeyframeEffect.prototype.getComputedTiming()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyframeEffect/getComputedTiming
-pub fn KeyframeEffect::get_computed_timing(self : KeyframeEffect) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(animation_keyframeeffect_get_computed_timing(self)) }))
+pub fn KeyframeEffect::get_computed_timing(
+  self : KeyframeEffect,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(animation_keyframeeffect_get_computed_timing(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn animation_keyframeeffect_update_timing(keyframeeffect_self : KeyframeEffect, delay : @JsRuntime.Any, end_delay : @JsRuntime.Any, fill : @JsRuntime.Any, iteration_start : @JsRuntime.Any, iterations : @JsRuntime.Any, duration : @JsRuntime.Any, direction : @JsRuntime.Any, easing : @JsRuntime.Any, playback_rate : @JsRuntime.Any) -> Unit =
+extern "js" fn animation_keyframeeffect_update_timing(
+  keyframeeffect_self : KeyframeEffect,
+  delay : @JsRuntime.Any,
+  end_delay : @JsRuntime.Any,
+  fill : @JsRuntime.Any,
+  iteration_start : @JsRuntime.Any,
+  iterations : @JsRuntime.Any,
+  duration : @JsRuntime.Any,
+  direction : @JsRuntime.Any,
+  easing : @JsRuntime.Any,
+  playback_rate : @JsRuntime.Any,
+) -> Unit =
   #| (keyframeeffect_self, delay, end_delay, fill, iteration_start, iterations, duration, direction, easing, playback_rate) => {
   #|   let _i;
   #|   if (delay !== undefined) (_i || (_i = {})).delay = delay;
@@ -1011,26 +1329,58 @@ extern "js" fn animation_keyframeeffect_update_timing(keyframeeffect_self : Keyf
 ///|
 /// Calls `KeyframeEffect.prototype.updateTiming()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyframeEffect/updateTiming
-pub fn KeyframeEffect::update_timing(self : KeyframeEffect, delay? : Double, end_delay? : Double, fill? : FillMode, iteration_start? : Double, iterations? : Double, duration? : @JsRuntime.Any, direction? : PlaybackDirection, easing? : String, playback_rate? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    animation_keyframeeffect_update_timing(self, @JsRuntime.from_option_undef(delay), @JsRuntime.from_option_undef(end_delay), @JsRuntime.from_option_undef(fill.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(iteration_start), @JsRuntime.from_option_undef(iterations), @JsRuntime.from_option_undef(duration), @JsRuntime.from_option_undef(direction.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(easing), @JsRuntime.from_option_undef(playback_rate))
-    @JsRuntime.undefined()
-  }))
+pub fn KeyframeEffect::update_timing(
+  self : KeyframeEffect,
+  delay? : Double,
+  end_delay? : Double,
+  fill? : FillMode,
+  iteration_start? : Double,
+  iterations? : Double,
+  duration? : @JsRuntime.Any,
+  direction? : PlaybackDirection,
+  easing? : String,
+  playback_rate? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      animation_keyframeeffect_update_timing(
+        self,
+        @JsRuntime.from_option_undef(delay),
+        @JsRuntime.from_option_undef(end_delay),
+        @JsRuntime.from_option_undef(fill.map(fn(v) { v.to_string() })),
+        @JsRuntime.from_option_undef(iteration_start),
+        @JsRuntime.from_option_undef(iterations),
+        @JsRuntime.from_option_undef(duration),
+        @JsRuntime.from_option_undef(direction.map(fn(v) { v.to_string() })),
+        @JsRuntime.from_option_undef(easing),
+        @JsRuntime.from_option_undef(playback_rate),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn animation_keyframeeffect_get_previous_sibling(keyframeeffect_self : KeyframeEffect) -> @JsRuntime.Any =
+extern "js" fn animation_keyframeeffect_get_previous_sibling(
+  keyframeeffect_self : KeyframeEffect,
+) -> @JsRuntime.Any =
   #| (keyframeeffect_self) => keyframeeffect_self.previousSibling
 
 ///|
 /// Reads `KeyframeEffect.prototype.previousSibling`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyframeEffect/previousSibling
-pub fn KeyframeEffect::previous_sibling(self : KeyframeEffect) -> AnimationEffect? {
-  @JsRuntime.identity_option(animation_keyframeeffect_get_previous_sibling(self))
+pub fn KeyframeEffect::previous_sibling(
+  self : KeyframeEffect,
+) -> AnimationEffect? {
+  @JsRuntime.identity_option(
+    animation_keyframeeffect_get_previous_sibling(self),
+  )
 }
 
 ///|
-extern "js" fn animation_keyframeeffect_get_next_sibling(keyframeeffect_self : KeyframeEffect) -> @JsRuntime.Any =
+extern "js" fn animation_keyframeeffect_get_next_sibling(
+  keyframeeffect_self : KeyframeEffect,
+) -> @JsRuntime.Any =
   #| (keyframeeffect_self) => keyframeeffect_self.nextSibling
 
 ///|
@@ -1041,59 +1391,89 @@ pub fn KeyframeEffect::next_sibling(self : KeyframeEffect) -> AnimationEffect? {
 }
 
 ///|
-extern "js" fn animation_keyframeeffect_before(keyframeeffect_self : KeyframeEffect, effects : FixedArray[AnimationEffect]) -> Unit =
+extern "js" fn animation_keyframeeffect_before(
+  keyframeeffect_self : KeyframeEffect,
+  effects : FixedArray[AnimationEffect],
+) -> Unit =
   #| (keyframeeffect_self, effects) => keyframeeffect_self.before(...effects)
 
 ///|
 /// Calls `KeyframeEffect.prototype.before()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyframeEffect/before
-pub fn KeyframeEffect::before(self : KeyframeEffect, effects : ArrayView[AnimationEffect]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    animation_keyframeeffect_before(self, FixedArray::from_array(effects))
-    @JsRuntime.undefined()
-  }))
+pub fn KeyframeEffect::before(
+  self : KeyframeEffect,
+  effects : ArrayView[AnimationEffect],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      animation_keyframeeffect_before(self, FixedArray::from_array(effects))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn animation_keyframeeffect_after(keyframeeffect_self : KeyframeEffect, effects : FixedArray[AnimationEffect]) -> Unit =
+extern "js" fn animation_keyframeeffect_after(
+  keyframeeffect_self : KeyframeEffect,
+  effects : FixedArray[AnimationEffect],
+) -> Unit =
   #| (keyframeeffect_self, effects) => keyframeeffect_self.after(...effects)
 
 ///|
 /// Calls `KeyframeEffect.prototype.after()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyframeEffect/after
-pub fn KeyframeEffect::after(self : KeyframeEffect, effects : ArrayView[AnimationEffect]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    animation_keyframeeffect_after(self, FixedArray::from_array(effects))
-    @JsRuntime.undefined()
-  }))
+pub fn KeyframeEffect::after(
+  self : KeyframeEffect,
+  effects : ArrayView[AnimationEffect],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      animation_keyframeeffect_after(self, FixedArray::from_array(effects))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn animation_keyframeeffect_replace(keyframeeffect_self : KeyframeEffect, effects : FixedArray[AnimationEffect]) -> Unit =
+extern "js" fn animation_keyframeeffect_replace(
+  keyframeeffect_self : KeyframeEffect,
+  effects : FixedArray[AnimationEffect],
+) -> Unit =
   #| (keyframeeffect_self, effects) => keyframeeffect_self.replace(...effects)
 
 ///|
 /// Calls `KeyframeEffect.prototype.replace()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyframeEffect/replace
-pub fn KeyframeEffect::replace(self : KeyframeEffect, effects : ArrayView[AnimationEffect]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    animation_keyframeeffect_replace(self, FixedArray::from_array(effects))
-    @JsRuntime.undefined()
-  }))
+pub fn KeyframeEffect::replace(
+  self : KeyframeEffect,
+  effects : ArrayView[AnimationEffect],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      animation_keyframeeffect_replace(self, FixedArray::from_array(effects))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn animation_keyframeeffect_remove(keyframeeffect_self : KeyframeEffect) -> Unit =
+extern "js" fn animation_keyframeeffect_remove(
+  keyframeeffect_self : KeyframeEffect,
+) -> Unit =
   #| (keyframeeffect_self) => keyframeeffect_self.remove()
 
 ///|
 /// Calls `KeyframeEffect.prototype.remove()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyframeEffect/remove
-pub fn KeyframeEffect::remove(self : KeyframeEffect) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    animation_keyframeeffect_remove(self)
-    @JsRuntime.undefined()
-  }))
+pub fn KeyframeEffect::remove(
+  self : KeyframeEffect,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      animation_keyframeeffect_remove(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1110,7 +1490,9 @@ pub fn AnimationEffect::as_any(self : AnimationEffect) -> @JsRuntime.Any = "%ide
 ///|
 /// `AnimationEffect` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationEffect
-pub impl @JsRuntime.JsValue for AnimationEffect with as_any(self : AnimationEffect) {
+pub impl @JsRuntime.JsValue for AnimationEffect with fn as_any(
+  self : AnimationEffect,
+) {
   self.as_any()
 }
 
@@ -1121,7 +1503,9 @@ extern "js" fn animation_animationeffect_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof AnimationEffect` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationEffect
-pub fn[S : @JsRuntime.JsValue] AnimationEffect::cast(value : S) -> AnimationEffect? {
+pub fn[S : @JsRuntime.JsValue] AnimationEffect::cast(
+  value : S,
+) -> AnimationEffect? {
   let raw = value.as_any()
   if animation_animationeffect_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -1131,29 +1515,56 @@ pub fn[S : @JsRuntime.JsValue] AnimationEffect::cast(value : S) -> AnimationEffe
 }
 
 ///|
-extern "js" fn animation_animationeffect_get_timing(animationeffect_self : AnimationEffect) -> @JsRuntime.Any =
+extern "js" fn animation_animationeffect_get_timing(
+  animationeffect_self : AnimationEffect,
+) -> @JsRuntime.Any =
   #| (animationeffect_self) => animationeffect_self.getTiming()
 
 ///|
 /// Calls `AnimationEffect.prototype.getTiming()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationEffect/getTiming
-pub fn AnimationEffect::get_timing(self : AnimationEffect) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(animation_animationeffect_get_timing(self)) }))
+pub fn AnimationEffect::get_timing(
+  self : AnimationEffect,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(animation_animationeffect_get_timing(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn animation_animationeffect_get_computed_timing(animationeffect_self : AnimationEffect) -> @JsRuntime.Any =
+extern "js" fn animation_animationeffect_get_computed_timing(
+  animationeffect_self : AnimationEffect,
+) -> @JsRuntime.Any =
   #| (animationeffect_self) => animationeffect_self.getComputedTiming()
 
 ///|
 /// Calls `AnimationEffect.prototype.getComputedTiming()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationEffect/getComputedTiming
-pub fn AnimationEffect::get_computed_timing(self : AnimationEffect) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(animation_animationeffect_get_computed_timing(self)) }))
+pub fn AnimationEffect::get_computed_timing(
+  self : AnimationEffect,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(animation_animationeffect_get_computed_timing(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn animation_animationeffect_update_timing(animationeffect_self : AnimationEffect, delay : @JsRuntime.Any, end_delay : @JsRuntime.Any, fill : @JsRuntime.Any, iteration_start : @JsRuntime.Any, iterations : @JsRuntime.Any, duration : @JsRuntime.Any, direction : @JsRuntime.Any, easing : @JsRuntime.Any, playback_rate : @JsRuntime.Any) -> Unit =
+extern "js" fn animation_animationeffect_update_timing(
+  animationeffect_self : AnimationEffect,
+  delay : @JsRuntime.Any,
+  end_delay : @JsRuntime.Any,
+  fill : @JsRuntime.Any,
+  iteration_start : @JsRuntime.Any,
+  iterations : @JsRuntime.Any,
+  duration : @JsRuntime.Any,
+  direction : @JsRuntime.Any,
+  easing : @JsRuntime.Any,
+  playback_rate : @JsRuntime.Any,
+) -> Unit =
   #| (animationeffect_self, delay, end_delay, fill, iteration_start, iterations, duration, direction, easing, playback_rate) => {
   #|   let _i;
   #|   if (delay !== undefined) (_i || (_i = {})).delay = delay;
@@ -1171,90 +1582,155 @@ extern "js" fn animation_animationeffect_update_timing(animationeffect_self : An
 ///|
 /// Calls `AnimationEffect.prototype.updateTiming()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationEffect/updateTiming
-pub fn AnimationEffect::update_timing(self : AnimationEffect, delay? : Double, end_delay? : Double, fill? : FillMode, iteration_start? : Double, iterations? : Double, duration? : @JsRuntime.Any, direction? : PlaybackDirection, easing? : String, playback_rate? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    animation_animationeffect_update_timing(self, @JsRuntime.from_option_undef(delay), @JsRuntime.from_option_undef(end_delay), @JsRuntime.from_option_undef(fill.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(iteration_start), @JsRuntime.from_option_undef(iterations), @JsRuntime.from_option_undef(duration), @JsRuntime.from_option_undef(direction.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(easing), @JsRuntime.from_option_undef(playback_rate))
-    @JsRuntime.undefined()
-  }))
+pub fn AnimationEffect::update_timing(
+  self : AnimationEffect,
+  delay? : Double,
+  end_delay? : Double,
+  fill? : FillMode,
+  iteration_start? : Double,
+  iterations? : Double,
+  duration? : @JsRuntime.Any,
+  direction? : PlaybackDirection,
+  easing? : String,
+  playback_rate? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      animation_animationeffect_update_timing(
+        self,
+        @JsRuntime.from_option_undef(delay),
+        @JsRuntime.from_option_undef(end_delay),
+        @JsRuntime.from_option_undef(fill.map(fn(v) { v.to_string() })),
+        @JsRuntime.from_option_undef(iteration_start),
+        @JsRuntime.from_option_undef(iterations),
+        @JsRuntime.from_option_undef(duration),
+        @JsRuntime.from_option_undef(direction.map(fn(v) { v.to_string() })),
+        @JsRuntime.from_option_undef(easing),
+        @JsRuntime.from_option_undef(playback_rate),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 // skip AnimationEffect.parent: unknown interface GroupEffect
+
 ///|
-extern "js" fn animation_animationeffect_get_previous_sibling(animationeffect_self : AnimationEffect) -> @JsRuntime.Any =
+extern "js" fn animation_animationeffect_get_previous_sibling(
+  animationeffect_self : AnimationEffect,
+) -> @JsRuntime.Any =
   #| (animationeffect_self) => animationeffect_self.previousSibling
 
 ///|
 /// Reads `AnimationEffect.prototype.previousSibling`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationEffect/previousSibling
-pub fn AnimationEffect::previous_sibling(self : AnimationEffect) -> AnimationEffect? {
-  @JsRuntime.identity_option(animation_animationeffect_get_previous_sibling(self))
+pub fn AnimationEffect::previous_sibling(
+  self : AnimationEffect,
+) -> AnimationEffect? {
+  @JsRuntime.identity_option(
+    animation_animationeffect_get_previous_sibling(self),
+  )
 }
 
 ///|
-extern "js" fn animation_animationeffect_get_next_sibling(animationeffect_self : AnimationEffect) -> @JsRuntime.Any =
+extern "js" fn animation_animationeffect_get_next_sibling(
+  animationeffect_self : AnimationEffect,
+) -> @JsRuntime.Any =
   #| (animationeffect_self) => animationeffect_self.nextSibling
 
 ///|
 /// Reads `AnimationEffect.prototype.nextSibling`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationEffect/nextSibling
-pub fn AnimationEffect::next_sibling(self : AnimationEffect) -> AnimationEffect? {
+pub fn AnimationEffect::next_sibling(
+  self : AnimationEffect,
+) -> AnimationEffect? {
   @JsRuntime.identity_option(animation_animationeffect_get_next_sibling(self))
 }
 
 ///|
-extern "js" fn animation_animationeffect_before(animationeffect_self : AnimationEffect, effects : FixedArray[AnimationEffect]) -> Unit =
+extern "js" fn animation_animationeffect_before(
+  animationeffect_self : AnimationEffect,
+  effects : FixedArray[AnimationEffect],
+) -> Unit =
   #| (animationeffect_self, effects) => animationeffect_self.before(...effects)
 
 ///|
 /// Calls `AnimationEffect.prototype.before()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationEffect/before
-pub fn AnimationEffect::before(self : AnimationEffect, effects : ArrayView[AnimationEffect]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    animation_animationeffect_before(self, FixedArray::from_array(effects))
-    @JsRuntime.undefined()
-  }))
+pub fn AnimationEffect::before(
+  self : AnimationEffect,
+  effects : ArrayView[AnimationEffect],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      animation_animationeffect_before(self, FixedArray::from_array(effects))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn animation_animationeffect_after(animationeffect_self : AnimationEffect, effects : FixedArray[AnimationEffect]) -> Unit =
+extern "js" fn animation_animationeffect_after(
+  animationeffect_self : AnimationEffect,
+  effects : FixedArray[AnimationEffect],
+) -> Unit =
   #| (animationeffect_self, effects) => animationeffect_self.after(...effects)
 
 ///|
 /// Calls `AnimationEffect.prototype.after()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationEffect/after
-pub fn AnimationEffect::after(self : AnimationEffect, effects : ArrayView[AnimationEffect]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    animation_animationeffect_after(self, FixedArray::from_array(effects))
-    @JsRuntime.undefined()
-  }))
+pub fn AnimationEffect::after(
+  self : AnimationEffect,
+  effects : ArrayView[AnimationEffect],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      animation_animationeffect_after(self, FixedArray::from_array(effects))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn animation_animationeffect_replace(animationeffect_self : AnimationEffect, effects : FixedArray[AnimationEffect]) -> Unit =
+extern "js" fn animation_animationeffect_replace(
+  animationeffect_self : AnimationEffect,
+  effects : FixedArray[AnimationEffect],
+) -> Unit =
   #| (animationeffect_self, effects) => animationeffect_self.replace(...effects)
 
 ///|
 /// Calls `AnimationEffect.prototype.replace()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationEffect/replace
-pub fn AnimationEffect::replace(self : AnimationEffect, effects : ArrayView[AnimationEffect]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    animation_animationeffect_replace(self, FixedArray::from_array(effects))
-    @JsRuntime.undefined()
-  }))
+pub fn AnimationEffect::replace(
+  self : AnimationEffect,
+  effects : ArrayView[AnimationEffect],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      animation_animationeffect_replace(self, FixedArray::from_array(effects))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn animation_animationeffect_remove(animationeffect_self : AnimationEffect) -> Unit =
+extern "js" fn animation_animationeffect_remove(
+  animationeffect_self : AnimationEffect,
+) -> Unit =
   #| (animationeffect_self) => animationeffect_self.remove()
 
 ///|
 /// Calls `AnimationEffect.prototype.remove()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationEffect/remove
-pub fn AnimationEffect::remove(self : AnimationEffect) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    animation_animationeffect_remove(self)
-    @JsRuntime.undefined()
-  }))
+pub fn AnimationEffect::remove(
+  self : AnimationEffect,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      animation_animationeffect_remove(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1271,19 +1747,25 @@ pub fn DocumentTimeline::as_any(self : DocumentTimeline) -> @JsRuntime.Any = "%i
 ///|
 /// `DocumentTimeline` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentTimeline
-pub impl @JsRuntime.JsValue for DocumentTimeline with as_any(self : DocumentTimeline) {
+pub impl @JsRuntime.JsValue for DocumentTimeline with fn as_any(
+  self : DocumentTimeline,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `AnimationTimeline` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentTimeline
-pub fn DocumentTimeline::as_animation_timeline(self : DocumentTimeline) -> AnimationTimeline = "%identity"
+pub fn DocumentTimeline::as_animation_timeline(
+  self : DocumentTimeline,
+) -> AnimationTimeline = "%identity"
 
 ///|
 /// `DocumentTimeline` inherits from `AnimationTimeline`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentTimeline
-pub impl IsAnimationTimeline for DocumentTimeline with as_animation_timeline(self : DocumentTimeline) {
+pub impl IsAnimationTimeline for DocumentTimeline with fn as_animation_timeline(
+  self : DocumentTimeline,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -1294,7 +1776,9 @@ extern "js" fn animation_documenttimeline_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof DocumentTimeline` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentTimeline
-pub fn[S : @JsRuntime.JsValue] DocumentTimeline::cast(value : S) -> DocumentTimeline? {
+pub fn[S : @JsRuntime.JsValue] DocumentTimeline::cast(
+  value : S,
+) -> DocumentTimeline? {
   let raw = value.as_any()
   if animation_documenttimeline_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -1304,7 +1788,9 @@ pub fn[S : @JsRuntime.JsValue] DocumentTimeline::cast(value : S) -> DocumentTime
 }
 
 ///|
-extern "js" fn animation_documenttimeline_new(origin_time : @JsRuntime.Any) -> DocumentTimeline =
+extern "js" fn animation_documenttimeline_new(
+  origin_time : @JsRuntime.Any,
+) -> DocumentTimeline =
   #| (origin_time) => {
   #|   let _i;
   #|   if (origin_time !== undefined) (_i || (_i = {})).originTime = origin_time;
@@ -1315,13 +1801,25 @@ extern "js" fn animation_documenttimeline_new(origin_time : @JsRuntime.Any) -> D
 /// Creates a `DocumentTimeline` (`new DocumentTimeline(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentTimeline/DocumentTimeline
-pub fn DocumentTimeline::new(origin_time? : Double) -> DocumentTimeline raise @JsRuntime.JsError {
+pub fn DocumentTimeline::new(
+  origin_time? : Double,
+) -> DocumentTimeline raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(animation_documenttimeline_new(@JsRuntime.from_option_undef(origin_time))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        animation_documenttimeline_new(
+          @JsRuntime.from_option_undef(origin_time),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn animation_documenttimeline_get_current_time(documenttimeline_self : DocumentTimeline) -> @JsRuntime.Any =
+extern "js" fn animation_documenttimeline_get_current_time(
+  documenttimeline_self : DocumentTimeline,
+) -> @JsRuntime.Any =
   #| (documenttimeline_self) => documenttimeline_self.currentTime
 
 ///|
@@ -1332,7 +1830,9 @@ pub fn DocumentTimeline::current_time(self : DocumentTimeline) -> Double? {
 }
 
 ///|
-extern "js" fn animation_documenttimeline_get_duration(documenttimeline_self : DocumentTimeline) -> @JsRuntime.Any =
+extern "js" fn animation_documenttimeline_get_duration(
+  documenttimeline_self : DocumentTimeline,
+) -> @JsRuntime.Any =
   #| (documenttimeline_self) => documenttimeline_self.duration
 
 ///|
@@ -1343,14 +1843,29 @@ pub fn DocumentTimeline::duration(self : DocumentTimeline) -> Double? {
 }
 
 ///|
-extern "js" fn animation_documenttimeline_play(documenttimeline_self : DocumentTimeline, effect : @JsRuntime.Any) -> Animation =
+extern "js" fn animation_documenttimeline_play(
+  documenttimeline_self : DocumentTimeline,
+  effect : @JsRuntime.Any,
+) -> Animation =
   #| (documenttimeline_self, effect) => documenttimeline_self.play(effect)
 
 ///|
 /// Calls `DocumentTimeline.prototype.play()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentTimeline/play
-pub fn DocumentTimeline::play(self : DocumentTimeline, effect? : AnimationEffect) -> Animation raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(animation_documenttimeline_play(self, @JsRuntime.from_option_undef(effect))) }))
+pub fn DocumentTimeline::play(
+  self : DocumentTimeline,
+  effect? : AnimationEffect,
+) -> Animation raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        animation_documenttimeline_play(
+          self,
+          @JsRuntime.from_option_undef(effect),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -1367,7 +1882,9 @@ pub fn AnimationTimeline::as_any(self : AnimationTimeline) -> @JsRuntime.Any = "
 ///|
 /// `AnimationTimeline` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationTimeline
-pub impl @JsRuntime.JsValue for AnimationTimeline with as_any(self : AnimationTimeline) {
+pub impl @JsRuntime.JsValue for AnimationTimeline with fn as_any(
+  self : AnimationTimeline,
+) {
   self.as_any()
 }
 
@@ -1378,7 +1895,9 @@ extern "js" fn animation_animationtimeline_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof AnimationTimeline` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationTimeline
-pub fn[S : @JsRuntime.JsValue] AnimationTimeline::cast(value : S) -> AnimationTimeline? {
+pub fn[S : @JsRuntime.JsValue] AnimationTimeline::cast(
+  value : S,
+) -> AnimationTimeline? {
   let raw = value.as_any()
   if animation_animationtimeline_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -1388,7 +1907,9 @@ pub fn[S : @JsRuntime.JsValue] AnimationTimeline::cast(value : S) -> AnimationTi
 }
 
 ///|
-extern "js" fn animation_animationtimeline_get_current_time(animationtimeline_self : AnimationTimeline) -> @JsRuntime.Any =
+extern "js" fn animation_animationtimeline_get_current_time(
+  animationtimeline_self : AnimationTimeline,
+) -> @JsRuntime.Any =
   #| (animationtimeline_self) => animationtimeline_self.currentTime
 
 ///|
@@ -1399,7 +1920,9 @@ pub fn AnimationTimeline::current_time(self : AnimationTimeline) -> Double? {
 }
 
 ///|
-extern "js" fn animation_animationtimeline_get_duration(animationtimeline_self : AnimationTimeline) -> @JsRuntime.Any =
+extern "js" fn animation_animationtimeline_get_duration(
+  animationtimeline_self : AnimationTimeline,
+) -> @JsRuntime.Any =
   #| (animationtimeline_self) => animationtimeline_self.duration
 
 ///|
@@ -1410,14 +1933,29 @@ pub fn AnimationTimeline::duration(self : AnimationTimeline) -> Double? {
 }
 
 ///|
-extern "js" fn animation_animationtimeline_play(animationtimeline_self : AnimationTimeline, effect : @JsRuntime.Any) -> Animation =
+extern "js" fn animation_animationtimeline_play(
+  animationtimeline_self : AnimationTimeline,
+  effect : @JsRuntime.Any,
+) -> Animation =
   #| (animationtimeline_self, effect) => animationtimeline_self.play(effect)
 
 ///|
 /// Calls `AnimationTimeline.prototype.play()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationTimeline/play
-pub fn AnimationTimeline::play(self : AnimationTimeline, effect? : AnimationEffect) -> Animation raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(animation_animationtimeline_play(self, @JsRuntime.from_option_undef(effect))) }))
+pub fn AnimationTimeline::play(
+  self : AnimationTimeline,
+  effect? : AnimationEffect,
+) -> Animation raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        animation_animationtimeline_play(
+          self,
+          @JsRuntime.from_option_undef(effect),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -1429,28 +1967,38 @@ pub type AnimationPlaybackEvent
 ///|
 /// View this `AnimationPlaybackEvent` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationPlaybackEvent
-pub fn AnimationPlaybackEvent::as_any(self : AnimationPlaybackEvent) -> @JsRuntime.Any = "%identity"
+pub fn AnimationPlaybackEvent::as_any(
+  self : AnimationPlaybackEvent,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `AnimationPlaybackEvent` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationPlaybackEvent
-pub impl @JsRuntime.JsValue for AnimationPlaybackEvent with as_any(self : AnimationPlaybackEvent) {
+pub impl @JsRuntime.JsValue for AnimationPlaybackEvent with fn as_any(
+  self : AnimationPlaybackEvent,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `Event` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationPlaybackEvent
-pub fn AnimationPlaybackEvent::as_event(self : AnimationPlaybackEvent) -> @Event.Event = "%identity"
+pub fn AnimationPlaybackEvent::as_event(
+  self : AnimationPlaybackEvent,
+) -> @Event.Event = "%identity"
 
 ///|
-extern "js" fn animation_animationplaybackevent_cast(v : @JsRuntime.Any) -> Bool =
+extern "js" fn animation_animationplaybackevent_cast(
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (v) => { try { const C = globalThis.AnimationPlaybackEvent; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof AnimationPlaybackEvent` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationPlaybackEvent
-pub fn[S : @JsRuntime.JsValue] AnimationPlaybackEvent::cast(value : S) -> AnimationPlaybackEvent? {
+pub fn[S : @JsRuntime.JsValue] AnimationPlaybackEvent::cast(
+  value : S,
+) -> AnimationPlaybackEvent? {
   let raw = value.as_any()
   if animation_animationplaybackevent_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -1460,7 +2008,14 @@ pub fn[S : @JsRuntime.JsValue] AnimationPlaybackEvent::cast(value : S) -> Animat
 }
 
 ///|
-extern "js" fn animation_animationplaybackevent_new(type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, composed : @JsRuntime.Any, current_time : @JsRuntime.Any, timeline_time : @JsRuntime.Any) -> AnimationPlaybackEvent =
+extern "js" fn animation_animationplaybackevent_new(
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  composed : @JsRuntime.Any,
+  current_time : @JsRuntime.Any,
+  timeline_time : @JsRuntime.Any,
+) -> AnimationPlaybackEvent =
   #| (type_, bubbles, cancelable, composed, current_time, timeline_time) => {
   #|   let _i;
   #|   if (bubbles !== undefined) (_i || (_i = {})).bubbles = bubbles;
@@ -1475,35 +2030,69 @@ extern "js" fn animation_animationplaybackevent_new(type_ : String, bubbles : @J
 /// Creates a `AnimationPlaybackEvent` (`new AnimationPlaybackEvent(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationPlaybackEvent/AnimationPlaybackEvent
-pub fn AnimationPlaybackEvent::new(type_ : String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, current_time? : Double, timeline_time? : Double) -> AnimationPlaybackEvent raise @JsRuntime.JsError {
+pub fn AnimationPlaybackEvent::new(
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  composed? : Bool,
+  current_time? : Double,
+  timeline_time? : Double,
+) -> AnimationPlaybackEvent raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(animation_animationplaybackevent_new(type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(composed), @JsRuntime.from_option_undef(current_time), @JsRuntime.from_option_undef(timeline_time))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        animation_animationplaybackevent_new(
+          type_,
+          @JsRuntime.from_option_undef(bubbles),
+          @JsRuntime.from_option_undef(cancelable),
+          @JsRuntime.from_option_undef(composed),
+          @JsRuntime.from_option_undef(current_time),
+          @JsRuntime.from_option_undef(timeline_time),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn animation_animationplaybackevent_get_current_time(animationplaybackevent_self : AnimationPlaybackEvent) -> @JsRuntime.Any =
+extern "js" fn animation_animationplaybackevent_get_current_time(
+  animationplaybackevent_self : AnimationPlaybackEvent,
+) -> @JsRuntime.Any =
   #| (animationplaybackevent_self) => animationplaybackevent_self.currentTime
 
 ///|
 /// Reads `AnimationPlaybackEvent.prototype.currentTime`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationPlaybackEvent/currentTime
-pub fn AnimationPlaybackEvent::current_time(self : AnimationPlaybackEvent) -> Double? {
-  @JsRuntime.identity_option(animation_animationplaybackevent_get_current_time(self))
+pub fn AnimationPlaybackEvent::current_time(
+  self : AnimationPlaybackEvent,
+) -> Double? {
+  @JsRuntime.identity_option(
+    animation_animationplaybackevent_get_current_time(self),
+  )
 }
 
 ///|
-extern "js" fn animation_animationplaybackevent_get_timeline_time(animationplaybackevent_self : AnimationPlaybackEvent) -> @JsRuntime.Any =
+extern "js" fn animation_animationplaybackevent_get_timeline_time(
+  animationplaybackevent_self : AnimationPlaybackEvent,
+) -> @JsRuntime.Any =
   #| (animationplaybackevent_self) => animationplaybackevent_self.timelineTime
 
 ///|
 /// Reads `AnimationPlaybackEvent.prototype.timelineTime`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationPlaybackEvent/timelineTime
-pub fn AnimationPlaybackEvent::timeline_time(self : AnimationPlaybackEvent) -> Double? {
-  @JsRuntime.identity_option(animation_animationplaybackevent_get_timeline_time(self))
+pub fn AnimationPlaybackEvent::timeline_time(
+  self : AnimationPlaybackEvent,
+) -> Double? {
+  @JsRuntime.identity_option(
+    animation_animationplaybackevent_get_timeline_time(self),
+  )
 }
 
 ///|
-extern "js" fn animation_animationplaybackevent_get_type_(animationplaybackevent_self : AnimationPlaybackEvent) -> String =
+extern "js" fn animation_animationplaybackevent_get_type_(
+  animationplaybackevent_self : AnimationPlaybackEvent,
+) -> String =
   #| (animationplaybackevent_self) => animationplaybackevent_self.type
 
 ///|
@@ -1514,112 +2103,166 @@ pub fn AnimationPlaybackEvent::type_(self : AnimationPlaybackEvent) -> String {
 }
 
 ///|
-extern "js" fn animation_animationplaybackevent_get_target(animationplaybackevent_self : AnimationPlaybackEvent) -> @JsRuntime.Any =
+extern "js" fn animation_animationplaybackevent_get_target(
+  animationplaybackevent_self : AnimationPlaybackEvent,
+) -> @JsRuntime.Any =
   #| (animationplaybackevent_self) => animationplaybackevent_self.target
 
 ///|
 /// Reads `AnimationPlaybackEvent.prototype.target`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationPlaybackEvent/target
-pub fn AnimationPlaybackEvent::target(self : AnimationPlaybackEvent) -> @Event.EventTarget? {
+pub fn AnimationPlaybackEvent::target(
+  self : AnimationPlaybackEvent,
+) -> @Event.EventTarget? {
   @JsRuntime.identity_option(animation_animationplaybackevent_get_target(self))
 }
 
 ///|
-extern "js" fn animation_animationplaybackevent_get_src_element(animationplaybackevent_self : AnimationPlaybackEvent) -> @JsRuntime.Any =
+extern "js" fn animation_animationplaybackevent_get_src_element(
+  animationplaybackevent_self : AnimationPlaybackEvent,
+) -> @JsRuntime.Any =
   #| (animationplaybackevent_self) => animationplaybackevent_self.srcElement
 
 ///|
 /// Reads `AnimationPlaybackEvent.prototype.srcElement`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationPlaybackEvent/srcElement
-pub fn AnimationPlaybackEvent::src_element(self : AnimationPlaybackEvent) -> @Event.EventTarget? {
-  @JsRuntime.identity_option(animation_animationplaybackevent_get_src_element(self))
+pub fn AnimationPlaybackEvent::src_element(
+  self : AnimationPlaybackEvent,
+) -> @Event.EventTarget? {
+  @JsRuntime.identity_option(
+    animation_animationplaybackevent_get_src_element(self),
+  )
 }
 
 ///|
-extern "js" fn animation_animationplaybackevent_get_current_target(animationplaybackevent_self : AnimationPlaybackEvent) -> @JsRuntime.Any =
+extern "js" fn animation_animationplaybackevent_get_current_target(
+  animationplaybackevent_self : AnimationPlaybackEvent,
+) -> @JsRuntime.Any =
   #| (animationplaybackevent_self) => animationplaybackevent_self.currentTarget
 
 ///|
 /// Reads `AnimationPlaybackEvent.prototype.currentTarget`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationPlaybackEvent/currentTarget
-pub fn AnimationPlaybackEvent::current_target(self : AnimationPlaybackEvent) -> @Event.EventTarget? {
-  @JsRuntime.identity_option(animation_animationplaybackevent_get_current_target(self))
+pub fn AnimationPlaybackEvent::current_target(
+  self : AnimationPlaybackEvent,
+) -> @Event.EventTarget? {
+  @JsRuntime.identity_option(
+    animation_animationplaybackevent_get_current_target(self),
+  )
 }
 
 ///|
-extern "js" fn animation_animationplaybackevent_composed_path(animationplaybackevent_self : AnimationPlaybackEvent) -> FixedArray[@Event.EventTarget] =
+extern "js" fn animation_animationplaybackevent_composed_path(
+  animationplaybackevent_self : AnimationPlaybackEvent,
+) -> FixedArray[@Event.EventTarget] =
   #| (animationplaybackevent_self) => animationplaybackevent_self.composedPath()
 
 ///|
 /// Calls `AnimationPlaybackEvent.prototype.composedPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationPlaybackEvent/composedPath
-pub fn AnimationPlaybackEvent::composed_path(self : AnimationPlaybackEvent) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(animation_animationplaybackevent_composed_path(self)) })))
+pub fn AnimationPlaybackEvent::composed_path(
+  self : AnimationPlaybackEvent,
+) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(animation_animationplaybackevent_composed_path(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn animation_animationplaybackevent_get_event_phase(animationplaybackevent_self : AnimationPlaybackEvent) -> @JsRuntime.Any =
+extern "js" fn animation_animationplaybackevent_get_event_phase(
+  animationplaybackevent_self : AnimationPlaybackEvent,
+) -> @JsRuntime.Any =
   #| (animationplaybackevent_self) => ((animationplaybackevent_self.eventPhase) | 0)
 
 ///|
 /// Reads `AnimationPlaybackEvent.prototype.eventPhase`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationPlaybackEvent/eventPhase
-pub fn AnimationPlaybackEvent::event_phase(self : AnimationPlaybackEvent) -> Int {
+pub fn AnimationPlaybackEvent::event_phase(
+  self : AnimationPlaybackEvent,
+) -> Int32 {
   @JsRuntime.to_int32(animation_animationplaybackevent_get_event_phase(self))
 }
 
 ///|
-extern "js" fn animation_animationplaybackevent_stop_propagation(animationplaybackevent_self : AnimationPlaybackEvent) -> Unit =
+extern "js" fn animation_animationplaybackevent_stop_propagation(
+  animationplaybackevent_self : AnimationPlaybackEvent,
+) -> Unit =
   #| (animationplaybackevent_self) => animationplaybackevent_self.stopPropagation()
 
 ///|
 /// Calls `AnimationPlaybackEvent.prototype.stopPropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationPlaybackEvent/stopPropagation
-pub fn AnimationPlaybackEvent::stop_propagation(self : AnimationPlaybackEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    animation_animationplaybackevent_stop_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn AnimationPlaybackEvent::stop_propagation(
+  self : AnimationPlaybackEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      animation_animationplaybackevent_stop_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn animation_animationplaybackevent_get_cancel_bubble(animationplaybackevent_self : AnimationPlaybackEvent) -> Bool =
+extern "js" fn animation_animationplaybackevent_get_cancel_bubble(
+  animationplaybackevent_self : AnimationPlaybackEvent,
+) -> Bool =
   #| (animationplaybackevent_self) => animationplaybackevent_self.cancelBubble
 
 ///|
 /// Reads `AnimationPlaybackEvent.prototype.cancelBubble`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationPlaybackEvent/cancelBubble
-pub fn AnimationPlaybackEvent::cancel_bubble(self : AnimationPlaybackEvent) -> Bool {
+pub fn AnimationPlaybackEvent::cancel_bubble(
+  self : AnimationPlaybackEvent,
+) -> Bool {
   animation_animationplaybackevent_get_cancel_bubble(self)
 }
 
 ///|
-extern "js" fn animation_animationplaybackevent_set_cancel_bubble(animationplaybackevent_self : AnimationPlaybackEvent, value : Bool) -> Unit =
+extern "js" fn animation_animationplaybackevent_set_cancel_bubble(
+  animationplaybackevent_self : AnimationPlaybackEvent,
+  value : Bool,
+) -> Unit =
   #| (animationplaybackevent_self, value) => { animationplaybackevent_self.cancelBubble = value; }
 
 ///|
 /// Sets `AnimationPlaybackEvent.prototype.cancelBubble`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationPlaybackEvent/cancelBubble
-pub fn AnimationPlaybackEvent::set_cancel_bubble(self : AnimationPlaybackEvent, value : Bool) -> Unit {
+pub fn AnimationPlaybackEvent::set_cancel_bubble(
+  self : AnimationPlaybackEvent,
+  value : Bool,
+) -> Unit {
   animation_animationplaybackevent_set_cancel_bubble(self, value)
 }
 
 ///|
-extern "js" fn animation_animationplaybackevent_stop_immediate_propagation(animationplaybackevent_self : AnimationPlaybackEvent) -> Unit =
+extern "js" fn animation_animationplaybackevent_stop_immediate_propagation(
+  animationplaybackevent_self : AnimationPlaybackEvent,
+) -> Unit =
   #| (animationplaybackevent_self) => animationplaybackevent_self.stopImmediatePropagation()
 
 ///|
 /// Calls `AnimationPlaybackEvent.prototype.stopImmediatePropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationPlaybackEvent/stopImmediatePropagation
-pub fn AnimationPlaybackEvent::stop_immediate_propagation(self : AnimationPlaybackEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    animation_animationplaybackevent_stop_immediate_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn AnimationPlaybackEvent::stop_immediate_propagation(
+  self : AnimationPlaybackEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      animation_animationplaybackevent_stop_immediate_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn animation_animationplaybackevent_get_bubbles(animationplaybackevent_self : AnimationPlaybackEvent) -> Bool =
+extern "js" fn animation_animationplaybackevent_get_bubbles(
+  animationplaybackevent_self : AnimationPlaybackEvent,
+) -> Bool =
   #| (animationplaybackevent_self) => animationplaybackevent_self.bubbles
 
 ///|
@@ -1630,65 +2273,91 @@ pub fn AnimationPlaybackEvent::bubbles(self : AnimationPlaybackEvent) -> Bool {
 }
 
 ///|
-extern "js" fn animation_animationplaybackevent_get_cancelable(animationplaybackevent_self : AnimationPlaybackEvent) -> Bool =
+extern "js" fn animation_animationplaybackevent_get_cancelable(
+  animationplaybackevent_self : AnimationPlaybackEvent,
+) -> Bool =
   #| (animationplaybackevent_self) => animationplaybackevent_self.cancelable
 
 ///|
 /// Reads `AnimationPlaybackEvent.prototype.cancelable`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationPlaybackEvent/cancelable
-pub fn AnimationPlaybackEvent::cancelable(self : AnimationPlaybackEvent) -> Bool {
+pub fn AnimationPlaybackEvent::cancelable(
+  self : AnimationPlaybackEvent,
+) -> Bool {
   animation_animationplaybackevent_get_cancelable(self)
 }
 
 ///|
-extern "js" fn animation_animationplaybackevent_get_return_value(animationplaybackevent_self : AnimationPlaybackEvent) -> Bool =
+extern "js" fn animation_animationplaybackevent_get_return_value(
+  animationplaybackevent_self : AnimationPlaybackEvent,
+) -> Bool =
   #| (animationplaybackevent_self) => animationplaybackevent_self.returnValue
 
 ///|
 /// Reads `AnimationPlaybackEvent.prototype.returnValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationPlaybackEvent/returnValue
-pub fn AnimationPlaybackEvent::return_value(self : AnimationPlaybackEvent) -> Bool {
+pub fn AnimationPlaybackEvent::return_value(
+  self : AnimationPlaybackEvent,
+) -> Bool {
   animation_animationplaybackevent_get_return_value(self)
 }
 
 ///|
-extern "js" fn animation_animationplaybackevent_set_return_value(animationplaybackevent_self : AnimationPlaybackEvent, value : Bool) -> Unit =
+extern "js" fn animation_animationplaybackevent_set_return_value(
+  animationplaybackevent_self : AnimationPlaybackEvent,
+  value : Bool,
+) -> Unit =
   #| (animationplaybackevent_self, value) => { animationplaybackevent_self.returnValue = value; }
 
 ///|
 /// Sets `AnimationPlaybackEvent.prototype.returnValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationPlaybackEvent/returnValue
-pub fn AnimationPlaybackEvent::set_return_value(self : AnimationPlaybackEvent, value : Bool) -> Unit {
+pub fn AnimationPlaybackEvent::set_return_value(
+  self : AnimationPlaybackEvent,
+  value : Bool,
+) -> Unit {
   animation_animationplaybackevent_set_return_value(self, value)
 }
 
 ///|
-extern "js" fn animation_animationplaybackevent_prevent_default(animationplaybackevent_self : AnimationPlaybackEvent) -> Unit =
+extern "js" fn animation_animationplaybackevent_prevent_default(
+  animationplaybackevent_self : AnimationPlaybackEvent,
+) -> Unit =
   #| (animationplaybackevent_self) => animationplaybackevent_self.preventDefault()
 
 ///|
 /// Calls `AnimationPlaybackEvent.prototype.preventDefault()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationPlaybackEvent/preventDefault
-pub fn AnimationPlaybackEvent::prevent_default(self : AnimationPlaybackEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    animation_animationplaybackevent_prevent_default(self)
-    @JsRuntime.undefined()
-  }))
+pub fn AnimationPlaybackEvent::prevent_default(
+  self : AnimationPlaybackEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      animation_animationplaybackevent_prevent_default(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn animation_animationplaybackevent_get_default_prevented(animationplaybackevent_self : AnimationPlaybackEvent) -> Bool =
+extern "js" fn animation_animationplaybackevent_get_default_prevented(
+  animationplaybackevent_self : AnimationPlaybackEvent,
+) -> Bool =
   #| (animationplaybackevent_self) => animationplaybackevent_self.defaultPrevented
 
 ///|
 /// Reads `AnimationPlaybackEvent.prototype.defaultPrevented`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationPlaybackEvent/defaultPrevented
-pub fn AnimationPlaybackEvent::default_prevented(self : AnimationPlaybackEvent) -> Bool {
+pub fn AnimationPlaybackEvent::default_prevented(
+  self : AnimationPlaybackEvent,
+) -> Bool {
   animation_animationplaybackevent_get_default_prevented(self)
 }
 
 ///|
-extern "js" fn animation_animationplaybackevent_get_composed(animationplaybackevent_self : AnimationPlaybackEvent) -> Bool =
+extern "js" fn animation_animationplaybackevent_get_composed(
+  animationplaybackevent_self : AnimationPlaybackEvent,
+) -> Bool =
   #| (animationplaybackevent_self) => animationplaybackevent_self.composed
 
 ///|
@@ -1699,39 +2368,64 @@ pub fn AnimationPlaybackEvent::composed(self : AnimationPlaybackEvent) -> Bool {
 }
 
 ///|
-extern "js" fn animation_animationplaybackevent_get_is_trusted(animationplaybackevent_self : AnimationPlaybackEvent) -> Bool =
+extern "js" fn animation_animationplaybackevent_get_is_trusted(
+  animationplaybackevent_self : AnimationPlaybackEvent,
+) -> Bool =
   #| (animationplaybackevent_self) => animationplaybackevent_self.isTrusted
 
 ///|
 /// Reads `AnimationPlaybackEvent.prototype.isTrusted`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationPlaybackEvent/isTrusted
-pub fn AnimationPlaybackEvent::is_trusted(self : AnimationPlaybackEvent) -> Bool {
+pub fn AnimationPlaybackEvent::is_trusted(
+  self : AnimationPlaybackEvent,
+) -> Bool {
   animation_animationplaybackevent_get_is_trusted(self)
 }
 
 ///|
-extern "js" fn animation_animationplaybackevent_get_time_stamp(animationplaybackevent_self : AnimationPlaybackEvent) -> Double =
+extern "js" fn animation_animationplaybackevent_get_time_stamp(
+  animationplaybackevent_self : AnimationPlaybackEvent,
+) -> Double =
   #| (animationplaybackevent_self) => animationplaybackevent_self.timeStamp
 
 ///|
 /// Reads `AnimationPlaybackEvent.prototype.timeStamp`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationPlaybackEvent/timeStamp
-pub fn AnimationPlaybackEvent::time_stamp(self : AnimationPlaybackEvent) -> Double {
+pub fn AnimationPlaybackEvent::time_stamp(
+  self : AnimationPlaybackEvent,
+) -> Double {
   animation_animationplaybackevent_get_time_stamp(self)
 }
 
 ///|
-extern "js" fn animation_animationplaybackevent_init_event(animationplaybackevent_self : AnimationPlaybackEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any) -> Unit =
+extern "js" fn animation_animationplaybackevent_init_event(
+  animationplaybackevent_self : AnimationPlaybackEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+) -> Unit =
   #| (animationplaybackevent_self, type_, bubbles, cancelable) => animationplaybackevent_self.initEvent(type_, bubbles, cancelable)
 
 ///|
 /// Calls `AnimationPlaybackEvent.prototype.initEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnimationPlaybackEvent/initEvent
-pub fn AnimationPlaybackEvent::init_event(self : AnimationPlaybackEvent, type_ : String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    animation_animationplaybackevent_init_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable))
-    @JsRuntime.undefined()
-  }))
+pub fn AnimationPlaybackEvent::init_event(
+  self : AnimationPlaybackEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      animation_animationplaybackevent_init_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1751,9 +2445,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_probe() {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "Animation is not available on this JavaScript host",
+      "NotSupportedError", "Animation is not available on this JavaScript host",
     )
   }
 }
-

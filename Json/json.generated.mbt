@@ -13,4 +13,3 @@ pub fn parse(text : String) -> @JsRuntime.Any raise @JsRuntime.JsError {
 pub fn stringify(value : @JsRuntime.Any) -> String raise @JsRuntime.JsError {
   @JsRuntime.json_stringify(value)
 }
-

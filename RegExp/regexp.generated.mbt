@@ -14,7 +14,7 @@ pub fn RegExp::as_any(self : RegExp) -> @JsRuntime.Any = "%identity"
 ///|
 /// `RegExp` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp
-pub impl @JsRuntime.JsValue for RegExp with as_any(self : RegExp) {
+pub impl @JsRuntime.JsValue for RegExp with fn as_any(self : RegExp) {
   self.as_any()
 }
 
@@ -35,36 +35,70 @@ pub fn[S : @JsRuntime.JsValue] RegExp::cast(value : S) -> RegExp? {
 }
 
 ///|
-extern "js" fn regexp_regexp_new(pattern : String, flags : @JsRuntime.Any) -> RegExp =
+extern "js" fn regexp_regexp_new(
+  pattern : String,
+  flags : @JsRuntime.Any,
+) -> RegExp =
   #| (pattern, flags) => new RegExp(pattern, flags)
 
 ///|
 /// Creates a `RegExp` (`new RegExp(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/RegExp
-pub fn RegExp::new(pattern : String, flags? : String) -> RegExp raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(regexp_regexp_new(pattern, @JsRuntime.from_option_undef(flags))) }))
+pub fn RegExp::new(
+  pattern : String,
+  flags? : String,
+) -> RegExp raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        regexp_regexp_new(pattern, @JsRuntime.from_option_undef(flags)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn regexp_regexp_test_(regexp_self : RegExp, value : String) -> Bool =
+extern "js" fn regexp_regexp_test_(
+  regexp_self : RegExp,
+  value : String,
+) -> Bool =
   #| (regexp_self, value) => regexp_self.test(value)
 
 ///|
 /// Calls `RegExp.prototype.test()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/test
-pub fn RegExp::test_(self : RegExp, value : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(regexp_regexp_test_(self, value)) }))
+pub fn RegExp::test_(
+  self : RegExp,
+  value : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(regexp_regexp_test_(self, value))
+    }),
+  )
 }
 
 ///|
-extern "js" fn regexp_regexp_exec(regexp_self : RegExp, value : String) -> @JsRuntime.Any =
+extern "js" fn regexp_regexp_exec(
+  regexp_self : RegExp,
+  value : String,
+) -> @JsRuntime.Any =
   #| (regexp_self, value) => regexp_self.exec(value)
 
 ///|
 /// Calls `RegExp.prototype.exec()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/exec
-pub fn RegExp::exec(self : RegExp, value : String) -> @JsRuntime.Any? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(regexp_regexp_exec(self, value)) })))
+pub fn RegExp::exec(
+  self : RegExp,
+  value : String,
+) -> @JsRuntime.Any? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(regexp_regexp_exec(self, value))
+      }),
+    ),
+  )
 }
 
 ///|
@@ -110,4 +144,3 @@ extern "js" fn regexp_regexp_get_ignore_case(regexp_self : RegExp) -> Bool =
 pub fn RegExp::ignore_case(self : RegExp) -> Bool {
   regexp_regexp_get_ignore_case(self)
 }
-

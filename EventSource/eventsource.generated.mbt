@@ -14,7 +14,7 @@ pub fn EventSource::as_any(self : EventSource) -> @JsRuntime.Any = "%identity"
 ///|
 /// `EventSource` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventSource
-pub impl @JsRuntime.JsValue for EventSource with as_any(self : EventSource) {
+pub impl @JsRuntime.JsValue for EventSource with fn as_any(self : EventSource) {
   self.as_any()
 }
 
@@ -26,8 +26,17 @@ pub fn EventSource::as_event_target(self : EventSource) -> @Event.EventTarget = 
 ///|
 /// Subscribe to `type_` events on this `EventSource` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventSource
-pub fn EventSource::on(self : EventSource, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn EventSource::on(
+  self : EventSource,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -53,7 +62,10 @@ pub fn[S : @JsRuntime.JsValue] EventSource::cast(value : S) -> EventSource? {
 }
 
 ///|
-extern "js" fn eventsource_eventsource_new(url : String, with_credentials : @JsRuntime.Any) -> EventSource =
+extern "js" fn eventsource_eventsource_new(
+  url : String,
+  with_credentials : @JsRuntime.Any,
+) -> EventSource =
   #| (url, with_credentials) => {
   #|   let _i;
   #|   if (with_credentials !== undefined) (_i || (_i = {})).withCredentials = with_credentials;
@@ -64,13 +76,27 @@ extern "js" fn eventsource_eventsource_new(url : String, with_credentials : @JsR
 /// Creates a `EventSource` (`new EventSource(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventSource/EventSource
-pub fn EventSource::new(url : String, with_credentials? : Bool) -> EventSource raise @JsRuntime.JsError {
+pub fn EventSource::new(
+  url : String,
+  with_credentials? : Bool,
+) -> EventSource raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(eventsource_eventsource_new(url, @JsRuntime.from_option_undef(with_credentials))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        eventsource_eventsource_new(
+          url,
+          @JsRuntime.from_option_undef(with_credentials),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn eventsource_eventsource_get_url(eventsource_self : EventSource) -> String =
+extern "js" fn eventsource_eventsource_get_url(
+  eventsource_self : EventSource,
+) -> String =
   #| (eventsource_self) => eventsource_self.url
 
 ///|
@@ -81,7 +107,9 @@ pub fn EventSource::url(self : EventSource) -> String {
 }
 
 ///|
-extern "js" fn eventsource_eventsource_get_with_credentials(eventsource_self : EventSource) -> Bool =
+extern "js" fn eventsource_eventsource_get_with_credentials(
+  eventsource_self : EventSource,
+) -> Bool =
   #| (eventsource_self) => eventsource_self.withCredentials
 
 ///|
@@ -99,7 +127,7 @@ extern "js" fn eventsource_eventsource_const_connecting() -> @JsRuntime.Any =
 /// The constant `EventSource.CONNECTING`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventSource
-pub fn EventSource::connecting() -> Int raise @JsRuntime.JsError {
+pub fn EventSource::connecting() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(eventsource_eventsource_const_connecting())
 }
@@ -112,7 +140,7 @@ extern "js" fn eventsource_eventsource_const_open() -> @JsRuntime.Any =
 /// The constant `EventSource.OPEN`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventSource
-pub fn EventSource::open() -> Int raise @JsRuntime.JsError {
+pub fn EventSource::open() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(eventsource_eventsource_const_open())
 }
@@ -125,71 +153,103 @@ extern "js" fn eventsource_eventsource_const_closed() -> @JsRuntime.Any =
 /// The constant `EventSource.CLOSED`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventSource
-pub fn EventSource::closed() -> Int raise @JsRuntime.JsError {
+pub fn EventSource::closed() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(eventsource_eventsource_const_closed())
 }
 
 ///|
-extern "js" fn eventsource_eventsource_get_ready_state(eventsource_self : EventSource) -> @JsRuntime.Any =
+extern "js" fn eventsource_eventsource_get_ready_state(
+  eventsource_self : EventSource,
+) -> @JsRuntime.Any =
   #| (eventsource_self) => ((eventsource_self.readyState) | 0)
 
 ///|
 /// Reads `EventSource.prototype.readyState`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventSource/readyState
-pub fn EventSource::ready_state(self : EventSource) -> Int {
+pub fn EventSource::ready_state(self : EventSource) -> Int32 {
   @JsRuntime.to_int32(eventsource_eventsource_get_ready_state(self))
 }
 
 ///|
-extern "js" fn eventsource_eventsource_set_onopen(eventsource_self : EventSource, value : @JsRuntime.Any) -> Unit =
+extern "js" fn eventsource_eventsource_set_onopen(
+  eventsource_self : EventSource,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (eventsource_self, value) => { eventsource_self.onopen = value; }
 
 ///|
 /// Sets `EventSource.prototype.onopen`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventSource/onopen
-pub fn EventSource::set_onopen(self : EventSource, value : (@Event.Event) -> Unit) -> Unit {
+pub fn EventSource::set_onopen(
+  self : EventSource,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   eventsource_eventsource_set_onopen(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn eventsource_eventsource_set_onmessage(eventsource_self : EventSource, value : @JsRuntime.Any) -> Unit =
+extern "js" fn eventsource_eventsource_set_onmessage(
+  eventsource_self : EventSource,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (eventsource_self, value) => { eventsource_self.onmessage = value; }
 
 ///|
 /// Sets `EventSource.prototype.onmessage`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventSource/onmessage
-pub fn EventSource::set_onmessage(self : EventSource, value : (@Event.Event) -> Unit) -> Unit {
+pub fn EventSource::set_onmessage(
+  self : EventSource,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   eventsource_eventsource_set_onmessage(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn eventsource_eventsource_set_onerror(eventsource_self : EventSource, value : @JsRuntime.Any) -> Unit =
+extern "js" fn eventsource_eventsource_set_onerror(
+  eventsource_self : EventSource,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (eventsource_self, value) => { eventsource_self.onerror = value; }
 
 ///|
 /// Sets `EventSource.prototype.onerror`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventSource/onerror
-pub fn EventSource::set_onerror(self : EventSource, value : (@Event.Event) -> Unit) -> Unit {
+pub fn EventSource::set_onerror(
+  self : EventSource,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   eventsource_eventsource_set_onerror(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn eventsource_eventsource_close(eventsource_self : EventSource) -> Unit =
+extern "js" fn eventsource_eventsource_close(
+  eventsource_self : EventSource,
+) -> Unit =
   #| (eventsource_self) => eventsource_self.close()
 
 ///|
 /// Calls `EventSource.prototype.close()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventSource/close
 pub fn EventSource::close(self : EventSource) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    eventsource_eventsource_close(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      eventsource_eventsource_close(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn eventsource_eventsource_add_event_listener(eventsource_self : EventSource, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn eventsource_eventsource_add_event_listener(
+  eventsource_self : EventSource,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (eventsource_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -202,15 +262,38 @@ extern "js" fn eventsource_eventsource_add_event_listener(eventsource_self : Eve
 ///|
 /// Calls `EventSource.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventSource/addEventListener
-pub fn EventSource::add_event_listener(self : EventSource, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    eventsource_eventsource_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn EventSource::add_event_listener(
+  self : EventSource,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      eventsource_eventsource_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn eventsource_eventsource_remove_event_listener(eventsource_self : EventSource, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn eventsource_eventsource_remove_event_listener(
+  eventsource_self : EventSource,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (eventsource_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -220,22 +303,44 @@ extern "js" fn eventsource_eventsource_remove_event_listener(eventsource_self : 
 ///|
 /// Calls `EventSource.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventSource/removeEventListener
-pub fn EventSource::remove_event_listener(self : EventSource, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    eventsource_eventsource_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn EventSource::remove_event_listener(
+  self : EventSource,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      eventsource_eventsource_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn eventsource_eventsource_dispatch_event(eventsource_self : EventSource, event : @Event.Event) -> Bool =
+extern "js" fn eventsource_eventsource_dispatch_event(
+  eventsource_self : EventSource,
+  event : @Event.Event,
+) -> Bool =
   #| (eventsource_self, event) => eventsource_self.dispatchEvent(event)
 
 ///|
 /// Calls `EventSource.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventSource/dispatchEvent
-pub fn EventSource::dispatch_event(self : EventSource, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(eventsource_eventsource_dispatch_event(self, event)) }))
+pub fn EventSource::dispatch_event(
+  self : EventSource,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(eventsource_eventsource_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -258,9 +363,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "EventSource is not available on this JavaScript host",
+      "NotSupportedError", "EventSource is not available on this JavaScript host",
     )
   }
 }
-

@@ -14,7 +14,7 @@ pub fn SharedWorker::as_any(self : SharedWorker) -> @JsRuntime.Any = "%identity"
 ///|
 /// `SharedWorker` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker
-pub impl @JsRuntime.JsValue for SharedWorker with as_any(self : SharedWorker) {
+pub impl @JsRuntime.JsValue for SharedWorker with fn as_any(self : SharedWorker) {
   self.as_any()
 }
 
@@ -26,8 +26,17 @@ pub fn SharedWorker::as_event_target(self : SharedWorker) -> @Event.EventTarget 
 ///|
 /// Subscribe to `type_` events on this `SharedWorker` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker
-pub fn SharedWorker::on(self : SharedWorker, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn SharedWorker::on(
+  self : SharedWorker,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -53,33 +62,65 @@ pub fn[S : @JsRuntime.JsValue] SharedWorker::cast(value : S) -> SharedWorker? {
 }
 
 ///|
-extern "js" fn sharedworker_sharedworker_new(script_url : String, options : @JsRuntime.Any) -> SharedWorker =
+extern "js" fn sharedworker_sharedworker_new(
+  script_url : String,
+  options : @JsRuntime.Any,
+) -> SharedWorker =
   #| (script_url, options) => new SharedWorker(script_url, options)
 
 ///|
 /// Creates a `SharedWorker` (`new SharedWorker(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker/SharedWorker
-pub fn SharedWorker::new(script_url : String, options? : @JsRuntime.Any) -> SharedWorker raise @JsRuntime.JsError {
+pub fn SharedWorker::new(
+  script_url : String,
+  options? : @JsRuntime.Any,
+) -> SharedWorker raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(sharedworker_sharedworker_new(script_url, @JsRuntime.from_option_undef(options))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        sharedworker_sharedworker_new(
+          script_url,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn sharedworker_sharedworker_new_with_script_url(script_url : @JsRuntime.Any, options : @JsRuntime.Any) -> SharedWorker =
+extern "js" fn sharedworker_sharedworker_new_with_script_url(
+  script_url : @JsRuntime.Any,
+  options : @JsRuntime.Any,
+) -> SharedWorker =
   #| (script_url, options) => new SharedWorker(script_url, options)
 
 ///|
 /// Creates a `SharedWorker` (`new SharedWorker(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker/SharedWorker
-pub fn SharedWorker::from_script_url(script_url : @JsRuntime.Any, options? : @JsRuntime.Any) -> SharedWorker raise @JsRuntime.JsError {
+pub fn SharedWorker::from_script_url(
+  script_url : @JsRuntime.Any,
+  options? : @JsRuntime.Any,
+) -> SharedWorker raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(sharedworker_sharedworker_new_with_script_url(script_url, @JsRuntime.from_option_undef(options))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        sharedworker_sharedworker_new_with_script_url(
+          script_url,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn sharedworker_sharedworker_get_port(sharedworker_self : SharedWorker) -> @Message.MessagePort =
+extern "js" fn sharedworker_sharedworker_get_port(
+  sharedworker_self : SharedWorker,
+) -> @Message.MessagePort =
   #| (sharedworker_self) => sharedworker_self.port
 
 ///|
@@ -90,18 +131,32 @@ pub fn SharedWorker::port(self : SharedWorker) -> @Message.MessagePort {
 }
 
 ///|
-extern "js" fn sharedworker_sharedworker_set_onerror(sharedworker_self : SharedWorker, value : @JsRuntime.Any) -> Unit =
+extern "js" fn sharedworker_sharedworker_set_onerror(
+  sharedworker_self : SharedWorker,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (sharedworker_self, value) => { sharedworker_self.onerror = value; }
 
 ///|
 /// Sets `SharedWorker.prototype.onerror`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker/onerror
-pub fn SharedWorker::set_onerror(self : SharedWorker, value : (@Event.Event) -> Unit) -> Unit {
+pub fn SharedWorker::set_onerror(
+  self : SharedWorker,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   sharedworker_sharedworker_set_onerror(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn sharedworker_sharedworker_add_event_listener(sharedworker_self : SharedWorker, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn sharedworker_sharedworker_add_event_listener(
+  sharedworker_self : SharedWorker,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (sharedworker_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -114,15 +169,38 @@ extern "js" fn sharedworker_sharedworker_add_event_listener(sharedworker_self : 
 ///|
 /// Calls `SharedWorker.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker/addEventListener
-pub fn SharedWorker::add_event_listener(self : SharedWorker, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    sharedworker_sharedworker_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn SharedWorker::add_event_listener(
+  self : SharedWorker,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      sharedworker_sharedworker_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn sharedworker_sharedworker_remove_event_listener(sharedworker_self : SharedWorker, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn sharedworker_sharedworker_remove_event_listener(
+  sharedworker_self : SharedWorker,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (sharedworker_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -132,22 +210,44 @@ extern "js" fn sharedworker_sharedworker_remove_event_listener(sharedworker_self
 ///|
 /// Calls `SharedWorker.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker/removeEventListener
-pub fn SharedWorker::remove_event_listener(self : SharedWorker, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    sharedworker_sharedworker_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn SharedWorker::remove_event_listener(
+  self : SharedWorker,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      sharedworker_sharedworker_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn sharedworker_sharedworker_dispatch_event(sharedworker_self : SharedWorker, event : @Event.Event) -> Bool =
+extern "js" fn sharedworker_sharedworker_dispatch_event(
+  sharedworker_self : SharedWorker,
+  event : @Event.Event,
+) -> Bool =
   #| (sharedworker_self, event) => sharedworker_self.dispatchEvent(event)
 
 ///|
 /// Calls `SharedWorker.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker/dispatchEvent
-pub fn SharedWorker::dispatch_event(self : SharedWorker, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(sharedworker_sharedworker_dispatch_event(self, event)) }))
+pub fn SharedWorker::dispatch_event(
+  self : SharedWorker,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(sharedworker_sharedworker_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -170,9 +270,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "SharedWorker is not available on this JavaScript host",
+      "NotSupportedError", "SharedWorker is not available on this JavaScript host",
     )
   }
 }
-

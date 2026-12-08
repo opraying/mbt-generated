@@ -14,20 +14,33 @@ pub fn BroadcastChannel::as_any(self : BroadcastChannel) -> @JsRuntime.Any = "%i
 ///|
 /// `BroadcastChannel` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BroadcastChannel
-pub impl @JsRuntime.JsValue for BroadcastChannel with as_any(self : BroadcastChannel) {
+pub impl @JsRuntime.JsValue for BroadcastChannel with fn as_any(
+  self : BroadcastChannel,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `EventTarget` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BroadcastChannel
-pub fn BroadcastChannel::as_event_target(self : BroadcastChannel) -> @Event.EventTarget = "%identity"
+pub fn BroadcastChannel::as_event_target(
+  self : BroadcastChannel,
+) -> @Event.EventTarget = "%identity"
 
 ///|
 /// Subscribe to `type_` events on this `BroadcastChannel` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BroadcastChannel
-pub fn BroadcastChannel::on(self : BroadcastChannel, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn BroadcastChannel::on(
+  self : BroadcastChannel,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -37,13 +50,17 @@ pub fn BroadcastChannel::on(self : BroadcastChannel, type_ : String, handler : (
 }
 
 ///|
-extern "js" fn broadcastchannel_broadcastchannel_cast(v : @JsRuntime.Any) -> Bool =
+extern "js" fn broadcastchannel_broadcastchannel_cast(
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (v) => { try { const C = globalThis.BroadcastChannel; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof BroadcastChannel` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BroadcastChannel
-pub fn[S : @JsRuntime.JsValue] BroadcastChannel::cast(value : S) -> BroadcastChannel? {
+pub fn[S : @JsRuntime.JsValue] BroadcastChannel::cast(
+  value : S,
+) -> BroadcastChannel? {
   let raw = value.as_any()
   if broadcastchannel_broadcastchannel_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -53,20 +70,30 @@ pub fn[S : @JsRuntime.JsValue] BroadcastChannel::cast(value : S) -> BroadcastCha
 }
 
 ///|
-extern "js" fn broadcastchannel_broadcastchannel_new(name : String) -> BroadcastChannel =
+extern "js" fn broadcastchannel_broadcastchannel_new(
+  name : String,
+) -> BroadcastChannel =
   #| (name) => new BroadcastChannel(name)
 
 ///|
 /// Creates a `BroadcastChannel` (`new BroadcastChannel(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BroadcastChannel/BroadcastChannel
-pub fn BroadcastChannel::new(name : String) -> BroadcastChannel raise @JsRuntime.JsError {
+pub fn BroadcastChannel::new(
+  name : String,
+) -> BroadcastChannel raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(broadcastchannel_broadcastchannel_new(name)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(broadcastchannel_broadcastchannel_new(name))
+    }),
+  )
 }
 
 ///|
-extern "js" fn broadcastchannel_broadcastchannel_get_name(broadcastchannel_self : BroadcastChannel) -> String =
+extern "js" fn broadcastchannel_broadcastchannel_get_name(
+  broadcastchannel_self : BroadcastChannel,
+) -> String =
   #| (broadcastchannel_self) => broadcastchannel_self.name
 
 ///|
@@ -77,57 +104,97 @@ pub fn BroadcastChannel::name(self : BroadcastChannel) -> String {
 }
 
 ///|
-extern "js" fn broadcastchannel_broadcastchannel_post_message(broadcastchannel_self : BroadcastChannel, message : @JsRuntime.Any) -> Unit =
+extern "js" fn broadcastchannel_broadcastchannel_post_message(
+  broadcastchannel_self : BroadcastChannel,
+  message : @JsRuntime.Any,
+) -> Unit =
   #| (broadcastchannel_self, message) => broadcastchannel_self.postMessage(message)
 
 ///|
 /// Calls `BroadcastChannel.prototype.postMessage()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BroadcastChannel/postMessage
-pub fn BroadcastChannel::post_message(self : BroadcastChannel, message : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    broadcastchannel_broadcastchannel_post_message(self, message)
-    @JsRuntime.undefined()
-  }))
+pub fn BroadcastChannel::post_message(
+  self : BroadcastChannel,
+  message : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      broadcastchannel_broadcastchannel_post_message(self, message)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn broadcastchannel_broadcastchannel_close(broadcastchannel_self : BroadcastChannel) -> Unit =
+extern "js" fn broadcastchannel_broadcastchannel_close(
+  broadcastchannel_self : BroadcastChannel,
+) -> Unit =
   #| (broadcastchannel_self) => broadcastchannel_self.close()
 
 ///|
 /// Calls `BroadcastChannel.prototype.close()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BroadcastChannel/close
-pub fn BroadcastChannel::close(self : BroadcastChannel) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    broadcastchannel_broadcastchannel_close(self)
-    @JsRuntime.undefined()
-  }))
+pub fn BroadcastChannel::close(
+  self : BroadcastChannel,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      broadcastchannel_broadcastchannel_close(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn broadcastchannel_broadcastchannel_set_onmessage(broadcastchannel_self : BroadcastChannel, value : @JsRuntime.Any) -> Unit =
+extern "js" fn broadcastchannel_broadcastchannel_set_onmessage(
+  broadcastchannel_self : BroadcastChannel,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (broadcastchannel_self, value) => { broadcastchannel_self.onmessage = value; }
 
 ///|
 /// Sets `BroadcastChannel.prototype.onmessage`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BroadcastChannel/onmessage
-pub fn BroadcastChannel::set_onmessage(self : BroadcastChannel, value : (@Event.Event) -> Unit) -> Unit {
-  broadcastchannel_broadcastchannel_set_onmessage(self, @JsRuntime.from_fn1(value))
+pub fn BroadcastChannel::set_onmessage(
+  self : BroadcastChannel,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  broadcastchannel_broadcastchannel_set_onmessage(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn broadcastchannel_broadcastchannel_set_onmessageerror(broadcastchannel_self : BroadcastChannel, value : @JsRuntime.Any) -> Unit =
+extern "js" fn broadcastchannel_broadcastchannel_set_onmessageerror(
+  broadcastchannel_self : BroadcastChannel,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (broadcastchannel_self, value) => { broadcastchannel_self.onmessageerror = value; }
 
 ///|
 /// Sets `BroadcastChannel.prototype.onmessageerror`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BroadcastChannel/onmessageerror
-pub fn BroadcastChannel::set_onmessageerror(self : BroadcastChannel, value : (@Event.Event) -> Unit) -> Unit {
-  broadcastchannel_broadcastchannel_set_onmessageerror(self, @JsRuntime.from_fn1(value))
+pub fn BroadcastChannel::set_onmessageerror(
+  self : BroadcastChannel,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
+  broadcastchannel_broadcastchannel_set_onmessageerror(
+    self,
+    @JsRuntime.from_fn1(value),
+  )
 }
 
 ///|
-extern "js" fn broadcastchannel_broadcastchannel_add_event_listener(broadcastchannel_self : BroadcastChannel, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn broadcastchannel_broadcastchannel_add_event_listener(
+  broadcastchannel_self : BroadcastChannel,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (broadcastchannel_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -140,15 +207,38 @@ extern "js" fn broadcastchannel_broadcastchannel_add_event_listener(broadcastcha
 ///|
 /// Calls `BroadcastChannel.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BroadcastChannel/addEventListener
-pub fn BroadcastChannel::add_event_listener(self : BroadcastChannel, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    broadcastchannel_broadcastchannel_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn BroadcastChannel::add_event_listener(
+  self : BroadcastChannel,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      broadcastchannel_broadcastchannel_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn broadcastchannel_broadcastchannel_remove_event_listener(broadcastchannel_self : BroadcastChannel, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn broadcastchannel_broadcastchannel_remove_event_listener(
+  broadcastchannel_self : BroadcastChannel,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (broadcastchannel_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -158,22 +248,46 @@ extern "js" fn broadcastchannel_broadcastchannel_remove_event_listener(broadcast
 ///|
 /// Calls `BroadcastChannel.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BroadcastChannel/removeEventListener
-pub fn BroadcastChannel::remove_event_listener(self : BroadcastChannel, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    broadcastchannel_broadcastchannel_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn BroadcastChannel::remove_event_listener(
+  self : BroadcastChannel,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      broadcastchannel_broadcastchannel_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn broadcastchannel_broadcastchannel_dispatch_event(broadcastchannel_self : BroadcastChannel, event : @Event.Event) -> Bool =
+extern "js" fn broadcastchannel_broadcastchannel_dispatch_event(
+  broadcastchannel_self : BroadcastChannel,
+  event : @Event.Event,
+) -> Bool =
   #| (broadcastchannel_self, event) => broadcastchannel_self.dispatchEvent(event)
 
 ///|
 /// Calls `BroadcastChannel.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BroadcastChannel/dispatchEvent
-pub fn BroadcastChannel::dispatch_event(self : BroadcastChannel, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(broadcastchannel_broadcastchannel_dispatch_event(self, event)) }))
+pub fn BroadcastChannel::dispatch_event(
+  self : BroadcastChannel,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        broadcastchannel_broadcastchannel_dispatch_event(self, event),
+      )
+    }),
+  )
 }
 
 ///|
@@ -196,9 +310,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "BroadcastChannel is not available on this JavaScript host",
+      "NotSupportedError", "BroadcastChannel is not available on this JavaScript host",
     )
   }
 }
-

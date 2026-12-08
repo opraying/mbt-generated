@@ -14,12 +14,15 @@ pub fn ThreadWorker::as_any(self : ThreadWorker) -> @JsRuntime.Any = "%identity"
 ///|
 /// `ThreadWorker` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/worker_threads.html
-pub impl @JsRuntime.JsValue for ThreadWorker with as_any(self : ThreadWorker) {
+pub impl @JsRuntime.JsValue for ThreadWorker with fn as_any(self : ThreadWorker) {
   self.as_any()
 }
 
 ///|
-extern "js" fn nodeworkerthreads_threadworker_cast(__m : @JsRuntime.Any, v : @JsRuntime.Any) -> Bool =
+extern "js" fn nodeworkerthreads_threadworker_cast(
+  __m : @JsRuntime.Any,
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (__m, v) => { try { const C = __m.Worker; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
@@ -38,62 +41,101 @@ pub fn[S : @JsRuntime.JsValue] ThreadWorker::cast(value : S) -> ThreadWorker? {
 }
 
 ///|
-extern "js" fn nodeworkerthreads_threadworker_new(__m : @JsRuntime.Any, filename : String, options : @JsRuntime.Any) -> ThreadWorker =
+extern "js" fn nodeworkerthreads_threadworker_new(
+  __m : @JsRuntime.Any,
+  filename : String,
+  options : @JsRuntime.Any,
+) -> ThreadWorker =
   #| (__m, filename, options) => (options === undefined ? new (__m.Worker)(filename) : new (__m.Worker)(filename, options))
 
 ///|
 /// Creates a `worker_threads.Worker` (`new worker_threads.Worker(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/worker_threads.html
-pub fn ThreadWorker::new(filename : String, options? : @JsRuntime.Any) -> ThreadWorker raise @JsRuntime.JsError {
+pub fn ThreadWorker::new(
+  filename : String,
+  options? : @JsRuntime.Any,
+) -> ThreadWorker raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodeworkerthreads_threadworker_new(node_module(), filename, @JsRuntime.from_option_undef(options))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodeworkerthreads_threadworker_new(
+          node_module(),
+          filename,
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodeworkerthreads_threadworker_post_message(threadworker_self : ThreadWorker, message : @JsRuntime.Any) -> Unit =
+extern "js" fn nodeworkerthreads_threadworker_post_message(
+  threadworker_self : ThreadWorker,
+  message : @JsRuntime.Any,
+) -> Unit =
   #| (threadworker_self, message) => threadworker_self.postMessage(message)
 
 ///|
 /// Calls `worker_threads.Worker.prototype.postMessage()`.
 /// Docs: https://nodejs.org/api/worker_threads.html
-pub fn ThreadWorker::post_message(self : ThreadWorker, message : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodeworkerthreads_threadworker_post_message(self, message)
-    @JsRuntime.undefined()
-  }))
+pub fn ThreadWorker::post_message(
+  self : ThreadWorker,
+  message : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodeworkerthreads_threadworker_post_message(self, message)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodeworkerthreads_threadworker_terminate(threadworker_self : ThreadWorker) -> Unit =
+extern "js" fn nodeworkerthreads_threadworker_terminate(
+  threadworker_self : ThreadWorker,
+) -> Unit =
   #| (threadworker_self) => threadworker_self.terminate()
 
 ///|
 /// Calls `worker_threads.Worker.prototype.terminate()`.
 /// Docs: https://nodejs.org/api/worker_threads.html
-pub fn ThreadWorker::terminate(self : ThreadWorker) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodeworkerthreads_threadworker_terminate(self)
-    @JsRuntime.undefined()
-  }))
+pub fn ThreadWorker::terminate(
+  self : ThreadWorker,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodeworkerthreads_threadworker_terminate(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodeworkerthreads_threadworker_unref(threadworker_self : ThreadWorker) -> Unit =
+extern "js" fn nodeworkerthreads_threadworker_unref(
+  threadworker_self : ThreadWorker,
+) -> Unit =
   #| (threadworker_self) => threadworker_self.unref()
 
 ///|
 /// Calls `worker_threads.Worker.prototype.unref()`.
 /// Docs: https://nodejs.org/api/worker_threads.html
-pub fn ThreadWorker::unref(self : ThreadWorker) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodeworkerthreads_threadworker_unref(self)
-    @JsRuntime.undefined()
-  }))
+pub fn ThreadWorker::unref(
+  self : ThreadWorker,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodeworkerthreads_threadworker_unref(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodeworkerthreads_worker_threads_get_is_main_thread(__m : @JsRuntime.Any) -> Bool =
+extern "js" fn nodeworkerthreads_worker_threads_get_is_main_thread(
+  __m : @JsRuntime.Any,
+) -> Bool =
   #| (__m) => __m.isMainThread
 
 ///|
@@ -106,7 +148,9 @@ pub fn is_main_thread() -> Bool raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn nodeworkerthreads_worker_threads_get_parent_port(__m : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn nodeworkerthreads_worker_threads_get_parent_port(
+  __m : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m) => __m.parentPort
 
 ///|
@@ -115,11 +159,15 @@ extern "js" fn nodeworkerthreads_worker_threads_get_parent_port(__m : @JsRuntime
 /// Docs: https://nodejs.org/api/worker_threads.html
 pub fn parent_port() -> @JsRuntime.Any? raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.identity_option(nodeworkerthreads_worker_threads_get_parent_port(node_module()))
+  @JsRuntime.identity_option(
+    nodeworkerthreads_worker_threads_get_parent_port(node_module()),
+  )
 }
 
 ///|
-extern "js" fn nodeworkerthreads_worker_threads_get_worker_data(__m : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn nodeworkerthreads_worker_threads_get_worker_data(
+  __m : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m) => __m.workerData
 
 ///|
@@ -128,20 +176,26 @@ extern "js" fn nodeworkerthreads_worker_threads_get_worker_data(__m : @JsRuntime
 /// Docs: https://nodejs.org/api/worker_threads.html
 pub fn worker_data() -> @JsRuntime.Any? raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.identity_option(nodeworkerthreads_worker_threads_get_worker_data(node_module()))
+  @JsRuntime.identity_option(
+    nodeworkerthreads_worker_threads_get_worker_data(node_module()),
+  )
 }
 
 ///|
-extern "js" fn nodeworkerthreads_worker_threads_get_thread_id(__m : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn nodeworkerthreads_worker_threads_get_thread_id(
+  __m : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (__m) => ((__m.threadId) | 0)
 
 ///|
 /// Reads `worker_threads.threadId`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/worker_threads.html
-pub fn thread_id() -> Int raise @JsRuntime.JsError {
+pub fn thread_id() -> Int32 raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.to_int32(nodeworkerthreads_worker_threads_get_thread_id(node_module()))
+  @JsRuntime.to_int32(
+    nodeworkerthreads_worker_threads_get_thread_id(node_module()),
+  )
 }
 
 ///|
@@ -149,7 +203,7 @@ extern "js" fn ffi_require_node_module() -> @JsRuntime.Any =
   #| () => (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule("node:worker_threads") : (typeof require === "function" ? require("node:worker_threads") : undefined))
 
 ///|
-let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined() }
+let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined(), }
 
 ///|
 fn node_module() -> @JsRuntime.Any {
@@ -183,9 +237,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "NodeWorkerThreads is not available on this JavaScript host",
+      "NotSupportedError", "NodeWorkerThreads is not available on this JavaScript host",
     )
   }
 }
-

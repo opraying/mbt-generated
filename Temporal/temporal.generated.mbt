@@ -8,7 +8,9 @@ extern "js" fn temporal_now_instant() -> Instant =
 /// Calls `Temporal.Now.instant()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Now/instant
 pub fn instant() -> Instant raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(temporal_now_instant()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(temporal_now_instant()) }),
+  )
 }
 
 ///|
@@ -19,7 +21,9 @@ extern "js" fn temporal_now_time_zone_id() -> String =
 /// Calls `Temporal.Now.timeZoneId()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Now/timeZoneId
 pub fn time_zone_id() -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(temporal_now_time_zone_id()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(temporal_now_time_zone_id()) }),
+  )
 }
 
 ///|
@@ -36,7 +40,7 @@ pub fn Instant::as_any(self : Instant) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Instant` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Instant
-pub impl @JsRuntime.JsValue for Instant with as_any(self : Instant) {
+pub impl @JsRuntime.JsValue for Instant with fn as_any(self : Instant) {
   self.as_any()
 }
 
@@ -64,22 +68,36 @@ extern "js" fn temporal_instant_from(item : @JsRuntime.Any) -> Instant =
 /// Calls `Temporal.Instant.from()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Instant/from
 pub fn Instant::from(item : @JsRuntime.Any) -> Instant raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(temporal_instant_from(item)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(temporal_instant_from(item)) }),
+  )
 }
 
 ///|
-extern "js" fn temporal_instant_from_epoch_milliseconds(epoch_milliseconds : Double) -> Instant =
+extern "js" fn temporal_instant_from_epoch_milliseconds(
+  epoch_milliseconds : Double,
+) -> Instant =
   #| (epoch_milliseconds) => Temporal.Instant.fromEpochMilliseconds(epoch_milliseconds)
 
 ///|
 /// Calls `Temporal.Instant.fromEpochMilliseconds()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Instant/fromEpochMilliseconds
-pub fn Instant::from_epoch_milliseconds(epoch_milliseconds : Double) -> Instant raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(temporal_instant_from_epoch_milliseconds(epoch_milliseconds)) }))
+pub fn Instant::from_epoch_milliseconds(
+  epoch_milliseconds : Double,
+) -> Instant raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        temporal_instant_from_epoch_milliseconds(epoch_milliseconds),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn temporal_instant_get_epoch_milliseconds(instant_self : Instant) -> Double =
+extern "js" fn temporal_instant_get_epoch_milliseconds(
+  instant_self : Instant,
+) -> Double =
   #| (instant_self) => instant_self.epochMilliseconds
 
 ///|
@@ -97,29 +115,53 @@ extern "js" fn temporal_instant_to_string(instant_self : Instant) -> String =
 /// Calls `Temporal.Instant.prototype.toString()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Instant/toString
 pub fn Instant::to_string(self : Instant) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(temporal_instant_to_string(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(temporal_instant_to_string(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn temporal_instant_equals(instant_self : Instant, other : @JsRuntime.Any) -> Bool =
+extern "js" fn temporal_instant_equals(
+  instant_self : Instant,
+  other : @JsRuntime.Any,
+) -> Bool =
   #| (instant_self, other) => instant_self.equals(other)
 
 ///|
 /// Calls `Temporal.Instant.prototype.equals()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Instant/equals
-pub fn Instant::equals(self : Instant, other : @JsRuntime.Any) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(temporal_instant_equals(self, other)) }))
+pub fn Instant::equals(
+  self : Instant,
+  other : @JsRuntime.Any,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(temporal_instant_equals(self, other))
+    }),
+  )
 }
 
 ///|
-extern "js" fn temporal_instant_add(instant_self : Instant, duration : @JsRuntime.Any) -> Instant =
+extern "js" fn temporal_instant_add(
+  instant_self : Instant,
+  duration : @JsRuntime.Any,
+) -> Instant =
   #| (instant_self, duration) => instant_self.add(duration)
 
 ///|
 /// Calls `Temporal.Instant.prototype.add()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Instant/add
-pub fn Instant::add(self : Instant, duration : @JsRuntime.Any) -> Instant raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(temporal_instant_add(self, duration)) }))
+pub fn Instant::add(
+  self : Instant,
+  duration : @JsRuntime.Any,
+) -> Instant raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(temporal_instant_add(self, duration))
+    }),
+  )
 }
 
 ///|
@@ -136,7 +178,7 @@ pub fn Duration::as_any(self : Duration) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Duration` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Duration
-pub impl @JsRuntime.JsValue for Duration with as_any(self : Duration) {
+pub impl @JsRuntime.JsValue for Duration with fn as_any(self : Duration) {
   self.as_any()
 }
 
@@ -163,12 +205,18 @@ extern "js" fn temporal_duration_from(item : @JsRuntime.Any) -> Duration =
 ///|
 /// Calls `Temporal.Duration.from()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Duration/from
-pub fn Duration::from(item : @JsRuntime.Any) -> Duration raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(temporal_duration_from(item)) }))
+pub fn Duration::from(
+  item : @JsRuntime.Any,
+) -> Duration raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(temporal_duration_from(item)) }),
+  )
 }
 
 ///|
-extern "js" fn temporal_duration_get_seconds(duration_self : Duration) -> Double =
+extern "js" fn temporal_duration_get_seconds(
+  duration_self : Duration,
+) -> Double =
   #| (duration_self) => duration_self.seconds
 
 ///|
@@ -190,7 +238,9 @@ pub fn Duration::hours(self : Duration) -> Double {
 }
 
 ///|
-extern "js" fn temporal_duration_get_minutes(duration_self : Duration) -> Double =
+extern "js" fn temporal_duration_get_minutes(
+  duration_self : Duration,
+) -> Double =
   #| (duration_self) => duration_self.minutes
 
 ///|
@@ -208,7 +258,11 @@ extern "js" fn temporal_duration_to_string(duration_self : Duration) -> String =
 /// Calls `Temporal.Duration.prototype.toString()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Duration/toString
 pub fn Duration::to_string(self : Duration) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(temporal_duration_to_string(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(temporal_duration_to_string(self))
+    }),
+  )
 }
 
 ///|
@@ -225,7 +279,7 @@ pub fn PlainDate::as_any(self : PlainDate) -> @JsRuntime.Any = "%identity"
 ///|
 /// `PlainDate` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/PlainDate
-pub impl @JsRuntime.JsValue for PlainDate with as_any(self : PlainDate) {
+pub impl @JsRuntime.JsValue for PlainDate with fn as_any(self : PlainDate) {
   self.as_any()
 }
 
@@ -252,52 +306,72 @@ extern "js" fn temporal_plaindate_from(item : @JsRuntime.Any) -> PlainDate =
 ///|
 /// Calls `Temporal.PlainDate.from()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/PlainDate/from
-pub fn PlainDate::from(item : @JsRuntime.Any) -> PlainDate raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(temporal_plaindate_from(item)) }))
+pub fn PlainDate::from(
+  item : @JsRuntime.Any,
+) -> PlainDate raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(temporal_plaindate_from(item))
+    }),
+  )
 }
 
 ///|
-extern "js" fn temporal_plaindate_get_year(plaindate_self : PlainDate) -> @JsRuntime.Any =
+extern "js" fn temporal_plaindate_get_year(
+  plaindate_self : PlainDate,
+) -> @JsRuntime.Any =
   #| (plaindate_self) => ((plaindate_self.year) | 0)
 
 ///|
 /// Reads `Temporal.PlainDate.prototype.year`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/PlainDate/year
-pub fn PlainDate::year(self : PlainDate) -> Int {
+pub fn PlainDate::year(self : PlainDate) -> Int32 {
   @JsRuntime.to_int32(temporal_plaindate_get_year(self))
 }
 
 ///|
-extern "js" fn temporal_plaindate_get_month(plaindate_self : PlainDate) -> @JsRuntime.Any =
+extern "js" fn temporal_plaindate_get_month(
+  plaindate_self : PlainDate,
+) -> @JsRuntime.Any =
   #| (plaindate_self) => ((plaindate_self.month) | 0)
 
 ///|
 /// Reads `Temporal.PlainDate.prototype.month`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/PlainDate/month
-pub fn PlainDate::month(self : PlainDate) -> Int {
+pub fn PlainDate::month(self : PlainDate) -> Int32 {
   @JsRuntime.to_int32(temporal_plaindate_get_month(self))
 }
 
 ///|
-extern "js" fn temporal_plaindate_get_day(plaindate_self : PlainDate) -> @JsRuntime.Any =
+extern "js" fn temporal_plaindate_get_day(
+  plaindate_self : PlainDate,
+) -> @JsRuntime.Any =
   #| (plaindate_self) => ((plaindate_self.day) | 0)
 
 ///|
 /// Reads `Temporal.PlainDate.prototype.day`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/PlainDate/day
-pub fn PlainDate::day(self : PlainDate) -> Int {
+pub fn PlainDate::day(self : PlainDate) -> Int32 {
   @JsRuntime.to_int32(temporal_plaindate_get_day(self))
 }
 
 ///|
-extern "js" fn temporal_plaindate_to_string(plaindate_self : PlainDate) -> String =
+extern "js" fn temporal_plaindate_to_string(
+  plaindate_self : PlainDate,
+) -> String =
   #| (plaindate_self) => plaindate_self.toString()
 
 ///|
 /// Calls `Temporal.PlainDate.prototype.toString()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/PlainDate/toString
-pub fn PlainDate::to_string(self : PlainDate) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(temporal_plaindate_to_string(self)) }))
+pub fn PlainDate::to_string(
+  self : PlainDate,
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(temporal_plaindate_to_string(self))
+    }),
+  )
 }
 
 ///|
@@ -314,7 +388,7 @@ pub fn PlainTime::as_any(self : PlainTime) -> @JsRuntime.Any = "%identity"
 ///|
 /// `PlainTime` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/PlainTime
-pub impl @JsRuntime.JsValue for PlainTime with as_any(self : PlainTime) {
+pub impl @JsRuntime.JsValue for PlainTime with fn as_any(self : PlainTime) {
   self.as_any()
 }
 
@@ -341,18 +415,26 @@ extern "js" fn temporal_plaintime_from(item : @JsRuntime.Any) -> PlainTime =
 ///|
 /// Calls `Temporal.PlainTime.from()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/PlainTime/from
-pub fn PlainTime::from(item : @JsRuntime.Any) -> PlainTime raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(temporal_plaintime_from(item)) }))
+pub fn PlainTime::from(
+  item : @JsRuntime.Any,
+) -> PlainTime raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(temporal_plaintime_from(item))
+    }),
+  )
 }
 
 ///|
-extern "js" fn temporal_plaintime_get_hour(plaintime_self : PlainTime) -> @JsRuntime.Any =
+extern "js" fn temporal_plaintime_get_hour(
+  plaintime_self : PlainTime,
+) -> @JsRuntime.Any =
   #| (plaintime_self) => ((plaintime_self.hour) | 0)
 
 ///|
 /// Reads `Temporal.PlainTime.prototype.hour`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/PlainTime/hour
-pub fn PlainTime::hour(self : PlainTime) -> Int {
+pub fn PlainTime::hour(self : PlainTime) -> Int32 {
   @JsRuntime.to_int32(temporal_plaintime_get_hour(self))
 }
 
@@ -370,7 +452,9 @@ pub fn PlainDateTime::as_any(self : PlainDateTime) -> @JsRuntime.Any = "%identit
 ///|
 /// `PlainDateTime` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/PlainDateTime
-pub impl @JsRuntime.JsValue for PlainDateTime with as_any(self : PlainDateTime) {
+pub impl @JsRuntime.JsValue for PlainDateTime with fn as_any(
+  self : PlainDateTime,
+) {
   self.as_any()
 }
 
@@ -391,24 +475,34 @@ pub fn[S : @JsRuntime.JsValue] PlainDateTime::cast(value : S) -> PlainDateTime? 
 }
 
 ///|
-extern "js" fn temporal_plaindatetime_from(item : @JsRuntime.Any) -> PlainDateTime =
+extern "js" fn temporal_plaindatetime_from(
+  item : @JsRuntime.Any,
+) -> PlainDateTime =
   #| (item) => Temporal.PlainDateTime.from(item)
 
 ///|
 /// Calls `Temporal.PlainDateTime.from()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/PlainDateTime/from
-pub fn PlainDateTime::from(item : @JsRuntime.Any) -> PlainDateTime raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(temporal_plaindatetime_from(item)) }))
+pub fn PlainDateTime::from(
+  item : @JsRuntime.Any,
+) -> PlainDateTime raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(temporal_plaindatetime_from(item))
+    }),
+  )
 }
 
 ///|
-extern "js" fn temporal_plaindatetime_get_hour(plaindatetime_self : PlainDateTime) -> @JsRuntime.Any =
+extern "js" fn temporal_plaindatetime_get_hour(
+  plaindatetime_self : PlainDateTime,
+) -> @JsRuntime.Any =
   #| (plaindatetime_self) => ((plaindatetime_self.hour) | 0)
 
 ///|
 /// Reads `Temporal.PlainDateTime.prototype.hour`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/PlainDateTime/hour
-pub fn PlainDateTime::hour(self : PlainDateTime) -> Int {
+pub fn PlainDateTime::hour(self : PlainDateTime) -> Int32 {
   @JsRuntime.to_int32(temporal_plaindatetime_get_hour(self))
 }
 
@@ -426,7 +520,9 @@ pub fn PlainMonthDay::as_any(self : PlainMonthDay) -> @JsRuntime.Any = "%identit
 ///|
 /// `PlainMonthDay` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/PlainMonthDay
-pub impl @JsRuntime.JsValue for PlainMonthDay with as_any(self : PlainMonthDay) {
+pub impl @JsRuntime.JsValue for PlainMonthDay with fn as_any(
+  self : PlainMonthDay,
+) {
   self.as_any()
 }
 
@@ -447,24 +543,34 @@ pub fn[S : @JsRuntime.JsValue] PlainMonthDay::cast(value : S) -> PlainMonthDay? 
 }
 
 ///|
-extern "js" fn temporal_plainmonthday_from(item : @JsRuntime.Any) -> PlainMonthDay =
+extern "js" fn temporal_plainmonthday_from(
+  item : @JsRuntime.Any,
+) -> PlainMonthDay =
   #| (item) => Temporal.PlainMonthDay.from(item)
 
 ///|
 /// Calls `Temporal.PlainMonthDay.from()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/PlainMonthDay/from
-pub fn PlainMonthDay::from(item : @JsRuntime.Any) -> PlainMonthDay raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(temporal_plainmonthday_from(item)) }))
+pub fn PlainMonthDay::from(
+  item : @JsRuntime.Any,
+) -> PlainMonthDay raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(temporal_plainmonthday_from(item))
+    }),
+  )
 }
 
 ///|
-extern "js" fn temporal_plainmonthday_get_month(plainmonthday_self : PlainMonthDay) -> @JsRuntime.Any =
+extern "js" fn temporal_plainmonthday_get_month(
+  plainmonthday_self : PlainMonthDay,
+) -> @JsRuntime.Any =
   #| (plainmonthday_self) => ((plainmonthday_self.month) | 0)
 
 ///|
 /// Reads `Temporal.PlainMonthDay.prototype.month`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/PlainMonthDay/month
-pub fn PlainMonthDay::month(self : PlainMonthDay) -> Int {
+pub fn PlainMonthDay::month(self : PlainMonthDay) -> Int32 {
   @JsRuntime.to_int32(temporal_plainmonthday_get_month(self))
 }
 
@@ -482,7 +588,9 @@ pub fn ZonedDateTime::as_any(self : ZonedDateTime) -> @JsRuntime.Any = "%identit
 ///|
 /// `ZonedDateTime` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/ZonedDateTime
-pub impl @JsRuntime.JsValue for ZonedDateTime with as_any(self : ZonedDateTime) {
+pub impl @JsRuntime.JsValue for ZonedDateTime with fn as_any(
+  self : ZonedDateTime,
+) {
   self.as_any()
 }
 
@@ -503,18 +611,28 @@ pub fn[S : @JsRuntime.JsValue] ZonedDateTime::cast(value : S) -> ZonedDateTime? 
 }
 
 ///|
-extern "js" fn temporal_zoneddatetime_from(item : @JsRuntime.Any) -> ZonedDateTime =
+extern "js" fn temporal_zoneddatetime_from(
+  item : @JsRuntime.Any,
+) -> ZonedDateTime =
   #| (item) => Temporal.ZonedDateTime.from(item)
 
 ///|
 /// Calls `Temporal.ZonedDateTime.from()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/ZonedDateTime/from
-pub fn ZonedDateTime::from(item : @JsRuntime.Any) -> ZonedDateTime raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(temporal_zoneddatetime_from(item)) }))
+pub fn ZonedDateTime::from(
+  item : @JsRuntime.Any,
+) -> ZonedDateTime raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(temporal_zoneddatetime_from(item))
+    }),
+  )
 }
 
 ///|
-extern "js" fn temporal_zoneddatetime_get_time_zone_id(zoneddatetime_self : ZonedDateTime) -> String =
+extern "js" fn temporal_zoneddatetime_get_time_zone_id(
+  zoneddatetime_self : ZonedDateTime,
+) -> String =
   #| (zoneddatetime_self) => zoneddatetime_self.timeZoneId
 
 ///|
@@ -538,7 +656,9 @@ pub fn PlainYearMonth::as_any(self : PlainYearMonth) -> @JsRuntime.Any = "%ident
 ///|
 /// `PlainYearMonth` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/PlainYearMonth
-pub impl @JsRuntime.JsValue for PlainYearMonth with as_any(self : PlainYearMonth) {
+pub impl @JsRuntime.JsValue for PlainYearMonth with fn as_any(
+  self : PlainYearMonth,
+) {
   self.as_any()
 }
 
@@ -549,7 +669,9 @@ extern "js" fn temporal_plainyearmonth_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof Temporal.PlainYearMonth` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/PlainYearMonth
-pub fn[S : @JsRuntime.JsValue] PlainYearMonth::cast(value : S) -> PlainYearMonth? {
+pub fn[S : @JsRuntime.JsValue] PlainYearMonth::cast(
+  value : S,
+) -> PlainYearMonth? {
   let raw = value.as_any()
   if temporal_plainyearmonth_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -559,24 +681,33 @@ pub fn[S : @JsRuntime.JsValue] PlainYearMonth::cast(value : S) -> PlainYearMonth
 }
 
 ///|
-extern "js" fn temporal_plainyearmonth_from(item : @JsRuntime.Any) -> PlainYearMonth =
+extern "js" fn temporal_plainyearmonth_from(
+  item : @JsRuntime.Any,
+) -> PlainYearMonth =
   #| (item) => Temporal.PlainYearMonth.from(item)
 
 ///|
 /// Calls `Temporal.PlainYearMonth.from()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/PlainYearMonth/from
-pub fn PlainYearMonth::from(item : @JsRuntime.Any) -> PlainYearMonth raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(temporal_plainyearmonth_from(item)) }))
+pub fn PlainYearMonth::from(
+  item : @JsRuntime.Any,
+) -> PlainYearMonth raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(temporal_plainyearmonth_from(item))
+    }),
+  )
 }
 
 ///|
-extern "js" fn temporal_plainyearmonth_get_year(plainyearmonth_self : PlainYearMonth) -> @JsRuntime.Any =
+extern "js" fn temporal_plainyearmonth_get_year(
+  plainyearmonth_self : PlainYearMonth,
+) -> @JsRuntime.Any =
   #| (plainyearmonth_self) => ((plainyearmonth_self.year) | 0)
 
 ///|
 /// Reads `Temporal.PlainYearMonth.prototype.year`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/PlainYearMonth/year
-pub fn PlainYearMonth::year(self : PlainYearMonth) -> Int {
+pub fn PlainYearMonth::year(self : PlainYearMonth) -> Int32 {
   @JsRuntime.to_int32(temporal_plainyearmonth_get_year(self))
 }
-

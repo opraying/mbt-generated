@@ -14,7 +14,7 @@ pub fn Iterator::as_any(self : Iterator) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Iterator` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator
-pub impl @JsRuntime.JsValue for Iterator with as_any(self : Iterator) {
+pub impl @JsRuntime.JsValue for Iterator with fn as_any(self : Iterator) {
   self.as_any()
 }
 
@@ -41,51 +41,92 @@ extern "js" fn iterator_iterator_from(value : @JsRuntime.Any) -> Iterator =
 ///|
 /// Calls `Iterator.from()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator/from
-pub fn Iterator::from(value : @JsRuntime.Any) -> Iterator raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(iterator_iterator_from(value)) }))
+pub fn Iterator::from(
+  value : @JsRuntime.Any,
+) -> Iterator raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(iterator_iterator_from(value))
+    }),
+  )
 }
 
 ///|
-extern "js" fn iterator_iterator_next(iterator_self : Iterator) -> @JsRuntime.Any =
+extern "js" fn iterator_iterator_next(
+  iterator_self : Iterator,
+) -> @JsRuntime.Any =
   #| (iterator_self) => iterator_self.next()
 
 ///|
 /// Calls `Iterator.prototype.next()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator/next
-pub fn Iterator::next(self : Iterator) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(iterator_iterator_next(self)) }))
+pub fn Iterator::next(
+  self : Iterator,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(iterator_iterator_next(self)) }),
+  )
 }
 
 ///|
-extern "js" fn iterator_iterator_to_array(iterator_self : Iterator) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn iterator_iterator_to_array(
+  iterator_self : Iterator,
+) -> FixedArray[@JsRuntime.Any] =
   #| (iterator_self) => iterator_self.toArray()
 
 ///|
 /// Calls `Iterator.prototype.toArray()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator/toArray
-pub fn Iterator::to_array(self : Iterator) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(iterator_iterator_to_array(self)) })))
+pub fn Iterator::to_array(
+  self : Iterator,
+) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(iterator_iterator_to_array(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn iterator_iterator_drop(iterator_self : Iterator, count : Int) -> Iterator =
+extern "js" fn iterator_iterator_drop(
+  iterator_self : Iterator,
+  count : Int32,
+) -> Iterator =
   #| (iterator_self, count) => iterator_self.drop(count)
 
 ///|
 /// Calls `Iterator.prototype.drop()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator/drop
-pub fn Iterator::drop(self : Iterator, count : Int) -> Iterator raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(iterator_iterator_drop(self, count)) }))
+pub fn Iterator::drop(
+  self : Iterator,
+  count : Int32,
+) -> Iterator raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(iterator_iterator_drop(self, count))
+    }),
+  )
 }
 
 ///|
-extern "js" fn iterator_iterator_take(iterator_self : Iterator, limit : Int) -> Iterator =
+extern "js" fn iterator_iterator_take(
+  iterator_self : Iterator,
+  limit : Int32,
+) -> Iterator =
   #| (iterator_self, limit) => iterator_self.take(limit)
 
 ///|
 /// Calls `Iterator.prototype.take()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator/take
-pub fn Iterator::take(self : Iterator, limit : Int) -> Iterator raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(iterator_iterator_take(self, limit)) }))
+pub fn Iterator::take(
+  self : Iterator,
+  limit : Int32,
+) -> Iterator raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(iterator_iterator_take(self, limit))
+    }),
+  )
 }
-

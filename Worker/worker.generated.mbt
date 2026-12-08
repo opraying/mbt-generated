@@ -22,7 +22,7 @@ pub extend WorkerType with @debug.Debug::{to_repr}
 ///|
 /// Format `WorkerType` as its WebIDL string.
 /// Docs: https://html.spec.whatwg.org/multipage/workers.html
-pub impl Show for WorkerType with output(self, logger) {
+pub impl Show for WorkerType with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -66,7 +66,7 @@ pub fn Worker::as_any(self : Worker) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Worker` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Worker
-pub impl @JsRuntime.JsValue for Worker with as_any(self : Worker) {
+pub impl @JsRuntime.JsValue for Worker with fn as_any(self : Worker) {
   self.as_any()
 }
 
@@ -78,8 +78,17 @@ pub fn Worker::as_event_target(self : Worker) -> @Event.EventTarget = "%identity
 ///|
 /// Subscribe to `type_` events on this `Worker` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Worker
-pub fn Worker::on(self : Worker, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn Worker::on(
+  self : Worker,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -105,7 +114,11 @@ pub fn[S : @JsRuntime.JsValue] Worker::cast(value : S) -> Worker? {
 }
 
 ///|
-extern "js" fn worker_worker_new(script_url : String, type_ : @JsRuntime.Any, name : @JsRuntime.Any) -> Worker =
+extern "js" fn worker_worker_new(
+  script_url : String,
+  type_ : @JsRuntime.Any,
+  name : @JsRuntime.Any,
+) -> Worker =
   #| (script_url, type_, name) => {
   #|   let _i;
   #|   if (type_ !== undefined) (_i || (_i = {})).type = type_;
@@ -117,13 +130,31 @@ extern "js" fn worker_worker_new(script_url : String, type_ : @JsRuntime.Any, na
 /// Creates a `Worker` (`new Worker(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Worker/Worker
-pub fn Worker::new(script_url : String, type_? : WorkerType, name? : String) -> Worker raise @JsRuntime.JsError {
+pub fn Worker::new(
+  script_url : String,
+  type_? : WorkerType,
+  name? : String,
+) -> Worker raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(worker_worker_new(script_url, @JsRuntime.from_option_undef(type_.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(name))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        worker_worker_new(
+          script_url,
+          @JsRuntime.from_option_undef(type_.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(name),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn worker_worker_new_with_script_url(script_url : @JsRuntime.Any, type_ : @JsRuntime.Any, name : @JsRuntime.Any) -> Worker =
+extern "js" fn worker_worker_new_with_script_url(
+  script_url : @JsRuntime.Any,
+  type_ : @JsRuntime.Any,
+  name : @JsRuntime.Any,
+) -> Worker =
   #| (script_url, type_, name) => {
   #|   let _i;
   #|   if (type_ !== undefined) (_i || (_i = {})).type = type_;
@@ -135,9 +166,23 @@ extern "js" fn worker_worker_new_with_script_url(script_url : @JsRuntime.Any, ty
 /// Creates a `Worker` (`new Worker(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Worker/Worker
-pub fn Worker::from_script_url(script_url : @JsRuntime.Any, type_? : WorkerType, name? : String) -> Worker raise @JsRuntime.JsError {
+pub fn Worker::from_script_url(
+  script_url : @JsRuntime.Any,
+  type_? : WorkerType,
+  name? : String,
+) -> Worker raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(worker_worker_new_with_script_url(script_url, @JsRuntime.from_option_undef(type_.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(name))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        worker_worker_new_with_script_url(
+          script_url,
+          @JsRuntime.from_option_undef(type_.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(name),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -148,28 +193,48 @@ extern "js" fn worker_worker_terminate(worker_self : Worker) -> Unit =
 /// Calls `Worker.prototype.terminate()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Worker/terminate
 pub fn Worker::terminate(self : Worker) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    worker_worker_terminate(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      worker_worker_terminate(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn worker_worker_post_message(worker_self : Worker, message : @JsRuntime.Any, transfer : FixedArray[@JsRuntime.Any]) -> Unit =
+extern "js" fn worker_worker_post_message(
+  worker_self : Worker,
+  message : @JsRuntime.Any,
+  transfer : FixedArray[@JsRuntime.Any],
+) -> Unit =
   #| (worker_self, message, transfer) => worker_self.postMessage(message, transfer)
 
 ///|
 /// Calls `Worker.prototype.postMessage()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Worker/postMessage
-pub fn Worker::post_message(self : Worker, message : @JsRuntime.Any, transfer : ArrayView[@JsRuntime.Any]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    worker_worker_post_message(self, message, FixedArray::from_array(transfer))
-    @JsRuntime.undefined()
-  }))
+pub fn Worker::post_message(
+  self : Worker,
+  message : @JsRuntime.Any,
+  transfer : ArrayView[@JsRuntime.Any],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      worker_worker_post_message(
+        self,
+        message,
+        FixedArray::from_array(transfer),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn worker_worker_post_message_with_options(worker_self : Worker, message : @JsRuntime.Any, transfer : @JsRuntime.Any) -> Unit =
+extern "js" fn worker_worker_post_message_with_options(
+  worker_self : Worker,
+  message : @JsRuntime.Any,
+  transfer : @JsRuntime.Any,
+) -> Unit =
   #| (worker_self, message, transfer) => {
   #|   let _i;
   #|   if (transfer !== undefined) (_i || (_i = {})).transfer = transfer;
@@ -179,48 +244,89 @@ extern "js" fn worker_worker_post_message_with_options(worker_self : Worker, mes
 ///|
 /// Calls `Worker.prototype.postMessage()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Worker/postMessage
-pub fn Worker::post_message_with_options(self : Worker, message : @JsRuntime.Any, transfer? : ArrayView[@JsRuntime.Any]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    worker_worker_post_message_with_options(self, message, @JsRuntime.from_option_undef((match transfer { None => None; Some(a) => Some(FixedArray::from_array(a)) })))
-    @JsRuntime.undefined()
-  }))
+pub fn Worker::post_message_with_options(
+  self : Worker,
+  message : @JsRuntime.Any,
+  transfer? : ArrayView[@JsRuntime.Any],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      worker_worker_post_message_with_options(
+        self,
+        message,
+        @JsRuntime.from_option_undef(
+          match transfer {
+            None => None
+            Some(a) => Some(FixedArray::from_array(a))
+          },
+        ),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn worker_worker_set_onerror(worker_self : Worker, value : @JsRuntime.Any) -> Unit =
+extern "js" fn worker_worker_set_onerror(
+  worker_self : Worker,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (worker_self, value) => { worker_self.onerror = value; }
 
 ///|
 /// Sets `Worker.prototype.onerror`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Worker/onerror
-pub fn Worker::set_onerror(self : Worker, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Worker::set_onerror(
+  self : Worker,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   worker_worker_set_onerror(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn worker_worker_set_onmessage(worker_self : Worker, value : @JsRuntime.Any) -> Unit =
+extern "js" fn worker_worker_set_onmessage(
+  worker_self : Worker,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (worker_self, value) => { worker_self.onmessage = value; }
 
 ///|
 /// Sets `Worker.prototype.onmessage`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Worker/onmessage
-pub fn Worker::set_onmessage(self : Worker, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Worker::set_onmessage(
+  self : Worker,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   worker_worker_set_onmessage(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn worker_worker_set_onmessageerror(worker_self : Worker, value : @JsRuntime.Any) -> Unit =
+extern "js" fn worker_worker_set_onmessageerror(
+  worker_self : Worker,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (worker_self, value) => { worker_self.onmessageerror = value; }
 
 ///|
 /// Sets `Worker.prototype.onmessageerror`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Worker/onmessageerror
-pub fn Worker::set_onmessageerror(self : Worker, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Worker::set_onmessageerror(
+  self : Worker,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   worker_worker_set_onmessageerror(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn worker_worker_add_event_listener(worker_self : Worker, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn worker_worker_add_event_listener(
+  worker_self : Worker,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (worker_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -233,15 +339,38 @@ extern "js" fn worker_worker_add_event_listener(worker_self : Worker, type_ : St
 ///|
 /// Calls `Worker.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Worker/addEventListener
-pub fn Worker::add_event_listener(self : Worker, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    worker_worker_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn Worker::add_event_listener(
+  self : Worker,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      worker_worker_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn worker_worker_remove_event_listener(worker_self : Worker, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn worker_worker_remove_event_listener(
+  worker_self : Worker,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (worker_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -251,22 +380,44 @@ extern "js" fn worker_worker_remove_event_listener(worker_self : Worker, type_ :
 ///|
 /// Calls `Worker.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Worker/removeEventListener
-pub fn Worker::remove_event_listener(self : Worker, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    worker_worker_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn Worker::remove_event_listener(
+  self : Worker,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      worker_worker_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn worker_worker_dispatch_event(worker_self : Worker, event : @Event.Event) -> Bool =
+extern "js" fn worker_worker_dispatch_event(
+  worker_self : Worker,
+  event : @Event.Event,
+) -> Bool =
   #| (worker_self, event) => worker_self.dispatchEvent(event)
 
 ///|
 /// Calls `Worker.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Worker/dispatchEvent
-pub fn Worker::dispatch_event(self : Worker, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(worker_worker_dispatch_event(self, event)) }))
+pub fn Worker::dispatch_event(
+  self : Worker,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(worker_worker_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -289,9 +440,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "Worker is not available on this JavaScript host",
+      "NotSupportedError", "Worker is not available on this JavaScript host",
     )
   }
 }
-

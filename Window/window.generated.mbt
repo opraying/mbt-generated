@@ -24,7 +24,7 @@ pub extend ResizeQuality with @debug.Debug::{to_repr}
 ///|
 /// Format `ResizeQuality` as its WebIDL string.
 /// Docs: https://html.spec.whatwg.org/multipage/nav-history-apis.html
-pub impl Show for ResizeQuality with output(self, logger) {
+pub impl Show for ResizeQuality with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -80,7 +80,7 @@ pub extend ImageOrientation with @debug.Debug::{to_repr}
 ///|
 /// Format `ImageOrientation` as its WebIDL string.
 /// Docs: https://html.spec.whatwg.org/multipage/nav-history-apis.html
-pub impl Show for ImageOrientation with output(self, logger) {
+pub impl Show for ImageOrientation with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -133,7 +133,7 @@ pub extend PremultiplyAlpha with @debug.Debug::{to_repr}
 ///|
 /// Format `PremultiplyAlpha` as its WebIDL string.
 /// Docs: https://html.spec.whatwg.org/multipage/nav-history-apis.html
-pub impl Show for PremultiplyAlpha with output(self, logger) {
+pub impl Show for PremultiplyAlpha with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -187,7 +187,7 @@ pub extend ScrollRestoration with @debug.Debug::{to_repr}
 ///|
 /// Format `ScrollRestoration` as its WebIDL string.
 /// Docs: https://html.spec.whatwg.org/multipage/nav-history-apis.html
-pub impl Show for ScrollRestoration with output(self, logger) {
+pub impl Show for ScrollRestoration with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -243,7 +243,7 @@ pub extend WellKnownDirectory with @debug.Debug::{to_repr}
 ///|
 /// Format `WellKnownDirectory` as its WebIDL string.
 /// Docs: https://html.spec.whatwg.org/multipage/nav-history-apis.html
-pub impl Show for WellKnownDirectory with output(self, logger) {
+pub impl Show for WellKnownDirectory with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -303,7 +303,7 @@ pub extend ColorSpaceConversion with @debug.Debug::{to_repr}
 ///|
 /// Format `ColorSpaceConversion` as its WebIDL string.
 /// Docs: https://html.spec.whatwg.org/multipage/nav-history-apis.html
-pub impl Show for ColorSpaceConversion with output(self, logger) {
+pub impl Show for ColorSpaceConversion with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -347,7 +347,7 @@ pub fn Screen::as_any(self : Screen) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Screen` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Screen
-pub impl @JsRuntime.JsValue for Screen with as_any(self : Screen) {
+pub impl @JsRuntime.JsValue for Screen with fn as_any(self : Screen) {
   self.as_any()
 }
 
@@ -368,24 +368,28 @@ pub fn[S : @JsRuntime.JsValue] Screen::cast(value : S) -> Screen? {
 }
 
 ///|
-extern "js" fn window_screen_get_avail_width(screen_self : Screen) -> @JsRuntime.Any =
+extern "js" fn window_screen_get_avail_width(
+  screen_self : Screen,
+) -> @JsRuntime.Any =
   #| (screen_self) => ((screen_self.availWidth) | 0)
 
 ///|
 /// Reads `Screen.prototype.availWidth`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Screen/availWidth
-pub fn Screen::avail_width(self : Screen) -> Int {
+pub fn Screen::avail_width(self : Screen) -> Int32 {
   @JsRuntime.to_int32(window_screen_get_avail_width(self))
 }
 
 ///|
-extern "js" fn window_screen_get_avail_height(screen_self : Screen) -> @JsRuntime.Any =
+extern "js" fn window_screen_get_avail_height(
+  screen_self : Screen,
+) -> @JsRuntime.Any =
   #| (screen_self) => ((screen_self.availHeight) | 0)
 
 ///|
 /// Reads `Screen.prototype.availHeight`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Screen/availHeight
-pub fn Screen::avail_height(self : Screen) -> Int {
+pub fn Screen::avail_height(self : Screen) -> Int32 {
   @JsRuntime.to_int32(window_screen_get_avail_height(self))
 }
 
@@ -396,7 +400,7 @@ extern "js" fn window_screen_get_width(screen_self : Screen) -> @JsRuntime.Any =
 ///|
 /// Reads `Screen.prototype.width`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Screen/width
-pub fn Screen::width(self : Screen) -> Int {
+pub fn Screen::width(self : Screen) -> Int32 {
   @JsRuntime.to_int32(window_screen_get_width(self))
 }
 
@@ -407,29 +411,33 @@ extern "js" fn window_screen_get_height(screen_self : Screen) -> @JsRuntime.Any 
 ///|
 /// Reads `Screen.prototype.height`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Screen/height
-pub fn Screen::height(self : Screen) -> Int {
+pub fn Screen::height(self : Screen) -> Int32 {
   @JsRuntime.to_int32(window_screen_get_height(self))
 }
 
 ///|
-extern "js" fn window_screen_get_color_depth(screen_self : Screen) -> @JsRuntime.Any =
+extern "js" fn window_screen_get_color_depth(
+  screen_self : Screen,
+) -> @JsRuntime.Any =
   #| (screen_self) => ((screen_self.colorDepth) | 0)
 
 ///|
 /// Reads `Screen.prototype.colorDepth`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Screen/colorDepth
-pub fn Screen::color_depth(self : Screen) -> Int {
+pub fn Screen::color_depth(self : Screen) -> Int32 {
   @JsRuntime.to_int32(window_screen_get_color_depth(self))
 }
 
 ///|
-extern "js" fn window_screen_get_pixel_depth(screen_self : Screen) -> @JsRuntime.Any =
+extern "js" fn window_screen_get_pixel_depth(
+  screen_self : Screen,
+) -> @JsRuntime.Any =
   #| (screen_self) => ((screen_self.pixelDepth) | 0)
 
 ///|
 /// Reads `Screen.prototype.pixelDepth`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Screen/pixelDepth
-pub fn Screen::pixel_depth(self : Screen) -> Int {
+pub fn Screen::pixel_depth(self : Screen) -> Int32 {
   @JsRuntime.to_int32(window_screen_get_pixel_depth(self))
 }
 
@@ -447,7 +455,7 @@ pub fn Window::as_any(self : Window) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Window` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window
-pub impl @JsRuntime.JsValue for Window with as_any(self : Window) {
+pub impl @JsRuntime.JsValue for Window with fn as_any(self : Window) {
   self.as_any()
 }
 
@@ -459,8 +467,17 @@ pub fn Window::as_event_target(self : Window) -> @Event.EventTarget = "%identity
 ///|
 /// Subscribe to `type_` events on this `Window` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window
-pub fn Window::on(self : Window, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn Window::on(
+  self : Window,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -508,7 +525,9 @@ pub fn Window::self_(self : Window) -> @JsRuntime.Any {
 }
 
 ///|
-extern "js" fn window_window_get_document(window_self : Window) -> @Dom.Document =
+extern "js" fn window_window_get_document(
+  window_self : Window,
+) -> @Dom.Document =
   #| (window_self) => window_self.document
 
 ///|
@@ -530,7 +549,10 @@ pub fn Window::name(self : Window) -> String {
 }
 
 ///|
-extern "js" fn window_window_set_name(window_self : Window, value : String) -> Unit =
+extern "js" fn window_window_set_name(
+  window_self : Window,
+  value : String,
+) -> Unit =
   #| (window_self, value) => { window_self.name = value; }
 
 ///|
@@ -563,8 +585,11 @@ pub fn Window::history(self : Window) -> History {
 }
 
 // skip Window.navigation: unknown interface Navigation
+
 ///|
-extern "js" fn window_window_get_custom_elements(window_self : Window) -> CustomElementRegistry =
+extern "js" fn window_window_get_custom_elements(
+  window_self : Window,
+) -> CustomElementRegistry =
   #| (window_self) => window_self.customElements
 
 ///|
@@ -652,7 +677,10 @@ pub fn Window::status(self : Window) -> String {
 }
 
 ///|
-extern "js" fn window_window_set_status(window_self : Window, value : String) -> Unit =
+extern "js" fn window_window_set_status(
+  window_self : Window,
+  value : String,
+) -> Unit =
   #| (window_self, value) => { window_self.status = value; }
 
 ///|
@@ -670,10 +698,12 @@ extern "js" fn window_window_close(window_self : Window) -> Unit =
 /// Calls `Window.prototype.close()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/close
 pub fn Window::close(self : Window) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_close(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_close(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -695,10 +725,12 @@ extern "js" fn window_window_stop(window_self : Window) -> Unit =
 /// Calls `Window.prototype.stop()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/stop
 pub fn Window::stop(self : Window) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_stop(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_stop(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -709,10 +741,12 @@ extern "js" fn window_window_focus(window_self : Window) -> Unit =
 /// Calls `Window.prototype.focus()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/focus
 pub fn Window::focus(self : Window) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_focus(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_focus(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -723,10 +757,12 @@ extern "js" fn window_window_blur(window_self : Window) -> Unit =
 /// Calls `Window.prototype.blur()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/blur
 pub fn Window::blur(self : Window) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_blur(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_blur(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -747,7 +783,7 @@ extern "js" fn window_window_get_length(window_self : Window) -> @JsRuntime.Any 
 ///|
 /// Reads `Window.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/length
-pub fn Window::length(self : Window) -> Int {
+pub fn Window::length(self : Window) -> Int32 {
   @JsRuntime.to_int32(window_window_get_length(self))
 }
 
@@ -774,7 +810,10 @@ pub fn Window::opener(self : Window) -> @JsRuntime.Any {
 }
 
 ///|
-extern "js" fn window_window_set_opener(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_opener(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.opener = value; }
 
 ///|
@@ -796,7 +835,9 @@ pub fn Window::parent(self : Window) -> @JsRuntime.Any? {
 }
 
 ///|
-extern "js" fn window_window_get_frame_element(window_self : Window) -> @JsRuntime.Any =
+extern "js" fn window_window_get_frame_element(
+  window_self : Window,
+) -> @JsRuntime.Any =
   #| (window_self) => window_self.frameElement
 
 ///|
@@ -807,19 +848,45 @@ pub fn Window::frame_element(self : Window) -> @Dom.Element? {
 }
 
 ///|
-extern "js" fn window_window_open(window_self : Window, url : @JsRuntime.Any, target : @JsRuntime.Any, features : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn window_window_open(
+  window_self : Window,
+  url : @JsRuntime.Any,
+  target : @JsRuntime.Any,
+  features : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (window_self, url, target, features) => window_self.open(url, target, features)
 
 ///|
 /// Calls `Window.prototype.open()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/open
-pub fn Window::open(self : Window, url? : String, target? : String, features? : String) -> @JsRuntime.Any? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(window_window_open(self, @JsRuntime.from_option_undef(url), @JsRuntime.from_option_undef(target), @JsRuntime.from_option_undef(features))) })))
+pub fn Window::open(
+  self : Window,
+  url? : String,
+  target? : String,
+  features? : String,
+) -> @JsRuntime.Any? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          window_window_open(
+            self,
+            @JsRuntime.from_option_undef(url),
+            @JsRuntime.from_option_undef(target),
+            @JsRuntime.from_option_undef(features),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 // skip Window.getter: special getter
+
 ///|
-extern "js" fn window_window_get_navigator(window_self : Window) -> @Navigator.Navigator =
+extern "js" fn window_window_get_navigator(
+  window_self : Window,
+) -> @Navigator.Navigator =
   #| (window_self) => window_self.navigator
 
 ///|
@@ -830,7 +897,9 @@ pub fn Window::navigator(self : Window) -> @Navigator.Navigator {
 }
 
 ///|
-extern "js" fn window_window_get_client_information(window_self : Window) -> @Navigator.Navigator =
+extern "js" fn window_window_get_client_information(
+  window_self : Window,
+) -> @Navigator.Navigator =
   #| (window_self) => window_self.clientInformation
 
 ///|
@@ -841,7 +910,9 @@ pub fn Window::client_information(self : Window) -> @Navigator.Navigator {
 }
 
 ///|
-extern "js" fn window_window_get_origin_agent_cluster(window_self : Window) -> Bool =
+extern "js" fn window_window_get_origin_agent_cluster(
+  window_self : Window,
+) -> Bool =
   #| (window_self) => window_self.originAgentCluster
 
 ///|
@@ -859,46 +930,88 @@ extern "js" fn window_window_alert(window_self : Window) -> Unit =
 /// Calls `Window.prototype.alert()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/alert
 pub fn Window::alert(self : Window) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_alert(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_alert(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_window_alert_string(window_self : Window, message : String) -> Unit =
+extern "js" fn window_window_alert_string(
+  window_self : Window,
+  message : String,
+) -> Unit =
   #| (window_self, message) => window_self.alert(message)
 
 ///|
 /// Calls `Window.prototype.alert()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/alert
-pub fn Window::alert_string(self : Window, message : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_alert_string(self, message)
-    @JsRuntime.undefined()
-  }))
+pub fn Window::alert_string(
+  self : Window,
+  message : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_alert_string(self, message)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_window_confirm(window_self : Window, message : @JsRuntime.Any) -> Bool =
+extern "js" fn window_window_confirm(
+  window_self : Window,
+  message : @JsRuntime.Any,
+) -> Bool =
   #| (window_self, message) => window_self.confirm(message)
 
 ///|
 /// Calls `Window.prototype.confirm()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/confirm
-pub fn Window::confirm(self : Window, message? : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(window_window_confirm(self, @JsRuntime.from_option_undef(message))) }))
+pub fn Window::confirm(
+  self : Window,
+  message? : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        window_window_confirm(self, @JsRuntime.from_option_undef(message)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_window_prompt(window_self : Window, message : @JsRuntime.Any, default : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn window_window_prompt(
+  window_self : Window,
+  message : @JsRuntime.Any,
+  default : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (window_self, message, default) => window_self.prompt(message, default)
 
 ///|
 /// Calls `Window.prototype.prompt()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/prompt
-pub fn Window::prompt(self : Window, message? : String, default? : String) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(window_window_prompt(self, @JsRuntime.from_option_undef(message), @JsRuntime.from_option_undef(default))) })))
+pub fn Window::prompt(
+  self : Window,
+  message? : String,
+  default? : String,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          window_window_prompt(
+            self,
+            @JsRuntime.from_option_undef(message),
+            @JsRuntime.from_option_undef(default),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
@@ -909,28 +1022,57 @@ extern "js" fn window_window_print(window_self : Window) -> Unit =
 /// Calls `Window.prototype.print()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/print
 pub fn Window::print(self : Window) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_print(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_print(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_window_post_message(window_self : Window, message : @JsRuntime.Any, target_origin : String, transfer : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_post_message(
+  window_self : Window,
+  message : @JsRuntime.Any,
+  target_origin : String,
+  transfer : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, message, target_origin, transfer) => window_self.postMessage(message, target_origin, transfer)
 
 ///|
 /// Calls `Window.prototype.postMessage()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage
-pub fn Window::post_message(self : Window, message : @JsRuntime.Any, target_origin : String, transfer? : ArrayView[@JsRuntime.Any]) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_post_message(self, message, target_origin, @JsRuntime.from_option_undef((match transfer { None => None; Some(a) => Some(FixedArray::from_array(a)) })))
-    @JsRuntime.undefined()
-  }))
+pub fn Window::post_message(
+  self : Window,
+  message : @JsRuntime.Any,
+  target_origin : String,
+  transfer? : ArrayView[@JsRuntime.Any],
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_post_message(
+        self,
+        message,
+        target_origin,
+        @JsRuntime.from_option_undef(
+          match transfer {
+            None => None
+            Some(a) => Some(FixedArray::from_array(a))
+          },
+        ),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_window_post_message_with_options(window_self : Window, message : @JsRuntime.Any, transfer : @JsRuntime.Any, target_origin : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_post_message_with_options(
+  window_self : Window,
+  message : @JsRuntime.Any,
+  transfer : @JsRuntime.Any,
+  target_origin : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, message, transfer, target_origin) => {
   #|   let _i;
   #|   if (transfer !== undefined) (_i || (_i = {})).transfer = transfer;
@@ -941,11 +1083,28 @@ extern "js" fn window_window_post_message_with_options(window_self : Window, mes
 ///|
 /// Calls `Window.prototype.postMessage()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage
-pub fn Window::post_message_with_options(self : Window, message : @JsRuntime.Any, transfer? : ArrayView[@JsRuntime.Any], target_origin? : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_post_message_with_options(self, message, @JsRuntime.from_option_undef((match transfer { None => None; Some(a) => Some(FixedArray::from_array(a)) })), @JsRuntime.from_option_undef(target_origin))
-    @JsRuntime.undefined()
-  }))
+pub fn Window::post_message_with_options(
+  self : Window,
+  message : @JsRuntime.Any,
+  transfer? : ArrayView[@JsRuntime.Any],
+  target_origin? : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_post_message_with_options(
+        self,
+        message,
+        @JsRuntime.from_option_undef(
+          match transfer {
+            None => None
+            Some(a) => Some(FixedArray::from_array(a))
+          },
+        ),
+        @JsRuntime.from_option_undef(target_origin),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -967,10 +1126,12 @@ extern "js" fn window_window_capture_events(window_self : Window) -> Unit =
 /// Calls `Window.prototype.captureEvents()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/captureEvents
 pub fn Window::capture_events(self : Window) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_capture_events(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_capture_events(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -981,33 +1142,64 @@ extern "js" fn window_window_release_events(window_self : Window) -> Unit =
 /// Calls `Window.prototype.releaseEvents()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/releaseEvents
 pub fn Window::release_events(self : Window) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_release_events(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_release_events(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 // skip Window.external: unknown interface External
+
 ///|
-extern "js" fn window_window_get_computed_style(window_self : Window, elt : @Dom.Element, pseudo_elt : @JsRuntime.Any) -> @Css.CSSStyleDeclaration =
+extern "js" fn window_window_get_computed_style(
+  window_self : Window,
+  elt : @Dom.Element,
+  pseudo_elt : @JsRuntime.Any,
+) -> @Css.CSSStyleDeclaration =
   #| (window_self, elt, pseudo_elt) => window_self.getComputedStyle(elt, pseudo_elt)
 
 ///|
 /// Calls `Window.prototype.getComputedStyle()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/getComputedStyle
-pub fn Window::get_computed_style(self : Window, elt : @Dom.Element, pseudo_elt? : String) -> @Css.CSSStyleDeclaration raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(window_window_get_computed_style(self, elt, @JsRuntime.from_option_undef(pseudo_elt))) }))
+pub fn Window::get_computed_style(
+  self : Window,
+  elt : @Dom.Element,
+  pseudo_elt? : String,
+) -> @Css.CSSStyleDeclaration raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        window_window_get_computed_style(
+          self,
+          elt,
+          @JsRuntime.from_option_undef(pseudo_elt),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_window_match_media(window_self : Window, query : String) -> @Css.MediaQueryList =
+extern "js" fn window_window_match_media(
+  window_self : Window,
+  query : String,
+) -> @Css.MediaQueryList =
   #| (window_self, query) => window_self.matchMedia(query)
 
 ///|
 /// Calls `Window.prototype.matchMedia()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/matchMedia
-pub fn Window::match_media(self : Window, query : String) -> @Css.MediaQueryList raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(window_window_match_media(self, query)) }))
+pub fn Window::match_media(
+  self : Window,
+  query : String,
+) -> @Css.MediaQueryList raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(window_window_match_media(self, query))
+    }),
+  )
 }
 
 ///|
@@ -1022,7 +1214,9 @@ pub fn Window::screen(self : Window) -> Screen {
 }
 
 ///|
-extern "js" fn window_window_get_visual_viewport(window_self : Window) -> @JsRuntime.Any =
+extern "js" fn window_window_get_visual_viewport(
+  window_self : Window,
+) -> @JsRuntime.Any =
   #| (window_self) => window_self.visualViewport
 
 ///|
@@ -1033,80 +1227,124 @@ pub fn Window::visual_viewport(self : Window) -> VisualViewport? {
 }
 
 ///|
-extern "js" fn window_window_move_to(window_self : Window, x : Int, y : Int) -> Unit =
+extern "js" fn window_window_move_to(
+  window_self : Window,
+  x : Int32,
+  y : Int32,
+) -> Unit =
   #| (window_self, x, y) => window_self.moveTo(x, y)
 
 ///|
 /// Calls `Window.prototype.moveTo()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/moveTo
-pub fn Window::move_to(self : Window, x : Int, y : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_move_to(self, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn Window::move_to(
+  self : Window,
+  x : Int32,
+  y : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_move_to(self, x, y)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_window_move_by(window_self : Window, x : Int, y : Int) -> Unit =
+extern "js" fn window_window_move_by(
+  window_self : Window,
+  x : Int32,
+  y : Int32,
+) -> Unit =
   #| (window_self, x, y) => window_self.moveBy(x, y)
 
 ///|
 /// Calls `Window.prototype.moveBy()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/moveBy
-pub fn Window::move_by(self : Window, x : Int, y : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_move_by(self, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn Window::move_by(
+  self : Window,
+  x : Int32,
+  y : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_move_by(self, x, y)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_window_resize_to(window_self : Window, width : Int, height : Int) -> Unit =
+extern "js" fn window_window_resize_to(
+  window_self : Window,
+  width : Int32,
+  height : Int32,
+) -> Unit =
   #| (window_self, width, height) => window_self.resizeTo(width, height)
 
 ///|
 /// Calls `Window.prototype.resizeTo()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/resizeTo
-pub fn Window::resize_to(self : Window, width : Int, height : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_resize_to(self, width, height)
-    @JsRuntime.undefined()
-  }))
+pub fn Window::resize_to(
+  self : Window,
+  width : Int32,
+  height : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_resize_to(self, width, height)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_window_resize_by(window_self : Window, x : Int, y : Int) -> Unit =
+extern "js" fn window_window_resize_by(
+  window_self : Window,
+  x : Int32,
+  y : Int32,
+) -> Unit =
   #| (window_self, x, y) => window_self.resizeBy(x, y)
 
 ///|
 /// Calls `Window.prototype.resizeBy()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/resizeBy
-pub fn Window::resize_by(self : Window, x : Int, y : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_resize_by(self, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn Window::resize_by(
+  self : Window,
+  x : Int32,
+  y : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_resize_by(self, x, y)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_window_get_inner_width(window_self : Window) -> @JsRuntime.Any =
+extern "js" fn window_window_get_inner_width(
+  window_self : Window,
+) -> @JsRuntime.Any =
   #| (window_self) => ((window_self.innerWidth) | 0)
 
 ///|
 /// Reads `Window.prototype.innerWidth`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/innerWidth
-pub fn Window::inner_width(self : Window) -> Int {
+pub fn Window::inner_width(self : Window) -> Int32 {
   @JsRuntime.to_int32(window_window_get_inner_width(self))
 }
 
 ///|
-extern "js" fn window_window_get_inner_height(window_self : Window) -> @JsRuntime.Any =
+extern "js" fn window_window_get_inner_height(
+  window_self : Window,
+) -> @JsRuntime.Any =
   #| (window_self) => ((window_self.innerHeight) | 0)
 
 ///|
 /// Reads `Window.prototype.innerHeight`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/innerHeight
-pub fn Window::inner_height(self : Window) -> Int {
+pub fn Window::inner_height(self : Window) -> Int32 {
   @JsRuntime.to_int32(window_window_get_inner_height(self))
 }
 
@@ -1155,7 +1393,12 @@ pub fn Window::page_y_offset(self : Window) -> Double {
 }
 
 ///|
-extern "js" fn window_window_scroll(window_self : Window, behavior : @JsRuntime.Any, left : @JsRuntime.Any, top : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_scroll(
+  window_self : Window,
+  behavior : @JsRuntime.Any,
+  left : @JsRuntime.Any,
+  top : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, behavior, left, top) => {
   #|   let _i;
   #|   if (behavior !== undefined) (_i || (_i = {})).behavior = behavior;
@@ -1167,29 +1410,56 @@ extern "js" fn window_window_scroll(window_self : Window, behavior : @JsRuntime.
 ///|
 /// Calls `Window.prototype.scroll()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/scroll
-pub fn Window::scroll(self : Window, behavior? : @Dom.ScrollBehavior, left? : Double, top? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_scroll(self, @JsRuntime.from_option_undef(behavior.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(left), @JsRuntime.from_option_undef(top))
-    @JsRuntime.undefined()
-  }))
+pub fn Window::scroll(
+  self : Window,
+  behavior? : @Dom.ScrollBehavior,
+  left? : Double,
+  top? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_scroll(
+        self,
+        @JsRuntime.from_option_undef(behavior.map(fn(v) { v.to_string() })),
+        @JsRuntime.from_option_undef(left),
+        @JsRuntime.from_option_undef(top),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_window_scroll_double(window_self : Window, x : Double, y : Double) -> Unit =
+extern "js" fn window_window_scroll_double(
+  window_self : Window,
+  x : Double,
+  y : Double,
+) -> Unit =
   #| (window_self, x, y) => window_self.scroll(x, y)
 
 ///|
 /// Calls `Window.prototype.scroll()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/scroll
-pub fn Window::scroll_double(self : Window, x : Double, y : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_scroll_double(self, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn Window::scroll_double(
+  self : Window,
+  x : Double,
+  y : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_scroll_double(self, x, y)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_window_scroll_to(window_self : Window, behavior : @JsRuntime.Any, left : @JsRuntime.Any, top : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_scroll_to(
+  window_self : Window,
+  behavior : @JsRuntime.Any,
+  left : @JsRuntime.Any,
+  top : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, behavior, left, top) => {
   #|   let _i;
   #|   if (behavior !== undefined) (_i || (_i = {})).behavior = behavior;
@@ -1201,29 +1471,56 @@ extern "js" fn window_window_scroll_to(window_self : Window, behavior : @JsRunti
 ///|
 /// Calls `Window.prototype.scrollTo()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/scrollTo
-pub fn Window::scroll_to(self : Window, behavior? : @Dom.ScrollBehavior, left? : Double, top? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_scroll_to(self, @JsRuntime.from_option_undef(behavior.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(left), @JsRuntime.from_option_undef(top))
-    @JsRuntime.undefined()
-  }))
+pub fn Window::scroll_to(
+  self : Window,
+  behavior? : @Dom.ScrollBehavior,
+  left? : Double,
+  top? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_scroll_to(
+        self,
+        @JsRuntime.from_option_undef(behavior.map(fn(v) { v.to_string() })),
+        @JsRuntime.from_option_undef(left),
+        @JsRuntime.from_option_undef(top),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_window_scroll_to_double(window_self : Window, x : Double, y : Double) -> Unit =
+extern "js" fn window_window_scroll_to_double(
+  window_self : Window,
+  x : Double,
+  y : Double,
+) -> Unit =
   #| (window_self, x, y) => window_self.scrollTo(x, y)
 
 ///|
 /// Calls `Window.prototype.scrollTo()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/scrollTo
-pub fn Window::scroll_to_double(self : Window, x : Double, y : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_scroll_to_double(self, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn Window::scroll_to_double(
+  self : Window,
+  x : Double,
+  y : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_scroll_to_double(self, x, y)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_window_scroll_by(window_self : Window, behavior : @JsRuntime.Any, left : @JsRuntime.Any, top : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_scroll_by(
+  window_self : Window,
+  behavior : @JsRuntime.Any,
+  left : @JsRuntime.Any,
+  top : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, behavior, left, top) => {
   #|   let _i;
   #|   if (behavior !== undefined) (_i || (_i = {})).behavior = behavior;
@@ -1235,95 +1532,131 @@ extern "js" fn window_window_scroll_by(window_self : Window, behavior : @JsRunti
 ///|
 /// Calls `Window.prototype.scrollBy()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/scrollBy
-pub fn Window::scroll_by(self : Window, behavior? : @Dom.ScrollBehavior, left? : Double, top? : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_scroll_by(self, @JsRuntime.from_option_undef(behavior.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(left), @JsRuntime.from_option_undef(top))
-    @JsRuntime.undefined()
-  }))
+pub fn Window::scroll_by(
+  self : Window,
+  behavior? : @Dom.ScrollBehavior,
+  left? : Double,
+  top? : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_scroll_by(
+        self,
+        @JsRuntime.from_option_undef(behavior.map(fn(v) { v.to_string() })),
+        @JsRuntime.from_option_undef(left),
+        @JsRuntime.from_option_undef(top),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_window_scroll_by_double(window_self : Window, x : Double, y : Double) -> Unit =
+extern "js" fn window_window_scroll_by_double(
+  window_self : Window,
+  x : Double,
+  y : Double,
+) -> Unit =
   #| (window_self, x, y) => window_self.scrollBy(x, y)
 
 ///|
 /// Calls `Window.prototype.scrollBy()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/scrollBy
-pub fn Window::scroll_by_double(self : Window, x : Double, y : Double) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_scroll_by_double(self, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn Window::scroll_by_double(
+  self : Window,
+  x : Double,
+  y : Double,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_scroll_by_double(self, x, y)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_window_get_screen_x(window_self : Window) -> @JsRuntime.Any =
+extern "js" fn window_window_get_screen_x(
+  window_self : Window,
+) -> @JsRuntime.Any =
   #| (window_self) => ((window_self.screenX) | 0)
 
 ///|
 /// Reads `Window.prototype.screenX`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/screenX
-pub fn Window::screen_x(self : Window) -> Int {
+pub fn Window::screen_x(self : Window) -> Int32 {
   @JsRuntime.to_int32(window_window_get_screen_x(self))
 }
 
 ///|
-extern "js" fn window_window_get_screen_left(window_self : Window) -> @JsRuntime.Any =
+extern "js" fn window_window_get_screen_left(
+  window_self : Window,
+) -> @JsRuntime.Any =
   #| (window_self) => ((window_self.screenLeft) | 0)
 
 ///|
 /// Reads `Window.prototype.screenLeft`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/screenLeft
-pub fn Window::screen_left(self : Window) -> Int {
+pub fn Window::screen_left(self : Window) -> Int32 {
   @JsRuntime.to_int32(window_window_get_screen_left(self))
 }
 
 ///|
-extern "js" fn window_window_get_screen_y(window_self : Window) -> @JsRuntime.Any =
+extern "js" fn window_window_get_screen_y(
+  window_self : Window,
+) -> @JsRuntime.Any =
   #| (window_self) => ((window_self.screenY) | 0)
 
 ///|
 /// Reads `Window.prototype.screenY`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/screenY
-pub fn Window::screen_y(self : Window) -> Int {
+pub fn Window::screen_y(self : Window) -> Int32 {
   @JsRuntime.to_int32(window_window_get_screen_y(self))
 }
 
 ///|
-extern "js" fn window_window_get_screen_top(window_self : Window) -> @JsRuntime.Any =
+extern "js" fn window_window_get_screen_top(
+  window_self : Window,
+) -> @JsRuntime.Any =
   #| (window_self) => ((window_self.screenTop) | 0)
 
 ///|
 /// Reads `Window.prototype.screenTop`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/screenTop
-pub fn Window::screen_top(self : Window) -> Int {
+pub fn Window::screen_top(self : Window) -> Int32 {
   @JsRuntime.to_int32(window_window_get_screen_top(self))
 }
 
 ///|
-extern "js" fn window_window_get_outer_width(window_self : Window) -> @JsRuntime.Any =
+extern "js" fn window_window_get_outer_width(
+  window_self : Window,
+) -> @JsRuntime.Any =
   #| (window_self) => ((window_self.outerWidth) | 0)
 
 ///|
 /// Reads `Window.prototype.outerWidth`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/outerWidth
-pub fn Window::outer_width(self : Window) -> Int {
+pub fn Window::outer_width(self : Window) -> Int32 {
   @JsRuntime.to_int32(window_window_get_outer_width(self))
 }
 
 ///|
-extern "js" fn window_window_get_outer_height(window_self : Window) -> @JsRuntime.Any =
+extern "js" fn window_window_get_outer_height(
+  window_self : Window,
+) -> @JsRuntime.Any =
   #| (window_self) => ((window_self.outerHeight) | 0)
 
 ///|
 /// Reads `Window.prototype.outerHeight`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/outerHeight
-pub fn Window::outer_height(self : Window) -> Int {
+pub fn Window::outer_height(self : Window) -> Int32 {
   @JsRuntime.to_int32(window_window_get_outer_height(self))
 }
 
 ///|
-extern "js" fn window_window_get_device_pixel_ratio(window_self : Window) -> Double =
+extern "js" fn window_window_get_device_pixel_ratio(
+  window_self : Window,
+) -> Double =
   #| (window_self) => window_self.devicePixelRatio
 
 ///|
@@ -1334,18 +1667,35 @@ pub fn Window::device_pixel_ratio(self : Window) -> Double {
 }
 
 ///|
-extern "js" fn window_window_get_selection(window_self : Window) -> @JsRuntime.Any =
+extern "js" fn window_window_get_selection(
+  window_self : Window,
+) -> @JsRuntime.Any =
   #| (window_self) => window_self.getSelection()
 
 ///|
 /// Calls `Window.prototype.getSelection()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/getSelection
-pub fn Window::get_selection(self : Window) -> @Dom.Selection? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(window_window_get_selection(self)) })))
+pub fn Window::get_selection(
+  self : Window,
+) -> @Dom.Selection? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(window_window_get_selection(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn window_window_show_open_file_picker(window_self : Window, types : @JsRuntime.Any, exclude_accept_all_option : @JsRuntime.Any, id : @JsRuntime.Any, start_in : @JsRuntime.Any, multiple : @JsRuntime.Any) -> @JsRuntime.Promise[FixedArray[@StorageManager.FileSystemFileHandle]] =
+extern "js" fn window_window_show_open_file_picker(
+  window_self : Window,
+  types : @JsRuntime.Any,
+  exclude_accept_all_option : @JsRuntime.Any,
+  id : @JsRuntime.Any,
+  start_in : @JsRuntime.Any,
+  multiple : @JsRuntime.Any,
+) -> @JsRuntime.Promise[FixedArray[@StorageManager.FileSystemFileHandle]] =
   #| (window_self, types, exclude_accept_all_option, id, start_in, multiple) => {
   #|   let _i;
   #|   if (types !== undefined) (_i || (_i = {})).types = types;
@@ -1359,12 +1709,42 @@ extern "js" fn window_window_show_open_file_picker(window_self : Window, types :
 ///|
 /// Calls `Window.prototype.showOpenFilePicker()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/showOpenFilePicker
-pub async fn Window::show_open_file_picker(self : Window, types? : ArrayView[@JsRuntime.Any], exclude_accept_all_option? : Bool, id? : String, start_in? : @JsRuntime.Any, multiple? : Bool) -> Array[@StorageManager.FileSystemFileHandle] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.try_promise(fn() { window_window_show_open_file_picker(self, @JsRuntime.from_option_undef((match types { None => None; Some(a) => Some(FixedArray::from_array(a)) })), @JsRuntime.from_option_undef(exclude_accept_all_option), @JsRuntime.from_option_undef(id), @JsRuntime.from_option_undef(start_in), @JsRuntime.from_option_undef(multiple)) }).wait())
+pub async fn Window::show_open_file_picker(
+  self : Window,
+  types? : ArrayView[@JsRuntime.Any],
+  exclude_accept_all_option? : Bool,
+  id? : String,
+  start_in? : @JsRuntime.Any,
+  multiple? : Bool,
+) -> Array[@StorageManager.FileSystemFileHandle] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.try_promise(fn() {
+      window_window_show_open_file_picker(
+        self,
+        @JsRuntime.from_option_undef(
+          match types {
+            None => None
+            Some(a) => Some(FixedArray::from_array(a))
+          },
+        ),
+        @JsRuntime.from_option_undef(exclude_accept_all_option),
+        @JsRuntime.from_option_undef(id),
+        @JsRuntime.from_option_undef(start_in),
+        @JsRuntime.from_option_undef(multiple),
+      )
+    }).wait(),
+  )
 }
 
 ///|
-extern "js" fn window_window_show_save_file_picker(window_self : Window, types : @JsRuntime.Any, exclude_accept_all_option : @JsRuntime.Any, id : @JsRuntime.Any, start_in : @JsRuntime.Any, suggested_name : @JsRuntime.Any) -> @JsRuntime.Promise[@StorageManager.FileSystemFileHandle] =
+extern "js" fn window_window_show_save_file_picker(
+  window_self : Window,
+  types : @JsRuntime.Any,
+  exclude_accept_all_option : @JsRuntime.Any,
+  id : @JsRuntime.Any,
+  start_in : @JsRuntime.Any,
+  suggested_name : @JsRuntime.Any,
+) -> @JsRuntime.Promise[@StorageManager.FileSystemFileHandle] =
   #| (window_self, types, exclude_accept_all_option, id, start_in, suggested_name) => {
   #|   let _i;
   #|   if (types !== undefined) (_i || (_i = {})).types = types;
@@ -1378,12 +1758,38 @@ extern "js" fn window_window_show_save_file_picker(window_self : Window, types :
 ///|
 /// Calls `Window.prototype.showSaveFilePicker()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/showSaveFilePicker
-pub async fn Window::show_save_file_picker(self : Window, types? : ArrayView[@JsRuntime.Any], exclude_accept_all_option? : Bool, id? : String, start_in? : @JsRuntime.Any, suggested_name? : String) -> @StorageManager.FileSystemFileHandle raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { window_window_show_save_file_picker(self, @JsRuntime.from_option_undef((match types { None => None; Some(a) => Some(FixedArray::from_array(a)) })), @JsRuntime.from_option_undef(exclude_accept_all_option), @JsRuntime.from_option_undef(id), @JsRuntime.from_option_undef(start_in), @JsRuntime.from_option_undef(suggested_name)) }).wait()
+pub async fn Window::show_save_file_picker(
+  self : Window,
+  types? : ArrayView[@JsRuntime.Any],
+  exclude_accept_all_option? : Bool,
+  id? : String,
+  start_in? : @JsRuntime.Any,
+  suggested_name? : String,
+) -> @StorageManager.FileSystemFileHandle raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    window_window_show_save_file_picker(
+      self,
+      @JsRuntime.from_option_undef(
+        match types {
+          None => None
+          Some(a) => Some(FixedArray::from_array(a))
+        },
+      ),
+      @JsRuntime.from_option_undef(exclude_accept_all_option),
+      @JsRuntime.from_option_undef(id),
+      @JsRuntime.from_option_undef(start_in),
+      @JsRuntime.from_option_undef(suggested_name),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn window_window_show_directory_picker(window_self : Window, id : @JsRuntime.Any, start_in : @JsRuntime.Any, mode : @JsRuntime.Any) -> @JsRuntime.Promise[@StorageManager.FileSystemDirectoryHandle] =
+extern "js" fn window_window_show_directory_picker(
+  window_self : Window,
+  id : @JsRuntime.Any,
+  start_in : @JsRuntime.Any,
+  mode : @JsRuntime.Any,
+) -> @JsRuntime.Promise[@StorageManager.FileSystemDirectoryHandle] =
   #| (window_self, id, start_in, mode) => {
   #|   let _i;
   #|   if (id !== undefined) (_i || (_i = {})).id = id;
@@ -1395,13 +1801,30 @@ extern "js" fn window_window_show_directory_picker(window_self : Window, id : @J
 ///|
 /// Calls `Window.prototype.showDirectoryPicker()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/showDirectoryPicker
-pub async fn Window::show_directory_picker(self : Window, id? : String, start_in? : @JsRuntime.Any, mode? : @StorageManager.FileSystemPermissionMode) -> @StorageManager.FileSystemDirectoryHandle raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { window_window_show_directory_picker(self, @JsRuntime.from_option_undef(id), @JsRuntime.from_option_undef(start_in), @JsRuntime.from_option_undef(mode.map(fn(v) { v.to_string() }))) }).wait()
+pub async fn Window::show_directory_picker(
+  self : Window,
+  id? : String,
+  start_in? : @JsRuntime.Any,
+  mode? : @StorageManager.FileSystemPermissionMode,
+) -> @StorageManager.FileSystemDirectoryHandle raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    window_window_show_directory_picker(
+      self,
+      @JsRuntime.from_option_undef(id),
+      @JsRuntime.from_option_undef(start_in),
+      @JsRuntime.from_option_undef(mode.map(fn(v) { v.to_string() })),
+    )
+  }).wait()
 }
 
 // skip Window.fetchLater: unknown interface FetchLaterResult
+
 ///|
-extern "js" fn window_window_request_idle_callback(window_self : Window, callback : @JsRuntime.Any, timeout : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn window_window_request_idle_callback(
+  window_self : Window,
+  callback : @JsRuntime.Any,
+  timeout : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (window_self, callback, timeout) => {
   #|   let _i;
   #|   if (timeout !== undefined) (_i || (_i = {})).timeout = timeout;
@@ -1411,224 +1834,359 @@ extern "js" fn window_window_request_idle_callback(window_self : Window, callbac
 ///|
 /// Calls `Window.prototype.requestIdleCallback()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/requestIdleCallback
-pub fn Window::request_idle_callback(self : Window, callback : @JsRuntime.Any, timeout? : Int) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(window_window_request_idle_callback(self, callback, @JsRuntime.from_option_undef(timeout))) })))
+pub fn Window::request_idle_callback(
+  self : Window,
+  callback : @JsRuntime.Any,
+  timeout? : Int32,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          window_window_request_idle_callback(
+            self,
+            callback,
+            @JsRuntime.from_option_undef(timeout),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn window_window_cancel_idle_callback(window_self : Window, handle : Int) -> Unit =
+extern "js" fn window_window_cancel_idle_callback(
+  window_self : Window,
+  handle : Int32,
+) -> Unit =
   #| (window_self, handle) => window_self.cancelIdleCallback(handle)
 
 ///|
 /// Calls `Window.prototype.cancelIdleCallback()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/cancelIdleCallback
-pub fn Window::cancel_idle_callback(self : Window, handle : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_cancel_idle_callback(self, handle)
-    @JsRuntime.undefined()
-  }))
+pub fn Window::cancel_idle_callback(
+  self : Window,
+  handle : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_cancel_idle_callback(self, handle)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_window_set_onabort(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onabort(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onabort = value; }
 
 ///|
 /// Sets `Window.prototype.onabort`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onabort
-pub fn Window::set_onabort(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onabort(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onabort(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onauxclick(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onauxclick(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onauxclick = value; }
 
 ///|
 /// Sets `Window.prototype.onauxclick`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onauxclick
-pub fn Window::set_onauxclick(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onauxclick(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onauxclick(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onbeforeinput(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onbeforeinput(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onbeforeinput = value; }
 
 ///|
 /// Sets `Window.prototype.onbeforeinput`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onbeforeinput
-pub fn Window::set_onbeforeinput(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onbeforeinput(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onbeforeinput(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onbeforematch(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onbeforematch(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onbeforematch = value; }
 
 ///|
 /// Sets `Window.prototype.onbeforematch`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onbeforematch
-pub fn Window::set_onbeforematch(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onbeforematch(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onbeforematch(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onbeforetoggle(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onbeforetoggle(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onbeforetoggle = value; }
 
 ///|
 /// Sets `Window.prototype.onbeforetoggle`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onbeforetoggle
-pub fn Window::set_onbeforetoggle(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onbeforetoggle(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onbeforetoggle(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onblur(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onblur(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onblur = value; }
 
 ///|
 /// Sets `Window.prototype.onblur`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onblur
-pub fn Window::set_onblur(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onblur(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onblur(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_oncancel(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_oncancel(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.oncancel = value; }
 
 ///|
 /// Sets `Window.prototype.oncancel`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/oncancel
-pub fn Window::set_oncancel(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_oncancel(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_oncancel(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_oncanplay(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_oncanplay(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.oncanplay = value; }
 
 ///|
 /// Sets `Window.prototype.oncanplay`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/oncanplay
-pub fn Window::set_oncanplay(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_oncanplay(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_oncanplay(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_oncanplaythrough(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_oncanplaythrough(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.oncanplaythrough = value; }
 
 ///|
 /// Sets `Window.prototype.oncanplaythrough`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/oncanplaythrough
-pub fn Window::set_oncanplaythrough(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_oncanplaythrough(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_oncanplaythrough(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onchange(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onchange(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onchange = value; }
 
 ///|
 /// Sets `Window.prototype.onchange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onchange
-pub fn Window::set_onchange(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onchange(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onchange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onclick(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onclick(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onclick = value; }
 
 ///|
 /// Sets `Window.prototype.onclick`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onclick
-pub fn Window::set_onclick(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onclick(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onclick(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onclose(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onclose(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onclose = value; }
 
 ///|
 /// Sets `Window.prototype.onclose`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onclose
-pub fn Window::set_onclose(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onclose(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onclose(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_oncommand(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_oncommand(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.oncommand = value; }
 
 ///|
 /// Sets `Window.prototype.oncommand`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/oncommand
-pub fn Window::set_oncommand(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_oncommand(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_oncommand(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_oncontextlost(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_oncontextlost(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.oncontextlost = value; }
 
 ///|
 /// Sets `Window.prototype.oncontextlost`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/oncontextlost
-pub fn Window::set_oncontextlost(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_oncontextlost(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_oncontextlost(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_oncontextmenu(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_oncontextmenu(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.oncontextmenu = value; }
 
 ///|
 /// Sets `Window.prototype.oncontextmenu`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/oncontextmenu
-pub fn Window::set_oncontextmenu(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_oncontextmenu(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_oncontextmenu(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_oncontextrestored(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_oncontextrestored(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.oncontextrestored = value; }
 
 ///|
 /// Sets `Window.prototype.oncontextrestored`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/oncontextrestored
-pub fn Window::set_oncontextrestored(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_oncontextrestored(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_oncontextrestored(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_oncopy(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_oncopy(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.oncopy = value; }
 
 ///|
 /// Sets `Window.prototype.oncopy`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/oncopy
-pub fn Window::set_oncopy(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_oncopy(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_oncopy(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_oncuechange(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_oncuechange(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.oncuechange = value; }
 
 ///|
 /// Sets `Window.prototype.oncuechange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/oncuechange
-pub fn Window::set_oncuechange(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_oncuechange(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_oncuechange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_oncut(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_oncut(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.oncut = value; }
 
 ///|
@@ -1639,128 +2197,197 @@ pub fn Window::set_oncut(self : Window, value : (@Event.Event) -> Unit) -> Unit 
 }
 
 ///|
-extern "js" fn window_window_set_ondblclick(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_ondblclick(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.ondblclick = value; }
 
 ///|
 /// Sets `Window.prototype.ondblclick`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/ondblclick
-pub fn Window::set_ondblclick(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_ondblclick(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_ondblclick(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_ondrag(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_ondrag(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.ondrag = value; }
 
 ///|
 /// Sets `Window.prototype.ondrag`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/ondrag
-pub fn Window::set_ondrag(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_ondrag(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_ondrag(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_ondragend(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_ondragend(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.ondragend = value; }
 
 ///|
 /// Sets `Window.prototype.ondragend`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/ondragend
-pub fn Window::set_ondragend(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_ondragend(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_ondragend(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_ondragenter(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_ondragenter(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.ondragenter = value; }
 
 ///|
 /// Sets `Window.prototype.ondragenter`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/ondragenter
-pub fn Window::set_ondragenter(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_ondragenter(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_ondragenter(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_ondragleave(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_ondragleave(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.ondragleave = value; }
 
 ///|
 /// Sets `Window.prototype.ondragleave`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/ondragleave
-pub fn Window::set_ondragleave(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_ondragleave(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_ondragleave(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_ondragover(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_ondragover(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.ondragover = value; }
 
 ///|
 /// Sets `Window.prototype.ondragover`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/ondragover
-pub fn Window::set_ondragover(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_ondragover(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_ondragover(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_ondragstart(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_ondragstart(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.ondragstart = value; }
 
 ///|
 /// Sets `Window.prototype.ondragstart`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/ondragstart
-pub fn Window::set_ondragstart(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_ondragstart(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_ondragstart(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_ondrop(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_ondrop(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.ondrop = value; }
 
 ///|
 /// Sets `Window.prototype.ondrop`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/ondrop
-pub fn Window::set_ondrop(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_ondrop(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_ondrop(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_ondurationchange(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_ondurationchange(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.ondurationchange = value; }
 
 ///|
 /// Sets `Window.prototype.ondurationchange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/ondurationchange
-pub fn Window::set_ondurationchange(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_ondurationchange(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_ondurationchange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onemptied(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onemptied(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onemptied = value; }
 
 ///|
 /// Sets `Window.prototype.onemptied`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onemptied
-pub fn Window::set_onemptied(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onemptied(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onemptied(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onended(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onended(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onended = value; }
 
 ///|
 /// Sets `Window.prototype.onended`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onended
-pub fn Window::set_onended(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onended(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onended(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onerror(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onerror(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onerror = value; }
 
 ///|
@@ -1771,992 +2398,1532 @@ pub fn Window::set_onerror(self : Window, value : @JsRuntime.Any) -> Unit {
 }
 
 ///|
-extern "js" fn window_window_set_onfocus(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onfocus(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onfocus = value; }
 
 ///|
 /// Sets `Window.prototype.onfocus`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onfocus
-pub fn Window::set_onfocus(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onfocus(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onfocus(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onformdata(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onformdata(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onformdata = value; }
 
 ///|
 /// Sets `Window.prototype.onformdata`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onformdata
-pub fn Window::set_onformdata(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onformdata(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onformdata(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_oninput(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_oninput(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.oninput = value; }
 
 ///|
 /// Sets `Window.prototype.oninput`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/oninput
-pub fn Window::set_oninput(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_oninput(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_oninput(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_oninvalid(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_oninvalid(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.oninvalid = value; }
 
 ///|
 /// Sets `Window.prototype.oninvalid`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/oninvalid
-pub fn Window::set_oninvalid(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_oninvalid(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_oninvalid(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onkeydown(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onkeydown(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onkeydown = value; }
 
 ///|
 /// Sets `Window.prototype.onkeydown`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onkeydown
-pub fn Window::set_onkeydown(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onkeydown(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onkeydown(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onkeypress(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onkeypress(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onkeypress = value; }
 
 ///|
 /// Sets `Window.prototype.onkeypress`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onkeypress
-pub fn Window::set_onkeypress(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onkeypress(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onkeypress(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onkeyup(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onkeyup(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onkeyup = value; }
 
 ///|
 /// Sets `Window.prototype.onkeyup`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onkeyup
-pub fn Window::set_onkeyup(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onkeyup(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onkeyup(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onload(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onload(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onload = value; }
 
 ///|
 /// Sets `Window.prototype.onload`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onload
-pub fn Window::set_onload(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onload(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onload(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onloadeddata(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onloadeddata(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onloadeddata = value; }
 
 ///|
 /// Sets `Window.prototype.onloadeddata`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onloadeddata
-pub fn Window::set_onloadeddata(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onloadeddata(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onloadeddata(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onloadedmetadata(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onloadedmetadata(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onloadedmetadata = value; }
 
 ///|
 /// Sets `Window.prototype.onloadedmetadata`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onloadedmetadata
-pub fn Window::set_onloadedmetadata(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onloadedmetadata(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onloadedmetadata(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onloadstart(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onloadstart(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onloadstart = value; }
 
 ///|
 /// Sets `Window.prototype.onloadstart`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onloadstart
-pub fn Window::set_onloadstart(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onloadstart(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onloadstart(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onmousedown(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onmousedown(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onmousedown = value; }
 
 ///|
 /// Sets `Window.prototype.onmousedown`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onmousedown
-pub fn Window::set_onmousedown(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onmousedown(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onmousedown(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onmouseenter(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onmouseenter(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onmouseenter = value; }
 
 ///|
 /// Sets `Window.prototype.onmouseenter`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onmouseenter
-pub fn Window::set_onmouseenter(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onmouseenter(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onmouseenter(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onmouseleave(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onmouseleave(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onmouseleave = value; }
 
 ///|
 /// Sets `Window.prototype.onmouseleave`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onmouseleave
-pub fn Window::set_onmouseleave(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onmouseleave(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onmouseleave(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onmousemove(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onmousemove(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onmousemove = value; }
 
 ///|
 /// Sets `Window.prototype.onmousemove`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onmousemove
-pub fn Window::set_onmousemove(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onmousemove(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onmousemove(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onmouseout(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onmouseout(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onmouseout = value; }
 
 ///|
 /// Sets `Window.prototype.onmouseout`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onmouseout
-pub fn Window::set_onmouseout(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onmouseout(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onmouseout(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onmouseover(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onmouseover(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onmouseover = value; }
 
 ///|
 /// Sets `Window.prototype.onmouseover`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onmouseover
-pub fn Window::set_onmouseover(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onmouseover(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onmouseover(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onmouseup(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onmouseup(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onmouseup = value; }
 
 ///|
 /// Sets `Window.prototype.onmouseup`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onmouseup
-pub fn Window::set_onmouseup(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onmouseup(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onmouseup(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onpaste(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onpaste(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onpaste = value; }
 
 ///|
 /// Sets `Window.prototype.onpaste`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onpaste
-pub fn Window::set_onpaste(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onpaste(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onpaste(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onpause(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onpause(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onpause = value; }
 
 ///|
 /// Sets `Window.prototype.onpause`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onpause
-pub fn Window::set_onpause(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onpause(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onpause(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onplay(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onplay(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onplay = value; }
 
 ///|
 /// Sets `Window.prototype.onplay`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onplay
-pub fn Window::set_onplay(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onplay(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onplay(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onplaying(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onplaying(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onplaying = value; }
 
 ///|
 /// Sets `Window.prototype.onplaying`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onplaying
-pub fn Window::set_onplaying(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onplaying(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onplaying(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onprogress(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onprogress(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onprogress = value; }
 
 ///|
 /// Sets `Window.prototype.onprogress`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onprogress
-pub fn Window::set_onprogress(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onprogress(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onprogress(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onratechange(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onratechange(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onratechange = value; }
 
 ///|
 /// Sets `Window.prototype.onratechange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onratechange
-pub fn Window::set_onratechange(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onratechange(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onratechange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onreset(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onreset(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onreset = value; }
 
 ///|
 /// Sets `Window.prototype.onreset`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onreset
-pub fn Window::set_onreset(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onreset(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onreset(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onresize(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onresize(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onresize = value; }
 
 ///|
 /// Sets `Window.prototype.onresize`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onresize
-pub fn Window::set_onresize(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onresize(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onresize(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onscroll(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onscroll(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onscroll = value; }
 
 ///|
 /// Sets `Window.prototype.onscroll`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onscroll
-pub fn Window::set_onscroll(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onscroll(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onscroll(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onscrollend(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onscrollend(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onscrollend = value; }
 
 ///|
 /// Sets `Window.prototype.onscrollend`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onscrollend
-pub fn Window::set_onscrollend(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onscrollend(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onscrollend(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onsecuritypolicyviolation(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onsecuritypolicyviolation(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onsecuritypolicyviolation = value; }
 
 ///|
 /// Sets `Window.prototype.onsecuritypolicyviolation`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onsecuritypolicyviolation
-pub fn Window::set_onsecuritypolicyviolation(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onsecuritypolicyviolation(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onsecuritypolicyviolation(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onseeked(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onseeked(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onseeked = value; }
 
 ///|
 /// Sets `Window.prototype.onseeked`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onseeked
-pub fn Window::set_onseeked(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onseeked(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onseeked(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onseeking(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onseeking(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onseeking = value; }
 
 ///|
 /// Sets `Window.prototype.onseeking`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onseeking
-pub fn Window::set_onseeking(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onseeking(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onseeking(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onselect(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onselect(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onselect = value; }
 
 ///|
 /// Sets `Window.prototype.onselect`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onselect
-pub fn Window::set_onselect(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onselect(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onselect(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onslotchange(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onslotchange(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onslotchange = value; }
 
 ///|
 /// Sets `Window.prototype.onslotchange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onslotchange
-pub fn Window::set_onslotchange(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onslotchange(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onslotchange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onstalled(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onstalled(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onstalled = value; }
 
 ///|
 /// Sets `Window.prototype.onstalled`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onstalled
-pub fn Window::set_onstalled(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onstalled(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onstalled(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onsubmit(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onsubmit(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onsubmit = value; }
 
 ///|
 /// Sets `Window.prototype.onsubmit`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onsubmit
-pub fn Window::set_onsubmit(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onsubmit(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onsubmit(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onsuspend(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onsuspend(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onsuspend = value; }
 
 ///|
 /// Sets `Window.prototype.onsuspend`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onsuspend
-pub fn Window::set_onsuspend(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onsuspend(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onsuspend(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_ontimeupdate(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_ontimeupdate(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.ontimeupdate = value; }
 
 ///|
 /// Sets `Window.prototype.ontimeupdate`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/ontimeupdate
-pub fn Window::set_ontimeupdate(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_ontimeupdate(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_ontimeupdate(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_ontoggle(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_ontoggle(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.ontoggle = value; }
 
 ///|
 /// Sets `Window.prototype.ontoggle`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/ontoggle
-pub fn Window::set_ontoggle(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_ontoggle(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_ontoggle(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onvolumechange(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onvolumechange(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onvolumechange = value; }
 
 ///|
 /// Sets `Window.prototype.onvolumechange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onvolumechange
-pub fn Window::set_onvolumechange(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onvolumechange(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onvolumechange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onwaiting(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onwaiting(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onwaiting = value; }
 
 ///|
 /// Sets `Window.prototype.onwaiting`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onwaiting
-pub fn Window::set_onwaiting(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onwaiting(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onwaiting(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onwebkitanimationend(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onwebkitanimationend(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onwebkitanimationend = value; }
 
 ///|
 /// Sets `Window.prototype.onwebkitanimationend`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onwebkitanimationend
-pub fn Window::set_onwebkitanimationend(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onwebkitanimationend(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onwebkitanimationend(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onwebkitanimationiteration(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onwebkitanimationiteration(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onwebkitanimationiteration = value; }
 
 ///|
 /// Sets `Window.prototype.onwebkitanimationiteration`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onwebkitanimationiteration
-pub fn Window::set_onwebkitanimationiteration(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onwebkitanimationiteration(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onwebkitanimationiteration(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onwebkitanimationstart(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onwebkitanimationstart(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onwebkitanimationstart = value; }
 
 ///|
 /// Sets `Window.prototype.onwebkitanimationstart`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onwebkitanimationstart
-pub fn Window::set_onwebkitanimationstart(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onwebkitanimationstart(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onwebkitanimationstart(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onwebkittransitionend(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onwebkittransitionend(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onwebkittransitionend = value; }
 
 ///|
 /// Sets `Window.prototype.onwebkittransitionend`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onwebkittransitionend
-pub fn Window::set_onwebkittransitionend(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onwebkittransitionend(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onwebkittransitionend(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onwheel(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onwheel(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onwheel = value; }
 
 ///|
 /// Sets `Window.prototype.onwheel`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onwheel
-pub fn Window::set_onwheel(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onwheel(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onwheel(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onanimationstart(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onanimationstart(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onanimationstart = value; }
 
 ///|
 /// Sets `Window.prototype.onanimationstart`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onanimationstart
-pub fn Window::set_onanimationstart(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onanimationstart(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onanimationstart(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onanimationiteration(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onanimationiteration(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onanimationiteration = value; }
 
 ///|
 /// Sets `Window.prototype.onanimationiteration`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onanimationiteration
-pub fn Window::set_onanimationiteration(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onanimationiteration(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onanimationiteration(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onanimationend(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onanimationend(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onanimationend = value; }
 
 ///|
 /// Sets `Window.prototype.onanimationend`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onanimationend
-pub fn Window::set_onanimationend(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onanimationend(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onanimationend(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onanimationcancel(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onanimationcancel(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onanimationcancel = value; }
 
 ///|
 /// Sets `Window.prototype.onanimationcancel`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onanimationcancel
-pub fn Window::set_onanimationcancel(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onanimationcancel(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onanimationcancel(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_ontransitionrun(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_ontransitionrun(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.ontransitionrun = value; }
 
 ///|
 /// Sets `Window.prototype.ontransitionrun`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/ontransitionrun
-pub fn Window::set_ontransitionrun(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_ontransitionrun(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_ontransitionrun(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_ontransitionstart(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_ontransitionstart(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.ontransitionstart = value; }
 
 ///|
 /// Sets `Window.prototype.ontransitionstart`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/ontransitionstart
-pub fn Window::set_ontransitionstart(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_ontransitionstart(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_ontransitionstart(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_ontransitionend(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_ontransitionend(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.ontransitionend = value; }
 
 ///|
 /// Sets `Window.prototype.ontransitionend`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/ontransitionend
-pub fn Window::set_ontransitionend(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_ontransitionend(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_ontransitionend(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_ontransitioncancel(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_ontransitioncancel(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.ontransitioncancel = value; }
 
 ///|
 /// Sets `Window.prototype.ontransitioncancel`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/ontransitioncancel
-pub fn Window::set_ontransitioncancel(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_ontransitioncancel(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_ontransitioncancel(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onpointerover(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onpointerover(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onpointerover = value; }
 
 ///|
 /// Sets `Window.prototype.onpointerover`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onpointerover
-pub fn Window::set_onpointerover(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onpointerover(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onpointerover(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onpointerenter(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onpointerenter(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onpointerenter = value; }
 
 ///|
 /// Sets `Window.prototype.onpointerenter`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onpointerenter
-pub fn Window::set_onpointerenter(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onpointerenter(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onpointerenter(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onpointerdown(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onpointerdown(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onpointerdown = value; }
 
 ///|
 /// Sets `Window.prototype.onpointerdown`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onpointerdown
-pub fn Window::set_onpointerdown(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onpointerdown(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onpointerdown(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onpointermove(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onpointermove(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onpointermove = value; }
 
 ///|
 /// Sets `Window.prototype.onpointermove`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onpointermove
-pub fn Window::set_onpointermove(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onpointermove(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onpointermove(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onpointerrawupdate(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onpointerrawupdate(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onpointerrawupdate = value; }
 
 ///|
 /// Sets `Window.prototype.onpointerrawupdate`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onpointerrawupdate
-pub fn Window::set_onpointerrawupdate(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onpointerrawupdate(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onpointerrawupdate(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onpointerup(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onpointerup(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onpointerup = value; }
 
 ///|
 /// Sets `Window.prototype.onpointerup`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onpointerup
-pub fn Window::set_onpointerup(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onpointerup(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onpointerup(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onpointercancel(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onpointercancel(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onpointercancel = value; }
 
 ///|
 /// Sets `Window.prototype.onpointercancel`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onpointercancel
-pub fn Window::set_onpointercancel(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onpointercancel(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onpointercancel(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onpointerout(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onpointerout(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onpointerout = value; }
 
 ///|
 /// Sets `Window.prototype.onpointerout`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onpointerout
-pub fn Window::set_onpointerout(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onpointerout(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onpointerout(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onpointerleave(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onpointerleave(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onpointerleave = value; }
 
 ///|
 /// Sets `Window.prototype.onpointerleave`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onpointerleave
-pub fn Window::set_onpointerleave(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onpointerleave(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onpointerleave(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_ongotpointercapture(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_ongotpointercapture(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.ongotpointercapture = value; }
 
 ///|
 /// Sets `Window.prototype.ongotpointercapture`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/ongotpointercapture
-pub fn Window::set_ongotpointercapture(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_ongotpointercapture(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_ongotpointercapture(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onlostpointercapture(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onlostpointercapture(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onlostpointercapture = value; }
 
 ///|
 /// Sets `Window.prototype.onlostpointercapture`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onlostpointercapture
-pub fn Window::set_onlostpointercapture(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onlostpointercapture(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onlostpointercapture(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_ontouchstart(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_ontouchstart(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.ontouchstart = value; }
 
 ///|
 /// Sets `Window.prototype.ontouchstart`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/ontouchstart
-pub fn Window::set_ontouchstart(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_ontouchstart(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_ontouchstart(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_ontouchend(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_ontouchend(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.ontouchend = value; }
 
 ///|
 /// Sets `Window.prototype.ontouchend`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/ontouchend
-pub fn Window::set_ontouchend(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_ontouchend(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_ontouchend(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_ontouchmove(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_ontouchmove(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.ontouchmove = value; }
 
 ///|
 /// Sets `Window.prototype.ontouchmove`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/ontouchmove
-pub fn Window::set_ontouchmove(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_ontouchmove(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_ontouchmove(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_ontouchcancel(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_ontouchcancel(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.ontouchcancel = value; }
 
 ///|
 /// Sets `Window.prototype.ontouchcancel`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/ontouchcancel
-pub fn Window::set_ontouchcancel(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_ontouchcancel(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_ontouchcancel(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onselectstart(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onselectstart(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onselectstart = value; }
 
 ///|
 /// Sets `Window.prototype.onselectstart`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onselectstart
-pub fn Window::set_onselectstart(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onselectstart(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onselectstart(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onselectionchange(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onselectionchange(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onselectionchange = value; }
 
 ///|
 /// Sets `Window.prototype.onselectionchange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onselectionchange
-pub fn Window::set_onselectionchange(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onselectionchange(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onselectionchange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onafterprint(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onafterprint(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onafterprint = value; }
 
 ///|
 /// Sets `Window.prototype.onafterprint`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onafterprint
-pub fn Window::set_onafterprint(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onafterprint(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onafterprint(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onbeforeprint(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onbeforeprint(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onbeforeprint = value; }
 
 ///|
 /// Sets `Window.prototype.onbeforeprint`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onbeforeprint
-pub fn Window::set_onbeforeprint(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onbeforeprint(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onbeforeprint(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onbeforeunload(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onbeforeunload(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onbeforeunload = value; }
 
 ///|
 /// Sets `Window.prototype.onbeforeunload`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onbeforeunload
-pub fn Window::set_onbeforeunload(self : Window, value : @JsRuntime.Any) -> Unit {
+pub fn Window::set_onbeforeunload(
+  self : Window,
+  value : @JsRuntime.Any,
+) -> Unit {
   window_window_set_onbeforeunload(self, value)
 }
 
 ///|
-extern "js" fn window_window_set_onhashchange(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onhashchange(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onhashchange = value; }
 
 ///|
 /// Sets `Window.prototype.onhashchange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onhashchange
-pub fn Window::set_onhashchange(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onhashchange(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onhashchange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onlanguagechange(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onlanguagechange(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onlanguagechange = value; }
 
 ///|
 /// Sets `Window.prototype.onlanguagechange`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onlanguagechange
-pub fn Window::set_onlanguagechange(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onlanguagechange(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onlanguagechange(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onmessage(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onmessage(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onmessage = value; }
 
 ///|
 /// Sets `Window.prototype.onmessage`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onmessage
-pub fn Window::set_onmessage(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onmessage(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onmessage(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onmessageerror(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onmessageerror(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onmessageerror = value; }
 
 ///|
 /// Sets `Window.prototype.onmessageerror`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onmessageerror
-pub fn Window::set_onmessageerror(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onmessageerror(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onmessageerror(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onoffline(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onoffline(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onoffline = value; }
 
 ///|
 /// Sets `Window.prototype.onoffline`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onoffline
-pub fn Window::set_onoffline(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onoffline(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onoffline(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_ononline(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_ononline(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.ononline = value; }
 
 ///|
 /// Sets `Window.prototype.ononline`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/ononline
-pub fn Window::set_ononline(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_ononline(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_ononline(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onpagehide(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onpagehide(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onpagehide = value; }
 
 ///|
 /// Sets `Window.prototype.onpagehide`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onpagehide
-pub fn Window::set_onpagehide(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onpagehide(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onpagehide(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onpagereveal(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onpagereveal(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onpagereveal = value; }
 
 ///|
 /// Sets `Window.prototype.onpagereveal`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onpagereveal
-pub fn Window::set_onpagereveal(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onpagereveal(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onpagereveal(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onpageshow(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onpageshow(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onpageshow = value; }
 
 ///|
 /// Sets `Window.prototype.onpageshow`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onpageshow
-pub fn Window::set_onpageshow(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onpageshow(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onpageshow(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onpageswap(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onpageswap(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onpageswap = value; }
 
 ///|
 /// Sets `Window.prototype.onpageswap`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onpageswap
-pub fn Window::set_onpageswap(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onpageswap(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onpageswap(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onpopstate(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onpopstate(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onpopstate = value; }
 
 ///|
 /// Sets `Window.prototype.onpopstate`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onpopstate
-pub fn Window::set_onpopstate(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onpopstate(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onpopstate(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onrejectionhandled(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onrejectionhandled(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onrejectionhandled = value; }
 
 ///|
 /// Sets `Window.prototype.onrejectionhandled`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onrejectionhandled
-pub fn Window::set_onrejectionhandled(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onrejectionhandled(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onrejectionhandled(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onstorage(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onstorage(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onstorage = value; }
 
 ///|
 /// Sets `Window.prototype.onstorage`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onstorage
-pub fn Window::set_onstorage(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onstorage(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onstorage(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onunhandledrejection(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onunhandledrejection(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onunhandledrejection = value; }
 
 ///|
 /// Sets `Window.prototype.onunhandledrejection`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onunhandledrejection
-pub fn Window::set_onunhandledrejection(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onunhandledrejection(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onunhandledrejection(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_onunload(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_onunload(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.onunload = value; }
 
 ///|
 /// Sets `Window.prototype.onunload`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/onunload
-pub fn Window::set_onunload(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_onunload(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_onunload(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_ongamepadconnected(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_ongamepadconnected(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.ongamepadconnected = value; }
 
 ///|
 /// Sets `Window.prototype.ongamepadconnected`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/ongamepadconnected
-pub fn Window::set_ongamepadconnected(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_ongamepadconnected(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_ongamepadconnected(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_window_set_ongamepaddisconnected(window_self : Window, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_set_ongamepaddisconnected(
+  window_self : Window,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, value) => { window_self.ongamepaddisconnected = value; }
 
 ///|
 /// Sets `Window.prototype.ongamepaddisconnected`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/ongamepaddisconnected
-pub fn Window::set_ongamepaddisconnected(self : Window, value : (@Event.Event) -> Unit) -> Unit {
+pub fn Window::set_ongamepaddisconnected(
+  self : Window,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_window_set_ongamepaddisconnected(self, @JsRuntime.from_fn1(value))
 }
 
@@ -2772,7 +3939,9 @@ pub fn Window::origin(self : Window) -> String {
 }
 
 ///|
-extern "js" fn window_window_get_is_secure_context(window_self : Window) -> Bool =
+extern "js" fn window_window_get_is_secure_context(
+  window_self : Window,
+) -> Bool =
   #| (window_self) => window_self.isSecureContext
 
 ///|
@@ -2783,7 +3952,9 @@ pub fn Window::is_secure_context(self : Window) -> Bool {
 }
 
 ///|
-extern "js" fn window_window_get_cross_origin_isolated(window_self : Window) -> Bool =
+extern "js" fn window_window_get_cross_origin_isolated(
+  window_self : Window,
+) -> Bool =
   #| (window_self) => window_self.crossOriginIsolated
 
 ///|
@@ -2794,107 +3965,214 @@ pub fn Window::cross_origin_isolated(self : Window) -> Bool {
 }
 
 ///|
-extern "js" fn window_window_report_error(window_self : Window, e : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_report_error(
+  window_self : Window,
+  e : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, e) => window_self.reportError(e)
 
 ///|
 /// Calls `Window.prototype.reportError()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/reportError
-pub fn Window::report_error(self : Window, e : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_report_error(self, e)
-    @JsRuntime.undefined()
-  }))
+pub fn Window::report_error(
+  self : Window,
+  e : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_report_error(self, e)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_window_btoa(window_self : Window, data : String) -> String =
+extern "js" fn window_window_btoa(
+  window_self : Window,
+  data : String,
+) -> String =
   #| (window_self, data) => window_self.btoa(data)
 
 ///|
 /// Calls `Window.prototype.btoa()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/btoa
-pub fn Window::btoa(self : Window, data : String) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(window_window_btoa(self, data)) }))
+pub fn Window::btoa(
+  self : Window,
+  data : String,
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(window_window_btoa(self, data))
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_window_atob(window_self : Window, data : String) -> String =
+extern "js" fn window_window_atob(
+  window_self : Window,
+  data : String,
+) -> String =
   #| (window_self, data) => window_self.atob(data)
 
 ///|
 /// Calls `Window.prototype.atob()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/atob
-pub fn Window::atob(self : Window, data : String) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(window_window_atob(self, data)) }))
+pub fn Window::atob(
+  self : Window,
+  data : String,
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(window_window_atob(self, data))
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_window_set_timeout(window_self : Window, handler : @JsRuntime.Any, timeout : @JsRuntime.Any, arguments : FixedArray[@JsRuntime.Any]) -> @JsRuntime.Any =
+extern "js" fn window_window_set_timeout(
+  window_self : Window,
+  handler : @JsRuntime.Any,
+  timeout : @JsRuntime.Any,
+  arguments : FixedArray[@JsRuntime.Any],
+) -> @JsRuntime.Any =
   #| (window_self, handler, timeout, arguments) => ((window_self.setTimeout(handler, timeout, ...arguments)) | 0)
 
 ///|
 /// Calls `Window.prototype.setTimeout()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout
-pub fn Window::set_timeout(self : Window, handler : @JsRuntime.Any, timeout? : Int, arguments : ArrayView[@JsRuntime.Any]) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(window_window_set_timeout(self, handler, @JsRuntime.from_option_undef(timeout), FixedArray::from_array(arguments))) })))
+pub fn Window::set_timeout(
+  self : Window,
+  handler : @JsRuntime.Any,
+  timeout? : Int32,
+  arguments : ArrayView[@JsRuntime.Any],
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          window_window_set_timeout(
+            self,
+            handler,
+            @JsRuntime.from_option_undef(timeout),
+            FixedArray::from_array(arguments),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn window_window_clear_timeout(window_self : Window, id : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_clear_timeout(
+  window_self : Window,
+  id : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, id) => window_self.clearTimeout(id)
 
 ///|
 /// Calls `Window.prototype.clearTimeout()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/clearTimeout
-pub fn Window::clear_timeout(self : Window, id? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_clear_timeout(self, @JsRuntime.from_option_undef(id))
-    @JsRuntime.undefined()
-  }))
+pub fn Window::clear_timeout(
+  self : Window,
+  id? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_clear_timeout(self, @JsRuntime.from_option_undef(id))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_window_set_interval(window_self : Window, handler : @JsRuntime.Any, timeout : @JsRuntime.Any, arguments : FixedArray[@JsRuntime.Any]) -> @JsRuntime.Any =
+extern "js" fn window_window_set_interval(
+  window_self : Window,
+  handler : @JsRuntime.Any,
+  timeout : @JsRuntime.Any,
+  arguments : FixedArray[@JsRuntime.Any],
+) -> @JsRuntime.Any =
   #| (window_self, handler, timeout, arguments) => ((window_self.setInterval(handler, timeout, ...arguments)) | 0)
 
 ///|
 /// Calls `Window.prototype.setInterval()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval
-pub fn Window::set_interval(self : Window, handler : @JsRuntime.Any, timeout? : Int, arguments : ArrayView[@JsRuntime.Any]) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(window_window_set_interval(self, handler, @JsRuntime.from_option_undef(timeout), FixedArray::from_array(arguments))) })))
+pub fn Window::set_interval(
+  self : Window,
+  handler : @JsRuntime.Any,
+  timeout? : Int32,
+  arguments : ArrayView[@JsRuntime.Any],
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          window_window_set_interval(
+            self,
+            handler,
+            @JsRuntime.from_option_undef(timeout),
+            FixedArray::from_array(arguments),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn window_window_clear_interval(window_self : Window, id : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_clear_interval(
+  window_self : Window,
+  id : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, id) => window_self.clearInterval(id)
 
 ///|
 /// Calls `Window.prototype.clearInterval()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/clearInterval
-pub fn Window::clear_interval(self : Window, id? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_clear_interval(self, @JsRuntime.from_option_undef(id))
-    @JsRuntime.undefined()
-  }))
+pub fn Window::clear_interval(
+  self : Window,
+  id? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_clear_interval(self, @JsRuntime.from_option_undef(id))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_window_queue_microtask(window_self : Window, callback : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_queue_microtask(
+  window_self : Window,
+  callback : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, callback) => window_self.queueMicrotask(callback)
 
 ///|
 /// Calls `Window.prototype.queueMicrotask()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/queueMicrotask
-pub fn Window::queue_microtask(self : Window, callback : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_queue_microtask(self, callback)
-    @JsRuntime.undefined()
-  }))
+pub fn Window::queue_microtask(
+  self : Window,
+  callback : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_queue_microtask(self, callback)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_window_create_image_bitmap(window_self : Window, image : @JsRuntime.Any, image_orientation : @JsRuntime.Any, premultiply_alpha : @JsRuntime.Any, color_space_conversion : @JsRuntime.Any, resize_width : @JsRuntime.Any, resize_height : @JsRuntime.Any, resize_quality : @JsRuntime.Any) -> @JsRuntime.Promise[@Canvas.ImageBitmap] =
+extern "js" fn window_window_create_image_bitmap(
+  window_self : Window,
+  image : @JsRuntime.Any,
+  image_orientation : @JsRuntime.Any,
+  premultiply_alpha : @JsRuntime.Any,
+  color_space_conversion : @JsRuntime.Any,
+  resize_width : @JsRuntime.Any,
+  resize_height : @JsRuntime.Any,
+  resize_quality : @JsRuntime.Any,
+) -> @JsRuntime.Promise[@Canvas.ImageBitmap] =
   #| (window_self, image, image_orientation, premultiply_alpha, color_space_conversion, resize_width, resize_height, resize_quality) => {
   #|   let _i;
   #|   if (image_orientation !== undefined) (_i || (_i = {})).imageOrientation = image_orientation;
@@ -2909,12 +4187,51 @@ extern "js" fn window_window_create_image_bitmap(window_self : Window, image : @
 ///|
 /// Calls `Window.prototype.createImageBitmap()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/createImageBitmap
-pub async fn Window::create_image_bitmap(self : Window, image : @JsRuntime.Any, image_orientation? : ImageOrientation, premultiply_alpha? : PremultiplyAlpha, color_space_conversion? : ColorSpaceConversion, resize_width? : Int, resize_height? : Int, resize_quality? : ResizeQuality) -> @Canvas.ImageBitmap raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { window_window_create_image_bitmap(self, image, @JsRuntime.from_option_undef(image_orientation.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(premultiply_alpha.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(color_space_conversion.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(resize_width), @JsRuntime.from_option_undef(resize_height), @JsRuntime.from_option_undef(resize_quality.map(fn(v) { v.to_string() }))) }).wait()
+pub async fn Window::create_image_bitmap(
+  self : Window,
+  image : @JsRuntime.Any,
+  image_orientation? : ImageOrientation,
+  premultiply_alpha? : PremultiplyAlpha,
+  color_space_conversion? : ColorSpaceConversion,
+  resize_width? : Int32,
+  resize_height? : Int32,
+  resize_quality? : ResizeQuality,
+) -> @Canvas.ImageBitmap raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    window_window_create_image_bitmap(
+      self,
+      image,
+      @JsRuntime.from_option_undef(
+        image_orientation.map(fn(v) { v.to_string() }),
+      ),
+      @JsRuntime.from_option_undef(
+        premultiply_alpha.map(fn(v) { v.to_string() }),
+      ),
+      @JsRuntime.from_option_undef(
+        color_space_conversion.map(fn(v) { v.to_string() }),
+      ),
+      @JsRuntime.from_option_undef(resize_width),
+      @JsRuntime.from_option_undef(resize_height),
+      @JsRuntime.from_option_undef(resize_quality.map(fn(v) { v.to_string() })),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn window_window_create_image_bitmap_int(window_self : Window, image : @JsRuntime.Any, sx : Int, sy : Int, sw : Int, sh : Int, image_orientation : @JsRuntime.Any, premultiply_alpha : @JsRuntime.Any, color_space_conversion : @JsRuntime.Any, resize_width : @JsRuntime.Any, resize_height : @JsRuntime.Any, resize_quality : @JsRuntime.Any) -> @JsRuntime.Promise[@Canvas.ImageBitmap] =
+extern "js" fn window_window_create_image_bitmap_int(
+  window_self : Window,
+  image : @JsRuntime.Any,
+  sx : Int32,
+  sy : Int32,
+  sw : Int32,
+  sh : Int32,
+  image_orientation : @JsRuntime.Any,
+  premultiply_alpha : @JsRuntime.Any,
+  color_space_conversion : @JsRuntime.Any,
+  resize_width : @JsRuntime.Any,
+  resize_height : @JsRuntime.Any,
+  resize_quality : @JsRuntime.Any,
+) -> @JsRuntime.Promise[@Canvas.ImageBitmap] =
   #| (window_self, image, sx, sy, sw, sh, image_orientation, premultiply_alpha, color_space_conversion, resize_width, resize_height, resize_quality) => {
   #|   let _i;
   #|   if (image_orientation !== undefined) (_i || (_i = {})).imageOrientation = image_orientation;
@@ -2929,12 +4246,50 @@ extern "js" fn window_window_create_image_bitmap_int(window_self : Window, image
 ///|
 /// Calls `Window.prototype.createImageBitmap()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/createImageBitmap
-pub async fn Window::create_image_bitmap_int(self : Window, image : @JsRuntime.Any, sx : Int, sy : Int, sw : Int, sh : Int, image_orientation? : ImageOrientation, premultiply_alpha? : PremultiplyAlpha, color_space_conversion? : ColorSpaceConversion, resize_width? : Int, resize_height? : Int, resize_quality? : ResizeQuality) -> @Canvas.ImageBitmap raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { window_window_create_image_bitmap_int(self, image, sx, sy, sw, sh, @JsRuntime.from_option_undef(image_orientation.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(premultiply_alpha.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(color_space_conversion.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(resize_width), @JsRuntime.from_option_undef(resize_height), @JsRuntime.from_option_undef(resize_quality.map(fn(v) { v.to_string() }))) }).wait()
+pub async fn Window::create_image_bitmap_int(
+  self : Window,
+  image : @JsRuntime.Any,
+  sx : Int32,
+  sy : Int32,
+  sw : Int32,
+  sh : Int32,
+  image_orientation? : ImageOrientation,
+  premultiply_alpha? : PremultiplyAlpha,
+  color_space_conversion? : ColorSpaceConversion,
+  resize_width? : Int32,
+  resize_height? : Int32,
+  resize_quality? : ResizeQuality,
+) -> @Canvas.ImageBitmap raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    window_window_create_image_bitmap_int(
+      self,
+      image,
+      sx,
+      sy,
+      sw,
+      sh,
+      @JsRuntime.from_option_undef(
+        image_orientation.map(fn(v) { v.to_string() }),
+      ),
+      @JsRuntime.from_option_undef(
+        premultiply_alpha.map(fn(v) { v.to_string() }),
+      ),
+      @JsRuntime.from_option_undef(
+        color_space_conversion.map(fn(v) { v.to_string() }),
+      ),
+      @JsRuntime.from_option_undef(resize_width),
+      @JsRuntime.from_option_undef(resize_height),
+      @JsRuntime.from_option_undef(resize_quality.map(fn(v) { v.to_string() })),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn window_window_structured_clone(window_self : Window, value : @JsRuntime.Any, transfer : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn window_window_structured_clone(
+  window_self : Window,
+  value : @JsRuntime.Any,
+  transfer : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (window_self, value, transfer) => {
   #|   let _i;
   #|   if (transfer !== undefined) (_i || (_i = {})).transfer = transfer;
@@ -2944,12 +4299,33 @@ extern "js" fn window_window_structured_clone(window_self : Window, value : @JsR
 ///|
 /// Calls `Window.prototype.structuredClone()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone
-pub fn Window::structured_clone(self : Window, value : @JsRuntime.Any, transfer? : ArrayView[@JsRuntime.Any]) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(window_window_structured_clone(self, value, @JsRuntime.from_option_undef((match transfer { None => None; Some(a) => Some(FixedArray::from_array(a)) })))) }))
+pub fn Window::structured_clone(
+  self : Window,
+  value : @JsRuntime.Any,
+  transfer? : ArrayView[@JsRuntime.Any],
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        window_window_structured_clone(
+          self,
+          value,
+          @JsRuntime.from_option_undef(
+            match transfer {
+              None => None
+              Some(a) => Some(FixedArray::from_array(a))
+            },
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_window_get_performance(window_self : Window) -> @Performance.Performance =
+extern "js" fn window_window_get_performance(
+  window_self : Window,
+) -> @Performance.Performance =
   #| (window_self) => window_self.performance
 
 ///|
@@ -2960,7 +4336,24 @@ pub fn Window::performance(self : Window) -> @Performance.Performance {
 }
 
 ///|
-extern "js" fn window_window_fetch(window_self : Window, input : @JsRuntime.Any, method_ : @JsRuntime.Any, headers : @JsRuntime.Any, body : @JsRuntime.Any, referrer : @JsRuntime.Any, mode : @JsRuntime.Any, credentials : @JsRuntime.Any, cache : @JsRuntime.Any, redirect : @JsRuntime.Any, integrity : @JsRuntime.Any, keepalive : @JsRuntime.Any, signal : @JsRuntime.Any, duplex : @JsRuntime.Any, priority : @JsRuntime.Any, window : @JsRuntime.Any) -> @JsRuntime.Promise[@Fetch.Response] =
+extern "js" fn window_window_fetch(
+  window_self : Window,
+  input : @JsRuntime.Any,
+  method_ : @JsRuntime.Any,
+  headers : @JsRuntime.Any,
+  body : @JsRuntime.Any,
+  referrer : @JsRuntime.Any,
+  mode : @JsRuntime.Any,
+  credentials : @JsRuntime.Any,
+  cache : @JsRuntime.Any,
+  redirect : @JsRuntime.Any,
+  integrity : @JsRuntime.Any,
+  keepalive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+  duplex : @JsRuntime.Any,
+  priority : @JsRuntime.Any,
+  window : @JsRuntime.Any,
+) -> @JsRuntime.Promise[@Fetch.Response] =
   #| (window_self, input, method_, headers, body, referrer, mode, credentials, cache, redirect, integrity, keepalive, signal, duplex, priority, window) => {
   #|   let _i;
   #|   if (method_ !== undefined) (_i || (_i = {})).method = method_;
@@ -2983,37 +4376,95 @@ extern "js" fn window_window_fetch(window_self : Window, input : @JsRuntime.Any,
 ///|
 /// Calls `Window.prototype.fetch()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch
-pub async fn Window::fetch(self : Window, input : @JsRuntime.Any, method_? : String, headers? : @JsRuntime.Any, body? : @JsRuntime.Any, referrer? : String, mode? : @Fetch.RequestMode, credentials? : @Fetch.RequestCredentials, cache? : @Fetch.RequestCache, redirect? : @Fetch.RequestRedirect, integrity? : String, keepalive? : Bool, signal? : @Abort.AbortSignal, duplex? : @Fetch.RequestDuplex, priority? : @Fetch.RequestPriority, window? : @JsRuntime.Any) -> @Fetch.Response raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { window_window_fetch(self, input, @JsRuntime.from_option_undef(method_), @JsRuntime.from_option_undef(headers), @JsRuntime.from_option_undef(body), @JsRuntime.from_option_undef(referrer), @JsRuntime.from_option_undef(mode.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(credentials.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(cache.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(redirect.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(integrity), @JsRuntime.from_option_undef(keepalive), @JsRuntime.from_option_undef(signal), @JsRuntime.from_option_undef(duplex.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(priority.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(window)) }).wait()
+pub async fn Window::fetch(
+  self : Window,
+  input : @JsRuntime.Any,
+  method_? : String,
+  headers? : @JsRuntime.Any,
+  body? : @JsRuntime.Any,
+  referrer? : String,
+  mode? : @Fetch.RequestMode,
+  credentials? : @Fetch.RequestCredentials,
+  cache? : @Fetch.RequestCache,
+  redirect? : @Fetch.RequestRedirect,
+  integrity? : String,
+  keepalive? : Bool,
+  signal? : @Abort.AbortSignal,
+  duplex? : @Fetch.RequestDuplex,
+  priority? : @Fetch.RequestPriority,
+  window? : @JsRuntime.Any,
+) -> @Fetch.Response raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    window_window_fetch(
+      self,
+      input,
+      @JsRuntime.from_option_undef(method_),
+      @JsRuntime.from_option_undef(headers),
+      @JsRuntime.from_option_undef(body),
+      @JsRuntime.from_option_undef(referrer),
+      @JsRuntime.from_option_undef(mode.map(fn(v) { v.to_string() })),
+      @JsRuntime.from_option_undef(credentials.map(fn(v) { v.to_string() })),
+      @JsRuntime.from_option_undef(cache.map(fn(v) { v.to_string() })),
+      @JsRuntime.from_option_undef(redirect.map(fn(v) { v.to_string() })),
+      @JsRuntime.from_option_undef(integrity),
+      @JsRuntime.from_option_undef(keepalive),
+      @JsRuntime.from_option_undef(signal),
+      @JsRuntime.from_option_undef(duplex.map(fn(v) { v.to_string() })),
+      @JsRuntime.from_option_undef(priority.map(fn(v) { v.to_string() })),
+      @JsRuntime.from_option_undef(window),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn window_window_request_animation_frame(window_self : Window, callback : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn window_window_request_animation_frame(
+  window_self : Window,
+  callback : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (window_self, callback) => ((window_self.requestAnimationFrame(callback)) | 0)
 
 ///|
 /// Calls `Window.prototype.requestAnimationFrame()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame
-pub fn Window::request_animation_frame(self : Window, callback : @JsRuntime.Any) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(window_window_request_animation_frame(self, callback)) })))
+pub fn Window::request_animation_frame(
+  self : Window,
+  callback : @JsRuntime.Any,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(window_window_request_animation_frame(self, callback))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn window_window_cancel_animation_frame(window_self : Window, handle : Int) -> Unit =
+extern "js" fn window_window_cancel_animation_frame(
+  window_self : Window,
+  handle : Int32,
+) -> Unit =
   #| (window_self, handle) => window_self.cancelAnimationFrame(handle)
 
 ///|
 /// Calls `Window.prototype.cancelAnimationFrame()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/cancelAnimationFrame
-pub fn Window::cancel_animation_frame(self : Window, handle : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_cancel_animation_frame(self, handle)
-    @JsRuntime.undefined()
-  }))
+pub fn Window::cancel_animation_frame(
+  self : Window,
+  handle : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_cancel_animation_frame(self, handle)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_window_get_session_storage(window_self : Window) -> @Storage.Storage =
+extern "js" fn window_window_get_session_storage(
+  window_self : Window,
+) -> @Storage.Storage =
   #| (window_self) => window_self.sessionStorage
 
 ///|
@@ -3024,7 +4475,9 @@ pub fn Window::session_storage(self : Window) -> @Storage.Storage {
 }
 
 ///|
-extern "js" fn window_window_get_local_storage(window_self : Window) -> @Storage.Storage =
+extern "js" fn window_window_get_local_storage(
+  window_self : Window,
+) -> @Storage.Storage =
   #| (window_self) => window_self.localStorage
 
 ///|
@@ -3035,7 +4488,15 @@ pub fn Window::local_storage(self : Window) -> @Storage.Storage {
 }
 
 ///|
-extern "js" fn window_window_add_event_listener(window_self : Window, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_add_event_listener(
+  window_self : Window,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -3048,15 +4509,38 @@ extern "js" fn window_window_add_event_listener(window_self : Window, type_ : St
 ///|
 /// Calls `Window.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/addEventListener
-pub fn Window::add_event_listener(self : Window, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn Window::add_event_listener(
+  self : Window,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_window_remove_event_listener(window_self : Window, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_remove_event_listener(
+  window_self : Window,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (window_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -3066,22 +4550,44 @@ extern "js" fn window_window_remove_event_listener(window_self : Window, type_ :
 ///|
 /// Calls `Window.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/removeEventListener
-pub fn Window::remove_event_listener(self : Window, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_window_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn Window::remove_event_listener(
+  self : Window,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_window_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_window_dispatch_event(window_self : Window, event : @Event.Event) -> Bool =
+extern "js" fn window_window_dispatch_event(
+  window_self : Window,
+  event : @Event.Event,
+) -> Bool =
   #| (window_self, event) => window_self.dispatchEvent(event)
 
 ///|
 /// Calls `Window.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/dispatchEvent
-pub fn Window::dispatch_event(self : Window, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(window_window_dispatch_event(self, event)) }))
+pub fn Window::dispatch_event(
+  self : Window,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(window_window_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -3098,7 +4604,7 @@ pub fn BarProp::as_any(self : BarProp) -> @JsRuntime.Any = "%identity"
 ///|
 /// `BarProp` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BarProp
-pub impl @JsRuntime.JsValue for BarProp with as_any(self : BarProp) {
+pub impl @JsRuntime.JsValue for BarProp with fn as_any(self : BarProp) {
   self.as_any()
 }
 
@@ -3143,7 +4649,7 @@ pub fn History::as_any(self : History) -> @JsRuntime.Any = "%identity"
 ///|
 /// `History` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/History
-pub impl @JsRuntime.JsValue for History with as_any(self : History) {
+pub impl @JsRuntime.JsValue for History with fn as_any(self : History) {
   self.as_any()
 }
 
@@ -3164,40 +4670,56 @@ pub fn[S : @JsRuntime.JsValue] History::cast(value : S) -> History? {
 }
 
 ///|
-extern "js" fn window_history_get_length(history_self : History) -> @JsRuntime.Any =
+extern "js" fn window_history_get_length(
+  history_self : History,
+) -> @JsRuntime.Any =
   #| (history_self) => ((history_self.length) | 0)
 
 ///|
 /// Reads `History.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/History/length
-pub fn History::length(self : History) -> Int {
+pub fn History::length(self : History) -> Int32 {
   @JsRuntime.to_int32(window_history_get_length(self))
 }
 
 ///|
-extern "js" fn window_history_get_scroll_restoration(history_self : History) -> String =
+extern "js" fn window_history_get_scroll_restoration(
+  history_self : History,
+) -> String =
   #| (history_self) => history_self.scrollRestoration
 
 ///|
 /// Reads `History.prototype.scrollRestoration`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/History/scrollRestoration
 pub fn History::scroll_restoration(self : History) -> ScrollRestoration {
-  (match ScrollRestoration::from_string(window_history_get_scroll_restoration(self)) { Some(v) => v; None => abort("unexpected ScrollRestoration") })
+  match
+    ScrollRestoration::from_string(window_history_get_scroll_restoration(self)) {
+    Some(v) => v
+    None => abort("unexpected ScrollRestoration")
+  }
 }
 
 ///|
-extern "js" fn window_history_set_scroll_restoration(history_self : History, value : String) -> Unit =
+extern "js" fn window_history_set_scroll_restoration(
+  history_self : History,
+  value : String,
+) -> Unit =
   #| (history_self, value) => { history_self.scrollRestoration = value; }
 
 ///|
 /// Sets `History.prototype.scrollRestoration`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/History/scrollRestoration
-pub fn History::set_scroll_restoration(self : History, value : ScrollRestoration) -> Unit {
+pub fn History::set_scroll_restoration(
+  self : History,
+  value : ScrollRestoration,
+) -> Unit {
   window_history_set_scroll_restoration(self, value.to_string())
 }
 
 ///|
-extern "js" fn window_history_get_state(history_self : History) -> @JsRuntime.Any =
+extern "js" fn window_history_get_state(
+  history_self : History,
+) -> @JsRuntime.Any =
   #| (history_self) => history_self.state
 
 ///|
@@ -3208,17 +4730,25 @@ pub fn History::state(self : History) -> @JsRuntime.Any {
 }
 
 ///|
-extern "js" fn window_history_go(history_self : History, delta : @JsRuntime.Any) -> Unit =
+extern "js" fn window_history_go(
+  history_self : History,
+  delta : @JsRuntime.Any,
+) -> Unit =
   #| (history_self, delta) => history_self.go(delta)
 
 ///|
 /// Calls `History.prototype.go()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/History/go
-pub fn History::go(self : History, delta? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_history_go(self, @JsRuntime.from_option_undef(delta))
-    @JsRuntime.undefined()
-  }))
+pub fn History::go(
+  self : History,
+  delta? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_history_go(self, @JsRuntime.from_option_undef(delta))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -3229,10 +4759,12 @@ extern "js" fn window_history_back(history_self : History) -> Unit =
 /// Calls `History.prototype.back()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/History/back
 pub fn History::back(self : History) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_history_back(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_history_back(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -3243,38 +4775,74 @@ extern "js" fn window_history_forward(history_self : History) -> Unit =
 /// Calls `History.prototype.forward()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/History/forward
 pub fn History::forward(self : History) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_history_forward(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_history_forward(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_history_push_state(history_self : History, data : @JsRuntime.Any, unused : String, url : @JsRuntime.Any) -> Unit =
+extern "js" fn window_history_push_state(
+  history_self : History,
+  data : @JsRuntime.Any,
+  unused : String,
+  url : @JsRuntime.Any,
+) -> Unit =
   #| (history_self, data, unused, url) => history_self.pushState(data, unused, url)
 
 ///|
 /// Calls `History.prototype.pushState()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/History/pushState
-pub fn History::push_state(self : History, data : @JsRuntime.Any, unused : String, url? : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_history_push_state(self, data, unused, @JsRuntime.from_option_undef(url))
-    @JsRuntime.undefined()
-  }))
+pub fn History::push_state(
+  self : History,
+  data : @JsRuntime.Any,
+  unused : String,
+  url? : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_history_push_state(
+        self,
+        data,
+        unused,
+        @JsRuntime.from_option_undef(url),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_history_replace_state(history_self : History, data : @JsRuntime.Any, unused : String, url : @JsRuntime.Any) -> Unit =
+extern "js" fn window_history_replace_state(
+  history_self : History,
+  data : @JsRuntime.Any,
+  unused : String,
+  url : @JsRuntime.Any,
+) -> Unit =
   #| (history_self, data, unused, url) => history_self.replaceState(data, unused, url)
 
 ///|
 /// Calls `History.prototype.replaceState()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/History/replaceState
-pub fn History::replace_state(self : History, data : @JsRuntime.Any, unused : String, url? : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_history_replace_state(self, data, unused, @JsRuntime.from_option_undef(url))
-    @JsRuntime.undefined()
-  }))
+pub fn History::replace_state(
+  self : History,
+  data : @JsRuntime.Any,
+  unused : String,
+  url? : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_history_replace_state(
+        self,
+        data,
+        unused,
+        @JsRuntime.from_option_undef(url),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -3291,7 +4859,7 @@ pub fn Location::as_any(self : Location) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Location` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Location
-pub impl @JsRuntime.JsValue for Location with as_any(self : Location) {
+pub impl @JsRuntime.JsValue for Location with fn as_any(self : Location) {
   self.as_any()
 }
 
@@ -3323,7 +4891,10 @@ pub fn Location::href(self : Location) -> String {
 }
 
 ///|
-extern "js" fn window_location_set_href(location_self : Location, value : String) -> Unit =
+extern "js" fn window_location_set_href(
+  location_self : Location,
+  value : String,
+) -> Unit =
   #| (location_self, value) => { location_self.href = value; }
 
 ///|
@@ -3356,7 +4927,10 @@ pub fn Location::protocol(self : Location) -> String {
 }
 
 ///|
-extern "js" fn window_location_set_protocol(location_self : Location, value : String) -> Unit =
+extern "js" fn window_location_set_protocol(
+  location_self : Location,
+  value : String,
+) -> Unit =
   #| (location_self, value) => { location_self.protocol = value; }
 
 ///|
@@ -3378,7 +4952,10 @@ pub fn Location::host(self : Location) -> String {
 }
 
 ///|
-extern "js" fn window_location_set_host(location_self : Location, value : String) -> Unit =
+extern "js" fn window_location_set_host(
+  location_self : Location,
+  value : String,
+) -> Unit =
   #| (location_self, value) => { location_self.host = value; }
 
 ///|
@@ -3400,7 +4977,10 @@ pub fn Location::hostname(self : Location) -> String {
 }
 
 ///|
-extern "js" fn window_location_set_hostname(location_self : Location, value : String) -> Unit =
+extern "js" fn window_location_set_hostname(
+  location_self : Location,
+  value : String,
+) -> Unit =
   #| (location_self, value) => { location_self.hostname = value; }
 
 ///|
@@ -3422,7 +5002,10 @@ pub fn Location::port(self : Location) -> String {
 }
 
 ///|
-extern "js" fn window_location_set_port(location_self : Location, value : String) -> Unit =
+extern "js" fn window_location_set_port(
+  location_self : Location,
+  value : String,
+) -> Unit =
   #| (location_self, value) => { location_self.port = value; }
 
 ///|
@@ -3444,7 +5027,10 @@ pub fn Location::pathname(self : Location) -> String {
 }
 
 ///|
-extern "js" fn window_location_set_pathname(location_self : Location, value : String) -> Unit =
+extern "js" fn window_location_set_pathname(
+  location_self : Location,
+  value : String,
+) -> Unit =
   #| (location_self, value) => { location_self.pathname = value; }
 
 ///|
@@ -3466,7 +5052,10 @@ pub fn Location::search(self : Location) -> String {
 }
 
 ///|
-extern "js" fn window_location_set_search(location_self : Location, value : String) -> Unit =
+extern "js" fn window_location_set_search(
+  location_self : Location,
+  value : String,
+) -> Unit =
   #| (location_self, value) => { location_self.search = value; }
 
 ///|
@@ -3488,7 +5077,10 @@ pub fn Location::hash(self : Location) -> String {
 }
 
 ///|
-extern "js" fn window_location_set_hash(location_self : Location, value : String) -> Unit =
+extern "js" fn window_location_set_hash(
+  location_self : Location,
+  value : String,
+) -> Unit =
   #| (location_self, value) => { location_self.hash = value; }
 
 ///|
@@ -3499,31 +5091,47 @@ pub fn Location::set_hash(self : Location, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn window_location_assign(location_self : Location, url : String) -> Unit =
+extern "js" fn window_location_assign(
+  location_self : Location,
+  url : String,
+) -> Unit =
   #| (location_self, url) => location_self.assign(url)
 
 ///|
 /// Calls `Location.prototype.assign()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Location/assign
-pub fn Location::assign(self : Location, url : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_location_assign(self, url)
-    @JsRuntime.undefined()
-  }))
+pub fn Location::assign(
+  self : Location,
+  url : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_location_assign(self, url)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_location_replace(location_self : Location, url : String) -> Unit =
+extern "js" fn window_location_replace(
+  location_self : Location,
+  url : String,
+) -> Unit =
   #| (location_self, url) => location_self.replace(url)
 
 ///|
 /// Calls `Location.prototype.replace()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Location/replace
-pub fn Location::replace(self : Location, url : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_location_replace(self, url)
-    @JsRuntime.undefined()
-  }))
+pub fn Location::replace(
+  self : Location,
+  url : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_location_replace(self, url)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -3534,14 +5142,18 @@ extern "js" fn window_location_reload(location_self : Location) -> Unit =
 /// Calls `Location.prototype.reload()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Location/reload
 pub fn Location::reload(self : Location) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_location_reload(self)
-    @JsRuntime.undefined()
-  }))
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_location_reload(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_location_get_ancestor_origins(location_self : Location) -> @Dom.DOMStringList =
+extern "js" fn window_location_get_ancestor_origins(
+  location_self : Location,
+) -> @Dom.DOMStringList =
   #| (location_self) => location_self.ancestorOrigins
 
 ///|
@@ -3565,7 +5177,7 @@ pub fn IdleDeadline::as_any(self : IdleDeadline) -> @JsRuntime.Any = "%identity"
 ///|
 /// `IdleDeadline` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IdleDeadline
-pub impl @JsRuntime.JsValue for IdleDeadline with as_any(self : IdleDeadline) {
+pub impl @JsRuntime.JsValue for IdleDeadline with fn as_any(self : IdleDeadline) {
   self.as_any()
 }
 
@@ -3586,18 +5198,28 @@ pub fn[S : @JsRuntime.JsValue] IdleDeadline::cast(value : S) -> IdleDeadline? {
 }
 
 ///|
-extern "js" fn window_idledeadline_time_remaining(idledeadline_self : IdleDeadline) -> Double =
+extern "js" fn window_idledeadline_time_remaining(
+  idledeadline_self : IdleDeadline,
+) -> Double =
   #| (idledeadline_self) => idledeadline_self.timeRemaining()
 
 ///|
 /// Calls `IdleDeadline.prototype.timeRemaining()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IdleDeadline/timeRemaining
-pub fn IdleDeadline::time_remaining(self : IdleDeadline) -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(window_idledeadline_time_remaining(self)) }))
+pub fn IdleDeadline::time_remaining(
+  self : IdleDeadline,
+) -> Double raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(window_idledeadline_time_remaining(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_idledeadline_get_did_timeout(idledeadline_self : IdleDeadline) -> Bool =
+extern "js" fn window_idledeadline_get_did_timeout(
+  idledeadline_self : IdleDeadline,
+) -> Bool =
   #| (idledeadline_self) => idledeadline_self.didTimeout
 
 ///|
@@ -3621,7 +5243,7 @@ pub fn StorageEvent::as_any(self : StorageEvent) -> @JsRuntime.Any = "%identity"
 ///|
 /// `StorageEvent` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StorageEvent
-pub impl @JsRuntime.JsValue for StorageEvent with as_any(self : StorageEvent) {
+pub impl @JsRuntime.JsValue for StorageEvent with fn as_any(self : StorageEvent) {
   self.as_any()
 }
 
@@ -3647,7 +5269,17 @@ pub fn[S : @JsRuntime.JsValue] StorageEvent::cast(value : S) -> StorageEvent? {
 }
 
 ///|
-extern "js" fn window_storageevent_new(type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, composed : @JsRuntime.Any, key : @JsRuntime.Any, old_value : @JsRuntime.Any, new_value : @JsRuntime.Any, url : @JsRuntime.Any, storage_area : @JsRuntime.Any) -> StorageEvent =
+extern "js" fn window_storageevent_new(
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  composed : @JsRuntime.Any,
+  key : @JsRuntime.Any,
+  old_value : @JsRuntime.Any,
+  new_value : @JsRuntime.Any,
+  url : @JsRuntime.Any,
+  storage_area : @JsRuntime.Any,
+) -> StorageEvent =
   #| (type_, bubbles, cancelable, composed, key, old_value, new_value, url, storage_area) => {
   #|   let _i;
   #|   if (bubbles !== undefined) (_i || (_i = {})).bubbles = bubbles;
@@ -3665,13 +5297,41 @@ extern "js" fn window_storageevent_new(type_ : String, bubbles : @JsRuntime.Any,
 /// Creates a `StorageEvent` (`new StorageEvent(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StorageEvent/StorageEvent
-pub fn StorageEvent::new(type_ : String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, key? : String, old_value? : String, new_value? : String, url? : String, storage_area? : @Storage.Storage) -> StorageEvent raise @JsRuntime.JsError {
+pub fn StorageEvent::new(
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  composed? : Bool,
+  key? : String,
+  old_value? : String,
+  new_value? : String,
+  url? : String,
+  storage_area? : @Storage.Storage,
+) -> StorageEvent raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(window_storageevent_new(type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(composed), @JsRuntime.from_option_undef(key), @JsRuntime.from_option_undef(old_value), @JsRuntime.from_option_undef(new_value), @JsRuntime.from_option_undef(url), @JsRuntime.from_option_undef(storage_area))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        window_storageevent_new(
+          type_,
+          @JsRuntime.from_option_undef(bubbles),
+          @JsRuntime.from_option_undef(cancelable),
+          @JsRuntime.from_option_undef(composed),
+          @JsRuntime.from_option_undef(key),
+          @JsRuntime.from_option_undef(old_value),
+          @JsRuntime.from_option_undef(new_value),
+          @JsRuntime.from_option_undef(url),
+          @JsRuntime.from_option_undef(storage_area),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_storageevent_get_key(storageevent_self : StorageEvent) -> @JsRuntime.Any =
+extern "js" fn window_storageevent_get_key(
+  storageevent_self : StorageEvent,
+) -> @JsRuntime.Any =
   #| (storageevent_self) => storageevent_self.key
 
 ///|
@@ -3682,7 +5342,9 @@ pub fn StorageEvent::key(self : StorageEvent) -> String? {
 }
 
 ///|
-extern "js" fn window_storageevent_get_old_value(storageevent_self : StorageEvent) -> @JsRuntime.Any =
+extern "js" fn window_storageevent_get_old_value(
+  storageevent_self : StorageEvent,
+) -> @JsRuntime.Any =
   #| (storageevent_self) => storageevent_self.oldValue
 
 ///|
@@ -3693,7 +5355,9 @@ pub fn StorageEvent::old_value(self : StorageEvent) -> String? {
 }
 
 ///|
-extern "js" fn window_storageevent_get_new_value(storageevent_self : StorageEvent) -> @JsRuntime.Any =
+extern "js" fn window_storageevent_get_new_value(
+  storageevent_self : StorageEvent,
+) -> @JsRuntime.Any =
   #| (storageevent_self) => storageevent_self.newValue
 
 ///|
@@ -3704,7 +5368,9 @@ pub fn StorageEvent::new_value(self : StorageEvent) -> String? {
 }
 
 ///|
-extern "js" fn window_storageevent_get_url(storageevent_self : StorageEvent) -> String =
+extern "js" fn window_storageevent_get_url(
+  storageevent_self : StorageEvent,
+) -> String =
   #| (storageevent_self) => storageevent_self.url
 
 ///|
@@ -3715,7 +5381,9 @@ pub fn StorageEvent::url(self : StorageEvent) -> String {
 }
 
 ///|
-extern "js" fn window_storageevent_get_storage_area(storageevent_self : StorageEvent) -> @JsRuntime.Any =
+extern "js" fn window_storageevent_get_storage_area(
+  storageevent_self : StorageEvent,
+) -> @JsRuntime.Any =
   #| (storageevent_self) => storageevent_self.storageArea
 
 ///|
@@ -3726,21 +5394,55 @@ pub fn StorageEvent::storage_area(self : StorageEvent) -> @Storage.Storage? {
 }
 
 ///|
-extern "js" fn window_storageevent_init_storage_event(storageevent_self : StorageEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, key : @JsRuntime.Any, old_value : @JsRuntime.Any, new_value : @JsRuntime.Any, url : @JsRuntime.Any, storage_area : @JsRuntime.Any) -> Unit =
+extern "js" fn window_storageevent_init_storage_event(
+  storageevent_self : StorageEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  key : @JsRuntime.Any,
+  old_value : @JsRuntime.Any,
+  new_value : @JsRuntime.Any,
+  url : @JsRuntime.Any,
+  storage_area : @JsRuntime.Any,
+) -> Unit =
   #| (storageevent_self, type_, bubbles, cancelable, key, old_value, new_value, url, storage_area) => storageevent_self.initStorageEvent(type_, bubbles, cancelable, key, old_value, new_value, url, storage_area)
 
 ///|
 /// Calls `StorageEvent.prototype.initStorageEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StorageEvent/initStorageEvent
-pub fn StorageEvent::init_storage_event(self : StorageEvent, type_ : String, bubbles? : Bool, cancelable? : Bool, key? : String, old_value? : String, new_value? : String, url? : String, storage_area? : @Storage.Storage) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_storageevent_init_storage_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(key), @JsRuntime.from_option_undef(old_value), @JsRuntime.from_option_undef(new_value), @JsRuntime.from_option_undef(url), @JsRuntime.from_option_undef(storage_area))
-    @JsRuntime.undefined()
-  }))
+pub fn StorageEvent::init_storage_event(
+  self : StorageEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  key? : String,
+  old_value? : String,
+  new_value? : String,
+  url? : String,
+  storage_area? : @Storage.Storage,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_storageevent_init_storage_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+        @JsRuntime.from_option_undef(key),
+        @JsRuntime.from_option_undef(old_value),
+        @JsRuntime.from_option_undef(new_value),
+        @JsRuntime.from_option_undef(url),
+        @JsRuntime.from_option_undef(storage_area),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_storageevent_get_type_(storageevent_self : StorageEvent) -> String =
+extern "js" fn window_storageevent_get_type_(
+  storageevent_self : StorageEvent,
+) -> String =
   #| (storageevent_self) => storageevent_self.type
 
 ///|
@@ -3751,7 +5453,9 @@ pub fn StorageEvent::type_(self : StorageEvent) -> String {
 }
 
 ///|
-extern "js" fn window_storageevent_get_target(storageevent_self : StorageEvent) -> @JsRuntime.Any =
+extern "js" fn window_storageevent_get_target(
+  storageevent_self : StorageEvent,
+) -> @JsRuntime.Any =
   #| (storageevent_self) => storageevent_self.target
 
 ///|
@@ -3762,7 +5466,9 @@ pub fn StorageEvent::target(self : StorageEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn window_storageevent_get_src_element(storageevent_self : StorageEvent) -> @JsRuntime.Any =
+extern "js" fn window_storageevent_get_src_element(
+  storageevent_self : StorageEvent,
+) -> @JsRuntime.Any =
   #| (storageevent_self) => storageevent_self.srcElement
 
 ///|
@@ -3773,7 +5479,9 @@ pub fn StorageEvent::src_element(self : StorageEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn window_storageevent_get_current_target(storageevent_self : StorageEvent) -> @JsRuntime.Any =
+extern "js" fn window_storageevent_get_current_target(
+  storageevent_self : StorageEvent,
+) -> @JsRuntime.Any =
   #| (storageevent_self) => storageevent_self.currentTarget
 
 ///|
@@ -3784,43 +5492,63 @@ pub fn StorageEvent::current_target(self : StorageEvent) -> @Event.EventTarget? 
 }
 
 ///|
-extern "js" fn window_storageevent_composed_path(storageevent_self : StorageEvent) -> FixedArray[@Event.EventTarget] =
+extern "js" fn window_storageevent_composed_path(
+  storageevent_self : StorageEvent,
+) -> FixedArray[@Event.EventTarget] =
   #| (storageevent_self) => storageevent_self.composedPath()
 
 ///|
 /// Calls `StorageEvent.prototype.composedPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StorageEvent/composedPath
-pub fn StorageEvent::composed_path(self : StorageEvent) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(window_storageevent_composed_path(self)) })))
+pub fn StorageEvent::composed_path(
+  self : StorageEvent,
+) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(window_storageevent_composed_path(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn window_storageevent_get_event_phase(storageevent_self : StorageEvent) -> @JsRuntime.Any =
+extern "js" fn window_storageevent_get_event_phase(
+  storageevent_self : StorageEvent,
+) -> @JsRuntime.Any =
   #| (storageevent_self) => ((storageevent_self.eventPhase) | 0)
 
 ///|
 /// Reads `StorageEvent.prototype.eventPhase`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StorageEvent/eventPhase
-pub fn StorageEvent::event_phase(self : StorageEvent) -> Int {
+pub fn StorageEvent::event_phase(self : StorageEvent) -> Int32 {
   @JsRuntime.to_int32(window_storageevent_get_event_phase(self))
 }
 
 ///|
-extern "js" fn window_storageevent_stop_propagation(storageevent_self : StorageEvent) -> Unit =
+extern "js" fn window_storageevent_stop_propagation(
+  storageevent_self : StorageEvent,
+) -> Unit =
   #| (storageevent_self) => storageevent_self.stopPropagation()
 
 ///|
 /// Calls `StorageEvent.prototype.stopPropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StorageEvent/stopPropagation
-pub fn StorageEvent::stop_propagation(self : StorageEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_storageevent_stop_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn StorageEvent::stop_propagation(
+  self : StorageEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_storageevent_stop_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_storageevent_get_cancel_bubble(storageevent_self : StorageEvent) -> Bool =
+extern "js" fn window_storageevent_get_cancel_bubble(
+  storageevent_self : StorageEvent,
+) -> Bool =
   #| (storageevent_self) => storageevent_self.cancelBubble
 
 ///|
@@ -3831,32 +5559,46 @@ pub fn StorageEvent::cancel_bubble(self : StorageEvent) -> Bool {
 }
 
 ///|
-extern "js" fn window_storageevent_set_cancel_bubble(storageevent_self : StorageEvent, value : Bool) -> Unit =
+extern "js" fn window_storageevent_set_cancel_bubble(
+  storageevent_self : StorageEvent,
+  value : Bool,
+) -> Unit =
   #| (storageevent_self, value) => { storageevent_self.cancelBubble = value; }
 
 ///|
 /// Sets `StorageEvent.prototype.cancelBubble`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StorageEvent/cancelBubble
-pub fn StorageEvent::set_cancel_bubble(self : StorageEvent, value : Bool) -> Unit {
+pub fn StorageEvent::set_cancel_bubble(
+  self : StorageEvent,
+  value : Bool,
+) -> Unit {
   window_storageevent_set_cancel_bubble(self, value)
 }
 
 ///|
-extern "js" fn window_storageevent_stop_immediate_propagation(storageevent_self : StorageEvent) -> Unit =
+extern "js" fn window_storageevent_stop_immediate_propagation(
+  storageevent_self : StorageEvent,
+) -> Unit =
   #| (storageevent_self) => storageevent_self.stopImmediatePropagation()
 
 ///|
 /// Calls `StorageEvent.prototype.stopImmediatePropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StorageEvent/stopImmediatePropagation
-pub fn StorageEvent::stop_immediate_propagation(self : StorageEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_storageevent_stop_immediate_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn StorageEvent::stop_immediate_propagation(
+  self : StorageEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_storageevent_stop_immediate_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_storageevent_get_bubbles(storageevent_self : StorageEvent) -> Bool =
+extern "js" fn window_storageevent_get_bubbles(
+  storageevent_self : StorageEvent,
+) -> Bool =
   #| (storageevent_self) => storageevent_self.bubbles
 
 ///|
@@ -3867,7 +5609,9 @@ pub fn StorageEvent::bubbles(self : StorageEvent) -> Bool {
 }
 
 ///|
-extern "js" fn window_storageevent_get_cancelable(storageevent_self : StorageEvent) -> Bool =
+extern "js" fn window_storageevent_get_cancelable(
+  storageevent_self : StorageEvent,
+) -> Bool =
   #| (storageevent_self) => storageevent_self.cancelable
 
 ///|
@@ -3878,7 +5622,9 @@ pub fn StorageEvent::cancelable(self : StorageEvent) -> Bool {
 }
 
 ///|
-extern "js" fn window_storageevent_get_return_value(storageevent_self : StorageEvent) -> Bool =
+extern "js" fn window_storageevent_get_return_value(
+  storageevent_self : StorageEvent,
+) -> Bool =
   #| (storageevent_self) => storageevent_self.returnValue
 
 ///|
@@ -3889,32 +5635,46 @@ pub fn StorageEvent::return_value(self : StorageEvent) -> Bool {
 }
 
 ///|
-extern "js" fn window_storageevent_set_return_value(storageevent_self : StorageEvent, value : Bool) -> Unit =
+extern "js" fn window_storageevent_set_return_value(
+  storageevent_self : StorageEvent,
+  value : Bool,
+) -> Unit =
   #| (storageevent_self, value) => { storageevent_self.returnValue = value; }
 
 ///|
 /// Sets `StorageEvent.prototype.returnValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StorageEvent/returnValue
-pub fn StorageEvent::set_return_value(self : StorageEvent, value : Bool) -> Unit {
+pub fn StorageEvent::set_return_value(
+  self : StorageEvent,
+  value : Bool,
+) -> Unit {
   window_storageevent_set_return_value(self, value)
 }
 
 ///|
-extern "js" fn window_storageevent_prevent_default(storageevent_self : StorageEvent) -> Unit =
+extern "js" fn window_storageevent_prevent_default(
+  storageevent_self : StorageEvent,
+) -> Unit =
   #| (storageevent_self) => storageevent_self.preventDefault()
 
 ///|
 /// Calls `StorageEvent.prototype.preventDefault()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StorageEvent/preventDefault
-pub fn StorageEvent::prevent_default(self : StorageEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_storageevent_prevent_default(self)
-    @JsRuntime.undefined()
-  }))
+pub fn StorageEvent::prevent_default(
+  self : StorageEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_storageevent_prevent_default(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_storageevent_get_default_prevented(storageevent_self : StorageEvent) -> Bool =
+extern "js" fn window_storageevent_get_default_prevented(
+  storageevent_self : StorageEvent,
+) -> Bool =
   #| (storageevent_self) => storageevent_self.defaultPrevented
 
 ///|
@@ -3925,7 +5685,9 @@ pub fn StorageEvent::default_prevented(self : StorageEvent) -> Bool {
 }
 
 ///|
-extern "js" fn window_storageevent_get_composed(storageevent_self : StorageEvent) -> Bool =
+extern "js" fn window_storageevent_get_composed(
+  storageevent_self : StorageEvent,
+) -> Bool =
   #| (storageevent_self) => storageevent_self.composed
 
 ///|
@@ -3936,7 +5698,9 @@ pub fn StorageEvent::composed(self : StorageEvent) -> Bool {
 }
 
 ///|
-extern "js" fn window_storageevent_get_is_trusted(storageevent_self : StorageEvent) -> Bool =
+extern "js" fn window_storageevent_get_is_trusted(
+  storageevent_self : StorageEvent,
+) -> Bool =
   #| (storageevent_self) => storageevent_self.isTrusted
 
 ///|
@@ -3947,7 +5711,9 @@ pub fn StorageEvent::is_trusted(self : StorageEvent) -> Bool {
 }
 
 ///|
-extern "js" fn window_storageevent_get_time_stamp(storageevent_self : StorageEvent) -> Double =
+extern "js" fn window_storageevent_get_time_stamp(
+  storageevent_self : StorageEvent,
+) -> Double =
   #| (storageevent_self) => storageevent_self.timeStamp
 
 ///|
@@ -3958,17 +5724,34 @@ pub fn StorageEvent::time_stamp(self : StorageEvent) -> Double {
 }
 
 ///|
-extern "js" fn window_storageevent_init_event(storageevent_self : StorageEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any) -> Unit =
+extern "js" fn window_storageevent_init_event(
+  storageevent_self : StorageEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+) -> Unit =
   #| (storageevent_self, type_, bubbles, cancelable) => storageevent_self.initEvent(type_, bubbles, cancelable)
 
 ///|
 /// Calls `StorageEvent.prototype.initEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StorageEvent/initEvent
-pub fn StorageEvent::init_event(self : StorageEvent, type_ : String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_storageevent_init_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable))
-    @JsRuntime.undefined()
-  }))
+pub fn StorageEvent::init_event(
+  self : StorageEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_storageevent_init_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -3985,7 +5768,9 @@ pub fn PopStateEvent::as_any(self : PopStateEvent) -> @JsRuntime.Any = "%identit
 ///|
 /// `PopStateEvent` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PopStateEvent
-pub impl @JsRuntime.JsValue for PopStateEvent with as_any(self : PopStateEvent) {
+pub impl @JsRuntime.JsValue for PopStateEvent with fn as_any(
+  self : PopStateEvent,
+) {
   self.as_any()
 }
 
@@ -4011,7 +5796,14 @@ pub fn[S : @JsRuntime.JsValue] PopStateEvent::cast(value : S) -> PopStateEvent? 
 }
 
 ///|
-extern "js" fn window_popstateevent_new(type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, composed : @JsRuntime.Any, state : @JsRuntime.Any, has_ua_visual_transition : @JsRuntime.Any) -> PopStateEvent =
+extern "js" fn window_popstateevent_new(
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  composed : @JsRuntime.Any,
+  state : @JsRuntime.Any,
+  has_ua_visual_transition : @JsRuntime.Any,
+) -> PopStateEvent =
   #| (type_, bubbles, cancelable, composed, state, has_ua_visual_transition) => {
   #|   let _i;
   #|   if (bubbles !== undefined) (_i || (_i = {})).bubbles = bubbles;
@@ -4026,13 +5818,35 @@ extern "js" fn window_popstateevent_new(type_ : String, bubbles : @JsRuntime.Any
 /// Creates a `PopStateEvent` (`new PopStateEvent(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PopStateEvent/PopStateEvent
-pub fn PopStateEvent::new(type_ : String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, state? : @JsRuntime.Any, has_ua_visual_transition? : Bool) -> PopStateEvent raise @JsRuntime.JsError {
+pub fn PopStateEvent::new(
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  composed? : Bool,
+  state? : @JsRuntime.Any,
+  has_ua_visual_transition? : Bool,
+) -> PopStateEvent raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(window_popstateevent_new(type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(composed), @JsRuntime.from_option_undef(state), @JsRuntime.from_option_undef(has_ua_visual_transition))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        window_popstateevent_new(
+          type_,
+          @JsRuntime.from_option_undef(bubbles),
+          @JsRuntime.from_option_undef(cancelable),
+          @JsRuntime.from_option_undef(composed),
+          @JsRuntime.from_option_undef(state),
+          @JsRuntime.from_option_undef(has_ua_visual_transition),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_popstateevent_get_state(popstateevent_self : PopStateEvent) -> @JsRuntime.Any =
+extern "js" fn window_popstateevent_get_state(
+  popstateevent_self : PopStateEvent,
+) -> @JsRuntime.Any =
   #| (popstateevent_self) => popstateevent_self.state
 
 ///|
@@ -4043,7 +5857,9 @@ pub fn PopStateEvent::state(self : PopStateEvent) -> @JsRuntime.Any {
 }
 
 ///|
-extern "js" fn window_popstateevent_get_has_ua_visual_transition(popstateevent_self : PopStateEvent) -> Bool =
+extern "js" fn window_popstateevent_get_has_ua_visual_transition(
+  popstateevent_self : PopStateEvent,
+) -> Bool =
   #| (popstateevent_self) => popstateevent_self.hasUAVisualTransition
 
 ///|
@@ -4054,7 +5870,9 @@ pub fn PopStateEvent::has_ua_visual_transition(self : PopStateEvent) -> Bool {
 }
 
 ///|
-extern "js" fn window_popstateevent_get_type_(popstateevent_self : PopStateEvent) -> String =
+extern "js" fn window_popstateevent_get_type_(
+  popstateevent_self : PopStateEvent,
+) -> String =
   #| (popstateevent_self) => popstateevent_self.type
 
 ///|
@@ -4065,7 +5883,9 @@ pub fn PopStateEvent::type_(self : PopStateEvent) -> String {
 }
 
 ///|
-extern "js" fn window_popstateevent_get_target(popstateevent_self : PopStateEvent) -> @JsRuntime.Any =
+extern "js" fn window_popstateevent_get_target(
+  popstateevent_self : PopStateEvent,
+) -> @JsRuntime.Any =
   #| (popstateevent_self) => popstateevent_self.target
 
 ///|
@@ -4076,7 +5896,9 @@ pub fn PopStateEvent::target(self : PopStateEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn window_popstateevent_get_src_element(popstateevent_self : PopStateEvent) -> @JsRuntime.Any =
+extern "js" fn window_popstateevent_get_src_element(
+  popstateevent_self : PopStateEvent,
+) -> @JsRuntime.Any =
   #| (popstateevent_self) => popstateevent_self.srcElement
 
 ///|
@@ -4087,54 +5909,78 @@ pub fn PopStateEvent::src_element(self : PopStateEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn window_popstateevent_get_current_target(popstateevent_self : PopStateEvent) -> @JsRuntime.Any =
+extern "js" fn window_popstateevent_get_current_target(
+  popstateevent_self : PopStateEvent,
+) -> @JsRuntime.Any =
   #| (popstateevent_self) => popstateevent_self.currentTarget
 
 ///|
 /// Reads `PopStateEvent.prototype.currentTarget`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PopStateEvent/currentTarget
-pub fn PopStateEvent::current_target(self : PopStateEvent) -> @Event.EventTarget? {
+pub fn PopStateEvent::current_target(
+  self : PopStateEvent,
+) -> @Event.EventTarget? {
   @JsRuntime.identity_option(window_popstateevent_get_current_target(self))
 }
 
 ///|
-extern "js" fn window_popstateevent_composed_path(popstateevent_self : PopStateEvent) -> FixedArray[@Event.EventTarget] =
+extern "js" fn window_popstateevent_composed_path(
+  popstateevent_self : PopStateEvent,
+) -> FixedArray[@Event.EventTarget] =
   #| (popstateevent_self) => popstateevent_self.composedPath()
 
 ///|
 /// Calls `PopStateEvent.prototype.composedPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PopStateEvent/composedPath
-pub fn PopStateEvent::composed_path(self : PopStateEvent) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(window_popstateevent_composed_path(self)) })))
+pub fn PopStateEvent::composed_path(
+  self : PopStateEvent,
+) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(window_popstateevent_composed_path(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn window_popstateevent_get_event_phase(popstateevent_self : PopStateEvent) -> @JsRuntime.Any =
+extern "js" fn window_popstateevent_get_event_phase(
+  popstateevent_self : PopStateEvent,
+) -> @JsRuntime.Any =
   #| (popstateevent_self) => ((popstateevent_self.eventPhase) | 0)
 
 ///|
 /// Reads `PopStateEvent.prototype.eventPhase`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PopStateEvent/eventPhase
-pub fn PopStateEvent::event_phase(self : PopStateEvent) -> Int {
+pub fn PopStateEvent::event_phase(self : PopStateEvent) -> Int32 {
   @JsRuntime.to_int32(window_popstateevent_get_event_phase(self))
 }
 
 ///|
-extern "js" fn window_popstateevent_stop_propagation(popstateevent_self : PopStateEvent) -> Unit =
+extern "js" fn window_popstateevent_stop_propagation(
+  popstateevent_self : PopStateEvent,
+) -> Unit =
   #| (popstateevent_self) => popstateevent_self.stopPropagation()
 
 ///|
 /// Calls `PopStateEvent.prototype.stopPropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PopStateEvent/stopPropagation
-pub fn PopStateEvent::stop_propagation(self : PopStateEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_popstateevent_stop_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn PopStateEvent::stop_propagation(
+  self : PopStateEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_popstateevent_stop_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_popstateevent_get_cancel_bubble(popstateevent_self : PopStateEvent) -> Bool =
+extern "js" fn window_popstateevent_get_cancel_bubble(
+  popstateevent_self : PopStateEvent,
+) -> Bool =
   #| (popstateevent_self) => popstateevent_self.cancelBubble
 
 ///|
@@ -4145,32 +5991,46 @@ pub fn PopStateEvent::cancel_bubble(self : PopStateEvent) -> Bool {
 }
 
 ///|
-extern "js" fn window_popstateevent_set_cancel_bubble(popstateevent_self : PopStateEvent, value : Bool) -> Unit =
+extern "js" fn window_popstateevent_set_cancel_bubble(
+  popstateevent_self : PopStateEvent,
+  value : Bool,
+) -> Unit =
   #| (popstateevent_self, value) => { popstateevent_self.cancelBubble = value; }
 
 ///|
 /// Sets `PopStateEvent.prototype.cancelBubble`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PopStateEvent/cancelBubble
-pub fn PopStateEvent::set_cancel_bubble(self : PopStateEvent, value : Bool) -> Unit {
+pub fn PopStateEvent::set_cancel_bubble(
+  self : PopStateEvent,
+  value : Bool,
+) -> Unit {
   window_popstateevent_set_cancel_bubble(self, value)
 }
 
 ///|
-extern "js" fn window_popstateevent_stop_immediate_propagation(popstateevent_self : PopStateEvent) -> Unit =
+extern "js" fn window_popstateevent_stop_immediate_propagation(
+  popstateevent_self : PopStateEvent,
+) -> Unit =
   #| (popstateevent_self) => popstateevent_self.stopImmediatePropagation()
 
 ///|
 /// Calls `PopStateEvent.prototype.stopImmediatePropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PopStateEvent/stopImmediatePropagation
-pub fn PopStateEvent::stop_immediate_propagation(self : PopStateEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_popstateevent_stop_immediate_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn PopStateEvent::stop_immediate_propagation(
+  self : PopStateEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_popstateevent_stop_immediate_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_popstateevent_get_bubbles(popstateevent_self : PopStateEvent) -> Bool =
+extern "js" fn window_popstateevent_get_bubbles(
+  popstateevent_self : PopStateEvent,
+) -> Bool =
   #| (popstateevent_self) => popstateevent_self.bubbles
 
 ///|
@@ -4181,7 +6041,9 @@ pub fn PopStateEvent::bubbles(self : PopStateEvent) -> Bool {
 }
 
 ///|
-extern "js" fn window_popstateevent_get_cancelable(popstateevent_self : PopStateEvent) -> Bool =
+extern "js" fn window_popstateevent_get_cancelable(
+  popstateevent_self : PopStateEvent,
+) -> Bool =
   #| (popstateevent_self) => popstateevent_self.cancelable
 
 ///|
@@ -4192,7 +6054,9 @@ pub fn PopStateEvent::cancelable(self : PopStateEvent) -> Bool {
 }
 
 ///|
-extern "js" fn window_popstateevent_get_return_value(popstateevent_self : PopStateEvent) -> Bool =
+extern "js" fn window_popstateevent_get_return_value(
+  popstateevent_self : PopStateEvent,
+) -> Bool =
   #| (popstateevent_self) => popstateevent_self.returnValue
 
 ///|
@@ -4203,32 +6067,46 @@ pub fn PopStateEvent::return_value(self : PopStateEvent) -> Bool {
 }
 
 ///|
-extern "js" fn window_popstateevent_set_return_value(popstateevent_self : PopStateEvent, value : Bool) -> Unit =
+extern "js" fn window_popstateevent_set_return_value(
+  popstateevent_self : PopStateEvent,
+  value : Bool,
+) -> Unit =
   #| (popstateevent_self, value) => { popstateevent_self.returnValue = value; }
 
 ///|
 /// Sets `PopStateEvent.prototype.returnValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PopStateEvent/returnValue
-pub fn PopStateEvent::set_return_value(self : PopStateEvent, value : Bool) -> Unit {
+pub fn PopStateEvent::set_return_value(
+  self : PopStateEvent,
+  value : Bool,
+) -> Unit {
   window_popstateevent_set_return_value(self, value)
 }
 
 ///|
-extern "js" fn window_popstateevent_prevent_default(popstateevent_self : PopStateEvent) -> Unit =
+extern "js" fn window_popstateevent_prevent_default(
+  popstateevent_self : PopStateEvent,
+) -> Unit =
   #| (popstateevent_self) => popstateevent_self.preventDefault()
 
 ///|
 /// Calls `PopStateEvent.prototype.preventDefault()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PopStateEvent/preventDefault
-pub fn PopStateEvent::prevent_default(self : PopStateEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_popstateevent_prevent_default(self)
-    @JsRuntime.undefined()
-  }))
+pub fn PopStateEvent::prevent_default(
+  self : PopStateEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_popstateevent_prevent_default(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_popstateevent_get_default_prevented(popstateevent_self : PopStateEvent) -> Bool =
+extern "js" fn window_popstateevent_get_default_prevented(
+  popstateevent_self : PopStateEvent,
+) -> Bool =
   #| (popstateevent_self) => popstateevent_self.defaultPrevented
 
 ///|
@@ -4239,7 +6117,9 @@ pub fn PopStateEvent::default_prevented(self : PopStateEvent) -> Bool {
 }
 
 ///|
-extern "js" fn window_popstateevent_get_composed(popstateevent_self : PopStateEvent) -> Bool =
+extern "js" fn window_popstateevent_get_composed(
+  popstateevent_self : PopStateEvent,
+) -> Bool =
   #| (popstateevent_self) => popstateevent_self.composed
 
 ///|
@@ -4250,7 +6130,9 @@ pub fn PopStateEvent::composed(self : PopStateEvent) -> Bool {
 }
 
 ///|
-extern "js" fn window_popstateevent_get_is_trusted(popstateevent_self : PopStateEvent) -> Bool =
+extern "js" fn window_popstateevent_get_is_trusted(
+  popstateevent_self : PopStateEvent,
+) -> Bool =
   #| (popstateevent_self) => popstateevent_self.isTrusted
 
 ///|
@@ -4261,7 +6143,9 @@ pub fn PopStateEvent::is_trusted(self : PopStateEvent) -> Bool {
 }
 
 ///|
-extern "js" fn window_popstateevent_get_time_stamp(popstateevent_self : PopStateEvent) -> Double =
+extern "js" fn window_popstateevent_get_time_stamp(
+  popstateevent_self : PopStateEvent,
+) -> Double =
   #| (popstateevent_self) => popstateevent_self.timeStamp
 
 ///|
@@ -4272,17 +6156,34 @@ pub fn PopStateEvent::time_stamp(self : PopStateEvent) -> Double {
 }
 
 ///|
-extern "js" fn window_popstateevent_init_event(popstateevent_self : PopStateEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any) -> Unit =
+extern "js" fn window_popstateevent_init_event(
+  popstateevent_self : PopStateEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+) -> Unit =
   #| (popstateevent_self, type_, bubbles, cancelable) => popstateevent_self.initEvent(type_, bubbles, cancelable)
 
 ///|
 /// Calls `PopStateEvent.prototype.initEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PopStateEvent/initEvent
-pub fn PopStateEvent::init_event(self : PopStateEvent, type_ : String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_popstateevent_init_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable))
-    @JsRuntime.undefined()
-  }))
+pub fn PopStateEvent::init_event(
+  self : PopStateEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_popstateevent_init_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -4299,20 +6200,33 @@ pub fn VisualViewport::as_any(self : VisualViewport) -> @JsRuntime.Any = "%ident
 ///|
 /// `VisualViewport` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport
-pub impl @JsRuntime.JsValue for VisualViewport with as_any(self : VisualViewport) {
+pub impl @JsRuntime.JsValue for VisualViewport with fn as_any(
+  self : VisualViewport,
+) {
   self.as_any()
 }
 
 ///|
 /// Upcast to `EventTarget` (IDL inheritance).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport
-pub fn VisualViewport::as_event_target(self : VisualViewport) -> @Event.EventTarget = "%identity"
+pub fn VisualViewport::as_event_target(
+  self : VisualViewport,
+) -> @Event.EventTarget = "%identity"
 
 ///|
 /// Subscribe to `type_` events on this `VisualViewport` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport
-pub fn VisualViewport::on(self : VisualViewport, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {
-  self.as_event_target().on(
+pub fn VisualViewport::on(
+  self : VisualViewport,
+  type_ : String,
+  handler : (@Event.Event) -> Unit,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+) -> @JsRuntime.Subscription {
+  self
+  .as_event_target()
+  .on(
     type_,
     handler,
     once=once.unwrap_or(false),
@@ -4328,7 +6242,9 @@ extern "js" fn window_visualviewport_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof VisualViewport` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport
-pub fn[S : @JsRuntime.JsValue] VisualViewport::cast(value : S) -> VisualViewport? {
+pub fn[S : @JsRuntime.JsValue] VisualViewport::cast(
+  value : S,
+) -> VisualViewport? {
   let raw = value.as_any()
   if window_visualviewport_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -4338,7 +6254,9 @@ pub fn[S : @JsRuntime.JsValue] VisualViewport::cast(value : S) -> VisualViewport
 }
 
 ///|
-extern "js" fn window_visualviewport_get_offset_left(visualviewport_self : VisualViewport) -> Double =
+extern "js" fn window_visualviewport_get_offset_left(
+  visualviewport_self : VisualViewport,
+) -> Double =
   #| (visualviewport_self) => visualviewport_self.offsetLeft
 
 ///|
@@ -4349,7 +6267,9 @@ pub fn VisualViewport::offset_left(self : VisualViewport) -> Double {
 }
 
 ///|
-extern "js" fn window_visualviewport_get_offset_top(visualviewport_self : VisualViewport) -> Double =
+extern "js" fn window_visualviewport_get_offset_top(
+  visualviewport_self : VisualViewport,
+) -> Double =
   #| (visualviewport_self) => visualviewport_self.offsetTop
 
 ///|
@@ -4360,7 +6280,9 @@ pub fn VisualViewport::offset_top(self : VisualViewport) -> Double {
 }
 
 ///|
-extern "js" fn window_visualviewport_get_page_left(visualviewport_self : VisualViewport) -> Double =
+extern "js" fn window_visualviewport_get_page_left(
+  visualviewport_self : VisualViewport,
+) -> Double =
   #| (visualviewport_self) => visualviewport_self.pageLeft
 
 ///|
@@ -4371,7 +6293,9 @@ pub fn VisualViewport::page_left(self : VisualViewport) -> Double {
 }
 
 ///|
-extern "js" fn window_visualviewport_get_page_top(visualviewport_self : VisualViewport) -> Double =
+extern "js" fn window_visualviewport_get_page_top(
+  visualviewport_self : VisualViewport,
+) -> Double =
   #| (visualviewport_self) => visualviewport_self.pageTop
 
 ///|
@@ -4382,7 +6306,9 @@ pub fn VisualViewport::page_top(self : VisualViewport) -> Double {
 }
 
 ///|
-extern "js" fn window_visualviewport_get_width(visualviewport_self : VisualViewport) -> Double =
+extern "js" fn window_visualviewport_get_width(
+  visualviewport_self : VisualViewport,
+) -> Double =
   #| (visualviewport_self) => visualviewport_self.width
 
 ///|
@@ -4393,7 +6319,9 @@ pub fn VisualViewport::width(self : VisualViewport) -> Double {
 }
 
 ///|
-extern "js" fn window_visualviewport_get_height(visualviewport_self : VisualViewport) -> Double =
+extern "js" fn window_visualviewport_get_height(
+  visualviewport_self : VisualViewport,
+) -> Double =
   #| (visualviewport_self) => visualviewport_self.height
 
 ///|
@@ -4404,7 +6332,9 @@ pub fn VisualViewport::height(self : VisualViewport) -> Double {
 }
 
 ///|
-extern "js" fn window_visualviewport_get_scale(visualviewport_self : VisualViewport) -> Double =
+extern "js" fn window_visualviewport_get_scale(
+  visualviewport_self : VisualViewport,
+) -> Double =
   #| (visualviewport_self) => visualviewport_self.scale
 
 ///|
@@ -4415,40 +6345,66 @@ pub fn VisualViewport::scale(self : VisualViewport) -> Double {
 }
 
 ///|
-extern "js" fn window_visualviewport_set_onresize(visualviewport_self : VisualViewport, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_visualviewport_set_onresize(
+  visualviewport_self : VisualViewport,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (visualviewport_self, value) => { visualviewport_self.onresize = value; }
 
 ///|
 /// Sets `VisualViewport.prototype.onresize`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport/onresize
-pub fn VisualViewport::set_onresize(self : VisualViewport, value : (@Event.Event) -> Unit) -> Unit {
+pub fn VisualViewport::set_onresize(
+  self : VisualViewport,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_visualviewport_set_onresize(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_visualviewport_set_onscroll(visualviewport_self : VisualViewport, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_visualviewport_set_onscroll(
+  visualviewport_self : VisualViewport,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (visualviewport_self, value) => { visualviewport_self.onscroll = value; }
 
 ///|
 /// Sets `VisualViewport.prototype.onscroll`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport/onscroll
-pub fn VisualViewport::set_onscroll(self : VisualViewport, value : (@Event.Event) -> Unit) -> Unit {
+pub fn VisualViewport::set_onscroll(
+  self : VisualViewport,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_visualviewport_set_onscroll(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_visualviewport_set_onscrollend(visualviewport_self : VisualViewport, value : @JsRuntime.Any) -> Unit =
+extern "js" fn window_visualviewport_set_onscrollend(
+  visualviewport_self : VisualViewport,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (visualviewport_self, value) => { visualviewport_self.onscrollend = value; }
 
 ///|
 /// Sets `VisualViewport.prototype.onscrollend`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport/onscrollend
-pub fn VisualViewport::set_onscrollend(self : VisualViewport, value : (@Event.Event) -> Unit) -> Unit {
+pub fn VisualViewport::set_onscrollend(
+  self : VisualViewport,
+  value : (@Event.Event) -> Unit,
+) -> Unit {
   window_visualviewport_set_onscrollend(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn window_visualviewport_add_event_listener(visualviewport_self : VisualViewport, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn window_visualviewport_add_event_listener(
+  visualviewport_self : VisualViewport,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+  once : @JsRuntime.Any,
+  passive : @JsRuntime.Any,
+  signal : @JsRuntime.Any,
+) -> Unit =
   #| (visualviewport_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4461,15 +6417,38 @@ extern "js" fn window_visualviewport_add_event_listener(visualviewport_self : Vi
 ///|
 /// Calls `VisualViewport.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport/addEventListener
-pub fn VisualViewport::add_event_listener(self : VisualViewport, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_visualviewport_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
-    @JsRuntime.undefined()
-  }))
+pub fn VisualViewport::add_event_listener(
+  self : VisualViewport,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+  once? : Bool,
+  passive? : Bool,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_visualviewport_add_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+        @JsRuntime.from_option_undef(once),
+        @JsRuntime.from_option_undef(passive),
+        @JsRuntime.from_option_undef(signal),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_visualviewport_remove_event_listener(visualviewport_self : VisualViewport, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn window_visualviewport_remove_event_listener(
+  visualviewport_self : VisualViewport,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture : @JsRuntime.Any,
+) -> Unit =
   #| (visualviewport_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4479,22 +6458,44 @@ extern "js" fn window_visualviewport_remove_event_listener(visualviewport_self :
 ///|
 /// Calls `VisualViewport.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport/removeEventListener
-pub fn VisualViewport::remove_event_listener(self : VisualViewport, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_visualviewport_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
-    @JsRuntime.undefined()
-  }))
+pub fn VisualViewport::remove_event_listener(
+  self : VisualViewport,
+  type_ : String,
+  callback : @Event.EventListener,
+  capture? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_visualviewport_remove_event_listener(
+        self,
+        type_,
+        callback,
+        @JsRuntime.from_option_undef(capture),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_visualviewport_dispatch_event(visualviewport_self : VisualViewport, event : @Event.Event) -> Bool =
+extern "js" fn window_visualviewport_dispatch_event(
+  visualviewport_self : VisualViewport,
+  event : @Event.Event,
+) -> Bool =
   #| (visualviewport_self, event) => visualviewport_self.dispatchEvent(event)
 
 ///|
 /// Calls `VisualViewport.prototype.dispatchEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport/dispatchEvent
-pub fn VisualViewport::dispatch_event(self : VisualViewport, event : @Event.Event) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(window_visualviewport_dispatch_event(self, event)) }))
+pub fn VisualViewport::dispatch_event(
+  self : VisualViewport,
+  event : @Event.Event,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(window_visualviewport_dispatch_event(self, event))
+    }),
+  )
 }
 
 ///|
@@ -4511,7 +6512,9 @@ pub fn HashChangeEvent::as_any(self : HashChangeEvent) -> @JsRuntime.Any = "%ide
 ///|
 /// `HashChangeEvent` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HashChangeEvent
-pub impl @JsRuntime.JsValue for HashChangeEvent with as_any(self : HashChangeEvent) {
+pub impl @JsRuntime.JsValue for HashChangeEvent with fn as_any(
+  self : HashChangeEvent,
+) {
   self.as_any()
 }
 
@@ -4527,7 +6530,9 @@ extern "js" fn window_hashchangeevent_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof HashChangeEvent` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HashChangeEvent
-pub fn[S : @JsRuntime.JsValue] HashChangeEvent::cast(value : S) -> HashChangeEvent? {
+pub fn[S : @JsRuntime.JsValue] HashChangeEvent::cast(
+  value : S,
+) -> HashChangeEvent? {
   let raw = value.as_any()
   if window_hashchangeevent_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -4537,7 +6542,14 @@ pub fn[S : @JsRuntime.JsValue] HashChangeEvent::cast(value : S) -> HashChangeEve
 }
 
 ///|
-extern "js" fn window_hashchangeevent_new(type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, composed : @JsRuntime.Any, old_url : @JsRuntime.Any, new_url : @JsRuntime.Any) -> HashChangeEvent =
+extern "js" fn window_hashchangeevent_new(
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  composed : @JsRuntime.Any,
+  old_url : @JsRuntime.Any,
+  new_url : @JsRuntime.Any,
+) -> HashChangeEvent =
   #| (type_, bubbles, cancelable, composed, old_url, new_url) => {
   #|   let _i;
   #|   if (bubbles !== undefined) (_i || (_i = {})).bubbles = bubbles;
@@ -4552,13 +6564,35 @@ extern "js" fn window_hashchangeevent_new(type_ : String, bubbles : @JsRuntime.A
 /// Creates a `HashChangeEvent` (`new HashChangeEvent(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HashChangeEvent/HashChangeEvent
-pub fn HashChangeEvent::new(type_ : String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, old_url? : String, new_url? : String) -> HashChangeEvent raise @JsRuntime.JsError {
+pub fn HashChangeEvent::new(
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  composed? : Bool,
+  old_url? : String,
+  new_url? : String,
+) -> HashChangeEvent raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(window_hashchangeevent_new(type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(composed), @JsRuntime.from_option_undef(old_url), @JsRuntime.from_option_undef(new_url))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        window_hashchangeevent_new(
+          type_,
+          @JsRuntime.from_option_undef(bubbles),
+          @JsRuntime.from_option_undef(cancelable),
+          @JsRuntime.from_option_undef(composed),
+          @JsRuntime.from_option_undef(old_url),
+          @JsRuntime.from_option_undef(new_url),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_hashchangeevent_get_old_url(hashchangeevent_self : HashChangeEvent) -> String =
+extern "js" fn window_hashchangeevent_get_old_url(
+  hashchangeevent_self : HashChangeEvent,
+) -> String =
   #| (hashchangeevent_self) => hashchangeevent_self.oldURL
 
 ///|
@@ -4569,7 +6603,9 @@ pub fn HashChangeEvent::old_url(self : HashChangeEvent) -> String {
 }
 
 ///|
-extern "js" fn window_hashchangeevent_get_new_url(hashchangeevent_self : HashChangeEvent) -> String =
+extern "js" fn window_hashchangeevent_get_new_url(
+  hashchangeevent_self : HashChangeEvent,
+) -> String =
   #| (hashchangeevent_self) => hashchangeevent_self.newURL
 
 ///|
@@ -4580,7 +6616,9 @@ pub fn HashChangeEvent::new_url(self : HashChangeEvent) -> String {
 }
 
 ///|
-extern "js" fn window_hashchangeevent_get_type_(hashchangeevent_self : HashChangeEvent) -> String =
+extern "js" fn window_hashchangeevent_get_type_(
+  hashchangeevent_self : HashChangeEvent,
+) -> String =
   #| (hashchangeevent_self) => hashchangeevent_self.type
 
 ///|
@@ -4591,7 +6629,9 @@ pub fn HashChangeEvent::type_(self : HashChangeEvent) -> String {
 }
 
 ///|
-extern "js" fn window_hashchangeevent_get_target(hashchangeevent_self : HashChangeEvent) -> @JsRuntime.Any =
+extern "js" fn window_hashchangeevent_get_target(
+  hashchangeevent_self : HashChangeEvent,
+) -> @JsRuntime.Any =
   #| (hashchangeevent_self) => hashchangeevent_self.target
 
 ///|
@@ -4602,65 +6642,93 @@ pub fn HashChangeEvent::target(self : HashChangeEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn window_hashchangeevent_get_src_element(hashchangeevent_self : HashChangeEvent) -> @JsRuntime.Any =
+extern "js" fn window_hashchangeevent_get_src_element(
+  hashchangeevent_self : HashChangeEvent,
+) -> @JsRuntime.Any =
   #| (hashchangeevent_self) => hashchangeevent_self.srcElement
 
 ///|
 /// Reads `HashChangeEvent.prototype.srcElement`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HashChangeEvent/srcElement
-pub fn HashChangeEvent::src_element(self : HashChangeEvent) -> @Event.EventTarget? {
+pub fn HashChangeEvent::src_element(
+  self : HashChangeEvent,
+) -> @Event.EventTarget? {
   @JsRuntime.identity_option(window_hashchangeevent_get_src_element(self))
 }
 
 ///|
-extern "js" fn window_hashchangeevent_get_current_target(hashchangeevent_self : HashChangeEvent) -> @JsRuntime.Any =
+extern "js" fn window_hashchangeevent_get_current_target(
+  hashchangeevent_self : HashChangeEvent,
+) -> @JsRuntime.Any =
   #| (hashchangeevent_self) => hashchangeevent_self.currentTarget
 
 ///|
 /// Reads `HashChangeEvent.prototype.currentTarget`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HashChangeEvent/currentTarget
-pub fn HashChangeEvent::current_target(self : HashChangeEvent) -> @Event.EventTarget? {
+pub fn HashChangeEvent::current_target(
+  self : HashChangeEvent,
+) -> @Event.EventTarget? {
   @JsRuntime.identity_option(window_hashchangeevent_get_current_target(self))
 }
 
 ///|
-extern "js" fn window_hashchangeevent_composed_path(hashchangeevent_self : HashChangeEvent) -> FixedArray[@Event.EventTarget] =
+extern "js" fn window_hashchangeevent_composed_path(
+  hashchangeevent_self : HashChangeEvent,
+) -> FixedArray[@Event.EventTarget] =
   #| (hashchangeevent_self) => hashchangeevent_self.composedPath()
 
 ///|
 /// Calls `HashChangeEvent.prototype.composedPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HashChangeEvent/composedPath
-pub fn HashChangeEvent::composed_path(self : HashChangeEvent) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(window_hashchangeevent_composed_path(self)) })))
+pub fn HashChangeEvent::composed_path(
+  self : HashChangeEvent,
+) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(window_hashchangeevent_composed_path(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn window_hashchangeevent_get_event_phase(hashchangeevent_self : HashChangeEvent) -> @JsRuntime.Any =
+extern "js" fn window_hashchangeevent_get_event_phase(
+  hashchangeevent_self : HashChangeEvent,
+) -> @JsRuntime.Any =
   #| (hashchangeevent_self) => ((hashchangeevent_self.eventPhase) | 0)
 
 ///|
 /// Reads `HashChangeEvent.prototype.eventPhase`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HashChangeEvent/eventPhase
-pub fn HashChangeEvent::event_phase(self : HashChangeEvent) -> Int {
+pub fn HashChangeEvent::event_phase(self : HashChangeEvent) -> Int32 {
   @JsRuntime.to_int32(window_hashchangeevent_get_event_phase(self))
 }
 
 ///|
-extern "js" fn window_hashchangeevent_stop_propagation(hashchangeevent_self : HashChangeEvent) -> Unit =
+extern "js" fn window_hashchangeevent_stop_propagation(
+  hashchangeevent_self : HashChangeEvent,
+) -> Unit =
   #| (hashchangeevent_self) => hashchangeevent_self.stopPropagation()
 
 ///|
 /// Calls `HashChangeEvent.prototype.stopPropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HashChangeEvent/stopPropagation
-pub fn HashChangeEvent::stop_propagation(self : HashChangeEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_hashchangeevent_stop_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn HashChangeEvent::stop_propagation(
+  self : HashChangeEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_hashchangeevent_stop_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_hashchangeevent_get_cancel_bubble(hashchangeevent_self : HashChangeEvent) -> Bool =
+extern "js" fn window_hashchangeevent_get_cancel_bubble(
+  hashchangeevent_self : HashChangeEvent,
+) -> Bool =
   #| (hashchangeevent_self) => hashchangeevent_self.cancelBubble
 
 ///|
@@ -4671,32 +6739,46 @@ pub fn HashChangeEvent::cancel_bubble(self : HashChangeEvent) -> Bool {
 }
 
 ///|
-extern "js" fn window_hashchangeevent_set_cancel_bubble(hashchangeevent_self : HashChangeEvent, value : Bool) -> Unit =
+extern "js" fn window_hashchangeevent_set_cancel_bubble(
+  hashchangeevent_self : HashChangeEvent,
+  value : Bool,
+) -> Unit =
   #| (hashchangeevent_self, value) => { hashchangeevent_self.cancelBubble = value; }
 
 ///|
 /// Sets `HashChangeEvent.prototype.cancelBubble`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HashChangeEvent/cancelBubble
-pub fn HashChangeEvent::set_cancel_bubble(self : HashChangeEvent, value : Bool) -> Unit {
+pub fn HashChangeEvent::set_cancel_bubble(
+  self : HashChangeEvent,
+  value : Bool,
+) -> Unit {
   window_hashchangeevent_set_cancel_bubble(self, value)
 }
 
 ///|
-extern "js" fn window_hashchangeevent_stop_immediate_propagation(hashchangeevent_self : HashChangeEvent) -> Unit =
+extern "js" fn window_hashchangeevent_stop_immediate_propagation(
+  hashchangeevent_self : HashChangeEvent,
+) -> Unit =
   #| (hashchangeevent_self) => hashchangeevent_self.stopImmediatePropagation()
 
 ///|
 /// Calls `HashChangeEvent.prototype.stopImmediatePropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HashChangeEvent/stopImmediatePropagation
-pub fn HashChangeEvent::stop_immediate_propagation(self : HashChangeEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_hashchangeevent_stop_immediate_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn HashChangeEvent::stop_immediate_propagation(
+  self : HashChangeEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_hashchangeevent_stop_immediate_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_hashchangeevent_get_bubbles(hashchangeevent_self : HashChangeEvent) -> Bool =
+extern "js" fn window_hashchangeevent_get_bubbles(
+  hashchangeevent_self : HashChangeEvent,
+) -> Bool =
   #| (hashchangeevent_self) => hashchangeevent_self.bubbles
 
 ///|
@@ -4707,7 +6789,9 @@ pub fn HashChangeEvent::bubbles(self : HashChangeEvent) -> Bool {
 }
 
 ///|
-extern "js" fn window_hashchangeevent_get_cancelable(hashchangeevent_self : HashChangeEvent) -> Bool =
+extern "js" fn window_hashchangeevent_get_cancelable(
+  hashchangeevent_self : HashChangeEvent,
+) -> Bool =
   #| (hashchangeevent_self) => hashchangeevent_self.cancelable
 
 ///|
@@ -4718,7 +6802,9 @@ pub fn HashChangeEvent::cancelable(self : HashChangeEvent) -> Bool {
 }
 
 ///|
-extern "js" fn window_hashchangeevent_get_return_value(hashchangeevent_self : HashChangeEvent) -> Bool =
+extern "js" fn window_hashchangeevent_get_return_value(
+  hashchangeevent_self : HashChangeEvent,
+) -> Bool =
   #| (hashchangeevent_self) => hashchangeevent_self.returnValue
 
 ///|
@@ -4729,32 +6815,46 @@ pub fn HashChangeEvent::return_value(self : HashChangeEvent) -> Bool {
 }
 
 ///|
-extern "js" fn window_hashchangeevent_set_return_value(hashchangeevent_self : HashChangeEvent, value : Bool) -> Unit =
+extern "js" fn window_hashchangeevent_set_return_value(
+  hashchangeevent_self : HashChangeEvent,
+  value : Bool,
+) -> Unit =
   #| (hashchangeevent_self, value) => { hashchangeevent_self.returnValue = value; }
 
 ///|
 /// Sets `HashChangeEvent.prototype.returnValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HashChangeEvent/returnValue
-pub fn HashChangeEvent::set_return_value(self : HashChangeEvent, value : Bool) -> Unit {
+pub fn HashChangeEvent::set_return_value(
+  self : HashChangeEvent,
+  value : Bool,
+) -> Unit {
   window_hashchangeevent_set_return_value(self, value)
 }
 
 ///|
-extern "js" fn window_hashchangeevent_prevent_default(hashchangeevent_self : HashChangeEvent) -> Unit =
+extern "js" fn window_hashchangeevent_prevent_default(
+  hashchangeevent_self : HashChangeEvent,
+) -> Unit =
   #| (hashchangeevent_self) => hashchangeevent_self.preventDefault()
 
 ///|
 /// Calls `HashChangeEvent.prototype.preventDefault()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HashChangeEvent/preventDefault
-pub fn HashChangeEvent::prevent_default(self : HashChangeEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_hashchangeevent_prevent_default(self)
-    @JsRuntime.undefined()
-  }))
+pub fn HashChangeEvent::prevent_default(
+  self : HashChangeEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_hashchangeevent_prevent_default(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_hashchangeevent_get_default_prevented(hashchangeevent_self : HashChangeEvent) -> Bool =
+extern "js" fn window_hashchangeevent_get_default_prevented(
+  hashchangeevent_self : HashChangeEvent,
+) -> Bool =
   #| (hashchangeevent_self) => hashchangeevent_self.defaultPrevented
 
 ///|
@@ -4765,7 +6865,9 @@ pub fn HashChangeEvent::default_prevented(self : HashChangeEvent) -> Bool {
 }
 
 ///|
-extern "js" fn window_hashchangeevent_get_composed(hashchangeevent_self : HashChangeEvent) -> Bool =
+extern "js" fn window_hashchangeevent_get_composed(
+  hashchangeevent_self : HashChangeEvent,
+) -> Bool =
   #| (hashchangeevent_self) => hashchangeevent_self.composed
 
 ///|
@@ -4776,7 +6878,9 @@ pub fn HashChangeEvent::composed(self : HashChangeEvent) -> Bool {
 }
 
 ///|
-extern "js" fn window_hashchangeevent_get_is_trusted(hashchangeevent_self : HashChangeEvent) -> Bool =
+extern "js" fn window_hashchangeevent_get_is_trusted(
+  hashchangeevent_self : HashChangeEvent,
+) -> Bool =
   #| (hashchangeevent_self) => hashchangeevent_self.isTrusted
 
 ///|
@@ -4787,7 +6891,9 @@ pub fn HashChangeEvent::is_trusted(self : HashChangeEvent) -> Bool {
 }
 
 ///|
-extern "js" fn window_hashchangeevent_get_time_stamp(hashchangeevent_self : HashChangeEvent) -> Double =
+extern "js" fn window_hashchangeevent_get_time_stamp(
+  hashchangeevent_self : HashChangeEvent,
+) -> Double =
   #| (hashchangeevent_self) => hashchangeevent_self.timeStamp
 
 ///|
@@ -4798,17 +6904,34 @@ pub fn HashChangeEvent::time_stamp(self : HashChangeEvent) -> Double {
 }
 
 ///|
-extern "js" fn window_hashchangeevent_init_event(hashchangeevent_self : HashChangeEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any) -> Unit =
+extern "js" fn window_hashchangeevent_init_event(
+  hashchangeevent_self : HashChangeEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+) -> Unit =
   #| (hashchangeevent_self, type_, bubbles, cancelable) => hashchangeevent_self.initEvent(type_, bubbles, cancelable)
 
 ///|
 /// Calls `HashChangeEvent.prototype.initEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HashChangeEvent/initEvent
-pub fn HashChangeEvent::init_event(self : HashChangeEvent, type_ : String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_hashchangeevent_init_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable))
-    @JsRuntime.undefined()
-  }))
+pub fn HashChangeEvent::init_event(
+  self : HashChangeEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_hashchangeevent_init_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -4820,12 +6943,16 @@ pub type CustomElementRegistry
 ///|
 /// View this `CustomElementRegistry` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CustomElementRegistry
-pub fn CustomElementRegistry::as_any(self : CustomElementRegistry) -> @JsRuntime.Any = "%identity"
+pub fn CustomElementRegistry::as_any(
+  self : CustomElementRegistry,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `CustomElementRegistry` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CustomElementRegistry
-pub impl @JsRuntime.JsValue for CustomElementRegistry with as_any(self : CustomElementRegistry) {
+pub impl @JsRuntime.JsValue for CustomElementRegistry with fn as_any(
+  self : CustomElementRegistry,
+) {
   self.as_any()
 }
 
@@ -4836,7 +6963,9 @@ extern "js" fn window_customelementregistry_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof CustomElementRegistry` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CustomElementRegistry
-pub fn[S : @JsRuntime.JsValue] CustomElementRegistry::cast(value : S) -> CustomElementRegistry? {
+pub fn[S : @JsRuntime.JsValue] CustomElementRegistry::cast(
+  value : S,
+) -> CustomElementRegistry? {
   let raw = value.as_any()
   if window_customelementregistry_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -4855,11 +6984,20 @@ extern "js" fn window_customelementregistry_new() -> CustomElementRegistry =
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CustomElementRegistry/CustomElementRegistry
 pub fn CustomElementRegistry::new() -> CustomElementRegistry raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(window_customelementregistry_new()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(window_customelementregistry_new())
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_customelementregistry_define_(customelementregistry_self : CustomElementRegistry, name : String, constructor_ : @JsRuntime.Any, extends : @JsRuntime.Any) -> Unit =
+extern "js" fn window_customelementregistry_define_(
+  customelementregistry_self : CustomElementRegistry,
+  name : String,
+  constructor_ : @JsRuntime.Any,
+  extends : @JsRuntime.Any,
+) -> Unit =
   #| (customelementregistry_self, name, constructor_, extends) => {
   #|   let _i;
   #|   if (extends !== undefined) (_i || (_i = {})).extends = extends;
@@ -4869,72 +7007,132 @@ extern "js" fn window_customelementregistry_define_(customelementregistry_self :
 ///|
 /// Calls `CustomElementRegistry.prototype.define()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CustomElementRegistry/define
-pub fn CustomElementRegistry::define_(self : CustomElementRegistry, name : String, constructor_ : @JsRuntime.Any, extends? : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_customelementregistry_define_(self, name, constructor_, @JsRuntime.from_option_undef(extends))
-    @JsRuntime.undefined()
-  }))
+pub fn CustomElementRegistry::define_(
+  self : CustomElementRegistry,
+  name : String,
+  constructor_ : @JsRuntime.Any,
+  extends? : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_customelementregistry_define_(
+        self,
+        name,
+        constructor_,
+        @JsRuntime.from_option_undef(extends),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_customelementregistry_get(customelementregistry_self : CustomElementRegistry, name : String) -> @JsRuntime.Any =
+extern "js" fn window_customelementregistry_get(
+  customelementregistry_self : CustomElementRegistry,
+  name : String,
+) -> @JsRuntime.Any =
   #| (customelementregistry_self, name) => customelementregistry_self.get(name)
 
 ///|
 /// Calls `CustomElementRegistry.prototype.get()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CustomElementRegistry/get
-pub fn CustomElementRegistry::get(self : CustomElementRegistry, name : String) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(window_customelementregistry_get(self, name)) }))
+pub fn CustomElementRegistry::get(
+  self : CustomElementRegistry,
+  name : String,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(window_customelementregistry_get(self, name))
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_customelementregistry_get_name(customelementregistry_self : CustomElementRegistry, constructor_ : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn window_customelementregistry_get_name(
+  customelementregistry_self : CustomElementRegistry,
+  constructor_ : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (customelementregistry_self, constructor_) => customelementregistry_self.getName(constructor_)
 
 ///|
 /// Calls `CustomElementRegistry.prototype.getName()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CustomElementRegistry/getName
-pub fn CustomElementRegistry::get_name(self : CustomElementRegistry, constructor_ : @JsRuntime.Any) -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(window_customelementregistry_get_name(self, constructor_)) })))
+pub fn CustomElementRegistry::get_name(
+  self : CustomElementRegistry,
+  constructor_ : @JsRuntime.Any,
+) -> String? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          window_customelementregistry_get_name(self, constructor_),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn window_customelementregistry_when_defined(customelementregistry_self : CustomElementRegistry, name : String) -> @JsRuntime.Promise[@JsRuntime.Any] =
+extern "js" fn window_customelementregistry_when_defined(
+  customelementregistry_self : CustomElementRegistry,
+  name : String,
+) -> @JsRuntime.Promise[@JsRuntime.Any] =
   #| (customelementregistry_self, name) => customelementregistry_self.whenDefined(name)
 
 ///|
 /// Calls `CustomElementRegistry.prototype.whenDefined()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CustomElementRegistry/whenDefined
-pub async fn CustomElementRegistry::when_defined(self : CustomElementRegistry, name : String) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { window_customelementregistry_when_defined(self, name) }).wait()
+pub async fn CustomElementRegistry::when_defined(
+  self : CustomElementRegistry,
+  name : String,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    window_customelementregistry_when_defined(self, name)
+  }).wait()
 }
 
 ///|
-extern "js" fn window_customelementregistry_upgrade(customelementregistry_self : CustomElementRegistry, root : @Dom.Node) -> Unit =
+extern "js" fn window_customelementregistry_upgrade(
+  customelementregistry_self : CustomElementRegistry,
+  root : @Dom.Node,
+) -> Unit =
   #| (customelementregistry_self, root) => customelementregistry_self.upgrade(root)
 
 ///|
 /// Calls `CustomElementRegistry.prototype.upgrade()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CustomElementRegistry/upgrade
-pub fn CustomElementRegistry::upgrade(self : CustomElementRegistry, root : @Dom.Node) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_customelementregistry_upgrade(self, root)
-    @JsRuntime.undefined()
-  }))
+pub fn CustomElementRegistry::upgrade(
+  self : CustomElementRegistry,
+  root : @Dom.Node,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_customelementregistry_upgrade(self, root)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn window_customelementregistry_initialize(customelementregistry_self : CustomElementRegistry, root : @Dom.Node) -> Unit =
+extern "js" fn window_customelementregistry_initialize(
+  customelementregistry_self : CustomElementRegistry,
+  root : @Dom.Node,
+) -> Unit =
   #| (customelementregistry_self, root) => customelementregistry_self.initialize(root)
 
 ///|
 /// Calls `CustomElementRegistry.prototype.initialize()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CustomElementRegistry/initialize
-pub fn CustomElementRegistry::initialize(self : CustomElementRegistry, root : @Dom.Node) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    window_customelementregistry_initialize(self, root)
-    @JsRuntime.undefined()
-  }))
+pub fn CustomElementRegistry::initialize(
+  self : CustomElementRegistry,
+  root : @Dom.Node,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      window_customelementregistry_initialize(self, root)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -4954,9 +7152,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_probe() {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "Window is not available on this JavaScript host",
+      "NotSupportedError", "Window is not available on this JavaScript host",
     )
   }
 }
-

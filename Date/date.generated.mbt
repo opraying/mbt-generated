@@ -14,7 +14,7 @@ pub fn Date::as_any(self : Date) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Date` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date
-pub impl @JsRuntime.JsValue for Date with as_any(self : Date) {
+pub impl @JsRuntime.JsValue for Date with fn as_any(self : Date) {
   self.as_any()
 }
 
@@ -42,7 +42,9 @@ extern "js" fn date_date_new() -> Date =
 /// Creates a `Date` (`new Date(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date
 pub fn Date::new() -> Date raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(date_date_new()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(date_date_new()) }),
+  )
 }
 
 ///|
@@ -53,7 +55,9 @@ extern "js" fn date_date_now() -> Double =
 /// Calls `Date.now()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now
 pub fn Date::now() -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(date_date_now()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(date_date_now()) }),
+  )
 }
 
 ///|
@@ -64,7 +68,9 @@ extern "js" fn date_date_get_time(date_self : Date) -> Double =
 /// Calls `Date.prototype.getTime()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getTime
 pub fn Date::get_time(self : Date) -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(date_date_get_time(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(date_date_get_time(self)) }),
+  )
 }
 
 ///|
@@ -75,7 +81,11 @@ extern "js" fn date_date_to_iso_string(date_self : Date) -> String =
 /// Calls `Date.prototype.toISOString()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString
 pub fn Date::to_iso_string(self : Date) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(date_date_to_iso_string(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(date_date_to_iso_string(self))
+    }),
+  )
 }
 
 ///|
@@ -86,7 +96,11 @@ extern "js" fn date_date_to_utc_string(date_self : Date) -> String =
 /// Calls `Date.prototype.toUTCString()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toUTCString
 pub fn Date::to_utc_string(self : Date) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(date_date_to_utc_string(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(date_date_to_utc_string(self))
+    }),
+  )
 }
 
 ///|
@@ -97,7 +111,9 @@ extern "js" fn date_date_parse(date_string : String) -> Double =
 /// Calls `Date.parse()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse
 pub fn Date::parse(date_string : String) -> Double raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(date_date_parse(date_string)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(date_date_parse(date_string)) }),
+  )
 }
 
 ///|
@@ -107,8 +123,14 @@ extern "js" fn date_date_get_full_year(date_self : Date) -> @JsRuntime.Any =
 ///|
 /// Calls `Date.prototype.getFullYear()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getFullYear
-pub fn Date::get_full_year(self : Date) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(date_date_get_full_year(self)) })))
+pub fn Date::get_full_year(self : Date) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(date_date_get_full_year(self))
+      }),
+    ),
+  )
 }
 
 ///|
@@ -118,8 +140,12 @@ extern "js" fn date_date_get_month(date_self : Date) -> @JsRuntime.Any =
 ///|
 /// Calls `Date.prototype.getMonth()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getMonth
-pub fn Date::get_month(self : Date) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(date_date_get_month(self)) })))
+pub fn Date::get_month(self : Date) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() { @JsRuntime.as_any(date_date_get_month(self)) }),
+    ),
+  )
 }
 
 ///|
@@ -129,8 +155,12 @@ extern "js" fn date_date_get_date(date_self : Date) -> @JsRuntime.Any =
 ///|
 /// Calls `Date.prototype.getDate()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getDate
-pub fn Date::get_date(self : Date) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(date_date_get_date(self)) })))
+pub fn Date::get_date(self : Date) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() { @JsRuntime.as_any(date_date_get_date(self)) }),
+    ),
+  )
 }
 
 ///|
@@ -141,7 +171,9 @@ extern "js" fn date_date_to_json(date_self : Date) -> String =
 /// Calls `Date.prototype.toJSON()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toJSON
 pub fn Date::to_json(self : Date) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(date_date_to_json(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(date_date_to_json(self)) }),
+  )
 }
 
 ///|
@@ -152,7 +184,9 @@ extern "js" fn date_date_to_string(date_self : Date) -> String =
 /// Calls `Date.prototype.toString()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toString
 pub fn Date::to_string(self : Date) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(date_date_to_string(self)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(date_date_to_string(self)) }),
+  )
 }
 
 ///|
@@ -162,8 +196,12 @@ extern "js" fn date_date_get_hours(date_self : Date) -> @JsRuntime.Any =
 ///|
 /// Calls `Date.prototype.getHours()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getHours
-pub fn Date::get_hours(self : Date) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(date_date_get_hours(self)) })))
+pub fn Date::get_hours(self : Date) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() { @JsRuntime.as_any(date_date_get_hours(self)) }),
+    ),
+  )
 }
 
 ///|
@@ -173,8 +211,14 @@ extern "js" fn date_date_get_minutes(date_self : Date) -> @JsRuntime.Any =
 ///|
 /// Calls `Date.prototype.getMinutes()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getMinutes
-pub fn Date::get_minutes(self : Date) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(date_date_get_minutes(self)) })))
+pub fn Date::get_minutes(self : Date) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(date_date_get_minutes(self))
+      }),
+    ),
+  )
 }
 
 ///|
@@ -184,7 +228,12 @@ extern "js" fn date_date_get_seconds(date_self : Date) -> @JsRuntime.Any =
 ///|
 /// Calls `Date.prototype.getSeconds()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getSeconds
-pub fn Date::get_seconds(self : Date) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(date_date_get_seconds(self)) })))
+pub fn Date::get_seconds(self : Date) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(date_date_get_seconds(self))
+      }),
+    ),
+  )
 }
-

@@ -23,7 +23,7 @@ pub extend ResizeObserverBoxOptions with @debug.Debug::{to_repr}
 ///|
 /// Format `ResizeObserverBoxOptions` as its WebIDL string.
 /// Docs: https://w3c.github.io/IntersectionObserver/
-pub impl Show for ResizeObserverBoxOptions with output(self, logger) {
+pub impl Show for ResizeObserverBoxOptions with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -35,7 +35,9 @@ pub extend ResizeObserverBoxOptions with Show::{output}
 ///|
 /// Convert `ResizeObserverBoxOptions` to its JavaScript string value.
 /// Docs: https://w3c.github.io/IntersectionObserver/
-pub fn ResizeObserverBoxOptions::to_string(self : ResizeObserverBoxOptions) -> String {
+pub fn ResizeObserverBoxOptions::to_string(
+  self : ResizeObserverBoxOptions,
+) -> String {
   match self {
     BorderBox => "border-box"
     ContentBox => "content-box"
@@ -46,7 +48,9 @@ pub fn ResizeObserverBoxOptions::to_string(self : ResizeObserverBoxOptions) -> S
 ///|
 /// Parse `ResizeObserverBoxOptions` from its JavaScript string value.
 /// Docs: https://w3c.github.io/IntersectionObserver/
-pub fn ResizeObserverBoxOptions::from_string(s : String) -> ResizeObserverBoxOptions? {
+pub fn ResizeObserverBoxOptions::from_string(
+  s : String,
+) -> ResizeObserverBoxOptions? {
   match s {
     "border-box" => Some(BorderBox)
     "content-box" => Some(ContentBox)
@@ -69,7 +73,9 @@ pub fn ResizeObserver::as_any(self : ResizeObserver) -> @JsRuntime.Any = "%ident
 ///|
 /// `ResizeObserver` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver
-pub impl @JsRuntime.JsValue for ResizeObserver with as_any(self : ResizeObserver) {
+pub impl @JsRuntime.JsValue for ResizeObserver with fn as_any(
+  self : ResizeObserver,
+) {
   self.as_any()
 }
 
@@ -80,7 +86,9 @@ extern "js" fn observer_resizeobserver_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof ResizeObserver` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver
-pub fn[S : @JsRuntime.JsValue] ResizeObserver::cast(value : S) -> ResizeObserver? {
+pub fn[S : @JsRuntime.JsValue] ResizeObserver::cast(
+  value : S,
+) -> ResizeObserver? {
   let raw = value.as_any()
   if observer_resizeobserver_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -90,20 +98,32 @@ pub fn[S : @JsRuntime.JsValue] ResizeObserver::cast(value : S) -> ResizeObserver
 }
 
 ///|
-extern "js" fn observer_resizeobserver_new(callback : @JsRuntime.Any) -> ResizeObserver =
+extern "js" fn observer_resizeobserver_new(
+  callback : @JsRuntime.Any,
+) -> ResizeObserver =
   #| (callback) => new ResizeObserver(callback)
 
 ///|
 /// Creates a `ResizeObserver` (`new ResizeObserver(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver/ResizeObserver
-pub fn ResizeObserver::new(callback : @JsRuntime.Any) -> ResizeObserver raise @JsRuntime.JsError {
+pub fn ResizeObserver::new(
+  callback : @JsRuntime.Any,
+) -> ResizeObserver raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(observer_resizeobserver_new(callback)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(observer_resizeobserver_new(callback))
+    }),
+  )
 }
 
 ///|
-extern "js" fn observer_resizeobserver_observe(resizeobserver_self : ResizeObserver, target : @Dom.Element, box : @JsRuntime.Any) -> Unit =
+extern "js" fn observer_resizeobserver_observe(
+  resizeobserver_self : ResizeObserver,
+  target : @Dom.Element,
+  box : @JsRuntime.Any,
+) -> Unit =
   #| (resizeobserver_self, target, box) => {
   #|   let _i;
   #|   if (box !== undefined) (_i || (_i = {})).box = box;
@@ -113,39 +133,63 @@ extern "js" fn observer_resizeobserver_observe(resizeobserver_self : ResizeObser
 ///|
 /// Calls `ResizeObserver.prototype.observe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver/observe
-pub fn ResizeObserver::observe(self : ResizeObserver, target : @Dom.Element, box? : ResizeObserverBoxOptions) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    observer_resizeobserver_observe(self, target, @JsRuntime.from_option_undef(box.map(fn(v) { v.to_string() })))
-    @JsRuntime.undefined()
-  }))
+pub fn ResizeObserver::observe(
+  self : ResizeObserver,
+  target : @Dom.Element,
+  box? : ResizeObserverBoxOptions,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      observer_resizeobserver_observe(
+        self,
+        target,
+        @JsRuntime.from_option_undef(box.map(fn(v) { v.to_string() })),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn observer_resizeobserver_unobserve(resizeobserver_self : ResizeObserver, target : @Dom.Element) -> Unit =
+extern "js" fn observer_resizeobserver_unobserve(
+  resizeobserver_self : ResizeObserver,
+  target : @Dom.Element,
+) -> Unit =
   #| (resizeobserver_self, target) => resizeobserver_self.unobserve(target)
 
 ///|
 /// Calls `ResizeObserver.prototype.unobserve()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver/unobserve
-pub fn ResizeObserver::unobserve(self : ResizeObserver, target : @Dom.Element) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    observer_resizeobserver_unobserve(self, target)
-    @JsRuntime.undefined()
-  }))
+pub fn ResizeObserver::unobserve(
+  self : ResizeObserver,
+  target : @Dom.Element,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      observer_resizeobserver_unobserve(self, target)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn observer_resizeobserver_disconnect(resizeobserver_self : ResizeObserver) -> Unit =
+extern "js" fn observer_resizeobserver_disconnect(
+  resizeobserver_self : ResizeObserver,
+) -> Unit =
   #| (resizeobserver_self) => resizeobserver_self.disconnect()
 
 ///|
 /// Calls `ResizeObserver.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver/disconnect
-pub fn ResizeObserver::disconnect(self : ResizeObserver) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    observer_resizeobserver_disconnect(self)
-    @JsRuntime.undefined()
-  }))
+pub fn ResizeObserver::disconnect(
+  self : ResizeObserver,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      observer_resizeobserver_disconnect(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -162,7 +206,9 @@ pub fn ResizeObserverSize::as_any(self : ResizeObserverSize) -> @JsRuntime.Any =
 ///|
 /// `ResizeObserverSize` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverSize
-pub impl @JsRuntime.JsValue for ResizeObserverSize with as_any(self : ResizeObserverSize) {
+pub impl @JsRuntime.JsValue for ResizeObserverSize with fn as_any(
+  self : ResizeObserverSize,
+) {
   self.as_any()
 }
 
@@ -173,7 +219,9 @@ extern "js" fn observer_resizeobserversize_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof ResizeObserverSize` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverSize
-pub fn[S : @JsRuntime.JsValue] ResizeObserverSize::cast(value : S) -> ResizeObserverSize? {
+pub fn[S : @JsRuntime.JsValue] ResizeObserverSize::cast(
+  value : S,
+) -> ResizeObserverSize? {
   let raw = value.as_any()
   if observer_resizeobserversize_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -183,7 +231,9 @@ pub fn[S : @JsRuntime.JsValue] ResizeObserverSize::cast(value : S) -> ResizeObse
 }
 
 ///|
-extern "js" fn observer_resizeobserversize_get_inline_size(resizeobserversize_self : ResizeObserverSize) -> Double =
+extern "js" fn observer_resizeobserversize_get_inline_size(
+  resizeobserversize_self : ResizeObserverSize,
+) -> Double =
   #| (resizeobserversize_self) => resizeobserversize_self.inlineSize
 
 ///|
@@ -194,7 +244,9 @@ pub fn ResizeObserverSize::inline_size(self : ResizeObserverSize) -> Double {
 }
 
 ///|
-extern "js" fn observer_resizeobserversize_get_block_size(resizeobserversize_self : ResizeObserverSize) -> Double =
+extern "js" fn observer_resizeobserversize_get_block_size(
+  resizeobserversize_self : ResizeObserverSize,
+) -> Double =
   #| (resizeobserversize_self) => resizeobserversize_self.blockSize
 
 ///|
@@ -213,12 +265,16 @@ pub type ResizeObserverEntry
 ///|
 /// View this `ResizeObserverEntry` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry
-pub fn ResizeObserverEntry::as_any(self : ResizeObserverEntry) -> @JsRuntime.Any = "%identity"
+pub fn ResizeObserverEntry::as_any(
+  self : ResizeObserverEntry,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `ResizeObserverEntry` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry
-pub impl @JsRuntime.JsValue for ResizeObserverEntry with as_any(self : ResizeObserverEntry) {
+pub impl @JsRuntime.JsValue for ResizeObserverEntry with fn as_any(
+  self : ResizeObserverEntry,
+) {
   self.as_any()
 }
 
@@ -229,7 +285,9 @@ extern "js" fn observer_resizeobserverentry_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof ResizeObserverEntry` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry
-pub fn[S : @JsRuntime.JsValue] ResizeObserverEntry::cast(value : S) -> ResizeObserverEntry? {
+pub fn[S : @JsRuntime.JsValue] ResizeObserverEntry::cast(
+  value : S,
+) -> ResizeObserverEntry? {
   let raw = value.as_any()
   if observer_resizeobserverentry_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -239,7 +297,9 @@ pub fn[S : @JsRuntime.JsValue] ResizeObserverEntry::cast(value : S) -> ResizeObs
 }
 
 ///|
-extern "js" fn observer_resizeobserverentry_get_target(resizeobserverentry_self : ResizeObserverEntry) -> @Dom.Element =
+extern "js" fn observer_resizeobserverentry_get_target(
+  resizeobserverentry_self : ResizeObserverEntry,
+) -> @Dom.Element =
   #| (resizeobserverentry_self) => resizeobserverentry_self.target
 
 ///|
@@ -250,47 +310,69 @@ pub fn ResizeObserverEntry::target(self : ResizeObserverEntry) -> @Dom.Element {
 }
 
 ///|
-extern "js" fn observer_resizeobserverentry_get_content_rect(resizeobserverentry_self : ResizeObserverEntry) -> @Geometry.DOMRectReadOnly =
+extern "js" fn observer_resizeobserverentry_get_content_rect(
+  resizeobserverentry_self : ResizeObserverEntry,
+) -> @Geometry.DOMRectReadOnly =
   #| (resizeobserverentry_self) => resizeobserverentry_self.contentRect
 
 ///|
 /// Reads `ResizeObserverEntry.prototype.contentRect`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry/contentRect
-pub fn ResizeObserverEntry::content_rect(self : ResizeObserverEntry) -> @Geometry.DOMRectReadOnly {
+pub fn ResizeObserverEntry::content_rect(
+  self : ResizeObserverEntry,
+) -> @Geometry.DOMRectReadOnly {
   observer_resizeobserverentry_get_content_rect(self)
 }
 
 ///|
-extern "js" fn observer_resizeobserverentry_get_border_box_size(resizeobserverentry_self : ResizeObserverEntry) -> FixedArray[ResizeObserverSize] =
+extern "js" fn observer_resizeobserverentry_get_border_box_size(
+  resizeobserverentry_self : ResizeObserverEntry,
+) -> FixedArray[ResizeObserverSize] =
   #| (resizeobserverentry_self) => resizeobserverentry_self.borderBoxSize
 
 ///|
 /// Reads `ResizeObserverEntry.prototype.borderBoxSize`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry/borderBoxSize
-pub fn ResizeObserverEntry::border_box_size(self : ResizeObserverEntry) -> Array[ResizeObserverSize] {
-  Array::from_fixed_array(observer_resizeobserverentry_get_border_box_size(self))
+pub fn ResizeObserverEntry::border_box_size(
+  self : ResizeObserverEntry,
+) -> Array[ResizeObserverSize] {
+  Array::from_fixed_array(
+    observer_resizeobserverentry_get_border_box_size(self),
+  )
 }
 
 ///|
-extern "js" fn observer_resizeobserverentry_get_content_box_size(resizeobserverentry_self : ResizeObserverEntry) -> FixedArray[ResizeObserverSize] =
+extern "js" fn observer_resizeobserverentry_get_content_box_size(
+  resizeobserverentry_self : ResizeObserverEntry,
+) -> FixedArray[ResizeObserverSize] =
   #| (resizeobserverentry_self) => resizeobserverentry_self.contentBoxSize
 
 ///|
 /// Reads `ResizeObserverEntry.prototype.contentBoxSize`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry/contentBoxSize
-pub fn ResizeObserverEntry::content_box_size(self : ResizeObserverEntry) -> Array[ResizeObserverSize] {
-  Array::from_fixed_array(observer_resizeobserverentry_get_content_box_size(self))
+pub fn ResizeObserverEntry::content_box_size(
+  self : ResizeObserverEntry,
+) -> Array[ResizeObserverSize] {
+  Array::from_fixed_array(
+    observer_resizeobserverentry_get_content_box_size(self),
+  )
 }
 
 ///|
-extern "js" fn observer_resizeobserverentry_get_device_pixel_content_box_size(resizeobserverentry_self : ResizeObserverEntry) -> FixedArray[ResizeObserverSize] =
+extern "js" fn observer_resizeobserverentry_get_device_pixel_content_box_size(
+  resizeobserverentry_self : ResizeObserverEntry,
+) -> FixedArray[ResizeObserverSize] =
   #| (resizeobserverentry_self) => resizeobserverentry_self.devicePixelContentBoxSize
 
 ///|
 /// Reads `ResizeObserverEntry.prototype.devicePixelContentBoxSize`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry/devicePixelContentBoxSize
-pub fn ResizeObserverEntry::device_pixel_content_box_size(self : ResizeObserverEntry) -> Array[ResizeObserverSize] {
-  Array::from_fixed_array(observer_resizeobserverentry_get_device_pixel_content_box_size(self))
+pub fn ResizeObserverEntry::device_pixel_content_box_size(
+  self : ResizeObserverEntry,
+) -> Array[ResizeObserverSize] {
+  Array::from_fixed_array(
+    observer_resizeobserverentry_get_device_pixel_content_box_size(self),
+  )
 }
 
 ///|
@@ -302,12 +384,16 @@ pub type IntersectionObserver
 ///|
 /// View this `IntersectionObserver` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver
-pub fn IntersectionObserver::as_any(self : IntersectionObserver) -> @JsRuntime.Any = "%identity"
+pub fn IntersectionObserver::as_any(
+  self : IntersectionObserver,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `IntersectionObserver` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver
-pub impl @JsRuntime.JsValue for IntersectionObserver with as_any(self : IntersectionObserver) {
+pub impl @JsRuntime.JsValue for IntersectionObserver with fn as_any(
+  self : IntersectionObserver,
+) {
   self.as_any()
 }
 
@@ -318,7 +404,9 @@ extern "js" fn observer_intersectionobserver_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof IntersectionObserver` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver
-pub fn[S : @JsRuntime.JsValue] IntersectionObserver::cast(value : S) -> IntersectionObserver? {
+pub fn[S : @JsRuntime.JsValue] IntersectionObserver::cast(
+  value : S,
+) -> IntersectionObserver? {
   let raw = value.as_any()
   if observer_intersectionobserver_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -328,7 +416,15 @@ pub fn[S : @JsRuntime.JsValue] IntersectionObserver::cast(value : S) -> Intersec
 }
 
 ///|
-extern "js" fn observer_intersectionobserver_new(callback : @JsRuntime.Any, root : @JsRuntime.Any, root_margin : @JsRuntime.Any, scroll_margin : @JsRuntime.Any, threshold : @JsRuntime.Any, delay : @JsRuntime.Any, track_visibility : @JsRuntime.Any) -> IntersectionObserver =
+extern "js" fn observer_intersectionobserver_new(
+  callback : @JsRuntime.Any,
+  root : @JsRuntime.Any,
+  root_margin : @JsRuntime.Any,
+  scroll_margin : @JsRuntime.Any,
+  threshold : @JsRuntime.Any,
+  delay : @JsRuntime.Any,
+  track_visibility : @JsRuntime.Any,
+) -> IntersectionObserver =
   #| (callback, root, root_margin, scroll_margin, threshold, delay, track_visibility) => {
   #|   let _i;
   #|   if (root !== undefined) (_i || (_i = {})).root = root;
@@ -344,24 +440,52 @@ extern "js" fn observer_intersectionobserver_new(callback : @JsRuntime.Any, root
 /// Creates a `IntersectionObserver` (`new IntersectionObserver(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/IntersectionObserver
-pub fn IntersectionObserver::new(callback : @JsRuntime.Any, root? : @JsRuntime.Any, root_margin? : String, scroll_margin? : String, threshold? : @JsRuntime.Any, delay? : Int, track_visibility? : Bool) -> IntersectionObserver raise @JsRuntime.JsError {
+pub fn IntersectionObserver::new(
+  callback : @JsRuntime.Any,
+  root? : @JsRuntime.Any,
+  root_margin? : String,
+  scroll_margin? : String,
+  threshold? : @JsRuntime.Any,
+  delay? : Int32,
+  track_visibility? : Bool,
+) -> IntersectionObserver raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(observer_intersectionobserver_new(callback, @JsRuntime.from_option_undef(root), @JsRuntime.from_option_undef(root_margin), @JsRuntime.from_option_undef(scroll_margin), @JsRuntime.from_option_undef(threshold), @JsRuntime.from_option_undef(delay), @JsRuntime.from_option_undef(track_visibility))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        observer_intersectionobserver_new(
+          callback,
+          @JsRuntime.from_option_undef(root),
+          @JsRuntime.from_option_undef(root_margin),
+          @JsRuntime.from_option_undef(scroll_margin),
+          @JsRuntime.from_option_undef(threshold),
+          @JsRuntime.from_option_undef(delay),
+          @JsRuntime.from_option_undef(track_visibility),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn observer_intersectionobserver_get_root(intersectionobserver_self : IntersectionObserver) -> @JsRuntime.Any =
+extern "js" fn observer_intersectionobserver_get_root(
+  intersectionobserver_self : IntersectionObserver,
+) -> @JsRuntime.Any =
   #| (intersectionobserver_self) => intersectionobserver_self.root
 
 ///|
 /// Reads `IntersectionObserver.prototype.root`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/root
-pub fn IntersectionObserver::root(self : IntersectionObserver) -> @JsRuntime.Any? {
+pub fn IntersectionObserver::root(
+  self : IntersectionObserver,
+) -> @JsRuntime.Any? {
   @JsRuntime.identity_option(observer_intersectionobserver_get_root(self))
 }
 
 ///|
-extern "js" fn observer_intersectionobserver_get_root_margin(intersectionobserver_self : IntersectionObserver) -> String =
+extern "js" fn observer_intersectionobserver_get_root_margin(
+  intersectionobserver_self : IntersectionObserver,
+) -> String =
   #| (intersectionobserver_self) => intersectionobserver_self.rootMargin
 
 ///|
@@ -372,100 +496,146 @@ pub fn IntersectionObserver::root_margin(self : IntersectionObserver) -> String 
 }
 
 ///|
-extern "js" fn observer_intersectionobserver_get_scroll_margin(intersectionobserver_self : IntersectionObserver) -> String =
+extern "js" fn observer_intersectionobserver_get_scroll_margin(
+  intersectionobserver_self : IntersectionObserver,
+) -> String =
   #| (intersectionobserver_self) => intersectionobserver_self.scrollMargin
 
 ///|
 /// Reads `IntersectionObserver.prototype.scrollMargin`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/scrollMargin
-pub fn IntersectionObserver::scroll_margin(self : IntersectionObserver) -> String {
+pub fn IntersectionObserver::scroll_margin(
+  self : IntersectionObserver,
+) -> String {
   observer_intersectionobserver_get_scroll_margin(self)
 }
 
 ///|
-extern "js" fn observer_intersectionobserver_get_thresholds(intersectionobserver_self : IntersectionObserver) -> FixedArray[Double] =
+extern "js" fn observer_intersectionobserver_get_thresholds(
+  intersectionobserver_self : IntersectionObserver,
+) -> FixedArray[Double] =
   #| (intersectionobserver_self) => intersectionobserver_self.thresholds
 
 ///|
 /// Reads `IntersectionObserver.prototype.thresholds`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/thresholds
-pub fn IntersectionObserver::thresholds(self : IntersectionObserver) -> Array[Double] {
+pub fn IntersectionObserver::thresholds(
+  self : IntersectionObserver,
+) -> Array[Double] {
   Array::from_fixed_array(observer_intersectionobserver_get_thresholds(self))
 }
 
 ///|
-extern "js" fn observer_intersectionobserver_get_delay(intersectionobserver_self : IntersectionObserver) -> @JsRuntime.Any =
+extern "js" fn observer_intersectionobserver_get_delay(
+  intersectionobserver_self : IntersectionObserver,
+) -> @JsRuntime.Any =
   #| (intersectionobserver_self) => ((intersectionobserver_self.delay) | 0)
 
 ///|
 /// Reads `IntersectionObserver.prototype.delay`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/delay
-pub fn IntersectionObserver::delay(self : IntersectionObserver) -> Int {
+pub fn IntersectionObserver::delay(self : IntersectionObserver) -> Int32 {
   @JsRuntime.to_int32(observer_intersectionobserver_get_delay(self))
 }
 
 ///|
-extern "js" fn observer_intersectionobserver_get_track_visibility(intersectionobserver_self : IntersectionObserver) -> Bool =
+extern "js" fn observer_intersectionobserver_get_track_visibility(
+  intersectionobserver_self : IntersectionObserver,
+) -> Bool =
   #| (intersectionobserver_self) => intersectionobserver_self.trackVisibility
 
 ///|
 /// Reads `IntersectionObserver.prototype.trackVisibility`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/trackVisibility
-pub fn IntersectionObserver::track_visibility(self : IntersectionObserver) -> Bool {
+pub fn IntersectionObserver::track_visibility(
+  self : IntersectionObserver,
+) -> Bool {
   observer_intersectionobserver_get_track_visibility(self)
 }
 
 ///|
-extern "js" fn observer_intersectionobserver_observe(intersectionobserver_self : IntersectionObserver, target : @Dom.Element) -> Unit =
+extern "js" fn observer_intersectionobserver_observe(
+  intersectionobserver_self : IntersectionObserver,
+  target : @Dom.Element,
+) -> Unit =
   #| (intersectionobserver_self, target) => intersectionobserver_self.observe(target)
 
 ///|
 /// Calls `IntersectionObserver.prototype.observe()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/observe
-pub fn IntersectionObserver::observe(self : IntersectionObserver, target : @Dom.Element) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    observer_intersectionobserver_observe(self, target)
-    @JsRuntime.undefined()
-  }))
+pub fn IntersectionObserver::observe(
+  self : IntersectionObserver,
+  target : @Dom.Element,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      observer_intersectionobserver_observe(self, target)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn observer_intersectionobserver_unobserve(intersectionobserver_self : IntersectionObserver, target : @Dom.Element) -> Unit =
+extern "js" fn observer_intersectionobserver_unobserve(
+  intersectionobserver_self : IntersectionObserver,
+  target : @Dom.Element,
+) -> Unit =
   #| (intersectionobserver_self, target) => intersectionobserver_self.unobserve(target)
 
 ///|
 /// Calls `IntersectionObserver.prototype.unobserve()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/unobserve
-pub fn IntersectionObserver::unobserve(self : IntersectionObserver, target : @Dom.Element) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    observer_intersectionobserver_unobserve(self, target)
-    @JsRuntime.undefined()
-  }))
+pub fn IntersectionObserver::unobserve(
+  self : IntersectionObserver,
+  target : @Dom.Element,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      observer_intersectionobserver_unobserve(self, target)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn observer_intersectionobserver_disconnect(intersectionobserver_self : IntersectionObserver) -> Unit =
+extern "js" fn observer_intersectionobserver_disconnect(
+  intersectionobserver_self : IntersectionObserver,
+) -> Unit =
   #| (intersectionobserver_self) => intersectionobserver_self.disconnect()
 
 ///|
 /// Calls `IntersectionObserver.prototype.disconnect()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/disconnect
-pub fn IntersectionObserver::disconnect(self : IntersectionObserver) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    observer_intersectionobserver_disconnect(self)
-    @JsRuntime.undefined()
-  }))
+pub fn IntersectionObserver::disconnect(
+  self : IntersectionObserver,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      observer_intersectionobserver_disconnect(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn observer_intersectionobserver_take_records(intersectionobserver_self : IntersectionObserver) -> FixedArray[IntersectionObserverEntry] =
+extern "js" fn observer_intersectionobserver_take_records(
+  intersectionobserver_self : IntersectionObserver,
+) -> FixedArray[IntersectionObserverEntry] =
   #| (intersectionobserver_self) => intersectionobserver_self.takeRecords()
 
 ///|
 /// Calls `IntersectionObserver.prototype.takeRecords()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/takeRecords
-pub fn IntersectionObserver::take_records(self : IntersectionObserver) -> Array[IntersectionObserverEntry] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(observer_intersectionobserver_take_records(self)) })))
+pub fn IntersectionObserver::take_records(
+  self : IntersectionObserver,
+) -> Array[IntersectionObserverEntry] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(observer_intersectionobserver_take_records(self))
+      }),
+    ),
+  )
 }
 
 ///|
@@ -477,23 +647,31 @@ pub type IntersectionObserverEntry
 ///|
 /// View this `IntersectionObserverEntry` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry
-pub fn IntersectionObserverEntry::as_any(self : IntersectionObserverEntry) -> @JsRuntime.Any = "%identity"
+pub fn IntersectionObserverEntry::as_any(
+  self : IntersectionObserverEntry,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `IntersectionObserverEntry` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry
-pub impl @JsRuntime.JsValue for IntersectionObserverEntry with as_any(self : IntersectionObserverEntry) {
+pub impl @JsRuntime.JsValue for IntersectionObserverEntry with fn as_any(
+  self : IntersectionObserverEntry,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn observer_intersectionobserverentry_cast(v : @JsRuntime.Any) -> Bool =
+extern "js" fn observer_intersectionobserverentry_cast(
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (v) => { try { const C = globalThis.IntersectionObserverEntry; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
 /// Checked downcast: `Some` when the value is `instanceof IntersectionObserverEntry` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry
-pub fn[S : @JsRuntime.JsValue] IntersectionObserverEntry::cast(value : S) -> IntersectionObserverEntry? {
+pub fn[S : @JsRuntime.JsValue] IntersectionObserverEntry::cast(
+  value : S,
+) -> IntersectionObserverEntry? {
   let raw = value.as_any()
   if observer_intersectionobserverentry_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -503,7 +681,16 @@ pub fn[S : @JsRuntime.JsValue] IntersectionObserverEntry::cast(value : S) -> Int
 }
 
 ///|
-extern "js" fn observer_intersectionobserverentry_new(time : @JsRuntime.Any, root_bounds : @JsRuntime.Any, bounding_client_rect : @JsRuntime.Any, intersection_rect : @JsRuntime.Any, is_intersecting : @JsRuntime.Any, is_visible : @JsRuntime.Any, intersection_ratio : @JsRuntime.Any, target : @JsRuntime.Any) -> IntersectionObserverEntry =
+extern "js" fn observer_intersectionobserverentry_new(
+  time : @JsRuntime.Any,
+  root_bounds : @JsRuntime.Any,
+  bounding_client_rect : @JsRuntime.Any,
+  intersection_rect : @JsRuntime.Any,
+  is_intersecting : @JsRuntime.Any,
+  is_visible : @JsRuntime.Any,
+  intersection_ratio : @JsRuntime.Any,
+  target : @JsRuntime.Any,
+) -> IntersectionObserverEntry =
   #| (time, root_bounds, bounding_client_rect, intersection_rect, is_intersecting, is_visible, intersection_ratio, target) => {
   #|   const _i = {};
   #|   _i.time = time;
@@ -521,96 +708,154 @@ extern "js" fn observer_intersectionobserverentry_new(time : @JsRuntime.Any, roo
 /// Creates a `IntersectionObserverEntry` (`new IntersectionObserverEntry(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry/IntersectionObserverEntry
-pub fn IntersectionObserverEntry::new(time~ : Double, root_bounds~ : @JsRuntime.Any, bounding_client_rect~ : @JsRuntime.Any, intersection_rect~ : @JsRuntime.Any, is_intersecting~ : Bool, is_visible~ : Bool, intersection_ratio~ : Double, target~ : @Dom.Element) -> IntersectionObserverEntry raise @JsRuntime.JsError {
+pub fn IntersectionObserverEntry::new(
+  time~ : Double,
+  root_bounds~ : @JsRuntime.Any,
+  bounding_client_rect~ : @JsRuntime.Any,
+  intersection_rect~ : @JsRuntime.Any,
+  is_intersecting~ : Bool,
+  is_visible~ : Bool,
+  intersection_ratio~ : Double,
+  target~ : @Dom.Element,
+) -> IntersectionObserverEntry raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(observer_intersectionobserverentry_new(@JsRuntime.any(time), root_bounds, bounding_client_rect, intersection_rect, @JsRuntime.any(is_intersecting), @JsRuntime.any(is_visible), @JsRuntime.any(intersection_ratio), @JsRuntime.any(target))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        observer_intersectionobserverentry_new(
+          @JsRuntime.any(time),
+          root_bounds,
+          bounding_client_rect,
+          intersection_rect,
+          @JsRuntime.any(is_intersecting),
+          @JsRuntime.any(is_visible),
+          @JsRuntime.any(intersection_ratio),
+          @JsRuntime.any(target),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn observer_intersectionobserverentry_get_time(intersectionobserverentry_self : IntersectionObserverEntry) -> Double =
+extern "js" fn observer_intersectionobserverentry_get_time(
+  intersectionobserverentry_self : IntersectionObserverEntry,
+) -> Double =
   #| (intersectionobserverentry_self) => intersectionobserverentry_self.time
 
 ///|
 /// Reads `IntersectionObserverEntry.prototype.time`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry/time
-pub fn IntersectionObserverEntry::time(self : IntersectionObserverEntry) -> Double {
+pub fn IntersectionObserverEntry::time(
+  self : IntersectionObserverEntry,
+) -> Double {
   observer_intersectionobserverentry_get_time(self)
 }
 
 ///|
-extern "js" fn observer_intersectionobserverentry_get_root_bounds(intersectionobserverentry_self : IntersectionObserverEntry) -> @JsRuntime.Any =
+extern "js" fn observer_intersectionobserverentry_get_root_bounds(
+  intersectionobserverentry_self : IntersectionObserverEntry,
+) -> @JsRuntime.Any =
   #| (intersectionobserverentry_self) => intersectionobserverentry_self.rootBounds
 
 ///|
 /// Reads `IntersectionObserverEntry.prototype.rootBounds`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry/rootBounds
-pub fn IntersectionObserverEntry::root_bounds(self : IntersectionObserverEntry) -> @Geometry.DOMRectReadOnly? {
-  @JsRuntime.identity_option(observer_intersectionobserverentry_get_root_bounds(self))
+pub fn IntersectionObserverEntry::root_bounds(
+  self : IntersectionObserverEntry,
+) -> @Geometry.DOMRectReadOnly? {
+  @JsRuntime.identity_option(
+    observer_intersectionobserverentry_get_root_bounds(self),
+  )
 }
 
 ///|
-extern "js" fn observer_intersectionobserverentry_get_bounding_client_rect(intersectionobserverentry_self : IntersectionObserverEntry) -> @Geometry.DOMRectReadOnly =
+extern "js" fn observer_intersectionobserverentry_get_bounding_client_rect(
+  intersectionobserverentry_self : IntersectionObserverEntry,
+) -> @Geometry.DOMRectReadOnly =
   #| (intersectionobserverentry_self) => intersectionobserverentry_self.boundingClientRect
 
 ///|
 /// Reads `IntersectionObserverEntry.prototype.boundingClientRect`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry/boundingClientRect
-pub fn IntersectionObserverEntry::bounding_client_rect(self : IntersectionObserverEntry) -> @Geometry.DOMRectReadOnly {
+pub fn IntersectionObserverEntry::bounding_client_rect(
+  self : IntersectionObserverEntry,
+) -> @Geometry.DOMRectReadOnly {
   observer_intersectionobserverentry_get_bounding_client_rect(self)
 }
 
 ///|
-extern "js" fn observer_intersectionobserverentry_get_intersection_rect(intersectionobserverentry_self : IntersectionObserverEntry) -> @Geometry.DOMRectReadOnly =
+extern "js" fn observer_intersectionobserverentry_get_intersection_rect(
+  intersectionobserverentry_self : IntersectionObserverEntry,
+) -> @Geometry.DOMRectReadOnly =
   #| (intersectionobserverentry_self) => intersectionobserverentry_self.intersectionRect
 
 ///|
 /// Reads `IntersectionObserverEntry.prototype.intersectionRect`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry/intersectionRect
-pub fn IntersectionObserverEntry::intersection_rect(self : IntersectionObserverEntry) -> @Geometry.DOMRectReadOnly {
+pub fn IntersectionObserverEntry::intersection_rect(
+  self : IntersectionObserverEntry,
+) -> @Geometry.DOMRectReadOnly {
   observer_intersectionobserverentry_get_intersection_rect(self)
 }
 
 ///|
-extern "js" fn observer_intersectionobserverentry_get_is_intersecting(intersectionobserverentry_self : IntersectionObserverEntry) -> Bool =
+extern "js" fn observer_intersectionobserverentry_get_is_intersecting(
+  intersectionobserverentry_self : IntersectionObserverEntry,
+) -> Bool =
   #| (intersectionobserverentry_self) => intersectionobserverentry_self.isIntersecting
 
 ///|
 /// Reads `IntersectionObserverEntry.prototype.isIntersecting`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry/isIntersecting
-pub fn IntersectionObserverEntry::is_intersecting(self : IntersectionObserverEntry) -> Bool {
+pub fn IntersectionObserverEntry::is_intersecting(
+  self : IntersectionObserverEntry,
+) -> Bool {
   observer_intersectionobserverentry_get_is_intersecting(self)
 }
 
 ///|
-extern "js" fn observer_intersectionobserverentry_get_is_visible(intersectionobserverentry_self : IntersectionObserverEntry) -> Bool =
+extern "js" fn observer_intersectionobserverentry_get_is_visible(
+  intersectionobserverentry_self : IntersectionObserverEntry,
+) -> Bool =
   #| (intersectionobserverentry_self) => intersectionobserverentry_self.isVisible
 
 ///|
 /// Reads `IntersectionObserverEntry.prototype.isVisible`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry/isVisible
-pub fn IntersectionObserverEntry::is_visible(self : IntersectionObserverEntry) -> Bool {
+pub fn IntersectionObserverEntry::is_visible(
+  self : IntersectionObserverEntry,
+) -> Bool {
   observer_intersectionobserverentry_get_is_visible(self)
 }
 
 ///|
-extern "js" fn observer_intersectionobserverentry_get_intersection_ratio(intersectionobserverentry_self : IntersectionObserverEntry) -> Double =
+extern "js" fn observer_intersectionobserverentry_get_intersection_ratio(
+  intersectionobserverentry_self : IntersectionObserverEntry,
+) -> Double =
   #| (intersectionobserverentry_self) => intersectionobserverentry_self.intersectionRatio
 
 ///|
 /// Reads `IntersectionObserverEntry.prototype.intersectionRatio`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry/intersectionRatio
-pub fn IntersectionObserverEntry::intersection_ratio(self : IntersectionObserverEntry) -> Double {
+pub fn IntersectionObserverEntry::intersection_ratio(
+  self : IntersectionObserverEntry,
+) -> Double {
   observer_intersectionobserverentry_get_intersection_ratio(self)
 }
 
 ///|
-extern "js" fn observer_intersectionobserverentry_get_target(intersectionobserverentry_self : IntersectionObserverEntry) -> @Dom.Element =
+extern "js" fn observer_intersectionobserverentry_get_target(
+  intersectionobserverentry_self : IntersectionObserverEntry,
+) -> @Dom.Element =
   #| (intersectionobserverentry_self) => intersectionobserverentry_self.target
 
 ///|
 /// Reads `IntersectionObserverEntry.prototype.target`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry/target
-pub fn IntersectionObserverEntry::target(self : IntersectionObserverEntry) -> @Dom.Element {
+pub fn IntersectionObserverEntry::target(
+  self : IntersectionObserverEntry,
+) -> @Dom.Element {
   observer_intersectionobserverentry_get_target(self)
 }
 
@@ -631,9 +876,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_probe() {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "Observer is not available on this JavaScript host",
+      "NotSupportedError", "Observer is not available on this JavaScript host",
     )
   }
 }
-

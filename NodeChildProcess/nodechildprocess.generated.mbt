@@ -14,12 +14,14 @@ pub fn ExecResult::as_any(self : ExecResult) -> @JsRuntime.Any = "%identity"
 ///|
 /// `ExecResult` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/child_process.html#child_processexeccommand-options-callback
-pub impl @JsRuntime.JsValue for ExecResult with as_any(self : ExecResult) {
+pub impl @JsRuntime.JsValue for ExecResult with fn as_any(self : ExecResult) {
   self.as_any()
 }
 
 ///|
-extern "js" fn nodechildprocess_execresult_get_stdout(bag : ExecResult) -> String =
+extern "js" fn nodechildprocess_execresult_get_stdout(
+  bag : ExecResult,
+) -> String =
   #| (x) => x.stdout
 
 ///|
@@ -30,7 +32,9 @@ pub fn ExecResult::stdout(self : ExecResult) -> String {
 }
 
 ///|
-extern "js" fn nodechildprocess_execresult_get_stderr(bag : ExecResult) -> String =
+extern "js" fn nodechildprocess_execresult_get_stderr(
+  bag : ExecResult,
+) -> String =
   #| (x) => x.stderr
 
 ///|
@@ -54,35 +58,47 @@ pub fn SpawnSyncResult::as_any(self : SpawnSyncResult) -> @JsRuntime.Any = "%ide
 ///|
 /// `SpawnSyncResult` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/child_process.html#child_processspawnsynccommand-args-options
-pub impl @JsRuntime.JsValue for SpawnSyncResult with as_any(self : SpawnSyncResult) {
+pub impl @JsRuntime.JsValue for SpawnSyncResult with fn as_any(
+  self : SpawnSyncResult,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn nodechildprocess_spawnsyncresult_get_pid(bag : SpawnSyncResult) -> @JsRuntime.Any =
+extern "js" fn nodechildprocess_spawnsyncresult_get_pid(
+  bag : SpawnSyncResult,
+) -> @JsRuntime.Any =
   #| (x) => (x ? x.pid : 0) | 0
 
 ///|
 /// Reads `SpawnSyncResult.pid`.
 /// Docs: https://nodejs.org/api/child_process.html#child_processspawnsynccommand-args-options
-pub fn SpawnSyncResult::pid(self : SpawnSyncResult) -> Int {
+pub fn SpawnSyncResult::pid(self : SpawnSyncResult) -> Int32 {
   @JsRuntime.to_int32(nodechildprocess_spawnsyncresult_get_pid(self))
 }
 
 ///|
-extern "js" fn nodechildprocess_spawnsyncresult_get_status(bag : SpawnSyncResult) -> @JsRuntime.Any =
+extern "js" fn nodechildprocess_spawnsyncresult_get_status(
+  bag : SpawnSyncResult,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.status)
 
 ///|
 /// Reads `SpawnSyncResult.status`.
 /// Docs: https://nodejs.org/api/child_process.html#child_processspawnsynccommand-args-options
-pub fn SpawnSyncResult::status(self : SpawnSyncResult) -> Int? {
+pub fn SpawnSyncResult::status(self : SpawnSyncResult) -> Int32? {
   let v = nodechildprocess_spawnsyncresult_get_status(self)
-  if @JsRuntime.is_nullish(v) { None } else { Some(@JsRuntime.to_int32(v)) }
+  if @JsRuntime.is_nullish(v) {
+    None
+  } else {
+    Some(@JsRuntime.to_int32(v))
+  }
 }
 
 ///|
-extern "js" fn nodechildprocess_spawnsyncresult_get_signal(bag : SpawnSyncResult) -> @JsRuntime.Any =
+extern "js" fn nodechildprocess_spawnsyncresult_get_signal(
+  bag : SpawnSyncResult,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.signal)
 
 ///|
@@ -93,7 +109,9 @@ pub fn SpawnSyncResult::signal(self : SpawnSyncResult) -> String? {
 }
 
 ///|
-extern "js" fn nodechildprocess_spawnsyncresult_get_stdout(bag : SpawnSyncResult) -> @JsRuntime.Any =
+extern "js" fn nodechildprocess_spawnsyncresult_get_stdout(
+  bag : SpawnSyncResult,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.stdout)
 
 ///|
@@ -104,7 +122,9 @@ pub fn SpawnSyncResult::stdout(self : SpawnSyncResult) -> Bytes? {
 }
 
 ///|
-extern "js" fn nodechildprocess_spawnsyncresult_get_stderr(bag : SpawnSyncResult) -> @JsRuntime.Any =
+extern "js" fn nodechildprocess_spawnsyncresult_get_stderr(
+  bag : SpawnSyncResult,
+) -> @JsRuntime.Any =
   #| (x) => (x == null ? undefined : x.stderr)
 
 ///|
@@ -128,12 +148,15 @@ pub fn ChildProcess::as_any(self : ChildProcess) -> @JsRuntime.Any = "%identity"
 ///|
 /// `ChildProcess` implements `@JsRuntime.JsValue`.
 /// Docs: https://nodejs.org/api/child_process.html
-pub impl @JsRuntime.JsValue for ChildProcess with as_any(self : ChildProcess) {
+pub impl @JsRuntime.JsValue for ChildProcess with fn as_any(self : ChildProcess) {
   self.as_any()
 }
 
 ///|
-extern "js" fn nodechildprocess_childprocess_cast(__m : @JsRuntime.Any, v : @JsRuntime.Any) -> Bool =
+extern "js" fn nodechildprocess_childprocess_cast(
+  __m : @JsRuntime.Any,
+  v : @JsRuntime.Any,
+) -> Bool =
   #| (__m, v) => { try { const C = __m.ChildProcess; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
 
 ///|
@@ -152,43 +175,74 @@ pub fn[S : @JsRuntime.JsValue] ChildProcess::cast(value : S) -> ChildProcess? {
 }
 
 ///|
-extern "js" fn nodechildprocess_childprocess_get_pid(childprocess_self : ChildProcess) -> @JsRuntime.Any =
+extern "js" fn nodechildprocess_childprocess_get_pid(
+  childprocess_self : ChildProcess,
+) -> @JsRuntime.Any =
   #| (childprocess_self) => ((x) => (x == null ? undefined : (x | 0)))(childprocess_self.pid)
 
 ///|
 /// Reads `child_process.ChildProcess.prototype.pid`.
 /// Docs: https://nodejs.org/api/child_process.html
-pub fn ChildProcess::pid(self : ChildProcess) -> Int? {
-  (match (@JsRuntime.identity_option(nodechildprocess_childprocess_get_pid(self)) : @JsRuntime.Any?) { None => None; Some(v) => Some(@JsRuntime.to_int32(v)) })
+pub fn ChildProcess::pid(self : ChildProcess) -> Int32? {
+  match
+    (
+      @JsRuntime.identity_option(nodechildprocess_childprocess_get_pid(self)) :
+      @JsRuntime.Any?) {
+    None => None
+    Some(v) => Some(@JsRuntime.to_int32(v))
+  }
 }
 
 ///|
-extern "js" fn nodechildprocess_childprocess_kill(childprocess_self : ChildProcess, signal : @JsRuntime.Any) -> Bool =
+extern "js" fn nodechildprocess_childprocess_kill(
+  childprocess_self : ChildProcess,
+  signal : @JsRuntime.Any,
+) -> Bool =
   #| (childprocess_self, signal) => (signal === undefined ? childprocess_self.kill() : childprocess_self.kill(signal))
 
 ///|
 /// Calls `child_process.ChildProcess.prototype.kill()`.
 /// Docs: https://nodejs.org/api/child_process.html
-pub fn ChildProcess::kill(self : ChildProcess, signal? : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodechildprocess_childprocess_kill(self, @JsRuntime.from_option_undef(signal))) }))
+pub fn ChildProcess::kill(
+  self : ChildProcess,
+  signal? : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodechildprocess_childprocess_kill(
+          self,
+          @JsRuntime.from_option_undef(signal),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodechildprocess_childprocess_unref(childprocess_self : ChildProcess) -> Unit =
+extern "js" fn nodechildprocess_childprocess_unref(
+  childprocess_self : ChildProcess,
+) -> Unit =
   #| (childprocess_self) => childprocess_self.unref()
 
 ///|
 /// Calls `child_process.ChildProcess.prototype.unref()`.
 /// Docs: https://nodejs.org/api/child_process.html
-pub fn ChildProcess::unref(self : ChildProcess) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    nodechildprocess_childprocess_unref(self)
-    @JsRuntime.undefined()
-  }))
+pub fn ChildProcess::unref(
+  self : ChildProcess,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      nodechildprocess_childprocess_unref(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodechildprocess_childprocess_get_stdin(childprocess_self : ChildProcess) -> @JsRuntime.Any =
+extern "js" fn nodechildprocess_childprocess_get_stdin(
+  childprocess_self : ChildProcess,
+) -> @JsRuntime.Any =
   #| (childprocess_self) => childprocess_self.stdin
 
 ///|
@@ -199,7 +253,9 @@ pub fn ChildProcess::stdin(self : ChildProcess) -> @NodeStream.Writable? {
 }
 
 ///|
-extern "js" fn nodechildprocess_childprocess_get_stdout(childprocess_self : ChildProcess) -> @JsRuntime.Any =
+extern "js" fn nodechildprocess_childprocess_get_stdout(
+  childprocess_self : ChildProcess,
+) -> @JsRuntime.Any =
   #| (childprocess_self) => childprocess_self.stdout
 
 ///|
@@ -210,7 +266,9 @@ pub fn ChildProcess::stdout(self : ChildProcess) -> @NodeStream.Readable? {
 }
 
 ///|
-extern "js" fn nodechildprocess_childprocess_get_stderr(childprocess_self : ChildProcess) -> @JsRuntime.Any =
+extern "js" fn nodechildprocess_childprocess_get_stderr(
+  childprocess_self : ChildProcess,
+) -> @JsRuntime.Any =
   #| (childprocess_self) => childprocess_self.stderr
 
 ///|
@@ -221,7 +279,9 @@ pub fn ChildProcess::stderr(self : ChildProcess) -> @NodeStream.Readable? {
 }
 
 ///|
-extern "js" fn nodechildprocess_childprocess_get_stdio(childprocess_self : ChildProcess) -> @JsRuntime.Any =
+extern "js" fn nodechildprocess_childprocess_get_stdio(
+  childprocess_self : ChildProcess,
+) -> @JsRuntime.Any =
   #| (childprocess_self) => childprocess_self.stdio
 
 ///|
@@ -232,7 +292,10 @@ pub fn ChildProcess::stdio(self : ChildProcess) -> @JsRuntime.Any? {
 }
 
 ///|
-extern "js" fn nodechildprocess_child_process_exec_sync(__m : @JsRuntime.Any, command : String) -> String =
+extern "js" fn nodechildprocess_child_process_exec_sync(
+  __m : @JsRuntime.Any,
+  command : String,
+) -> String =
   #| (__m, command) => __m.execSync(command, { encoding: "utf8" })
 
 ///|
@@ -241,11 +304,20 @@ extern "js" fn nodechildprocess_child_process_exec_sync(__m : @JsRuntime.Any, co
 /// Docs: https://nodejs.org/api/child_process.html
 pub fn exec_sync(command : String) -> String raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodechildprocess_child_process_exec_sync(node_module(), command)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodechildprocess_child_process_exec_sync(node_module(), command),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodechildprocess_child_process_exec_sync_bytes(__m : @JsRuntime.Any, command : String) -> Bytes =
+extern "js" fn nodechildprocess_child_process_exec_sync_bytes(
+  __m : @JsRuntime.Any,
+  command : String,
+) -> Bytes =
   #| (__m, command) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(__m.execSync(command))
 
 ///|
@@ -254,24 +326,62 @@ extern "js" fn nodechildprocess_child_process_exec_sync_bytes(__m : @JsRuntime.A
 /// Docs: https://nodejs.org/api/child_process.html
 pub fn exec_sync_bytes(command : String) -> Bytes raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodechildprocess_child_process_exec_sync_bytes(node_module(), command)) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodechildprocess_child_process_exec_sync_bytes(node_module(), command),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodechildprocess_child_process_spawn_sync(__m : @JsRuntime.Any, command : String, args : @JsRuntime.Any) -> SpawnSyncResult =
+extern "js" fn nodechildprocess_child_process_spawn_sync(
+  __m : @JsRuntime.Any,
+  command : String,
+  args : @JsRuntime.Any,
+) -> SpawnSyncResult =
   #| (__m, command, args) => (args === undefined ? __m.spawnSync(command) : __m.spawnSync(command, args))
 
 ///|
 /// Calls `child_process.spawnSync()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/child_process.html
-pub fn spawn_sync(command : String, args? : ArrayView[String]) -> SpawnSyncResult raise @JsRuntime.JsError {
+pub fn spawn_sync(
+  command : String,
+  args? : ArrayView[String],
+) -> SpawnSyncResult raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodechildprocess_child_process_spawn_sync(node_module(), command, @JsRuntime.from_option_undef((match args { None => None; Some(a) => Some(FixedArray::from_array(a)) })))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodechildprocess_child_process_spawn_sync(
+          node_module(),
+          command,
+          @JsRuntime.from_option_undef(
+            match args {
+              None => None
+              Some(a) => Some(FixedArray::from_array(a))
+            },
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodechildprocess_child_process_spawn(__m : @JsRuntime.Any, command : String, args : @JsRuntime.Any, cwd : @JsRuntime.Any, shell : @JsRuntime.Any, stdio : @JsRuntime.Any, windows_hide : @JsRuntime.Any, detached : @JsRuntime.Any, timeout : @JsRuntime.Any) -> ChildProcess =
+extern "js" fn nodechildprocess_child_process_spawn(
+  __m : @JsRuntime.Any,
+  command : String,
+  args : @JsRuntime.Any,
+  cwd : @JsRuntime.Any,
+  shell : @JsRuntime.Any,
+  stdio : @JsRuntime.Any,
+  windows_hide : @JsRuntime.Any,
+  detached : @JsRuntime.Any,
+  timeout : @JsRuntime.Any,
+) -> ChildProcess =
   #| (__m, command, args, cwd, shell, stdio, windows_hide, detached, timeout) => {
   #|   let _i;
   #|   if (cwd !== undefined) (_i || (_i = {})).cwd = cwd;
@@ -287,65 +397,183 @@ extern "js" fn nodechildprocess_child_process_spawn(__m : @JsRuntime.Any, comman
 /// Calls `child_process.spawn()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/child_process.html
-pub fn spawn(command : String, args? : ArrayView[String], cwd? : String, shell? : Bool, stdio? : String, windows_hide? : Bool, detached? : Bool, timeout? : Double) -> ChildProcess raise @JsRuntime.JsError {
+pub fn spawn(
+  command : String,
+  args? : ArrayView[String],
+  cwd? : String,
+  shell? : Bool,
+  stdio? : String,
+  windows_hide? : Bool,
+  detached? : Bool,
+  timeout? : Double,
+) -> ChildProcess raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodechildprocess_child_process_spawn(node_module(), command, @JsRuntime.from_option_undef((match args { None => None; Some(a) => Some(FixedArray::from_array(a)) })), @JsRuntime.from_option_undef(cwd), @JsRuntime.from_option_undef(shell), @JsRuntime.from_option_undef(stdio), @JsRuntime.from_option_undef(windows_hide), @JsRuntime.from_option_undef(detached), @JsRuntime.from_option_undef(timeout))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodechildprocess_child_process_spawn(
+          node_module(),
+          command,
+          @JsRuntime.from_option_undef(
+            match args {
+              None => None
+              Some(a) => Some(FixedArray::from_array(a))
+            },
+          ),
+          @JsRuntime.from_option_undef(cwd),
+          @JsRuntime.from_option_undef(shell),
+          @JsRuntime.from_option_undef(stdio),
+          @JsRuntime.from_option_undef(windows_hide),
+          @JsRuntime.from_option_undef(detached),
+          @JsRuntime.from_option_undef(timeout),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodechildprocess_child_process_spawn_raw(__m : @JsRuntime.Any, command : String, args : @JsRuntime.Any, options : @JsRuntime.Any) -> ChildProcess =
+extern "js" fn nodechildprocess_child_process_spawn_raw(
+  __m : @JsRuntime.Any,
+  command : String,
+  args : @JsRuntime.Any,
+  options : @JsRuntime.Any,
+) -> ChildProcess =
   #| (__m, command, args, options) => (options === undefined ? (args === undefined ? __m.spawn(command) : __m.spawn(command, args)) : __m.spawn(command, args, options))
 
 ///|
 /// Calls `child_process.spawnRaw()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/child_process.html
-pub fn spawn_raw(command : String, args? : @JsRuntime.Any, options? : @JsRuntime.Any) -> ChildProcess raise @JsRuntime.JsError {
+pub fn spawn_raw(
+  command : String,
+  args? : @JsRuntime.Any,
+  options? : @JsRuntime.Any,
+) -> ChildProcess raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodechildprocess_child_process_spawn_raw(node_module(), command, @JsRuntime.from_option_undef(args), @JsRuntime.from_option_undef(options))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodechildprocess_child_process_spawn_raw(
+          node_module(),
+          command,
+          @JsRuntime.from_option_undef(args),
+          @JsRuntime.from_option_undef(options),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodechildprocess_child_process_exec_file(__m : @JsRuntime.Any, __u : @JsRuntime.Any, file : String, args : @JsRuntime.Any) -> @JsRuntime.Promise[ExecResult] =
+extern "js" fn nodechildprocess_child_process_exec_file(
+  __m : @JsRuntime.Any,
+  __u : @JsRuntime.Any,
+  file : String,
+  args : @JsRuntime.Any,
+) -> @JsRuntime.Promise[ExecResult] =
   #| (__m, __u, file, args) => (args === undefined ? __u.promisify(__m.execFile)(file) : __u.promisify(__m.execFile)(file, args))
 
 ///|
 /// Calls `child_process.execFile()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/child_process.html
-pub async fn exec_file(file : String, args? : ArrayView[String]) -> ExecResult raise @JsRuntime.JsError {
+pub async fn exec_file(
+  file : String,
+  args? : ArrayView[String],
+) -> ExecResult raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.try_promise(fn() { nodechildprocess_child_process_exec_file(node_module(), node_util_module(), file, @JsRuntime.from_option_undef((match args { None => None; Some(a) => Some(FixedArray::from_array(a)) }))) }).wait()
+  @JsRuntime.try_promise(fn() {
+    nodechildprocess_child_process_exec_file(
+      node_module(),
+      node_util_module(),
+      file,
+      @JsRuntime.from_option_undef(
+        match args {
+          None => None
+          Some(a) => Some(FixedArray::from_array(a))
+        },
+      ),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn nodechildprocess_child_process_exec_file_sync(__m : @JsRuntime.Any, file : String, args : @JsRuntime.Any) -> String =
+extern "js" fn nodechildprocess_child_process_exec_file_sync(
+  __m : @JsRuntime.Any,
+  file : String,
+  args : @JsRuntime.Any,
+) -> String =
   #| (__m, file, args) => __m.execFileSync(file, args == null ? undefined : args, { encoding: "utf8" })
 
 ///|
 /// Calls `child_process.execFileSync()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/child_process.html
-pub fn exec_file_sync(file : String, args? : ArrayView[String]) -> String raise @JsRuntime.JsError {
+pub fn exec_file_sync(
+  file : String,
+  args? : ArrayView[String],
+) -> String raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodechildprocess_child_process_exec_file_sync(node_module(), file, @JsRuntime.from_option_undef((match args { None => None; Some(a) => Some(FixedArray::from_array(a)) })))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodechildprocess_child_process_exec_file_sync(
+          node_module(),
+          file,
+          @JsRuntime.from_option_undef(
+            match args {
+              None => None
+              Some(a) => Some(FixedArray::from_array(a))
+            },
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodechildprocess_child_process_exec_file_sync_bytes(__m : @JsRuntime.Any, file : String, args : @JsRuntime.Any) -> Bytes =
+extern "js" fn nodechildprocess_child_process_exec_file_sync_bytes(
+  __m : @JsRuntime.Any,
+  file : String,
+  args : @JsRuntime.Any,
+) -> Bytes =
   #| (__m, file, args) => ((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))((args === undefined ? __m.execFileSync(file) : __m.execFileSync(file, args)))
 
 ///|
 /// Calls `child_process.execFileSyncBytes()`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/child_process.html
-pub fn exec_file_sync_bytes(file : String, args? : ArrayView[String]) -> Bytes raise @JsRuntime.JsError {
+pub fn exec_file_sync_bytes(
+  file : String,
+  args? : ArrayView[String],
+) -> Bytes raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(nodechildprocess_child_process_exec_file_sync_bytes(node_module(), file, @JsRuntime.from_option_undef((match args { None => None; Some(a) => Some(FixedArray::from_array(a)) })))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        nodechildprocess_child_process_exec_file_sync_bytes(
+          node_module(),
+          file,
+          @JsRuntime.from_option_undef(
+            match args {
+              None => None
+              Some(a) => Some(FixedArray::from_array(a))
+            },
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn nodechildprocess_child_process_exec(__m : @JsRuntime.Any, __u : @JsRuntime.Any, command : String) -> @JsRuntime.Promise[ExecResult] =
+extern "js" fn nodechildprocess_child_process_exec(
+  __m : @JsRuntime.Any,
+  __u : @JsRuntime.Any,
+  command : String,
+) -> @JsRuntime.Promise[ExecResult] =
   #| (__m, __u, command) => __u.promisify(__m.exec)(command)
 
 ///|
@@ -354,7 +582,13 @@ extern "js" fn nodechildprocess_child_process_exec(__m : @JsRuntime.Any, __u : @
 /// Docs: https://nodejs.org/api/child_process.html
 pub async fn exec(command : String) -> ExecResult raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.try_promise(fn() { nodechildprocess_child_process_exec(node_module(), node_util_module(), command) }).wait()
+  @JsRuntime.try_promise(fn() {
+    nodechildprocess_child_process_exec(
+      node_module(),
+      node_util_module(),
+      command,
+    )
+  }).wait()
 }
 
 ///|
@@ -362,7 +596,7 @@ extern "js" fn ffi_require_node_module() -> @JsRuntime.Any =
   #| () => (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule("node:child_process") : (typeof require === "function" ? require("node:child_process") : undefined))
 
 ///|
-let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined() }
+let node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined(), }
 
 ///|
 fn node_module() -> @JsRuntime.Any {
@@ -381,7 +615,7 @@ extern "js" fn ffi_require_node_util() -> @JsRuntime.Any =
   #| () => (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule("node:util") : (typeof require === "function" ? require("node:util") : undefined))
 
 ///|
-let node_util_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined() }
+let node_util_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined(), }
 
 ///|
 fn node_util_module() -> @JsRuntime.Any {
@@ -415,9 +649,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_available {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "NodeChildProcess is not available on this JavaScript host",
+      "NotSupportedError", "NodeChildProcess is not available on this JavaScript host",
     )
   }
 }
-

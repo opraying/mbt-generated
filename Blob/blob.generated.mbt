@@ -22,7 +22,7 @@ pub extend EndingType with @debug.Debug::{to_repr}
 ///|
 /// Format `EndingType` as its WebIDL string.
 /// Docs: https://w3c.github.io/FileAPI/
-pub impl Show for EndingType with output(self, logger) {
+pub impl Show for EndingType with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -68,7 +68,7 @@ fn RawBlobPart::as_any(self : RawBlobPart) -> @JsRuntime.Any = "%identity"
 /// Values accepted as `BlobPart` (`String`, `Bytes`, `FixedArray[Byte]`, `Blob`, `File`).
 /// Docs: https://w3c.github.io/FileAPI/
 pub(open) trait ToBlobPart {
-  to_blob_part(Self) -> RawBlobPart
+  fn to_blob_part(Self) -> RawBlobPart
 }
 
 ///|
@@ -92,28 +92,30 @@ pub fn[T : ToBlobPart] BlobPart::from(v : T) -> BlobPart {
 ///|
 /// `String` implements `ToBlobPart`.
 /// Docs: https://w3c.github.io/FileAPI/
-pub impl ToBlobPart for String with to_blob_part(self : String) {
+pub impl ToBlobPart for String with fn to_blob_part(self : String) {
   raw_blob_part_from_any(@JsRuntime.any(self))
 }
 
 ///|
 /// `Bytes` implements `ToBlobPart`.
 /// Docs: https://w3c.github.io/FileAPI/
-pub impl ToBlobPart for Bytes with to_blob_part(self : Bytes) {
+pub impl ToBlobPart for Bytes with fn to_blob_part(self : Bytes) {
   raw_blob_part_from_any(@JsRuntime.any(self))
 }
 
 ///|
 /// `FixedArray[Byte]` implements `ToBlobPart`.
 /// Docs: https://w3c.github.io/FileAPI/
-pub impl ToBlobPart for FixedArray[Byte] with to_blob_part(self : FixedArray[Byte]) {
+pub impl ToBlobPart for FixedArray[Byte] with fn to_blob_part(
+  self : FixedArray[Byte],
+) {
   raw_blob_part_from_any(@JsRuntime.any(self))
 }
 
 ///|
 /// `Blob` implements `ToBlobPart`.
 /// Docs: https://w3c.github.io/FileAPI/
-pub impl ToBlobPart for Blob with to_blob_part(self : Blob) {
+pub impl ToBlobPart for Blob with fn to_blob_part(self : Blob) {
   raw_blob_part_from_any(self.as_any())
 }
 
@@ -125,7 +127,7 @@ pub extend Blob with ToBlobPart::{to_blob_part}
 ///|
 /// `File` implements `ToBlobPart`.
 /// Docs: https://w3c.github.io/FileAPI/
-pub impl ToBlobPart for File with to_blob_part(self : File) {
+pub impl ToBlobPart for File with fn to_blob_part(self : File) {
   raw_blob_part_from_any(self.as_any())
 }
 
@@ -137,14 +139,16 @@ pub extend File with ToBlobPart::{to_blob_part}
 ///|
 /// `BlobPart` implements `ToBlobPart`.
 /// Docs: https://w3c.github.io/FileAPI/
-pub impl ToBlobPart for BlobPart with to_blob_part(self : BlobPart) {
-  raw_blob_part_from_any(match self {
-    Text(s) => @JsRuntime.any(s)
-    Bytes(b) => @JsRuntime.any(b)
-    Blob(b) => b.as_any()
-    File(f) => f.as_any()
-    Raw(a) => a
-  })
+pub impl ToBlobPart for BlobPart with fn to_blob_part(self : BlobPart) {
+  raw_blob_part_from_any(
+    match self {
+      Text(s) => @JsRuntime.any(s)
+      Bytes(b) => @JsRuntime.any(b)
+      Blob(b) => b.as_any()
+      File(f) => f.as_any()
+      Raw(a) => a
+    },
+  )
 }
 
 ///|
@@ -156,7 +160,7 @@ pub extend BlobPart with ToBlobPart::{to_blob_part}
 /// Implemented by `Blob` and every interface inheriting from it.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Blob
 pub(open) trait IsBlob {
-  as_blob(Self) -> Blob
+  fn as_blob(Self) -> Blob
 }
 
 ///|
@@ -169,7 +173,7 @@ pub fn Blob::as_blob(self : Blob) -> Blob {
 ///|
 /// `Blob` is its own `IsBlob`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Blob
-pub impl IsBlob for Blob with as_blob(self : Blob) {
+pub impl IsBlob for Blob with fn as_blob(self : Blob) {
   self
 }
 
@@ -187,7 +191,7 @@ pub fn Blob::as_any(self : Blob) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Blob` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Blob
-pub impl @JsRuntime.JsValue for Blob with as_any(self : Blob) {
+pub impl @JsRuntime.JsValue for Blob with fn as_any(self : Blob) {
   self.as_any()
 }
 
@@ -208,7 +212,11 @@ pub fn[S : @JsRuntime.JsValue] Blob::cast(value : S) -> Blob? {
 }
 
 ///|
-extern "js" fn blob_blob_new(blob_parts : @JsRuntime.Any, type_ : @JsRuntime.Any, endings : @JsRuntime.Any) -> Blob =
+extern "js" fn blob_blob_new(
+  blob_parts : @JsRuntime.Any,
+  type_ : @JsRuntime.Any,
+  endings : @JsRuntime.Any,
+) -> Blob =
   #| (blob_parts, type_, endings) => {
   #|   let _i;
   #|   if (type_ !== undefined) (_i || (_i = {})).type = type_;
@@ -219,8 +227,30 @@ extern "js" fn blob_blob_new(blob_parts : @JsRuntime.Any, type_ : @JsRuntime.Any
 ///|
 /// Creates a `Blob` (`new Blob(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Blob/Blob
-pub fn Blob::new(blob_parts? : ArrayView[BlobPart], type_? : String, endings? : EndingType) -> Blob raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(blob_blob_new(@JsRuntime.from_option_undef((match blob_parts { None => None; Some(a) => Some(FixedArray::makei(a.length(), fn(i) { a[i].to_blob_part() })) })), @JsRuntime.from_option_undef(type_), @JsRuntime.from_option_undef(endings.map(fn(v) { v.to_string() })))) }))
+pub fn Blob::new(
+  blob_parts? : ArrayView[BlobPart],
+  type_? : String,
+  endings? : EndingType,
+) -> Blob raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        blob_blob_new(
+          @JsRuntime.from_option_undef(
+            match blob_parts {
+              None => None
+              Some(a) =>
+                Some(
+                  FixedArray::makei(a.length(), fn(i) { a[i].to_blob_part() }),
+                )
+            },
+          ),
+          @JsRuntime.from_option_undef(type_),
+          @JsRuntime.from_option_undef(endings.map(fn(v) { v.to_string() })),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -246,14 +276,35 @@ pub fn Blob::type_(self : Blob) -> String {
 }
 
 ///|
-extern "js" fn blob_blob_slice(blob_self : Blob, start : @JsRuntime.Any, end : @JsRuntime.Any, content_type : @JsRuntime.Any) -> Blob =
+extern "js" fn blob_blob_slice(
+  blob_self : Blob,
+  start : @JsRuntime.Any,
+  end : @JsRuntime.Any,
+  content_type : @JsRuntime.Any,
+) -> Blob =
   #| (blob_self, start, end, content_type) => blob_self.slice(start, end, content_type)
 
 ///|
 /// Calls `Blob.prototype.slice()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Blob/slice
-pub fn Blob::slice(self : Blob, start? : Double, end? : Double, content_type? : String) -> Blob raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(blob_blob_slice(self, @JsRuntime.from_option_undef(start), @JsRuntime.from_option_undef(end), @JsRuntime.from_option_undef(content_type))) }))
+pub fn Blob::slice(
+  self : Blob,
+  start? : Double,
+  end? : Double,
+  content_type? : String,
+) -> Blob raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        blob_blob_slice(
+          self,
+          @JsRuntime.from_option_undef(start),
+          @JsRuntime.from_option_undef(end),
+          @JsRuntime.from_option_undef(content_type),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -263,8 +314,12 @@ extern "js" fn blob_blob_stream(blob_self : Blob) -> @Streams.ReadableStream =
 ///|
 /// Calls `Blob.prototype.stream()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Blob/stream
-pub fn Blob::stream(self : Blob) -> @Streams.ReadableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(blob_blob_stream(self)) }))
+pub fn Blob::stream(
+  self : Blob,
+) -> @Streams.ReadableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(blob_blob_stream(self)) }),
+  )
 }
 
 ///|
@@ -279,7 +334,9 @@ pub async fn Blob::text(self : Blob) -> String raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn blob_blob_array_buffer(blob_self : Blob) -> @JsRuntime.Promise[Bytes] =
+extern "js" fn blob_blob_array_buffer(
+  blob_self : Blob,
+) -> @JsRuntime.Promise[Bytes] =
   #| (blob_self) => blob_self.arrayBuffer().then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
@@ -290,14 +347,20 @@ pub async fn Blob::array_buffer(self : Blob) -> Bytes raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn blob_blob_text_stream(blob_self : Blob) -> @Streams.ReadableStream =
+extern "js" fn blob_blob_text_stream(
+  blob_self : Blob,
+) -> @Streams.ReadableStream =
   #| (blob_self) => blob_self.textStream()
 
 ///|
 /// Calls `Blob.prototype.textStream()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Blob/textStream
-pub fn Blob::text_stream(self : Blob) -> @Streams.ReadableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(blob_blob_text_stream(self)) }))
+pub fn Blob::text_stream(
+  self : Blob,
+) -> @Streams.ReadableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(blob_blob_text_stream(self)) }),
+  )
 }
 
 ///|
@@ -325,7 +388,7 @@ pub fn File::as_any(self : File) -> @JsRuntime.Any = "%identity"
 ///|
 /// `File` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/File
-pub impl @JsRuntime.JsValue for File with as_any(self : File) {
+pub impl @JsRuntime.JsValue for File with fn as_any(self : File) {
   self.as_any()
 }
 
@@ -337,7 +400,7 @@ pub fn File::as_blob(self : File) -> Blob = "%identity"
 ///|
 /// `File` inherits from `Blob`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/File
-pub impl IsBlob for File with as_blob(self : File) {
+pub impl IsBlob for File with fn as_blob(self : File) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -358,7 +421,13 @@ pub fn[S : @JsRuntime.JsValue] File::cast(value : S) -> File? {
 }
 
 ///|
-extern "js" fn blob_file_new(file_bits : FixedArray[RawBlobPart], file_name : String, type_ : @JsRuntime.Any, endings : @JsRuntime.Any, last_modified : @JsRuntime.Any) -> File =
+extern "js" fn blob_file_new(
+  file_bits : FixedArray[RawBlobPart],
+  file_name : String,
+  type_ : @JsRuntime.Any,
+  endings : @JsRuntime.Any,
+  last_modified : @JsRuntime.Any,
+) -> File =
   #| (file_bits, file_name, type_, endings, last_modified) => {
   #|   let _i;
   #|   if (type_ !== undefined) (_i || (_i = {})).type = type_;
@@ -370,8 +439,28 @@ extern "js" fn blob_file_new(file_bits : FixedArray[RawBlobPart], file_name : St
 ///|
 /// Creates a `File` (`new File(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/File/File
-pub fn File::new(file_bits : ArrayView[BlobPart], file_name : String, type_? : String, endings? : EndingType, last_modified? : Double) -> File raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(blob_file_new(FixedArray::makei(file_bits.length(), fn(i) { file_bits[i].to_blob_part() }), file_name, @JsRuntime.from_option_undef(type_), @JsRuntime.from_option_undef(endings.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(last_modified))) }))
+pub fn File::new(
+  file_bits : ArrayView[BlobPart],
+  file_name : String,
+  type_? : String,
+  endings? : EndingType,
+  last_modified? : Double,
+) -> File raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        blob_file_new(
+          FixedArray::makei(file_bits.length(), fn(i) {
+            file_bits[i].to_blob_part()
+          }),
+          file_name,
+          @JsRuntime.from_option_undef(type_),
+          @JsRuntime.from_option_undef(endings.map(fn(v) { v.to_string() })),
+          @JsRuntime.from_option_undef(last_modified),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -419,14 +508,35 @@ pub fn File::type_(self : File) -> String {
 }
 
 ///|
-extern "js" fn blob_file_slice(file_self : File, start : @JsRuntime.Any, end : @JsRuntime.Any, content_type : @JsRuntime.Any) -> Blob =
+extern "js" fn blob_file_slice(
+  file_self : File,
+  start : @JsRuntime.Any,
+  end : @JsRuntime.Any,
+  content_type : @JsRuntime.Any,
+) -> Blob =
   #| (file_self, start, end, content_type) => file_self.slice(start, end, content_type)
 
 ///|
 /// Calls `File.prototype.slice()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/File/slice
-pub fn File::slice(self : File, start? : Double, end? : Double, content_type? : String) -> Blob raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(blob_file_slice(self, @JsRuntime.from_option_undef(start), @JsRuntime.from_option_undef(end), @JsRuntime.from_option_undef(content_type))) }))
+pub fn File::slice(
+  self : File,
+  start? : Double,
+  end? : Double,
+  content_type? : String,
+) -> Blob raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        blob_file_slice(
+          self,
+          @JsRuntime.from_option_undef(start),
+          @JsRuntime.from_option_undef(end),
+          @JsRuntime.from_option_undef(content_type),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -436,8 +546,12 @@ extern "js" fn blob_file_stream(file_self : File) -> @Streams.ReadableStream =
 ///|
 /// Calls `File.prototype.stream()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/File/stream
-pub fn File::stream(self : File) -> @Streams.ReadableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(blob_file_stream(self)) }))
+pub fn File::stream(
+  self : File,
+) -> @Streams.ReadableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(blob_file_stream(self)) }),
+  )
 }
 
 ///|
@@ -452,7 +566,9 @@ pub async fn File::text(self : File) -> String raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn blob_file_array_buffer(file_self : File) -> @JsRuntime.Promise[Bytes] =
+extern "js" fn blob_file_array_buffer(
+  file_self : File,
+) -> @JsRuntime.Promise[Bytes] =
   #| (file_self) => file_self.arrayBuffer().then((x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))
 
 ///|
@@ -463,14 +579,20 @@ pub async fn File::array_buffer(self : File) -> Bytes raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn blob_file_text_stream(file_self : File) -> @Streams.ReadableStream =
+extern "js" fn blob_file_text_stream(
+  file_self : File,
+) -> @Streams.ReadableStream =
   #| (file_self) => file_self.textStream()
 
 ///|
 /// Calls `File.prototype.textStream()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/File/textStream
-pub fn File::text_stream(self : File) -> @Streams.ReadableStream raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(blob_file_text_stream(self)) }))
+pub fn File::text_stream(
+  self : File,
+) -> @Streams.ReadableStream raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(blob_file_text_stream(self)) }),
+  )
 }
 
 ///|
@@ -483,4 +605,3 @@ extern "js" fn blob_file_bytes(file_self : File) -> @JsRuntime.Promise[Bytes] =
 pub async fn File::bytes(self : File) -> Bytes raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { blob_file_bytes(self) }).wait()
 }
-

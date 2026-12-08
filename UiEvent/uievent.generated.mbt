@@ -22,7 +22,7 @@ pub extend TouchType with @debug.Debug::{to_repr}
 ///|
 /// Format `TouchType` as its WebIDL string.
 /// Docs: https://w3c.github.io/uievents/
-pub impl Show for TouchType with output(self, logger) {
+pub impl Show for TouchType with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -56,7 +56,7 @@ pub fn TouchType::from_string(s : String) -> TouchType? {
 /// Implemented by `UIEvent` and every interface inheriting from it.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/UIEvent
 pub(open) trait IsUIEvent {
-  as_ui_event(Self) -> UIEvent
+  fn as_ui_event(Self) -> UIEvent
 }
 
 ///|
@@ -69,7 +69,7 @@ pub fn UIEvent::as_ui_event(self : UIEvent) -> UIEvent {
 ///|
 /// `UIEvent` is its own `IsUIEvent`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/UIEvent
-pub impl IsUIEvent for UIEvent with as_ui_event(self : UIEvent) {
+pub impl IsUIEvent for UIEvent with fn as_ui_event(self : UIEvent) {
   self
 }
 
@@ -77,7 +77,7 @@ pub impl IsUIEvent for UIEvent with as_ui_event(self : UIEvent) {
 /// Implemented by `MouseEvent` and every interface inheriting from it.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent
 pub(open) trait IsMouseEvent {
-  as_mouse_event(Self) -> MouseEvent
+  fn as_mouse_event(Self) -> MouseEvent
 }
 
 ///|
@@ -90,7 +90,7 @@ pub fn MouseEvent::as_mouse_event(self : MouseEvent) -> MouseEvent {
 ///|
 /// `MouseEvent` is its own `IsMouseEvent`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent
-pub impl IsMouseEvent for MouseEvent with as_mouse_event(self : MouseEvent) {
+pub impl IsMouseEvent for MouseEvent with fn as_mouse_event(self : MouseEvent) {
   self
 }
 
@@ -108,7 +108,7 @@ pub fn Touch::as_any(self : Touch) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Touch` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Touch
-pub impl @JsRuntime.JsValue for Touch with as_any(self : Touch) {
+pub impl @JsRuntime.JsValue for Touch with fn as_any(self : Touch) {
   self.as_any()
 }
 
@@ -129,7 +129,23 @@ pub fn[S : @JsRuntime.JsValue] Touch::cast(value : S) -> Touch? {
 }
 
 ///|
-extern "js" fn uievent_touch_new(identifier : @JsRuntime.Any, target : @JsRuntime.Any, client_x : @JsRuntime.Any, client_y : @JsRuntime.Any, screen_x : @JsRuntime.Any, screen_y : @JsRuntime.Any, page_x : @JsRuntime.Any, page_y : @JsRuntime.Any, radius_x : @JsRuntime.Any, radius_y : @JsRuntime.Any, rotation_angle : @JsRuntime.Any, force : @JsRuntime.Any, altitude_angle : @JsRuntime.Any, azimuth_angle : @JsRuntime.Any, touch_type : @JsRuntime.Any) -> Touch =
+extern "js" fn uievent_touch_new(
+  identifier : @JsRuntime.Any,
+  target : @JsRuntime.Any,
+  client_x : @JsRuntime.Any,
+  client_y : @JsRuntime.Any,
+  screen_x : @JsRuntime.Any,
+  screen_y : @JsRuntime.Any,
+  page_x : @JsRuntime.Any,
+  page_y : @JsRuntime.Any,
+  radius_x : @JsRuntime.Any,
+  radius_y : @JsRuntime.Any,
+  rotation_angle : @JsRuntime.Any,
+  force : @JsRuntime.Any,
+  altitude_angle : @JsRuntime.Any,
+  azimuth_angle : @JsRuntime.Any,
+  touch_type : @JsRuntime.Any,
+) -> Touch =
   #| (identifier, target, client_x, client_y, screen_x, screen_y, page_x, page_y, radius_x, radius_y, rotation_angle, force, altitude_angle, azimuth_angle, touch_type) => {
   #|   const _i = {};
   #|   _i.identifier = identifier;
@@ -154,24 +170,66 @@ extern "js" fn uievent_touch_new(identifier : @JsRuntime.Any, target : @JsRuntim
 /// Creates a `Touch` (`new Touch(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Touch/Touch
-pub fn Touch::new(identifier~ : Int, target~ : @Event.EventTarget, client_x? : Double, client_y? : Double, screen_x? : Double, screen_y? : Double, page_x? : Double, page_y? : Double, radius_x? : Double, radius_y? : Double, rotation_angle? : Double, force? : Double, altitude_angle? : Double, azimuth_angle? : Double, touch_type? : TouchType) -> Touch raise @JsRuntime.JsError {
+pub fn Touch::new(
+  identifier~ : Int32,
+  target~ : @Event.EventTarget,
+  client_x? : Double,
+  client_y? : Double,
+  screen_x? : Double,
+  screen_y? : Double,
+  page_x? : Double,
+  page_y? : Double,
+  radius_x? : Double,
+  radius_y? : Double,
+  rotation_angle? : Double,
+  force? : Double,
+  altitude_angle? : Double,
+  azimuth_angle? : Double,
+  touch_type? : TouchType,
+) -> Touch raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_touch_new(@JsRuntime.any(identifier), @JsRuntime.any(target), @JsRuntime.from_option_undef(client_x), @JsRuntime.from_option_undef(client_y), @JsRuntime.from_option_undef(screen_x), @JsRuntime.from_option_undef(screen_y), @JsRuntime.from_option_undef(page_x), @JsRuntime.from_option_undef(page_y), @JsRuntime.from_option_undef(radius_x), @JsRuntime.from_option_undef(radius_y), @JsRuntime.from_option_undef(rotation_angle), @JsRuntime.from_option_undef(force), @JsRuntime.from_option_undef(altitude_angle), @JsRuntime.from_option_undef(azimuth_angle), @JsRuntime.from_option_undef(touch_type.map(fn(v) { v.to_string() })))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        uievent_touch_new(
+          @JsRuntime.any(identifier),
+          @JsRuntime.any(target),
+          @JsRuntime.from_option_undef(client_x),
+          @JsRuntime.from_option_undef(client_y),
+          @JsRuntime.from_option_undef(screen_x),
+          @JsRuntime.from_option_undef(screen_y),
+          @JsRuntime.from_option_undef(page_x),
+          @JsRuntime.from_option_undef(page_y),
+          @JsRuntime.from_option_undef(radius_x),
+          @JsRuntime.from_option_undef(radius_y),
+          @JsRuntime.from_option_undef(rotation_angle),
+          @JsRuntime.from_option_undef(force),
+          @JsRuntime.from_option_undef(altitude_angle),
+          @JsRuntime.from_option_undef(azimuth_angle),
+          @JsRuntime.from_option_undef(touch_type.map(fn(v) { v.to_string() })),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_touch_get_identifier(touch_self : Touch) -> @JsRuntime.Any =
+extern "js" fn uievent_touch_get_identifier(
+  touch_self : Touch,
+) -> @JsRuntime.Any =
   #| (touch_self) => ((touch_self.identifier) | 0)
 
 ///|
 /// Reads `Touch.prototype.identifier`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Touch/identifier
-pub fn Touch::identifier(self : Touch) -> Int {
+pub fn Touch::identifier(self : Touch) -> Int32 {
   @JsRuntime.to_int32(uievent_touch_get_identifier(self))
 }
 
 ///|
-extern "js" fn uievent_touch_get_target(touch_self : Touch) -> @Event.EventTarget =
+extern "js" fn uievent_touch_get_target(
+  touch_self : Touch,
+) -> @Event.EventTarget =
   #| (touch_self) => touch_self.target
 
 ///|
@@ -321,7 +379,10 @@ extern "js" fn uievent_touch_get_touch_type(touch_self : Touch) -> String =
 /// Reads `Touch.prototype.touchType`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Touch/touchType
 pub fn Touch::touch_type(self : Touch) -> TouchType {
-  (match TouchType::from_string(uievent_touch_get_touch_type(self)) { Some(v) => v; None => abort("unexpected TouchType") })
+  match TouchType::from_string(uievent_touch_get_touch_type(self)) {
+    Some(v) => v
+    None => abort("unexpected TouchType")
+  }
 }
 
 ///|
@@ -338,7 +399,7 @@ pub fn UIEvent::as_any(self : UIEvent) -> @JsRuntime.Any = "%identity"
 ///|
 /// `UIEvent` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/UIEvent
-pub impl @JsRuntime.JsValue for UIEvent with as_any(self : UIEvent) {
+pub impl @JsRuntime.JsValue for UIEvent with fn as_any(self : UIEvent) {
   self.as_any()
 }
 
@@ -364,7 +425,15 @@ pub fn[S : @JsRuntime.JsValue] UIEvent::cast(value : S) -> UIEvent? {
 }
 
 ///|
-extern "js" fn uievent_uievent_new(type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, composed : @JsRuntime.Any, view : @JsRuntime.Any, detail : @JsRuntime.Any, which : @JsRuntime.Any) -> UIEvent =
+extern "js" fn uievent_uievent_new(
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  composed : @JsRuntime.Any,
+  view : @JsRuntime.Any,
+  detail : @JsRuntime.Any,
+  which : @JsRuntime.Any,
+) -> UIEvent =
   #| (type_, bubbles, cancelable, composed, view, detail, which) => {
   #|   let _i;
   #|   if (bubbles !== undefined) (_i || (_i = {})).bubbles = bubbles;
@@ -380,13 +449,37 @@ extern "js" fn uievent_uievent_new(type_ : String, bubbles : @JsRuntime.Any, can
 /// Creates a `UIEvent` (`new UIEvent(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/UIEvent
-pub fn UIEvent::new(type_ : String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, view? : @JsRuntime.Any, detail? : Int, which? : Int) -> UIEvent raise @JsRuntime.JsError {
+pub fn UIEvent::new(
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  composed? : Bool,
+  view? : @JsRuntime.Any,
+  detail? : Int32,
+  which? : Int32,
+) -> UIEvent raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_uievent_new(type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(composed), @JsRuntime.from_option_undef(view), @JsRuntime.from_option_undef(detail), @JsRuntime.from_option_undef(which))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        uievent_uievent_new(
+          type_,
+          @JsRuntime.from_option_undef(bubbles),
+          @JsRuntime.from_option_undef(cancelable),
+          @JsRuntime.from_option_undef(composed),
+          @JsRuntime.from_option_undef(view),
+          @JsRuntime.from_option_undef(detail),
+          @JsRuntime.from_option_undef(which),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_uievent_get_view(uievent_self : UIEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_uievent_get_view(
+  uievent_self : UIEvent,
+) -> @JsRuntime.Any =
   #| (uievent_self) => uievent_self.view
 
 ///|
@@ -397,38 +490,65 @@ pub fn UIEvent::view(self : UIEvent) -> @JsRuntime.Any? {
 }
 
 ///|
-extern "js" fn uievent_uievent_get_detail(uievent_self : UIEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_uievent_get_detail(
+  uievent_self : UIEvent,
+) -> @JsRuntime.Any =
   #| (uievent_self) => ((uievent_self.detail) | 0)
 
 ///|
 /// Reads `UIEvent.prototype.detail`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/detail
-pub fn UIEvent::detail(self : UIEvent) -> Int {
+pub fn UIEvent::detail(self : UIEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_uievent_get_detail(self))
 }
 
 ///|
-extern "js" fn uievent_uievent_init_ui_event(uievent_self : UIEvent, type_arg : String, bubbles_arg : @JsRuntime.Any, cancelable_arg : @JsRuntime.Any, view_arg : @JsRuntime.Any, detail_arg : @JsRuntime.Any) -> Unit =
+extern "js" fn uievent_uievent_init_ui_event(
+  uievent_self : UIEvent,
+  type_arg : String,
+  bubbles_arg : @JsRuntime.Any,
+  cancelable_arg : @JsRuntime.Any,
+  view_arg : @JsRuntime.Any,
+  detail_arg : @JsRuntime.Any,
+) -> Unit =
   #| (uievent_self, type_arg, bubbles_arg, cancelable_arg, view_arg, detail_arg) => uievent_self.initUIEvent(type_arg, bubbles_arg, cancelable_arg, view_arg, detail_arg)
 
 ///|
 /// Calls `UIEvent.prototype.initUIEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/initUIEvent
-pub fn UIEvent::init_ui_event(self : UIEvent, type_arg : String, bubbles_arg? : Bool, cancelable_arg? : Bool, view_arg? : @JsRuntime.Any, detail_arg? : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_uievent_init_ui_event(self, type_arg, @JsRuntime.from_option_undef(bubbles_arg), @JsRuntime.from_option_undef(cancelable_arg), @JsRuntime.from_option_undef(view_arg), @JsRuntime.from_option_undef(detail_arg))
-    @JsRuntime.undefined()
-  }))
+pub fn UIEvent::init_ui_event(
+  self : UIEvent,
+  type_arg : String,
+  bubbles_arg? : Bool,
+  cancelable_arg? : Bool,
+  view_arg? : @JsRuntime.Any,
+  detail_arg? : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_uievent_init_ui_event(
+        self,
+        type_arg,
+        @JsRuntime.from_option_undef(bubbles_arg),
+        @JsRuntime.from_option_undef(cancelable_arg),
+        @JsRuntime.from_option_undef(view_arg),
+        @JsRuntime.from_option_undef(detail_arg),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_uievent_get_which(uievent_self : UIEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_uievent_get_which(
+  uievent_self : UIEvent,
+) -> @JsRuntime.Any =
   #| (uievent_self) => ((uievent_self.which) | 0)
 
 ///|
 /// Reads `UIEvent.prototype.which`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/which
-pub fn UIEvent::which(self : UIEvent) -> Int {
+pub fn UIEvent::which(self : UIEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_uievent_get_which(self))
 }
 
@@ -444,7 +564,9 @@ pub fn UIEvent::type_(self : UIEvent) -> String {
 }
 
 ///|
-extern "js" fn uievent_uievent_get_target(uievent_self : UIEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_uievent_get_target(
+  uievent_self : UIEvent,
+) -> @JsRuntime.Any =
   #| (uievent_self) => uievent_self.target
 
 ///|
@@ -455,7 +577,9 @@ pub fn UIEvent::target(self : UIEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_uievent_get_src_element(uievent_self : UIEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_uievent_get_src_element(
+  uievent_self : UIEvent,
+) -> @JsRuntime.Any =
   #| (uievent_self) => uievent_self.srcElement
 
 ///|
@@ -466,7 +590,9 @@ pub fn UIEvent::src_element(self : UIEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_uievent_get_current_target(uievent_self : UIEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_uievent_get_current_target(
+  uievent_self : UIEvent,
+) -> @JsRuntime.Any =
   #| (uievent_self) => uievent_self.currentTarget
 
 ///|
@@ -477,24 +603,36 @@ pub fn UIEvent::current_target(self : UIEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_uievent_composed_path(uievent_self : UIEvent) -> FixedArray[@Event.EventTarget] =
+extern "js" fn uievent_uievent_composed_path(
+  uievent_self : UIEvent,
+) -> FixedArray[@Event.EventTarget] =
   #| (uievent_self) => uievent_self.composedPath()
 
 ///|
 /// Calls `UIEvent.prototype.composedPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/composedPath
-pub fn UIEvent::composed_path(self : UIEvent) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_uievent_composed_path(self)) })))
+pub fn UIEvent::composed_path(
+  self : UIEvent,
+) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(uievent_uievent_composed_path(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn uievent_uievent_get_event_phase(uievent_self : UIEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_uievent_get_event_phase(
+  uievent_self : UIEvent,
+) -> @JsRuntime.Any =
   #| (uievent_self) => ((uievent_self.eventPhase) | 0)
 
 ///|
 /// Reads `UIEvent.prototype.eventPhase`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/eventPhase
-pub fn UIEvent::event_phase(self : UIEvent) -> Int {
+pub fn UIEvent::event_phase(self : UIEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_uievent_get_event_phase(self))
 }
 
@@ -505,15 +643,21 @@ extern "js" fn uievent_uievent_stop_propagation(uievent_self : UIEvent) -> Unit 
 ///|
 /// Calls `UIEvent.prototype.stopPropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/stopPropagation
-pub fn UIEvent::stop_propagation(self : UIEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_uievent_stop_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn UIEvent::stop_propagation(
+  self : UIEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_uievent_stop_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_uievent_get_cancel_bubble(uievent_self : UIEvent) -> Bool =
+extern "js" fn uievent_uievent_get_cancel_bubble(
+  uievent_self : UIEvent,
+) -> Bool =
   #| (uievent_self) => uievent_self.cancelBubble
 
 ///|
@@ -524,7 +668,10 @@ pub fn UIEvent::cancel_bubble(self : UIEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_uievent_set_cancel_bubble(uievent_self : UIEvent, value : Bool) -> Unit =
+extern "js" fn uievent_uievent_set_cancel_bubble(
+  uievent_self : UIEvent,
+  value : Bool,
+) -> Unit =
   #| (uievent_self, value) => { uievent_self.cancelBubble = value; }
 
 ///|
@@ -535,17 +682,23 @@ pub fn UIEvent::set_cancel_bubble(self : UIEvent, value : Bool) -> Unit {
 }
 
 ///|
-extern "js" fn uievent_uievent_stop_immediate_propagation(uievent_self : UIEvent) -> Unit =
+extern "js" fn uievent_uievent_stop_immediate_propagation(
+  uievent_self : UIEvent,
+) -> Unit =
   #| (uievent_self) => uievent_self.stopImmediatePropagation()
 
 ///|
 /// Calls `UIEvent.prototype.stopImmediatePropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/stopImmediatePropagation
-pub fn UIEvent::stop_immediate_propagation(self : UIEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_uievent_stop_immediate_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn UIEvent::stop_immediate_propagation(
+  self : UIEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_uievent_stop_immediate_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -582,7 +735,10 @@ pub fn UIEvent::return_value(self : UIEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_uievent_set_return_value(uievent_self : UIEvent, value : Bool) -> Unit =
+extern "js" fn uievent_uievent_set_return_value(
+  uievent_self : UIEvent,
+  value : Bool,
+) -> Unit =
   #| (uievent_self, value) => { uievent_self.returnValue = value; }
 
 ///|
@@ -599,15 +755,21 @@ extern "js" fn uievent_uievent_prevent_default(uievent_self : UIEvent) -> Unit =
 ///|
 /// Calls `UIEvent.prototype.preventDefault()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/preventDefault
-pub fn UIEvent::prevent_default(self : UIEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_uievent_prevent_default(self)
-    @JsRuntime.undefined()
-  }))
+pub fn UIEvent::prevent_default(
+  self : UIEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_uievent_prevent_default(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_uievent_get_default_prevented(uievent_self : UIEvent) -> Bool =
+extern "js" fn uievent_uievent_get_default_prevented(
+  uievent_self : UIEvent,
+) -> Bool =
   #| (uievent_self) => uievent_self.defaultPrevented
 
 ///|
@@ -651,17 +813,34 @@ pub fn UIEvent::time_stamp(self : UIEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_uievent_init_event(uievent_self : UIEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any) -> Unit =
+extern "js" fn uievent_uievent_init_event(
+  uievent_self : UIEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+) -> Unit =
   #| (uievent_self, type_, bubbles, cancelable) => uievent_self.initEvent(type_, bubbles, cancelable)
 
 ///|
 /// Calls `UIEvent.prototype.initEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/UIEvent/initEvent
-pub fn UIEvent::init_event(self : UIEvent, type_ : String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_uievent_init_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable))
-    @JsRuntime.undefined()
-  }))
+pub fn UIEvent::init_event(
+  self : UIEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_uievent_init_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -678,7 +857,7 @@ pub fn DragEvent::as_any(self : DragEvent) -> @JsRuntime.Any = "%identity"
 ///|
 /// `DragEvent` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DragEvent
-pub impl @JsRuntime.JsValue for DragEvent with as_any(self : DragEvent) {
+pub impl @JsRuntime.JsValue for DragEvent with fn as_any(self : DragEvent) {
   self.as_any()
 }
 
@@ -690,7 +869,7 @@ pub fn DragEvent::as_mouse_event(self : DragEvent) -> MouseEvent = "%identity"
 ///|
 /// `DragEvent` inherits from `MouseEvent`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DragEvent
-pub impl IsMouseEvent for DragEvent with as_mouse_event(self : DragEvent) {
+pub impl IsMouseEvent for DragEvent with fn as_mouse_event(self : DragEvent) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -702,7 +881,7 @@ pub fn DragEvent::as_ui_event(self : DragEvent) -> UIEvent = "%identity"
 ///|
 /// `DragEvent` inherits from `UIEvent`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DragEvent
-pub impl IsUIEvent for DragEvent with as_ui_event(self : DragEvent) {
+pub impl IsUIEvent for DragEvent with fn as_ui_event(self : DragEvent) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -728,7 +907,37 @@ pub fn[S : @JsRuntime.JsValue] DragEvent::cast(value : S) -> DragEvent? {
 }
 
 ///|
-extern "js" fn uievent_dragevent_new(type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, composed : @JsRuntime.Any, view : @JsRuntime.Any, detail : @JsRuntime.Any, which : @JsRuntime.Any, ctrl_key : @JsRuntime.Any, shift_key : @JsRuntime.Any, alt_key : @JsRuntime.Any, meta_key : @JsRuntime.Any, modifier_alt_graph : @JsRuntime.Any, modifier_caps_lock : @JsRuntime.Any, modifier_fn : @JsRuntime.Any, modifier_fn_lock : @JsRuntime.Any, modifier_hyper : @JsRuntime.Any, modifier_num_lock : @JsRuntime.Any, modifier_scroll_lock : @JsRuntime.Any, modifier_super : @JsRuntime.Any, modifier_symbol : @JsRuntime.Any, modifier_symbol_lock : @JsRuntime.Any, screen_x : @JsRuntime.Any, screen_y : @JsRuntime.Any, client_x : @JsRuntime.Any, client_y : @JsRuntime.Any, button : @JsRuntime.Any, buttons : @JsRuntime.Any, related_target : @JsRuntime.Any, data_transfer : @JsRuntime.Any) -> DragEvent =
+extern "js" fn uievent_dragevent_new(
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  composed : @JsRuntime.Any,
+  view : @JsRuntime.Any,
+  detail : @JsRuntime.Any,
+  which : @JsRuntime.Any,
+  ctrl_key : @JsRuntime.Any,
+  shift_key : @JsRuntime.Any,
+  alt_key : @JsRuntime.Any,
+  meta_key : @JsRuntime.Any,
+  modifier_alt_graph : @JsRuntime.Any,
+  modifier_caps_lock : @JsRuntime.Any,
+  modifier_fn : @JsRuntime.Any,
+  modifier_fn_lock : @JsRuntime.Any,
+  modifier_hyper : @JsRuntime.Any,
+  modifier_num_lock : @JsRuntime.Any,
+  modifier_scroll_lock : @JsRuntime.Any,
+  modifier_super : @JsRuntime.Any,
+  modifier_symbol : @JsRuntime.Any,
+  modifier_symbol_lock : @JsRuntime.Any,
+  screen_x : @JsRuntime.Any,
+  screen_y : @JsRuntime.Any,
+  client_x : @JsRuntime.Any,
+  client_y : @JsRuntime.Any,
+  button : @JsRuntime.Any,
+  buttons : @JsRuntime.Any,
+  related_target : @JsRuntime.Any,
+  data_transfer : @JsRuntime.Any,
+) -> DragEvent =
   #| (type_, bubbles, cancelable, composed, view, detail, which, ctrl_key, shift_key, alt_key, meta_key, modifier_alt_graph, modifier_caps_lock, modifier_fn, modifier_fn_lock, modifier_hyper, modifier_num_lock, modifier_scroll_lock, modifier_super, modifier_symbol, modifier_symbol_lock, screen_x, screen_y, client_x, client_y, button, buttons, related_target, data_transfer) => {
   #|   let _i;
   #|   if (bubbles !== undefined) (_i || (_i = {})).bubbles = bubbles;
@@ -766,13 +975,81 @@ extern "js" fn uievent_dragevent_new(type_ : String, bubbles : @JsRuntime.Any, c
 /// Creates a `DragEvent` (`new DragEvent(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DragEvent/DragEvent
-pub fn DragEvent::new(type_ : String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, view? : @JsRuntime.Any, detail? : Int, which? : Int, ctrl_key? : Bool, shift_key? : Bool, alt_key? : Bool, meta_key? : Bool, modifier_alt_graph? : Bool, modifier_caps_lock? : Bool, modifier_fn? : Bool, modifier_fn_lock? : Bool, modifier_hyper? : Bool, modifier_num_lock? : Bool, modifier_scroll_lock? : Bool, modifier_super? : Bool, modifier_symbol? : Bool, modifier_symbol_lock? : Bool, screen_x? : Int, screen_y? : Int, client_x? : Int, client_y? : Int, button? : Int, buttons? : Int, related_target? : @Event.EventTarget, data_transfer? : DataTransfer) -> DragEvent raise @JsRuntime.JsError {
+pub fn DragEvent::new(
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  composed? : Bool,
+  view? : @JsRuntime.Any,
+  detail? : Int32,
+  which? : Int32,
+  ctrl_key? : Bool,
+  shift_key? : Bool,
+  alt_key? : Bool,
+  meta_key? : Bool,
+  modifier_alt_graph? : Bool,
+  modifier_caps_lock? : Bool,
+  modifier_fn? : Bool,
+  modifier_fn_lock? : Bool,
+  modifier_hyper? : Bool,
+  modifier_num_lock? : Bool,
+  modifier_scroll_lock? : Bool,
+  modifier_super? : Bool,
+  modifier_symbol? : Bool,
+  modifier_symbol_lock? : Bool,
+  screen_x? : Int32,
+  screen_y? : Int32,
+  client_x? : Int32,
+  client_y? : Int32,
+  button? : Int32,
+  buttons? : Int32,
+  related_target? : @Event.EventTarget,
+  data_transfer? : DataTransfer,
+) -> DragEvent raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_dragevent_new(type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(composed), @JsRuntime.from_option_undef(view), @JsRuntime.from_option_undef(detail), @JsRuntime.from_option_undef(which), @JsRuntime.from_option_undef(ctrl_key), @JsRuntime.from_option_undef(shift_key), @JsRuntime.from_option_undef(alt_key), @JsRuntime.from_option_undef(meta_key), @JsRuntime.from_option_undef(modifier_alt_graph), @JsRuntime.from_option_undef(modifier_caps_lock), @JsRuntime.from_option_undef(modifier_fn), @JsRuntime.from_option_undef(modifier_fn_lock), @JsRuntime.from_option_undef(modifier_hyper), @JsRuntime.from_option_undef(modifier_num_lock), @JsRuntime.from_option_undef(modifier_scroll_lock), @JsRuntime.from_option_undef(modifier_super), @JsRuntime.from_option_undef(modifier_symbol), @JsRuntime.from_option_undef(modifier_symbol_lock), @JsRuntime.from_option_undef(screen_x), @JsRuntime.from_option_undef(screen_y), @JsRuntime.from_option_undef(client_x), @JsRuntime.from_option_undef(client_y), @JsRuntime.from_option_undef(button), @JsRuntime.from_option_undef(buttons), @JsRuntime.from_option_undef(related_target), @JsRuntime.from_option_undef(data_transfer))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        uievent_dragevent_new(
+          type_,
+          @JsRuntime.from_option_undef(bubbles),
+          @JsRuntime.from_option_undef(cancelable),
+          @JsRuntime.from_option_undef(composed),
+          @JsRuntime.from_option_undef(view),
+          @JsRuntime.from_option_undef(detail),
+          @JsRuntime.from_option_undef(which),
+          @JsRuntime.from_option_undef(ctrl_key),
+          @JsRuntime.from_option_undef(shift_key),
+          @JsRuntime.from_option_undef(alt_key),
+          @JsRuntime.from_option_undef(meta_key),
+          @JsRuntime.from_option_undef(modifier_alt_graph),
+          @JsRuntime.from_option_undef(modifier_caps_lock),
+          @JsRuntime.from_option_undef(modifier_fn),
+          @JsRuntime.from_option_undef(modifier_fn_lock),
+          @JsRuntime.from_option_undef(modifier_hyper),
+          @JsRuntime.from_option_undef(modifier_num_lock),
+          @JsRuntime.from_option_undef(modifier_scroll_lock),
+          @JsRuntime.from_option_undef(modifier_super),
+          @JsRuntime.from_option_undef(modifier_symbol),
+          @JsRuntime.from_option_undef(modifier_symbol_lock),
+          @JsRuntime.from_option_undef(screen_x),
+          @JsRuntime.from_option_undef(screen_y),
+          @JsRuntime.from_option_undef(client_x),
+          @JsRuntime.from_option_undef(client_y),
+          @JsRuntime.from_option_undef(button),
+          @JsRuntime.from_option_undef(buttons),
+          @JsRuntime.from_option_undef(related_target),
+          @JsRuntime.from_option_undef(data_transfer),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_data_transfer(dragevent_self : DragEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_dragevent_get_data_transfer(
+  dragevent_self : DragEvent,
+) -> @JsRuntime.Any =
   #| (dragevent_self) => dragevent_self.dataTransfer
 
 ///|
@@ -783,73 +1060,87 @@ pub fn DragEvent::data_transfer(self : DragEvent) -> DataTransfer? {
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_screen_x(dragevent_self : DragEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_dragevent_get_screen_x(
+  dragevent_self : DragEvent,
+) -> @JsRuntime.Any =
   #| (dragevent_self) => ((dragevent_self.screenX) | 0)
 
 ///|
 /// Reads `DragEvent.prototype.screenX`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DragEvent/screenX
-pub fn DragEvent::screen_x(self : DragEvent) -> Int {
+pub fn DragEvent::screen_x(self : DragEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_dragevent_get_screen_x(self))
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_screen_y(dragevent_self : DragEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_dragevent_get_screen_y(
+  dragevent_self : DragEvent,
+) -> @JsRuntime.Any =
   #| (dragevent_self) => ((dragevent_self.screenY) | 0)
 
 ///|
 /// Reads `DragEvent.prototype.screenY`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DragEvent/screenY
-pub fn DragEvent::screen_y(self : DragEvent) -> Int {
+pub fn DragEvent::screen_y(self : DragEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_dragevent_get_screen_y(self))
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_client_x(dragevent_self : DragEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_dragevent_get_client_x(
+  dragevent_self : DragEvent,
+) -> @JsRuntime.Any =
   #| (dragevent_self) => ((dragevent_self.clientX) | 0)
 
 ///|
 /// Reads `DragEvent.prototype.clientX`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DragEvent/clientX
-pub fn DragEvent::client_x(self : DragEvent) -> Int {
+pub fn DragEvent::client_x(self : DragEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_dragevent_get_client_x(self))
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_client_y(dragevent_self : DragEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_dragevent_get_client_y(
+  dragevent_self : DragEvent,
+) -> @JsRuntime.Any =
   #| (dragevent_self) => ((dragevent_self.clientY) | 0)
 
 ///|
 /// Reads `DragEvent.prototype.clientY`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DragEvent/clientY
-pub fn DragEvent::client_y(self : DragEvent) -> Int {
+pub fn DragEvent::client_y(self : DragEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_dragevent_get_client_y(self))
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_layer_x(dragevent_self : DragEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_dragevent_get_layer_x(
+  dragevent_self : DragEvent,
+) -> @JsRuntime.Any =
   #| (dragevent_self) => ((dragevent_self.layerX) | 0)
 
 ///|
 /// Reads `DragEvent.prototype.layerX`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DragEvent/layerX
-pub fn DragEvent::layer_x(self : DragEvent) -> Int {
+pub fn DragEvent::layer_x(self : DragEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_dragevent_get_layer_x(self))
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_layer_y(dragevent_self : DragEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_dragevent_get_layer_y(
+  dragevent_self : DragEvent,
+) -> @JsRuntime.Any =
   #| (dragevent_self) => ((dragevent_self.layerY) | 0)
 
 ///|
 /// Reads `DragEvent.prototype.layerY`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DragEvent/layerY
-pub fn DragEvent::layer_y(self : DragEvent) -> Int {
+pub fn DragEvent::layer_y(self : DragEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_dragevent_get_layer_y(self))
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_ctrl_key(dragevent_self : DragEvent) -> Bool =
+extern "js" fn uievent_dragevent_get_ctrl_key(
+  dragevent_self : DragEvent,
+) -> Bool =
   #| (dragevent_self) => dragevent_self.ctrlKey
 
 ///|
@@ -860,7 +1151,9 @@ pub fn DragEvent::ctrl_key(self : DragEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_shift_key(dragevent_self : DragEvent) -> Bool =
+extern "js" fn uievent_dragevent_get_shift_key(
+  dragevent_self : DragEvent,
+) -> Bool =
   #| (dragevent_self) => dragevent_self.shiftKey
 
 ///|
@@ -871,7 +1164,9 @@ pub fn DragEvent::shift_key(self : DragEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_alt_key(dragevent_self : DragEvent) -> Bool =
+extern "js" fn uievent_dragevent_get_alt_key(
+  dragevent_self : DragEvent,
+) -> Bool =
   #| (dragevent_self) => dragevent_self.altKey
 
 ///|
@@ -882,7 +1177,9 @@ pub fn DragEvent::alt_key(self : DragEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_meta_key(dragevent_self : DragEvent) -> Bool =
+extern "js" fn uievent_dragevent_get_meta_key(
+  dragevent_self : DragEvent,
+) -> Bool =
   #| (dragevent_self) => dragevent_self.metaKey
 
 ///|
@@ -893,29 +1190,35 @@ pub fn DragEvent::meta_key(self : DragEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_button(dragevent_self : DragEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_dragevent_get_button(
+  dragevent_self : DragEvent,
+) -> @JsRuntime.Any =
   #| (dragevent_self) => ((dragevent_self.button) | 0)
 
 ///|
 /// Reads `DragEvent.prototype.button`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DragEvent/button
-pub fn DragEvent::button(self : DragEvent) -> Int {
+pub fn DragEvent::button(self : DragEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_dragevent_get_button(self))
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_buttons(dragevent_self : DragEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_dragevent_get_buttons(
+  dragevent_self : DragEvent,
+) -> @JsRuntime.Any =
   #| (dragevent_self) => ((dragevent_self.buttons) | 0)
 
 ///|
 /// Reads `DragEvent.prototype.buttons`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DragEvent/buttons
-pub fn DragEvent::buttons(self : DragEvent) -> Int {
+pub fn DragEvent::buttons(self : DragEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_dragevent_get_buttons(self))
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_related_target(dragevent_self : DragEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_dragevent_get_related_target(
+  dragevent_self : DragEvent,
+) -> @JsRuntime.Any =
   #| (dragevent_self) => dragevent_self.relatedTarget
 
 ///|
@@ -926,18 +1229,30 @@ pub fn DragEvent::related_target(self : DragEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_modifier_state(dragevent_self : DragEvent, key_arg : String) -> Bool =
+extern "js" fn uievent_dragevent_get_modifier_state(
+  dragevent_self : DragEvent,
+  key_arg : String,
+) -> Bool =
   #| (dragevent_self, key_arg) => dragevent_self.getModifierState(key_arg)
 
 ///|
 /// Calls `DragEvent.prototype.getModifierState()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DragEvent/getModifierState
-pub fn DragEvent::get_modifier_state(self : DragEvent, key_arg : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_dragevent_get_modifier_state(self, key_arg)) }))
+pub fn DragEvent::get_modifier_state(
+  self : DragEvent,
+  key_arg : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(uievent_dragevent_get_modifier_state(self, key_arg))
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_page_x(dragevent_self : DragEvent) -> Double =
+extern "js" fn uievent_dragevent_get_page_x(
+  dragevent_self : DragEvent,
+) -> Double =
   #| (dragevent_self) => dragevent_self.pageX
 
 ///|
@@ -948,7 +1263,9 @@ pub fn DragEvent::page_x(self : DragEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_page_y(dragevent_self : DragEvent) -> Double =
+extern "js" fn uievent_dragevent_get_page_y(
+  dragevent_self : DragEvent,
+) -> Double =
   #| (dragevent_self) => dragevent_self.pageY
 
 ///|
@@ -981,7 +1298,9 @@ pub fn DragEvent::y(self : DragEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_offset_x(dragevent_self : DragEvent) -> Double =
+extern "js" fn uievent_dragevent_get_offset_x(
+  dragevent_self : DragEvent,
+) -> Double =
   #| (dragevent_self) => dragevent_self.offsetX
 
 ///|
@@ -992,7 +1311,9 @@ pub fn DragEvent::offset_x(self : DragEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_offset_y(dragevent_self : DragEvent) -> Double =
+extern "js" fn uievent_dragevent_get_offset_y(
+  dragevent_self : DragEvent,
+) -> Double =
   #| (dragevent_self) => dragevent_self.offsetY
 
 ///|
@@ -1003,29 +1324,35 @@ pub fn DragEvent::offset_y(self : DragEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_detail(dragevent_self : DragEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_dragevent_get_detail(
+  dragevent_self : DragEvent,
+) -> @JsRuntime.Any =
   #| (dragevent_self) => ((dragevent_self.detail) | 0)
 
 ///|
 /// Reads `DragEvent.prototype.detail`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DragEvent/detail
-pub fn DragEvent::detail(self : DragEvent) -> Int {
+pub fn DragEvent::detail(self : DragEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_dragevent_get_detail(self))
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_which(dragevent_self : DragEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_dragevent_get_which(
+  dragevent_self : DragEvent,
+) -> @JsRuntime.Any =
   #| (dragevent_self) => ((dragevent_self.which) | 0)
 
 ///|
 /// Reads `DragEvent.prototype.which`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DragEvent/which
-pub fn DragEvent::which(self : DragEvent) -> Int {
+pub fn DragEvent::which(self : DragEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_dragevent_get_which(self))
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_type_(dragevent_self : DragEvent) -> String =
+extern "js" fn uievent_dragevent_get_type_(
+  dragevent_self : DragEvent,
+) -> String =
   #| (dragevent_self) => dragevent_self.type
 
 ///|
@@ -1036,7 +1363,9 @@ pub fn DragEvent::type_(self : DragEvent) -> String {
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_target(dragevent_self : DragEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_dragevent_get_target(
+  dragevent_self : DragEvent,
+) -> @JsRuntime.Any =
   #| (dragevent_self) => dragevent_self.target
 
 ///|
@@ -1047,7 +1376,9 @@ pub fn DragEvent::target(self : DragEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_src_element(dragevent_self : DragEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_dragevent_get_src_element(
+  dragevent_self : DragEvent,
+) -> @JsRuntime.Any =
   #| (dragevent_self) => dragevent_self.srcElement
 
 ///|
@@ -1058,7 +1389,9 @@ pub fn DragEvent::src_element(self : DragEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_current_target(dragevent_self : DragEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_dragevent_get_current_target(
+  dragevent_self : DragEvent,
+) -> @JsRuntime.Any =
   #| (dragevent_self) => dragevent_self.currentTarget
 
 ///|
@@ -1069,43 +1402,63 @@ pub fn DragEvent::current_target(self : DragEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_dragevent_composed_path(dragevent_self : DragEvent) -> FixedArray[@Event.EventTarget] =
+extern "js" fn uievent_dragevent_composed_path(
+  dragevent_self : DragEvent,
+) -> FixedArray[@Event.EventTarget] =
   #| (dragevent_self) => dragevent_self.composedPath()
 
 ///|
 /// Calls `DragEvent.prototype.composedPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DragEvent/composedPath
-pub fn DragEvent::composed_path(self : DragEvent) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_dragevent_composed_path(self)) })))
+pub fn DragEvent::composed_path(
+  self : DragEvent,
+) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(uievent_dragevent_composed_path(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_event_phase(dragevent_self : DragEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_dragevent_get_event_phase(
+  dragevent_self : DragEvent,
+) -> @JsRuntime.Any =
   #| (dragevent_self) => ((dragevent_self.eventPhase) | 0)
 
 ///|
 /// Reads `DragEvent.prototype.eventPhase`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DragEvent/eventPhase
-pub fn DragEvent::event_phase(self : DragEvent) -> Int {
+pub fn DragEvent::event_phase(self : DragEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_dragevent_get_event_phase(self))
 }
 
 ///|
-extern "js" fn uievent_dragevent_stop_propagation(dragevent_self : DragEvent) -> Unit =
+extern "js" fn uievent_dragevent_stop_propagation(
+  dragevent_self : DragEvent,
+) -> Unit =
   #| (dragevent_self) => dragevent_self.stopPropagation()
 
 ///|
 /// Calls `DragEvent.prototype.stopPropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DragEvent/stopPropagation
-pub fn DragEvent::stop_propagation(self : DragEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_dragevent_stop_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn DragEvent::stop_propagation(
+  self : DragEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_dragevent_stop_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_cancel_bubble(dragevent_self : DragEvent) -> Bool =
+extern "js" fn uievent_dragevent_get_cancel_bubble(
+  dragevent_self : DragEvent,
+) -> Bool =
   #| (dragevent_self) => dragevent_self.cancelBubble
 
 ///|
@@ -1116,7 +1469,10 @@ pub fn DragEvent::cancel_bubble(self : DragEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_dragevent_set_cancel_bubble(dragevent_self : DragEvent, value : Bool) -> Unit =
+extern "js" fn uievent_dragevent_set_cancel_bubble(
+  dragevent_self : DragEvent,
+  value : Bool,
+) -> Unit =
   #| (dragevent_self, value) => { dragevent_self.cancelBubble = value; }
 
 ///|
@@ -1127,21 +1483,29 @@ pub fn DragEvent::set_cancel_bubble(self : DragEvent, value : Bool) -> Unit {
 }
 
 ///|
-extern "js" fn uievent_dragevent_stop_immediate_propagation(dragevent_self : DragEvent) -> Unit =
+extern "js" fn uievent_dragevent_stop_immediate_propagation(
+  dragevent_self : DragEvent,
+) -> Unit =
   #| (dragevent_self) => dragevent_self.stopImmediatePropagation()
 
 ///|
 /// Calls `DragEvent.prototype.stopImmediatePropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DragEvent/stopImmediatePropagation
-pub fn DragEvent::stop_immediate_propagation(self : DragEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_dragevent_stop_immediate_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn DragEvent::stop_immediate_propagation(
+  self : DragEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_dragevent_stop_immediate_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_bubbles(dragevent_self : DragEvent) -> Bool =
+extern "js" fn uievent_dragevent_get_bubbles(
+  dragevent_self : DragEvent,
+) -> Bool =
   #| (dragevent_self) => dragevent_self.bubbles
 
 ///|
@@ -1152,7 +1516,9 @@ pub fn DragEvent::bubbles(self : DragEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_cancelable(dragevent_self : DragEvent) -> Bool =
+extern "js" fn uievent_dragevent_get_cancelable(
+  dragevent_self : DragEvent,
+) -> Bool =
   #| (dragevent_self) => dragevent_self.cancelable
 
 ///|
@@ -1163,7 +1529,9 @@ pub fn DragEvent::cancelable(self : DragEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_return_value(dragevent_self : DragEvent) -> Bool =
+extern "js" fn uievent_dragevent_get_return_value(
+  dragevent_self : DragEvent,
+) -> Bool =
   #| (dragevent_self) => dragevent_self.returnValue
 
 ///|
@@ -1174,7 +1542,10 @@ pub fn DragEvent::return_value(self : DragEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_dragevent_set_return_value(dragevent_self : DragEvent, value : Bool) -> Unit =
+extern "js" fn uievent_dragevent_set_return_value(
+  dragevent_self : DragEvent,
+  value : Bool,
+) -> Unit =
   #| (dragevent_self, value) => { dragevent_self.returnValue = value; }
 
 ///|
@@ -1185,21 +1556,29 @@ pub fn DragEvent::set_return_value(self : DragEvent, value : Bool) -> Unit {
 }
 
 ///|
-extern "js" fn uievent_dragevent_prevent_default(dragevent_self : DragEvent) -> Unit =
+extern "js" fn uievent_dragevent_prevent_default(
+  dragevent_self : DragEvent,
+) -> Unit =
   #| (dragevent_self) => dragevent_self.preventDefault()
 
 ///|
 /// Calls `DragEvent.prototype.preventDefault()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DragEvent/preventDefault
-pub fn DragEvent::prevent_default(self : DragEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_dragevent_prevent_default(self)
-    @JsRuntime.undefined()
-  }))
+pub fn DragEvent::prevent_default(
+  self : DragEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_dragevent_prevent_default(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_default_prevented(dragevent_self : DragEvent) -> Bool =
+extern "js" fn uievent_dragevent_get_default_prevented(
+  dragevent_self : DragEvent,
+) -> Bool =
   #| (dragevent_self) => dragevent_self.defaultPrevented
 
 ///|
@@ -1210,7 +1589,9 @@ pub fn DragEvent::default_prevented(self : DragEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_composed(dragevent_self : DragEvent) -> Bool =
+extern "js" fn uievent_dragevent_get_composed(
+  dragevent_self : DragEvent,
+) -> Bool =
   #| (dragevent_self) => dragevent_self.composed
 
 ///|
@@ -1221,7 +1602,9 @@ pub fn DragEvent::composed(self : DragEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_is_trusted(dragevent_self : DragEvent) -> Bool =
+extern "js" fn uievent_dragevent_get_is_trusted(
+  dragevent_self : DragEvent,
+) -> Bool =
   #| (dragevent_self) => dragevent_self.isTrusted
 
 ///|
@@ -1232,7 +1615,9 @@ pub fn DragEvent::is_trusted(self : DragEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_dragevent_get_time_stamp(dragevent_self : DragEvent) -> Double =
+extern "js" fn uievent_dragevent_get_time_stamp(
+  dragevent_self : DragEvent,
+) -> Double =
   #| (dragevent_self) => dragevent_self.timeStamp
 
 ///|
@@ -1243,17 +1628,34 @@ pub fn DragEvent::time_stamp(self : DragEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_dragevent_init_event(dragevent_self : DragEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any) -> Unit =
+extern "js" fn uievent_dragevent_init_event(
+  dragevent_self : DragEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+) -> Unit =
   #| (dragevent_self, type_, bubbles, cancelable) => dragevent_self.initEvent(type_, bubbles, cancelable)
 
 ///|
 /// Calls `DragEvent.prototype.initEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DragEvent/initEvent
-pub fn DragEvent::init_event(self : DragEvent, type_ : String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_dragevent_init_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable))
-    @JsRuntime.undefined()
-  }))
+pub fn DragEvent::init_event(
+  self : DragEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_dragevent_init_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1270,7 +1672,7 @@ pub fn TouchList::as_any(self : TouchList) -> @JsRuntime.Any = "%identity"
 ///|
 /// `TouchList` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TouchList
-pub impl @JsRuntime.JsValue for TouchList with as_any(self : TouchList) {
+pub impl @JsRuntime.JsValue for TouchList with fn as_any(self : TouchList) {
   self.as_any()
 }
 
@@ -1291,25 +1693,30 @@ pub fn[S : @JsRuntime.JsValue] TouchList::cast(value : S) -> TouchList? {
 }
 
 ///|
-extern "js" fn uievent_touchlist_get_length(touchlist_self : TouchList) -> @JsRuntime.Any =
+extern "js" fn uievent_touchlist_get_length(
+  touchlist_self : TouchList,
+) -> @JsRuntime.Any =
   #| (touchlist_self) => ((touchlist_self.length) | 0)
 
 ///|
 /// Reads `TouchList.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TouchList/length
-pub fn TouchList::length(self : TouchList) -> Int {
+pub fn TouchList::length(self : TouchList) -> Int32 {
   @JsRuntime.to_int32(uievent_touchlist_get_length(self))
 }
 
 ///|
-extern "js" fn uievent_touchlist_idx_item(touchlist_self : TouchList, index : Int) -> @JsRuntime.Any =
+extern "js" fn uievent_touchlist_idx_item(
+  touchlist_self : TouchList,
+  index : Int32,
+) -> @JsRuntime.Any =
   #| (touchlist_self, index) => touchlist_self.item(index)
 
 ///|
 /// Calls `TouchList.prototype.item()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TouchList/item
 #alias("_[_]")
-pub fn TouchList::item(self : TouchList, index : Int) -> Touch? {
+pub fn TouchList::item(self : TouchList, index : Int32) -> Touch? {
   @JsRuntime.identity_option(uievent_touchlist_idx_item(self, index))
 }
 
@@ -1327,7 +1734,7 @@ pub fn FocusEvent::as_any(self : FocusEvent) -> @JsRuntime.Any = "%identity"
 ///|
 /// `FocusEvent` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FocusEvent
-pub impl @JsRuntime.JsValue for FocusEvent with as_any(self : FocusEvent) {
+pub impl @JsRuntime.JsValue for FocusEvent with fn as_any(self : FocusEvent) {
   self.as_any()
 }
 
@@ -1339,7 +1746,7 @@ pub fn FocusEvent::as_ui_event(self : FocusEvent) -> UIEvent = "%identity"
 ///|
 /// `FocusEvent` inherits from `UIEvent`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FocusEvent
-pub impl IsUIEvent for FocusEvent with as_ui_event(self : FocusEvent) {
+pub impl IsUIEvent for FocusEvent with fn as_ui_event(self : FocusEvent) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -1365,7 +1772,16 @@ pub fn[S : @JsRuntime.JsValue] FocusEvent::cast(value : S) -> FocusEvent? {
 }
 
 ///|
-extern "js" fn uievent_focusevent_new(type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, composed : @JsRuntime.Any, view : @JsRuntime.Any, detail : @JsRuntime.Any, which : @JsRuntime.Any, related_target : @JsRuntime.Any) -> FocusEvent =
+extern "js" fn uievent_focusevent_new(
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  composed : @JsRuntime.Any,
+  view : @JsRuntime.Any,
+  detail : @JsRuntime.Any,
+  which : @JsRuntime.Any,
+  related_target : @JsRuntime.Any,
+) -> FocusEvent =
   #| (type_, bubbles, cancelable, composed, view, detail, which, related_target) => {
   #|   let _i;
   #|   if (bubbles !== undefined) (_i || (_i = {})).bubbles = bubbles;
@@ -1382,13 +1798,39 @@ extern "js" fn uievent_focusevent_new(type_ : String, bubbles : @JsRuntime.Any, 
 /// Creates a `FocusEvent` (`new FocusEvent(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FocusEvent/FocusEvent
-pub fn FocusEvent::new(type_ : String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, view? : @JsRuntime.Any, detail? : Int, which? : Int, related_target? : @Event.EventTarget) -> FocusEvent raise @JsRuntime.JsError {
+pub fn FocusEvent::new(
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  composed? : Bool,
+  view? : @JsRuntime.Any,
+  detail? : Int32,
+  which? : Int32,
+  related_target? : @Event.EventTarget,
+) -> FocusEvent raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_focusevent_new(type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(composed), @JsRuntime.from_option_undef(view), @JsRuntime.from_option_undef(detail), @JsRuntime.from_option_undef(which), @JsRuntime.from_option_undef(related_target))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        uievent_focusevent_new(
+          type_,
+          @JsRuntime.from_option_undef(bubbles),
+          @JsRuntime.from_option_undef(cancelable),
+          @JsRuntime.from_option_undef(composed),
+          @JsRuntime.from_option_undef(view),
+          @JsRuntime.from_option_undef(detail),
+          @JsRuntime.from_option_undef(which),
+          @JsRuntime.from_option_undef(related_target),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_focusevent_get_related_target(focusevent_self : FocusEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_focusevent_get_related_target(
+  focusevent_self : FocusEvent,
+) -> @JsRuntime.Any =
   #| (focusevent_self) => focusevent_self.relatedTarget
 
 ///|
@@ -1399,29 +1841,35 @@ pub fn FocusEvent::related_target(self : FocusEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_focusevent_get_detail(focusevent_self : FocusEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_focusevent_get_detail(
+  focusevent_self : FocusEvent,
+) -> @JsRuntime.Any =
   #| (focusevent_self) => ((focusevent_self.detail) | 0)
 
 ///|
 /// Reads `FocusEvent.prototype.detail`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FocusEvent/detail
-pub fn FocusEvent::detail(self : FocusEvent) -> Int {
+pub fn FocusEvent::detail(self : FocusEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_focusevent_get_detail(self))
 }
 
 ///|
-extern "js" fn uievent_focusevent_get_which(focusevent_self : FocusEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_focusevent_get_which(
+  focusevent_self : FocusEvent,
+) -> @JsRuntime.Any =
   #| (focusevent_self) => ((focusevent_self.which) | 0)
 
 ///|
 /// Reads `FocusEvent.prototype.which`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FocusEvent/which
-pub fn FocusEvent::which(self : FocusEvent) -> Int {
+pub fn FocusEvent::which(self : FocusEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_focusevent_get_which(self))
 }
 
 ///|
-extern "js" fn uievent_focusevent_get_type_(focusevent_self : FocusEvent) -> String =
+extern "js" fn uievent_focusevent_get_type_(
+  focusevent_self : FocusEvent,
+) -> String =
   #| (focusevent_self) => focusevent_self.type
 
 ///|
@@ -1432,7 +1880,9 @@ pub fn FocusEvent::type_(self : FocusEvent) -> String {
 }
 
 ///|
-extern "js" fn uievent_focusevent_get_target(focusevent_self : FocusEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_focusevent_get_target(
+  focusevent_self : FocusEvent,
+) -> @JsRuntime.Any =
   #| (focusevent_self) => focusevent_self.target
 
 ///|
@@ -1443,7 +1893,9 @@ pub fn FocusEvent::target(self : FocusEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_focusevent_get_src_element(focusevent_self : FocusEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_focusevent_get_src_element(
+  focusevent_self : FocusEvent,
+) -> @JsRuntime.Any =
   #| (focusevent_self) => focusevent_self.srcElement
 
 ///|
@@ -1454,7 +1906,9 @@ pub fn FocusEvent::src_element(self : FocusEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_focusevent_get_current_target(focusevent_self : FocusEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_focusevent_get_current_target(
+  focusevent_self : FocusEvent,
+) -> @JsRuntime.Any =
   #| (focusevent_self) => focusevent_self.currentTarget
 
 ///|
@@ -1465,43 +1919,63 @@ pub fn FocusEvent::current_target(self : FocusEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_focusevent_composed_path(focusevent_self : FocusEvent) -> FixedArray[@Event.EventTarget] =
+extern "js" fn uievent_focusevent_composed_path(
+  focusevent_self : FocusEvent,
+) -> FixedArray[@Event.EventTarget] =
   #| (focusevent_self) => focusevent_self.composedPath()
 
 ///|
 /// Calls `FocusEvent.prototype.composedPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FocusEvent/composedPath
-pub fn FocusEvent::composed_path(self : FocusEvent) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_focusevent_composed_path(self)) })))
+pub fn FocusEvent::composed_path(
+  self : FocusEvent,
+) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(uievent_focusevent_composed_path(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn uievent_focusevent_get_event_phase(focusevent_self : FocusEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_focusevent_get_event_phase(
+  focusevent_self : FocusEvent,
+) -> @JsRuntime.Any =
   #| (focusevent_self) => ((focusevent_self.eventPhase) | 0)
 
 ///|
 /// Reads `FocusEvent.prototype.eventPhase`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FocusEvent/eventPhase
-pub fn FocusEvent::event_phase(self : FocusEvent) -> Int {
+pub fn FocusEvent::event_phase(self : FocusEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_focusevent_get_event_phase(self))
 }
 
 ///|
-extern "js" fn uievent_focusevent_stop_propagation(focusevent_self : FocusEvent) -> Unit =
+extern "js" fn uievent_focusevent_stop_propagation(
+  focusevent_self : FocusEvent,
+) -> Unit =
   #| (focusevent_self) => focusevent_self.stopPropagation()
 
 ///|
 /// Calls `FocusEvent.prototype.stopPropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FocusEvent/stopPropagation
-pub fn FocusEvent::stop_propagation(self : FocusEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_focusevent_stop_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn FocusEvent::stop_propagation(
+  self : FocusEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_focusevent_stop_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_focusevent_get_cancel_bubble(focusevent_self : FocusEvent) -> Bool =
+extern "js" fn uievent_focusevent_get_cancel_bubble(
+  focusevent_self : FocusEvent,
+) -> Bool =
   #| (focusevent_self) => focusevent_self.cancelBubble
 
 ///|
@@ -1512,7 +1986,10 @@ pub fn FocusEvent::cancel_bubble(self : FocusEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_focusevent_set_cancel_bubble(focusevent_self : FocusEvent, value : Bool) -> Unit =
+extern "js" fn uievent_focusevent_set_cancel_bubble(
+  focusevent_self : FocusEvent,
+  value : Bool,
+) -> Unit =
   #| (focusevent_self, value) => { focusevent_self.cancelBubble = value; }
 
 ///|
@@ -1523,21 +2000,29 @@ pub fn FocusEvent::set_cancel_bubble(self : FocusEvent, value : Bool) -> Unit {
 }
 
 ///|
-extern "js" fn uievent_focusevent_stop_immediate_propagation(focusevent_self : FocusEvent) -> Unit =
+extern "js" fn uievent_focusevent_stop_immediate_propagation(
+  focusevent_self : FocusEvent,
+) -> Unit =
   #| (focusevent_self) => focusevent_self.stopImmediatePropagation()
 
 ///|
 /// Calls `FocusEvent.prototype.stopImmediatePropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FocusEvent/stopImmediatePropagation
-pub fn FocusEvent::stop_immediate_propagation(self : FocusEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_focusevent_stop_immediate_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn FocusEvent::stop_immediate_propagation(
+  self : FocusEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_focusevent_stop_immediate_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_focusevent_get_bubbles(focusevent_self : FocusEvent) -> Bool =
+extern "js" fn uievent_focusevent_get_bubbles(
+  focusevent_self : FocusEvent,
+) -> Bool =
   #| (focusevent_self) => focusevent_self.bubbles
 
 ///|
@@ -1548,7 +2033,9 @@ pub fn FocusEvent::bubbles(self : FocusEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_focusevent_get_cancelable(focusevent_self : FocusEvent) -> Bool =
+extern "js" fn uievent_focusevent_get_cancelable(
+  focusevent_self : FocusEvent,
+) -> Bool =
   #| (focusevent_self) => focusevent_self.cancelable
 
 ///|
@@ -1559,7 +2046,9 @@ pub fn FocusEvent::cancelable(self : FocusEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_focusevent_get_return_value(focusevent_self : FocusEvent) -> Bool =
+extern "js" fn uievent_focusevent_get_return_value(
+  focusevent_self : FocusEvent,
+) -> Bool =
   #| (focusevent_self) => focusevent_self.returnValue
 
 ///|
@@ -1570,7 +2059,10 @@ pub fn FocusEvent::return_value(self : FocusEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_focusevent_set_return_value(focusevent_self : FocusEvent, value : Bool) -> Unit =
+extern "js" fn uievent_focusevent_set_return_value(
+  focusevent_self : FocusEvent,
+  value : Bool,
+) -> Unit =
   #| (focusevent_self, value) => { focusevent_self.returnValue = value; }
 
 ///|
@@ -1581,21 +2073,29 @@ pub fn FocusEvent::set_return_value(self : FocusEvent, value : Bool) -> Unit {
 }
 
 ///|
-extern "js" fn uievent_focusevent_prevent_default(focusevent_self : FocusEvent) -> Unit =
+extern "js" fn uievent_focusevent_prevent_default(
+  focusevent_self : FocusEvent,
+) -> Unit =
   #| (focusevent_self) => focusevent_self.preventDefault()
 
 ///|
 /// Calls `FocusEvent.prototype.preventDefault()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FocusEvent/preventDefault
-pub fn FocusEvent::prevent_default(self : FocusEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_focusevent_prevent_default(self)
-    @JsRuntime.undefined()
-  }))
+pub fn FocusEvent::prevent_default(
+  self : FocusEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_focusevent_prevent_default(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_focusevent_get_default_prevented(focusevent_self : FocusEvent) -> Bool =
+extern "js" fn uievent_focusevent_get_default_prevented(
+  focusevent_self : FocusEvent,
+) -> Bool =
   #| (focusevent_self) => focusevent_self.defaultPrevented
 
 ///|
@@ -1606,7 +2106,9 @@ pub fn FocusEvent::default_prevented(self : FocusEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_focusevent_get_composed(focusevent_self : FocusEvent) -> Bool =
+extern "js" fn uievent_focusevent_get_composed(
+  focusevent_self : FocusEvent,
+) -> Bool =
   #| (focusevent_self) => focusevent_self.composed
 
 ///|
@@ -1617,7 +2119,9 @@ pub fn FocusEvent::composed(self : FocusEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_focusevent_get_is_trusted(focusevent_self : FocusEvent) -> Bool =
+extern "js" fn uievent_focusevent_get_is_trusted(
+  focusevent_self : FocusEvent,
+) -> Bool =
   #| (focusevent_self) => focusevent_self.isTrusted
 
 ///|
@@ -1628,7 +2132,9 @@ pub fn FocusEvent::is_trusted(self : FocusEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_focusevent_get_time_stamp(focusevent_self : FocusEvent) -> Double =
+extern "js" fn uievent_focusevent_get_time_stamp(
+  focusevent_self : FocusEvent,
+) -> Double =
   #| (focusevent_self) => focusevent_self.timeStamp
 
 ///|
@@ -1639,17 +2145,34 @@ pub fn FocusEvent::time_stamp(self : FocusEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_focusevent_init_event(focusevent_self : FocusEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any) -> Unit =
+extern "js" fn uievent_focusevent_init_event(
+  focusevent_self : FocusEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+) -> Unit =
   #| (focusevent_self, type_, bubbles, cancelable) => focusevent_self.initEvent(type_, bubbles, cancelable)
 
 ///|
 /// Calls `FocusEvent.prototype.initEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FocusEvent/initEvent
-pub fn FocusEvent::init_event(self : FocusEvent, type_ : String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_focusevent_init_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable))
-    @JsRuntime.undefined()
-  }))
+pub fn FocusEvent::init_event(
+  self : FocusEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_focusevent_init_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -1666,7 +2189,7 @@ pub fn InputEvent::as_any(self : InputEvent) -> @JsRuntime.Any = "%identity"
 ///|
 /// `InputEvent` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/InputEvent
-pub impl @JsRuntime.JsValue for InputEvent with as_any(self : InputEvent) {
+pub impl @JsRuntime.JsValue for InputEvent with fn as_any(self : InputEvent) {
   self.as_any()
 }
 
@@ -1678,7 +2201,7 @@ pub fn InputEvent::as_ui_event(self : InputEvent) -> UIEvent = "%identity"
 ///|
 /// `InputEvent` inherits from `UIEvent`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/InputEvent
-pub impl IsUIEvent for InputEvent with as_ui_event(self : InputEvent) {
+pub impl IsUIEvent for InputEvent with fn as_ui_event(self : InputEvent) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -1704,7 +2227,20 @@ pub fn[S : @JsRuntime.JsValue] InputEvent::cast(value : S) -> InputEvent? {
 }
 
 ///|
-extern "js" fn uievent_inputevent_new(type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, composed : @JsRuntime.Any, view : @JsRuntime.Any, detail : @JsRuntime.Any, which : @JsRuntime.Any, data : @JsRuntime.Any, is_composing : @JsRuntime.Any, input_type : @JsRuntime.Any, data_transfer : @JsRuntime.Any, target_ranges : @JsRuntime.Any) -> InputEvent =
+extern "js" fn uievent_inputevent_new(
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  composed : @JsRuntime.Any,
+  view : @JsRuntime.Any,
+  detail : @JsRuntime.Any,
+  which : @JsRuntime.Any,
+  data : @JsRuntime.Any,
+  is_composing : @JsRuntime.Any,
+  input_type : @JsRuntime.Any,
+  data_transfer : @JsRuntime.Any,
+  target_ranges : @JsRuntime.Any,
+) -> InputEvent =
   #| (type_, bubbles, cancelable, composed, view, detail, which, data, is_composing, input_type, data_transfer, target_ranges) => {
   #|   let _i;
   #|   if (bubbles !== undefined) (_i || (_i = {})).bubbles = bubbles;
@@ -1725,13 +2261,52 @@ extern "js" fn uievent_inputevent_new(type_ : String, bubbles : @JsRuntime.Any, 
 /// Creates a `InputEvent` (`new InputEvent(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/InputEvent/InputEvent
-pub fn InputEvent::new(type_ : String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, view? : @JsRuntime.Any, detail? : Int, which? : Int, data? : String, is_composing? : Bool, input_type? : String, data_transfer? : DataTransfer, target_ranges? : ArrayView[@Dom.StaticRange]) -> InputEvent raise @JsRuntime.JsError {
+pub fn InputEvent::new(
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  composed? : Bool,
+  view? : @JsRuntime.Any,
+  detail? : Int32,
+  which? : Int32,
+  data? : String,
+  is_composing? : Bool,
+  input_type? : String,
+  data_transfer? : DataTransfer,
+  target_ranges? : ArrayView[@Dom.StaticRange],
+) -> InputEvent raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_inputevent_new(type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(composed), @JsRuntime.from_option_undef(view), @JsRuntime.from_option_undef(detail), @JsRuntime.from_option_undef(which), @JsRuntime.from_option_undef(data), @JsRuntime.from_option_undef(is_composing), @JsRuntime.from_option_undef(input_type), @JsRuntime.from_option_undef(data_transfer), @JsRuntime.from_option_undef((match target_ranges { None => None; Some(a) => Some(FixedArray::from_array(a)) })))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        uievent_inputevent_new(
+          type_,
+          @JsRuntime.from_option_undef(bubbles),
+          @JsRuntime.from_option_undef(cancelable),
+          @JsRuntime.from_option_undef(composed),
+          @JsRuntime.from_option_undef(view),
+          @JsRuntime.from_option_undef(detail),
+          @JsRuntime.from_option_undef(which),
+          @JsRuntime.from_option_undef(data),
+          @JsRuntime.from_option_undef(is_composing),
+          @JsRuntime.from_option_undef(input_type),
+          @JsRuntime.from_option_undef(data_transfer),
+          @JsRuntime.from_option_undef(
+            match target_ranges {
+              None => None
+              Some(a) => Some(FixedArray::from_array(a))
+            },
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_inputevent_get_data(inputevent_self : InputEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_inputevent_get_data(
+  inputevent_self : InputEvent,
+) -> @JsRuntime.Any =
   #| (inputevent_self) => inputevent_self.data
 
 ///|
@@ -1742,7 +2317,9 @@ pub fn InputEvent::data(self : InputEvent) -> String? {
 }
 
 ///|
-extern "js" fn uievent_inputevent_get_is_composing(inputevent_self : InputEvent) -> Bool =
+extern "js" fn uievent_inputevent_get_is_composing(
+  inputevent_self : InputEvent,
+) -> Bool =
   #| (inputevent_self) => inputevent_self.isComposing
 
 ///|
@@ -1753,7 +2330,9 @@ pub fn InputEvent::is_composing(self : InputEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_inputevent_get_input_type(inputevent_self : InputEvent) -> String =
+extern "js" fn uievent_inputevent_get_input_type(
+  inputevent_self : InputEvent,
+) -> String =
   #| (inputevent_self) => inputevent_self.inputType
 
 ///|
@@ -1764,7 +2343,9 @@ pub fn InputEvent::input_type(self : InputEvent) -> String {
 }
 
 ///|
-extern "js" fn uievent_inputevent_get_data_transfer(inputevent_self : InputEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_inputevent_get_data_transfer(
+  inputevent_self : InputEvent,
+) -> @JsRuntime.Any =
   #| (inputevent_self) => inputevent_self.dataTransfer
 
 ///|
@@ -1775,40 +2356,56 @@ pub fn InputEvent::data_transfer(self : InputEvent) -> DataTransfer? {
 }
 
 ///|
-extern "js" fn uievent_inputevent_get_target_ranges(inputevent_self : InputEvent) -> FixedArray[@Dom.StaticRange] =
+extern "js" fn uievent_inputevent_get_target_ranges(
+  inputevent_self : InputEvent,
+) -> FixedArray[@Dom.StaticRange] =
   #| (inputevent_self) => inputevent_self.getTargetRanges()
 
 ///|
 /// Calls `InputEvent.prototype.getTargetRanges()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/InputEvent/getTargetRanges
-pub fn InputEvent::get_target_ranges(self : InputEvent) -> Array[@Dom.StaticRange] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_inputevent_get_target_ranges(self)) })))
+pub fn InputEvent::get_target_ranges(
+  self : InputEvent,
+) -> Array[@Dom.StaticRange] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(uievent_inputevent_get_target_ranges(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn uievent_inputevent_get_detail(inputevent_self : InputEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_inputevent_get_detail(
+  inputevent_self : InputEvent,
+) -> @JsRuntime.Any =
   #| (inputevent_self) => ((inputevent_self.detail) | 0)
 
 ///|
 /// Reads `InputEvent.prototype.detail`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/InputEvent/detail
-pub fn InputEvent::detail(self : InputEvent) -> Int {
+pub fn InputEvent::detail(self : InputEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_inputevent_get_detail(self))
 }
 
 ///|
-extern "js" fn uievent_inputevent_get_which(inputevent_self : InputEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_inputevent_get_which(
+  inputevent_self : InputEvent,
+) -> @JsRuntime.Any =
   #| (inputevent_self) => ((inputevent_self.which) | 0)
 
 ///|
 /// Reads `InputEvent.prototype.which`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/InputEvent/which
-pub fn InputEvent::which(self : InputEvent) -> Int {
+pub fn InputEvent::which(self : InputEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_inputevent_get_which(self))
 }
 
 ///|
-extern "js" fn uievent_inputevent_get_type_(inputevent_self : InputEvent) -> String =
+extern "js" fn uievent_inputevent_get_type_(
+  inputevent_self : InputEvent,
+) -> String =
   #| (inputevent_self) => inputevent_self.type
 
 ///|
@@ -1819,7 +2416,9 @@ pub fn InputEvent::type_(self : InputEvent) -> String {
 }
 
 ///|
-extern "js" fn uievent_inputevent_get_target(inputevent_self : InputEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_inputevent_get_target(
+  inputevent_self : InputEvent,
+) -> @JsRuntime.Any =
   #| (inputevent_self) => inputevent_self.target
 
 ///|
@@ -1830,7 +2429,9 @@ pub fn InputEvent::target(self : InputEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_inputevent_get_src_element(inputevent_self : InputEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_inputevent_get_src_element(
+  inputevent_self : InputEvent,
+) -> @JsRuntime.Any =
   #| (inputevent_self) => inputevent_self.srcElement
 
 ///|
@@ -1841,7 +2442,9 @@ pub fn InputEvent::src_element(self : InputEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_inputevent_get_current_target(inputevent_self : InputEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_inputevent_get_current_target(
+  inputevent_self : InputEvent,
+) -> @JsRuntime.Any =
   #| (inputevent_self) => inputevent_self.currentTarget
 
 ///|
@@ -1852,43 +2455,63 @@ pub fn InputEvent::current_target(self : InputEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_inputevent_composed_path(inputevent_self : InputEvent) -> FixedArray[@Event.EventTarget] =
+extern "js" fn uievent_inputevent_composed_path(
+  inputevent_self : InputEvent,
+) -> FixedArray[@Event.EventTarget] =
   #| (inputevent_self) => inputevent_self.composedPath()
 
 ///|
 /// Calls `InputEvent.prototype.composedPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/InputEvent/composedPath
-pub fn InputEvent::composed_path(self : InputEvent) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_inputevent_composed_path(self)) })))
+pub fn InputEvent::composed_path(
+  self : InputEvent,
+) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(uievent_inputevent_composed_path(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn uievent_inputevent_get_event_phase(inputevent_self : InputEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_inputevent_get_event_phase(
+  inputevent_self : InputEvent,
+) -> @JsRuntime.Any =
   #| (inputevent_self) => ((inputevent_self.eventPhase) | 0)
 
 ///|
 /// Reads `InputEvent.prototype.eventPhase`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/InputEvent/eventPhase
-pub fn InputEvent::event_phase(self : InputEvent) -> Int {
+pub fn InputEvent::event_phase(self : InputEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_inputevent_get_event_phase(self))
 }
 
 ///|
-extern "js" fn uievent_inputevent_stop_propagation(inputevent_self : InputEvent) -> Unit =
+extern "js" fn uievent_inputevent_stop_propagation(
+  inputevent_self : InputEvent,
+) -> Unit =
   #| (inputevent_self) => inputevent_self.stopPropagation()
 
 ///|
 /// Calls `InputEvent.prototype.stopPropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/InputEvent/stopPropagation
-pub fn InputEvent::stop_propagation(self : InputEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_inputevent_stop_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn InputEvent::stop_propagation(
+  self : InputEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_inputevent_stop_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_inputevent_get_cancel_bubble(inputevent_self : InputEvent) -> Bool =
+extern "js" fn uievent_inputevent_get_cancel_bubble(
+  inputevent_self : InputEvent,
+) -> Bool =
   #| (inputevent_self) => inputevent_self.cancelBubble
 
 ///|
@@ -1899,7 +2522,10 @@ pub fn InputEvent::cancel_bubble(self : InputEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_inputevent_set_cancel_bubble(inputevent_self : InputEvent, value : Bool) -> Unit =
+extern "js" fn uievent_inputevent_set_cancel_bubble(
+  inputevent_self : InputEvent,
+  value : Bool,
+) -> Unit =
   #| (inputevent_self, value) => { inputevent_self.cancelBubble = value; }
 
 ///|
@@ -1910,21 +2536,29 @@ pub fn InputEvent::set_cancel_bubble(self : InputEvent, value : Bool) -> Unit {
 }
 
 ///|
-extern "js" fn uievent_inputevent_stop_immediate_propagation(inputevent_self : InputEvent) -> Unit =
+extern "js" fn uievent_inputevent_stop_immediate_propagation(
+  inputevent_self : InputEvent,
+) -> Unit =
   #| (inputevent_self) => inputevent_self.stopImmediatePropagation()
 
 ///|
 /// Calls `InputEvent.prototype.stopImmediatePropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/InputEvent/stopImmediatePropagation
-pub fn InputEvent::stop_immediate_propagation(self : InputEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_inputevent_stop_immediate_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn InputEvent::stop_immediate_propagation(
+  self : InputEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_inputevent_stop_immediate_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_inputevent_get_bubbles(inputevent_self : InputEvent) -> Bool =
+extern "js" fn uievent_inputevent_get_bubbles(
+  inputevent_self : InputEvent,
+) -> Bool =
   #| (inputevent_self) => inputevent_self.bubbles
 
 ///|
@@ -1935,7 +2569,9 @@ pub fn InputEvent::bubbles(self : InputEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_inputevent_get_cancelable(inputevent_self : InputEvent) -> Bool =
+extern "js" fn uievent_inputevent_get_cancelable(
+  inputevent_self : InputEvent,
+) -> Bool =
   #| (inputevent_self) => inputevent_self.cancelable
 
 ///|
@@ -1946,7 +2582,9 @@ pub fn InputEvent::cancelable(self : InputEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_inputevent_get_return_value(inputevent_self : InputEvent) -> Bool =
+extern "js" fn uievent_inputevent_get_return_value(
+  inputevent_self : InputEvent,
+) -> Bool =
   #| (inputevent_self) => inputevent_self.returnValue
 
 ///|
@@ -1957,7 +2595,10 @@ pub fn InputEvent::return_value(self : InputEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_inputevent_set_return_value(inputevent_self : InputEvent, value : Bool) -> Unit =
+extern "js" fn uievent_inputevent_set_return_value(
+  inputevent_self : InputEvent,
+  value : Bool,
+) -> Unit =
   #| (inputevent_self, value) => { inputevent_self.returnValue = value; }
 
 ///|
@@ -1968,21 +2609,29 @@ pub fn InputEvent::set_return_value(self : InputEvent, value : Bool) -> Unit {
 }
 
 ///|
-extern "js" fn uievent_inputevent_prevent_default(inputevent_self : InputEvent) -> Unit =
+extern "js" fn uievent_inputevent_prevent_default(
+  inputevent_self : InputEvent,
+) -> Unit =
   #| (inputevent_self) => inputevent_self.preventDefault()
 
 ///|
 /// Calls `InputEvent.prototype.preventDefault()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/InputEvent/preventDefault
-pub fn InputEvent::prevent_default(self : InputEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_inputevent_prevent_default(self)
-    @JsRuntime.undefined()
-  }))
+pub fn InputEvent::prevent_default(
+  self : InputEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_inputevent_prevent_default(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_inputevent_get_default_prevented(inputevent_self : InputEvent) -> Bool =
+extern "js" fn uievent_inputevent_get_default_prevented(
+  inputevent_self : InputEvent,
+) -> Bool =
   #| (inputevent_self) => inputevent_self.defaultPrevented
 
 ///|
@@ -1993,7 +2642,9 @@ pub fn InputEvent::default_prevented(self : InputEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_inputevent_get_composed(inputevent_self : InputEvent) -> Bool =
+extern "js" fn uievent_inputevent_get_composed(
+  inputevent_self : InputEvent,
+) -> Bool =
   #| (inputevent_self) => inputevent_self.composed
 
 ///|
@@ -2004,7 +2655,9 @@ pub fn InputEvent::composed(self : InputEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_inputevent_get_is_trusted(inputevent_self : InputEvent) -> Bool =
+extern "js" fn uievent_inputevent_get_is_trusted(
+  inputevent_self : InputEvent,
+) -> Bool =
   #| (inputevent_self) => inputevent_self.isTrusted
 
 ///|
@@ -2015,7 +2668,9 @@ pub fn InputEvent::is_trusted(self : InputEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_inputevent_get_time_stamp(inputevent_self : InputEvent) -> Double =
+extern "js" fn uievent_inputevent_get_time_stamp(
+  inputevent_self : InputEvent,
+) -> Double =
   #| (inputevent_self) => inputevent_self.timeStamp
 
 ///|
@@ -2026,17 +2681,34 @@ pub fn InputEvent::time_stamp(self : InputEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_inputevent_init_event(inputevent_self : InputEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any) -> Unit =
+extern "js" fn uievent_inputevent_init_event(
+  inputevent_self : InputEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+) -> Unit =
   #| (inputevent_self, type_, bubbles, cancelable) => inputevent_self.initEvent(type_, bubbles, cancelable)
 
 ///|
 /// Calls `InputEvent.prototype.initEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/InputEvent/initEvent
-pub fn InputEvent::init_event(self : InputEvent, type_ : String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_inputevent_init_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable))
-    @JsRuntime.undefined()
-  }))
+pub fn InputEvent::init_event(
+  self : InputEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_inputevent_init_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -2053,7 +2725,7 @@ pub fn MouseEvent::as_any(self : MouseEvent) -> @JsRuntime.Any = "%identity"
 ///|
 /// `MouseEvent` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent
-pub impl @JsRuntime.JsValue for MouseEvent with as_any(self : MouseEvent) {
+pub impl @JsRuntime.JsValue for MouseEvent with fn as_any(self : MouseEvent) {
   self.as_any()
 }
 
@@ -2065,7 +2737,7 @@ pub fn MouseEvent::as_ui_event(self : MouseEvent) -> UIEvent = "%identity"
 ///|
 /// `MouseEvent` inherits from `UIEvent`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent
-pub impl IsUIEvent for MouseEvent with as_ui_event(self : MouseEvent) {
+pub impl IsUIEvent for MouseEvent with fn as_ui_event(self : MouseEvent) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -2091,7 +2763,36 @@ pub fn[S : @JsRuntime.JsValue] MouseEvent::cast(value : S) -> MouseEvent? {
 }
 
 ///|
-extern "js" fn uievent_mouseevent_new(type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, composed : @JsRuntime.Any, view : @JsRuntime.Any, detail : @JsRuntime.Any, which : @JsRuntime.Any, ctrl_key : @JsRuntime.Any, shift_key : @JsRuntime.Any, alt_key : @JsRuntime.Any, meta_key : @JsRuntime.Any, modifier_alt_graph : @JsRuntime.Any, modifier_caps_lock : @JsRuntime.Any, modifier_fn : @JsRuntime.Any, modifier_fn_lock : @JsRuntime.Any, modifier_hyper : @JsRuntime.Any, modifier_num_lock : @JsRuntime.Any, modifier_scroll_lock : @JsRuntime.Any, modifier_super : @JsRuntime.Any, modifier_symbol : @JsRuntime.Any, modifier_symbol_lock : @JsRuntime.Any, screen_x : @JsRuntime.Any, screen_y : @JsRuntime.Any, client_x : @JsRuntime.Any, client_y : @JsRuntime.Any, button : @JsRuntime.Any, buttons : @JsRuntime.Any, related_target : @JsRuntime.Any) -> MouseEvent =
+extern "js" fn uievent_mouseevent_new(
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  composed : @JsRuntime.Any,
+  view : @JsRuntime.Any,
+  detail : @JsRuntime.Any,
+  which : @JsRuntime.Any,
+  ctrl_key : @JsRuntime.Any,
+  shift_key : @JsRuntime.Any,
+  alt_key : @JsRuntime.Any,
+  meta_key : @JsRuntime.Any,
+  modifier_alt_graph : @JsRuntime.Any,
+  modifier_caps_lock : @JsRuntime.Any,
+  modifier_fn : @JsRuntime.Any,
+  modifier_fn_lock : @JsRuntime.Any,
+  modifier_hyper : @JsRuntime.Any,
+  modifier_num_lock : @JsRuntime.Any,
+  modifier_scroll_lock : @JsRuntime.Any,
+  modifier_super : @JsRuntime.Any,
+  modifier_symbol : @JsRuntime.Any,
+  modifier_symbol_lock : @JsRuntime.Any,
+  screen_x : @JsRuntime.Any,
+  screen_y : @JsRuntime.Any,
+  client_x : @JsRuntime.Any,
+  client_y : @JsRuntime.Any,
+  button : @JsRuntime.Any,
+  buttons : @JsRuntime.Any,
+  related_target : @JsRuntime.Any,
+) -> MouseEvent =
   #| (type_, bubbles, cancelable, composed, view, detail, which, ctrl_key, shift_key, alt_key, meta_key, modifier_alt_graph, modifier_caps_lock, modifier_fn, modifier_fn_lock, modifier_hyper, modifier_num_lock, modifier_scroll_lock, modifier_super, modifier_symbol, modifier_symbol_lock, screen_x, screen_y, client_x, client_y, button, buttons, related_target) => {
   #|   let _i;
   #|   if (bubbles !== undefined) (_i || (_i = {})).bubbles = bubbles;
@@ -2128,79 +2829,157 @@ extern "js" fn uievent_mouseevent_new(type_ : String, bubbles : @JsRuntime.Any, 
 /// Creates a `MouseEvent` (`new MouseEvent(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/MouseEvent
-pub fn MouseEvent::new(type_ : String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, view? : @JsRuntime.Any, detail? : Int, which? : Int, ctrl_key? : Bool, shift_key? : Bool, alt_key? : Bool, meta_key? : Bool, modifier_alt_graph? : Bool, modifier_caps_lock? : Bool, modifier_fn? : Bool, modifier_fn_lock? : Bool, modifier_hyper? : Bool, modifier_num_lock? : Bool, modifier_scroll_lock? : Bool, modifier_super? : Bool, modifier_symbol? : Bool, modifier_symbol_lock? : Bool, screen_x? : Int, screen_y? : Int, client_x? : Int, client_y? : Int, button? : Int, buttons? : Int, related_target? : @Event.EventTarget) -> MouseEvent raise @JsRuntime.JsError {
+pub fn MouseEvent::new(
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  composed? : Bool,
+  view? : @JsRuntime.Any,
+  detail? : Int32,
+  which? : Int32,
+  ctrl_key? : Bool,
+  shift_key? : Bool,
+  alt_key? : Bool,
+  meta_key? : Bool,
+  modifier_alt_graph? : Bool,
+  modifier_caps_lock? : Bool,
+  modifier_fn? : Bool,
+  modifier_fn_lock? : Bool,
+  modifier_hyper? : Bool,
+  modifier_num_lock? : Bool,
+  modifier_scroll_lock? : Bool,
+  modifier_super? : Bool,
+  modifier_symbol? : Bool,
+  modifier_symbol_lock? : Bool,
+  screen_x? : Int32,
+  screen_y? : Int32,
+  client_x? : Int32,
+  client_y? : Int32,
+  button? : Int32,
+  buttons? : Int32,
+  related_target? : @Event.EventTarget,
+) -> MouseEvent raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_mouseevent_new(type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(composed), @JsRuntime.from_option_undef(view), @JsRuntime.from_option_undef(detail), @JsRuntime.from_option_undef(which), @JsRuntime.from_option_undef(ctrl_key), @JsRuntime.from_option_undef(shift_key), @JsRuntime.from_option_undef(alt_key), @JsRuntime.from_option_undef(meta_key), @JsRuntime.from_option_undef(modifier_alt_graph), @JsRuntime.from_option_undef(modifier_caps_lock), @JsRuntime.from_option_undef(modifier_fn), @JsRuntime.from_option_undef(modifier_fn_lock), @JsRuntime.from_option_undef(modifier_hyper), @JsRuntime.from_option_undef(modifier_num_lock), @JsRuntime.from_option_undef(modifier_scroll_lock), @JsRuntime.from_option_undef(modifier_super), @JsRuntime.from_option_undef(modifier_symbol), @JsRuntime.from_option_undef(modifier_symbol_lock), @JsRuntime.from_option_undef(screen_x), @JsRuntime.from_option_undef(screen_y), @JsRuntime.from_option_undef(client_x), @JsRuntime.from_option_undef(client_y), @JsRuntime.from_option_undef(button), @JsRuntime.from_option_undef(buttons), @JsRuntime.from_option_undef(related_target))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        uievent_mouseevent_new(
+          type_,
+          @JsRuntime.from_option_undef(bubbles),
+          @JsRuntime.from_option_undef(cancelable),
+          @JsRuntime.from_option_undef(composed),
+          @JsRuntime.from_option_undef(view),
+          @JsRuntime.from_option_undef(detail),
+          @JsRuntime.from_option_undef(which),
+          @JsRuntime.from_option_undef(ctrl_key),
+          @JsRuntime.from_option_undef(shift_key),
+          @JsRuntime.from_option_undef(alt_key),
+          @JsRuntime.from_option_undef(meta_key),
+          @JsRuntime.from_option_undef(modifier_alt_graph),
+          @JsRuntime.from_option_undef(modifier_caps_lock),
+          @JsRuntime.from_option_undef(modifier_fn),
+          @JsRuntime.from_option_undef(modifier_fn_lock),
+          @JsRuntime.from_option_undef(modifier_hyper),
+          @JsRuntime.from_option_undef(modifier_num_lock),
+          @JsRuntime.from_option_undef(modifier_scroll_lock),
+          @JsRuntime.from_option_undef(modifier_super),
+          @JsRuntime.from_option_undef(modifier_symbol),
+          @JsRuntime.from_option_undef(modifier_symbol_lock),
+          @JsRuntime.from_option_undef(screen_x),
+          @JsRuntime.from_option_undef(screen_y),
+          @JsRuntime.from_option_undef(client_x),
+          @JsRuntime.from_option_undef(client_y),
+          @JsRuntime.from_option_undef(button),
+          @JsRuntime.from_option_undef(buttons),
+          @JsRuntime.from_option_undef(related_target),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_screen_x(mouseevent_self : MouseEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_mouseevent_get_screen_x(
+  mouseevent_self : MouseEvent,
+) -> @JsRuntime.Any =
   #| (mouseevent_self) => ((mouseevent_self.screenX) | 0)
 
 ///|
 /// Reads `MouseEvent.prototype.screenX`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/screenX
-pub fn MouseEvent::screen_x(self : MouseEvent) -> Int {
+pub fn MouseEvent::screen_x(self : MouseEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_mouseevent_get_screen_x(self))
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_screen_y(mouseevent_self : MouseEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_mouseevent_get_screen_y(
+  mouseevent_self : MouseEvent,
+) -> @JsRuntime.Any =
   #| (mouseevent_self) => ((mouseevent_self.screenY) | 0)
 
 ///|
 /// Reads `MouseEvent.prototype.screenY`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/screenY
-pub fn MouseEvent::screen_y(self : MouseEvent) -> Int {
+pub fn MouseEvent::screen_y(self : MouseEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_mouseevent_get_screen_y(self))
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_client_x(mouseevent_self : MouseEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_mouseevent_get_client_x(
+  mouseevent_self : MouseEvent,
+) -> @JsRuntime.Any =
   #| (mouseevent_self) => ((mouseevent_self.clientX) | 0)
 
 ///|
 /// Reads `MouseEvent.prototype.clientX`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/clientX
-pub fn MouseEvent::client_x(self : MouseEvent) -> Int {
+pub fn MouseEvent::client_x(self : MouseEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_mouseevent_get_client_x(self))
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_client_y(mouseevent_self : MouseEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_mouseevent_get_client_y(
+  mouseevent_self : MouseEvent,
+) -> @JsRuntime.Any =
   #| (mouseevent_self) => ((mouseevent_self.clientY) | 0)
 
 ///|
 /// Reads `MouseEvent.prototype.clientY`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/clientY
-pub fn MouseEvent::client_y(self : MouseEvent) -> Int {
+pub fn MouseEvent::client_y(self : MouseEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_mouseevent_get_client_y(self))
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_layer_x(mouseevent_self : MouseEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_mouseevent_get_layer_x(
+  mouseevent_self : MouseEvent,
+) -> @JsRuntime.Any =
   #| (mouseevent_self) => ((mouseevent_self.layerX) | 0)
 
 ///|
 /// Reads `MouseEvent.prototype.layerX`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/layerX
-pub fn MouseEvent::layer_x(self : MouseEvent) -> Int {
+pub fn MouseEvent::layer_x(self : MouseEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_mouseevent_get_layer_x(self))
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_layer_y(mouseevent_self : MouseEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_mouseevent_get_layer_y(
+  mouseevent_self : MouseEvent,
+) -> @JsRuntime.Any =
   #| (mouseevent_self) => ((mouseevent_self.layerY) | 0)
 
 ///|
 /// Reads `MouseEvent.prototype.layerY`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/layerY
-pub fn MouseEvent::layer_y(self : MouseEvent) -> Int {
+pub fn MouseEvent::layer_y(self : MouseEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_mouseevent_get_layer_y(self))
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_ctrl_key(mouseevent_self : MouseEvent) -> Bool =
+extern "js" fn uievent_mouseevent_get_ctrl_key(
+  mouseevent_self : MouseEvent,
+) -> Bool =
   #| (mouseevent_self) => mouseevent_self.ctrlKey
 
 ///|
@@ -2211,7 +2990,9 @@ pub fn MouseEvent::ctrl_key(self : MouseEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_shift_key(mouseevent_self : MouseEvent) -> Bool =
+extern "js" fn uievent_mouseevent_get_shift_key(
+  mouseevent_self : MouseEvent,
+) -> Bool =
   #| (mouseevent_self) => mouseevent_self.shiftKey
 
 ///|
@@ -2222,7 +3003,9 @@ pub fn MouseEvent::shift_key(self : MouseEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_alt_key(mouseevent_self : MouseEvent) -> Bool =
+extern "js" fn uievent_mouseevent_get_alt_key(
+  mouseevent_self : MouseEvent,
+) -> Bool =
   #| (mouseevent_self) => mouseevent_self.altKey
 
 ///|
@@ -2233,7 +3016,9 @@ pub fn MouseEvent::alt_key(self : MouseEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_meta_key(mouseevent_self : MouseEvent) -> Bool =
+extern "js" fn uievent_mouseevent_get_meta_key(
+  mouseevent_self : MouseEvent,
+) -> Bool =
   #| (mouseevent_self) => mouseevent_self.metaKey
 
 ///|
@@ -2244,29 +3029,35 @@ pub fn MouseEvent::meta_key(self : MouseEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_button(mouseevent_self : MouseEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_mouseevent_get_button(
+  mouseevent_self : MouseEvent,
+) -> @JsRuntime.Any =
   #| (mouseevent_self) => ((mouseevent_self.button) | 0)
 
 ///|
 /// Reads `MouseEvent.prototype.button`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/button
-pub fn MouseEvent::button(self : MouseEvent) -> Int {
+pub fn MouseEvent::button(self : MouseEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_mouseevent_get_button(self))
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_buttons(mouseevent_self : MouseEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_mouseevent_get_buttons(
+  mouseevent_self : MouseEvent,
+) -> @JsRuntime.Any =
   #| (mouseevent_self) => ((mouseevent_self.buttons) | 0)
 
 ///|
 /// Reads `MouseEvent.prototype.buttons`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/buttons
-pub fn MouseEvent::buttons(self : MouseEvent) -> Int {
+pub fn MouseEvent::buttons(self : MouseEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_mouseevent_get_buttons(self))
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_related_target(mouseevent_self : MouseEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_mouseevent_get_related_target(
+  mouseevent_self : MouseEvent,
+) -> @JsRuntime.Any =
   #| (mouseevent_self) => mouseevent_self.relatedTarget
 
 ///|
@@ -2277,18 +3068,30 @@ pub fn MouseEvent::related_target(self : MouseEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_modifier_state(mouseevent_self : MouseEvent, key_arg : String) -> Bool =
+extern "js" fn uievent_mouseevent_get_modifier_state(
+  mouseevent_self : MouseEvent,
+  key_arg : String,
+) -> Bool =
   #| (mouseevent_self, key_arg) => mouseevent_self.getModifierState(key_arg)
 
 ///|
 /// Calls `MouseEvent.prototype.getModifierState()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/getModifierState
-pub fn MouseEvent::get_modifier_state(self : MouseEvent, key_arg : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_mouseevent_get_modifier_state(self, key_arg)) }))
+pub fn MouseEvent::get_modifier_state(
+  self : MouseEvent,
+  key_arg : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(uievent_mouseevent_get_modifier_state(self, key_arg))
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_page_x(mouseevent_self : MouseEvent) -> Double =
+extern "js" fn uievent_mouseevent_get_page_x(
+  mouseevent_self : MouseEvent,
+) -> Double =
   #| (mouseevent_self) => mouseevent_self.pageX
 
 ///|
@@ -2299,7 +3102,9 @@ pub fn MouseEvent::page_x(self : MouseEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_page_y(mouseevent_self : MouseEvent) -> Double =
+extern "js" fn uievent_mouseevent_get_page_y(
+  mouseevent_self : MouseEvent,
+) -> Double =
   #| (mouseevent_self) => mouseevent_self.pageY
 
 ///|
@@ -2332,7 +3137,9 @@ pub fn MouseEvent::y(self : MouseEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_offset_x(mouseevent_self : MouseEvent) -> Double =
+extern "js" fn uievent_mouseevent_get_offset_x(
+  mouseevent_self : MouseEvent,
+) -> Double =
   #| (mouseevent_self) => mouseevent_self.offsetX
 
 ///|
@@ -2343,7 +3150,9 @@ pub fn MouseEvent::offset_x(self : MouseEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_offset_y(mouseevent_self : MouseEvent) -> Double =
+extern "js" fn uievent_mouseevent_get_offset_y(
+  mouseevent_self : MouseEvent,
+) -> Double =
   #| (mouseevent_self) => mouseevent_self.offsetY
 
 ///|
@@ -2354,43 +3163,102 @@ pub fn MouseEvent::offset_y(self : MouseEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_mouseevent_init_mouse_event(mouseevent_self : MouseEvent, type_arg : String, bubbles_arg : @JsRuntime.Any, cancelable_arg : @JsRuntime.Any, view_arg : @JsRuntime.Any, detail_arg : @JsRuntime.Any, screen_x_arg : @JsRuntime.Any, screen_y_arg : @JsRuntime.Any, client_x_arg : @JsRuntime.Any, client_y_arg : @JsRuntime.Any, ctrl_key_arg : @JsRuntime.Any, alt_key_arg : @JsRuntime.Any, shift_key_arg : @JsRuntime.Any, meta_key_arg : @JsRuntime.Any, button_arg : @JsRuntime.Any, related_target_arg : @JsRuntime.Any) -> Unit =
+extern "js" fn uievent_mouseevent_init_mouse_event(
+  mouseevent_self : MouseEvent,
+  type_arg : String,
+  bubbles_arg : @JsRuntime.Any,
+  cancelable_arg : @JsRuntime.Any,
+  view_arg : @JsRuntime.Any,
+  detail_arg : @JsRuntime.Any,
+  screen_x_arg : @JsRuntime.Any,
+  screen_y_arg : @JsRuntime.Any,
+  client_x_arg : @JsRuntime.Any,
+  client_y_arg : @JsRuntime.Any,
+  ctrl_key_arg : @JsRuntime.Any,
+  alt_key_arg : @JsRuntime.Any,
+  shift_key_arg : @JsRuntime.Any,
+  meta_key_arg : @JsRuntime.Any,
+  button_arg : @JsRuntime.Any,
+  related_target_arg : @JsRuntime.Any,
+) -> Unit =
   #| (mouseevent_self, type_arg, bubbles_arg, cancelable_arg, view_arg, detail_arg, screen_x_arg, screen_y_arg, client_x_arg, client_y_arg, ctrl_key_arg, alt_key_arg, shift_key_arg, meta_key_arg, button_arg, related_target_arg) => mouseevent_self.initMouseEvent(type_arg, bubbles_arg, cancelable_arg, view_arg, detail_arg, screen_x_arg, screen_y_arg, client_x_arg, client_y_arg, ctrl_key_arg, alt_key_arg, shift_key_arg, meta_key_arg, button_arg, related_target_arg)
 
 ///|
 /// Calls `MouseEvent.prototype.initMouseEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/initMouseEvent
-pub fn MouseEvent::init_mouse_event(self : MouseEvent, type_arg : String, bubbles_arg? : Bool, cancelable_arg? : Bool, view_arg? : @JsRuntime.Any, detail_arg? : Int, screen_x_arg? : Int, screen_y_arg? : Int, client_x_arg? : Int, client_y_arg? : Int, ctrl_key_arg? : Bool, alt_key_arg? : Bool, shift_key_arg? : Bool, meta_key_arg? : Bool, button_arg? : Int, related_target_arg? : @Event.EventTarget) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_mouseevent_init_mouse_event(self, type_arg, @JsRuntime.from_option_undef(bubbles_arg), @JsRuntime.from_option_undef(cancelable_arg), @JsRuntime.from_option_undef(view_arg), @JsRuntime.from_option_undef(detail_arg), @JsRuntime.from_option_undef(screen_x_arg), @JsRuntime.from_option_undef(screen_y_arg), @JsRuntime.from_option_undef(client_x_arg), @JsRuntime.from_option_undef(client_y_arg), @JsRuntime.from_option_undef(ctrl_key_arg), @JsRuntime.from_option_undef(alt_key_arg), @JsRuntime.from_option_undef(shift_key_arg), @JsRuntime.from_option_undef(meta_key_arg), @JsRuntime.from_option_undef(button_arg), @JsRuntime.from_option_undef(related_target_arg))
-    @JsRuntime.undefined()
-  }))
+pub fn MouseEvent::init_mouse_event(
+  self : MouseEvent,
+  type_arg : String,
+  bubbles_arg? : Bool,
+  cancelable_arg? : Bool,
+  view_arg? : @JsRuntime.Any,
+  detail_arg? : Int32,
+  screen_x_arg? : Int32,
+  screen_y_arg? : Int32,
+  client_x_arg? : Int32,
+  client_y_arg? : Int32,
+  ctrl_key_arg? : Bool,
+  alt_key_arg? : Bool,
+  shift_key_arg? : Bool,
+  meta_key_arg? : Bool,
+  button_arg? : Int32,
+  related_target_arg? : @Event.EventTarget,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_mouseevent_init_mouse_event(
+        self,
+        type_arg,
+        @JsRuntime.from_option_undef(bubbles_arg),
+        @JsRuntime.from_option_undef(cancelable_arg),
+        @JsRuntime.from_option_undef(view_arg),
+        @JsRuntime.from_option_undef(detail_arg),
+        @JsRuntime.from_option_undef(screen_x_arg),
+        @JsRuntime.from_option_undef(screen_y_arg),
+        @JsRuntime.from_option_undef(client_x_arg),
+        @JsRuntime.from_option_undef(client_y_arg),
+        @JsRuntime.from_option_undef(ctrl_key_arg),
+        @JsRuntime.from_option_undef(alt_key_arg),
+        @JsRuntime.from_option_undef(shift_key_arg),
+        @JsRuntime.from_option_undef(meta_key_arg),
+        @JsRuntime.from_option_undef(button_arg),
+        @JsRuntime.from_option_undef(related_target_arg),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_detail(mouseevent_self : MouseEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_mouseevent_get_detail(
+  mouseevent_self : MouseEvent,
+) -> @JsRuntime.Any =
   #| (mouseevent_self) => ((mouseevent_self.detail) | 0)
 
 ///|
 /// Reads `MouseEvent.prototype.detail`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/detail
-pub fn MouseEvent::detail(self : MouseEvent) -> Int {
+pub fn MouseEvent::detail(self : MouseEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_mouseevent_get_detail(self))
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_which(mouseevent_self : MouseEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_mouseevent_get_which(
+  mouseevent_self : MouseEvent,
+) -> @JsRuntime.Any =
   #| (mouseevent_self) => ((mouseevent_self.which) | 0)
 
 ///|
 /// Reads `MouseEvent.prototype.which`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/which
-pub fn MouseEvent::which(self : MouseEvent) -> Int {
+pub fn MouseEvent::which(self : MouseEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_mouseevent_get_which(self))
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_type_(mouseevent_self : MouseEvent) -> String =
+extern "js" fn uievent_mouseevent_get_type_(
+  mouseevent_self : MouseEvent,
+) -> String =
   #| (mouseevent_self) => mouseevent_self.type
 
 ///|
@@ -2401,7 +3269,9 @@ pub fn MouseEvent::type_(self : MouseEvent) -> String {
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_target(mouseevent_self : MouseEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_mouseevent_get_target(
+  mouseevent_self : MouseEvent,
+) -> @JsRuntime.Any =
   #| (mouseevent_self) => mouseevent_self.target
 
 ///|
@@ -2412,7 +3282,9 @@ pub fn MouseEvent::target(self : MouseEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_src_element(mouseevent_self : MouseEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_mouseevent_get_src_element(
+  mouseevent_self : MouseEvent,
+) -> @JsRuntime.Any =
   #| (mouseevent_self) => mouseevent_self.srcElement
 
 ///|
@@ -2423,7 +3295,9 @@ pub fn MouseEvent::src_element(self : MouseEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_current_target(mouseevent_self : MouseEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_mouseevent_get_current_target(
+  mouseevent_self : MouseEvent,
+) -> @JsRuntime.Any =
   #| (mouseevent_self) => mouseevent_self.currentTarget
 
 ///|
@@ -2434,43 +3308,63 @@ pub fn MouseEvent::current_target(self : MouseEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_mouseevent_composed_path(mouseevent_self : MouseEvent) -> FixedArray[@Event.EventTarget] =
+extern "js" fn uievent_mouseevent_composed_path(
+  mouseevent_self : MouseEvent,
+) -> FixedArray[@Event.EventTarget] =
   #| (mouseevent_self) => mouseevent_self.composedPath()
 
 ///|
 /// Calls `MouseEvent.prototype.composedPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/composedPath
-pub fn MouseEvent::composed_path(self : MouseEvent) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_mouseevent_composed_path(self)) })))
+pub fn MouseEvent::composed_path(
+  self : MouseEvent,
+) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(uievent_mouseevent_composed_path(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_event_phase(mouseevent_self : MouseEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_mouseevent_get_event_phase(
+  mouseevent_self : MouseEvent,
+) -> @JsRuntime.Any =
   #| (mouseevent_self) => ((mouseevent_self.eventPhase) | 0)
 
 ///|
 /// Reads `MouseEvent.prototype.eventPhase`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/eventPhase
-pub fn MouseEvent::event_phase(self : MouseEvent) -> Int {
+pub fn MouseEvent::event_phase(self : MouseEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_mouseevent_get_event_phase(self))
 }
 
 ///|
-extern "js" fn uievent_mouseevent_stop_propagation(mouseevent_self : MouseEvent) -> Unit =
+extern "js" fn uievent_mouseevent_stop_propagation(
+  mouseevent_self : MouseEvent,
+) -> Unit =
   #| (mouseevent_self) => mouseevent_self.stopPropagation()
 
 ///|
 /// Calls `MouseEvent.prototype.stopPropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/stopPropagation
-pub fn MouseEvent::stop_propagation(self : MouseEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_mouseevent_stop_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn MouseEvent::stop_propagation(
+  self : MouseEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_mouseevent_stop_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_cancel_bubble(mouseevent_self : MouseEvent) -> Bool =
+extern "js" fn uievent_mouseevent_get_cancel_bubble(
+  mouseevent_self : MouseEvent,
+) -> Bool =
   #| (mouseevent_self) => mouseevent_self.cancelBubble
 
 ///|
@@ -2481,7 +3375,10 @@ pub fn MouseEvent::cancel_bubble(self : MouseEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_mouseevent_set_cancel_bubble(mouseevent_self : MouseEvent, value : Bool) -> Unit =
+extern "js" fn uievent_mouseevent_set_cancel_bubble(
+  mouseevent_self : MouseEvent,
+  value : Bool,
+) -> Unit =
   #| (mouseevent_self, value) => { mouseevent_self.cancelBubble = value; }
 
 ///|
@@ -2492,21 +3389,29 @@ pub fn MouseEvent::set_cancel_bubble(self : MouseEvent, value : Bool) -> Unit {
 }
 
 ///|
-extern "js" fn uievent_mouseevent_stop_immediate_propagation(mouseevent_self : MouseEvent) -> Unit =
+extern "js" fn uievent_mouseevent_stop_immediate_propagation(
+  mouseevent_self : MouseEvent,
+) -> Unit =
   #| (mouseevent_self) => mouseevent_self.stopImmediatePropagation()
 
 ///|
 /// Calls `MouseEvent.prototype.stopImmediatePropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/stopImmediatePropagation
-pub fn MouseEvent::stop_immediate_propagation(self : MouseEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_mouseevent_stop_immediate_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn MouseEvent::stop_immediate_propagation(
+  self : MouseEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_mouseevent_stop_immediate_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_bubbles(mouseevent_self : MouseEvent) -> Bool =
+extern "js" fn uievent_mouseevent_get_bubbles(
+  mouseevent_self : MouseEvent,
+) -> Bool =
   #| (mouseevent_self) => mouseevent_self.bubbles
 
 ///|
@@ -2517,7 +3422,9 @@ pub fn MouseEvent::bubbles(self : MouseEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_cancelable(mouseevent_self : MouseEvent) -> Bool =
+extern "js" fn uievent_mouseevent_get_cancelable(
+  mouseevent_self : MouseEvent,
+) -> Bool =
   #| (mouseevent_self) => mouseevent_self.cancelable
 
 ///|
@@ -2528,7 +3435,9 @@ pub fn MouseEvent::cancelable(self : MouseEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_return_value(mouseevent_self : MouseEvent) -> Bool =
+extern "js" fn uievent_mouseevent_get_return_value(
+  mouseevent_self : MouseEvent,
+) -> Bool =
   #| (mouseevent_self) => mouseevent_self.returnValue
 
 ///|
@@ -2539,7 +3448,10 @@ pub fn MouseEvent::return_value(self : MouseEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_mouseevent_set_return_value(mouseevent_self : MouseEvent, value : Bool) -> Unit =
+extern "js" fn uievent_mouseevent_set_return_value(
+  mouseevent_self : MouseEvent,
+  value : Bool,
+) -> Unit =
   #| (mouseevent_self, value) => { mouseevent_self.returnValue = value; }
 
 ///|
@@ -2550,21 +3462,29 @@ pub fn MouseEvent::set_return_value(self : MouseEvent, value : Bool) -> Unit {
 }
 
 ///|
-extern "js" fn uievent_mouseevent_prevent_default(mouseevent_self : MouseEvent) -> Unit =
+extern "js" fn uievent_mouseevent_prevent_default(
+  mouseevent_self : MouseEvent,
+) -> Unit =
   #| (mouseevent_self) => mouseevent_self.preventDefault()
 
 ///|
 /// Calls `MouseEvent.prototype.preventDefault()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/preventDefault
-pub fn MouseEvent::prevent_default(self : MouseEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_mouseevent_prevent_default(self)
-    @JsRuntime.undefined()
-  }))
+pub fn MouseEvent::prevent_default(
+  self : MouseEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_mouseevent_prevent_default(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_default_prevented(mouseevent_self : MouseEvent) -> Bool =
+extern "js" fn uievent_mouseevent_get_default_prevented(
+  mouseevent_self : MouseEvent,
+) -> Bool =
   #| (mouseevent_self) => mouseevent_self.defaultPrevented
 
 ///|
@@ -2575,7 +3495,9 @@ pub fn MouseEvent::default_prevented(self : MouseEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_composed(mouseevent_self : MouseEvent) -> Bool =
+extern "js" fn uievent_mouseevent_get_composed(
+  mouseevent_self : MouseEvent,
+) -> Bool =
   #| (mouseevent_self) => mouseevent_self.composed
 
 ///|
@@ -2586,7 +3508,9 @@ pub fn MouseEvent::composed(self : MouseEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_is_trusted(mouseevent_self : MouseEvent) -> Bool =
+extern "js" fn uievent_mouseevent_get_is_trusted(
+  mouseevent_self : MouseEvent,
+) -> Bool =
   #| (mouseevent_self) => mouseevent_self.isTrusted
 
 ///|
@@ -2597,7 +3521,9 @@ pub fn MouseEvent::is_trusted(self : MouseEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_mouseevent_get_time_stamp(mouseevent_self : MouseEvent) -> Double =
+extern "js" fn uievent_mouseevent_get_time_stamp(
+  mouseevent_self : MouseEvent,
+) -> Double =
   #| (mouseevent_self) => mouseevent_self.timeStamp
 
 ///|
@@ -2608,17 +3534,34 @@ pub fn MouseEvent::time_stamp(self : MouseEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_mouseevent_init_event(mouseevent_self : MouseEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any) -> Unit =
+extern "js" fn uievent_mouseevent_init_event(
+  mouseevent_self : MouseEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+) -> Unit =
   #| (mouseevent_self, type_, bubbles, cancelable) => mouseevent_self.initEvent(type_, bubbles, cancelable)
 
 ///|
 /// Calls `MouseEvent.prototype.initEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/initEvent
-pub fn MouseEvent::init_event(self : MouseEvent, type_ : String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_mouseevent_init_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable))
-    @JsRuntime.undefined()
-  }))
+pub fn MouseEvent::init_event(
+  self : MouseEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_mouseevent_init_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -2635,7 +3578,7 @@ pub fn TouchEvent::as_any(self : TouchEvent) -> @JsRuntime.Any = "%identity"
 ///|
 /// `TouchEvent` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent
-pub impl @JsRuntime.JsValue for TouchEvent with as_any(self : TouchEvent) {
+pub impl @JsRuntime.JsValue for TouchEvent with fn as_any(self : TouchEvent) {
   self.as_any()
 }
 
@@ -2647,7 +3590,7 @@ pub fn TouchEvent::as_ui_event(self : TouchEvent) -> UIEvent = "%identity"
 ///|
 /// `TouchEvent` inherits from `UIEvent`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent
-pub impl IsUIEvent for TouchEvent with as_ui_event(self : TouchEvent) {
+pub impl IsUIEvent for TouchEvent with fn as_ui_event(self : TouchEvent) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -2673,7 +3616,32 @@ pub fn[S : @JsRuntime.JsValue] TouchEvent::cast(value : S) -> TouchEvent? {
 }
 
 ///|
-extern "js" fn uievent_touchevent_new(type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, composed : @JsRuntime.Any, view : @JsRuntime.Any, detail : @JsRuntime.Any, which : @JsRuntime.Any, ctrl_key : @JsRuntime.Any, shift_key : @JsRuntime.Any, alt_key : @JsRuntime.Any, meta_key : @JsRuntime.Any, modifier_alt_graph : @JsRuntime.Any, modifier_caps_lock : @JsRuntime.Any, modifier_fn : @JsRuntime.Any, modifier_fn_lock : @JsRuntime.Any, modifier_hyper : @JsRuntime.Any, modifier_num_lock : @JsRuntime.Any, modifier_scroll_lock : @JsRuntime.Any, modifier_super : @JsRuntime.Any, modifier_symbol : @JsRuntime.Any, modifier_symbol_lock : @JsRuntime.Any, touches : @JsRuntime.Any, target_touches : @JsRuntime.Any, changed_touches : @JsRuntime.Any) -> TouchEvent =
+extern "js" fn uievent_touchevent_new(
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  composed : @JsRuntime.Any,
+  view : @JsRuntime.Any,
+  detail : @JsRuntime.Any,
+  which : @JsRuntime.Any,
+  ctrl_key : @JsRuntime.Any,
+  shift_key : @JsRuntime.Any,
+  alt_key : @JsRuntime.Any,
+  meta_key : @JsRuntime.Any,
+  modifier_alt_graph : @JsRuntime.Any,
+  modifier_caps_lock : @JsRuntime.Any,
+  modifier_fn : @JsRuntime.Any,
+  modifier_fn_lock : @JsRuntime.Any,
+  modifier_hyper : @JsRuntime.Any,
+  modifier_num_lock : @JsRuntime.Any,
+  modifier_scroll_lock : @JsRuntime.Any,
+  modifier_super : @JsRuntime.Any,
+  modifier_symbol : @JsRuntime.Any,
+  modifier_symbol_lock : @JsRuntime.Any,
+  touches : @JsRuntime.Any,
+  target_touches : @JsRuntime.Any,
+  changed_touches : @JsRuntime.Any,
+) -> TouchEvent =
   #| (type_, bubbles, cancelable, composed, view, detail, which, ctrl_key, shift_key, alt_key, meta_key, modifier_alt_graph, modifier_caps_lock, modifier_fn, modifier_fn_lock, modifier_hyper, modifier_num_lock, modifier_scroll_lock, modifier_super, modifier_symbol, modifier_symbol_lock, touches, target_touches, changed_touches) => {
   #|   let _i;
   #|   if (bubbles !== undefined) (_i || (_i = {})).bubbles = bubbles;
@@ -2706,13 +3674,86 @@ extern "js" fn uievent_touchevent_new(type_ : String, bubbles : @JsRuntime.Any, 
 /// Creates a `TouchEvent` (`new TouchEvent(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent/TouchEvent
-pub fn TouchEvent::new(type_ : String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, view? : @JsRuntime.Any, detail? : Int, which? : Int, ctrl_key? : Bool, shift_key? : Bool, alt_key? : Bool, meta_key? : Bool, modifier_alt_graph? : Bool, modifier_caps_lock? : Bool, modifier_fn? : Bool, modifier_fn_lock? : Bool, modifier_hyper? : Bool, modifier_num_lock? : Bool, modifier_scroll_lock? : Bool, modifier_super? : Bool, modifier_symbol? : Bool, modifier_symbol_lock? : Bool, touches? : ArrayView[Touch], target_touches? : ArrayView[Touch], changed_touches? : ArrayView[Touch]) -> TouchEvent raise @JsRuntime.JsError {
+pub fn TouchEvent::new(
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  composed? : Bool,
+  view? : @JsRuntime.Any,
+  detail? : Int32,
+  which? : Int32,
+  ctrl_key? : Bool,
+  shift_key? : Bool,
+  alt_key? : Bool,
+  meta_key? : Bool,
+  modifier_alt_graph? : Bool,
+  modifier_caps_lock? : Bool,
+  modifier_fn? : Bool,
+  modifier_fn_lock? : Bool,
+  modifier_hyper? : Bool,
+  modifier_num_lock? : Bool,
+  modifier_scroll_lock? : Bool,
+  modifier_super? : Bool,
+  modifier_symbol? : Bool,
+  modifier_symbol_lock? : Bool,
+  touches? : ArrayView[Touch],
+  target_touches? : ArrayView[Touch],
+  changed_touches? : ArrayView[Touch],
+) -> TouchEvent raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_touchevent_new(type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(composed), @JsRuntime.from_option_undef(view), @JsRuntime.from_option_undef(detail), @JsRuntime.from_option_undef(which), @JsRuntime.from_option_undef(ctrl_key), @JsRuntime.from_option_undef(shift_key), @JsRuntime.from_option_undef(alt_key), @JsRuntime.from_option_undef(meta_key), @JsRuntime.from_option_undef(modifier_alt_graph), @JsRuntime.from_option_undef(modifier_caps_lock), @JsRuntime.from_option_undef(modifier_fn), @JsRuntime.from_option_undef(modifier_fn_lock), @JsRuntime.from_option_undef(modifier_hyper), @JsRuntime.from_option_undef(modifier_num_lock), @JsRuntime.from_option_undef(modifier_scroll_lock), @JsRuntime.from_option_undef(modifier_super), @JsRuntime.from_option_undef(modifier_symbol), @JsRuntime.from_option_undef(modifier_symbol_lock), @JsRuntime.from_option_undef((match touches { None => None; Some(a) => Some(FixedArray::from_array(a)) })), @JsRuntime.from_option_undef((match target_touches { None => None; Some(a) => Some(FixedArray::from_array(a)) })), @JsRuntime.from_option_undef((match changed_touches { None => None; Some(a) => Some(FixedArray::from_array(a)) })))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        uievent_touchevent_new(
+          type_,
+          @JsRuntime.from_option_undef(bubbles),
+          @JsRuntime.from_option_undef(cancelable),
+          @JsRuntime.from_option_undef(composed),
+          @JsRuntime.from_option_undef(view),
+          @JsRuntime.from_option_undef(detail),
+          @JsRuntime.from_option_undef(which),
+          @JsRuntime.from_option_undef(ctrl_key),
+          @JsRuntime.from_option_undef(shift_key),
+          @JsRuntime.from_option_undef(alt_key),
+          @JsRuntime.from_option_undef(meta_key),
+          @JsRuntime.from_option_undef(modifier_alt_graph),
+          @JsRuntime.from_option_undef(modifier_caps_lock),
+          @JsRuntime.from_option_undef(modifier_fn),
+          @JsRuntime.from_option_undef(modifier_fn_lock),
+          @JsRuntime.from_option_undef(modifier_hyper),
+          @JsRuntime.from_option_undef(modifier_num_lock),
+          @JsRuntime.from_option_undef(modifier_scroll_lock),
+          @JsRuntime.from_option_undef(modifier_super),
+          @JsRuntime.from_option_undef(modifier_symbol),
+          @JsRuntime.from_option_undef(modifier_symbol_lock),
+          @JsRuntime.from_option_undef(
+            match touches {
+              None => None
+              Some(a) => Some(FixedArray::from_array(a))
+            },
+          ),
+          @JsRuntime.from_option_undef(
+            match target_touches {
+              None => None
+              Some(a) => Some(FixedArray::from_array(a))
+            },
+          ),
+          @JsRuntime.from_option_undef(
+            match changed_touches {
+              None => None
+              Some(a) => Some(FixedArray::from_array(a))
+            },
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_touchevent_get_touches(touchevent_self : TouchEvent) -> TouchList =
+extern "js" fn uievent_touchevent_get_touches(
+  touchevent_self : TouchEvent,
+) -> TouchList =
   #| (touchevent_self) => touchevent_self.touches
 
 ///|
@@ -2723,7 +3764,9 @@ pub fn TouchEvent::touches(self : TouchEvent) -> TouchList {
 }
 
 ///|
-extern "js" fn uievent_touchevent_get_target_touches(touchevent_self : TouchEvent) -> TouchList =
+extern "js" fn uievent_touchevent_get_target_touches(
+  touchevent_self : TouchEvent,
+) -> TouchList =
   #| (touchevent_self) => touchevent_self.targetTouches
 
 ///|
@@ -2734,7 +3777,9 @@ pub fn TouchEvent::target_touches(self : TouchEvent) -> TouchList {
 }
 
 ///|
-extern "js" fn uievent_touchevent_get_changed_touches(touchevent_self : TouchEvent) -> TouchList =
+extern "js" fn uievent_touchevent_get_changed_touches(
+  touchevent_self : TouchEvent,
+) -> TouchList =
   #| (touchevent_self) => touchevent_self.changedTouches
 
 ///|
@@ -2745,7 +3790,9 @@ pub fn TouchEvent::changed_touches(self : TouchEvent) -> TouchList {
 }
 
 ///|
-extern "js" fn uievent_touchevent_get_alt_key(touchevent_self : TouchEvent) -> Bool =
+extern "js" fn uievent_touchevent_get_alt_key(
+  touchevent_self : TouchEvent,
+) -> Bool =
   #| (touchevent_self) => touchevent_self.altKey
 
 ///|
@@ -2756,7 +3803,9 @@ pub fn TouchEvent::alt_key(self : TouchEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_touchevent_get_meta_key(touchevent_self : TouchEvent) -> Bool =
+extern "js" fn uievent_touchevent_get_meta_key(
+  touchevent_self : TouchEvent,
+) -> Bool =
   #| (touchevent_self) => touchevent_self.metaKey
 
 ///|
@@ -2767,7 +3816,9 @@ pub fn TouchEvent::meta_key(self : TouchEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_touchevent_get_ctrl_key(touchevent_self : TouchEvent) -> Bool =
+extern "js" fn uievent_touchevent_get_ctrl_key(
+  touchevent_self : TouchEvent,
+) -> Bool =
   #| (touchevent_self) => touchevent_self.ctrlKey
 
 ///|
@@ -2778,7 +3829,9 @@ pub fn TouchEvent::ctrl_key(self : TouchEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_touchevent_get_shift_key(touchevent_self : TouchEvent) -> Bool =
+extern "js" fn uievent_touchevent_get_shift_key(
+  touchevent_self : TouchEvent,
+) -> Bool =
   #| (touchevent_self) => touchevent_self.shiftKey
 
 ///|
@@ -2789,40 +3842,56 @@ pub fn TouchEvent::shift_key(self : TouchEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_touchevent_get_modifier_state(touchevent_self : TouchEvent, key_arg : String) -> Bool =
+extern "js" fn uievent_touchevent_get_modifier_state(
+  touchevent_self : TouchEvent,
+  key_arg : String,
+) -> Bool =
   #| (touchevent_self, key_arg) => touchevent_self.getModifierState(key_arg)
 
 ///|
 /// Calls `TouchEvent.prototype.getModifierState()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent/getModifierState
-pub fn TouchEvent::get_modifier_state(self : TouchEvent, key_arg : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_touchevent_get_modifier_state(self, key_arg)) }))
+pub fn TouchEvent::get_modifier_state(
+  self : TouchEvent,
+  key_arg : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(uievent_touchevent_get_modifier_state(self, key_arg))
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_touchevent_get_detail(touchevent_self : TouchEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_touchevent_get_detail(
+  touchevent_self : TouchEvent,
+) -> @JsRuntime.Any =
   #| (touchevent_self) => ((touchevent_self.detail) | 0)
 
 ///|
 /// Reads `TouchEvent.prototype.detail`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent/detail
-pub fn TouchEvent::detail(self : TouchEvent) -> Int {
+pub fn TouchEvent::detail(self : TouchEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_touchevent_get_detail(self))
 }
 
 ///|
-extern "js" fn uievent_touchevent_get_which(touchevent_self : TouchEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_touchevent_get_which(
+  touchevent_self : TouchEvent,
+) -> @JsRuntime.Any =
   #| (touchevent_self) => ((touchevent_self.which) | 0)
 
 ///|
 /// Reads `TouchEvent.prototype.which`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent/which
-pub fn TouchEvent::which(self : TouchEvent) -> Int {
+pub fn TouchEvent::which(self : TouchEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_touchevent_get_which(self))
 }
 
 ///|
-extern "js" fn uievent_touchevent_get_type_(touchevent_self : TouchEvent) -> String =
+extern "js" fn uievent_touchevent_get_type_(
+  touchevent_self : TouchEvent,
+) -> String =
   #| (touchevent_self) => touchevent_self.type
 
 ///|
@@ -2833,7 +3902,9 @@ pub fn TouchEvent::type_(self : TouchEvent) -> String {
 }
 
 ///|
-extern "js" fn uievent_touchevent_get_target(touchevent_self : TouchEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_touchevent_get_target(
+  touchevent_self : TouchEvent,
+) -> @JsRuntime.Any =
   #| (touchevent_self) => touchevent_self.target
 
 ///|
@@ -2844,7 +3915,9 @@ pub fn TouchEvent::target(self : TouchEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_touchevent_get_src_element(touchevent_self : TouchEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_touchevent_get_src_element(
+  touchevent_self : TouchEvent,
+) -> @JsRuntime.Any =
   #| (touchevent_self) => touchevent_self.srcElement
 
 ///|
@@ -2855,7 +3928,9 @@ pub fn TouchEvent::src_element(self : TouchEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_touchevent_get_current_target(touchevent_self : TouchEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_touchevent_get_current_target(
+  touchevent_self : TouchEvent,
+) -> @JsRuntime.Any =
   #| (touchevent_self) => touchevent_self.currentTarget
 
 ///|
@@ -2866,43 +3941,63 @@ pub fn TouchEvent::current_target(self : TouchEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_touchevent_composed_path(touchevent_self : TouchEvent) -> FixedArray[@Event.EventTarget] =
+extern "js" fn uievent_touchevent_composed_path(
+  touchevent_self : TouchEvent,
+) -> FixedArray[@Event.EventTarget] =
   #| (touchevent_self) => touchevent_self.composedPath()
 
 ///|
 /// Calls `TouchEvent.prototype.composedPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent/composedPath
-pub fn TouchEvent::composed_path(self : TouchEvent) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_touchevent_composed_path(self)) })))
+pub fn TouchEvent::composed_path(
+  self : TouchEvent,
+) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(uievent_touchevent_composed_path(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn uievent_touchevent_get_event_phase(touchevent_self : TouchEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_touchevent_get_event_phase(
+  touchevent_self : TouchEvent,
+) -> @JsRuntime.Any =
   #| (touchevent_self) => ((touchevent_self.eventPhase) | 0)
 
 ///|
 /// Reads `TouchEvent.prototype.eventPhase`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent/eventPhase
-pub fn TouchEvent::event_phase(self : TouchEvent) -> Int {
+pub fn TouchEvent::event_phase(self : TouchEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_touchevent_get_event_phase(self))
 }
 
 ///|
-extern "js" fn uievent_touchevent_stop_propagation(touchevent_self : TouchEvent) -> Unit =
+extern "js" fn uievent_touchevent_stop_propagation(
+  touchevent_self : TouchEvent,
+) -> Unit =
   #| (touchevent_self) => touchevent_self.stopPropagation()
 
 ///|
 /// Calls `TouchEvent.prototype.stopPropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent/stopPropagation
-pub fn TouchEvent::stop_propagation(self : TouchEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_touchevent_stop_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn TouchEvent::stop_propagation(
+  self : TouchEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_touchevent_stop_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_touchevent_get_cancel_bubble(touchevent_self : TouchEvent) -> Bool =
+extern "js" fn uievent_touchevent_get_cancel_bubble(
+  touchevent_self : TouchEvent,
+) -> Bool =
   #| (touchevent_self) => touchevent_self.cancelBubble
 
 ///|
@@ -2913,7 +4008,10 @@ pub fn TouchEvent::cancel_bubble(self : TouchEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_touchevent_set_cancel_bubble(touchevent_self : TouchEvent, value : Bool) -> Unit =
+extern "js" fn uievent_touchevent_set_cancel_bubble(
+  touchevent_self : TouchEvent,
+  value : Bool,
+) -> Unit =
   #| (touchevent_self, value) => { touchevent_self.cancelBubble = value; }
 
 ///|
@@ -2924,21 +4022,29 @@ pub fn TouchEvent::set_cancel_bubble(self : TouchEvent, value : Bool) -> Unit {
 }
 
 ///|
-extern "js" fn uievent_touchevent_stop_immediate_propagation(touchevent_self : TouchEvent) -> Unit =
+extern "js" fn uievent_touchevent_stop_immediate_propagation(
+  touchevent_self : TouchEvent,
+) -> Unit =
   #| (touchevent_self) => touchevent_self.stopImmediatePropagation()
 
 ///|
 /// Calls `TouchEvent.prototype.stopImmediatePropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent/stopImmediatePropagation
-pub fn TouchEvent::stop_immediate_propagation(self : TouchEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_touchevent_stop_immediate_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn TouchEvent::stop_immediate_propagation(
+  self : TouchEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_touchevent_stop_immediate_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_touchevent_get_bubbles(touchevent_self : TouchEvent) -> Bool =
+extern "js" fn uievent_touchevent_get_bubbles(
+  touchevent_self : TouchEvent,
+) -> Bool =
   #| (touchevent_self) => touchevent_self.bubbles
 
 ///|
@@ -2949,7 +4055,9 @@ pub fn TouchEvent::bubbles(self : TouchEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_touchevent_get_cancelable(touchevent_self : TouchEvent) -> Bool =
+extern "js" fn uievent_touchevent_get_cancelable(
+  touchevent_self : TouchEvent,
+) -> Bool =
   #| (touchevent_self) => touchevent_self.cancelable
 
 ///|
@@ -2960,7 +4068,9 @@ pub fn TouchEvent::cancelable(self : TouchEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_touchevent_get_return_value(touchevent_self : TouchEvent) -> Bool =
+extern "js" fn uievent_touchevent_get_return_value(
+  touchevent_self : TouchEvent,
+) -> Bool =
   #| (touchevent_self) => touchevent_self.returnValue
 
 ///|
@@ -2971,7 +4081,10 @@ pub fn TouchEvent::return_value(self : TouchEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_touchevent_set_return_value(touchevent_self : TouchEvent, value : Bool) -> Unit =
+extern "js" fn uievent_touchevent_set_return_value(
+  touchevent_self : TouchEvent,
+  value : Bool,
+) -> Unit =
   #| (touchevent_self, value) => { touchevent_self.returnValue = value; }
 
 ///|
@@ -2982,21 +4095,29 @@ pub fn TouchEvent::set_return_value(self : TouchEvent, value : Bool) -> Unit {
 }
 
 ///|
-extern "js" fn uievent_touchevent_prevent_default(touchevent_self : TouchEvent) -> Unit =
+extern "js" fn uievent_touchevent_prevent_default(
+  touchevent_self : TouchEvent,
+) -> Unit =
   #| (touchevent_self) => touchevent_self.preventDefault()
 
 ///|
 /// Calls `TouchEvent.prototype.preventDefault()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent/preventDefault
-pub fn TouchEvent::prevent_default(self : TouchEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_touchevent_prevent_default(self)
-    @JsRuntime.undefined()
-  }))
+pub fn TouchEvent::prevent_default(
+  self : TouchEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_touchevent_prevent_default(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_touchevent_get_default_prevented(touchevent_self : TouchEvent) -> Bool =
+extern "js" fn uievent_touchevent_get_default_prevented(
+  touchevent_self : TouchEvent,
+) -> Bool =
   #| (touchevent_self) => touchevent_self.defaultPrevented
 
 ///|
@@ -3007,7 +4128,9 @@ pub fn TouchEvent::default_prevented(self : TouchEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_touchevent_get_composed(touchevent_self : TouchEvent) -> Bool =
+extern "js" fn uievent_touchevent_get_composed(
+  touchevent_self : TouchEvent,
+) -> Bool =
   #| (touchevent_self) => touchevent_self.composed
 
 ///|
@@ -3018,7 +4141,9 @@ pub fn TouchEvent::composed(self : TouchEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_touchevent_get_is_trusted(touchevent_self : TouchEvent) -> Bool =
+extern "js" fn uievent_touchevent_get_is_trusted(
+  touchevent_self : TouchEvent,
+) -> Bool =
   #| (touchevent_self) => touchevent_self.isTrusted
 
 ///|
@@ -3029,7 +4154,9 @@ pub fn TouchEvent::is_trusted(self : TouchEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_touchevent_get_time_stamp(touchevent_self : TouchEvent) -> Double =
+extern "js" fn uievent_touchevent_get_time_stamp(
+  touchevent_self : TouchEvent,
+) -> Double =
   #| (touchevent_self) => touchevent_self.timeStamp
 
 ///|
@@ -3040,17 +4167,34 @@ pub fn TouchEvent::time_stamp(self : TouchEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_touchevent_init_event(touchevent_self : TouchEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any) -> Unit =
+extern "js" fn uievent_touchevent_init_event(
+  touchevent_self : TouchEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+) -> Unit =
   #| (touchevent_self, type_, bubbles, cancelable) => touchevent_self.initEvent(type_, bubbles, cancelable)
 
 ///|
 /// Calls `TouchEvent.prototype.initEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TouchEvent/initEvent
-pub fn TouchEvent::init_event(self : TouchEvent, type_ : String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_touchevent_init_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable))
-    @JsRuntime.undefined()
-  }))
+pub fn TouchEvent::init_event(
+  self : TouchEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_touchevent_init_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -3067,7 +4211,7 @@ pub fn WheelEvent::as_any(self : WheelEvent) -> @JsRuntime.Any = "%identity"
 ///|
 /// `WheelEvent` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent
-pub impl @JsRuntime.JsValue for WheelEvent with as_any(self : WheelEvent) {
+pub impl @JsRuntime.JsValue for WheelEvent with fn as_any(self : WheelEvent) {
   self.as_any()
 }
 
@@ -3079,7 +4223,7 @@ pub fn WheelEvent::as_mouse_event(self : WheelEvent) -> MouseEvent = "%identity"
 ///|
 /// `WheelEvent` inherits from `MouseEvent`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent
-pub impl IsMouseEvent for WheelEvent with as_mouse_event(self : WheelEvent) {
+pub impl IsMouseEvent for WheelEvent with fn as_mouse_event(self : WheelEvent) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -3091,7 +4235,7 @@ pub fn WheelEvent::as_ui_event(self : WheelEvent) -> UIEvent = "%identity"
 ///|
 /// `WheelEvent` inherits from `UIEvent`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent
-pub impl IsUIEvent for WheelEvent with as_ui_event(self : WheelEvent) {
+pub impl IsUIEvent for WheelEvent with fn as_ui_event(self : WheelEvent) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -3117,7 +4261,41 @@ pub fn[S : @JsRuntime.JsValue] WheelEvent::cast(value : S) -> WheelEvent? {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_new(type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, composed : @JsRuntime.Any, view : @JsRuntime.Any, detail : @JsRuntime.Any, which : @JsRuntime.Any, ctrl_key : @JsRuntime.Any, shift_key : @JsRuntime.Any, alt_key : @JsRuntime.Any, meta_key : @JsRuntime.Any, modifier_alt_graph : @JsRuntime.Any, modifier_caps_lock : @JsRuntime.Any, modifier_fn : @JsRuntime.Any, modifier_fn_lock : @JsRuntime.Any, modifier_hyper : @JsRuntime.Any, modifier_num_lock : @JsRuntime.Any, modifier_scroll_lock : @JsRuntime.Any, modifier_super : @JsRuntime.Any, modifier_symbol : @JsRuntime.Any, modifier_symbol_lock : @JsRuntime.Any, screen_x : @JsRuntime.Any, screen_y : @JsRuntime.Any, client_x : @JsRuntime.Any, client_y : @JsRuntime.Any, button : @JsRuntime.Any, buttons : @JsRuntime.Any, related_target : @JsRuntime.Any, delta_x : @JsRuntime.Any, delta_y : @JsRuntime.Any, delta_z : @JsRuntime.Any, delta_mode : @JsRuntime.Any, momentum : @JsRuntime.Any) -> WheelEvent =
+extern "js" fn uievent_wheelevent_new(
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  composed : @JsRuntime.Any,
+  view : @JsRuntime.Any,
+  detail : @JsRuntime.Any,
+  which : @JsRuntime.Any,
+  ctrl_key : @JsRuntime.Any,
+  shift_key : @JsRuntime.Any,
+  alt_key : @JsRuntime.Any,
+  meta_key : @JsRuntime.Any,
+  modifier_alt_graph : @JsRuntime.Any,
+  modifier_caps_lock : @JsRuntime.Any,
+  modifier_fn : @JsRuntime.Any,
+  modifier_fn_lock : @JsRuntime.Any,
+  modifier_hyper : @JsRuntime.Any,
+  modifier_num_lock : @JsRuntime.Any,
+  modifier_scroll_lock : @JsRuntime.Any,
+  modifier_super : @JsRuntime.Any,
+  modifier_symbol : @JsRuntime.Any,
+  modifier_symbol_lock : @JsRuntime.Any,
+  screen_x : @JsRuntime.Any,
+  screen_y : @JsRuntime.Any,
+  client_x : @JsRuntime.Any,
+  client_y : @JsRuntime.Any,
+  button : @JsRuntime.Any,
+  buttons : @JsRuntime.Any,
+  related_target : @JsRuntime.Any,
+  delta_x : @JsRuntime.Any,
+  delta_y : @JsRuntime.Any,
+  delta_z : @JsRuntime.Any,
+  delta_mode : @JsRuntime.Any,
+  momentum : @JsRuntime.Any,
+) -> WheelEvent =
   #| (type_, bubbles, cancelable, composed, view, detail, which, ctrl_key, shift_key, alt_key, meta_key, modifier_alt_graph, modifier_caps_lock, modifier_fn, modifier_fn_lock, modifier_hyper, modifier_num_lock, modifier_scroll_lock, modifier_super, modifier_symbol, modifier_symbol_lock, screen_x, screen_y, client_x, client_y, button, buttons, related_target, delta_x, delta_y, delta_z, delta_mode, momentum) => {
   #|   let _i;
   #|   if (bubbles !== undefined) (_i || (_i = {})).bubbles = bubbles;
@@ -3159,9 +4337,83 @@ extern "js" fn uievent_wheelevent_new(type_ : String, bubbles : @JsRuntime.Any, 
 /// Creates a `WheelEvent` (`new WheelEvent(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/WheelEvent
-pub fn WheelEvent::new(type_ : String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, view? : @JsRuntime.Any, detail? : Int, which? : Int, ctrl_key? : Bool, shift_key? : Bool, alt_key? : Bool, meta_key? : Bool, modifier_alt_graph? : Bool, modifier_caps_lock? : Bool, modifier_fn? : Bool, modifier_fn_lock? : Bool, modifier_hyper? : Bool, modifier_num_lock? : Bool, modifier_scroll_lock? : Bool, modifier_super? : Bool, modifier_symbol? : Bool, modifier_symbol_lock? : Bool, screen_x? : Int, screen_y? : Int, client_x? : Int, client_y? : Int, button? : Int, buttons? : Int, related_target? : @Event.EventTarget, delta_x? : Double, delta_y? : Double, delta_z? : Double, delta_mode? : Int, momentum? : Bool) -> WheelEvent raise @JsRuntime.JsError {
+pub fn WheelEvent::new(
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  composed? : Bool,
+  view? : @JsRuntime.Any,
+  detail? : Int32,
+  which? : Int32,
+  ctrl_key? : Bool,
+  shift_key? : Bool,
+  alt_key? : Bool,
+  meta_key? : Bool,
+  modifier_alt_graph? : Bool,
+  modifier_caps_lock? : Bool,
+  modifier_fn? : Bool,
+  modifier_fn_lock? : Bool,
+  modifier_hyper? : Bool,
+  modifier_num_lock? : Bool,
+  modifier_scroll_lock? : Bool,
+  modifier_super? : Bool,
+  modifier_symbol? : Bool,
+  modifier_symbol_lock? : Bool,
+  screen_x? : Int32,
+  screen_y? : Int32,
+  client_x? : Int32,
+  client_y? : Int32,
+  button? : Int32,
+  buttons? : Int32,
+  related_target? : @Event.EventTarget,
+  delta_x? : Double,
+  delta_y? : Double,
+  delta_z? : Double,
+  delta_mode? : Int32,
+  momentum? : Bool,
+) -> WheelEvent raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_wheelevent_new(type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(composed), @JsRuntime.from_option_undef(view), @JsRuntime.from_option_undef(detail), @JsRuntime.from_option_undef(which), @JsRuntime.from_option_undef(ctrl_key), @JsRuntime.from_option_undef(shift_key), @JsRuntime.from_option_undef(alt_key), @JsRuntime.from_option_undef(meta_key), @JsRuntime.from_option_undef(modifier_alt_graph), @JsRuntime.from_option_undef(modifier_caps_lock), @JsRuntime.from_option_undef(modifier_fn), @JsRuntime.from_option_undef(modifier_fn_lock), @JsRuntime.from_option_undef(modifier_hyper), @JsRuntime.from_option_undef(modifier_num_lock), @JsRuntime.from_option_undef(modifier_scroll_lock), @JsRuntime.from_option_undef(modifier_super), @JsRuntime.from_option_undef(modifier_symbol), @JsRuntime.from_option_undef(modifier_symbol_lock), @JsRuntime.from_option_undef(screen_x), @JsRuntime.from_option_undef(screen_y), @JsRuntime.from_option_undef(client_x), @JsRuntime.from_option_undef(client_y), @JsRuntime.from_option_undef(button), @JsRuntime.from_option_undef(buttons), @JsRuntime.from_option_undef(related_target), @JsRuntime.from_option_undef(delta_x), @JsRuntime.from_option_undef(delta_y), @JsRuntime.from_option_undef(delta_z), @JsRuntime.from_option_undef(delta_mode), @JsRuntime.from_option_undef(momentum))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        uievent_wheelevent_new(
+          type_,
+          @JsRuntime.from_option_undef(bubbles),
+          @JsRuntime.from_option_undef(cancelable),
+          @JsRuntime.from_option_undef(composed),
+          @JsRuntime.from_option_undef(view),
+          @JsRuntime.from_option_undef(detail),
+          @JsRuntime.from_option_undef(which),
+          @JsRuntime.from_option_undef(ctrl_key),
+          @JsRuntime.from_option_undef(shift_key),
+          @JsRuntime.from_option_undef(alt_key),
+          @JsRuntime.from_option_undef(meta_key),
+          @JsRuntime.from_option_undef(modifier_alt_graph),
+          @JsRuntime.from_option_undef(modifier_caps_lock),
+          @JsRuntime.from_option_undef(modifier_fn),
+          @JsRuntime.from_option_undef(modifier_fn_lock),
+          @JsRuntime.from_option_undef(modifier_hyper),
+          @JsRuntime.from_option_undef(modifier_num_lock),
+          @JsRuntime.from_option_undef(modifier_scroll_lock),
+          @JsRuntime.from_option_undef(modifier_super),
+          @JsRuntime.from_option_undef(modifier_symbol),
+          @JsRuntime.from_option_undef(modifier_symbol_lock),
+          @JsRuntime.from_option_undef(screen_x),
+          @JsRuntime.from_option_undef(screen_y),
+          @JsRuntime.from_option_undef(client_x),
+          @JsRuntime.from_option_undef(client_y),
+          @JsRuntime.from_option_undef(button),
+          @JsRuntime.from_option_undef(buttons),
+          @JsRuntime.from_option_undef(related_target),
+          @JsRuntime.from_option_undef(delta_x),
+          @JsRuntime.from_option_undef(delta_y),
+          @JsRuntime.from_option_undef(delta_z),
+          @JsRuntime.from_option_undef(delta_mode),
+          @JsRuntime.from_option_undef(momentum),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -3172,7 +4424,7 @@ extern "js" fn uievent_wheelevent_const_dom_delta_pixel() -> @JsRuntime.Any =
 /// The constant `WheelEvent.DOM_DELTA_PIXEL`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent
-pub fn WheelEvent::dom_delta_pixel() -> Int raise @JsRuntime.JsError {
+pub fn WheelEvent::dom_delta_pixel() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(uievent_wheelevent_const_dom_delta_pixel())
 }
@@ -3185,7 +4437,7 @@ extern "js" fn uievent_wheelevent_const_dom_delta_line() -> @JsRuntime.Any =
 /// The constant `WheelEvent.DOM_DELTA_LINE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent
-pub fn WheelEvent::dom_delta_line() -> Int raise @JsRuntime.JsError {
+pub fn WheelEvent::dom_delta_line() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(uievent_wheelevent_const_dom_delta_line())
 }
@@ -3198,13 +4450,15 @@ extern "js" fn uievent_wheelevent_const_dom_delta_page() -> @JsRuntime.Any =
 /// The constant `WheelEvent.DOM_DELTA_PAGE`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent
-pub fn WheelEvent::dom_delta_page() -> Int raise @JsRuntime.JsError {
+pub fn WheelEvent::dom_delta_page() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(uievent_wheelevent_const_dom_delta_page())
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_delta_x(wheelevent_self : WheelEvent) -> Double =
+extern "js" fn uievent_wheelevent_get_delta_x(
+  wheelevent_self : WheelEvent,
+) -> Double =
   #| (wheelevent_self) => wheelevent_self.deltaX
 
 ///|
@@ -3215,7 +4469,9 @@ pub fn WheelEvent::delta_x(self : WheelEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_delta_y(wheelevent_self : WheelEvent) -> Double =
+extern "js" fn uievent_wheelevent_get_delta_y(
+  wheelevent_self : WheelEvent,
+) -> Double =
   #| (wheelevent_self) => wheelevent_self.deltaY
 
 ///|
@@ -3226,7 +4482,9 @@ pub fn WheelEvent::delta_y(self : WheelEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_delta_z(wheelevent_self : WheelEvent) -> Double =
+extern "js" fn uievent_wheelevent_get_delta_z(
+  wheelevent_self : WheelEvent,
+) -> Double =
   #| (wheelevent_self) => wheelevent_self.deltaZ
 
 ///|
@@ -3237,18 +4495,22 @@ pub fn WheelEvent::delta_z(self : WheelEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_delta_mode(wheelevent_self : WheelEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_wheelevent_get_delta_mode(
+  wheelevent_self : WheelEvent,
+) -> @JsRuntime.Any =
   #| (wheelevent_self) => ((wheelevent_self.deltaMode) | 0)
 
 ///|
 /// Reads `WheelEvent.prototype.deltaMode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaMode
-pub fn WheelEvent::delta_mode(self : WheelEvent) -> Int {
+pub fn WheelEvent::delta_mode(self : WheelEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_wheelevent_get_delta_mode(self))
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_momentum(wheelevent_self : WheelEvent) -> Bool =
+extern "js" fn uievent_wheelevent_get_momentum(
+  wheelevent_self : WheelEvent,
+) -> Bool =
   #| (wheelevent_self) => wheelevent_self.momentum
 
 ///|
@@ -3259,73 +4521,87 @@ pub fn WheelEvent::momentum(self : WheelEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_screen_x(wheelevent_self : WheelEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_wheelevent_get_screen_x(
+  wheelevent_self : WheelEvent,
+) -> @JsRuntime.Any =
   #| (wheelevent_self) => ((wheelevent_self.screenX) | 0)
 
 ///|
 /// Reads `WheelEvent.prototype.screenX`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/screenX
-pub fn WheelEvent::screen_x(self : WheelEvent) -> Int {
+pub fn WheelEvent::screen_x(self : WheelEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_wheelevent_get_screen_x(self))
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_screen_y(wheelevent_self : WheelEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_wheelevent_get_screen_y(
+  wheelevent_self : WheelEvent,
+) -> @JsRuntime.Any =
   #| (wheelevent_self) => ((wheelevent_self.screenY) | 0)
 
 ///|
 /// Reads `WheelEvent.prototype.screenY`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/screenY
-pub fn WheelEvent::screen_y(self : WheelEvent) -> Int {
+pub fn WheelEvent::screen_y(self : WheelEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_wheelevent_get_screen_y(self))
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_client_x(wheelevent_self : WheelEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_wheelevent_get_client_x(
+  wheelevent_self : WheelEvent,
+) -> @JsRuntime.Any =
   #| (wheelevent_self) => ((wheelevent_self.clientX) | 0)
 
 ///|
 /// Reads `WheelEvent.prototype.clientX`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/clientX
-pub fn WheelEvent::client_x(self : WheelEvent) -> Int {
+pub fn WheelEvent::client_x(self : WheelEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_wheelevent_get_client_x(self))
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_client_y(wheelevent_self : WheelEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_wheelevent_get_client_y(
+  wheelevent_self : WheelEvent,
+) -> @JsRuntime.Any =
   #| (wheelevent_self) => ((wheelevent_self.clientY) | 0)
 
 ///|
 /// Reads `WheelEvent.prototype.clientY`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/clientY
-pub fn WheelEvent::client_y(self : WheelEvent) -> Int {
+pub fn WheelEvent::client_y(self : WheelEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_wheelevent_get_client_y(self))
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_layer_x(wheelevent_self : WheelEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_wheelevent_get_layer_x(
+  wheelevent_self : WheelEvent,
+) -> @JsRuntime.Any =
   #| (wheelevent_self) => ((wheelevent_self.layerX) | 0)
 
 ///|
 /// Reads `WheelEvent.prototype.layerX`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/layerX
-pub fn WheelEvent::layer_x(self : WheelEvent) -> Int {
+pub fn WheelEvent::layer_x(self : WheelEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_wheelevent_get_layer_x(self))
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_layer_y(wheelevent_self : WheelEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_wheelevent_get_layer_y(
+  wheelevent_self : WheelEvent,
+) -> @JsRuntime.Any =
   #| (wheelevent_self) => ((wheelevent_self.layerY) | 0)
 
 ///|
 /// Reads `WheelEvent.prototype.layerY`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/layerY
-pub fn WheelEvent::layer_y(self : WheelEvent) -> Int {
+pub fn WheelEvent::layer_y(self : WheelEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_wheelevent_get_layer_y(self))
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_ctrl_key(wheelevent_self : WheelEvent) -> Bool =
+extern "js" fn uievent_wheelevent_get_ctrl_key(
+  wheelevent_self : WheelEvent,
+) -> Bool =
   #| (wheelevent_self) => wheelevent_self.ctrlKey
 
 ///|
@@ -3336,7 +4612,9 @@ pub fn WheelEvent::ctrl_key(self : WheelEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_shift_key(wheelevent_self : WheelEvent) -> Bool =
+extern "js" fn uievent_wheelevent_get_shift_key(
+  wheelevent_self : WheelEvent,
+) -> Bool =
   #| (wheelevent_self) => wheelevent_self.shiftKey
 
 ///|
@@ -3347,7 +4625,9 @@ pub fn WheelEvent::shift_key(self : WheelEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_alt_key(wheelevent_self : WheelEvent) -> Bool =
+extern "js" fn uievent_wheelevent_get_alt_key(
+  wheelevent_self : WheelEvent,
+) -> Bool =
   #| (wheelevent_self) => wheelevent_self.altKey
 
 ///|
@@ -3358,7 +4638,9 @@ pub fn WheelEvent::alt_key(self : WheelEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_meta_key(wheelevent_self : WheelEvent) -> Bool =
+extern "js" fn uievent_wheelevent_get_meta_key(
+  wheelevent_self : WheelEvent,
+) -> Bool =
   #| (wheelevent_self) => wheelevent_self.metaKey
 
 ///|
@@ -3369,29 +4651,35 @@ pub fn WheelEvent::meta_key(self : WheelEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_button(wheelevent_self : WheelEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_wheelevent_get_button(
+  wheelevent_self : WheelEvent,
+) -> @JsRuntime.Any =
   #| (wheelevent_self) => ((wheelevent_self.button) | 0)
 
 ///|
 /// Reads `WheelEvent.prototype.button`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/button
-pub fn WheelEvent::button(self : WheelEvent) -> Int {
+pub fn WheelEvent::button(self : WheelEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_wheelevent_get_button(self))
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_buttons(wheelevent_self : WheelEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_wheelevent_get_buttons(
+  wheelevent_self : WheelEvent,
+) -> @JsRuntime.Any =
   #| (wheelevent_self) => ((wheelevent_self.buttons) | 0)
 
 ///|
 /// Reads `WheelEvent.prototype.buttons`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/buttons
-pub fn WheelEvent::buttons(self : WheelEvent) -> Int {
+pub fn WheelEvent::buttons(self : WheelEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_wheelevent_get_buttons(self))
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_related_target(wheelevent_self : WheelEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_wheelevent_get_related_target(
+  wheelevent_self : WheelEvent,
+) -> @JsRuntime.Any =
   #| (wheelevent_self) => wheelevent_self.relatedTarget
 
 ///|
@@ -3402,18 +4690,30 @@ pub fn WheelEvent::related_target(self : WheelEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_modifier_state(wheelevent_self : WheelEvent, key_arg : String) -> Bool =
+extern "js" fn uievent_wheelevent_get_modifier_state(
+  wheelevent_self : WheelEvent,
+  key_arg : String,
+) -> Bool =
   #| (wheelevent_self, key_arg) => wheelevent_self.getModifierState(key_arg)
 
 ///|
 /// Calls `WheelEvent.prototype.getModifierState()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/getModifierState
-pub fn WheelEvent::get_modifier_state(self : WheelEvent, key_arg : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_wheelevent_get_modifier_state(self, key_arg)) }))
+pub fn WheelEvent::get_modifier_state(
+  self : WheelEvent,
+  key_arg : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(uievent_wheelevent_get_modifier_state(self, key_arg))
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_page_x(wheelevent_self : WheelEvent) -> Double =
+extern "js" fn uievent_wheelevent_get_page_x(
+  wheelevent_self : WheelEvent,
+) -> Double =
   #| (wheelevent_self) => wheelevent_self.pageX
 
 ///|
@@ -3424,7 +4724,9 @@ pub fn WheelEvent::page_x(self : WheelEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_page_y(wheelevent_self : WheelEvent) -> Double =
+extern "js" fn uievent_wheelevent_get_page_y(
+  wheelevent_self : WheelEvent,
+) -> Double =
   #| (wheelevent_self) => wheelevent_self.pageY
 
 ///|
@@ -3457,7 +4759,9 @@ pub fn WheelEvent::y(self : WheelEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_offset_x(wheelevent_self : WheelEvent) -> Double =
+extern "js" fn uievent_wheelevent_get_offset_x(
+  wheelevent_self : WheelEvent,
+) -> Double =
   #| (wheelevent_self) => wheelevent_self.offsetX
 
 ///|
@@ -3468,7 +4772,9 @@ pub fn WheelEvent::offset_x(self : WheelEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_offset_y(wheelevent_self : WheelEvent) -> Double =
+extern "js" fn uievent_wheelevent_get_offset_y(
+  wheelevent_self : WheelEvent,
+) -> Double =
   #| (wheelevent_self) => wheelevent_self.offsetY
 
 ///|
@@ -3479,29 +4785,35 @@ pub fn WheelEvent::offset_y(self : WheelEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_detail(wheelevent_self : WheelEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_wheelevent_get_detail(
+  wheelevent_self : WheelEvent,
+) -> @JsRuntime.Any =
   #| (wheelevent_self) => ((wheelevent_self.detail) | 0)
 
 ///|
 /// Reads `WheelEvent.prototype.detail`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/detail
-pub fn WheelEvent::detail(self : WheelEvent) -> Int {
+pub fn WheelEvent::detail(self : WheelEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_wheelevent_get_detail(self))
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_which(wheelevent_self : WheelEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_wheelevent_get_which(
+  wheelevent_self : WheelEvent,
+) -> @JsRuntime.Any =
   #| (wheelevent_self) => ((wheelevent_self.which) | 0)
 
 ///|
 /// Reads `WheelEvent.prototype.which`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/which
-pub fn WheelEvent::which(self : WheelEvent) -> Int {
+pub fn WheelEvent::which(self : WheelEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_wheelevent_get_which(self))
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_type_(wheelevent_self : WheelEvent) -> String =
+extern "js" fn uievent_wheelevent_get_type_(
+  wheelevent_self : WheelEvent,
+) -> String =
   #| (wheelevent_self) => wheelevent_self.type
 
 ///|
@@ -3512,7 +4824,9 @@ pub fn WheelEvent::type_(self : WheelEvent) -> String {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_target(wheelevent_self : WheelEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_wheelevent_get_target(
+  wheelevent_self : WheelEvent,
+) -> @JsRuntime.Any =
   #| (wheelevent_self) => wheelevent_self.target
 
 ///|
@@ -3523,7 +4837,9 @@ pub fn WheelEvent::target(self : WheelEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_src_element(wheelevent_self : WheelEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_wheelevent_get_src_element(
+  wheelevent_self : WheelEvent,
+) -> @JsRuntime.Any =
   #| (wheelevent_self) => wheelevent_self.srcElement
 
 ///|
@@ -3534,7 +4850,9 @@ pub fn WheelEvent::src_element(self : WheelEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_current_target(wheelevent_self : WheelEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_wheelevent_get_current_target(
+  wheelevent_self : WheelEvent,
+) -> @JsRuntime.Any =
   #| (wheelevent_self) => wheelevent_self.currentTarget
 
 ///|
@@ -3545,43 +4863,63 @@ pub fn WheelEvent::current_target(self : WheelEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_composed_path(wheelevent_self : WheelEvent) -> FixedArray[@Event.EventTarget] =
+extern "js" fn uievent_wheelevent_composed_path(
+  wheelevent_self : WheelEvent,
+) -> FixedArray[@Event.EventTarget] =
   #| (wheelevent_self) => wheelevent_self.composedPath()
 
 ///|
 /// Calls `WheelEvent.prototype.composedPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/composedPath
-pub fn WheelEvent::composed_path(self : WheelEvent) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_wheelevent_composed_path(self)) })))
+pub fn WheelEvent::composed_path(
+  self : WheelEvent,
+) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(uievent_wheelevent_composed_path(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_event_phase(wheelevent_self : WheelEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_wheelevent_get_event_phase(
+  wheelevent_self : WheelEvent,
+) -> @JsRuntime.Any =
   #| (wheelevent_self) => ((wheelevent_self.eventPhase) | 0)
 
 ///|
 /// Reads `WheelEvent.prototype.eventPhase`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/eventPhase
-pub fn WheelEvent::event_phase(self : WheelEvent) -> Int {
+pub fn WheelEvent::event_phase(self : WheelEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_wheelevent_get_event_phase(self))
 }
 
 ///|
-extern "js" fn uievent_wheelevent_stop_propagation(wheelevent_self : WheelEvent) -> Unit =
+extern "js" fn uievent_wheelevent_stop_propagation(
+  wheelevent_self : WheelEvent,
+) -> Unit =
   #| (wheelevent_self) => wheelevent_self.stopPropagation()
 
 ///|
 /// Calls `WheelEvent.prototype.stopPropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/stopPropagation
-pub fn WheelEvent::stop_propagation(self : WheelEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_wheelevent_stop_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn WheelEvent::stop_propagation(
+  self : WheelEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_wheelevent_stop_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_cancel_bubble(wheelevent_self : WheelEvent) -> Bool =
+extern "js" fn uievent_wheelevent_get_cancel_bubble(
+  wheelevent_self : WheelEvent,
+) -> Bool =
   #| (wheelevent_self) => wheelevent_self.cancelBubble
 
 ///|
@@ -3592,7 +4930,10 @@ pub fn WheelEvent::cancel_bubble(self : WheelEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_set_cancel_bubble(wheelevent_self : WheelEvent, value : Bool) -> Unit =
+extern "js" fn uievent_wheelevent_set_cancel_bubble(
+  wheelevent_self : WheelEvent,
+  value : Bool,
+) -> Unit =
   #| (wheelevent_self, value) => { wheelevent_self.cancelBubble = value; }
 
 ///|
@@ -3603,21 +4944,29 @@ pub fn WheelEvent::set_cancel_bubble(self : WheelEvent, value : Bool) -> Unit {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_stop_immediate_propagation(wheelevent_self : WheelEvent) -> Unit =
+extern "js" fn uievent_wheelevent_stop_immediate_propagation(
+  wheelevent_self : WheelEvent,
+) -> Unit =
   #| (wheelevent_self) => wheelevent_self.stopImmediatePropagation()
 
 ///|
 /// Calls `WheelEvent.prototype.stopImmediatePropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/stopImmediatePropagation
-pub fn WheelEvent::stop_immediate_propagation(self : WheelEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_wheelevent_stop_immediate_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn WheelEvent::stop_immediate_propagation(
+  self : WheelEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_wheelevent_stop_immediate_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_bubbles(wheelevent_self : WheelEvent) -> Bool =
+extern "js" fn uievent_wheelevent_get_bubbles(
+  wheelevent_self : WheelEvent,
+) -> Bool =
   #| (wheelevent_self) => wheelevent_self.bubbles
 
 ///|
@@ -3628,7 +4977,9 @@ pub fn WheelEvent::bubbles(self : WheelEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_cancelable(wheelevent_self : WheelEvent) -> Bool =
+extern "js" fn uievent_wheelevent_get_cancelable(
+  wheelevent_self : WheelEvent,
+) -> Bool =
   #| (wheelevent_self) => wheelevent_self.cancelable
 
 ///|
@@ -3639,7 +4990,9 @@ pub fn WheelEvent::cancelable(self : WheelEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_return_value(wheelevent_self : WheelEvent) -> Bool =
+extern "js" fn uievent_wheelevent_get_return_value(
+  wheelevent_self : WheelEvent,
+) -> Bool =
   #| (wheelevent_self) => wheelevent_self.returnValue
 
 ///|
@@ -3650,7 +5003,10 @@ pub fn WheelEvent::return_value(self : WheelEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_set_return_value(wheelevent_self : WheelEvent, value : Bool) -> Unit =
+extern "js" fn uievent_wheelevent_set_return_value(
+  wheelevent_self : WheelEvent,
+  value : Bool,
+) -> Unit =
   #| (wheelevent_self, value) => { wheelevent_self.returnValue = value; }
 
 ///|
@@ -3661,21 +5017,29 @@ pub fn WheelEvent::set_return_value(self : WheelEvent, value : Bool) -> Unit {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_prevent_default(wheelevent_self : WheelEvent) -> Unit =
+extern "js" fn uievent_wheelevent_prevent_default(
+  wheelevent_self : WheelEvent,
+) -> Unit =
   #| (wheelevent_self) => wheelevent_self.preventDefault()
 
 ///|
 /// Calls `WheelEvent.prototype.preventDefault()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/preventDefault
-pub fn WheelEvent::prevent_default(self : WheelEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_wheelevent_prevent_default(self)
-    @JsRuntime.undefined()
-  }))
+pub fn WheelEvent::prevent_default(
+  self : WheelEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_wheelevent_prevent_default(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_default_prevented(wheelevent_self : WheelEvent) -> Bool =
+extern "js" fn uievent_wheelevent_get_default_prevented(
+  wheelevent_self : WheelEvent,
+) -> Bool =
   #| (wheelevent_self) => wheelevent_self.defaultPrevented
 
 ///|
@@ -3686,7 +5050,9 @@ pub fn WheelEvent::default_prevented(self : WheelEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_composed(wheelevent_self : WheelEvent) -> Bool =
+extern "js" fn uievent_wheelevent_get_composed(
+  wheelevent_self : WheelEvent,
+) -> Bool =
   #| (wheelevent_self) => wheelevent_self.composed
 
 ///|
@@ -3697,7 +5063,9 @@ pub fn WheelEvent::composed(self : WheelEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_is_trusted(wheelevent_self : WheelEvent) -> Bool =
+extern "js" fn uievent_wheelevent_get_is_trusted(
+  wheelevent_self : WheelEvent,
+) -> Bool =
   #| (wheelevent_self) => wheelevent_self.isTrusted
 
 ///|
@@ -3708,7 +5076,9 @@ pub fn WheelEvent::is_trusted(self : WheelEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_get_time_stamp(wheelevent_self : WheelEvent) -> Double =
+extern "js" fn uievent_wheelevent_get_time_stamp(
+  wheelevent_self : WheelEvent,
+) -> Double =
   #| (wheelevent_self) => wheelevent_self.timeStamp
 
 ///|
@@ -3719,17 +5089,34 @@ pub fn WheelEvent::time_stamp(self : WheelEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_wheelevent_init_event(wheelevent_self : WheelEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any) -> Unit =
+extern "js" fn uievent_wheelevent_init_event(
+  wheelevent_self : WheelEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+) -> Unit =
   #| (wheelevent_self, type_, bubbles, cancelable) => wheelevent_self.initEvent(type_, bubbles, cancelable)
 
 ///|
 /// Calls `WheelEvent.prototype.initEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/initEvent
-pub fn WheelEvent::init_event(self : WheelEvent, type_ : String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_wheelevent_init_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable))
-    @JsRuntime.undefined()
-  }))
+pub fn WheelEvent::init_event(
+  self : WheelEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_wheelevent_init_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -3746,7 +5133,7 @@ pub fn SubmitEvent::as_any(self : SubmitEvent) -> @JsRuntime.Any = "%identity"
 ///|
 /// `SubmitEvent` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SubmitEvent
-pub impl @JsRuntime.JsValue for SubmitEvent with as_any(self : SubmitEvent) {
+pub impl @JsRuntime.JsValue for SubmitEvent with fn as_any(self : SubmitEvent) {
   self.as_any()
 }
 
@@ -3772,7 +5159,13 @@ pub fn[S : @JsRuntime.JsValue] SubmitEvent::cast(value : S) -> SubmitEvent? {
 }
 
 ///|
-extern "js" fn uievent_submitevent_new(type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, composed : @JsRuntime.Any, submitter : @JsRuntime.Any) -> SubmitEvent =
+extern "js" fn uievent_submitevent_new(
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  composed : @JsRuntime.Any,
+  submitter : @JsRuntime.Any,
+) -> SubmitEvent =
   #| (type_, bubbles, cancelable, composed, submitter) => {
   #|   let _i;
   #|   if (bubbles !== undefined) (_i || (_i = {})).bubbles = bubbles;
@@ -3786,13 +5179,33 @@ extern "js" fn uievent_submitevent_new(type_ : String, bubbles : @JsRuntime.Any,
 /// Creates a `SubmitEvent` (`new SubmitEvent(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SubmitEvent/SubmitEvent
-pub fn SubmitEvent::new(type_ : String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, submitter? : @JsRuntime.Any) -> SubmitEvent raise @JsRuntime.JsError {
+pub fn SubmitEvent::new(
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  composed? : Bool,
+  submitter? : @JsRuntime.Any,
+) -> SubmitEvent raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_submitevent_new(type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(composed), @JsRuntime.from_option_undef(submitter))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        uievent_submitevent_new(
+          type_,
+          @JsRuntime.from_option_undef(bubbles),
+          @JsRuntime.from_option_undef(cancelable),
+          @JsRuntime.from_option_undef(composed),
+          @JsRuntime.from_option_undef(submitter),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_submitevent_get_submitter(submitevent_self : SubmitEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_submitevent_get_submitter(
+  submitevent_self : SubmitEvent,
+) -> @JsRuntime.Any =
   #| (submitevent_self) => submitevent_self.submitter
 
 ///|
@@ -3803,7 +5216,9 @@ pub fn SubmitEvent::submitter(self : SubmitEvent) -> @JsRuntime.Any? {
 }
 
 ///|
-extern "js" fn uievent_submitevent_get_type_(submitevent_self : SubmitEvent) -> String =
+extern "js" fn uievent_submitevent_get_type_(
+  submitevent_self : SubmitEvent,
+) -> String =
   #| (submitevent_self) => submitevent_self.type
 
 ///|
@@ -3814,7 +5229,9 @@ pub fn SubmitEvent::type_(self : SubmitEvent) -> String {
 }
 
 ///|
-extern "js" fn uievent_submitevent_get_target(submitevent_self : SubmitEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_submitevent_get_target(
+  submitevent_self : SubmitEvent,
+) -> @JsRuntime.Any =
   #| (submitevent_self) => submitevent_self.target
 
 ///|
@@ -3825,7 +5242,9 @@ pub fn SubmitEvent::target(self : SubmitEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_submitevent_get_src_element(submitevent_self : SubmitEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_submitevent_get_src_element(
+  submitevent_self : SubmitEvent,
+) -> @JsRuntime.Any =
   #| (submitevent_self) => submitevent_self.srcElement
 
 ///|
@@ -3836,7 +5255,9 @@ pub fn SubmitEvent::src_element(self : SubmitEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_submitevent_get_current_target(submitevent_self : SubmitEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_submitevent_get_current_target(
+  submitevent_self : SubmitEvent,
+) -> @JsRuntime.Any =
   #| (submitevent_self) => submitevent_self.currentTarget
 
 ///|
@@ -3847,43 +5268,63 @@ pub fn SubmitEvent::current_target(self : SubmitEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_submitevent_composed_path(submitevent_self : SubmitEvent) -> FixedArray[@Event.EventTarget] =
+extern "js" fn uievent_submitevent_composed_path(
+  submitevent_self : SubmitEvent,
+) -> FixedArray[@Event.EventTarget] =
   #| (submitevent_self) => submitevent_self.composedPath()
 
 ///|
 /// Calls `SubmitEvent.prototype.composedPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SubmitEvent/composedPath
-pub fn SubmitEvent::composed_path(self : SubmitEvent) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_submitevent_composed_path(self)) })))
+pub fn SubmitEvent::composed_path(
+  self : SubmitEvent,
+) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(uievent_submitevent_composed_path(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn uievent_submitevent_get_event_phase(submitevent_self : SubmitEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_submitevent_get_event_phase(
+  submitevent_self : SubmitEvent,
+) -> @JsRuntime.Any =
   #| (submitevent_self) => ((submitevent_self.eventPhase) | 0)
 
 ///|
 /// Reads `SubmitEvent.prototype.eventPhase`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SubmitEvent/eventPhase
-pub fn SubmitEvent::event_phase(self : SubmitEvent) -> Int {
+pub fn SubmitEvent::event_phase(self : SubmitEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_submitevent_get_event_phase(self))
 }
 
 ///|
-extern "js" fn uievent_submitevent_stop_propagation(submitevent_self : SubmitEvent) -> Unit =
+extern "js" fn uievent_submitevent_stop_propagation(
+  submitevent_self : SubmitEvent,
+) -> Unit =
   #| (submitevent_self) => submitevent_self.stopPropagation()
 
 ///|
 /// Calls `SubmitEvent.prototype.stopPropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SubmitEvent/stopPropagation
-pub fn SubmitEvent::stop_propagation(self : SubmitEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_submitevent_stop_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn SubmitEvent::stop_propagation(
+  self : SubmitEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_submitevent_stop_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_submitevent_get_cancel_bubble(submitevent_self : SubmitEvent) -> Bool =
+extern "js" fn uievent_submitevent_get_cancel_bubble(
+  submitevent_self : SubmitEvent,
+) -> Bool =
   #| (submitevent_self) => submitevent_self.cancelBubble
 
 ///|
@@ -3894,7 +5335,10 @@ pub fn SubmitEvent::cancel_bubble(self : SubmitEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_submitevent_set_cancel_bubble(submitevent_self : SubmitEvent, value : Bool) -> Unit =
+extern "js" fn uievent_submitevent_set_cancel_bubble(
+  submitevent_self : SubmitEvent,
+  value : Bool,
+) -> Unit =
   #| (submitevent_self, value) => { submitevent_self.cancelBubble = value; }
 
 ///|
@@ -3905,21 +5349,29 @@ pub fn SubmitEvent::set_cancel_bubble(self : SubmitEvent, value : Bool) -> Unit 
 }
 
 ///|
-extern "js" fn uievent_submitevent_stop_immediate_propagation(submitevent_self : SubmitEvent) -> Unit =
+extern "js" fn uievent_submitevent_stop_immediate_propagation(
+  submitevent_self : SubmitEvent,
+) -> Unit =
   #| (submitevent_self) => submitevent_self.stopImmediatePropagation()
 
 ///|
 /// Calls `SubmitEvent.prototype.stopImmediatePropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SubmitEvent/stopImmediatePropagation
-pub fn SubmitEvent::stop_immediate_propagation(self : SubmitEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_submitevent_stop_immediate_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn SubmitEvent::stop_immediate_propagation(
+  self : SubmitEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_submitevent_stop_immediate_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_submitevent_get_bubbles(submitevent_self : SubmitEvent) -> Bool =
+extern "js" fn uievent_submitevent_get_bubbles(
+  submitevent_self : SubmitEvent,
+) -> Bool =
   #| (submitevent_self) => submitevent_self.bubbles
 
 ///|
@@ -3930,7 +5382,9 @@ pub fn SubmitEvent::bubbles(self : SubmitEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_submitevent_get_cancelable(submitevent_self : SubmitEvent) -> Bool =
+extern "js" fn uievent_submitevent_get_cancelable(
+  submitevent_self : SubmitEvent,
+) -> Bool =
   #| (submitevent_self) => submitevent_self.cancelable
 
 ///|
@@ -3941,7 +5395,9 @@ pub fn SubmitEvent::cancelable(self : SubmitEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_submitevent_get_return_value(submitevent_self : SubmitEvent) -> Bool =
+extern "js" fn uievent_submitevent_get_return_value(
+  submitevent_self : SubmitEvent,
+) -> Bool =
   #| (submitevent_self) => submitevent_self.returnValue
 
 ///|
@@ -3952,7 +5408,10 @@ pub fn SubmitEvent::return_value(self : SubmitEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_submitevent_set_return_value(submitevent_self : SubmitEvent, value : Bool) -> Unit =
+extern "js" fn uievent_submitevent_set_return_value(
+  submitevent_self : SubmitEvent,
+  value : Bool,
+) -> Unit =
   #| (submitevent_self, value) => { submitevent_self.returnValue = value; }
 
 ///|
@@ -3963,21 +5422,29 @@ pub fn SubmitEvent::set_return_value(self : SubmitEvent, value : Bool) -> Unit {
 }
 
 ///|
-extern "js" fn uievent_submitevent_prevent_default(submitevent_self : SubmitEvent) -> Unit =
+extern "js" fn uievent_submitevent_prevent_default(
+  submitevent_self : SubmitEvent,
+) -> Unit =
   #| (submitevent_self) => submitevent_self.preventDefault()
 
 ///|
 /// Calls `SubmitEvent.prototype.preventDefault()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SubmitEvent/preventDefault
-pub fn SubmitEvent::prevent_default(self : SubmitEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_submitevent_prevent_default(self)
-    @JsRuntime.undefined()
-  }))
+pub fn SubmitEvent::prevent_default(
+  self : SubmitEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_submitevent_prevent_default(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_submitevent_get_default_prevented(submitevent_self : SubmitEvent) -> Bool =
+extern "js" fn uievent_submitevent_get_default_prevented(
+  submitevent_self : SubmitEvent,
+) -> Bool =
   #| (submitevent_self) => submitevent_self.defaultPrevented
 
 ///|
@@ -3988,7 +5455,9 @@ pub fn SubmitEvent::default_prevented(self : SubmitEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_submitevent_get_composed(submitevent_self : SubmitEvent) -> Bool =
+extern "js" fn uievent_submitevent_get_composed(
+  submitevent_self : SubmitEvent,
+) -> Bool =
   #| (submitevent_self) => submitevent_self.composed
 
 ///|
@@ -3999,7 +5468,9 @@ pub fn SubmitEvent::composed(self : SubmitEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_submitevent_get_is_trusted(submitevent_self : SubmitEvent) -> Bool =
+extern "js" fn uievent_submitevent_get_is_trusted(
+  submitevent_self : SubmitEvent,
+) -> Bool =
   #| (submitevent_self) => submitevent_self.isTrusted
 
 ///|
@@ -4010,7 +5481,9 @@ pub fn SubmitEvent::is_trusted(self : SubmitEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_submitevent_get_time_stamp(submitevent_self : SubmitEvent) -> Double =
+extern "js" fn uievent_submitevent_get_time_stamp(
+  submitevent_self : SubmitEvent,
+) -> Double =
   #| (submitevent_self) => submitevent_self.timeStamp
 
 ///|
@@ -4021,17 +5494,34 @@ pub fn SubmitEvent::time_stamp(self : SubmitEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_submitevent_init_event(submitevent_self : SubmitEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any) -> Unit =
+extern "js" fn uievent_submitevent_init_event(
+  submitevent_self : SubmitEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+) -> Unit =
   #| (submitevent_self, type_, bubbles, cancelable) => submitevent_self.initEvent(type_, bubbles, cancelable)
 
 ///|
 /// Calls `SubmitEvent.prototype.initEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SubmitEvent/initEvent
-pub fn SubmitEvent::init_event(self : SubmitEvent, type_ : String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_submitevent_init_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable))
-    @JsRuntime.undefined()
-  }))
+pub fn SubmitEvent::init_event(
+  self : SubmitEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_submitevent_init_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -4048,7 +5538,7 @@ pub fn DataTransfer::as_any(self : DataTransfer) -> @JsRuntime.Any = "%identity"
 ///|
 /// `DataTransfer` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DataTransfer
-pub impl @JsRuntime.JsValue for DataTransfer with as_any(self : DataTransfer) {
+pub impl @JsRuntime.JsValue for DataTransfer with fn as_any(self : DataTransfer) {
   self.as_any()
 }
 
@@ -4078,11 +5568,15 @@ extern "js" fn uievent_datatransfer_new() -> DataTransfer =
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DataTransfer/DataTransfer
 pub fn DataTransfer::new() -> DataTransfer raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_datatransfer_new()) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_datatransfer_new()) }),
+  )
 }
 
 ///|
-extern "js" fn uievent_datatransfer_get_drop_effect(datatransfer_self : DataTransfer) -> String =
+extern "js" fn uievent_datatransfer_get_drop_effect(
+  datatransfer_self : DataTransfer,
+) -> String =
   #| (datatransfer_self) => datatransfer_self.dropEffect
 
 ///|
@@ -4093,18 +5587,26 @@ pub fn DataTransfer::drop_effect(self : DataTransfer) -> String {
 }
 
 ///|
-extern "js" fn uievent_datatransfer_set_drop_effect(datatransfer_self : DataTransfer, value : String) -> Unit =
+extern "js" fn uievent_datatransfer_set_drop_effect(
+  datatransfer_self : DataTransfer,
+  value : String,
+) -> Unit =
   #| (datatransfer_self, value) => { datatransfer_self.dropEffect = value; }
 
 ///|
 /// Sets `DataTransfer.prototype.dropEffect`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DataTransfer/dropEffect
-pub fn DataTransfer::set_drop_effect(self : DataTransfer, value : String) -> Unit {
+pub fn DataTransfer::set_drop_effect(
+  self : DataTransfer,
+  value : String,
+) -> Unit {
   uievent_datatransfer_set_drop_effect(self, value)
 }
 
 ///|
-extern "js" fn uievent_datatransfer_get_effect_allowed(datatransfer_self : DataTransfer) -> String =
+extern "js" fn uievent_datatransfer_get_effect_allowed(
+  datatransfer_self : DataTransfer,
+) -> String =
   #| (datatransfer_self) => datatransfer_self.effectAllowed
 
 ///|
@@ -4115,18 +5617,26 @@ pub fn DataTransfer::effect_allowed(self : DataTransfer) -> String {
 }
 
 ///|
-extern "js" fn uievent_datatransfer_set_effect_allowed(datatransfer_self : DataTransfer, value : String) -> Unit =
+extern "js" fn uievent_datatransfer_set_effect_allowed(
+  datatransfer_self : DataTransfer,
+  value : String,
+) -> Unit =
   #| (datatransfer_self, value) => { datatransfer_self.effectAllowed = value; }
 
 ///|
 /// Sets `DataTransfer.prototype.effectAllowed`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DataTransfer/effectAllowed
-pub fn DataTransfer::set_effect_allowed(self : DataTransfer, value : String) -> Unit {
+pub fn DataTransfer::set_effect_allowed(
+  self : DataTransfer,
+  value : String,
+) -> Unit {
   uievent_datatransfer_set_effect_allowed(self, value)
 }
 
 ///|
-extern "js" fn uievent_datatransfer_get_items(datatransfer_self : DataTransfer) -> DataTransferItemList =
+extern "js" fn uievent_datatransfer_get_items(
+  datatransfer_self : DataTransfer,
+) -> DataTransferItemList =
   #| (datatransfer_self) => datatransfer_self.items
 
 ///|
@@ -4137,21 +5647,35 @@ pub fn DataTransfer::items(self : DataTransfer) -> DataTransferItemList {
 }
 
 ///|
-extern "js" fn uievent_datatransfer_set_drag_image(datatransfer_self : DataTransfer, image : @Dom.Element, x : Int, y : Int) -> Unit =
+extern "js" fn uievent_datatransfer_set_drag_image(
+  datatransfer_self : DataTransfer,
+  image : @Dom.Element,
+  x : Int32,
+  y : Int32,
+) -> Unit =
   #| (datatransfer_self, image, x, y) => datatransfer_self.setDragImage(image, x, y)
 
 ///|
 /// Calls `DataTransfer.prototype.setDragImage()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DataTransfer/setDragImage
-pub fn DataTransfer::set_drag_image(self : DataTransfer, image : @Dom.Element, x : Int, y : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_datatransfer_set_drag_image(self, image, x, y)
-    @JsRuntime.undefined()
-  }))
+pub fn DataTransfer::set_drag_image(
+  self : DataTransfer,
+  image : @Dom.Element,
+  x : Int32,
+  y : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_datatransfer_set_drag_image(self, image, x, y)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_datatransfer_get_types(datatransfer_self : DataTransfer) -> FixedArray[String] =
+extern "js" fn uievent_datatransfer_get_types(
+  datatransfer_self : DataTransfer,
+) -> FixedArray[String] =
   #| (datatransfer_self) => datatransfer_self.types
 
 ///|
@@ -4162,46 +5686,79 @@ pub fn DataTransfer::types(self : DataTransfer) -> Array[String] {
 }
 
 ///|
-extern "js" fn uievent_datatransfer_get_data(datatransfer_self : DataTransfer, format : String) -> String =
+extern "js" fn uievent_datatransfer_get_data(
+  datatransfer_self : DataTransfer,
+  format : String,
+) -> String =
   #| (datatransfer_self, format) => datatransfer_self.getData(format)
 
 ///|
 /// Calls `DataTransfer.prototype.getData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DataTransfer/getData
-pub fn DataTransfer::get_data(self : DataTransfer, format : String) -> String raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_datatransfer_get_data(self, format)) }))
+pub fn DataTransfer::get_data(
+  self : DataTransfer,
+  format : String,
+) -> String raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(uievent_datatransfer_get_data(self, format))
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_datatransfer_set_data(datatransfer_self : DataTransfer, format : String, data : String) -> Unit =
+extern "js" fn uievent_datatransfer_set_data(
+  datatransfer_self : DataTransfer,
+  format : String,
+  data : String,
+) -> Unit =
   #| (datatransfer_self, format, data) => datatransfer_self.setData(format, data)
 
 ///|
 /// Calls `DataTransfer.prototype.setData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DataTransfer/setData
-pub fn DataTransfer::set_data(self : DataTransfer, format : String, data : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_datatransfer_set_data(self, format, data)
-    @JsRuntime.undefined()
-  }))
+pub fn DataTransfer::set_data(
+  self : DataTransfer,
+  format : String,
+  data : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_datatransfer_set_data(self, format, data)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_datatransfer_clear_data(datatransfer_self : DataTransfer, format : @JsRuntime.Any) -> Unit =
+extern "js" fn uievent_datatransfer_clear_data(
+  datatransfer_self : DataTransfer,
+  format : @JsRuntime.Any,
+) -> Unit =
   #| (datatransfer_self, format) => datatransfer_self.clearData(format)
 
 ///|
 /// Calls `DataTransfer.prototype.clearData()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DataTransfer/clearData
-pub fn DataTransfer::clear_data(self : DataTransfer, format? : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_datatransfer_clear_data(self, @JsRuntime.from_option_undef(format))
-    @JsRuntime.undefined()
-  }))
+pub fn DataTransfer::clear_data(
+  self : DataTransfer,
+  format? : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_datatransfer_clear_data(
+        self,
+        @JsRuntime.from_option_undef(format),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_datatransfer_get_files(datatransfer_self : DataTransfer) -> @Dom.FileList =
+extern "js" fn uievent_datatransfer_get_files(
+  datatransfer_self : DataTransfer,
+) -> @Dom.FileList =
   #| (datatransfer_self) => datatransfer_self.files
 
 ///|
@@ -4225,7 +5782,7 @@ pub fn PointerEvent::as_any(self : PointerEvent) -> @JsRuntime.Any = "%identity"
 ///|
 /// `PointerEvent` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent
-pub impl @JsRuntime.JsValue for PointerEvent with as_any(self : PointerEvent) {
+pub impl @JsRuntime.JsValue for PointerEvent with fn as_any(self : PointerEvent) {
   self.as_any()
 }
 
@@ -4237,7 +5794,9 @@ pub fn PointerEvent::as_mouse_event(self : PointerEvent) -> MouseEvent = "%ident
 ///|
 /// `PointerEvent` inherits from `MouseEvent`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent
-pub impl IsMouseEvent for PointerEvent with as_mouse_event(self : PointerEvent) {
+pub impl IsMouseEvent for PointerEvent with fn as_mouse_event(
+  self : PointerEvent,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -4249,7 +5808,7 @@ pub fn PointerEvent::as_ui_event(self : PointerEvent) -> UIEvent = "%identity"
 ///|
 /// `PointerEvent` inherits from `UIEvent`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent
-pub impl IsUIEvent for PointerEvent with as_ui_event(self : PointerEvent) {
+pub impl IsUIEvent for PointerEvent with fn as_ui_event(self : PointerEvent) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -4275,31 +5834,50 @@ pub fn[S : @JsRuntime.JsValue] PointerEvent::cast(value : S) -> PointerEvent? {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_new(type_ : String, event_init_dict : @JsRuntime.Any) -> PointerEvent =
+extern "js" fn uievent_pointerevent_new(
+  type_ : String,
+  event_init_dict : @JsRuntime.Any,
+) -> PointerEvent =
   #| (type_, event_init_dict) => new PointerEvent(type_, event_init_dict)
 
 ///|
 /// Creates a `PointerEvent` (`new PointerEvent(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/PointerEvent
-pub fn PointerEvent::new(type_ : String, event_init_dict? : @JsRuntime.Any) -> PointerEvent raise @JsRuntime.JsError {
+pub fn PointerEvent::new(
+  type_ : String,
+  event_init_dict? : @JsRuntime.Any,
+) -> PointerEvent raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_pointerevent_new(type_, @JsRuntime.from_option_undef(event_init_dict))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        uievent_pointerevent_new(
+          type_,
+          @JsRuntime.from_option_undef(event_init_dict),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_pointer_id(pointerevent_self : PointerEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_pointerevent_get_pointer_id(
+  pointerevent_self : PointerEvent,
+) -> @JsRuntime.Any =
   #| (pointerevent_self) => ((pointerevent_self.pointerId) | 0)
 
 ///|
 /// Reads `PointerEvent.prototype.pointerId`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/pointerId
-pub fn PointerEvent::pointer_id(self : PointerEvent) -> Int {
+pub fn PointerEvent::pointer_id(self : PointerEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_pointerevent_get_pointer_id(self))
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_width(pointerevent_self : PointerEvent) -> Double =
+extern "js" fn uievent_pointerevent_get_width(
+  pointerevent_self : PointerEvent,
+) -> Double =
   #| (pointerevent_self) => pointerevent_self.width
 
 ///|
@@ -4310,7 +5888,9 @@ pub fn PointerEvent::width(self : PointerEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_height(pointerevent_self : PointerEvent) -> Double =
+extern "js" fn uievent_pointerevent_get_height(
+  pointerevent_self : PointerEvent,
+) -> Double =
   #| (pointerevent_self) => pointerevent_self.height
 
 ///|
@@ -4321,7 +5901,9 @@ pub fn PointerEvent::height(self : PointerEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_pressure(pointerevent_self : PointerEvent) -> Double =
+extern "js" fn uievent_pointerevent_get_pressure(
+  pointerevent_self : PointerEvent,
+) -> Double =
   #| (pointerevent_self) => pointerevent_self.pressure
 
 ///|
@@ -4332,7 +5914,9 @@ pub fn PointerEvent::pressure(self : PointerEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_tangential_pressure(pointerevent_self : PointerEvent) -> Double =
+extern "js" fn uievent_pointerevent_get_tangential_pressure(
+  pointerevent_self : PointerEvent,
+) -> Double =
   #| (pointerevent_self) => pointerevent_self.tangentialPressure
 
 ///|
@@ -4343,40 +5927,48 @@ pub fn PointerEvent::tangential_pressure(self : PointerEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_tilt_x(pointerevent_self : PointerEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_pointerevent_get_tilt_x(
+  pointerevent_self : PointerEvent,
+) -> @JsRuntime.Any =
   #| (pointerevent_self) => ((pointerevent_self.tiltX) | 0)
 
 ///|
 /// Reads `PointerEvent.prototype.tiltX`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/tiltX
-pub fn PointerEvent::tilt_x(self : PointerEvent) -> Int {
+pub fn PointerEvent::tilt_x(self : PointerEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_pointerevent_get_tilt_x(self))
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_tilt_y(pointerevent_self : PointerEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_pointerevent_get_tilt_y(
+  pointerevent_self : PointerEvent,
+) -> @JsRuntime.Any =
   #| (pointerevent_self) => ((pointerevent_self.tiltY) | 0)
 
 ///|
 /// Reads `PointerEvent.prototype.tiltY`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/tiltY
-pub fn PointerEvent::tilt_y(self : PointerEvent) -> Int {
+pub fn PointerEvent::tilt_y(self : PointerEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_pointerevent_get_tilt_y(self))
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_twist(pointerevent_self : PointerEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_pointerevent_get_twist(
+  pointerevent_self : PointerEvent,
+) -> @JsRuntime.Any =
   #| (pointerevent_self) => ((pointerevent_self.twist) | 0)
 
 ///|
 /// Reads `PointerEvent.prototype.twist`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/twist
-pub fn PointerEvent::twist(self : PointerEvent) -> Int {
+pub fn PointerEvent::twist(self : PointerEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_pointerevent_get_twist(self))
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_altitude_angle(pointerevent_self : PointerEvent) -> Double =
+extern "js" fn uievent_pointerevent_get_altitude_angle(
+  pointerevent_self : PointerEvent,
+) -> Double =
   #| (pointerevent_self) => pointerevent_self.altitudeAngle
 
 ///|
@@ -4387,7 +5979,9 @@ pub fn PointerEvent::altitude_angle(self : PointerEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_azimuth_angle(pointerevent_self : PointerEvent) -> Double =
+extern "js" fn uievent_pointerevent_get_azimuth_angle(
+  pointerevent_self : PointerEvent,
+) -> Double =
   #| (pointerevent_self) => pointerevent_self.azimuthAngle
 
 ///|
@@ -4398,7 +5992,9 @@ pub fn PointerEvent::azimuth_angle(self : PointerEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_pointer_type(pointerevent_self : PointerEvent) -> String =
+extern "js" fn uievent_pointerevent_get_pointer_type(
+  pointerevent_self : PointerEvent,
+) -> String =
   #| (pointerevent_self) => pointerevent_self.pointerType
 
 ///|
@@ -4409,7 +6005,9 @@ pub fn PointerEvent::pointer_type(self : PointerEvent) -> String {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_is_primary(pointerevent_self : PointerEvent) -> Bool =
+extern "js" fn uievent_pointerevent_get_is_primary(
+  pointerevent_self : PointerEvent,
+) -> Bool =
   #| (pointerevent_self) => pointerevent_self.isPrimary
 
 ///|
@@ -4420,106 +6018,142 @@ pub fn PointerEvent::is_primary(self : PointerEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_persistent_device_id(pointerevent_self : PointerEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_pointerevent_get_persistent_device_id(
+  pointerevent_self : PointerEvent,
+) -> @JsRuntime.Any =
   #| (pointerevent_self) => ((pointerevent_self.persistentDeviceId) | 0)
 
 ///|
 /// Reads `PointerEvent.prototype.persistentDeviceId`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/persistentDeviceId
-pub fn PointerEvent::persistent_device_id(self : PointerEvent) -> Int {
+pub fn PointerEvent::persistent_device_id(self : PointerEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_pointerevent_get_persistent_device_id(self))
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_coalesced_events(pointerevent_self : PointerEvent) -> FixedArray[PointerEvent] =
+extern "js" fn uievent_pointerevent_get_coalesced_events(
+  pointerevent_self : PointerEvent,
+) -> FixedArray[PointerEvent] =
   #| (pointerevent_self) => pointerevent_self.getCoalescedEvents()
 
 ///|
 /// Calls `PointerEvent.prototype.getCoalescedEvents()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/getCoalescedEvents
-pub fn PointerEvent::get_coalesced_events(self : PointerEvent) -> Array[PointerEvent] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_pointerevent_get_coalesced_events(self)) })))
+pub fn PointerEvent::get_coalesced_events(
+  self : PointerEvent,
+) -> Array[PointerEvent] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(uievent_pointerevent_get_coalesced_events(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_predicted_events(pointerevent_self : PointerEvent) -> FixedArray[PointerEvent] =
+extern "js" fn uievent_pointerevent_get_predicted_events(
+  pointerevent_self : PointerEvent,
+) -> FixedArray[PointerEvent] =
   #| (pointerevent_self) => pointerevent_self.getPredictedEvents()
 
 ///|
 /// Calls `PointerEvent.prototype.getPredictedEvents()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/getPredictedEvents
-pub fn PointerEvent::get_predicted_events(self : PointerEvent) -> Array[PointerEvent] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_pointerevent_get_predicted_events(self)) })))
+pub fn PointerEvent::get_predicted_events(
+  self : PointerEvent,
+) -> Array[PointerEvent] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(uievent_pointerevent_get_predicted_events(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_screen_x(pointerevent_self : PointerEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_pointerevent_get_screen_x(
+  pointerevent_self : PointerEvent,
+) -> @JsRuntime.Any =
   #| (pointerevent_self) => ((pointerevent_self.screenX) | 0)
 
 ///|
 /// Reads `PointerEvent.prototype.screenX`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/screenX
-pub fn PointerEvent::screen_x(self : PointerEvent) -> Int {
+pub fn PointerEvent::screen_x(self : PointerEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_pointerevent_get_screen_x(self))
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_screen_y(pointerevent_self : PointerEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_pointerevent_get_screen_y(
+  pointerevent_self : PointerEvent,
+) -> @JsRuntime.Any =
   #| (pointerevent_self) => ((pointerevent_self.screenY) | 0)
 
 ///|
 /// Reads `PointerEvent.prototype.screenY`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/screenY
-pub fn PointerEvent::screen_y(self : PointerEvent) -> Int {
+pub fn PointerEvent::screen_y(self : PointerEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_pointerevent_get_screen_y(self))
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_client_x(pointerevent_self : PointerEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_pointerevent_get_client_x(
+  pointerevent_self : PointerEvent,
+) -> @JsRuntime.Any =
   #| (pointerevent_self) => ((pointerevent_self.clientX) | 0)
 
 ///|
 /// Reads `PointerEvent.prototype.clientX`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/clientX
-pub fn PointerEvent::client_x(self : PointerEvent) -> Int {
+pub fn PointerEvent::client_x(self : PointerEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_pointerevent_get_client_x(self))
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_client_y(pointerevent_self : PointerEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_pointerevent_get_client_y(
+  pointerevent_self : PointerEvent,
+) -> @JsRuntime.Any =
   #| (pointerevent_self) => ((pointerevent_self.clientY) | 0)
 
 ///|
 /// Reads `PointerEvent.prototype.clientY`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/clientY
-pub fn PointerEvent::client_y(self : PointerEvent) -> Int {
+pub fn PointerEvent::client_y(self : PointerEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_pointerevent_get_client_y(self))
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_layer_x(pointerevent_self : PointerEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_pointerevent_get_layer_x(
+  pointerevent_self : PointerEvent,
+) -> @JsRuntime.Any =
   #| (pointerevent_self) => ((pointerevent_self.layerX) | 0)
 
 ///|
 /// Reads `PointerEvent.prototype.layerX`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/layerX
-pub fn PointerEvent::layer_x(self : PointerEvent) -> Int {
+pub fn PointerEvent::layer_x(self : PointerEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_pointerevent_get_layer_x(self))
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_layer_y(pointerevent_self : PointerEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_pointerevent_get_layer_y(
+  pointerevent_self : PointerEvent,
+) -> @JsRuntime.Any =
   #| (pointerevent_self) => ((pointerevent_self.layerY) | 0)
 
 ///|
 /// Reads `PointerEvent.prototype.layerY`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/layerY
-pub fn PointerEvent::layer_y(self : PointerEvent) -> Int {
+pub fn PointerEvent::layer_y(self : PointerEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_pointerevent_get_layer_y(self))
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_ctrl_key(pointerevent_self : PointerEvent) -> Bool =
+extern "js" fn uievent_pointerevent_get_ctrl_key(
+  pointerevent_self : PointerEvent,
+) -> Bool =
   #| (pointerevent_self) => pointerevent_self.ctrlKey
 
 ///|
@@ -4530,7 +6164,9 @@ pub fn PointerEvent::ctrl_key(self : PointerEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_shift_key(pointerevent_self : PointerEvent) -> Bool =
+extern "js" fn uievent_pointerevent_get_shift_key(
+  pointerevent_self : PointerEvent,
+) -> Bool =
   #| (pointerevent_self) => pointerevent_self.shiftKey
 
 ///|
@@ -4541,7 +6177,9 @@ pub fn PointerEvent::shift_key(self : PointerEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_alt_key(pointerevent_self : PointerEvent) -> Bool =
+extern "js" fn uievent_pointerevent_get_alt_key(
+  pointerevent_self : PointerEvent,
+) -> Bool =
   #| (pointerevent_self) => pointerevent_self.altKey
 
 ///|
@@ -4552,7 +6190,9 @@ pub fn PointerEvent::alt_key(self : PointerEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_meta_key(pointerevent_self : PointerEvent) -> Bool =
+extern "js" fn uievent_pointerevent_get_meta_key(
+  pointerevent_self : PointerEvent,
+) -> Bool =
   #| (pointerevent_self) => pointerevent_self.metaKey
 
 ///|
@@ -4563,29 +6203,35 @@ pub fn PointerEvent::meta_key(self : PointerEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_button(pointerevent_self : PointerEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_pointerevent_get_button(
+  pointerevent_self : PointerEvent,
+) -> @JsRuntime.Any =
   #| (pointerevent_self) => ((pointerevent_self.button) | 0)
 
 ///|
 /// Reads `PointerEvent.prototype.button`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/button
-pub fn PointerEvent::button(self : PointerEvent) -> Int {
+pub fn PointerEvent::button(self : PointerEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_pointerevent_get_button(self))
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_buttons(pointerevent_self : PointerEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_pointerevent_get_buttons(
+  pointerevent_self : PointerEvent,
+) -> @JsRuntime.Any =
   #| (pointerevent_self) => ((pointerevent_self.buttons) | 0)
 
 ///|
 /// Reads `PointerEvent.prototype.buttons`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/buttons
-pub fn PointerEvent::buttons(self : PointerEvent) -> Int {
+pub fn PointerEvent::buttons(self : PointerEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_pointerevent_get_buttons(self))
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_related_target(pointerevent_self : PointerEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_pointerevent_get_related_target(
+  pointerevent_self : PointerEvent,
+) -> @JsRuntime.Any =
   #| (pointerevent_self) => pointerevent_self.relatedTarget
 
 ///|
@@ -4596,18 +6242,30 @@ pub fn PointerEvent::related_target(self : PointerEvent) -> @Event.EventTarget? 
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_modifier_state(pointerevent_self : PointerEvent, key_arg : String) -> Bool =
+extern "js" fn uievent_pointerevent_get_modifier_state(
+  pointerevent_self : PointerEvent,
+  key_arg : String,
+) -> Bool =
   #| (pointerevent_self, key_arg) => pointerevent_self.getModifierState(key_arg)
 
 ///|
 /// Calls `PointerEvent.prototype.getModifierState()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/getModifierState
-pub fn PointerEvent::get_modifier_state(self : PointerEvent, key_arg : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_pointerevent_get_modifier_state(self, key_arg)) }))
+pub fn PointerEvent::get_modifier_state(
+  self : PointerEvent,
+  key_arg : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(uievent_pointerevent_get_modifier_state(self, key_arg))
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_page_x(pointerevent_self : PointerEvent) -> Double =
+extern "js" fn uievent_pointerevent_get_page_x(
+  pointerevent_self : PointerEvent,
+) -> Double =
   #| (pointerevent_self) => pointerevent_self.pageX
 
 ///|
@@ -4618,7 +6276,9 @@ pub fn PointerEvent::page_x(self : PointerEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_page_y(pointerevent_self : PointerEvent) -> Double =
+extern "js" fn uievent_pointerevent_get_page_y(
+  pointerevent_self : PointerEvent,
+) -> Double =
   #| (pointerevent_self) => pointerevent_self.pageY
 
 ///|
@@ -4629,7 +6289,9 @@ pub fn PointerEvent::page_y(self : PointerEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_x(pointerevent_self : PointerEvent) -> Double =
+extern "js" fn uievent_pointerevent_get_x(
+  pointerevent_self : PointerEvent,
+) -> Double =
   #| (pointerevent_self) => pointerevent_self.x
 
 ///|
@@ -4640,7 +6302,9 @@ pub fn PointerEvent::x(self : PointerEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_y(pointerevent_self : PointerEvent) -> Double =
+extern "js" fn uievent_pointerevent_get_y(
+  pointerevent_self : PointerEvent,
+) -> Double =
   #| (pointerevent_self) => pointerevent_self.y
 
 ///|
@@ -4651,7 +6315,9 @@ pub fn PointerEvent::y(self : PointerEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_offset_x(pointerevent_self : PointerEvent) -> Double =
+extern "js" fn uievent_pointerevent_get_offset_x(
+  pointerevent_self : PointerEvent,
+) -> Double =
   #| (pointerevent_self) => pointerevent_self.offsetX
 
 ///|
@@ -4662,7 +6328,9 @@ pub fn PointerEvent::offset_x(self : PointerEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_offset_y(pointerevent_self : PointerEvent) -> Double =
+extern "js" fn uievent_pointerevent_get_offset_y(
+  pointerevent_self : PointerEvent,
+) -> Double =
   #| (pointerevent_self) => pointerevent_self.offsetY
 
 ///|
@@ -4673,29 +6341,35 @@ pub fn PointerEvent::offset_y(self : PointerEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_detail(pointerevent_self : PointerEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_pointerevent_get_detail(
+  pointerevent_self : PointerEvent,
+) -> @JsRuntime.Any =
   #| (pointerevent_self) => ((pointerevent_self.detail) | 0)
 
 ///|
 /// Reads `PointerEvent.prototype.detail`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/detail
-pub fn PointerEvent::detail(self : PointerEvent) -> Int {
+pub fn PointerEvent::detail(self : PointerEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_pointerevent_get_detail(self))
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_which(pointerevent_self : PointerEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_pointerevent_get_which(
+  pointerevent_self : PointerEvent,
+) -> @JsRuntime.Any =
   #| (pointerevent_self) => ((pointerevent_self.which) | 0)
 
 ///|
 /// Reads `PointerEvent.prototype.which`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/which
-pub fn PointerEvent::which(self : PointerEvent) -> Int {
+pub fn PointerEvent::which(self : PointerEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_pointerevent_get_which(self))
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_type_(pointerevent_self : PointerEvent) -> String =
+extern "js" fn uievent_pointerevent_get_type_(
+  pointerevent_self : PointerEvent,
+) -> String =
   #| (pointerevent_self) => pointerevent_self.type
 
 ///|
@@ -4706,7 +6380,9 @@ pub fn PointerEvent::type_(self : PointerEvent) -> String {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_target(pointerevent_self : PointerEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_pointerevent_get_target(
+  pointerevent_self : PointerEvent,
+) -> @JsRuntime.Any =
   #| (pointerevent_self) => pointerevent_self.target
 
 ///|
@@ -4717,7 +6393,9 @@ pub fn PointerEvent::target(self : PointerEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_src_element(pointerevent_self : PointerEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_pointerevent_get_src_element(
+  pointerevent_self : PointerEvent,
+) -> @JsRuntime.Any =
   #| (pointerevent_self) => pointerevent_self.srcElement
 
 ///|
@@ -4728,7 +6406,9 @@ pub fn PointerEvent::src_element(self : PointerEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_current_target(pointerevent_self : PointerEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_pointerevent_get_current_target(
+  pointerevent_self : PointerEvent,
+) -> @JsRuntime.Any =
   #| (pointerevent_self) => pointerevent_self.currentTarget
 
 ///|
@@ -4739,43 +6419,63 @@ pub fn PointerEvent::current_target(self : PointerEvent) -> @Event.EventTarget? 
 }
 
 ///|
-extern "js" fn uievent_pointerevent_composed_path(pointerevent_self : PointerEvent) -> FixedArray[@Event.EventTarget] =
+extern "js" fn uievent_pointerevent_composed_path(
+  pointerevent_self : PointerEvent,
+) -> FixedArray[@Event.EventTarget] =
   #| (pointerevent_self) => pointerevent_self.composedPath()
 
 ///|
 /// Calls `PointerEvent.prototype.composedPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/composedPath
-pub fn PointerEvent::composed_path(self : PointerEvent) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_pointerevent_composed_path(self)) })))
+pub fn PointerEvent::composed_path(
+  self : PointerEvent,
+) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(uievent_pointerevent_composed_path(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_event_phase(pointerevent_self : PointerEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_pointerevent_get_event_phase(
+  pointerevent_self : PointerEvent,
+) -> @JsRuntime.Any =
   #| (pointerevent_self) => ((pointerevent_self.eventPhase) | 0)
 
 ///|
 /// Reads `PointerEvent.prototype.eventPhase`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/eventPhase
-pub fn PointerEvent::event_phase(self : PointerEvent) -> Int {
+pub fn PointerEvent::event_phase(self : PointerEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_pointerevent_get_event_phase(self))
 }
 
 ///|
-extern "js" fn uievent_pointerevent_stop_propagation(pointerevent_self : PointerEvent) -> Unit =
+extern "js" fn uievent_pointerevent_stop_propagation(
+  pointerevent_self : PointerEvent,
+) -> Unit =
   #| (pointerevent_self) => pointerevent_self.stopPropagation()
 
 ///|
 /// Calls `PointerEvent.prototype.stopPropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/stopPropagation
-pub fn PointerEvent::stop_propagation(self : PointerEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_pointerevent_stop_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn PointerEvent::stop_propagation(
+  self : PointerEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_pointerevent_stop_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_cancel_bubble(pointerevent_self : PointerEvent) -> Bool =
+extern "js" fn uievent_pointerevent_get_cancel_bubble(
+  pointerevent_self : PointerEvent,
+) -> Bool =
   #| (pointerevent_self) => pointerevent_self.cancelBubble
 
 ///|
@@ -4786,32 +6486,46 @@ pub fn PointerEvent::cancel_bubble(self : PointerEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_set_cancel_bubble(pointerevent_self : PointerEvent, value : Bool) -> Unit =
+extern "js" fn uievent_pointerevent_set_cancel_bubble(
+  pointerevent_self : PointerEvent,
+  value : Bool,
+) -> Unit =
   #| (pointerevent_self, value) => { pointerevent_self.cancelBubble = value; }
 
 ///|
 /// Sets `PointerEvent.prototype.cancelBubble`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/cancelBubble
-pub fn PointerEvent::set_cancel_bubble(self : PointerEvent, value : Bool) -> Unit {
+pub fn PointerEvent::set_cancel_bubble(
+  self : PointerEvent,
+  value : Bool,
+) -> Unit {
   uievent_pointerevent_set_cancel_bubble(self, value)
 }
 
 ///|
-extern "js" fn uievent_pointerevent_stop_immediate_propagation(pointerevent_self : PointerEvent) -> Unit =
+extern "js" fn uievent_pointerevent_stop_immediate_propagation(
+  pointerevent_self : PointerEvent,
+) -> Unit =
   #| (pointerevent_self) => pointerevent_self.stopImmediatePropagation()
 
 ///|
 /// Calls `PointerEvent.prototype.stopImmediatePropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/stopImmediatePropagation
-pub fn PointerEvent::stop_immediate_propagation(self : PointerEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_pointerevent_stop_immediate_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn PointerEvent::stop_immediate_propagation(
+  self : PointerEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_pointerevent_stop_immediate_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_bubbles(pointerevent_self : PointerEvent) -> Bool =
+extern "js" fn uievent_pointerevent_get_bubbles(
+  pointerevent_self : PointerEvent,
+) -> Bool =
   #| (pointerevent_self) => pointerevent_self.bubbles
 
 ///|
@@ -4822,7 +6536,9 @@ pub fn PointerEvent::bubbles(self : PointerEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_cancelable(pointerevent_self : PointerEvent) -> Bool =
+extern "js" fn uievent_pointerevent_get_cancelable(
+  pointerevent_self : PointerEvent,
+) -> Bool =
   #| (pointerevent_self) => pointerevent_self.cancelable
 
 ///|
@@ -4833,7 +6549,9 @@ pub fn PointerEvent::cancelable(self : PointerEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_return_value(pointerevent_self : PointerEvent) -> Bool =
+extern "js" fn uievent_pointerevent_get_return_value(
+  pointerevent_self : PointerEvent,
+) -> Bool =
   #| (pointerevent_self) => pointerevent_self.returnValue
 
 ///|
@@ -4844,32 +6562,46 @@ pub fn PointerEvent::return_value(self : PointerEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_set_return_value(pointerevent_self : PointerEvent, value : Bool) -> Unit =
+extern "js" fn uievent_pointerevent_set_return_value(
+  pointerevent_self : PointerEvent,
+  value : Bool,
+) -> Unit =
   #| (pointerevent_self, value) => { pointerevent_self.returnValue = value; }
 
 ///|
 /// Sets `PointerEvent.prototype.returnValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/returnValue
-pub fn PointerEvent::set_return_value(self : PointerEvent, value : Bool) -> Unit {
+pub fn PointerEvent::set_return_value(
+  self : PointerEvent,
+  value : Bool,
+) -> Unit {
   uievent_pointerevent_set_return_value(self, value)
 }
 
 ///|
-extern "js" fn uievent_pointerevent_prevent_default(pointerevent_self : PointerEvent) -> Unit =
+extern "js" fn uievent_pointerevent_prevent_default(
+  pointerevent_self : PointerEvent,
+) -> Unit =
   #| (pointerevent_self) => pointerevent_self.preventDefault()
 
 ///|
 /// Calls `PointerEvent.prototype.preventDefault()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/preventDefault
-pub fn PointerEvent::prevent_default(self : PointerEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_pointerevent_prevent_default(self)
-    @JsRuntime.undefined()
-  }))
+pub fn PointerEvent::prevent_default(
+  self : PointerEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_pointerevent_prevent_default(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_default_prevented(pointerevent_self : PointerEvent) -> Bool =
+extern "js" fn uievent_pointerevent_get_default_prevented(
+  pointerevent_self : PointerEvent,
+) -> Bool =
   #| (pointerevent_self) => pointerevent_self.defaultPrevented
 
 ///|
@@ -4880,7 +6612,9 @@ pub fn PointerEvent::default_prevented(self : PointerEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_composed(pointerevent_self : PointerEvent) -> Bool =
+extern "js" fn uievent_pointerevent_get_composed(
+  pointerevent_self : PointerEvent,
+) -> Bool =
   #| (pointerevent_self) => pointerevent_self.composed
 
 ///|
@@ -4891,7 +6625,9 @@ pub fn PointerEvent::composed(self : PointerEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_is_trusted(pointerevent_self : PointerEvent) -> Bool =
+extern "js" fn uievent_pointerevent_get_is_trusted(
+  pointerevent_self : PointerEvent,
+) -> Bool =
   #| (pointerevent_self) => pointerevent_self.isTrusted
 
 ///|
@@ -4902,7 +6638,9 @@ pub fn PointerEvent::is_trusted(self : PointerEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_get_time_stamp(pointerevent_self : PointerEvent) -> Double =
+extern "js" fn uievent_pointerevent_get_time_stamp(
+  pointerevent_self : PointerEvent,
+) -> Double =
   #| (pointerevent_self) => pointerevent_self.timeStamp
 
 ///|
@@ -4913,17 +6651,34 @@ pub fn PointerEvent::time_stamp(self : PointerEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_pointerevent_init_event(pointerevent_self : PointerEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any) -> Unit =
+extern "js" fn uievent_pointerevent_init_event(
+  pointerevent_self : PointerEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+) -> Unit =
   #| (pointerevent_self, type_, bubbles, cancelable) => pointerevent_self.initEvent(type_, bubbles, cancelable)
 
 ///|
 /// Calls `PointerEvent.prototype.initEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/initEvent
-pub fn PointerEvent::init_event(self : PointerEvent, type_ : String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_pointerevent_init_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable))
-    @JsRuntime.undefined()
-  }))
+pub fn PointerEvent::init_event(
+  self : PointerEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_pointerevent_init_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -4940,7 +6695,9 @@ pub fn KeyboardEvent::as_any(self : KeyboardEvent) -> @JsRuntime.Any = "%identit
 ///|
 /// `KeyboardEvent` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent
-pub impl @JsRuntime.JsValue for KeyboardEvent with as_any(self : KeyboardEvent) {
+pub impl @JsRuntime.JsValue for KeyboardEvent with fn as_any(
+  self : KeyboardEvent,
+) {
   self.as_any()
 }
 
@@ -4952,7 +6709,7 @@ pub fn KeyboardEvent::as_ui_event(self : KeyboardEvent) -> UIEvent = "%identity"
 ///|
 /// `KeyboardEvent` inherits from `UIEvent`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent
-pub impl IsUIEvent for KeyboardEvent with as_ui_event(self : KeyboardEvent) {
+pub impl IsUIEvent for KeyboardEvent with fn as_ui_event(self : KeyboardEvent) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -4978,7 +6735,36 @@ pub fn[S : @JsRuntime.JsValue] KeyboardEvent::cast(value : S) -> KeyboardEvent? 
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_new(type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, composed : @JsRuntime.Any, view : @JsRuntime.Any, detail : @JsRuntime.Any, which : @JsRuntime.Any, ctrl_key : @JsRuntime.Any, shift_key : @JsRuntime.Any, alt_key : @JsRuntime.Any, meta_key : @JsRuntime.Any, modifier_alt_graph : @JsRuntime.Any, modifier_caps_lock : @JsRuntime.Any, modifier_fn : @JsRuntime.Any, modifier_fn_lock : @JsRuntime.Any, modifier_hyper : @JsRuntime.Any, modifier_num_lock : @JsRuntime.Any, modifier_scroll_lock : @JsRuntime.Any, modifier_super : @JsRuntime.Any, modifier_symbol : @JsRuntime.Any, modifier_symbol_lock : @JsRuntime.Any, key : @JsRuntime.Any, code : @JsRuntime.Any, location : @JsRuntime.Any, repeat : @JsRuntime.Any, is_composing : @JsRuntime.Any, char_code : @JsRuntime.Any, key_code : @JsRuntime.Any) -> KeyboardEvent =
+extern "js" fn uievent_keyboardevent_new(
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  composed : @JsRuntime.Any,
+  view : @JsRuntime.Any,
+  detail : @JsRuntime.Any,
+  which : @JsRuntime.Any,
+  ctrl_key : @JsRuntime.Any,
+  shift_key : @JsRuntime.Any,
+  alt_key : @JsRuntime.Any,
+  meta_key : @JsRuntime.Any,
+  modifier_alt_graph : @JsRuntime.Any,
+  modifier_caps_lock : @JsRuntime.Any,
+  modifier_fn : @JsRuntime.Any,
+  modifier_fn_lock : @JsRuntime.Any,
+  modifier_hyper : @JsRuntime.Any,
+  modifier_num_lock : @JsRuntime.Any,
+  modifier_scroll_lock : @JsRuntime.Any,
+  modifier_super : @JsRuntime.Any,
+  modifier_symbol : @JsRuntime.Any,
+  modifier_symbol_lock : @JsRuntime.Any,
+  key : @JsRuntime.Any,
+  code : @JsRuntime.Any,
+  location : @JsRuntime.Any,
+  repeat : @JsRuntime.Any,
+  is_composing : @JsRuntime.Any,
+  char_code : @JsRuntime.Any,
+  key_code : @JsRuntime.Any,
+) -> KeyboardEvent =
   #| (type_, bubbles, cancelable, composed, view, detail, which, ctrl_key, shift_key, alt_key, meta_key, modifier_alt_graph, modifier_caps_lock, modifier_fn, modifier_fn_lock, modifier_hyper, modifier_num_lock, modifier_scroll_lock, modifier_super, modifier_symbol, modifier_symbol_lock, key, code, location, repeat, is_composing, char_code, key_code) => {
   #|   let _i;
   #|   if (bubbles !== undefined) (_i || (_i = {})).bubbles = bubbles;
@@ -5015,9 +6801,73 @@ extern "js" fn uievent_keyboardevent_new(type_ : String, bubbles : @JsRuntime.An
 /// Creates a `KeyboardEvent` (`new KeyboardEvent(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/KeyboardEvent
-pub fn KeyboardEvent::new(type_ : String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, view? : @JsRuntime.Any, detail? : Int, which? : Int, ctrl_key? : Bool, shift_key? : Bool, alt_key? : Bool, meta_key? : Bool, modifier_alt_graph? : Bool, modifier_caps_lock? : Bool, modifier_fn? : Bool, modifier_fn_lock? : Bool, modifier_hyper? : Bool, modifier_num_lock? : Bool, modifier_scroll_lock? : Bool, modifier_super? : Bool, modifier_symbol? : Bool, modifier_symbol_lock? : Bool, key? : String, code? : String, location? : Int, repeat? : Bool, is_composing? : Bool, char_code? : Int, key_code? : Int) -> KeyboardEvent raise @JsRuntime.JsError {
+pub fn KeyboardEvent::new(
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  composed? : Bool,
+  view? : @JsRuntime.Any,
+  detail? : Int32,
+  which? : Int32,
+  ctrl_key? : Bool,
+  shift_key? : Bool,
+  alt_key? : Bool,
+  meta_key? : Bool,
+  modifier_alt_graph? : Bool,
+  modifier_caps_lock? : Bool,
+  modifier_fn? : Bool,
+  modifier_fn_lock? : Bool,
+  modifier_hyper? : Bool,
+  modifier_num_lock? : Bool,
+  modifier_scroll_lock? : Bool,
+  modifier_super? : Bool,
+  modifier_symbol? : Bool,
+  modifier_symbol_lock? : Bool,
+  key? : String,
+  code? : String,
+  location? : Int32,
+  repeat? : Bool,
+  is_composing? : Bool,
+  char_code? : Int32,
+  key_code? : Int32,
+) -> KeyboardEvent raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_keyboardevent_new(type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(composed), @JsRuntime.from_option_undef(view), @JsRuntime.from_option_undef(detail), @JsRuntime.from_option_undef(which), @JsRuntime.from_option_undef(ctrl_key), @JsRuntime.from_option_undef(shift_key), @JsRuntime.from_option_undef(alt_key), @JsRuntime.from_option_undef(meta_key), @JsRuntime.from_option_undef(modifier_alt_graph), @JsRuntime.from_option_undef(modifier_caps_lock), @JsRuntime.from_option_undef(modifier_fn), @JsRuntime.from_option_undef(modifier_fn_lock), @JsRuntime.from_option_undef(modifier_hyper), @JsRuntime.from_option_undef(modifier_num_lock), @JsRuntime.from_option_undef(modifier_scroll_lock), @JsRuntime.from_option_undef(modifier_super), @JsRuntime.from_option_undef(modifier_symbol), @JsRuntime.from_option_undef(modifier_symbol_lock), @JsRuntime.from_option_undef(key), @JsRuntime.from_option_undef(code), @JsRuntime.from_option_undef(location), @JsRuntime.from_option_undef(repeat), @JsRuntime.from_option_undef(is_composing), @JsRuntime.from_option_undef(char_code), @JsRuntime.from_option_undef(key_code))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        uievent_keyboardevent_new(
+          type_,
+          @JsRuntime.from_option_undef(bubbles),
+          @JsRuntime.from_option_undef(cancelable),
+          @JsRuntime.from_option_undef(composed),
+          @JsRuntime.from_option_undef(view),
+          @JsRuntime.from_option_undef(detail),
+          @JsRuntime.from_option_undef(which),
+          @JsRuntime.from_option_undef(ctrl_key),
+          @JsRuntime.from_option_undef(shift_key),
+          @JsRuntime.from_option_undef(alt_key),
+          @JsRuntime.from_option_undef(meta_key),
+          @JsRuntime.from_option_undef(modifier_alt_graph),
+          @JsRuntime.from_option_undef(modifier_caps_lock),
+          @JsRuntime.from_option_undef(modifier_fn),
+          @JsRuntime.from_option_undef(modifier_fn_lock),
+          @JsRuntime.from_option_undef(modifier_hyper),
+          @JsRuntime.from_option_undef(modifier_num_lock),
+          @JsRuntime.from_option_undef(modifier_scroll_lock),
+          @JsRuntime.from_option_undef(modifier_super),
+          @JsRuntime.from_option_undef(modifier_symbol),
+          @JsRuntime.from_option_undef(modifier_symbol_lock),
+          @JsRuntime.from_option_undef(key),
+          @JsRuntime.from_option_undef(code),
+          @JsRuntime.from_option_undef(location),
+          @JsRuntime.from_option_undef(repeat),
+          @JsRuntime.from_option_undef(is_composing),
+          @JsRuntime.from_option_undef(char_code),
+          @JsRuntime.from_option_undef(key_code),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -5028,7 +6878,7 @@ extern "js" fn uievent_keyboardevent_const_dom_key_location_standard() -> @JsRun
 /// The constant `KeyboardEvent.DOM_KEY_LOCATION_STANDARD`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent
-pub fn KeyboardEvent::dom_key_location_standard() -> Int raise @JsRuntime.JsError {
+pub fn KeyboardEvent::dom_key_location_standard() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(uievent_keyboardevent_const_dom_key_location_standard())
 }
@@ -5041,7 +6891,7 @@ extern "js" fn uievent_keyboardevent_const_dom_key_location_left() -> @JsRuntime
 /// The constant `KeyboardEvent.DOM_KEY_LOCATION_LEFT`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent
-pub fn KeyboardEvent::dom_key_location_left() -> Int raise @JsRuntime.JsError {
+pub fn KeyboardEvent::dom_key_location_left() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(uievent_keyboardevent_const_dom_key_location_left())
 }
@@ -5054,7 +6904,7 @@ extern "js" fn uievent_keyboardevent_const_dom_key_location_right() -> @JsRuntim
 /// The constant `KeyboardEvent.DOM_KEY_LOCATION_RIGHT`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent
-pub fn KeyboardEvent::dom_key_location_right() -> Int raise @JsRuntime.JsError {
+pub fn KeyboardEvent::dom_key_location_right() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(uievent_keyboardevent_const_dom_key_location_right())
 }
@@ -5067,13 +6917,15 @@ extern "js" fn uievent_keyboardevent_const_dom_key_location_numpad() -> @JsRunti
 /// The constant `KeyboardEvent.DOM_KEY_LOCATION_NUMPAD`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent
-pub fn KeyboardEvent::dom_key_location_numpad() -> Int raise @JsRuntime.JsError {
+pub fn KeyboardEvent::dom_key_location_numpad() -> Int32 raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.to_int32(uievent_keyboardevent_const_dom_key_location_numpad())
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_get_key(keyboardevent_self : KeyboardEvent) -> String =
+extern "js" fn uievent_keyboardevent_get_key(
+  keyboardevent_self : KeyboardEvent,
+) -> String =
   #| (keyboardevent_self) => keyboardevent_self.key
 
 ///|
@@ -5084,7 +6936,9 @@ pub fn KeyboardEvent::key(self : KeyboardEvent) -> String {
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_get_code(keyboardevent_self : KeyboardEvent) -> String =
+extern "js" fn uievent_keyboardevent_get_code(
+  keyboardevent_self : KeyboardEvent,
+) -> String =
   #| (keyboardevent_self) => keyboardevent_self.code
 
 ///|
@@ -5095,18 +6949,22 @@ pub fn KeyboardEvent::code(self : KeyboardEvent) -> String {
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_get_location(keyboardevent_self : KeyboardEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_keyboardevent_get_location(
+  keyboardevent_self : KeyboardEvent,
+) -> @JsRuntime.Any =
   #| (keyboardevent_self) => ((keyboardevent_self.location) | 0)
 
 ///|
 /// Reads `KeyboardEvent.prototype.location`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/location
-pub fn KeyboardEvent::location(self : KeyboardEvent) -> Int {
+pub fn KeyboardEvent::location(self : KeyboardEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_keyboardevent_get_location(self))
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_get_ctrl_key(keyboardevent_self : KeyboardEvent) -> Bool =
+extern "js" fn uievent_keyboardevent_get_ctrl_key(
+  keyboardevent_self : KeyboardEvent,
+) -> Bool =
   #| (keyboardevent_self) => keyboardevent_self.ctrlKey
 
 ///|
@@ -5117,7 +6975,9 @@ pub fn KeyboardEvent::ctrl_key(self : KeyboardEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_get_shift_key(keyboardevent_self : KeyboardEvent) -> Bool =
+extern "js" fn uievent_keyboardevent_get_shift_key(
+  keyboardevent_self : KeyboardEvent,
+) -> Bool =
   #| (keyboardevent_self) => keyboardevent_self.shiftKey
 
 ///|
@@ -5128,7 +6988,9 @@ pub fn KeyboardEvent::shift_key(self : KeyboardEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_get_alt_key(keyboardevent_self : KeyboardEvent) -> Bool =
+extern "js" fn uievent_keyboardevent_get_alt_key(
+  keyboardevent_self : KeyboardEvent,
+) -> Bool =
   #| (keyboardevent_self) => keyboardevent_self.altKey
 
 ///|
@@ -5139,7 +7001,9 @@ pub fn KeyboardEvent::alt_key(self : KeyboardEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_get_meta_key(keyboardevent_self : KeyboardEvent) -> Bool =
+extern "js" fn uievent_keyboardevent_get_meta_key(
+  keyboardevent_self : KeyboardEvent,
+) -> Bool =
   #| (keyboardevent_self) => keyboardevent_self.metaKey
 
 ///|
@@ -5150,7 +7014,9 @@ pub fn KeyboardEvent::meta_key(self : KeyboardEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_get_repeat(keyboardevent_self : KeyboardEvent) -> Bool =
+extern "js" fn uievent_keyboardevent_get_repeat(
+  keyboardevent_self : KeyboardEvent,
+) -> Bool =
   #| (keyboardevent_self) => keyboardevent_self.repeat
 
 ///|
@@ -5161,7 +7027,9 @@ pub fn KeyboardEvent::repeat(self : KeyboardEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_get_is_composing(keyboardevent_self : KeyboardEvent) -> Bool =
+extern "js" fn uievent_keyboardevent_get_is_composing(
+  keyboardevent_self : KeyboardEvent,
+) -> Bool =
   #| (keyboardevent_self) => keyboardevent_self.isComposing
 
 ///|
@@ -5172,76 +7040,134 @@ pub fn KeyboardEvent::is_composing(self : KeyboardEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_get_modifier_state(keyboardevent_self : KeyboardEvent, key_arg : String) -> Bool =
+extern "js" fn uievent_keyboardevent_get_modifier_state(
+  keyboardevent_self : KeyboardEvent,
+  key_arg : String,
+) -> Bool =
   #| (keyboardevent_self, key_arg) => keyboardevent_self.getModifierState(key_arg)
 
 ///|
 /// Calls `KeyboardEvent.prototype.getModifierState()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/getModifierState
-pub fn KeyboardEvent::get_modifier_state(self : KeyboardEvent, key_arg : String) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_keyboardevent_get_modifier_state(self, key_arg)) }))
+pub fn KeyboardEvent::get_modifier_state(
+  self : KeyboardEvent,
+  key_arg : String,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(uievent_keyboardevent_get_modifier_state(self, key_arg))
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_init_keyboard_event(keyboardevent_self : KeyboardEvent, type_arg : String, bubbles_arg : @JsRuntime.Any, cancelable_arg : @JsRuntime.Any, view_arg : @JsRuntime.Any, key_arg : @JsRuntime.Any, location_arg : @JsRuntime.Any, ctrl_key : @JsRuntime.Any, alt_key : @JsRuntime.Any, shift_key : @JsRuntime.Any, meta_key : @JsRuntime.Any) -> Unit =
+extern "js" fn uievent_keyboardevent_init_keyboard_event(
+  keyboardevent_self : KeyboardEvent,
+  type_arg : String,
+  bubbles_arg : @JsRuntime.Any,
+  cancelable_arg : @JsRuntime.Any,
+  view_arg : @JsRuntime.Any,
+  key_arg : @JsRuntime.Any,
+  location_arg : @JsRuntime.Any,
+  ctrl_key : @JsRuntime.Any,
+  alt_key : @JsRuntime.Any,
+  shift_key : @JsRuntime.Any,
+  meta_key : @JsRuntime.Any,
+) -> Unit =
   #| (keyboardevent_self, type_arg, bubbles_arg, cancelable_arg, view_arg, key_arg, location_arg, ctrl_key, alt_key, shift_key, meta_key) => keyboardevent_self.initKeyboardEvent(type_arg, bubbles_arg, cancelable_arg, view_arg, key_arg, location_arg, ctrl_key, alt_key, shift_key, meta_key)
 
 ///|
 /// Calls `KeyboardEvent.prototype.initKeyboardEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/initKeyboardEvent
-pub fn KeyboardEvent::init_keyboard_event(self : KeyboardEvent, type_arg : String, bubbles_arg? : Bool, cancelable_arg? : Bool, view_arg? : @JsRuntime.Any, key_arg? : String, location_arg? : Int, ctrl_key? : Bool, alt_key? : Bool, shift_key? : Bool, meta_key? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_keyboardevent_init_keyboard_event(self, type_arg, @JsRuntime.from_option_undef(bubbles_arg), @JsRuntime.from_option_undef(cancelable_arg), @JsRuntime.from_option_undef(view_arg), @JsRuntime.from_option_undef(key_arg), @JsRuntime.from_option_undef(location_arg), @JsRuntime.from_option_undef(ctrl_key), @JsRuntime.from_option_undef(alt_key), @JsRuntime.from_option_undef(shift_key), @JsRuntime.from_option_undef(meta_key))
-    @JsRuntime.undefined()
-  }))
+pub fn KeyboardEvent::init_keyboard_event(
+  self : KeyboardEvent,
+  type_arg : String,
+  bubbles_arg? : Bool,
+  cancelable_arg? : Bool,
+  view_arg? : @JsRuntime.Any,
+  key_arg? : String,
+  location_arg? : Int32,
+  ctrl_key? : Bool,
+  alt_key? : Bool,
+  shift_key? : Bool,
+  meta_key? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_keyboardevent_init_keyboard_event(
+        self,
+        type_arg,
+        @JsRuntime.from_option_undef(bubbles_arg),
+        @JsRuntime.from_option_undef(cancelable_arg),
+        @JsRuntime.from_option_undef(view_arg),
+        @JsRuntime.from_option_undef(key_arg),
+        @JsRuntime.from_option_undef(location_arg),
+        @JsRuntime.from_option_undef(ctrl_key),
+        @JsRuntime.from_option_undef(alt_key),
+        @JsRuntime.from_option_undef(shift_key),
+        @JsRuntime.from_option_undef(meta_key),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_get_char_code(keyboardevent_self : KeyboardEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_keyboardevent_get_char_code(
+  keyboardevent_self : KeyboardEvent,
+) -> @JsRuntime.Any =
   #| (keyboardevent_self) => ((keyboardevent_self.charCode) | 0)
 
 ///|
 /// Reads `KeyboardEvent.prototype.charCode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/charCode
-pub fn KeyboardEvent::char_code(self : KeyboardEvent) -> Int {
+pub fn KeyboardEvent::char_code(self : KeyboardEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_keyboardevent_get_char_code(self))
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_get_key_code(keyboardevent_self : KeyboardEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_keyboardevent_get_key_code(
+  keyboardevent_self : KeyboardEvent,
+) -> @JsRuntime.Any =
   #| (keyboardevent_self) => ((keyboardevent_self.keyCode) | 0)
 
 ///|
 /// Reads `KeyboardEvent.prototype.keyCode`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/keyCode
-pub fn KeyboardEvent::key_code(self : KeyboardEvent) -> Int {
+pub fn KeyboardEvent::key_code(self : KeyboardEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_keyboardevent_get_key_code(self))
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_get_detail(keyboardevent_self : KeyboardEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_keyboardevent_get_detail(
+  keyboardevent_self : KeyboardEvent,
+) -> @JsRuntime.Any =
   #| (keyboardevent_self) => ((keyboardevent_self.detail) | 0)
 
 ///|
 /// Reads `KeyboardEvent.prototype.detail`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/detail
-pub fn KeyboardEvent::detail(self : KeyboardEvent) -> Int {
+pub fn KeyboardEvent::detail(self : KeyboardEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_keyboardevent_get_detail(self))
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_get_which(keyboardevent_self : KeyboardEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_keyboardevent_get_which(
+  keyboardevent_self : KeyboardEvent,
+) -> @JsRuntime.Any =
   #| (keyboardevent_self) => ((keyboardevent_self.which) | 0)
 
 ///|
 /// Reads `KeyboardEvent.prototype.which`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/which
-pub fn KeyboardEvent::which(self : KeyboardEvent) -> Int {
+pub fn KeyboardEvent::which(self : KeyboardEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_keyboardevent_get_which(self))
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_get_type_(keyboardevent_self : KeyboardEvent) -> String =
+extern "js" fn uievent_keyboardevent_get_type_(
+  keyboardevent_self : KeyboardEvent,
+) -> String =
   #| (keyboardevent_self) => keyboardevent_self.type
 
 ///|
@@ -5252,7 +7178,9 @@ pub fn KeyboardEvent::type_(self : KeyboardEvent) -> String {
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_get_target(keyboardevent_self : KeyboardEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_keyboardevent_get_target(
+  keyboardevent_self : KeyboardEvent,
+) -> @JsRuntime.Any =
   #| (keyboardevent_self) => keyboardevent_self.target
 
 ///|
@@ -5263,7 +7191,9 @@ pub fn KeyboardEvent::target(self : KeyboardEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_get_src_element(keyboardevent_self : KeyboardEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_keyboardevent_get_src_element(
+  keyboardevent_self : KeyboardEvent,
+) -> @JsRuntime.Any =
   #| (keyboardevent_self) => keyboardevent_self.srcElement
 
 ///|
@@ -5274,54 +7204,78 @@ pub fn KeyboardEvent::src_element(self : KeyboardEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_get_current_target(keyboardevent_self : KeyboardEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_keyboardevent_get_current_target(
+  keyboardevent_self : KeyboardEvent,
+) -> @JsRuntime.Any =
   #| (keyboardevent_self) => keyboardevent_self.currentTarget
 
 ///|
 /// Reads `KeyboardEvent.prototype.currentTarget`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/currentTarget
-pub fn KeyboardEvent::current_target(self : KeyboardEvent) -> @Event.EventTarget? {
+pub fn KeyboardEvent::current_target(
+  self : KeyboardEvent,
+) -> @Event.EventTarget? {
   @JsRuntime.identity_option(uievent_keyboardevent_get_current_target(self))
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_composed_path(keyboardevent_self : KeyboardEvent) -> FixedArray[@Event.EventTarget] =
+extern "js" fn uievent_keyboardevent_composed_path(
+  keyboardevent_self : KeyboardEvent,
+) -> FixedArray[@Event.EventTarget] =
   #| (keyboardevent_self) => keyboardevent_self.composedPath()
 
 ///|
 /// Calls `KeyboardEvent.prototype.composedPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/composedPath
-pub fn KeyboardEvent::composed_path(self : KeyboardEvent) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_keyboardevent_composed_path(self)) })))
+pub fn KeyboardEvent::composed_path(
+  self : KeyboardEvent,
+) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(uievent_keyboardevent_composed_path(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_get_event_phase(keyboardevent_self : KeyboardEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_keyboardevent_get_event_phase(
+  keyboardevent_self : KeyboardEvent,
+) -> @JsRuntime.Any =
   #| (keyboardevent_self) => ((keyboardevent_self.eventPhase) | 0)
 
 ///|
 /// Reads `KeyboardEvent.prototype.eventPhase`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/eventPhase
-pub fn KeyboardEvent::event_phase(self : KeyboardEvent) -> Int {
+pub fn KeyboardEvent::event_phase(self : KeyboardEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_keyboardevent_get_event_phase(self))
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_stop_propagation(keyboardevent_self : KeyboardEvent) -> Unit =
+extern "js" fn uievent_keyboardevent_stop_propagation(
+  keyboardevent_self : KeyboardEvent,
+) -> Unit =
   #| (keyboardevent_self) => keyboardevent_self.stopPropagation()
 
 ///|
 /// Calls `KeyboardEvent.prototype.stopPropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/stopPropagation
-pub fn KeyboardEvent::stop_propagation(self : KeyboardEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_keyboardevent_stop_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn KeyboardEvent::stop_propagation(
+  self : KeyboardEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_keyboardevent_stop_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_get_cancel_bubble(keyboardevent_self : KeyboardEvent) -> Bool =
+extern "js" fn uievent_keyboardevent_get_cancel_bubble(
+  keyboardevent_self : KeyboardEvent,
+) -> Bool =
   #| (keyboardevent_self) => keyboardevent_self.cancelBubble
 
 ///|
@@ -5332,32 +7286,46 @@ pub fn KeyboardEvent::cancel_bubble(self : KeyboardEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_set_cancel_bubble(keyboardevent_self : KeyboardEvent, value : Bool) -> Unit =
+extern "js" fn uievent_keyboardevent_set_cancel_bubble(
+  keyboardevent_self : KeyboardEvent,
+  value : Bool,
+) -> Unit =
   #| (keyboardevent_self, value) => { keyboardevent_self.cancelBubble = value; }
 
 ///|
 /// Sets `KeyboardEvent.prototype.cancelBubble`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/cancelBubble
-pub fn KeyboardEvent::set_cancel_bubble(self : KeyboardEvent, value : Bool) -> Unit {
+pub fn KeyboardEvent::set_cancel_bubble(
+  self : KeyboardEvent,
+  value : Bool,
+) -> Unit {
   uievent_keyboardevent_set_cancel_bubble(self, value)
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_stop_immediate_propagation(keyboardevent_self : KeyboardEvent) -> Unit =
+extern "js" fn uievent_keyboardevent_stop_immediate_propagation(
+  keyboardevent_self : KeyboardEvent,
+) -> Unit =
   #| (keyboardevent_self) => keyboardevent_self.stopImmediatePropagation()
 
 ///|
 /// Calls `KeyboardEvent.prototype.stopImmediatePropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/stopImmediatePropagation
-pub fn KeyboardEvent::stop_immediate_propagation(self : KeyboardEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_keyboardevent_stop_immediate_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn KeyboardEvent::stop_immediate_propagation(
+  self : KeyboardEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_keyboardevent_stop_immediate_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_get_bubbles(keyboardevent_self : KeyboardEvent) -> Bool =
+extern "js" fn uievent_keyboardevent_get_bubbles(
+  keyboardevent_self : KeyboardEvent,
+) -> Bool =
   #| (keyboardevent_self) => keyboardevent_self.bubbles
 
 ///|
@@ -5368,7 +7336,9 @@ pub fn KeyboardEvent::bubbles(self : KeyboardEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_get_cancelable(keyboardevent_self : KeyboardEvent) -> Bool =
+extern "js" fn uievent_keyboardevent_get_cancelable(
+  keyboardevent_self : KeyboardEvent,
+) -> Bool =
   #| (keyboardevent_self) => keyboardevent_self.cancelable
 
 ///|
@@ -5379,7 +7349,9 @@ pub fn KeyboardEvent::cancelable(self : KeyboardEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_get_return_value(keyboardevent_self : KeyboardEvent) -> Bool =
+extern "js" fn uievent_keyboardevent_get_return_value(
+  keyboardevent_self : KeyboardEvent,
+) -> Bool =
   #| (keyboardevent_self) => keyboardevent_self.returnValue
 
 ///|
@@ -5390,32 +7362,46 @@ pub fn KeyboardEvent::return_value(self : KeyboardEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_set_return_value(keyboardevent_self : KeyboardEvent, value : Bool) -> Unit =
+extern "js" fn uievent_keyboardevent_set_return_value(
+  keyboardevent_self : KeyboardEvent,
+  value : Bool,
+) -> Unit =
   #| (keyboardevent_self, value) => { keyboardevent_self.returnValue = value; }
 
 ///|
 /// Sets `KeyboardEvent.prototype.returnValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/returnValue
-pub fn KeyboardEvent::set_return_value(self : KeyboardEvent, value : Bool) -> Unit {
+pub fn KeyboardEvent::set_return_value(
+  self : KeyboardEvent,
+  value : Bool,
+) -> Unit {
   uievent_keyboardevent_set_return_value(self, value)
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_prevent_default(keyboardevent_self : KeyboardEvent) -> Unit =
+extern "js" fn uievent_keyboardevent_prevent_default(
+  keyboardevent_self : KeyboardEvent,
+) -> Unit =
   #| (keyboardevent_self) => keyboardevent_self.preventDefault()
 
 ///|
 /// Calls `KeyboardEvent.prototype.preventDefault()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/preventDefault
-pub fn KeyboardEvent::prevent_default(self : KeyboardEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_keyboardevent_prevent_default(self)
-    @JsRuntime.undefined()
-  }))
+pub fn KeyboardEvent::prevent_default(
+  self : KeyboardEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_keyboardevent_prevent_default(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_get_default_prevented(keyboardevent_self : KeyboardEvent) -> Bool =
+extern "js" fn uievent_keyboardevent_get_default_prevented(
+  keyboardevent_self : KeyboardEvent,
+) -> Bool =
   #| (keyboardevent_self) => keyboardevent_self.defaultPrevented
 
 ///|
@@ -5426,7 +7412,9 @@ pub fn KeyboardEvent::default_prevented(self : KeyboardEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_get_composed(keyboardevent_self : KeyboardEvent) -> Bool =
+extern "js" fn uievent_keyboardevent_get_composed(
+  keyboardevent_self : KeyboardEvent,
+) -> Bool =
   #| (keyboardevent_self) => keyboardevent_self.composed
 
 ///|
@@ -5437,7 +7425,9 @@ pub fn KeyboardEvent::composed(self : KeyboardEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_get_is_trusted(keyboardevent_self : KeyboardEvent) -> Bool =
+extern "js" fn uievent_keyboardevent_get_is_trusted(
+  keyboardevent_self : KeyboardEvent,
+) -> Bool =
   #| (keyboardevent_self) => keyboardevent_self.isTrusted
 
 ///|
@@ -5448,7 +7438,9 @@ pub fn KeyboardEvent::is_trusted(self : KeyboardEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_get_time_stamp(keyboardevent_self : KeyboardEvent) -> Double =
+extern "js" fn uievent_keyboardevent_get_time_stamp(
+  keyboardevent_self : KeyboardEvent,
+) -> Double =
   #| (keyboardevent_self) => keyboardevent_self.timeStamp
 
 ///|
@@ -5459,17 +7451,34 @@ pub fn KeyboardEvent::time_stamp(self : KeyboardEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_keyboardevent_init_event(keyboardevent_self : KeyboardEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any) -> Unit =
+extern "js" fn uievent_keyboardevent_init_event(
+  keyboardevent_self : KeyboardEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+) -> Unit =
   #| (keyboardevent_self, type_, bubbles, cancelable) => keyboardevent_self.initEvent(type_, bubbles, cancelable)
 
 ///|
 /// Calls `KeyboardEvent.prototype.initEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/initEvent
-pub fn KeyboardEvent::init_event(self : KeyboardEvent, type_ : String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_keyboardevent_init_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable))
-    @JsRuntime.undefined()
-  }))
+pub fn KeyboardEvent::init_event(
+  self : KeyboardEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_keyboardevent_init_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -5486,7 +7495,9 @@ pub fn ClipboardEvent::as_any(self : ClipboardEvent) -> @JsRuntime.Any = "%ident
 ///|
 /// `ClipboardEvent` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ClipboardEvent
-pub impl @JsRuntime.JsValue for ClipboardEvent with as_any(self : ClipboardEvent) {
+pub impl @JsRuntime.JsValue for ClipboardEvent with fn as_any(
+  self : ClipboardEvent,
+) {
   self.as_any()
 }
 
@@ -5502,7 +7513,9 @@ extern "js" fn uievent_clipboardevent_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof ClipboardEvent` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ClipboardEvent
-pub fn[S : @JsRuntime.JsValue] ClipboardEvent::cast(value : S) -> ClipboardEvent? {
+pub fn[S : @JsRuntime.JsValue] ClipboardEvent::cast(
+  value : S,
+) -> ClipboardEvent? {
   let raw = value.as_any()
   if uievent_clipboardevent_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -5512,7 +7525,13 @@ pub fn[S : @JsRuntime.JsValue] ClipboardEvent::cast(value : S) -> ClipboardEvent
 }
 
 ///|
-extern "js" fn uievent_clipboardevent_new(type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, composed : @JsRuntime.Any, clipboard_data : @JsRuntime.Any) -> ClipboardEvent =
+extern "js" fn uievent_clipboardevent_new(
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  composed : @JsRuntime.Any,
+  clipboard_data : @JsRuntime.Any,
+) -> ClipboardEvent =
   #| (type_, bubbles, cancelable, composed, clipboard_data) => {
   #|   let _i;
   #|   if (bubbles !== undefined) (_i || (_i = {})).bubbles = bubbles;
@@ -5526,13 +7545,33 @@ extern "js" fn uievent_clipboardevent_new(type_ : String, bubbles : @JsRuntime.A
 /// Creates a `ClipboardEvent` (`new ClipboardEvent(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ClipboardEvent/ClipboardEvent
-pub fn ClipboardEvent::new(type_ : String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, clipboard_data? : DataTransfer) -> ClipboardEvent raise @JsRuntime.JsError {
+pub fn ClipboardEvent::new(
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  composed? : Bool,
+  clipboard_data? : DataTransfer,
+) -> ClipboardEvent raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_clipboardevent_new(type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(composed), @JsRuntime.from_option_undef(clipboard_data))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        uievent_clipboardevent_new(
+          type_,
+          @JsRuntime.from_option_undef(bubbles),
+          @JsRuntime.from_option_undef(cancelable),
+          @JsRuntime.from_option_undef(composed),
+          @JsRuntime.from_option_undef(clipboard_data),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_clipboardevent_get_clipboard_data(clipboardevent_self : ClipboardEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_clipboardevent_get_clipboard_data(
+  clipboardevent_self : ClipboardEvent,
+) -> @JsRuntime.Any =
   #| (clipboardevent_self) => clipboardevent_self.clipboardData
 
 ///|
@@ -5543,7 +7582,9 @@ pub fn ClipboardEvent::clipboard_data(self : ClipboardEvent) -> DataTransfer? {
 }
 
 ///|
-extern "js" fn uievent_clipboardevent_get_type_(clipboardevent_self : ClipboardEvent) -> String =
+extern "js" fn uievent_clipboardevent_get_type_(
+  clipboardevent_self : ClipboardEvent,
+) -> String =
   #| (clipboardevent_self) => clipboardevent_self.type
 
 ///|
@@ -5554,7 +7595,9 @@ pub fn ClipboardEvent::type_(self : ClipboardEvent) -> String {
 }
 
 ///|
-extern "js" fn uievent_clipboardevent_get_target(clipboardevent_self : ClipboardEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_clipboardevent_get_target(
+  clipboardevent_self : ClipboardEvent,
+) -> @JsRuntime.Any =
   #| (clipboardevent_self) => clipboardevent_self.target
 
 ///|
@@ -5565,65 +7608,93 @@ pub fn ClipboardEvent::target(self : ClipboardEvent) -> @Event.EventTarget? {
 }
 
 ///|
-extern "js" fn uievent_clipboardevent_get_src_element(clipboardevent_self : ClipboardEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_clipboardevent_get_src_element(
+  clipboardevent_self : ClipboardEvent,
+) -> @JsRuntime.Any =
   #| (clipboardevent_self) => clipboardevent_self.srcElement
 
 ///|
 /// Reads `ClipboardEvent.prototype.srcElement`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ClipboardEvent/srcElement
-pub fn ClipboardEvent::src_element(self : ClipboardEvent) -> @Event.EventTarget? {
+pub fn ClipboardEvent::src_element(
+  self : ClipboardEvent,
+) -> @Event.EventTarget? {
   @JsRuntime.identity_option(uievent_clipboardevent_get_src_element(self))
 }
 
 ///|
-extern "js" fn uievent_clipboardevent_get_current_target(clipboardevent_self : ClipboardEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_clipboardevent_get_current_target(
+  clipboardevent_self : ClipboardEvent,
+) -> @JsRuntime.Any =
   #| (clipboardevent_self) => clipboardevent_self.currentTarget
 
 ///|
 /// Reads `ClipboardEvent.prototype.currentTarget`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ClipboardEvent/currentTarget
-pub fn ClipboardEvent::current_target(self : ClipboardEvent) -> @Event.EventTarget? {
+pub fn ClipboardEvent::current_target(
+  self : ClipboardEvent,
+) -> @Event.EventTarget? {
   @JsRuntime.identity_option(uievent_clipboardevent_get_current_target(self))
 }
 
 ///|
-extern "js" fn uievent_clipboardevent_composed_path(clipboardevent_self : ClipboardEvent) -> FixedArray[@Event.EventTarget] =
+extern "js" fn uievent_clipboardevent_composed_path(
+  clipboardevent_self : ClipboardEvent,
+) -> FixedArray[@Event.EventTarget] =
   #| (clipboardevent_self) => clipboardevent_self.composedPath()
 
 ///|
 /// Calls `ClipboardEvent.prototype.composedPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ClipboardEvent/composedPath
-pub fn ClipboardEvent::composed_path(self : ClipboardEvent) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_clipboardevent_composed_path(self)) })))
+pub fn ClipboardEvent::composed_path(
+  self : ClipboardEvent,
+) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(uievent_clipboardevent_composed_path(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn uievent_clipboardevent_get_event_phase(clipboardevent_self : ClipboardEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_clipboardevent_get_event_phase(
+  clipboardevent_self : ClipboardEvent,
+) -> @JsRuntime.Any =
   #| (clipboardevent_self) => ((clipboardevent_self.eventPhase) | 0)
 
 ///|
 /// Reads `ClipboardEvent.prototype.eventPhase`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ClipboardEvent/eventPhase
-pub fn ClipboardEvent::event_phase(self : ClipboardEvent) -> Int {
+pub fn ClipboardEvent::event_phase(self : ClipboardEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_clipboardevent_get_event_phase(self))
 }
 
 ///|
-extern "js" fn uievent_clipboardevent_stop_propagation(clipboardevent_self : ClipboardEvent) -> Unit =
+extern "js" fn uievent_clipboardevent_stop_propagation(
+  clipboardevent_self : ClipboardEvent,
+) -> Unit =
   #| (clipboardevent_self) => clipboardevent_self.stopPropagation()
 
 ///|
 /// Calls `ClipboardEvent.prototype.stopPropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ClipboardEvent/stopPropagation
-pub fn ClipboardEvent::stop_propagation(self : ClipboardEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_clipboardevent_stop_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn ClipboardEvent::stop_propagation(
+  self : ClipboardEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_clipboardevent_stop_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_clipboardevent_get_cancel_bubble(clipboardevent_self : ClipboardEvent) -> Bool =
+extern "js" fn uievent_clipboardevent_get_cancel_bubble(
+  clipboardevent_self : ClipboardEvent,
+) -> Bool =
   #| (clipboardevent_self) => clipboardevent_self.cancelBubble
 
 ///|
@@ -5634,32 +7705,46 @@ pub fn ClipboardEvent::cancel_bubble(self : ClipboardEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_clipboardevent_set_cancel_bubble(clipboardevent_self : ClipboardEvent, value : Bool) -> Unit =
+extern "js" fn uievent_clipboardevent_set_cancel_bubble(
+  clipboardevent_self : ClipboardEvent,
+  value : Bool,
+) -> Unit =
   #| (clipboardevent_self, value) => { clipboardevent_self.cancelBubble = value; }
 
 ///|
 /// Sets `ClipboardEvent.prototype.cancelBubble`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ClipboardEvent/cancelBubble
-pub fn ClipboardEvent::set_cancel_bubble(self : ClipboardEvent, value : Bool) -> Unit {
+pub fn ClipboardEvent::set_cancel_bubble(
+  self : ClipboardEvent,
+  value : Bool,
+) -> Unit {
   uievent_clipboardevent_set_cancel_bubble(self, value)
 }
 
 ///|
-extern "js" fn uievent_clipboardevent_stop_immediate_propagation(clipboardevent_self : ClipboardEvent) -> Unit =
+extern "js" fn uievent_clipboardevent_stop_immediate_propagation(
+  clipboardevent_self : ClipboardEvent,
+) -> Unit =
   #| (clipboardevent_self) => clipboardevent_self.stopImmediatePropagation()
 
 ///|
 /// Calls `ClipboardEvent.prototype.stopImmediatePropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ClipboardEvent/stopImmediatePropagation
-pub fn ClipboardEvent::stop_immediate_propagation(self : ClipboardEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_clipboardevent_stop_immediate_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn ClipboardEvent::stop_immediate_propagation(
+  self : ClipboardEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_clipboardevent_stop_immediate_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_clipboardevent_get_bubbles(clipboardevent_self : ClipboardEvent) -> Bool =
+extern "js" fn uievent_clipboardevent_get_bubbles(
+  clipboardevent_self : ClipboardEvent,
+) -> Bool =
   #| (clipboardevent_self) => clipboardevent_self.bubbles
 
 ///|
@@ -5670,7 +7755,9 @@ pub fn ClipboardEvent::bubbles(self : ClipboardEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_clipboardevent_get_cancelable(clipboardevent_self : ClipboardEvent) -> Bool =
+extern "js" fn uievent_clipboardevent_get_cancelable(
+  clipboardevent_self : ClipboardEvent,
+) -> Bool =
   #| (clipboardevent_self) => clipboardevent_self.cancelable
 
 ///|
@@ -5681,7 +7768,9 @@ pub fn ClipboardEvent::cancelable(self : ClipboardEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_clipboardevent_get_return_value(clipboardevent_self : ClipboardEvent) -> Bool =
+extern "js" fn uievent_clipboardevent_get_return_value(
+  clipboardevent_self : ClipboardEvent,
+) -> Bool =
   #| (clipboardevent_self) => clipboardevent_self.returnValue
 
 ///|
@@ -5692,32 +7781,46 @@ pub fn ClipboardEvent::return_value(self : ClipboardEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_clipboardevent_set_return_value(clipboardevent_self : ClipboardEvent, value : Bool) -> Unit =
+extern "js" fn uievent_clipboardevent_set_return_value(
+  clipboardevent_self : ClipboardEvent,
+  value : Bool,
+) -> Unit =
   #| (clipboardevent_self, value) => { clipboardevent_self.returnValue = value; }
 
 ///|
 /// Sets `ClipboardEvent.prototype.returnValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ClipboardEvent/returnValue
-pub fn ClipboardEvent::set_return_value(self : ClipboardEvent, value : Bool) -> Unit {
+pub fn ClipboardEvent::set_return_value(
+  self : ClipboardEvent,
+  value : Bool,
+) -> Unit {
   uievent_clipboardevent_set_return_value(self, value)
 }
 
 ///|
-extern "js" fn uievent_clipboardevent_prevent_default(clipboardevent_self : ClipboardEvent) -> Unit =
+extern "js" fn uievent_clipboardevent_prevent_default(
+  clipboardevent_self : ClipboardEvent,
+) -> Unit =
   #| (clipboardevent_self) => clipboardevent_self.preventDefault()
 
 ///|
 /// Calls `ClipboardEvent.prototype.preventDefault()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ClipboardEvent/preventDefault
-pub fn ClipboardEvent::prevent_default(self : ClipboardEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_clipboardevent_prevent_default(self)
-    @JsRuntime.undefined()
-  }))
+pub fn ClipboardEvent::prevent_default(
+  self : ClipboardEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_clipboardevent_prevent_default(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_clipboardevent_get_default_prevented(clipboardevent_self : ClipboardEvent) -> Bool =
+extern "js" fn uievent_clipboardevent_get_default_prevented(
+  clipboardevent_self : ClipboardEvent,
+) -> Bool =
   #| (clipboardevent_self) => clipboardevent_self.defaultPrevented
 
 ///|
@@ -5728,7 +7831,9 @@ pub fn ClipboardEvent::default_prevented(self : ClipboardEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_clipboardevent_get_composed(clipboardevent_self : ClipboardEvent) -> Bool =
+extern "js" fn uievent_clipboardevent_get_composed(
+  clipboardevent_self : ClipboardEvent,
+) -> Bool =
   #| (clipboardevent_self) => clipboardevent_self.composed
 
 ///|
@@ -5739,7 +7844,9 @@ pub fn ClipboardEvent::composed(self : ClipboardEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_clipboardevent_get_is_trusted(clipboardevent_self : ClipboardEvent) -> Bool =
+extern "js" fn uievent_clipboardevent_get_is_trusted(
+  clipboardevent_self : ClipboardEvent,
+) -> Bool =
   #| (clipboardevent_self) => clipboardevent_self.isTrusted
 
 ///|
@@ -5750,7 +7857,9 @@ pub fn ClipboardEvent::is_trusted(self : ClipboardEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_clipboardevent_get_time_stamp(clipboardevent_self : ClipboardEvent) -> Double =
+extern "js" fn uievent_clipboardevent_get_time_stamp(
+  clipboardevent_self : ClipboardEvent,
+) -> Double =
   #| (clipboardevent_self) => clipboardevent_self.timeStamp
 
 ///|
@@ -5761,17 +7870,34 @@ pub fn ClipboardEvent::time_stamp(self : ClipboardEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_clipboardevent_init_event(clipboardevent_self : ClipboardEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any) -> Unit =
+extern "js" fn uievent_clipboardevent_init_event(
+  clipboardevent_self : ClipboardEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+) -> Unit =
   #| (clipboardevent_self, type_, bubbles, cancelable) => clipboardevent_self.initEvent(type_, bubbles, cancelable)
 
 ///|
 /// Calls `ClipboardEvent.prototype.initEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ClipboardEvent/initEvent
-pub fn ClipboardEvent::init_event(self : ClipboardEvent, type_ : String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_clipboardevent_init_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable))
-    @JsRuntime.undefined()
-  }))
+pub fn ClipboardEvent::init_event(
+  self : ClipboardEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_clipboardevent_init_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -5788,7 +7914,9 @@ pub fn CompositionEvent::as_any(self : CompositionEvent) -> @JsRuntime.Any = "%i
 ///|
 /// `CompositionEvent` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CompositionEvent
-pub impl @JsRuntime.JsValue for CompositionEvent with as_any(self : CompositionEvent) {
+pub impl @JsRuntime.JsValue for CompositionEvent with fn as_any(
+  self : CompositionEvent,
+) {
   self.as_any()
 }
 
@@ -5800,7 +7928,9 @@ pub fn CompositionEvent::as_ui_event(self : CompositionEvent) -> UIEvent = "%ide
 ///|
 /// `CompositionEvent` inherits from `UIEvent`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CompositionEvent
-pub impl IsUIEvent for CompositionEvent with as_ui_event(self : CompositionEvent) {
+pub impl IsUIEvent for CompositionEvent with fn as_ui_event(
+  self : CompositionEvent,
+) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -5816,7 +7946,9 @@ extern "js" fn uievent_compositionevent_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof CompositionEvent` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CompositionEvent
-pub fn[S : @JsRuntime.JsValue] CompositionEvent::cast(value : S) -> CompositionEvent? {
+pub fn[S : @JsRuntime.JsValue] CompositionEvent::cast(
+  value : S,
+) -> CompositionEvent? {
   let raw = value.as_any()
   if uievent_compositionevent_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -5826,7 +7958,16 @@ pub fn[S : @JsRuntime.JsValue] CompositionEvent::cast(value : S) -> CompositionE
 }
 
 ///|
-extern "js" fn uievent_compositionevent_new(type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any, composed : @JsRuntime.Any, view : @JsRuntime.Any, detail : @JsRuntime.Any, which : @JsRuntime.Any, data : @JsRuntime.Any) -> CompositionEvent =
+extern "js" fn uievent_compositionevent_new(
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+  composed : @JsRuntime.Any,
+  view : @JsRuntime.Any,
+  detail : @JsRuntime.Any,
+  which : @JsRuntime.Any,
+  data : @JsRuntime.Any,
+) -> CompositionEvent =
   #| (type_, bubbles, cancelable, composed, view, detail, which, data) => {
   #|   let _i;
   #|   if (bubbles !== undefined) (_i || (_i = {})).bubbles = bubbles;
@@ -5843,13 +7984,39 @@ extern "js" fn uievent_compositionevent_new(type_ : String, bubbles : @JsRuntime
 /// Creates a `CompositionEvent` (`new CompositionEvent(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CompositionEvent/CompositionEvent
-pub fn CompositionEvent::new(type_ : String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, view? : @JsRuntime.Any, detail? : Int, which? : Int, data? : String) -> CompositionEvent raise @JsRuntime.JsError {
+pub fn CompositionEvent::new(
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+  composed? : Bool,
+  view? : @JsRuntime.Any,
+  detail? : Int32,
+  which? : Int32,
+  data? : String,
+) -> CompositionEvent raise @JsRuntime.JsError {
   require_available()
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_compositionevent_new(type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable), @JsRuntime.from_option_undef(composed), @JsRuntime.from_option_undef(view), @JsRuntime.from_option_undef(detail), @JsRuntime.from_option_undef(which), @JsRuntime.from_option_undef(data))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        uievent_compositionevent_new(
+          type_,
+          @JsRuntime.from_option_undef(bubbles),
+          @JsRuntime.from_option_undef(cancelable),
+          @JsRuntime.from_option_undef(composed),
+          @JsRuntime.from_option_undef(view),
+          @JsRuntime.from_option_undef(detail),
+          @JsRuntime.from_option_undef(which),
+          @JsRuntime.from_option_undef(data),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_compositionevent_get_data(compositionevent_self : CompositionEvent) -> String =
+extern "js" fn uievent_compositionevent_get_data(
+  compositionevent_self : CompositionEvent,
+) -> String =
   #| (compositionevent_self) => compositionevent_self.data
 
 ///|
@@ -5860,43 +8027,72 @@ pub fn CompositionEvent::data(self : CompositionEvent) -> String {
 }
 
 ///|
-extern "js" fn uievent_compositionevent_init_composition_event(compositionevent_self : CompositionEvent, type_arg : String, bubbles_arg : @JsRuntime.Any, cancelable_arg : @JsRuntime.Any, view_arg : @JsRuntime.Any, data_arg : @JsRuntime.Any) -> Unit =
+extern "js" fn uievent_compositionevent_init_composition_event(
+  compositionevent_self : CompositionEvent,
+  type_arg : String,
+  bubbles_arg : @JsRuntime.Any,
+  cancelable_arg : @JsRuntime.Any,
+  view_arg : @JsRuntime.Any,
+  data_arg : @JsRuntime.Any,
+) -> Unit =
   #| (compositionevent_self, type_arg, bubbles_arg, cancelable_arg, view_arg, data_arg) => compositionevent_self.initCompositionEvent(type_arg, bubbles_arg, cancelable_arg, view_arg, data_arg)
 
 ///|
 /// Calls `CompositionEvent.prototype.initCompositionEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CompositionEvent/initCompositionEvent
-pub fn CompositionEvent::init_composition_event(self : CompositionEvent, type_arg : String, bubbles_arg? : Bool, cancelable_arg? : Bool, view_arg? : @JsRuntime.Any, data_arg? : String) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_compositionevent_init_composition_event(self, type_arg, @JsRuntime.from_option_undef(bubbles_arg), @JsRuntime.from_option_undef(cancelable_arg), @JsRuntime.from_option_undef(view_arg), @JsRuntime.from_option_undef(data_arg))
-    @JsRuntime.undefined()
-  }))
+pub fn CompositionEvent::init_composition_event(
+  self : CompositionEvent,
+  type_arg : String,
+  bubbles_arg? : Bool,
+  cancelable_arg? : Bool,
+  view_arg? : @JsRuntime.Any,
+  data_arg? : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_compositionevent_init_composition_event(
+        self,
+        type_arg,
+        @JsRuntime.from_option_undef(bubbles_arg),
+        @JsRuntime.from_option_undef(cancelable_arg),
+        @JsRuntime.from_option_undef(view_arg),
+        @JsRuntime.from_option_undef(data_arg),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_compositionevent_get_detail(compositionevent_self : CompositionEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_compositionevent_get_detail(
+  compositionevent_self : CompositionEvent,
+) -> @JsRuntime.Any =
   #| (compositionevent_self) => ((compositionevent_self.detail) | 0)
 
 ///|
 /// Reads `CompositionEvent.prototype.detail`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CompositionEvent/detail
-pub fn CompositionEvent::detail(self : CompositionEvent) -> Int {
+pub fn CompositionEvent::detail(self : CompositionEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_compositionevent_get_detail(self))
 }
 
 ///|
-extern "js" fn uievent_compositionevent_get_which(compositionevent_self : CompositionEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_compositionevent_get_which(
+  compositionevent_self : CompositionEvent,
+) -> @JsRuntime.Any =
   #| (compositionevent_self) => ((compositionevent_self.which) | 0)
 
 ///|
 /// Reads `CompositionEvent.prototype.which`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CompositionEvent/which
-pub fn CompositionEvent::which(self : CompositionEvent) -> Int {
+pub fn CompositionEvent::which(self : CompositionEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_compositionevent_get_which(self))
 }
 
 ///|
-extern "js" fn uievent_compositionevent_get_type_(compositionevent_self : CompositionEvent) -> String =
+extern "js" fn uievent_compositionevent_get_type_(
+  compositionevent_self : CompositionEvent,
+) -> String =
   #| (compositionevent_self) => compositionevent_self.type
 
 ///|
@@ -5907,7 +8103,9 @@ pub fn CompositionEvent::type_(self : CompositionEvent) -> String {
 }
 
 ///|
-extern "js" fn uievent_compositionevent_get_target(compositionevent_self : CompositionEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_compositionevent_get_target(
+  compositionevent_self : CompositionEvent,
+) -> @JsRuntime.Any =
   #| (compositionevent_self) => compositionevent_self.target
 
 ///|
@@ -5918,65 +8116,93 @@ pub fn CompositionEvent::target(self : CompositionEvent) -> @Event.EventTarget? 
 }
 
 ///|
-extern "js" fn uievent_compositionevent_get_src_element(compositionevent_self : CompositionEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_compositionevent_get_src_element(
+  compositionevent_self : CompositionEvent,
+) -> @JsRuntime.Any =
   #| (compositionevent_self) => compositionevent_self.srcElement
 
 ///|
 /// Reads `CompositionEvent.prototype.srcElement`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CompositionEvent/srcElement
-pub fn CompositionEvent::src_element(self : CompositionEvent) -> @Event.EventTarget? {
+pub fn CompositionEvent::src_element(
+  self : CompositionEvent,
+) -> @Event.EventTarget? {
   @JsRuntime.identity_option(uievent_compositionevent_get_src_element(self))
 }
 
 ///|
-extern "js" fn uievent_compositionevent_get_current_target(compositionevent_self : CompositionEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_compositionevent_get_current_target(
+  compositionevent_self : CompositionEvent,
+) -> @JsRuntime.Any =
   #| (compositionevent_self) => compositionevent_self.currentTarget
 
 ///|
 /// Reads `CompositionEvent.prototype.currentTarget`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CompositionEvent/currentTarget
-pub fn CompositionEvent::current_target(self : CompositionEvent) -> @Event.EventTarget? {
+pub fn CompositionEvent::current_target(
+  self : CompositionEvent,
+) -> @Event.EventTarget? {
   @JsRuntime.identity_option(uievent_compositionevent_get_current_target(self))
 }
 
 ///|
-extern "js" fn uievent_compositionevent_composed_path(compositionevent_self : CompositionEvent) -> FixedArray[@Event.EventTarget] =
+extern "js" fn uievent_compositionevent_composed_path(
+  compositionevent_self : CompositionEvent,
+) -> FixedArray[@Event.EventTarget] =
   #| (compositionevent_self) => compositionevent_self.composedPath()
 
 ///|
 /// Calls `CompositionEvent.prototype.composedPath()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CompositionEvent/composedPath
-pub fn CompositionEvent::composed_path(self : CompositionEvent) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_compositionevent_composed_path(self)) })))
+pub fn CompositionEvent::composed_path(
+  self : CompositionEvent,
+) -> Array[@Event.EventTarget] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(uievent_compositionevent_composed_path(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn uievent_compositionevent_get_event_phase(compositionevent_self : CompositionEvent) -> @JsRuntime.Any =
+extern "js" fn uievent_compositionevent_get_event_phase(
+  compositionevent_self : CompositionEvent,
+) -> @JsRuntime.Any =
   #| (compositionevent_self) => ((compositionevent_self.eventPhase) | 0)
 
 ///|
 /// Reads `CompositionEvent.prototype.eventPhase`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CompositionEvent/eventPhase
-pub fn CompositionEvent::event_phase(self : CompositionEvent) -> Int {
+pub fn CompositionEvent::event_phase(self : CompositionEvent) -> Int32 {
   @JsRuntime.to_int32(uievent_compositionevent_get_event_phase(self))
 }
 
 ///|
-extern "js" fn uievent_compositionevent_stop_propagation(compositionevent_self : CompositionEvent) -> Unit =
+extern "js" fn uievent_compositionevent_stop_propagation(
+  compositionevent_self : CompositionEvent,
+) -> Unit =
   #| (compositionevent_self) => compositionevent_self.stopPropagation()
 
 ///|
 /// Calls `CompositionEvent.prototype.stopPropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CompositionEvent/stopPropagation
-pub fn CompositionEvent::stop_propagation(self : CompositionEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_compositionevent_stop_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn CompositionEvent::stop_propagation(
+  self : CompositionEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_compositionevent_stop_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_compositionevent_get_cancel_bubble(compositionevent_self : CompositionEvent) -> Bool =
+extern "js" fn uievent_compositionevent_get_cancel_bubble(
+  compositionevent_self : CompositionEvent,
+) -> Bool =
   #| (compositionevent_self) => compositionevent_self.cancelBubble
 
 ///|
@@ -5987,32 +8213,46 @@ pub fn CompositionEvent::cancel_bubble(self : CompositionEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_compositionevent_set_cancel_bubble(compositionevent_self : CompositionEvent, value : Bool) -> Unit =
+extern "js" fn uievent_compositionevent_set_cancel_bubble(
+  compositionevent_self : CompositionEvent,
+  value : Bool,
+) -> Unit =
   #| (compositionevent_self, value) => { compositionevent_self.cancelBubble = value; }
 
 ///|
 /// Sets `CompositionEvent.prototype.cancelBubble`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CompositionEvent/cancelBubble
-pub fn CompositionEvent::set_cancel_bubble(self : CompositionEvent, value : Bool) -> Unit {
+pub fn CompositionEvent::set_cancel_bubble(
+  self : CompositionEvent,
+  value : Bool,
+) -> Unit {
   uievent_compositionevent_set_cancel_bubble(self, value)
 }
 
 ///|
-extern "js" fn uievent_compositionevent_stop_immediate_propagation(compositionevent_self : CompositionEvent) -> Unit =
+extern "js" fn uievent_compositionevent_stop_immediate_propagation(
+  compositionevent_self : CompositionEvent,
+) -> Unit =
   #| (compositionevent_self) => compositionevent_self.stopImmediatePropagation()
 
 ///|
 /// Calls `CompositionEvent.prototype.stopImmediatePropagation()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CompositionEvent/stopImmediatePropagation
-pub fn CompositionEvent::stop_immediate_propagation(self : CompositionEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_compositionevent_stop_immediate_propagation(self)
-    @JsRuntime.undefined()
-  }))
+pub fn CompositionEvent::stop_immediate_propagation(
+  self : CompositionEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_compositionevent_stop_immediate_propagation(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_compositionevent_get_bubbles(compositionevent_self : CompositionEvent) -> Bool =
+extern "js" fn uievent_compositionevent_get_bubbles(
+  compositionevent_self : CompositionEvent,
+) -> Bool =
   #| (compositionevent_self) => compositionevent_self.bubbles
 
 ///|
@@ -6023,7 +8263,9 @@ pub fn CompositionEvent::bubbles(self : CompositionEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_compositionevent_get_cancelable(compositionevent_self : CompositionEvent) -> Bool =
+extern "js" fn uievent_compositionevent_get_cancelable(
+  compositionevent_self : CompositionEvent,
+) -> Bool =
   #| (compositionevent_self) => compositionevent_self.cancelable
 
 ///|
@@ -6034,7 +8276,9 @@ pub fn CompositionEvent::cancelable(self : CompositionEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_compositionevent_get_return_value(compositionevent_self : CompositionEvent) -> Bool =
+extern "js" fn uievent_compositionevent_get_return_value(
+  compositionevent_self : CompositionEvent,
+) -> Bool =
   #| (compositionevent_self) => compositionevent_self.returnValue
 
 ///|
@@ -6045,32 +8289,46 @@ pub fn CompositionEvent::return_value(self : CompositionEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_compositionevent_set_return_value(compositionevent_self : CompositionEvent, value : Bool) -> Unit =
+extern "js" fn uievent_compositionevent_set_return_value(
+  compositionevent_self : CompositionEvent,
+  value : Bool,
+) -> Unit =
   #| (compositionevent_self, value) => { compositionevent_self.returnValue = value; }
 
 ///|
 /// Sets `CompositionEvent.prototype.returnValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CompositionEvent/returnValue
-pub fn CompositionEvent::set_return_value(self : CompositionEvent, value : Bool) -> Unit {
+pub fn CompositionEvent::set_return_value(
+  self : CompositionEvent,
+  value : Bool,
+) -> Unit {
   uievent_compositionevent_set_return_value(self, value)
 }
 
 ///|
-extern "js" fn uievent_compositionevent_prevent_default(compositionevent_self : CompositionEvent) -> Unit =
+extern "js" fn uievent_compositionevent_prevent_default(
+  compositionevent_self : CompositionEvent,
+) -> Unit =
   #| (compositionevent_self) => compositionevent_self.preventDefault()
 
 ///|
 /// Calls `CompositionEvent.prototype.preventDefault()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CompositionEvent/preventDefault
-pub fn CompositionEvent::prevent_default(self : CompositionEvent) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_compositionevent_prevent_default(self)
-    @JsRuntime.undefined()
-  }))
+pub fn CompositionEvent::prevent_default(
+  self : CompositionEvent,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_compositionevent_prevent_default(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_compositionevent_get_default_prevented(compositionevent_self : CompositionEvent) -> Bool =
+extern "js" fn uievent_compositionevent_get_default_prevented(
+  compositionevent_self : CompositionEvent,
+) -> Bool =
   #| (compositionevent_self) => compositionevent_self.defaultPrevented
 
 ///|
@@ -6081,7 +8339,9 @@ pub fn CompositionEvent::default_prevented(self : CompositionEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_compositionevent_get_composed(compositionevent_self : CompositionEvent) -> Bool =
+extern "js" fn uievent_compositionevent_get_composed(
+  compositionevent_self : CompositionEvent,
+) -> Bool =
   #| (compositionevent_self) => compositionevent_self.composed
 
 ///|
@@ -6092,7 +8352,9 @@ pub fn CompositionEvent::composed(self : CompositionEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_compositionevent_get_is_trusted(compositionevent_self : CompositionEvent) -> Bool =
+extern "js" fn uievent_compositionevent_get_is_trusted(
+  compositionevent_self : CompositionEvent,
+) -> Bool =
   #| (compositionevent_self) => compositionevent_self.isTrusted
 
 ///|
@@ -6103,7 +8365,9 @@ pub fn CompositionEvent::is_trusted(self : CompositionEvent) -> Bool {
 }
 
 ///|
-extern "js" fn uievent_compositionevent_get_time_stamp(compositionevent_self : CompositionEvent) -> Double =
+extern "js" fn uievent_compositionevent_get_time_stamp(
+  compositionevent_self : CompositionEvent,
+) -> Double =
   #| (compositionevent_self) => compositionevent_self.timeStamp
 
 ///|
@@ -6114,17 +8378,34 @@ pub fn CompositionEvent::time_stamp(self : CompositionEvent) -> Double {
 }
 
 ///|
-extern "js" fn uievent_compositionevent_init_event(compositionevent_self : CompositionEvent, type_ : String, bubbles : @JsRuntime.Any, cancelable : @JsRuntime.Any) -> Unit =
+extern "js" fn uievent_compositionevent_init_event(
+  compositionevent_self : CompositionEvent,
+  type_ : String,
+  bubbles : @JsRuntime.Any,
+  cancelable : @JsRuntime.Any,
+) -> Unit =
   #| (compositionevent_self, type_, bubbles, cancelable) => compositionevent_self.initEvent(type_, bubbles, cancelable)
 
 ///|
 /// Calls `CompositionEvent.prototype.initEvent()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CompositionEvent/initEvent
-pub fn CompositionEvent::init_event(self : CompositionEvent, type_ : String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_compositionevent_init_event(self, type_, @JsRuntime.from_option_undef(bubbles), @JsRuntime.from_option_undef(cancelable))
-    @JsRuntime.undefined()
-  }))
+pub fn CompositionEvent::init_event(
+  self : CompositionEvent,
+  type_ : String,
+  bubbles? : Bool,
+  cancelable? : Bool,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_compositionevent_init_event(
+        self,
+        type_,
+        @JsRuntime.from_option_undef(bubbles),
+        @JsRuntime.from_option_undef(cancelable),
+      )
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -6141,7 +8422,9 @@ pub fn DataTransferItem::as_any(self : DataTransferItem) -> @JsRuntime.Any = "%i
 ///|
 /// `DataTransferItem` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DataTransferItem
-pub impl @JsRuntime.JsValue for DataTransferItem with as_any(self : DataTransferItem) {
+pub impl @JsRuntime.JsValue for DataTransferItem with fn as_any(
+  self : DataTransferItem,
+) {
   self.as_any()
 }
 
@@ -6152,7 +8435,9 @@ extern "js" fn uievent_datatransferitem_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof DataTransferItem` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DataTransferItem
-pub fn[S : @JsRuntime.JsValue] DataTransferItem::cast(value : S) -> DataTransferItem? {
+pub fn[S : @JsRuntime.JsValue] DataTransferItem::cast(
+  value : S,
+) -> DataTransferItem? {
   let raw = value.as_any()
   if uievent_datatransferitem_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -6162,7 +8447,9 @@ pub fn[S : @JsRuntime.JsValue] DataTransferItem::cast(value : S) -> DataTransfer
 }
 
 ///|
-extern "js" fn uievent_datatransferitem_get_kind(datatransferitem_self : DataTransferItem) -> String =
+extern "js" fn uievent_datatransferitem_get_kind(
+  datatransferitem_self : DataTransferItem,
+) -> String =
   #| (datatransferitem_self) => datatransferitem_self.kind
 
 ///|
@@ -6173,7 +8460,9 @@ pub fn DataTransferItem::kind(self : DataTransferItem) -> String {
 }
 
 ///|
-extern "js" fn uievent_datatransferitem_get_type_(datatransferitem_self : DataTransferItem) -> String =
+extern "js" fn uievent_datatransferitem_get_type_(
+  datatransferitem_self : DataTransferItem,
+) -> String =
   #| (datatransferitem_self) => datatransferitem_self.type
 
 ///|
@@ -6184,39 +8473,63 @@ pub fn DataTransferItem::type_(self : DataTransferItem) -> String {
 }
 
 ///|
-extern "js" fn uievent_datatransferitem_get_as_string(datatransferitem_self : DataTransferItem, callback : @JsRuntime.Any) -> Unit =
+extern "js" fn uievent_datatransferitem_get_as_string(
+  datatransferitem_self : DataTransferItem,
+  callback : @JsRuntime.Any,
+) -> Unit =
   #| (datatransferitem_self, callback) => datatransferitem_self.getAsString(callback)
 
 ///|
 /// Calls `DataTransferItem.prototype.getAsString()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DataTransferItem/getAsString
-pub fn DataTransferItem::get_as_string(self : DataTransferItem, callback : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_datatransferitem_get_as_string(self, callback)
-    @JsRuntime.undefined()
-  }))
+pub fn DataTransferItem::get_as_string(
+  self : DataTransferItem,
+  callback : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_datatransferitem_get_as_string(self, callback)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_datatransferitem_get_as_file(datatransferitem_self : DataTransferItem) -> @JsRuntime.Any =
+extern "js" fn uievent_datatransferitem_get_as_file(
+  datatransferitem_self : DataTransferItem,
+) -> @JsRuntime.Any =
   #| (datatransferitem_self) => datatransferitem_self.getAsFile()
 
 ///|
 /// Calls `DataTransferItem.prototype.getAsFile()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DataTransferItem/getAsFile
-pub fn DataTransferItem::get_as_file(self : DataTransferItem) -> @Blob.File? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_datatransferitem_get_as_file(self)) })))
+pub fn DataTransferItem::get_as_file(
+  self : DataTransferItem,
+) -> @Blob.File? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(uievent_datatransferitem_get_as_file(self))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn uievent_datatransferitem_get_as_file_system_handle(datatransferitem_self : DataTransferItem) -> @JsRuntime.Promise[@StorageManager.FileSystemHandle] =
+extern "js" fn uievent_datatransferitem_get_as_file_system_handle(
+  datatransferitem_self : DataTransferItem,
+) -> @JsRuntime.Promise[@StorageManager.FileSystemHandle] =
   #| (datatransferitem_self) => datatransferitem_self.getAsFileSystemHandle()
 
 ///|
 /// Calls `DataTransferItem.prototype.getAsFileSystemHandle()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DataTransferItem/getAsFileSystemHandle
-pub async fn DataTransferItem::get_as_file_system_handle(self : DataTransferItem) -> @StorageManager.FileSystemHandle raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { uievent_datatransferitem_get_as_file_system_handle(self) }).wait()
+pub async fn DataTransferItem::get_as_file_system_handle(
+  self : DataTransferItem,
+) -> @StorageManager.FileSystemHandle raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    uievent_datatransferitem_get_as_file_system_handle(self)
+  }).wait()
 }
 
 ///|
@@ -6228,12 +8541,16 @@ pub type DataTransferItemList
 ///|
 /// View this `DataTransferItemList` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DataTransferItemList
-pub fn DataTransferItemList::as_any(self : DataTransferItemList) -> @JsRuntime.Any = "%identity"
+pub fn DataTransferItemList::as_any(
+  self : DataTransferItemList,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `DataTransferItemList` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DataTransferItemList
-pub impl @JsRuntime.JsValue for DataTransferItemList with as_any(self : DataTransferItemList) {
+pub impl @JsRuntime.JsValue for DataTransferItemList with fn as_any(
+  self : DataTransferItemList,
+) {
   self.as_any()
 }
 
@@ -6244,7 +8561,9 @@ extern "js" fn uievent_datatransferitemlist_cast(v : @JsRuntime.Any) -> Bool =
 ///|
 /// Checked downcast: `Some` when the value is `instanceof DataTransferItemList` (`None` on hosts without it).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DataTransferItemList
-pub fn[S : @JsRuntime.JsValue] DataTransferItemList::cast(value : S) -> DataTransferItemList? {
+pub fn[S : @JsRuntime.JsValue] DataTransferItemList::cast(
+  value : S,
+) -> DataTransferItemList? {
   let raw = value.as_any()
   if uievent_datatransferitemlist_cast(raw) {
     Some(@JsRuntime.from_any(raw))
@@ -6254,76 +8573,124 @@ pub fn[S : @JsRuntime.JsValue] DataTransferItemList::cast(value : S) -> DataTran
 }
 
 ///|
-extern "js" fn uievent_datatransferitemlist_get_length(datatransferitemlist_self : DataTransferItemList) -> @JsRuntime.Any =
+extern "js" fn uievent_datatransferitemlist_get_length(
+  datatransferitemlist_self : DataTransferItemList,
+) -> @JsRuntime.Any =
   #| (datatransferitemlist_self) => ((datatransferitemlist_self.length) | 0)
 
 ///|
 /// Reads `DataTransferItemList.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DataTransferItemList/length
-pub fn DataTransferItemList::length(self : DataTransferItemList) -> Int {
+pub fn DataTransferItemList::length(self : DataTransferItemList) -> Int32 {
   @JsRuntime.to_int32(uievent_datatransferitemlist_get_length(self))
 }
 
 ///|
-extern "js" fn uievent_datatransferitemlist_idx_item(datatransferitemlist_self : DataTransferItemList, index : Int) -> DataTransferItem =
+extern "js" fn uievent_datatransferitemlist_idx_item(
+  datatransferitemlist_self : DataTransferItemList,
+  index : Int32,
+) -> DataTransferItem =
   #| (datatransferitemlist_self, index) => datatransferitemlist_self[index]
 
 ///|
 /// Indexed access on `DataTransferItemList`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DataTransferItemList
 #alias("_[_]")
-pub fn DataTransferItemList::item(self : DataTransferItemList, index : Int) -> DataTransferItem {
+pub fn DataTransferItemList::item(
+  self : DataTransferItemList,
+  index : Int32,
+) -> DataTransferItem {
   uievent_datatransferitemlist_idx_item(self, index)
 }
 
 ///|
-extern "js" fn uievent_datatransferitemlist_add(datatransferitemlist_self : DataTransferItemList, data : String, type_ : String) -> @JsRuntime.Any =
+extern "js" fn uievent_datatransferitemlist_add(
+  datatransferitemlist_self : DataTransferItemList,
+  data : String,
+  type_ : String,
+) -> @JsRuntime.Any =
   #| (datatransferitemlist_self, data, type_) => datatransferitemlist_self.add(data, type_)
 
 ///|
 /// Calls `DataTransferItemList.prototype.add()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DataTransferItemList/add
-pub fn DataTransferItemList::add(self : DataTransferItemList, data : String, type_ : String) -> DataTransferItem? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_datatransferitemlist_add(self, data, type_)) })))
+pub fn DataTransferItemList::add(
+  self : DataTransferItemList,
+  data : String,
+  type_ : String,
+) -> DataTransferItem? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(uievent_datatransferitemlist_add(self, data, type_))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn uievent_datatransferitemlist_add_file(datatransferitemlist_self : DataTransferItemList, data : @Blob.File) -> @JsRuntime.Any =
+extern "js" fn uievent_datatransferitemlist_add_file(
+  datatransferitemlist_self : DataTransferItemList,
+  data : @Blob.File,
+) -> @JsRuntime.Any =
   #| (datatransferitemlist_self, data) => datatransferitemlist_self.add(data)
 
 ///|
 /// Calls `DataTransferItemList.prototype.add()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DataTransferItemList/add
-pub fn DataTransferItemList::add_file(self : DataTransferItemList, data : @Blob.File) -> DataTransferItem? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(uievent_datatransferitemlist_add_file(self, data)) })))
+pub fn DataTransferItemList::add_file(
+  self : DataTransferItemList,
+  data : @Blob.File,
+) -> DataTransferItem? raise @JsRuntime.JsError {
+  @JsRuntime.identity_option(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(uievent_datatransferitemlist_add_file(self, data))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn uievent_datatransferitemlist_remove(datatransferitemlist_self : DataTransferItemList, index : Int) -> Unit =
+extern "js" fn uievent_datatransferitemlist_remove(
+  datatransferitemlist_self : DataTransferItemList,
+  index : Int32,
+) -> Unit =
   #| (datatransferitemlist_self, index) => datatransferitemlist_self.remove(index)
 
 ///|
 /// Calls `DataTransferItemList.prototype.remove()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DataTransferItemList/remove
-pub fn DataTransferItemList::remove(self : DataTransferItemList, index : Int) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_datatransferitemlist_remove(self, index)
-    @JsRuntime.undefined()
-  }))
+pub fn DataTransferItemList::remove(
+  self : DataTransferItemList,
+  index : Int32,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_datatransferitemlist_remove(self, index)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn uievent_datatransferitemlist_clear(datatransferitemlist_self : DataTransferItemList) -> Unit =
+extern "js" fn uievent_datatransferitemlist_clear(
+  datatransferitemlist_self : DataTransferItemList,
+) -> Unit =
   #| (datatransferitemlist_self) => datatransferitemlist_self.clear()
 
 ///|
 /// Calls `DataTransferItemList.prototype.clear()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DataTransferItemList/clear
-pub fn DataTransferItemList::clear(self : DataTransferItemList) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    uievent_datatransferitemlist_clear(self)
-    @JsRuntime.undefined()
-  }))
+pub fn DataTransferItemList::clear(
+  self : DataTransferItemList,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      uievent_datatransferitemlist_clear(self)
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
@@ -6343,9 +8710,7 @@ pub fn is_available() -> Bool {
 fn require_available() -> Unit raise @JsRuntime.JsError {
   if !feature_probe() {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "UiEvent is not available on this JavaScript host",
+      "NotSupportedError", "UiEvent is not available on this JavaScript host",
     )
   }
 }
-

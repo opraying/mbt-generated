@@ -22,7 +22,7 @@ pub extend TableKind with @debug.Debug::{to_repr}
 ///|
 /// Format `TableKind` as its WebIDL string.
 /// Docs: https://webassembly.github.io/spec/js-api/
-pub impl Show for TableKind with output(self, logger) {
+pub impl Show for TableKind with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -79,7 +79,7 @@ pub extend ValueType with @debug.Debug::{to_repr}
 ///|
 /// Format `ValueType` as its WebIDL string.
 /// Docs: https://webassembly.github.io/spec/js-api/
-pub impl Show for ValueType with output(self, logger) {
+pub impl Show for ValueType with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -141,7 +141,7 @@ pub extend AddressType with @debug.Debug::{to_repr}
 ///|
 /// Format `AddressType` as its WebIDL string.
 /// Docs: https://webassembly.github.io/spec/js-api/
-pub impl Show for AddressType with output(self, logger) {
+pub impl Show for AddressType with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -196,7 +196,7 @@ pub extend ImportExportKind with @debug.Debug::{to_repr}
 ///|
 /// Format `ImportExportKind` as its WebIDL string.
 /// Docs: https://webassembly.github.io/spec/js-api/
-pub impl Show for ImportExportKind with output(self, logger) {
+pub impl Show for ImportExportKind with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -241,34 +241,46 @@ pub type WebAssemblyInstantiatedSource
 ///|
 /// View this `WebAssemblyInstantiatedSource` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/instantiate_static
-pub fn WebAssemblyInstantiatedSource::as_any(self : WebAssemblyInstantiatedSource) -> @JsRuntime.Any = "%identity"
+pub fn WebAssemblyInstantiatedSource::as_any(
+  self : WebAssemblyInstantiatedSource,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `WebAssemblyInstantiatedSource` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/instantiate_static
-pub impl @JsRuntime.JsValue for WebAssemblyInstantiatedSource with as_any(self : WebAssemblyInstantiatedSource) {
+pub impl @JsRuntime.JsValue for WebAssemblyInstantiatedSource with fn as_any(
+  self : WebAssemblyInstantiatedSource,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn webassembly_webassemblyinstantiatedsource_get_module_(bag : WebAssemblyInstantiatedSource) -> Module =
+extern "js" fn webassembly_webassemblyinstantiatedsource_get_module_(
+  bag : WebAssemblyInstantiatedSource,
+) -> Module =
   #| (x) => x.module
 
 ///|
 /// Reads `WebAssemblyInstantiatedSource.module`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/instantiate_static
-pub fn WebAssemblyInstantiatedSource::module_(self : WebAssemblyInstantiatedSource) -> Module {
+pub fn WebAssemblyInstantiatedSource::module_(
+  self : WebAssemblyInstantiatedSource,
+) -> Module {
   webassembly_webassemblyinstantiatedsource_get_module_(self)
 }
 
 ///|
-extern "js" fn webassembly_webassemblyinstantiatedsource_get_instance(bag : WebAssemblyInstantiatedSource) -> Instance =
+extern "js" fn webassembly_webassemblyinstantiatedsource_get_instance(
+  bag : WebAssemblyInstantiatedSource,
+) -> Instance =
   #| (x) => x.instance
 
 ///|
 /// Reads `WebAssemblyInstantiatedSource.instance`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/instantiate_static
-pub fn WebAssemblyInstantiatedSource::instance(self : WebAssemblyInstantiatedSource) -> Instance {
+pub fn WebAssemblyInstantiatedSource::instance(
+  self : WebAssemblyInstantiatedSource,
+) -> Instance {
   webassembly_webassemblyinstantiatedsource_get_instance(self)
 }
 
@@ -281,17 +293,23 @@ pub type ModuleExportDescriptor
 ///|
 /// View this `ModuleExportDescriptor` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Module/exports_static
-pub fn ModuleExportDescriptor::as_any(self : ModuleExportDescriptor) -> @JsRuntime.Any = "%identity"
+pub fn ModuleExportDescriptor::as_any(
+  self : ModuleExportDescriptor,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `ModuleExportDescriptor` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Module/exports_static
-pub impl @JsRuntime.JsValue for ModuleExportDescriptor with as_any(self : ModuleExportDescriptor) {
+pub impl @JsRuntime.JsValue for ModuleExportDescriptor with fn as_any(
+  self : ModuleExportDescriptor,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn webassembly_moduleexportdescriptor_get_name(bag : ModuleExportDescriptor) -> String =
+extern "js" fn webassembly_moduleexportdescriptor_get_name(
+  bag : ModuleExportDescriptor,
+) -> String =
   #| (x) => x.name
 
 ///|
@@ -302,7 +320,9 @@ pub fn ModuleExportDescriptor::name(self : ModuleExportDescriptor) -> String {
 }
 
 ///|
-extern "js" fn webassembly_moduleexportdescriptor_get_kind(bag : ModuleExportDescriptor) -> String =
+extern "js" fn webassembly_moduleexportdescriptor_get_kind(
+  bag : ModuleExportDescriptor,
+) -> String =
   #| (x) => x.kind
 
 ///|
@@ -321,17 +341,23 @@ pub type ModuleImportDescriptor
 ///|
 /// View this `ModuleImportDescriptor` as an untyped `@JsRuntime.Any`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Module/imports_static
-pub fn ModuleImportDescriptor::as_any(self : ModuleImportDescriptor) -> @JsRuntime.Any = "%identity"
+pub fn ModuleImportDescriptor::as_any(
+  self : ModuleImportDescriptor,
+) -> @JsRuntime.Any = "%identity"
 
 ///|
 /// `ModuleImportDescriptor` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Module/imports_static
-pub impl @JsRuntime.JsValue for ModuleImportDescriptor with as_any(self : ModuleImportDescriptor) {
+pub impl @JsRuntime.JsValue for ModuleImportDescriptor with fn as_any(
+  self : ModuleImportDescriptor,
+) {
   self.as_any()
 }
 
 ///|
-extern "js" fn webassembly_moduleimportdescriptor_get_module_(bag : ModuleImportDescriptor) -> String =
+extern "js" fn webassembly_moduleimportdescriptor_get_module_(
+  bag : ModuleImportDescriptor,
+) -> String =
   #| (x) => x.module
 
 ///|
@@ -342,7 +368,9 @@ pub fn ModuleImportDescriptor::module_(self : ModuleImportDescriptor) -> String 
 }
 
 ///|
-extern "js" fn webassembly_moduleimportdescriptor_get_name(bag : ModuleImportDescriptor) -> String =
+extern "js" fn webassembly_moduleimportdescriptor_get_name(
+  bag : ModuleImportDescriptor,
+) -> String =
   #| (x) => x.name
 
 ///|
@@ -353,7 +381,9 @@ pub fn ModuleImportDescriptor::name(self : ModuleImportDescriptor) -> String {
 }
 
 ///|
-extern "js" fn webassembly_moduleimportdescriptor_get_kind(bag : ModuleImportDescriptor) -> String =
+extern "js" fn webassembly_moduleimportdescriptor_get_kind(
+  bag : ModuleImportDescriptor,
+) -> String =
   #| (x) => x.kind
 
 ///|
@@ -377,7 +407,7 @@ pub fn Tag::as_any(self : Tag) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Tag` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Tag
-pub impl @JsRuntime.JsValue for Tag with as_any(self : Tag) {
+pub impl @JsRuntime.JsValue for Tag with fn as_any(self : Tag) {
   self.as_any()
 }
 
@@ -408,8 +438,23 @@ extern "js" fn webassembly_tag_new(parameters : @JsRuntime.Any) -> Tag =
 ///|
 /// Creates a `WebAssembly.Tag` (`new WebAssembly.Tag(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Tag/Tag
-pub fn Tag::new(parameters? : ArrayView[String]) -> Tag raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webassembly_tag_new(@JsRuntime.from_option_undef((match parameters { None => None; Some(a) => Some(FixedArray::from_array(a)) })))) }))
+pub fn Tag::new(
+  parameters? : ArrayView[String],
+) -> Tag raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webassembly_tag_new(
+          @JsRuntime.from_option_undef(
+            match parameters {
+              None => None
+              Some(a) => Some(FixedArray::from_array(a))
+            },
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
@@ -426,7 +471,7 @@ pub fn Table::as_any(self : Table) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Table` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Table
-pub impl @JsRuntime.JsValue for Table with as_any(self : Table) {
+pub impl @JsRuntime.JsValue for Table with fn as_any(self : Table) {
   self.as_any()
 }
 
@@ -447,7 +492,13 @@ pub fn[S : @JsRuntime.JsValue] Table::cast(value : S) -> Table? {
 }
 
 ///|
-extern "js" fn webassembly_table_new(element : @JsRuntime.Any, initial : @JsRuntime.Any, maximum : @JsRuntime.Any, address : @JsRuntime.Any, value : @JsRuntime.Any) -> Table =
+extern "js" fn webassembly_table_new(
+  element : @JsRuntime.Any,
+  initial : @JsRuntime.Any,
+  maximum : @JsRuntime.Any,
+  address : @JsRuntime.Any,
+  value : @JsRuntime.Any,
+) -> Table =
   #| (element, initial, maximum, address, value) => {
   #|   let _i;
   #|   if (element !== undefined) (_i || (_i = {})).element = element;
@@ -460,54 +511,114 @@ extern "js" fn webassembly_table_new(element : @JsRuntime.Any, initial : @JsRunt
 ///|
 /// Creates a `WebAssembly.Table` (`new WebAssembly.Table(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Table/Table
-pub fn Table::new(element? : String, initial? : Int, maximum? : Int, address? : String, value? : @JsRuntime.Any) -> Table raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webassembly_table_new(@JsRuntime.from_option_undef(element), @JsRuntime.from_option_undef(initial), @JsRuntime.from_option_undef(maximum), @JsRuntime.from_option_undef(address), @JsRuntime.from_option_undef(value))) }))
+pub fn Table::new(
+  element? : String,
+  initial? : Int32,
+  maximum? : Int32,
+  address? : String,
+  value? : @JsRuntime.Any,
+) -> Table raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webassembly_table_new(
+          @JsRuntime.from_option_undef(element),
+          @JsRuntime.from_option_undef(initial),
+          @JsRuntime.from_option_undef(maximum),
+          @JsRuntime.from_option_undef(address),
+          @JsRuntime.from_option_undef(value),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webassembly_table_grow(table_self : Table, delta : Int, value : @JsRuntime.Any) -> @JsRuntime.Any =
+extern "js" fn webassembly_table_grow(
+  table_self : Table,
+  delta : Int32,
+  value : @JsRuntime.Any,
+) -> @JsRuntime.Any =
   #| (table_self, delta, value) => ((table_self.grow(delta, value)) | 0)
 
 ///|
 /// Calls `WebAssembly.Table.prototype.grow()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Table/grow
-pub fn Table::grow(self : Table, delta : Int, value? : @JsRuntime.Any) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webassembly_table_grow(self, delta, @JsRuntime.from_option_undef(value))) })))
+pub fn Table::grow(
+  self : Table,
+  delta : Int32,
+  value? : @JsRuntime.Any,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          webassembly_table_grow(
+            self,
+            delta,
+            @JsRuntime.from_option_undef(value),
+          ),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn webassembly_table_get(table_self : Table, index : Int) -> @JsRuntime.Any =
+extern "js" fn webassembly_table_get(
+  table_self : Table,
+  index : Int32,
+) -> @JsRuntime.Any =
   #| (table_self, index) => table_self.get(index)
 
 ///|
 /// Calls `WebAssembly.Table.prototype.get()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Table/get
-pub fn Table::get(self : Table, index : Int) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webassembly_table_get(self, index)) }))
+pub fn Table::get(
+  self : Table,
+  index : Int32,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webassembly_table_get(self, index))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webassembly_table_set(table_self : Table, index : Int, value : @JsRuntime.Any) -> Unit =
+extern "js" fn webassembly_table_set(
+  table_self : Table,
+  index : Int32,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (table_self, index, value) => table_self.set(index, value)
 
 ///|
 /// Calls `WebAssembly.Table.prototype.set()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Table/set
-pub fn Table::set(self : Table, index : Int, value? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
-  ignore(@JsRuntime.try_sync(fn() {
-    webassembly_table_set(self, index, @JsRuntime.from_option_undef(value))
-    @JsRuntime.undefined()
-  }))
+pub fn Table::set(
+  self : Table,
+  index : Int32,
+  value? : @JsRuntime.Any,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(
+    @JsRuntime.try_sync(fn() {
+      webassembly_table_set(self, index, @JsRuntime.from_option_undef(value))
+      @JsRuntime.undefined()
+    }),
+  )
 }
 
 ///|
-extern "js" fn webassembly_table_get_length(table_self : Table) -> @JsRuntime.Any =
+extern "js" fn webassembly_table_get_length(
+  table_self : Table,
+) -> @JsRuntime.Any =
   #| (table_self) => ((table_self.length) | 0)
 
 ///|
 /// Reads `WebAssembly.Table.prototype.length`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Table/length
-pub fn Table::length(self : Table) -> Int {
+pub fn Table::length(self : Table) -> Int32 {
   @JsRuntime.to_int32(webassembly_table_get_length(self))
 }
 
@@ -525,7 +636,7 @@ pub fn Global::as_any(self : Global) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Global` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Global
-pub impl @JsRuntime.JsValue for Global with as_any(self : Global) {
+pub impl @JsRuntime.JsValue for Global with fn as_any(self : Global) {
   self.as_any()
 }
 
@@ -546,7 +657,11 @@ pub fn[S : @JsRuntime.JsValue] Global::cast(value : S) -> Global? {
 }
 
 ///|
-extern "js" fn webassembly_global_new(value : @JsRuntime.Any, mutable : @JsRuntime.Any, v : @JsRuntime.Any) -> Global =
+extern "js" fn webassembly_global_new(
+  value : @JsRuntime.Any,
+  mutable : @JsRuntime.Any,
+  v : @JsRuntime.Any,
+) -> Global =
   #| (value, mutable, v) => {
   #|   let _i;
   #|   if (value !== undefined) (_i || (_i = {})).value = value;
@@ -557,23 +672,47 @@ extern "js" fn webassembly_global_new(value : @JsRuntime.Any, mutable : @JsRunti
 ///|
 /// Creates a `WebAssembly.Global` (`new WebAssembly.Global(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Global/Global
-pub fn Global::new(value? : String, mutable? : Bool, v? : @JsRuntime.Any) -> Global raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webassembly_global_new(@JsRuntime.from_option_undef(value), @JsRuntime.from_option_undef(mutable), @JsRuntime.from_option_undef(v))) }))
+pub fn Global::new(
+  value? : String,
+  mutable? : Bool,
+  v? : @JsRuntime.Any,
+) -> Global raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webassembly_global_new(
+          @JsRuntime.from_option_undef(value),
+          @JsRuntime.from_option_undef(mutable),
+          @JsRuntime.from_option_undef(v),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webassembly_global_value_of(global_self : Global) -> @JsRuntime.Any =
+extern "js" fn webassembly_global_value_of(
+  global_self : Global,
+) -> @JsRuntime.Any =
   #| (global_self) => global_self.valueOf()
 
 ///|
 /// Calls `WebAssembly.Global.prototype.valueOf()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Global/valueOf
-pub fn Global::value_of(self : Global) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webassembly_global_value_of(self)) }))
+pub fn Global::value_of(
+  self : Global,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webassembly_global_value_of(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webassembly_global_get_value(global_self : Global) -> @JsRuntime.Any =
+extern "js" fn webassembly_global_get_value(
+  global_self : Global,
+) -> @JsRuntime.Any =
   #| (global_self) => global_self.value
 
 ///|
@@ -584,7 +723,10 @@ pub fn Global::value(self : Global) -> @JsRuntime.Any {
 }
 
 ///|
-extern "js" fn webassembly_global_set_value(global_self : Global, value : @JsRuntime.Any) -> Unit =
+extern "js" fn webassembly_global_set_value(
+  global_self : Global,
+  value : @JsRuntime.Any,
+) -> Unit =
   #| (global_self, value) => { global_self.value = value; }
 
 ///|
@@ -608,7 +750,7 @@ pub fn Memory::as_any(self : Memory) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Memory` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Memory
-pub impl @JsRuntime.JsValue for Memory with as_any(self : Memory) {
+pub impl @JsRuntime.JsValue for Memory with fn as_any(self : Memory) {
   self.as_any()
 }
 
@@ -629,7 +771,11 @@ pub fn[S : @JsRuntime.JsValue] Memory::cast(value : S) -> Memory? {
 }
 
 ///|
-extern "js" fn webassembly_memory_new(initial : @JsRuntime.Any, maximum : @JsRuntime.Any, address : @JsRuntime.Any) -> Memory =
+extern "js" fn webassembly_memory_new(
+  initial : @JsRuntime.Any,
+  maximum : @JsRuntime.Any,
+  address : @JsRuntime.Any,
+) -> Memory =
   #| (initial, maximum, address) => {
   #|   let _i;
   #|   if (initial !== undefined) (_i || (_i = {})).initial = initial;
@@ -641,45 +787,89 @@ extern "js" fn webassembly_memory_new(initial : @JsRuntime.Any, maximum : @JsRun
 ///|
 /// Creates a `WebAssembly.Memory` (`new WebAssembly.Memory(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Memory/Memory
-pub fn Memory::new(initial? : Int, maximum? : Int, address? : String) -> Memory raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webassembly_memory_new(@JsRuntime.from_option_undef(initial), @JsRuntime.from_option_undef(maximum), @JsRuntime.from_option_undef(address))) }))
+pub fn Memory::new(
+  initial? : Int32,
+  maximum? : Int32,
+  address? : String,
+) -> Memory raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webassembly_memory_new(
+          @JsRuntime.from_option_undef(initial),
+          @JsRuntime.from_option_undef(maximum),
+          @JsRuntime.from_option_undef(address),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webassembly_memory_grow(memory_self : Memory, delta : Int) -> @JsRuntime.Any =
+extern "js" fn webassembly_memory_grow(
+  memory_self : Memory,
+  delta : Int32,
+) -> @JsRuntime.Any =
   #| (memory_self, delta) => ((memory_self.grow(delta)) | 0)
 
 ///|
 /// Calls `WebAssembly.Memory.prototype.grow()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Memory/grow
-pub fn Memory::grow(self : Memory, delta : Int) -> Int raise @JsRuntime.JsError {
-  @JsRuntime.to_int32(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webassembly_memory_grow(self, delta)) })))
+pub fn Memory::grow(
+  self : Memory,
+  delta : Int32,
+) -> Int32 raise @JsRuntime.JsError {
+  @JsRuntime.to_int32(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(webassembly_memory_grow(self, delta))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn webassembly_memory_to_fixed_length_buffer(memory_self : Memory) -> @ArrayBuffer.ArrayBuffer =
+extern "js" fn webassembly_memory_to_fixed_length_buffer(
+  memory_self : Memory,
+) -> @ArrayBuffer.ArrayBuffer =
   #| (memory_self) => memory_self.toFixedLengthBuffer()
 
 ///|
 /// Calls `WebAssembly.Memory.prototype.toFixedLengthBuffer()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Memory/toFixedLengthBuffer
-pub fn Memory::to_fixed_length_buffer(self : Memory) -> @ArrayBuffer.ArrayBuffer raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webassembly_memory_to_fixed_length_buffer(self)) }))
+pub fn Memory::to_fixed_length_buffer(
+  self : Memory,
+) -> @ArrayBuffer.ArrayBuffer raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webassembly_memory_to_fixed_length_buffer(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webassembly_memory_to_resizable_buffer(memory_self : Memory) -> @ArrayBuffer.ArrayBuffer =
+extern "js" fn webassembly_memory_to_resizable_buffer(
+  memory_self : Memory,
+) -> @ArrayBuffer.ArrayBuffer =
   #| (memory_self) => memory_self.toResizableBuffer()
 
 ///|
 /// Calls `WebAssembly.Memory.prototype.toResizableBuffer()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Memory/toResizableBuffer
-pub fn Memory::to_resizable_buffer(self : Memory) -> @ArrayBuffer.ArrayBuffer raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webassembly_memory_to_resizable_buffer(self)) }))
+pub fn Memory::to_resizable_buffer(
+  self : Memory,
+) -> @ArrayBuffer.ArrayBuffer raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webassembly_memory_to_resizable_buffer(self))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webassembly_memory_get_buffer(memory_self : Memory) -> @ArrayBuffer.ArrayBuffer =
+extern "js" fn webassembly_memory_get_buffer(
+  memory_self : Memory,
+) -> @ArrayBuffer.ArrayBuffer =
   #| (memory_self) => memory_self.buffer
 
 ///|
@@ -703,7 +893,7 @@ pub fn Module::as_any(self : Module) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Module` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Module
-pub impl @JsRuntime.JsValue for Module with as_any(self : Module) {
+pub impl @JsRuntime.JsValue for Module with fn as_any(self : Module) {
   self.as_any()
 }
 
@@ -724,7 +914,11 @@ pub fn[S : @JsRuntime.JsValue] Module::cast(value : S) -> Module? {
 }
 
 ///|
-extern "js" fn webassembly_module_new(bytes : Bytes, imported_string_constants : @JsRuntime.Any, builtins : @JsRuntime.Any) -> Module =
+extern "js" fn webassembly_module_new(
+  bytes : Bytes,
+  imported_string_constants : @JsRuntime.Any,
+  builtins : @JsRuntime.Any,
+) -> Module =
   #| (bytes, imported_string_constants, builtins) => {
   #|   let _i;
   #|   if (imported_string_constants !== undefined) (_i || (_i = {})).importedStringConstants = imported_string_constants;
@@ -735,41 +929,94 @@ extern "js" fn webassembly_module_new(bytes : Bytes, imported_string_constants :
 ///|
 /// Creates a `WebAssembly.Module` (`new WebAssembly.Module(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Module/Module
-pub fn Module::new(bytes : Bytes, imported_string_constants? : String, builtins? : ArrayView[String]) -> Module raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webassembly_module_new(bytes, @JsRuntime.from_option_undef(imported_string_constants), @JsRuntime.from_option_undef((match builtins { None => None; Some(a) => Some(FixedArray::from_array(a)) })))) }))
+pub fn Module::new(
+  bytes : Bytes,
+  imported_string_constants? : String,
+  builtins? : ArrayView[String],
+) -> Module raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webassembly_module_new(
+          bytes,
+          @JsRuntime.from_option_undef(imported_string_constants),
+          @JsRuntime.from_option_undef(
+            match builtins {
+              None => None
+              Some(a) => Some(FixedArray::from_array(a))
+            },
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webassembly_module_exports(module_object : Module) -> FixedArray[ModuleExportDescriptor] =
+extern "js" fn webassembly_module_exports(
+  module_object : Module,
+) -> FixedArray[ModuleExportDescriptor] =
   #| (module_object) => WebAssembly.Module.exports(module_object)
 
 ///|
 /// Calls `WebAssembly.Module.exports()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Module/exports
-pub fn Module::exports(module_object : Module) -> Array[ModuleExportDescriptor] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webassembly_module_exports(module_object)) })))
+pub fn Module::exports(
+  module_object : Module,
+) -> Array[ModuleExportDescriptor] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(webassembly_module_exports(module_object))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn webassembly_module_imports(module_object : Module) -> FixedArray[ModuleImportDescriptor] =
+extern "js" fn webassembly_module_imports(
+  module_object : Module,
+) -> FixedArray[ModuleImportDescriptor] =
   #| (module_object) => WebAssembly.Module.imports(module_object)
 
 ///|
 /// Calls `WebAssembly.Module.imports()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Module/imports
-pub fn Module::imports(module_object : Module) -> Array[ModuleImportDescriptor] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webassembly_module_imports(module_object)) })))
+pub fn Module::imports(
+  module_object : Module,
+) -> Array[ModuleImportDescriptor] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(webassembly_module_imports(module_object))
+      }),
+    ),
+  )
 }
 
 ///|
-extern "js" fn webassembly_module_custom_sections(module_object : Module, section_name : String) -> FixedArray[@ArrayBuffer.ArrayBuffer] =
+extern "js" fn webassembly_module_custom_sections(
+  module_object : Module,
+  section_name : String,
+) -> FixedArray[@ArrayBuffer.ArrayBuffer] =
   #| (module_object, section_name) => WebAssembly.Module.customSections(module_object, section_name)
 
 ///|
 /// Calls `WebAssembly.Module.customSections()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Module/customSections
-pub fn Module::custom_sections(module_object : Module, section_name : String) -> Array[@ArrayBuffer.ArrayBuffer] raise @JsRuntime.JsError {
-  Array::from_fixed_array(@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webassembly_module_custom_sections(module_object, section_name)) })))
+pub fn Module::custom_sections(
+  module_object : Module,
+  section_name : String,
+) -> Array[@ArrayBuffer.ArrayBuffer] raise @JsRuntime.JsError {
+  Array::from_fixed_array(
+    @JsRuntime.from_any(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.as_any(
+          webassembly_module_custom_sections(module_object, section_name),
+        )
+      }),
+    ),
+  )
 }
 
 ///|
@@ -786,7 +1033,7 @@ pub fn Instance::as_any(self : Instance) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Instance` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Instance
-pub impl @JsRuntime.JsValue for Instance with as_any(self : Instance) {
+pub impl @JsRuntime.JsValue for Instance with fn as_any(self : Instance) {
   self.as_any()
 }
 
@@ -807,18 +1054,35 @@ pub fn[S : @JsRuntime.JsValue] Instance::cast(value : S) -> Instance? {
 }
 
 ///|
-extern "js" fn webassembly_instance_new(module_ : Module, import_object : @JsRuntime.Any) -> Instance =
+extern "js" fn webassembly_instance_new(
+  module_ : Module,
+  import_object : @JsRuntime.Any,
+) -> Instance =
   #| (module_, import_object) => new WebAssembly.Instance(module_, import_object)
 
 ///|
 /// Creates a `WebAssembly.Instance` (`new WebAssembly.Instance(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Instance/Instance
-pub fn Instance::new(module_ : Module, import_object? : @JsRuntime.Any) -> Instance raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webassembly_instance_new(module_, @JsRuntime.from_option_undef(import_object))) }))
+pub fn Instance::new(
+  module_ : Module,
+  import_object? : @JsRuntime.Any,
+) -> Instance raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webassembly_instance_new(
+          module_,
+          @JsRuntime.from_option_undef(import_object),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webassembly_instance_get_exports(instance_self : Instance) -> @JsRuntime.Any =
+extern "js" fn webassembly_instance_get_exports(
+  instance_self : Instance,
+) -> @JsRuntime.Any =
   #| (instance_self) => instance_self.exports
 
 ///|
@@ -842,7 +1106,7 @@ pub fn Exception::as_any(self : Exception) -> @JsRuntime.Any = "%identity"
 ///|
 /// `Exception` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Exception
-pub impl @JsRuntime.JsValue for Exception with as_any(self : Exception) {
+pub impl @JsRuntime.JsValue for Exception with fn as_any(self : Exception) {
   self.as_any()
 }
 
@@ -863,7 +1127,11 @@ pub fn[S : @JsRuntime.JsValue] Exception::cast(value : S) -> Exception? {
 }
 
 ///|
-extern "js" fn webassembly_exception_new(exception_tag : Tag, payload : FixedArray[@JsRuntime.Any], trace_stack : @JsRuntime.Any) -> Exception =
+extern "js" fn webassembly_exception_new(
+  exception_tag : Tag,
+  payload : FixedArray[@JsRuntime.Any],
+  trace_stack : @JsRuntime.Any,
+) -> Exception =
   #| (exception_tag, payload, trace_stack) => {
   #|   let _i;
   #|   if (trace_stack !== undefined) (_i || (_i = {})).traceStack = trace_stack;
@@ -873,34 +1141,74 @@ extern "js" fn webassembly_exception_new(exception_tag : Tag, payload : FixedArr
 ///|
 /// Creates a `WebAssembly.Exception` (`new WebAssembly.Exception(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Exception/Exception
-pub fn Exception::new(exception_tag : Tag, payload : ArrayView[@JsRuntime.Any], trace_stack? : Bool) -> Exception raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webassembly_exception_new(exception_tag, FixedArray::from_array(payload), @JsRuntime.from_option_undef(trace_stack))) }))
+pub fn Exception::new(
+  exception_tag : Tag,
+  payload : ArrayView[@JsRuntime.Any],
+  trace_stack? : Bool,
+) -> Exception raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webassembly_exception_new(
+          exception_tag,
+          FixedArray::from_array(payload),
+          @JsRuntime.from_option_undef(trace_stack),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webassembly_exception_get_arg(exception_self : Exception, exception_tag : Tag, index : Int) -> @JsRuntime.Any =
+extern "js" fn webassembly_exception_get_arg(
+  exception_self : Exception,
+  exception_tag : Tag,
+  index : Int32,
+) -> @JsRuntime.Any =
   #| (exception_self, exception_tag, index) => exception_self.getArg(exception_tag, index)
 
 ///|
 /// Calls `WebAssembly.Exception.prototype.getArg()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Exception/getArg
-pub fn Exception::get_arg(self : Exception, exception_tag : Tag, index : Int) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webassembly_exception_get_arg(self, exception_tag, index)) }))
+pub fn Exception::get_arg(
+  self : Exception,
+  exception_tag : Tag,
+  index : Int32,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webassembly_exception_get_arg(self, exception_tag, index),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webassembly_exception_is_(exception_self : Exception, exception_tag : Tag) -> Bool =
+extern "js" fn webassembly_exception_is_(
+  exception_self : Exception,
+  exception_tag : Tag,
+) -> Bool =
   #| (exception_self, exception_tag) => exception_self.is(exception_tag)
 
 ///|
 /// Calls `WebAssembly.Exception.prototype.is()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Exception/is
-pub fn Exception::is_(self : Exception, exception_tag : Tag) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webassembly_exception_is_(self, exception_tag)) }))
+pub fn Exception::is_(
+  self : Exception,
+  exception_tag : Tag,
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(webassembly_exception_is_(self, exception_tag))
+    }),
+  )
 }
 
 ///|
-extern "js" fn webassembly_exception_get_stack(exception_self : Exception) -> @JsRuntime.Any =
+extern "js" fn webassembly_exception_get_stack(
+  exception_self : Exception,
+) -> @JsRuntime.Any =
   #| (exception_self) => exception_self.stack
 
 ///|
@@ -924,7 +1232,7 @@ pub fn LinkError::as_any(self : LinkError) -> @JsRuntime.Any = "%identity"
 ///|
 /// `LinkError` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/LinkError
-pub impl @JsRuntime.JsValue for LinkError with as_any(self : LinkError) {
+pub impl @JsRuntime.JsValue for LinkError with fn as_any(self : LinkError) {
   self.as_any()
 }
 
@@ -952,11 +1260,21 @@ extern "js" fn webassembly_linkerror_new(message : @JsRuntime.Any) -> LinkError 
 /// Creates a `WebAssembly.LinkError` (`new WebAssembly.LinkError(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/LinkError/LinkError
 pub fn LinkError::new(message? : String) -> LinkError raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webassembly_linkerror_new(@JsRuntime.from_option_undef(message))) }))
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webassembly_linkerror_new(@JsRuntime.from_option_undef(message)),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webassembly_webassembly_validate(bytes : Bytes, imported_string_constants : @JsRuntime.Any, builtins : @JsRuntime.Any) -> Bool =
+extern "js" fn webassembly_webassembly_validate(
+  bytes : Bytes,
+  imported_string_constants : @JsRuntime.Any,
+  builtins : @JsRuntime.Any,
+) -> Bool =
   #| (bytes, imported_string_constants, builtins) => {
   #|   let _i;
   #|   if (imported_string_constants !== undefined) (_i || (_i = {})).importedStringConstants = imported_string_constants;
@@ -967,12 +1285,35 @@ extern "js" fn webassembly_webassembly_validate(bytes : Bytes, imported_string_c
 ///|
 /// Calls `WebAssembly.validate()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/validate_static
-pub fn validate(bytes : Bytes, imported_string_constants? : String, builtins? : ArrayView[String]) -> Bool raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webassembly_webassembly_validate(bytes, @JsRuntime.from_option_undef(imported_string_constants), @JsRuntime.from_option_undef((match builtins { None => None; Some(a) => Some(FixedArray::from_array(a)) })))) }))
+pub fn validate(
+  bytes : Bytes,
+  imported_string_constants? : String,
+  builtins? : ArrayView[String],
+) -> Bool raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webassembly_webassembly_validate(
+          bytes,
+          @JsRuntime.from_option_undef(imported_string_constants),
+          @JsRuntime.from_option_undef(
+            match builtins {
+              None => None
+              Some(a) => Some(FixedArray::from_array(a))
+            },
+          ),
+        ),
+      )
+    }),
+  )
 }
 
 ///|
-extern "js" fn webassembly_webassembly_compile(bytes : Bytes, imported_string_constants : @JsRuntime.Any, builtins : @JsRuntime.Any) -> @JsRuntime.Promise[Module] =
+extern "js" fn webassembly_webassembly_compile(
+  bytes : Bytes,
+  imported_string_constants : @JsRuntime.Any,
+  builtins : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Module] =
   #| (bytes, imported_string_constants, builtins) => {
   #|   let _i;
   #|   if (imported_string_constants !== undefined) (_i || (_i = {})).importedStringConstants = imported_string_constants;
@@ -983,12 +1324,32 @@ extern "js" fn webassembly_webassembly_compile(bytes : Bytes, imported_string_co
 ///|
 /// Calls `WebAssembly.compile()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/compile_static
-pub async fn compile(bytes : Bytes, imported_string_constants? : String, builtins? : ArrayView[String]) -> Module raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { webassembly_webassembly_compile(bytes, @JsRuntime.from_option_undef(imported_string_constants), @JsRuntime.from_option_undef((match builtins { None => None; Some(a) => Some(FixedArray::from_array(a)) }))) }).wait()
+pub async fn compile(
+  bytes : Bytes,
+  imported_string_constants? : String,
+  builtins? : ArrayView[String],
+) -> Module raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    webassembly_webassembly_compile(
+      bytes,
+      @JsRuntime.from_option_undef(imported_string_constants),
+      @JsRuntime.from_option_undef(
+        match builtins {
+          None => None
+          Some(a) => Some(FixedArray::from_array(a))
+        },
+      ),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn webassembly_webassembly_instantiate(bytes : Bytes, import_object : @JsRuntime.Any, imported_string_constants : @JsRuntime.Any, builtins : @JsRuntime.Any) -> @JsRuntime.Promise[WebAssemblyInstantiatedSource] =
+extern "js" fn webassembly_webassembly_instantiate(
+  bytes : Bytes,
+  import_object : @JsRuntime.Any,
+  imported_string_constants : @JsRuntime.Any,
+  builtins : @JsRuntime.Any,
+) -> @JsRuntime.Promise[WebAssemblyInstantiatedSource] =
   #| (bytes, import_object, imported_string_constants, builtins) => {
   #|   let _i;
   #|   if (imported_string_constants !== undefined) (_i || (_i = {})).importedStringConstants = imported_string_constants;
@@ -999,19 +1360,47 @@ extern "js" fn webassembly_webassembly_instantiate(bytes : Bytes, import_object 
 ///|
 /// Calls `WebAssembly.instantiate()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/instantiate_static
-pub async fn instantiate(bytes : Bytes, import_object? : @JsRuntime.Any, imported_string_constants? : String, builtins? : ArrayView[String]) -> WebAssemblyInstantiatedSource raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { webassembly_webassembly_instantiate(bytes, @JsRuntime.from_option_undef(import_object), @JsRuntime.from_option_undef(imported_string_constants), @JsRuntime.from_option_undef((match builtins { None => None; Some(a) => Some(FixedArray::from_array(a)) }))) }).wait()
+pub async fn instantiate(
+  bytes : Bytes,
+  import_object? : @JsRuntime.Any,
+  imported_string_constants? : String,
+  builtins? : ArrayView[String],
+) -> WebAssemblyInstantiatedSource raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    webassembly_webassembly_instantiate(
+      bytes,
+      @JsRuntime.from_option_undef(import_object),
+      @JsRuntime.from_option_undef(imported_string_constants),
+      @JsRuntime.from_option_undef(
+        match builtins {
+          None => None
+          Some(a) => Some(FixedArray::from_array(a))
+        },
+      ),
+    )
+  }).wait()
 }
 
 ///|
-extern "js" fn webassembly_webassembly_from_module(module_object : Module, import_object : @JsRuntime.Any) -> @JsRuntime.Promise[Instance] =
+extern "js" fn webassembly_webassembly_from_module(
+  module_object : Module,
+  import_object : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Instance] =
   #| (module_object, import_object) => WebAssembly.instantiate(module_object, import_object)
 
 ///|
 /// Calls `WebAssembly.instantiate()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/instantiate_static
-pub async fn from_module(module_object : Module, import_object? : @JsRuntime.Any) -> Instance raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { webassembly_webassembly_from_module(module_object, @JsRuntime.from_option_undef(import_object)) }).wait()
+pub async fn from_module(
+  module_object : Module,
+  import_object? : @JsRuntime.Any,
+) -> Instance raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    webassembly_webassembly_from_module(
+      module_object,
+      @JsRuntime.from_option_undef(import_object),
+    )
+  }).wait()
 }
 
 ///|
@@ -1026,25 +1415,42 @@ pub fn js_tag() -> Tag {
 }
 
 ///|
-extern "js" fn webassembly_webassembly_compile_streaming(source : @JsRuntime.Any) -> @JsRuntime.Promise[Module] =
+extern "js" fn webassembly_webassembly_compile_streaming(
+  source : @JsRuntime.Any,
+) -> @JsRuntime.Promise[Module] =
   #| (source) => WebAssembly.compileStreaming(source)
 
 ///|
 /// Calls `WebAssembly.compileStreaming()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/compileStreaming_static
-pub async fn compile_streaming(source : @JsRuntime.Any) -> Module raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { webassembly_webassembly_compile_streaming(source) }).wait()
+pub async fn compile_streaming(
+  source : @JsRuntime.Any,
+) -> Module raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    webassembly_webassembly_compile_streaming(source)
+  }).wait()
 }
 
 ///|
-extern "js" fn webassembly_webassembly_instantiate_streaming(source : @JsRuntime.Any, import_object : @JsRuntime.Any) -> @JsRuntime.Promise[@JsRuntime.Any] =
+extern "js" fn webassembly_webassembly_instantiate_streaming(
+  source : @JsRuntime.Any,
+  import_object : @JsRuntime.Any,
+) -> @JsRuntime.Promise[@JsRuntime.Any] =
   #| (source, import_object) => WebAssembly.instantiateStreaming(source, import_object)
 
 ///|
 /// Calls `WebAssembly.instantiateStreaming()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/instantiateStreaming_static
-pub async fn instantiate_streaming(source : @JsRuntime.Any, import_object? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  @JsRuntime.try_promise(fn() { webassembly_webassembly_instantiate_streaming(source, @JsRuntime.from_option_undef(import_object)) }).wait()
+pub async fn instantiate_streaming(
+  source : @JsRuntime.Any,
+  import_object? : @JsRuntime.Any,
+) -> @JsRuntime.Any raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() {
+    webassembly_webassembly_instantiate_streaming(
+      source,
+      @JsRuntime.from_option_undef(import_object),
+    )
+  }).wait()
 }
 
 ///|
@@ -1061,7 +1467,7 @@ pub fn CompileError::as_any(self : CompileError) -> @JsRuntime.Any = "%identity"
 ///|
 /// `CompileError` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/CompileError
-pub impl @JsRuntime.JsValue for CompileError with as_any(self : CompileError) {
+pub impl @JsRuntime.JsValue for CompileError with fn as_any(self : CompileError) {
   self.as_any()
 }
 
@@ -1082,14 +1488,24 @@ pub fn[S : @JsRuntime.JsValue] CompileError::cast(value : S) -> CompileError? {
 }
 
 ///|
-extern "js" fn webassembly_compileerror_new(message : @JsRuntime.Any) -> CompileError =
+extern "js" fn webassembly_compileerror_new(
+  message : @JsRuntime.Any,
+) -> CompileError =
   #| (message) => new WebAssembly.CompileError(message)
 
 ///|
 /// Creates a `WebAssembly.CompileError` (`new WebAssembly.CompileError(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/CompileError/CompileError
-pub fn CompileError::new(message? : String) -> CompileError raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webassembly_compileerror_new(@JsRuntime.from_option_undef(message))) }))
+pub fn CompileError::new(
+  message? : String,
+) -> CompileError raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webassembly_compileerror_new(@JsRuntime.from_option_undef(message)),
+      )
+    }),
+  )
 }
 
 ///|
@@ -1106,7 +1522,7 @@ pub fn RuntimeError::as_any(self : RuntimeError) -> @JsRuntime.Any = "%identity"
 ///|
 /// `RuntimeError` implements `@JsRuntime.JsValue`.
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/RuntimeError
-pub impl @JsRuntime.JsValue for RuntimeError with as_any(self : RuntimeError) {
+pub impl @JsRuntime.JsValue for RuntimeError with fn as_any(self : RuntimeError) {
   self.as_any()
 }
 
@@ -1127,13 +1543,22 @@ pub fn[S : @JsRuntime.JsValue] RuntimeError::cast(value : S) -> RuntimeError? {
 }
 
 ///|
-extern "js" fn webassembly_runtimeerror_new(message : @JsRuntime.Any) -> RuntimeError =
+extern "js" fn webassembly_runtimeerror_new(
+  message : @JsRuntime.Any,
+) -> RuntimeError =
   #| (message) => new WebAssembly.RuntimeError(message)
 
 ///|
 /// Creates a `WebAssembly.RuntimeError` (`new WebAssembly.RuntimeError(…)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/RuntimeError/RuntimeError
-pub fn RuntimeError::new(message? : String) -> RuntimeError raise @JsRuntime.JsError {
-  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(webassembly_runtimeerror_new(@JsRuntime.from_option_undef(message))) }))
+pub fn RuntimeError::new(
+  message? : String,
+) -> RuntimeError raise @JsRuntime.JsError {
+  @JsRuntime.from_any(
+    @JsRuntime.try_sync(fn() {
+      @JsRuntime.as_any(
+        webassembly_runtimeerror_new(@JsRuntime.from_option_undef(message)),
+      )
+    }),
+  )
 }
-
