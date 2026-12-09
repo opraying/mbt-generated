@@ -132,6 +132,9 @@ void *objc2_take_out_id(int32_t idx);
 double objc2_lane_f64(int32_t idx);
 int64_t objc2_lane_i64(int32_t idx);
 int32_t objc2_is_main_thread(void);
+int32_t objc2_blk_is_any_thread(const void *blk);
+void objc2_block_record_main_hop_tag(const char *tag);
+void objc2_block_record_affinity_violation(const char *tag);
 void objc2_block_main_hop(void *block, void *pkt, void (*run)(void *block, void *pkt));
 void *objc2_hop_alloc(int64_t size);
 void objc2_hop_free(void *p);
@@ -505,6 +508,10 @@ void *objc2_NLTagger_tagHypothesesAtIndex_unit_scheme_maximumCount_tokenRange_(v
 
 ///|
 static void objc2_natural_language_blk_v_of_id_f64_stop_invoke(void *objc2_blk, void * a0, double a1, objc2_BOOL *objc2_stop) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_natural_language_blk_v_of_id_f64_stop");
+    return;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -535,6 +542,10 @@ MOONBIT_FFI_EXPORT void *objc2_natural_language_blk_v_of_id_f64_stop(void *call,
 
 ///|
 static void objc2_natural_language_blk_v_of_s_NSRange_u64_stop_invoke(void *objc2_blk, objc2_struct__NSRange a0, uint64_t a1, objc2_BOOL *objc2_stop) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_natural_language_blk_v_of_s_NSRange_u64_stop");
+    return;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -565,6 +576,10 @@ MOONBIT_FFI_EXPORT void *objc2_natural_language_blk_v_of_s_NSRange_u64_stop(void
 
 ///|
 static void objc2_natural_language_blk_v_of_id_s_NSRange_stop_invoke(void *objc2_blk, void * a0, objc2_struct__NSRange a1, objc2_BOOL *objc2_stop) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_natural_language_blk_v_of_id_s_NSRange_stop");
+    return;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);

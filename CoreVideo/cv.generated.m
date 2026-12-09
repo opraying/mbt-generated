@@ -154,6 +154,9 @@ void *objc2_take_out_id(int32_t idx);
 double objc2_lane_f64(int32_t idx);
 int64_t objc2_lane_i64(int32_t idx);
 int32_t objc2_is_main_thread(void);
+int32_t objc2_blk_is_any_thread(const void *blk);
+void objc2_block_record_main_hop_tag(const char *tag);
+void objc2_block_record_affinity_violation(const char *tag);
 void objc2_block_main_hop(void *block, void *pkt, void (*run)(void *block, void *pkt));
 void *objc2_hop_alloc(int64_t size);
 void objc2_hop_free(void *p);
@@ -1261,6 +1264,10 @@ void objc2_CVOpenGLESTextureCacheFlush(void *texture_cache, int64_t options) {
 
 ///|
 static int32_t objc2_cv_blk_i32_of_oCVDisplayLink_ptr_ptr_u64_ptr_invoke(void *objc2_blk, void * a0, void * a1, void * a2, uint64_t a3, void * a4) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_cv_blk_i32_of_oCVDisplayLink_ptr_ptr_u64_ptr");
+    return 0;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);

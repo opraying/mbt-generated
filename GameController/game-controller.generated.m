@@ -237,6 +237,9 @@ void *objc2_take_out_id(int32_t idx);
 double objc2_lane_f64(int32_t idx);
 int64_t objc2_lane_i64(int32_t idx);
 int32_t objc2_is_main_thread(void);
+int32_t objc2_blk_is_any_thread(const void *blk);
+void objc2_block_record_main_hop_tag(const char *tag);
+void objc2_block_record_affinity_violation(const char *tag);
 void objc2_block_main_hop(void *block, void *pkt, void (*run)(void *block, void *pkt));
 void *objc2_hop_alloc(int64_t size);
 void objc2_hop_free(void *p);
@@ -718,7 +721,7 @@ void *objc2_NSDataFromGCMicroGamepadSnapShotDataV100(void) {
 }
 
 ///|
-static void objc2_game_controller_blk_v_of_id_id_f32_invoke(void *objc2_blk, void * a0, void * a1, float a2) {
+static void objc2_game_controller_blk_v_of_id_id_f32_call(void *objc2_blk, void * a0, void * a1, float a2) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -730,6 +733,38 @@ static void objc2_game_controller_blk_v_of_id_id_f32_invoke(void *objc2_blk, voi
     ((void (*)(void *, void *, void *, double))b->call)(objc2_cl, objc2_wrap_returned(a0, 5 /* OBJC2_FAMILY_OTHER */), objc2_wrap_returned(a1, 5 /* OBJC2_FAMILY_OTHER */), (double)a2);
     objc2_block_closure_decref(objc2_cl);
   }
+}
+
+struct objc2_game_controller_blk_v_of_id_id_f32_pkt {
+  void * a0;
+  void * a1;
+  float a2;
+};
+
+static void objc2_game_controller_blk_v_of_id_id_f32_run(void *objc2_blk, void *objc2_p) {
+  struct objc2_game_controller_blk_v_of_id_id_f32_pkt *k = (struct objc2_game_controller_blk_v_of_id_id_f32_pkt *)objc2_p;
+  if (objc2_blk != 0) {
+    objc2_game_controller_blk_v_of_id_id_f32_call(objc2_blk, k->a0, k->a1, k->a2);
+  }
+  objc2_hop_release(k->a0);
+  objc2_hop_release(k->a1);
+  objc2_hop_free(k);
+}
+
+static void objc2_game_controller_blk_v_of_id_id_f32_invoke(void *objc2_blk, void * a0, void * a1, float a2) {
+  if (objc2_is_main_thread() != 0 || (objc2_blk != 0 && objc2_blk_is_any_thread(objc2_blk) != 0)) {
+    objc2_game_controller_blk_v_of_id_id_f32_call(objc2_blk, a0, a1, a2);
+    return;
+  }
+  objc2_block_record_main_hop_tag("objc2_game_controller_blk_v_of_id_id_f32");
+  struct objc2_game_controller_blk_v_of_id_id_f32_pkt *k = (struct objc2_game_controller_blk_v_of_id_id_f32_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_game_controller_blk_v_of_id_id_f32_pkt));
+  if (k == 0) {
+    return;
+  }
+  k->a0 = objc2_hop_retain(a0);
+  k->a1 = objc2_hop_retain(a1);
+  k->a2 = a2;
+  objc2_block_main_hop(objc2_blk, k, objc2_game_controller_blk_v_of_id_id_f32_run);
 }
 
 static struct objc2_gen_block_desc objc2_game_controller_blk_v_of_id_id_f32_desc = {
@@ -744,7 +779,7 @@ MOONBIT_FFI_EXPORT void *objc2_game_controller_blk_v_of_id_id_f32(void *call, vo
 }
 
 ///|
-static void objc2_game_controller_blk_v_of_id_id_bool_invoke(void *objc2_blk, void * a0, void * a1, objc2_BOOL a2) {
+static void objc2_game_controller_blk_v_of_id_id_bool_call(void *objc2_blk, void * a0, void * a1, objc2_BOOL a2) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -756,6 +791,38 @@ static void objc2_game_controller_blk_v_of_id_id_bool_invoke(void *objc2_blk, vo
     ((void (*)(void *, void *, void *, int32_t))b->call)(objc2_cl, objc2_wrap_returned(a0, 5 /* OBJC2_FAMILY_OTHER */), objc2_wrap_returned(a1, 5 /* OBJC2_FAMILY_OTHER */), (int32_t)(a2 != 0));
     objc2_block_closure_decref(objc2_cl);
   }
+}
+
+struct objc2_game_controller_blk_v_of_id_id_bool_pkt {
+  void * a0;
+  void * a1;
+  objc2_BOOL a2;
+};
+
+static void objc2_game_controller_blk_v_of_id_id_bool_run(void *objc2_blk, void *objc2_p) {
+  struct objc2_game_controller_blk_v_of_id_id_bool_pkt *k = (struct objc2_game_controller_blk_v_of_id_id_bool_pkt *)objc2_p;
+  if (objc2_blk != 0) {
+    objc2_game_controller_blk_v_of_id_id_bool_call(objc2_blk, k->a0, k->a1, k->a2);
+  }
+  objc2_hop_release(k->a0);
+  objc2_hop_release(k->a1);
+  objc2_hop_free(k);
+}
+
+static void objc2_game_controller_blk_v_of_id_id_bool_invoke(void *objc2_blk, void * a0, void * a1, objc2_BOOL a2) {
+  if (objc2_is_main_thread() != 0 || (objc2_blk != 0 && objc2_blk_is_any_thread(objc2_blk) != 0)) {
+    objc2_game_controller_blk_v_of_id_id_bool_call(objc2_blk, a0, a1, a2);
+    return;
+  }
+  objc2_block_record_main_hop_tag("objc2_game_controller_blk_v_of_id_id_bool");
+  struct objc2_game_controller_blk_v_of_id_id_bool_pkt *k = (struct objc2_game_controller_blk_v_of_id_id_bool_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_game_controller_blk_v_of_id_id_bool_pkt));
+  if (k == 0) {
+    return;
+  }
+  k->a0 = objc2_hop_retain(a0);
+  k->a1 = objc2_hop_retain(a1);
+  k->a2 = a2;
+  objc2_block_main_hop(objc2_blk, k, objc2_game_controller_blk_v_of_id_id_bool_run);
 }
 
 static struct objc2_gen_block_desc objc2_game_controller_blk_v_of_id_id_bool_desc = {
@@ -770,7 +837,7 @@ MOONBIT_FFI_EXPORT void *objc2_game_controller_blk_v_of_id_id_bool(void *call, v
 }
 
 ///|
-static void objc2_game_controller_blk_v_of_id_id_i64_invoke(void *objc2_blk, void * a0, void * a1, int64_t a2) {
+static void objc2_game_controller_blk_v_of_id_id_i64_call(void *objc2_blk, void * a0, void * a1, int64_t a2) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -782,6 +849,38 @@ static void objc2_game_controller_blk_v_of_id_id_i64_invoke(void *objc2_blk, voi
     ((void (*)(void *, void *, void *, int64_t))b->call)(objc2_cl, objc2_wrap_returned(a0, 5 /* OBJC2_FAMILY_OTHER */), objc2_wrap_returned(a1, 5 /* OBJC2_FAMILY_OTHER */), a2);
     objc2_block_closure_decref(objc2_cl);
   }
+}
+
+struct objc2_game_controller_blk_v_of_id_id_i64_pkt {
+  void * a0;
+  void * a1;
+  int64_t a2;
+};
+
+static void objc2_game_controller_blk_v_of_id_id_i64_run(void *objc2_blk, void *objc2_p) {
+  struct objc2_game_controller_blk_v_of_id_id_i64_pkt *k = (struct objc2_game_controller_blk_v_of_id_id_i64_pkt *)objc2_p;
+  if (objc2_blk != 0) {
+    objc2_game_controller_blk_v_of_id_id_i64_call(objc2_blk, k->a0, k->a1, k->a2);
+  }
+  objc2_hop_release(k->a0);
+  objc2_hop_release(k->a1);
+  objc2_hop_free(k);
+}
+
+static void objc2_game_controller_blk_v_of_id_id_i64_invoke(void *objc2_blk, void * a0, void * a1, int64_t a2) {
+  if (objc2_is_main_thread() != 0 || (objc2_blk != 0 && objc2_blk_is_any_thread(objc2_blk) != 0)) {
+    objc2_game_controller_blk_v_of_id_id_i64_call(objc2_blk, a0, a1, a2);
+    return;
+  }
+  objc2_block_record_main_hop_tag("objc2_game_controller_blk_v_of_id_id_i64");
+  struct objc2_game_controller_blk_v_of_id_id_i64_pkt *k = (struct objc2_game_controller_blk_v_of_id_id_i64_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_game_controller_blk_v_of_id_id_i64_pkt));
+  if (k == 0) {
+    return;
+  }
+  k->a0 = objc2_hop_retain(a0);
+  k->a1 = objc2_hop_retain(a1);
+  k->a2 = a2;
+  objc2_block_main_hop(objc2_blk, k, objc2_game_controller_blk_v_of_id_id_i64_run);
 }
 
 static struct objc2_gen_block_desc objc2_game_controller_blk_v_of_id_id_i64_desc = {
@@ -796,7 +895,7 @@ MOONBIT_FFI_EXPORT void *objc2_game_controller_blk_v_of_id_id_i64(void *call, vo
 }
 
 ///|
-static void objc2_game_controller_blk_v_of_id_id_sGCPoint2_invoke(void *objc2_blk, void * a0, void * a1, objc2_struct_GCPoint2 a2) {
+static void objc2_game_controller_blk_v_of_id_id_sGCPoint2_call(void *objc2_blk, void * a0, void * a1, objc2_struct_GCPoint2 a2) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -808,6 +907,38 @@ static void objc2_game_controller_blk_v_of_id_id_sGCPoint2_invoke(void *objc2_bl
     ((void (*)(void *, void *, void *, double, double))b->call)(objc2_cl, objc2_wrap_returned(a0, 5 /* OBJC2_FAMILY_OTHER */), objc2_wrap_returned(a1, 5 /* OBJC2_FAMILY_OTHER */), (double)a2.x, (double)a2.y);
     objc2_block_closure_decref(objc2_cl);
   }
+}
+
+struct objc2_game_controller_blk_v_of_id_id_sGCPoint2_pkt {
+  void * a0;
+  void * a1;
+  objc2_struct_GCPoint2 a2;
+};
+
+static void objc2_game_controller_blk_v_of_id_id_sGCPoint2_run(void *objc2_blk, void *objc2_p) {
+  struct objc2_game_controller_blk_v_of_id_id_sGCPoint2_pkt *k = (struct objc2_game_controller_blk_v_of_id_id_sGCPoint2_pkt *)objc2_p;
+  if (objc2_blk != 0) {
+    objc2_game_controller_blk_v_of_id_id_sGCPoint2_call(objc2_blk, k->a0, k->a1, k->a2);
+  }
+  objc2_hop_release(k->a0);
+  objc2_hop_release(k->a1);
+  objc2_hop_free(k);
+}
+
+static void objc2_game_controller_blk_v_of_id_id_sGCPoint2_invoke(void *objc2_blk, void * a0, void * a1, objc2_struct_GCPoint2 a2) {
+  if (objc2_is_main_thread() != 0 || (objc2_blk != 0 && objc2_blk_is_any_thread(objc2_blk) != 0)) {
+    objc2_game_controller_blk_v_of_id_id_sGCPoint2_call(objc2_blk, a0, a1, a2);
+    return;
+  }
+  objc2_block_record_main_hop_tag("objc2_game_controller_blk_v_of_id_id_sGCPoint2");
+  struct objc2_game_controller_blk_v_of_id_id_sGCPoint2_pkt *k = (struct objc2_game_controller_blk_v_of_id_id_sGCPoint2_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_game_controller_blk_v_of_id_id_sGCPoint2_pkt));
+  if (k == 0) {
+    return;
+  }
+  k->a0 = objc2_hop_retain(a0);
+  k->a1 = objc2_hop_retain(a1);
+  k->a2 = a2;
+  objc2_block_main_hop(objc2_blk, k, objc2_game_controller_blk_v_of_id_id_sGCPoint2_run);
 }
 
 static struct objc2_gen_block_desc objc2_game_controller_blk_v_of_id_id_sGCPoint2_desc = {
@@ -822,7 +953,7 @@ MOONBIT_FFI_EXPORT void *objc2_game_controller_blk_v_of_id_id_sGCPoint2(void *ca
 }
 
 ///|
-static void objc2_game_controller_blk_v_of_id_f32_invoke(void *objc2_blk, void * a0, float a1) {
+static void objc2_game_controller_blk_v_of_id_f32_call(void *objc2_blk, void * a0, float a1) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -834,6 +965,35 @@ static void objc2_game_controller_blk_v_of_id_f32_invoke(void *objc2_blk, void *
     ((void (*)(void *, void *, double))b->call)(objc2_cl, objc2_wrap_returned(a0, 5 /* OBJC2_FAMILY_OTHER */), (double)a1);
     objc2_block_closure_decref(objc2_cl);
   }
+}
+
+struct objc2_game_controller_blk_v_of_id_f32_pkt {
+  void * a0;
+  float a1;
+};
+
+static void objc2_game_controller_blk_v_of_id_f32_run(void *objc2_blk, void *objc2_p) {
+  struct objc2_game_controller_blk_v_of_id_f32_pkt *k = (struct objc2_game_controller_blk_v_of_id_f32_pkt *)objc2_p;
+  if (objc2_blk != 0) {
+    objc2_game_controller_blk_v_of_id_f32_call(objc2_blk, k->a0, k->a1);
+  }
+  objc2_hop_release(k->a0);
+  objc2_hop_free(k);
+}
+
+static void objc2_game_controller_blk_v_of_id_f32_invoke(void *objc2_blk, void * a0, float a1) {
+  if (objc2_is_main_thread() != 0 || (objc2_blk != 0 && objc2_blk_is_any_thread(objc2_blk) != 0)) {
+    objc2_game_controller_blk_v_of_id_f32_call(objc2_blk, a0, a1);
+    return;
+  }
+  objc2_block_record_main_hop_tag("objc2_game_controller_blk_v_of_id_f32");
+  struct objc2_game_controller_blk_v_of_id_f32_pkt *k = (struct objc2_game_controller_blk_v_of_id_f32_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_game_controller_blk_v_of_id_f32_pkt));
+  if (k == 0) {
+    return;
+  }
+  k->a0 = objc2_hop_retain(a0);
+  k->a1 = a1;
+  objc2_block_main_hop(objc2_blk, k, objc2_game_controller_blk_v_of_id_f32_run);
 }
 
 static struct objc2_gen_block_desc objc2_game_controller_blk_v_of_id_f32_desc = {
@@ -848,7 +1008,7 @@ MOONBIT_FFI_EXPORT void *objc2_game_controller_blk_v_of_id_f32(void *call, void 
 }
 
 ///|
-static void objc2_game_controller_blk_v_of_id_f32_bool_invoke(void *objc2_blk, void * a0, float a1, objc2_BOOL a2) {
+static void objc2_game_controller_blk_v_of_id_f32_bool_call(void *objc2_blk, void * a0, float a1, objc2_BOOL a2) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -860,6 +1020,37 @@ static void objc2_game_controller_blk_v_of_id_f32_bool_invoke(void *objc2_blk, v
     ((void (*)(void *, void *, double, int32_t))b->call)(objc2_cl, objc2_wrap_returned(a0, 5 /* OBJC2_FAMILY_OTHER */), (double)a1, (int32_t)(a2 != 0));
     objc2_block_closure_decref(objc2_cl);
   }
+}
+
+struct objc2_game_controller_blk_v_of_id_f32_bool_pkt {
+  void * a0;
+  float a1;
+  objc2_BOOL a2;
+};
+
+static void objc2_game_controller_blk_v_of_id_f32_bool_run(void *objc2_blk, void *objc2_p) {
+  struct objc2_game_controller_blk_v_of_id_f32_bool_pkt *k = (struct objc2_game_controller_blk_v_of_id_f32_bool_pkt *)objc2_p;
+  if (objc2_blk != 0) {
+    objc2_game_controller_blk_v_of_id_f32_bool_call(objc2_blk, k->a0, k->a1, k->a2);
+  }
+  objc2_hop_release(k->a0);
+  objc2_hop_free(k);
+}
+
+static void objc2_game_controller_blk_v_of_id_f32_bool_invoke(void *objc2_blk, void * a0, float a1, objc2_BOOL a2) {
+  if (objc2_is_main_thread() != 0 || (objc2_blk != 0 && objc2_blk_is_any_thread(objc2_blk) != 0)) {
+    objc2_game_controller_blk_v_of_id_f32_bool_call(objc2_blk, a0, a1, a2);
+    return;
+  }
+  objc2_block_record_main_hop_tag("objc2_game_controller_blk_v_of_id_f32_bool");
+  struct objc2_game_controller_blk_v_of_id_f32_bool_pkt *k = (struct objc2_game_controller_blk_v_of_id_f32_bool_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_game_controller_blk_v_of_id_f32_bool_pkt));
+  if (k == 0) {
+    return;
+  }
+  k->a0 = objc2_hop_retain(a0);
+  k->a1 = a1;
+  k->a2 = a2;
+  objc2_block_main_hop(objc2_blk, k, objc2_game_controller_blk_v_of_id_f32_bool_run);
 }
 
 static struct objc2_gen_block_desc objc2_game_controller_blk_v_of_id_f32_bool_desc = {
@@ -874,7 +1065,7 @@ MOONBIT_FFI_EXPORT void *objc2_game_controller_blk_v_of_id_f32_bool(void *call, 
 }
 
 ///|
-static void objc2_game_controller_blk_v_of_id_f32_bool_bool_invoke(void *objc2_blk, void * a0, float a1, objc2_BOOL a2, objc2_BOOL a3) {
+static void objc2_game_controller_blk_v_of_id_f32_bool_bool_call(void *objc2_blk, void * a0, float a1, objc2_BOOL a2, objc2_BOOL a3) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -886,6 +1077,39 @@ static void objc2_game_controller_blk_v_of_id_f32_bool_bool_invoke(void *objc2_b
     ((void (*)(void *, void *, double, int32_t, int32_t))b->call)(objc2_cl, objc2_wrap_returned(a0, 5 /* OBJC2_FAMILY_OTHER */), (double)a1, (int32_t)(a2 != 0), (int32_t)(a3 != 0));
     objc2_block_closure_decref(objc2_cl);
   }
+}
+
+struct objc2_game_controller_blk_v_of_id_f32_bool_bool_pkt {
+  void * a0;
+  float a1;
+  objc2_BOOL a2;
+  objc2_BOOL a3;
+};
+
+static void objc2_game_controller_blk_v_of_id_f32_bool_bool_run(void *objc2_blk, void *objc2_p) {
+  struct objc2_game_controller_blk_v_of_id_f32_bool_bool_pkt *k = (struct objc2_game_controller_blk_v_of_id_f32_bool_bool_pkt *)objc2_p;
+  if (objc2_blk != 0) {
+    objc2_game_controller_blk_v_of_id_f32_bool_bool_call(objc2_blk, k->a0, k->a1, k->a2, k->a3);
+  }
+  objc2_hop_release(k->a0);
+  objc2_hop_free(k);
+}
+
+static void objc2_game_controller_blk_v_of_id_f32_bool_bool_invoke(void *objc2_blk, void * a0, float a1, objc2_BOOL a2, objc2_BOOL a3) {
+  if (objc2_is_main_thread() != 0 || (objc2_blk != 0 && objc2_blk_is_any_thread(objc2_blk) != 0)) {
+    objc2_game_controller_blk_v_of_id_f32_bool_bool_call(objc2_blk, a0, a1, a2, a3);
+    return;
+  }
+  objc2_block_record_main_hop_tag("objc2_game_controller_blk_v_of_id_f32_bool_bool");
+  struct objc2_game_controller_blk_v_of_id_f32_bool_bool_pkt *k = (struct objc2_game_controller_blk_v_of_id_f32_bool_bool_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_game_controller_blk_v_of_id_f32_bool_bool_pkt));
+  if (k == 0) {
+    return;
+  }
+  k->a0 = objc2_hop_retain(a0);
+  k->a1 = a1;
+  k->a2 = a2;
+  k->a3 = a3;
+  objc2_block_main_hop(objc2_blk, k, objc2_game_controller_blk_v_of_id_f32_bool_bool_run);
 }
 
 static struct objc2_gen_block_desc objc2_game_controller_blk_v_of_id_f32_bool_bool_desc = {
@@ -900,7 +1124,7 @@ MOONBIT_FFI_EXPORT void *objc2_game_controller_blk_v_of_id_f32_bool_bool(void *c
 }
 
 ///|
-static void objc2_game_controller_blk_v_of_id_f32_f32_invoke(void *objc2_blk, void * a0, float a1, float a2) {
+static void objc2_game_controller_blk_v_of_id_f32_f32_call(void *objc2_blk, void * a0, float a1, float a2) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -912,6 +1136,37 @@ static void objc2_game_controller_blk_v_of_id_f32_f32_invoke(void *objc2_blk, vo
     ((void (*)(void *, void *, double, double))b->call)(objc2_cl, objc2_wrap_returned(a0, 5 /* OBJC2_FAMILY_OTHER */), (double)a1, (double)a2);
     objc2_block_closure_decref(objc2_cl);
   }
+}
+
+struct objc2_game_controller_blk_v_of_id_f32_f32_pkt {
+  void * a0;
+  float a1;
+  float a2;
+};
+
+static void objc2_game_controller_blk_v_of_id_f32_f32_run(void *objc2_blk, void *objc2_p) {
+  struct objc2_game_controller_blk_v_of_id_f32_f32_pkt *k = (struct objc2_game_controller_blk_v_of_id_f32_f32_pkt *)objc2_p;
+  if (objc2_blk != 0) {
+    objc2_game_controller_blk_v_of_id_f32_f32_call(objc2_blk, k->a0, k->a1, k->a2);
+  }
+  objc2_hop_release(k->a0);
+  objc2_hop_free(k);
+}
+
+static void objc2_game_controller_blk_v_of_id_f32_f32_invoke(void *objc2_blk, void * a0, float a1, float a2) {
+  if (objc2_is_main_thread() != 0 || (objc2_blk != 0 && objc2_blk_is_any_thread(objc2_blk) != 0)) {
+    objc2_game_controller_blk_v_of_id_f32_f32_call(objc2_blk, a0, a1, a2);
+    return;
+  }
+  objc2_block_record_main_hop_tag("objc2_game_controller_blk_v_of_id_f32_f32");
+  struct objc2_game_controller_blk_v_of_id_f32_f32_pkt *k = (struct objc2_game_controller_blk_v_of_id_f32_f32_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_game_controller_blk_v_of_id_f32_f32_pkt));
+  if (k == 0) {
+    return;
+  }
+  k->a0 = objc2_hop_retain(a0);
+  k->a1 = a1;
+  k->a2 = a2;
+  objc2_block_main_hop(objc2_blk, k, objc2_game_controller_blk_v_of_id_f32_f32_run);
 }
 
 static struct objc2_gen_block_desc objc2_game_controller_blk_v_of_id_f32_f32_desc = {
@@ -926,7 +1181,7 @@ MOONBIT_FFI_EXPORT void *objc2_game_controller_blk_v_of_id_f32_f32(void *call, v
 }
 
 ///|
-static void objc2_game_controller_blk_v_of_id_f32_f32_f32_bool_invoke(void *objc2_blk, void * a0, float a1, float a2, float a3, objc2_BOOL a4) {
+static void objc2_game_controller_blk_v_of_id_f32_f32_f32_bool_call(void *objc2_blk, void * a0, float a1, float a2, float a3, objc2_BOOL a4) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -938,6 +1193,41 @@ static void objc2_game_controller_blk_v_of_id_f32_f32_f32_bool_invoke(void *objc
     ((void (*)(void *, void *, double, double, double, int32_t))b->call)(objc2_cl, objc2_wrap_returned(a0, 5 /* OBJC2_FAMILY_OTHER */), (double)a1, (double)a2, (double)a3, (int32_t)(a4 != 0));
     objc2_block_closure_decref(objc2_cl);
   }
+}
+
+struct objc2_game_controller_blk_v_of_id_f32_f32_f32_bool_pkt {
+  void * a0;
+  float a1;
+  float a2;
+  float a3;
+  objc2_BOOL a4;
+};
+
+static void objc2_game_controller_blk_v_of_id_f32_f32_f32_bool_run(void *objc2_blk, void *objc2_p) {
+  struct objc2_game_controller_blk_v_of_id_f32_f32_f32_bool_pkt *k = (struct objc2_game_controller_blk_v_of_id_f32_f32_f32_bool_pkt *)objc2_p;
+  if (objc2_blk != 0) {
+    objc2_game_controller_blk_v_of_id_f32_f32_f32_bool_call(objc2_blk, k->a0, k->a1, k->a2, k->a3, k->a4);
+  }
+  objc2_hop_release(k->a0);
+  objc2_hop_free(k);
+}
+
+static void objc2_game_controller_blk_v_of_id_f32_f32_f32_bool_invoke(void *objc2_blk, void * a0, float a1, float a2, float a3, objc2_BOOL a4) {
+  if (objc2_is_main_thread() != 0 || (objc2_blk != 0 && objc2_blk_is_any_thread(objc2_blk) != 0)) {
+    objc2_game_controller_blk_v_of_id_f32_f32_f32_bool_call(objc2_blk, a0, a1, a2, a3, a4);
+    return;
+  }
+  objc2_block_record_main_hop_tag("objc2_game_controller_blk_v_of_id_f32_f32_f32_bool");
+  struct objc2_game_controller_blk_v_of_id_f32_f32_f32_bool_pkt *k = (struct objc2_game_controller_blk_v_of_id_f32_f32_f32_bool_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_game_controller_blk_v_of_id_f32_f32_f32_bool_pkt));
+  if (k == 0) {
+    return;
+  }
+  k->a0 = objc2_hop_retain(a0);
+  k->a1 = a1;
+  k->a2 = a2;
+  k->a3 = a3;
+  k->a4 = a4;
+  objc2_block_main_hop(objc2_blk, k, objc2_game_controller_blk_v_of_id_f32_f32_f32_bool_run);
 }
 
 static struct objc2_gen_block_desc objc2_game_controller_blk_v_of_id_f32_f32_f32_bool_desc = {
@@ -952,7 +1242,7 @@ MOONBIT_FFI_EXPORT void *objc2_game_controller_blk_v_of_id_f32_f32_f32_bool(void
 }
 
 ///|
-static void objc2_game_controller_blk_v_of_id_id_i64_bool_invoke(void *objc2_blk, void * a0, void * a1, int64_t a2, objc2_BOOL a3) {
+static void objc2_game_controller_blk_v_of_id_id_i64_bool_call(void *objc2_blk, void * a0, void * a1, int64_t a2, objc2_BOOL a3) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -964,6 +1254,40 @@ static void objc2_game_controller_blk_v_of_id_id_i64_bool_invoke(void *objc2_blk
     ((void (*)(void *, void *, void *, int64_t, int32_t))b->call)(objc2_cl, objc2_wrap_returned(a0, 5 /* OBJC2_FAMILY_OTHER */), objc2_wrap_returned(a1, 5 /* OBJC2_FAMILY_OTHER */), a2, (int32_t)(a3 != 0));
     objc2_block_closure_decref(objc2_cl);
   }
+}
+
+struct objc2_game_controller_blk_v_of_id_id_i64_bool_pkt {
+  void * a0;
+  void * a1;
+  int64_t a2;
+  objc2_BOOL a3;
+};
+
+static void objc2_game_controller_blk_v_of_id_id_i64_bool_run(void *objc2_blk, void *objc2_p) {
+  struct objc2_game_controller_blk_v_of_id_id_i64_bool_pkt *k = (struct objc2_game_controller_blk_v_of_id_id_i64_bool_pkt *)objc2_p;
+  if (objc2_blk != 0) {
+    objc2_game_controller_blk_v_of_id_id_i64_bool_call(objc2_blk, k->a0, k->a1, k->a2, k->a3);
+  }
+  objc2_hop_release(k->a0);
+  objc2_hop_release(k->a1);
+  objc2_hop_free(k);
+}
+
+static void objc2_game_controller_blk_v_of_id_id_i64_bool_invoke(void *objc2_blk, void * a0, void * a1, int64_t a2, objc2_BOOL a3) {
+  if (objc2_is_main_thread() != 0 || (objc2_blk != 0 && objc2_blk_is_any_thread(objc2_blk) != 0)) {
+    objc2_game_controller_blk_v_of_id_id_i64_bool_call(objc2_blk, a0, a1, a2, a3);
+    return;
+  }
+  objc2_block_record_main_hop_tag("objc2_game_controller_blk_v_of_id_id_i64_bool");
+  struct objc2_game_controller_blk_v_of_id_id_i64_bool_pkt *k = (struct objc2_game_controller_blk_v_of_id_id_i64_bool_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_game_controller_blk_v_of_id_id_i64_bool_pkt));
+  if (k == 0) {
+    return;
+  }
+  k->a0 = objc2_hop_retain(a0);
+  k->a1 = objc2_hop_retain(a1);
+  k->a2 = a2;
+  k->a3 = a3;
+  objc2_block_main_hop(objc2_blk, k, objc2_game_controller_blk_v_of_id_id_i64_bool_run);
 }
 
 static struct objc2_gen_block_desc objc2_game_controller_blk_v_of_id_id_i64_bool_desc = {

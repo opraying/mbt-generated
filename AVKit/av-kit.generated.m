@@ -223,6 +223,9 @@ void *objc2_take_out_id(int32_t idx);
 double objc2_lane_f64(int32_t idx);
 int64_t objc2_lane_i64(int32_t idx);
 int32_t objc2_is_main_thread(void);
+int32_t objc2_blk_is_any_thread(const void *blk);
+void objc2_block_record_main_hop_tag(const char *tag);
+void objc2_block_record_affinity_violation(const char *tag);
 void objc2_block_main_hop(void *block, void *pkt, void (*run)(void *block, void *pkt));
 void *objc2_hop_alloc(int64_t size);
 void objc2_hop_free(void *p);
@@ -1203,7 +1206,7 @@ void *objc2_AVInterfaceMetadata_initWithAudioOnly_presentationSize_title_subtitl
 }
 
 ///|
-static void objc2_av_kit_blk_v_of_bool_i64_invoke(void *objc2_blk, objc2_BOOL a0, int64_t a1) {
+static void objc2_av_kit_blk_v_of_bool_i64_call(void *objc2_blk, objc2_BOOL a0, int64_t a1) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -1215,6 +1218,34 @@ static void objc2_av_kit_blk_v_of_bool_i64_invoke(void *objc2_blk, objc2_BOOL a0
     ((void (*)(void *, int32_t, int64_t))b->call)(objc2_cl, (int32_t)(a0 != 0), a1);
     objc2_block_closure_decref(objc2_cl);
   }
+}
+
+struct objc2_av_kit_blk_v_of_bool_i64_pkt {
+  objc2_BOOL a0;
+  int64_t a1;
+};
+
+static void objc2_av_kit_blk_v_of_bool_i64_run(void *objc2_blk, void *objc2_p) {
+  struct objc2_av_kit_blk_v_of_bool_i64_pkt *k = (struct objc2_av_kit_blk_v_of_bool_i64_pkt *)objc2_p;
+  if (objc2_blk != 0) {
+    objc2_av_kit_blk_v_of_bool_i64_call(objc2_blk, k->a0, k->a1);
+  }
+  objc2_hop_free(k);
+}
+
+static void objc2_av_kit_blk_v_of_bool_i64_invoke(void *objc2_blk, objc2_BOOL a0, int64_t a1) {
+  if (objc2_is_main_thread() != 0 || (objc2_blk != 0 && objc2_blk_is_any_thread(objc2_blk) != 0)) {
+    objc2_av_kit_blk_v_of_bool_i64_call(objc2_blk, a0, a1);
+    return;
+  }
+  objc2_block_record_main_hop_tag("objc2_av_kit_blk_v_of_bool_i64");
+  struct objc2_av_kit_blk_v_of_bool_i64_pkt *k = (struct objc2_av_kit_blk_v_of_bool_i64_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_av_kit_blk_v_of_bool_i64_pkt));
+  if (k == 0) {
+    return;
+  }
+  k->a0 = a0;
+  k->a1 = a1;
+  objc2_block_main_hop(objc2_blk, k, objc2_av_kit_blk_v_of_bool_i64_run);
 }
 
 static struct objc2_gen_block_desc objc2_av_kit_blk_v_of_bool_i64_desc = {
@@ -1261,6 +1292,7 @@ static void objc2_av_kit_blk_main_v_of_bool_i64_invoke(void *objc2_blk, objc2_BO
     objc2_av_kit_blk_main_v_of_bool_i64_call(objc2_blk, a0, a1);
     return;
   }
+  objc2_block_record_main_hop_tag("objc2_av_kit_blk_main_v_of_bool_i64");
   struct objc2_av_kit_blk_main_v_of_bool_i64_pkt *k = (struct objc2_av_kit_blk_main_v_of_bool_i64_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_av_kit_blk_main_v_of_bool_i64_pkt));
   if (k == 0) {
     return;

@@ -294,6 +294,9 @@ void *objc2_take_out_id(int32_t idx);
 double objc2_lane_f64(int32_t idx);
 int64_t objc2_lane_i64(int32_t idx);
 int32_t objc2_is_main_thread(void);
+int32_t objc2_blk_is_any_thread(const void *blk);
+void objc2_block_record_main_hop_tag(const char *tag);
+void objc2_block_record_affinity_violation(const char *tag);
 void objc2_block_main_hop(void *block, void *pkt, void (*run)(void *block, void *pkt));
 void *objc2_hop_alloc(int64_t size);
 void objc2_hop_free(void *p);
@@ -29909,6 +29912,10 @@ void *objc2_UIWritingToolsCoordinatorTextAnimationDebugDescription(int64_t anima
 
 ///|
 static void objc2_ui_kit_blk_v_of_id_id_id_stop_invoke(void *objc2_blk, void * a0, void * a1, void * a2, objc2_BOOL *objc2_stop) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_ui_kit_blk_v_of_id_id_id_stop");
+    return;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -29939,6 +29946,10 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_v_of_id_id_id_stop(void *call, void *c
 
 ///|
 static void objc2_ui_kit_blk_v_of_f64_id_bool_stop_invoke(void *objc2_blk, double a0, void * a1, objc2_BOOL a2, objc2_BOOL *objc2_stop) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_ui_kit_blk_v_of_f64_id_bool_stop");
+    return;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -29969,6 +29980,10 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_v_of_f64_id_bool_stop(void *call, void
 
 ///|
 static void objc2_ui_kit_blk_v_of_id_stop_invoke(void *objc2_blk, void * a0, objc2_BOOL *objc2_stop) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_ui_kit_blk_v_of_id_stop");
+    return;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -29999,6 +30014,10 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_v_of_id_stop(void *call, void *closure
 
 ///|
 static objc2_BOOL objc2_ui_kit_blk_bool_of_id_id_id_invoke(void *objc2_blk, void * a0, void * a1, void * a2) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_ui_kit_blk_bool_of_id_id_id");
+    return 0;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30027,6 +30046,10 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_bool_of_id_id_id(void *call, void *clo
 
 ///|
 static objc2_BOOL objc2_ui_kit_blk_bool_of_id_sCGRect_f64_id_invoke(void *objc2_blk, void * a0, objc2_struct_CGRect a1, double a2, void * a3) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_ui_kit_blk_bool_of_id_sCGRect_f64_id");
+    return 0;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30055,6 +30078,10 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_bool_of_id_sCGRect_f64_id(void *call, 
 
 ///|
 static void objc2_ui_kit_blk_v_of_sCGRect_sCGRect_id_s_NSRange_stop_invoke(void *objc2_blk, objc2_struct_CGRect a0, objc2_struct_CGRect a1, void * a2, objc2_struct__NSRange a3, objc2_BOOL *objc2_stop) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_ui_kit_blk_v_of_sCGRect_sCGRect_id_s_NSRange_stop");
+    return;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30085,6 +30112,10 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_v_of_sCGRect_sCGRect_id_s_NSRange_stop
 
 ///|
 static void objc2_ui_kit_blk_v_of_sCGRect_stop_invoke(void *objc2_blk, objc2_struct_CGRect a0, objc2_BOOL *objc2_stop) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_ui_kit_blk_v_of_sCGRect_stop");
+    return;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30115,6 +30146,10 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_v_of_sCGRect_stop(void *call, void *cl
 
 ///|
 static uint64_t objc2_ui_kit_blk_u64_of_void_invoke(void *objc2_blk) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_ui_kit_blk_u64_of_void");
+    return 0;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30143,6 +30178,11 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_u64_of_void(void *call, void *closure)
 
 ///|
 static objc2_struct_CGPoint objc2_ui_kit_blk_sCGPoint_of_void_invoke(void *objc2_blk) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_ui_kit_blk_sCGPoint_of_void");
+    objc2_struct_CGPoint objc2_zero_ = {0};
+    return objc2_zero_;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30173,6 +30213,11 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_sCGPoint_of_void(void *call, void *clo
 
 ///|
 static objc2_struct_CGRect objc2_ui_kit_blk_sCGRect_of_void_invoke(void *objc2_blk) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_ui_kit_blk_sCGRect_of_void");
+    objc2_struct_CGRect objc2_zero_ = {0};
+    return objc2_zero_;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30235,6 +30280,7 @@ static void objc2_ui_kit_blk_main_v_of_u64_invoke(void *objc2_blk, uint64_t a0) 
     objc2_ui_kit_blk_main_v_of_u64_call(objc2_blk, a0);
     return;
   }
+  objc2_block_record_main_hop_tag("objc2_ui_kit_blk_main_v_of_u64");
   struct objc2_ui_kit_blk_main_v_of_u64_pkt *k = (struct objc2_ui_kit_blk_main_v_of_u64_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_ui_kit_blk_main_v_of_u64_pkt));
   if (k == 0) {
     return;
@@ -30256,6 +30302,10 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_main_v_of_u64(void *call, void *closur
 
 ///|
 static void * objc2_ui_kit_blk_id_of_id_id_id_invoke(void *objc2_blk, void * a0, void * a1, void * a2) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_ui_kit_blk_id_of_id_id_id");
+    return 0;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30285,7 +30335,7 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_id_of_id_id_id(void *call, void *closu
 }
 
 ///|
-static void objc2_ui_kit_blk_v_of_bool_bool_invoke(void *objc2_blk, objc2_BOOL a0, objc2_BOOL a1) {
+static void objc2_ui_kit_blk_v_of_bool_bool_call(void *objc2_blk, objc2_BOOL a0, objc2_BOOL a1) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30297,6 +30347,34 @@ static void objc2_ui_kit_blk_v_of_bool_bool_invoke(void *objc2_blk, objc2_BOOL a
     ((void (*)(void *, int32_t, int32_t))b->call)(objc2_cl, (int32_t)(a0 != 0), (int32_t)(a1 != 0));
     objc2_block_closure_decref(objc2_cl);
   }
+}
+
+struct objc2_ui_kit_blk_v_of_bool_bool_pkt {
+  objc2_BOOL a0;
+  objc2_BOOL a1;
+};
+
+static void objc2_ui_kit_blk_v_of_bool_bool_run(void *objc2_blk, void *objc2_p) {
+  struct objc2_ui_kit_blk_v_of_bool_bool_pkt *k = (struct objc2_ui_kit_blk_v_of_bool_bool_pkt *)objc2_p;
+  if (objc2_blk != 0) {
+    objc2_ui_kit_blk_v_of_bool_bool_call(objc2_blk, k->a0, k->a1);
+  }
+  objc2_hop_free(k);
+}
+
+static void objc2_ui_kit_blk_v_of_bool_bool_invoke(void *objc2_blk, objc2_BOOL a0, objc2_BOOL a1) {
+  if (objc2_is_main_thread() != 0 || (objc2_blk != 0 && objc2_blk_is_any_thread(objc2_blk) != 0)) {
+    objc2_ui_kit_blk_v_of_bool_bool_call(objc2_blk, a0, a1);
+    return;
+  }
+  objc2_block_record_main_hop_tag("objc2_ui_kit_blk_v_of_bool_bool");
+  struct objc2_ui_kit_blk_v_of_bool_bool_pkt *k = (struct objc2_ui_kit_blk_v_of_bool_bool_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_ui_kit_blk_v_of_bool_bool_pkt));
+  if (k == 0) {
+    return;
+  }
+  k->a0 = a0;
+  k->a1 = a1;
+  objc2_block_main_hop(objc2_blk, k, objc2_ui_kit_blk_v_of_bool_bool_run);
 }
 
 static struct objc2_gen_block_desc objc2_ui_kit_blk_v_of_bool_bool_desc = {
@@ -30343,6 +30421,7 @@ static void objc2_ui_kit_blk_main_v_of_bool_bool_invoke(void *objc2_blk, objc2_B
     objc2_ui_kit_blk_main_v_of_bool_bool_call(objc2_blk, a0, a1);
     return;
   }
+  objc2_block_record_main_hop_tag("objc2_ui_kit_blk_main_v_of_bool_bool");
   struct objc2_ui_kit_blk_main_v_of_bool_bool_pkt *k = (struct objc2_ui_kit_blk_main_v_of_bool_bool_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_ui_kit_blk_main_v_of_bool_bool_pkt));
   if (k == 0) {
     return;
@@ -30365,6 +30444,10 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_main_v_of_bool_bool(void *call, void *
 
 ///|
 static void * objc2_ui_kit_blk_id_of_i64_id_invoke(void *objc2_blk, int64_t a0, void * a1) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_ui_kit_blk_id_of_i64_id");
+    return 0;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30394,7 +30477,7 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_id_of_i64_id(void *call, void *closure
 }
 
 ///|
-static void objc2_ui_kit_blk_v_of_id_sCGPoint_id_invoke(void *objc2_blk, void * a0, objc2_struct_CGPoint a1, void * a2) {
+static void objc2_ui_kit_blk_v_of_id_sCGPoint_id_call(void *objc2_blk, void * a0, objc2_struct_CGPoint a1, void * a2) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30406,6 +30489,38 @@ static void objc2_ui_kit_blk_v_of_id_sCGPoint_id_invoke(void *objc2_blk, void * 
     ((void (*)(void *, void *, double, double, void *))b->call)(objc2_cl, objc2_wrap_returned(a0, 5 /* OBJC2_FAMILY_OTHER */), (double)a1.f0, (double)a1.f1, objc2_wrap_returned(a2, 5 /* OBJC2_FAMILY_OTHER */));
     objc2_block_closure_decref(objc2_cl);
   }
+}
+
+struct objc2_ui_kit_blk_v_of_id_sCGPoint_id_pkt {
+  void * a0;
+  objc2_struct_CGPoint a1;
+  void * a2;
+};
+
+static void objc2_ui_kit_blk_v_of_id_sCGPoint_id_run(void *objc2_blk, void *objc2_p) {
+  struct objc2_ui_kit_blk_v_of_id_sCGPoint_id_pkt *k = (struct objc2_ui_kit_blk_v_of_id_sCGPoint_id_pkt *)objc2_p;
+  if (objc2_blk != 0) {
+    objc2_ui_kit_blk_v_of_id_sCGPoint_id_call(objc2_blk, k->a0, k->a1, k->a2);
+  }
+  objc2_hop_release(k->a0);
+  objc2_hop_release(k->a2);
+  objc2_hop_free(k);
+}
+
+static void objc2_ui_kit_blk_v_of_id_sCGPoint_id_invoke(void *objc2_blk, void * a0, objc2_struct_CGPoint a1, void * a2) {
+  if (objc2_is_main_thread() != 0 || (objc2_blk != 0 && objc2_blk_is_any_thread(objc2_blk) != 0)) {
+    objc2_ui_kit_blk_v_of_id_sCGPoint_id_call(objc2_blk, a0, a1, a2);
+    return;
+  }
+  objc2_block_record_main_hop_tag("objc2_ui_kit_blk_v_of_id_sCGPoint_id");
+  struct objc2_ui_kit_blk_v_of_id_sCGPoint_id_pkt *k = (struct objc2_ui_kit_blk_v_of_id_sCGPoint_id_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_ui_kit_blk_v_of_id_sCGPoint_id_pkt));
+  if (k == 0) {
+    return;
+  }
+  k->a0 = objc2_hop_retain(a0);
+  k->a1 = a1;
+  k->a2 = objc2_hop_retain(a2);
+  objc2_block_main_hop(objc2_blk, k, objc2_ui_kit_blk_v_of_id_sCGPoint_id_run);
 }
 
 static struct objc2_gen_block_desc objc2_ui_kit_blk_v_of_id_sCGPoint_id_desc = {
@@ -30421,6 +30536,10 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_v_of_id_sCGPoint_id(void *call, void *
 
 ///|
 static uint64_t objc2_ui_kit_blk_u64_of_id_invoke(void *objc2_blk, void * a0) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_ui_kit_blk_u64_of_id");
+    return 0;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30449,6 +30568,10 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_u64_of_id(void *call, void *closure) {
 
 ///|
 static void * objc2_ui_kit_blk_id_of_id_id_invoke(void *objc2_blk, void * a0, void * a1) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_ui_kit_blk_id_of_id_id");
+    return 0;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30479,6 +30602,10 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_id_of_id_id(void *call, void *closure)
 
 ///|
 static void * objc2_ui_kit_blk_id_of_i64_id_sCGSize_invoke(void *objc2_blk, int64_t a0, void * a1, objc2_struct_CGSize a2) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_ui_kit_blk_id_of_i64_id_sCGSize");
+    return 0;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30509,6 +30636,11 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_id_of_i64_id_sCGSize(void *call, void 
 
 ///|
 static objc2_struct_CGVector objc2_ui_kit_blk_sCGVector_of_id_sCGPoint_sCGVector_f64_f64_f64_invoke(void *objc2_blk, void * a0, objc2_struct_CGPoint a1, objc2_struct_CGVector a2, double a3, double a4, double a5) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_ui_kit_blk_sCGVector_of_id_sCGPoint_sCGVector_f64_f64_f64");
+    objc2_struct_CGVector objc2_zero_ = {0};
+    return objc2_zero_;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30538,7 +30670,7 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_sCGVector_of_id_sCGPoint_sCGVector_f64
 }
 
 ///|
-static void objc2_ui_kit_blk_v_of_id_i64_sCGRect_invoke(void *objc2_blk, void * a0, int64_t a1, objc2_struct_CGRect a2) {
+static void objc2_ui_kit_blk_v_of_id_i64_sCGRect_call(void *objc2_blk, void * a0, int64_t a1, objc2_struct_CGRect a2) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30550,6 +30682,37 @@ static void objc2_ui_kit_blk_v_of_id_i64_sCGRect_invoke(void *objc2_blk, void * 
     ((void (*)(void *, void *, int64_t, double, double, double, double))b->call)(objc2_cl, objc2_wrap_returned(a0, 5 /* OBJC2_FAMILY_OTHER */), a1, (double)a2.f0, (double)a2.f1, (double)a2.f2, (double)a2.f3);
     objc2_block_closure_decref(objc2_cl);
   }
+}
+
+struct objc2_ui_kit_blk_v_of_id_i64_sCGRect_pkt {
+  void * a0;
+  int64_t a1;
+  objc2_struct_CGRect a2;
+};
+
+static void objc2_ui_kit_blk_v_of_id_i64_sCGRect_run(void *objc2_blk, void *objc2_p) {
+  struct objc2_ui_kit_blk_v_of_id_i64_sCGRect_pkt *k = (struct objc2_ui_kit_blk_v_of_id_i64_sCGRect_pkt *)objc2_p;
+  if (objc2_blk != 0) {
+    objc2_ui_kit_blk_v_of_id_i64_sCGRect_call(objc2_blk, k->a0, k->a1, k->a2);
+  }
+  objc2_hop_release(k->a0);
+  objc2_hop_free(k);
+}
+
+static void objc2_ui_kit_blk_v_of_id_i64_sCGRect_invoke(void *objc2_blk, void * a0, int64_t a1, objc2_struct_CGRect a2) {
+  if (objc2_is_main_thread() != 0 || (objc2_blk != 0 && objc2_blk_is_any_thread(objc2_blk) != 0)) {
+    objc2_ui_kit_blk_v_of_id_i64_sCGRect_call(objc2_blk, a0, a1, a2);
+    return;
+  }
+  objc2_block_record_main_hop_tag("objc2_ui_kit_blk_v_of_id_i64_sCGRect");
+  struct objc2_ui_kit_blk_v_of_id_i64_sCGRect_pkt *k = (struct objc2_ui_kit_blk_v_of_id_i64_sCGRect_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_ui_kit_blk_v_of_id_i64_sCGRect_pkt));
+  if (k == 0) {
+    return;
+  }
+  k->a0 = objc2_hop_retain(a0);
+  k->a1 = a1;
+  k->a2 = a2;
+  objc2_block_main_hop(objc2_blk, k, objc2_ui_kit_blk_v_of_id_i64_sCGRect_run);
 }
 
 static struct objc2_gen_block_desc objc2_ui_kit_blk_v_of_id_i64_sCGRect_desc = {
@@ -30598,6 +30761,7 @@ static void objc2_ui_kit_blk_main_v_of_id_i64_sCGRect_invoke(void *objc2_blk, vo
     objc2_ui_kit_blk_main_v_of_id_i64_sCGRect_call(objc2_blk, a0, a1, a2);
     return;
   }
+  objc2_block_record_main_hop_tag("objc2_ui_kit_blk_main_v_of_id_i64_sCGRect");
   struct objc2_ui_kit_blk_main_v_of_id_i64_sCGRect_pkt *k = (struct objc2_ui_kit_blk_main_v_of_id_i64_sCGRect_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_ui_kit_blk_main_v_of_id_i64_sCGRect_pkt));
   if (k == 0) {
     return;
@@ -30621,6 +30785,10 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_main_v_of_id_i64_sCGRect(void *call, v
 
 ///|
 static objc2_BOOL objc2_ui_kit_blk_bool_of_id_sCGPoint_invoke(void *objc2_blk, void * a0, objc2_struct_CGPoint a1) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_ui_kit_blk_bool_of_id_sCGPoint");
+    return 0;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30649,6 +30817,10 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_bool_of_id_sCGPoint(void *call, void *
 
 ///|
 static void * objc2_ui_kit_blk_id_of_id_sCGPoint_invoke(void *objc2_blk, void * a0, objc2_struct_CGPoint a1) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_ui_kit_blk_id_of_id_sCGPoint");
+    return 0;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30679,6 +30851,11 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_id_of_id_sCGPoint(void *call, void *cl
 
 ///|
 static objc2_struct_CGRect objc2_ui_kit_blk_sCGRect_of_id_invoke(void *objc2_blk, void * a0) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_ui_kit_blk_sCGRect_of_id");
+    objc2_struct_CGRect objc2_zero_ = {0};
+    return objc2_zero_;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30710,7 +30887,7 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_sCGRect_of_id(void *call, void *closur
 }
 
 ///|
-static void objc2_ui_kit_blk_v_of_s_NSRange_id_invoke(void *objc2_blk, objc2_struct__NSRange a0, void * a1) {
+static void objc2_ui_kit_blk_v_of_s_NSRange_id_call(void *objc2_blk, objc2_struct__NSRange a0, void * a1) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30722,6 +30899,35 @@ static void objc2_ui_kit_blk_v_of_s_NSRange_id_invoke(void *objc2_blk, objc2_str
     ((void (*)(void *, int64_t, int64_t, void *))b->call)(objc2_cl, (int64_t)a0.location, (int64_t)a0.length, objc2_wrap_returned(a1, 5 /* OBJC2_FAMILY_OTHER */));
     objc2_block_closure_decref(objc2_cl);
   }
+}
+
+struct objc2_ui_kit_blk_v_of_s_NSRange_id_pkt {
+  objc2_struct__NSRange a0;
+  void * a1;
+};
+
+static void objc2_ui_kit_blk_v_of_s_NSRange_id_run(void *objc2_blk, void *objc2_p) {
+  struct objc2_ui_kit_blk_v_of_s_NSRange_id_pkt *k = (struct objc2_ui_kit_blk_v_of_s_NSRange_id_pkt *)objc2_p;
+  if (objc2_blk != 0) {
+    objc2_ui_kit_blk_v_of_s_NSRange_id_call(objc2_blk, k->a0, k->a1);
+  }
+  objc2_hop_release(k->a1);
+  objc2_hop_free(k);
+}
+
+static void objc2_ui_kit_blk_v_of_s_NSRange_id_invoke(void *objc2_blk, objc2_struct__NSRange a0, void * a1) {
+  if (objc2_is_main_thread() != 0 || (objc2_blk != 0 && objc2_blk_is_any_thread(objc2_blk) != 0)) {
+    objc2_ui_kit_blk_v_of_s_NSRange_id_call(objc2_blk, a0, a1);
+    return;
+  }
+  objc2_block_record_main_hop_tag("objc2_ui_kit_blk_v_of_s_NSRange_id");
+  struct objc2_ui_kit_blk_v_of_s_NSRange_id_pkt *k = (struct objc2_ui_kit_blk_v_of_s_NSRange_id_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_ui_kit_blk_v_of_s_NSRange_id_pkt));
+  if (k == 0) {
+    return;
+  }
+  k->a0 = a0;
+  k->a1 = objc2_hop_retain(a1);
+  objc2_block_main_hop(objc2_blk, k, objc2_ui_kit_blk_v_of_s_NSRange_id_run);
 }
 
 static struct objc2_gen_block_desc objc2_ui_kit_blk_v_of_s_NSRange_id_desc = {
@@ -30769,6 +30975,7 @@ static void objc2_ui_kit_blk_main_v_of_s_NSRange_id_invoke(void *objc2_blk, objc
     objc2_ui_kit_blk_main_v_of_s_NSRange_id_call(objc2_blk, a0, a1);
     return;
   }
+  objc2_block_record_main_hop_tag("objc2_ui_kit_blk_main_v_of_s_NSRange_id");
   struct objc2_ui_kit_blk_main_v_of_s_NSRange_id_pkt *k = (struct objc2_ui_kit_blk_main_v_of_s_NSRange_id_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_ui_kit_blk_main_v_of_s_NSRange_id_pkt));
   if (k == 0) {
     return;
@@ -30790,7 +30997,7 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_main_v_of_s_NSRange_id(void *call, voi
 }
 
 ///|
-static void objc2_ui_kit_blk_v_of_f32_invoke(void *objc2_blk, float a0) {
+static void objc2_ui_kit_blk_v_of_f32_call(void *objc2_blk, float a0) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30802,6 +31009,32 @@ static void objc2_ui_kit_blk_v_of_f32_invoke(void *objc2_blk, float a0) {
     ((void (*)(void *, double))b->call)(objc2_cl, (double)a0);
     objc2_block_closure_decref(objc2_cl);
   }
+}
+
+struct objc2_ui_kit_blk_v_of_f32_pkt {
+  float a0;
+};
+
+static void objc2_ui_kit_blk_v_of_f32_run(void *objc2_blk, void *objc2_p) {
+  struct objc2_ui_kit_blk_v_of_f32_pkt *k = (struct objc2_ui_kit_blk_v_of_f32_pkt *)objc2_p;
+  if (objc2_blk != 0) {
+    objc2_ui_kit_blk_v_of_f32_call(objc2_blk, k->a0);
+  }
+  objc2_hop_free(k);
+}
+
+static void objc2_ui_kit_blk_v_of_f32_invoke(void *objc2_blk, float a0) {
+  if (objc2_is_main_thread() != 0 || (objc2_blk != 0 && objc2_blk_is_any_thread(objc2_blk) != 0)) {
+    objc2_ui_kit_blk_v_of_f32_call(objc2_blk, a0);
+    return;
+  }
+  objc2_block_record_main_hop_tag("objc2_ui_kit_blk_v_of_f32");
+  struct objc2_ui_kit_blk_v_of_f32_pkt *k = (struct objc2_ui_kit_blk_v_of_f32_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_ui_kit_blk_v_of_f32_pkt));
+  if (k == 0) {
+    return;
+  }
+  k->a0 = a0;
+  objc2_block_main_hop(objc2_blk, k, objc2_ui_kit_blk_v_of_f32_run);
 }
 
 static struct objc2_gen_block_desc objc2_ui_kit_blk_v_of_f32_desc = {
@@ -30816,7 +31049,7 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_v_of_f32(void *call, void *closure) {
 }
 
 ///|
-static void objc2_ui_kit_blk_v_of_id_u64_invoke(void *objc2_blk, void * a0, uint64_t a1) {
+static void objc2_ui_kit_blk_v_of_id_u64_call(void *objc2_blk, void * a0, uint64_t a1) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30828,6 +31061,35 @@ static void objc2_ui_kit_blk_v_of_id_u64_invoke(void *objc2_blk, void * a0, uint
     ((void (*)(void *, void *, int64_t))b->call)(objc2_cl, objc2_wrap_returned(a0, 5 /* OBJC2_FAMILY_OTHER */), (int64_t)a1);
     objc2_block_closure_decref(objc2_cl);
   }
+}
+
+struct objc2_ui_kit_blk_v_of_id_u64_pkt {
+  void * a0;
+  uint64_t a1;
+};
+
+static void objc2_ui_kit_blk_v_of_id_u64_run(void *objc2_blk, void *objc2_p) {
+  struct objc2_ui_kit_blk_v_of_id_u64_pkt *k = (struct objc2_ui_kit_blk_v_of_id_u64_pkt *)objc2_p;
+  if (objc2_blk != 0) {
+    objc2_ui_kit_blk_v_of_id_u64_call(objc2_blk, k->a0, k->a1);
+  }
+  objc2_hop_release(k->a0);
+  objc2_hop_free(k);
+}
+
+static void objc2_ui_kit_blk_v_of_id_u64_invoke(void *objc2_blk, void * a0, uint64_t a1) {
+  if (objc2_is_main_thread() != 0 || (objc2_blk != 0 && objc2_blk_is_any_thread(objc2_blk) != 0)) {
+    objc2_ui_kit_blk_v_of_id_u64_call(objc2_blk, a0, a1);
+    return;
+  }
+  objc2_block_record_main_hop_tag("objc2_ui_kit_blk_v_of_id_u64");
+  struct objc2_ui_kit_blk_v_of_id_u64_pkt *k = (struct objc2_ui_kit_blk_v_of_id_u64_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_ui_kit_blk_v_of_id_u64_pkt));
+  if (k == 0) {
+    return;
+  }
+  k->a0 = objc2_hop_retain(a0);
+  k->a1 = a1;
+  objc2_block_main_hop(objc2_blk, k, objc2_ui_kit_blk_v_of_id_u64_run);
 }
 
 static struct objc2_gen_block_desc objc2_ui_kit_blk_v_of_id_u64_desc = {
@@ -30842,7 +31104,7 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_v_of_id_u64(void *call, void *closure)
 }
 
 ///|
-static void objc2_ui_kit_blk_v_of_id_bool_id_id_invoke(void *objc2_blk, void * a0, objc2_BOOL a1, void * a2, void * a3) {
+static void objc2_ui_kit_blk_v_of_id_bool_id_id_call(void *objc2_blk, void * a0, objc2_BOOL a1, void * a2, void * a3) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30854,6 +31116,41 @@ static void objc2_ui_kit_blk_v_of_id_bool_id_id_invoke(void *objc2_blk, void * a
     ((void (*)(void *, void *, int32_t, void *, void *))b->call)(objc2_cl, objc2_wrap_returned(a0, 5 /* OBJC2_FAMILY_OTHER */), (int32_t)(a1 != 0), objc2_wrap_returned(a2, 5 /* OBJC2_FAMILY_OTHER */), objc2_wrap_returned(a3, 5 /* OBJC2_FAMILY_OTHER */));
     objc2_block_closure_decref(objc2_cl);
   }
+}
+
+struct objc2_ui_kit_blk_v_of_id_bool_id_id_pkt {
+  void * a0;
+  objc2_BOOL a1;
+  void * a2;
+  void * a3;
+};
+
+static void objc2_ui_kit_blk_v_of_id_bool_id_id_run(void *objc2_blk, void *objc2_p) {
+  struct objc2_ui_kit_blk_v_of_id_bool_id_id_pkt *k = (struct objc2_ui_kit_blk_v_of_id_bool_id_id_pkt *)objc2_p;
+  if (objc2_blk != 0) {
+    objc2_ui_kit_blk_v_of_id_bool_id_id_call(objc2_blk, k->a0, k->a1, k->a2, k->a3);
+  }
+  objc2_hop_release(k->a0);
+  objc2_hop_release(k->a2);
+  objc2_hop_release(k->a3);
+  objc2_hop_free(k);
+}
+
+static void objc2_ui_kit_blk_v_of_id_bool_id_id_invoke(void *objc2_blk, void * a0, objc2_BOOL a1, void * a2, void * a3) {
+  if (objc2_is_main_thread() != 0 || (objc2_blk != 0 && objc2_blk_is_any_thread(objc2_blk) != 0)) {
+    objc2_ui_kit_blk_v_of_id_bool_id_id_call(objc2_blk, a0, a1, a2, a3);
+    return;
+  }
+  objc2_block_record_main_hop_tag("objc2_ui_kit_blk_v_of_id_bool_id_id");
+  struct objc2_ui_kit_blk_v_of_id_bool_id_id_pkt *k = (struct objc2_ui_kit_blk_v_of_id_bool_id_id_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_ui_kit_blk_v_of_id_bool_id_id_pkt));
+  if (k == 0) {
+    return;
+  }
+  k->a0 = objc2_hop_retain(a0);
+  k->a1 = a1;
+  k->a2 = objc2_hop_retain(a2);
+  k->a3 = objc2_hop_retain(a3);
+  objc2_block_main_hop(objc2_blk, k, objc2_ui_kit_blk_v_of_id_bool_id_id_run);
 }
 
 static struct objc2_gen_block_desc objc2_ui_kit_blk_v_of_id_bool_id_id_desc = {
@@ -30868,7 +31165,7 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_v_of_id_bool_id_id(void *call, void *c
 }
 
 ///|
-static void objc2_ui_kit_blk_v_of_id_bool_id_invoke(void *objc2_blk, void * a0, objc2_BOOL a1, void * a2) {
+static void objc2_ui_kit_blk_v_of_id_bool_id_call(void *objc2_blk, void * a0, objc2_BOOL a1, void * a2) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30880,6 +31177,38 @@ static void objc2_ui_kit_blk_v_of_id_bool_id_invoke(void *objc2_blk, void * a0, 
     ((void (*)(void *, void *, int32_t, void *))b->call)(objc2_cl, objc2_wrap_returned(a0, 5 /* OBJC2_FAMILY_OTHER */), (int32_t)(a1 != 0), objc2_wrap_returned(a2, 5 /* OBJC2_FAMILY_OTHER */));
     objc2_block_closure_decref(objc2_cl);
   }
+}
+
+struct objc2_ui_kit_blk_v_of_id_bool_id_pkt {
+  void * a0;
+  objc2_BOOL a1;
+  void * a2;
+};
+
+static void objc2_ui_kit_blk_v_of_id_bool_id_run(void *objc2_blk, void *objc2_p) {
+  struct objc2_ui_kit_blk_v_of_id_bool_id_pkt *k = (struct objc2_ui_kit_blk_v_of_id_bool_id_pkt *)objc2_p;
+  if (objc2_blk != 0) {
+    objc2_ui_kit_blk_v_of_id_bool_id_call(objc2_blk, k->a0, k->a1, k->a2);
+  }
+  objc2_hop_release(k->a0);
+  objc2_hop_release(k->a2);
+  objc2_hop_free(k);
+}
+
+static void objc2_ui_kit_blk_v_of_id_bool_id_invoke(void *objc2_blk, void * a0, objc2_BOOL a1, void * a2) {
+  if (objc2_is_main_thread() != 0 || (objc2_blk != 0 && objc2_blk_is_any_thread(objc2_blk) != 0)) {
+    objc2_ui_kit_blk_v_of_id_bool_id_call(objc2_blk, a0, a1, a2);
+    return;
+  }
+  objc2_block_record_main_hop_tag("objc2_ui_kit_blk_v_of_id_bool_id");
+  struct objc2_ui_kit_blk_v_of_id_bool_id_pkt *k = (struct objc2_ui_kit_blk_v_of_id_bool_id_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_ui_kit_blk_v_of_id_bool_id_pkt));
+  if (k == 0) {
+    return;
+  }
+  k->a0 = objc2_hop_retain(a0);
+  k->a1 = a1;
+  k->a2 = objc2_hop_retain(a2);
+  objc2_block_main_hop(objc2_blk, k, objc2_ui_kit_blk_v_of_id_bool_id_run);
 }
 
 static struct objc2_gen_block_desc objc2_ui_kit_blk_v_of_id_bool_id_desc = {
@@ -30929,6 +31258,7 @@ static void objc2_ui_kit_blk_main_v_of_id_bool_id_invoke(void *objc2_blk, void *
     objc2_ui_kit_blk_main_v_of_id_bool_id_call(objc2_blk, a0, a1, a2);
     return;
   }
+  objc2_block_record_main_hop_tag("objc2_ui_kit_blk_main_v_of_id_bool_id");
   struct objc2_ui_kit_blk_main_v_of_id_bool_id_pkt *k = (struct objc2_ui_kit_blk_main_v_of_id_bool_id_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_ui_kit_blk_main_v_of_id_bool_id_pkt));
   if (k == 0) {
     return;

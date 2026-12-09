@@ -372,6 +372,9 @@ void *objc2_take_out_id(int32_t idx);
 double objc2_lane_f64(int32_t idx);
 int64_t objc2_lane_i64(int32_t idx);
 int32_t objc2_is_main_thread(void);
+int32_t objc2_blk_is_any_thread(const void *blk);
+void objc2_block_record_main_hop_tag(const char *tag);
+void objc2_block_record_affinity_violation(const char *tag);
 void objc2_block_main_hop(void *block, void *pkt, void (*run)(void *block, void *pkt));
 void *objc2_hop_alloc(int64_t size);
 void objc2_hop_free(void *p);
@@ -2474,6 +2477,10 @@ void objc2_AVSpeechSynthesisProviderAudioUnit_registerSubclass_asComponentDescri
 
 ///|
 static void objc2_avf_audio_blk_v_of_ptr_invoke(void *objc2_blk, void * a0) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_avf_audio_blk_v_of_ptr");
+    return;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -2500,6 +2507,10 @@ MOONBIT_FFI_EXPORT void *objc2_avf_audio_blk_v_of_ptr(void *call, void *closure)
 
 ///|
 static void * objc2_avf_audio_blk_id_of_u32_ptr_invoke(void *objc2_blk, uint32_t a0, void * a1) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_avf_audio_blk_id_of_u32_ptr");
+    return 0;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -2530,6 +2541,10 @@ MOONBIT_FFI_EXPORT void *objc2_avf_audio_blk_id_of_u32_ptr(void *call, void *clo
 
 ///|
 static void * objc2_avf_audio_blk_ptr_of_u32_invoke(void *objc2_blk, uint32_t a0) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_avf_audio_blk_ptr_of_u32");
+    return 0;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -2558,6 +2573,10 @@ MOONBIT_FFI_EXPORT void *objc2_avf_audio_blk_ptr_of_u32(void *call, void *closur
 
 ///|
 static int32_t objc2_avf_audio_blk_i32_of_i64_u8_i64_ptr_invoke(void *objc2_blk, int64_t a0, uint8_t a1, int64_t a2, void * a3) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_avf_audio_blk_i32_of_i64_u8_i64_ptr");
+    return 0;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -2586,6 +2605,10 @@ MOONBIT_FFI_EXPORT void *objc2_avf_audio_blk_i32_of_i64_u8_i64_ptr(void *call, v
 
 ///|
 static int32_t objc2_avf_audio_blk_i32_of_i64_u8_ptr_invoke(void *objc2_blk, int64_t a0, uint8_t a1, void * a2) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_avf_audio_blk_i32_of_i64_u8_ptr");
+    return 0;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -2613,7 +2636,7 @@ MOONBIT_FFI_EXPORT void *objc2_avf_audio_blk_i32_of_i64_u8_ptr(void *call, void 
 }
 
 ///|
-static void objc2_avf_audio_blk_v_of_id_id_f64_invoke(void *objc2_blk, void * a0, void * a1, double a2) {
+static void objc2_avf_audio_blk_v_of_id_id_f64_call(void *objc2_blk, void * a0, void * a1, double a2) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -2625,6 +2648,38 @@ static void objc2_avf_audio_blk_v_of_id_id_f64_invoke(void *objc2_blk, void * a0
     ((void (*)(void *, void *, void *, double))b->call)(objc2_cl, objc2_wrap_returned(a0, 5 /* OBJC2_FAMILY_OTHER */), objc2_wrap_returned(a1, 5 /* OBJC2_FAMILY_OTHER */), a2);
     objc2_block_closure_decref(objc2_cl);
   }
+}
+
+struct objc2_avf_audio_blk_v_of_id_id_f64_pkt {
+  void * a0;
+  void * a1;
+  double a2;
+};
+
+static void objc2_avf_audio_blk_v_of_id_id_f64_run(void *objc2_blk, void *objc2_p) {
+  struct objc2_avf_audio_blk_v_of_id_id_f64_pkt *k = (struct objc2_avf_audio_blk_v_of_id_id_f64_pkt *)objc2_p;
+  if (objc2_blk != 0) {
+    objc2_avf_audio_blk_v_of_id_id_f64_call(objc2_blk, k->a0, k->a1, k->a2);
+  }
+  objc2_hop_release(k->a0);
+  objc2_hop_release(k->a1);
+  objc2_hop_free(k);
+}
+
+static void objc2_avf_audio_blk_v_of_id_id_f64_invoke(void *objc2_blk, void * a0, void * a1, double a2) {
+  if (objc2_is_main_thread() != 0 || (objc2_blk != 0 && objc2_blk_is_any_thread(objc2_blk) != 0)) {
+    objc2_avf_audio_blk_v_of_id_id_f64_call(objc2_blk, a0, a1, a2);
+    return;
+  }
+  objc2_block_record_main_hop_tag("objc2_avf_audio_blk_v_of_id_id_f64");
+  struct objc2_avf_audio_blk_v_of_id_id_f64_pkt *k = (struct objc2_avf_audio_blk_v_of_id_id_f64_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_avf_audio_blk_v_of_id_id_f64_pkt));
+  if (k == 0) {
+    return;
+  }
+  k->a0 = objc2_hop_retain(a0);
+  k->a1 = objc2_hop_retain(a1);
+  k->a2 = a2;
+  objc2_block_main_hop(objc2_blk, k, objc2_avf_audio_blk_v_of_id_id_f64_run);
 }
 
 static struct objc2_gen_block_desc objc2_avf_audio_blk_v_of_id_id_f64_desc = {
@@ -2640,6 +2695,10 @@ MOONBIT_FFI_EXPORT void *objc2_avf_audio_blk_v_of_id_id_f64(void *call, void *cl
 
 ///|
 static void objc2_avf_audio_blk_v_of_id_ptr_stop_invoke(void *objc2_blk, void * a0, void * a1, objc2_BOOL *objc2_stop) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_avf_audio_blk_v_of_id_ptr_stop");
+    return;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -2670,6 +2729,10 @@ MOONBIT_FFI_EXPORT void *objc2_avf_audio_blk_v_of_id_ptr_stop(void *call, void *
 
 ///|
 static int32_t objc2_avf_audio_blk_i32_of_ptr_u32_ptr_invoke(void *objc2_blk, void * a0, uint32_t a1, void * a2) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_avf_audio_blk_i32_of_ptr_u32_ptr");
+    return 0;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -2698,6 +2761,10 @@ MOONBIT_FFI_EXPORT void *objc2_avf_audio_blk_i32_of_ptr_u32_ptr(void *call, void
 
 ///|
 static objc2_BOOL objc2_avf_audio_blk_bool_of_id_stop_invoke(void *objc2_blk, void * a0, objc2_BOOL *objc2_stop) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_avf_audio_blk_bool_of_id_stop");
+    return 0;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -2759,6 +2826,7 @@ static void objc2_avf_audio_blk_main_v_of_u64_invoke(void *objc2_blk, uint64_t a
     objc2_avf_audio_blk_main_v_of_u64_call(objc2_blk, a0);
     return;
   }
+  objc2_block_record_main_hop_tag("objc2_avf_audio_blk_main_v_of_u64");
   struct objc2_avf_audio_blk_main_v_of_u64_pkt *k = (struct objc2_avf_audio_blk_main_v_of_u64_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_avf_audio_blk_main_v_of_u64_pkt));
   if (k == 0) {
     return;
@@ -2780,6 +2848,10 @@ MOONBIT_FFI_EXPORT void *objc2_avf_audio_blk_main_v_of_u64(void *call, void *clo
 
 ///|
 static objc2_BOOL objc2_avf_audio_blk_bool_of_bool_invoke(void *objc2_blk, objc2_BOOL a0) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_avf_audio_blk_bool_of_bool");
+    return 0;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);

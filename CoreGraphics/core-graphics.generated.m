@@ -219,6 +219,9 @@ void *objc2_take_out_id(int32_t idx);
 double objc2_lane_f64(int32_t idx);
 int64_t objc2_lane_i64(int32_t idx);
 int32_t objc2_is_main_thread(void);
+int32_t objc2_blk_is_any_thread(const void *blk);
+void objc2_block_record_main_hop_tag(const char *tag);
+void objc2_block_record_affinity_violation(const char *tag);
 void objc2_block_main_hop(void *block, void *pkt, void (*run)(void *block, void *pkt));
 void *objc2_hop_alloc(int64_t size);
 void objc2_hop_free(void *p);
@@ -7675,6 +7678,10 @@ void *objc2_CGDirectDisplayCopyCurrentMetalDevice(int32_t display) {
 
 ///|
 static void objc2_core_graphics_blk_v_of_ptr_invoke(void *objc2_blk, void * a0) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_core_graphics_blk_v_of_ptr");
+    return;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -7701,6 +7708,10 @@ MOONBIT_FFI_EXPORT void *objc2_core_graphics_blk_v_of_ptr(void *call, void *clos
 
 ///|
 static objc2_BOOL objc2_core_graphics_blk_bool_of_u64_oCGPDFObject_ptr_invoke(void *objc2_blk, uint64_t a0, void * a1, void * a2) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_core_graphics_blk_bool_of_u64_oCGPDFObject_ptr");
+    return 0;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -7729,6 +7740,10 @@ MOONBIT_FFI_EXPORT void *objc2_core_graphics_blk_bool_of_u64_oCGPDFObject_ptr(vo
 
 ///|
 static objc2_BOOL objc2_core_graphics_blk_bool_of_cstr_oCGPDFObject_ptr_invoke(void *objc2_blk, const char * a0, void * a1, void * a2) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_core_graphics_blk_bool_of_cstr_oCGPDFObject_ptr");
+    return 0;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -7757,6 +7772,10 @@ MOONBIT_FFI_EXPORT void *objc2_core_graphics_blk_bool_of_cstr_oCGPDFObject_ptr(v
 
 ///|
 static void * objc2_core_graphics_blk_ptr_of_ptr_invoke(void *objc2_blk, void * a0) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_core_graphics_blk_ptr_of_ptr");
+    return 0;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -7785,6 +7804,10 @@ MOONBIT_FFI_EXPORT void *objc2_core_graphics_blk_ptr_of_ptr(void *call, void *cl
 
 ///|
 static void objc2_core_graphics_blk_v_of_ptr_ptr_invoke(void *objc2_blk, void * a0, void * a1) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_core_graphics_blk_v_of_ptr_ptr");
+    return;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -7811,6 +7834,10 @@ MOONBIT_FFI_EXPORT void *objc2_core_graphics_blk_v_of_ptr_ptr(void *call, void *
 
 ///|
 static objc2_BOOL objc2_core_graphics_blk_bool_of_ptr_ptr_invoke(void *objc2_blk, void * a0, void * a1) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_core_graphics_blk_bool_of_ptr_ptr");
+    return 0;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -7839,6 +7866,10 @@ MOONBIT_FFI_EXPORT void *objc2_core_graphics_blk_bool_of_ptr_ptr(void *call, voi
 
 ///|
 static void * objc2_core_graphics_blk_oCGRenderingBufferProvider_of_ptr_ptr_invoke(void *objc2_blk, void * a0, void * a1) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_core_graphics_blk_oCGRenderingBufferProvider_of_ptr_ptr");
+    return 0;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -7867,6 +7898,10 @@ MOONBIT_FFI_EXPORT void *objc2_core_graphics_blk_oCGRenderingBufferProvider_of_p
 
 ///|
 static void objc2_core_graphics_blk_v_of_oCGRenderingBufferProvider_ptr_ptr_invoke(void *objc2_blk, void * a0, void * a1, void * a2) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_core_graphics_blk_v_of_oCGRenderingBufferProvider_ptr_ptr");
+    return;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -7893,6 +7928,10 @@ MOONBIT_FFI_EXPORT void *objc2_core_graphics_blk_v_of_oCGRenderingBufferProvider
 
 ///|
 static void objc2_core_graphics_blk_v_of_oCFError_ptr_ptr_invoke(void *objc2_blk, void * a0, void * a1, void * a2) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_core_graphics_blk_v_of_oCFError_ptr_ptr");
+    return;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -7919,6 +7958,10 @@ MOONBIT_FFI_EXPORT void *objc2_core_graphics_blk_v_of_oCFError_ptr_ptr(void *cal
 
 ///|
 static void objc2_core_graphics_blk_v_of_i32_u64_oIOSurface_oCGDisplayStreamUpdate_invoke(void *objc2_blk, int32_t a0, uint64_t a1, void * a2, void * a3) {
+  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {
+    objc2_block_record_affinity_violation("objc2_core_graphics_blk_v_of_i32_u64_oIOSurface_oCGDisplayStreamUpdate");
+    return;
+  }
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);

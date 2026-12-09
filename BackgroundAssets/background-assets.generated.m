@@ -123,6 +123,9 @@ void *objc2_take_out_id(int32_t idx);
 double objc2_lane_f64(int32_t idx);
 int64_t objc2_lane_i64(int32_t idx);
 int32_t objc2_is_main_thread(void);
+int32_t objc2_blk_is_any_thread(const void *blk);
+void objc2_block_record_main_hop_tag(const char *tag);
+void objc2_block_record_affinity_violation(const char *tag);
 void objc2_block_main_hop(void *block, void *pkt, void (*run)(void *block, void *pkt));
 void *objc2_hop_alloc(int64_t size);
 void objc2_hop_free(void *p);
@@ -223,6 +226,7 @@ static void objc2_background_assets_blk_main_v_of_u64_invoke(void *objc2_blk, ui
     objc2_background_assets_blk_main_v_of_u64_call(objc2_blk, a0);
     return;
   }
+  objc2_block_record_main_hop_tag("objc2_background_assets_blk_main_v_of_u64");
   struct objc2_background_assets_blk_main_v_of_u64_pkt *k = (struct objc2_background_assets_blk_main_v_of_u64_pkt *)objc2_hop_alloc((int64_t)sizeof(struct objc2_background_assets_blk_main_v_of_u64_pkt));
   if (k == 0) {
     return;
