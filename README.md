@@ -1,5 +1,7 @@
 # mbt-generated
 
+Release notes are in [`CHANGELOG.md`](CHANGELOG.md). Agent rules are in [`AGENTS.md`](AGENTS.md).
+
 Generated MoonBit FFI and platform binding artifacts for `opraying/mbt-*` repositories. There is no MoonBit package on `main`.
 
 Each module stores its generated tree on an **independent orphan branch** (one branch per module) and mounts it at `generated/` as a shallow git submodule.
