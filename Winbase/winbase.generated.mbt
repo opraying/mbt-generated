@@ -148,6 +148,19 @@ pub extern "C" fn is_system_resume_automatic() -> Int32 = "IsSystemResumeAutomat
 pub extern "C" fn local_free(h_mem : UInt64) -> UInt64 = "LocalFree"
 
 ///|
+/// Win32 API `MoveFileExW` (`KERNEL32.dll`).
+/// Moves an existing file or directory, including its children, with various move options. (Unicode)
+/// - `lp_existing_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_new_file_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-movefileexw>
+#cfg(platform="windows")
+pub extern "C" fn move_file_ex_w(
+  lp_existing_file_name : UInt64,
+  lp_new_file_name : UInt64,
+  dw_flags : UInt32,
+) -> Int32 = "MoveFileExW"
+
+///|
 /// Win32 API `MulDiv` (`KERNEL32.dll`).
 /// Multiplies two 32-bit values and then divides the 64-bit result by a third 32-bit value.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-muldiv>

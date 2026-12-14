@@ -18,6 +18,12 @@ pub const SIZEOF_OVERLAPPED : Int32 = 32
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int32 = 24
 
 ///|
+/// `sizeof(WIN32_FILE_ATTRIBUTE_DATA)` (x64 bytes).
+/// Contains attribute information for a file or directory.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/ns-fileapi-win32_file_attribute_data>
+pub const SIZEOF_WIN32_FILE_ATTRIBUTE_DATA : Int32 = 36
+
+///|
 /// `sizeof(WIN32_FIND_DATAW)` (x64 bytes).
 /// Contains information about the file that is found by the FindFirstFile, FindFirstFileEx, or FindNextFile function. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-win32_find_dataw>
@@ -62,6 +68,30 @@ pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int32 = 8
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, bInheritHandle)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int32 = 16
+
+///|
+/// `offsetof(WIN32_FILE_ATTRIBUTE_DATA, dwFileAttributes)` (x64 bytes).
+pub const OFF_WIN32_FILE_ATTRIBUTE_DATA_dwFileAttributes : Int32 = 0
+
+///|
+/// `offsetof(WIN32_FILE_ATTRIBUTE_DATA, ftCreationTime)` (x64 bytes).
+pub const OFF_WIN32_FILE_ATTRIBUTE_DATA_ftCreationTime : Int32 = 4
+
+///|
+/// `offsetof(WIN32_FILE_ATTRIBUTE_DATA, ftLastAccessTime)` (x64 bytes).
+pub const OFF_WIN32_FILE_ATTRIBUTE_DATA_ftLastAccessTime : Int32 = 12
+
+///|
+/// `offsetof(WIN32_FILE_ATTRIBUTE_DATA, ftLastWriteTime)` (x64 bytes).
+pub const OFF_WIN32_FILE_ATTRIBUTE_DATA_ftLastWriteTime : Int32 = 20
+
+///|
+/// `offsetof(WIN32_FILE_ATTRIBUTE_DATA, nFileSizeHigh)` (x64 bytes).
+pub const OFF_WIN32_FILE_ATTRIBUTE_DATA_nFileSizeHigh : Int32 = 28
+
+///|
+/// `offsetof(WIN32_FILE_ATTRIBUTE_DATA, nFileSizeLow)` (x64 bytes).
+pub const OFF_WIN32_FILE_ATTRIBUTE_DATA_nFileSizeLow : Int32 = 32
 
 ///|
 /// `offsetof(WIN32_FIND_DATAW, dwFileAttributes)` (x64 bytes).
@@ -252,6 +282,19 @@ pub extern "C" fn get_disk_free_space_ex_w(
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getfileattributesa>
 #cfg(platform="windows")
 pub extern "C" fn get_file_attributes_a(lp_file_name : UInt64) -> UInt32 = "GetFileAttributesA"
+
+///|
+/// Win32 API `GetFileAttributesExW` (`KERNEL32.dll`).
+/// Retrieves attributes for a specified file or directory. (Unicode)
+/// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_file_information`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getfileattributesexw>
+#cfg(platform="windows")
+pub extern "C" fn get_file_attributes_ex_w(
+  lp_file_name : UInt64,
+  f_info_level_id : Int32,
+  lp_file_information : UInt64,
+) -> Int32 = "GetFileAttributesExW"
 
 ///|
 /// Win32 API `GetFileAttributesW` (`KERNEL32.dll`).
