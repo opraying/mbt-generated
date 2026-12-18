@@ -29,6 +29,11 @@ Generated MoonBit FFI and platform binding artifacts for `opraying/mbt-*` reposi
 | R3 | Clone a parent with its generated submodule | `git clone --recurse-submodules --shallow-submodules git@github.com:opraying/mbt-<name>.git` | cloning this repo and copying files into a parent by hand |
 | R4 | Add a new module branch | Create a new orphan branch named after the module, commit the generated tree, and add a row to `README.md` on `main` | committing generated files onto `main` |
 
+## Workspace & Temporary Files
+
+- This repository is documentation-only on `main` (no builds, no `moon check`); regenerate and build in the parent `mbt-*` repository under the shared core workspace.
+- Parent-repo agents follow the unified cleanup contract: ephemeral workspaces (`<task>-<MMDD>`) deleted at task end (`mbt-workspace ws gc --clean` backstop, `core`/`proofs/` exempt), proof-only retention under `scratchpad/proofs/<MMDD>-<task>/` (≤20 files, ≤100 MB), and a `Cleanup:` line in the final reply. See `mbt-platforms/AGENTS_TEMPLATE.md`.
+
 ## Guardrails
 
 - Parents mount this repository at `generated/` with `url = ../mbt-generated.git` and `shallow = true`.
