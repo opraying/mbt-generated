@@ -3437,8 +3437,8 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_NSCharacterSet_characterIsMember_(void *obj, int32_t a_character) {
   void *objc2_s_ = OBJC2_SEL("characterIsMember:", characterIsMember:);
   OBJC2_TRY
-  typedef objc2_BOOL (*Send)(void *, void *, int32_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, a_character) ? 1 : 0;
+  typedef objc2_BOOL (*Send)(void *, void *, unsigned short);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (unsigned short)a_character) ? 1 : 0;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -3457,8 +3457,8 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_NSCharacterSet_hasMemberInPlane_(void *obj, int32_t the_plane) {
   void *objc2_s_ = OBJC2_SEL("hasMemberInPlane:", hasMemberInPlane:);
   OBJC2_TRY
-  typedef objc2_BOOL (*Send)(void *, void *, int32_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, the_plane) ? 1 : 0;
+  typedef objc2_BOOL (*Send)(void *, void *, short);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (short)the_plane) ? 1 : 0;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -4618,8 +4618,8 @@ MOONBIT_FFI_EXPORT
 void *objc2_NSDecimalNumber_initWithMantissa_exponent_isNegative_(void *obj, int64_t mantissa, int32_t exponent, int32_t flag) {
   void *objc2_s_ = OBJC2_SEL("initWithMantissa:exponent:isNegative:", initWithMantissa:exponent:isNegative:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, uint64_t, int32_t, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (uint64_t)mantissa, exponent, (objc2_BOOL)(flag != 0)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, uint64_t, short, objc2_BOOL);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (uint64_t)mantissa, (short)exponent, (objc2_BOOL)(flag != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -4640,8 +4640,8 @@ void *objc2_NSDecimalNumber_decimalNumberWithMantissa_exponent_isNegative_(int64
   }
   void *objc2_s_ = OBJC2_SEL("decimalNumberWithMantissa:exponent:isNegative:", decimalNumberWithMantissa:exponent:isNegative:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, uint64_t, int32_t, objc2_BOOL);
-  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)mantissa, exponent, (objc2_BOOL)(flag != 0))));
+  typedef void * (*Send)(void *, void *, uint64_t, short, objc2_BOOL);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)mantissa, (short)exponent, (objc2_BOOL)(flag != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -4653,8 +4653,8 @@ MOONBIT_FFI_EXPORT
 void *objc2_NSDecimalNumber_decimalNumberByMultiplyingByPowerOf10_withBehavior_(void *obj, int32_t power, void *behavior) {
   void *objc2_s_ = OBJC2_SEL("decimalNumberByMultiplyingByPowerOf10:withBehavior:", decimalNumberByMultiplyingByPowerOf10:withBehavior:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, int32_t, void *);
-  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, power, objc2_unwrap(behavior))));
+  typedef void * (*Send)(void *, void *, short, void *);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (short)power, objc2_unwrap(behavior))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -4721,8 +4721,8 @@ MOONBIT_FFI_EXPORT
 void *objc2_NSDecimalNumberHandler_initWithRoundingMode_scale_raiseOnExactness_raiseOnOverflow_raiseOnUnderflow_raiseOnDivideByZero_(void *obj, int64_t rounding_mode, int32_t scale, int32_t exact, int32_t overflow, int32_t underflow, int32_t divide_by_zero) {
   void *objc2_s_ = OBJC2_SEL("initWithRoundingMode:scale:raiseOnExactness:raiseOnOverflow:raiseOnUnderflow:raiseOnDivideByZero:", initWithRoundingMode:scale:raiseOnExactness:raiseOnOverflow:raiseOnUnderflow:raiseOnDivideByZero:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, uint64_t, int32_t, objc2_BOOL, objc2_BOOL, objc2_BOOL, objc2_BOOL);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (uint64_t)rounding_mode, scale, (objc2_BOOL)(exact != 0), (objc2_BOOL)(overflow != 0), (objc2_BOOL)(underflow != 0), (objc2_BOOL)(divide_by_zero != 0)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, uint64_t, short, objc2_BOOL, objc2_BOOL, objc2_BOOL, objc2_BOOL);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (uint64_t)rounding_mode, (short)scale, (objc2_BOOL)(exact != 0), (objc2_BOOL)(overflow != 0), (objc2_BOOL)(underflow != 0), (objc2_BOOL)(divide_by_zero != 0)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -4737,8 +4737,8 @@ void *objc2_NSDecimalNumberHandler_decimalNumberHandlerWithRoundingMode_scale_ra
   }
   void *objc2_s_ = OBJC2_SEL("decimalNumberHandlerWithRoundingMode:scale:raiseOnExactness:raiseOnOverflow:raiseOnUnderflow:raiseOnDivideByZero:", decimalNumberHandlerWithRoundingMode:scale:raiseOnExactness:raiseOnOverflow:raiseOnUnderflow:raiseOnDivideByZero:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, uint64_t, int32_t, objc2_BOOL, objc2_BOOL, objc2_BOOL, objc2_BOOL);
-  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)rounding_mode, scale, (objc2_BOOL)(exact != 0), (objc2_BOOL)(overflow != 0), (objc2_BOOL)(underflow != 0), (objc2_BOOL)(divide_by_zero != 0))));
+  typedef void * (*Send)(void *, void *, uint64_t, short, objc2_BOOL, objc2_BOOL, objc2_BOOL, objc2_BOOL);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)rounding_mode, (short)scale, (objc2_BOOL)(exact != 0), (objc2_BOOL)(overflow != 0), (objc2_BOOL)(underflow != 0), (objc2_BOOL)(divide_by_zero != 0))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -5914,8 +5914,8 @@ MOONBIT_FFI_EXPORT
 void *objc2_NSSocketPort_initRemoteWithTCPPort_host_(void *obj, int32_t port, void *host_name) {
   void *objc2_s_ = OBJC2_SEL("initRemoteWithTCPPort:host:", initRemoteWithTCPPort:host:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, int32_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, port, objc2_unwrap(host_name)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, unsigned short, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (unsigned short)port, objc2_unwrap(host_name)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -7673,8 +7673,8 @@ MOONBIT_FFI_EXPORT
 void *objc2_NSSocketPortNameServer_portForName_host_nameServerPortNumber_(void *obj, void *name, void *host, int32_t port_number) {
   void *objc2_s_ = OBJC2_SEL("portForName:host:nameServerPortNumber:", portForName:host:nameServerPortNumber:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, void *, int32_t);
-  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(name), objc2_unwrap(host), port_number)));
+  typedef void * (*Send)(void *, void *, void *, void *, unsigned short);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(name), objc2_unwrap(host), (unsigned short)port_number)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -7683,8 +7683,8 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_NSSocketPortNameServer_registerPort_name_nameServerPortNumber_(void *obj, void *port, void *name, int32_t port_number) {
   void *objc2_s_ = OBJC2_SEL("registerPort:name:nameServerPortNumber:", registerPort:name:nameServerPortNumber:);
   OBJC2_TRY
-  typedef objc2_BOOL (*Send)(void *, void *, void *, void *, int32_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(port), objc2_unwrap(name), port_number) ? 1 : 0;
+  typedef objc2_BOOL (*Send)(void *, void *, void *, void *, unsigned short);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(port), objc2_unwrap(name), (unsigned short)port_number) ? 1 : 0;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -7750,8 +7750,8 @@ void *objc2_NSAppleEventDescriptor_appleEventWithEventClass_eventID_targetDescri
   }
   void *objc2_s_ = OBJC2_SEL("appleEventWithEventClass:eventID:targetDescriptor:returnID:transactionID:", appleEventWithEventClass:eventID:targetDescriptor:returnID:transactionID:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, int32_t, int32_t, void *, int32_t, int32_t);
-  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, event_class, event_id, objc2_unwrap(target_descriptor), return_id, transaction_id)));
+  typedef void * (*Send)(void *, void *, int32_t, int32_t, void *, short, int32_t);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, event_class, event_id, objc2_unwrap(target_descriptor), (short)return_id, transaction_id)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -7790,8 +7790,8 @@ MOONBIT_FFI_EXPORT
 void *objc2_NSAppleEventDescriptor_initWithEventClass_eventID_targetDescriptor_returnID_transactionID_(void *obj, int32_t event_class, int32_t event_id, void *target_descriptor, int32_t return_id, int32_t transaction_id) {
   void *objc2_s_ = OBJC2_SEL("initWithEventClass:eventID:targetDescriptor:returnID:transactionID:", initWithEventClass:eventID:targetDescriptor:returnID:transactionID:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, int32_t, int32_t, void *, int32_t, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, event_class, event_id, objc2_unwrap(target_descriptor), return_id, transaction_id), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, int32_t, int32_t, void *, short, int32_t);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, event_class, event_id, objc2_unwrap(target_descriptor), (short)return_id, transaction_id), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -7830,7 +7830,7 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_NSAppleEventManager_dispatchRawAppleEvent_withRawReply_handlerRefCon_(void *obj, void *the_apple_event, void *the_reply, void *handler_ref_con) {
   void *objc2_s_ = OBJC2_SEL("dispatchRawAppleEvent:withRawReply:handlerRefCon:", dispatchRawAppleEvent:withRawReply:handlerRefCon:);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, void *, void *, void *);
+  typedef short (*Send)(void *, void *, void *, void *, void *);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, the_apple_event, the_reply, handler_ref_con);
   OBJC2_END_CATCH_RET(0)
 }

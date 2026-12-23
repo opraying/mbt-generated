@@ -868,8 +868,8 @@ MOONBIT_FFI_EXPORT
 void *objc2_DOMDocument_evaluate_contextNode_resolver_type_inResult_(void *obj, void *expression, void *context_node, void *resolver, int32_t type_, void *in_result) {
   void *objc2_s_ = OBJC2_SEL("evaluate:contextNode:resolver:type:inResult:", evaluate:contextNode:resolver:type:inResult:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, void *, void *, int32_t, void *);
-  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(expression), objc2_unwrap(context_node), objc2_unwrap(resolver), type_, objc2_unwrap(in_result))));
+  typedef void * (*Send)(void *, void *, void *, void *, void *, unsigned short, void *);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(expression), objc2_unwrap(context_node), objc2_unwrap(resolver), (unsigned short)type_, objc2_unwrap(in_result))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -923,8 +923,8 @@ void *objc2_DOMDocument_evaluate_____(void *obj, void *expression, void *context
     __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
   }
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, void *, void *, int32_t, void *);
-  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(expression), objc2_unwrap(context_node), objc2_unwrap(resolver), type_, objc2_unwrap(in_result))));
+  typedef void * (*Send)(void *, void *, void *, void *, void *, unsigned short, void *);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(expression), objc2_unwrap(context_node), objc2_unwrap(resolver), (unsigned short)type_, objc2_unwrap(in_result))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -958,8 +958,8 @@ MOONBIT_FFI_EXPORT
 void objc2_DOMCSSPrimitiveValue_setFloatValue_floatValue_(void *obj, int32_t unit_type, double float_value) {
   void *objc2_s_ = OBJC2_SEL("setFloatValue:floatValue:", setFloatValue:floatValue:);
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int32_t, float);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, unit_type, (float)float_value);
+  typedef void (*Send)(void *, void *, unsigned short, float);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (unsigned short)unit_type, (float)float_value);
   OBJC2_END_CATCH_VOID
 }
 
@@ -968,8 +968,8 @@ MOONBIT_FFI_EXPORT
 double objc2_DOMCSSPrimitiveValue_getFloatValue_(void *obj, int32_t unit_type) {
   void *objc2_s_ = OBJC2_SEL("getFloatValue:", getFloatValue:);
   OBJC2_TRY
-  typedef float (*Send)(void *, void *, int32_t);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, unit_type);
+  typedef float (*Send)(void *, void *, unsigned short);
+  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (unsigned short)unit_type);
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -983,8 +983,8 @@ void objc2_DOMCSSPrimitiveValue_setFloatValue__(void *obj, int32_t unit_type, do
     __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
   }
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int32_t, float);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, unit_type, (float)float_value);
+  typedef void (*Send)(void *, void *, unsigned short, float);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (unsigned short)unit_type, (float)float_value);
   OBJC2_END_CATCH_VOID
 }
 
@@ -1048,8 +1048,8 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_DOMRange_compareBoundaryPoints_sourceRange_(void *obj, int32_t how, void *source_range) {
   void *objc2_s_ = OBJC2_SEL("compareBoundaryPoints:sourceRange:", compareBoundaryPoints:sourceRange:);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, int32_t, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, how, objc2_unwrap(source_range));
+  typedef short (*Send)(void *, void *, unsigned short, void *);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (unsigned short)how, objc2_unwrap(source_range));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1058,7 +1058,7 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_DOMRange_comparePoint_offset_(void *obj, void *ref_node, int32_t offset) {
   void *objc2_s_ = OBJC2_SEL("comparePoint:offset:", comparePoint:offset:);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, void *, int32_t);
+  typedef short (*Send)(void *, void *, void *, int32_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(ref_node), offset);
   OBJC2_END_CATCH_RET(0)
 }
@@ -1083,8 +1083,8 @@ int32_t objc2_DOMRange_compareBoundaryPoints__(void *obj, int32_t how, void *sou
     __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
   }
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, int32_t, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, how, objc2_unwrap(source_range));
+  typedef short (*Send)(void *, void *, unsigned short, void *);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (unsigned short)how, objc2_unwrap(source_range));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1183,8 +1183,8 @@ MOONBIT_FFI_EXPORT
 void objc2_DOMMouseEvent_initMouseEvent_canBubble_cancelable_view_detail_screenX_screenY_clientX_clientY_ctrlKey_altKey_shiftKey_metaKey_button_relatedTarget_(void *obj, void *type_, int32_t can_bubble, int32_t cancelable, void *view, int32_t detail, int32_t screen_x, int32_t screen_y, int32_t client_x, int32_t client_y, int32_t ctrl_key, int32_t alt_key, int32_t shift_key, int32_t meta_key, int32_t button, void *related_target) {
   void *objc2_s_ = OBJC2_SEL("initMouseEvent:canBubble:cancelable:view:detail:screenX:screenY:clientX:clientY:ctrlKey:altKey:shiftKey:metaKey:button:relatedTarget:", initMouseEvent:canBubble:cancelable:view:detail:screenX:screenY:clientX:clientY:ctrlKey:altKey:shiftKey:metaKey:button:relatedTarget:);
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, objc2_BOOL, objc2_BOOL, void *, int32_t, int32_t, int32_t, int32_t, int32_t, objc2_BOOL, objc2_BOOL, objc2_BOOL, objc2_BOOL, int32_t, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(type_), (objc2_BOOL)(can_bubble != 0), (objc2_BOOL)(cancelable != 0), objc2_unwrap(view), detail, screen_x, screen_y, client_x, client_y, (objc2_BOOL)(ctrl_key != 0), (objc2_BOOL)(alt_key != 0), (objc2_BOOL)(shift_key != 0), (objc2_BOOL)(meta_key != 0), button, objc2_unwrap(related_target));
+  typedef void (*Send)(void *, void *, void *, objc2_BOOL, objc2_BOOL, void *, int32_t, int32_t, int32_t, int32_t, int32_t, objc2_BOOL, objc2_BOOL, objc2_BOOL, objc2_BOOL, unsigned short, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(type_), (objc2_BOOL)(can_bubble != 0), (objc2_BOOL)(cancelable != 0), objc2_unwrap(view), detail, screen_x, screen_y, client_x, client_y, (objc2_BOOL)(ctrl_key != 0), (objc2_BOOL)(alt_key != 0), (objc2_BOOL)(shift_key != 0), (objc2_BOOL)(meta_key != 0), (unsigned short)button, objc2_unwrap(related_target));
   OBJC2_END_CATCH_VOID
 }
 
@@ -1198,8 +1198,8 @@ void objc2_DOMMouseEvent_initMouseEvent_______________(void *obj, void *type_, i
     __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
   }
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, objc2_BOOL, objc2_BOOL, void *, int32_t, int32_t, int32_t, int32_t, int32_t, objc2_BOOL, objc2_BOOL, objc2_BOOL, objc2_BOOL, int32_t, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(type_), (objc2_BOOL)(can_bubble != 0), (objc2_BOOL)(cancelable != 0), objc2_unwrap(view), detail, screen_x, screen_y, client_x, client_y, (objc2_BOOL)(ctrl_key != 0), (objc2_BOOL)(alt_key != 0), (objc2_BOOL)(shift_key != 0), (objc2_BOOL)(meta_key != 0), button, objc2_unwrap(related_target));
+  typedef void (*Send)(void *, void *, void *, objc2_BOOL, objc2_BOOL, void *, int32_t, int32_t, int32_t, int32_t, int32_t, objc2_BOOL, objc2_BOOL, objc2_BOOL, objc2_BOOL, unsigned short, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(type_), (objc2_BOOL)(can_bubble != 0), (objc2_BOOL)(cancelable != 0), objc2_unwrap(view), detail, screen_x, screen_y, client_x, client_y, (objc2_BOOL)(ctrl_key != 0), (objc2_BOOL)(alt_key != 0), (objc2_BOOL)(shift_key != 0), (objc2_BOOL)(meta_key != 0), (unsigned short)button, objc2_unwrap(related_target));
   OBJC2_END_CATCH_VOID
 }
 
@@ -1208,8 +1208,8 @@ MOONBIT_FFI_EXPORT
 void objc2_DOMMutationEvent_initMutationEvent_canBubble_cancelable_relatedNode_prevValue_newValue_attrName_attrChange_(void *obj, void *type_, int32_t can_bubble, int32_t cancelable, void *related_node, void *prev_value, void *new_value, void *attr_name, int32_t attr_change) {
   void *objc2_s_ = OBJC2_SEL("initMutationEvent:canBubble:cancelable:relatedNode:prevValue:newValue:attrName:attrChange:", initMutationEvent:canBubble:cancelable:relatedNode:prevValue:newValue:attrName:attrChange:);
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, objc2_BOOL, objc2_BOOL, void *, void *, void *, void *, int32_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(type_), (objc2_BOOL)(can_bubble != 0), (objc2_BOOL)(cancelable != 0), objc2_unwrap(related_node), objc2_unwrap(prev_value), objc2_unwrap(new_value), objc2_unwrap(attr_name), attr_change);
+  typedef void (*Send)(void *, void *, void *, objc2_BOOL, objc2_BOOL, void *, void *, void *, void *, unsigned short);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(type_), (objc2_BOOL)(can_bubble != 0), (objc2_BOOL)(cancelable != 0), objc2_unwrap(related_node), objc2_unwrap(prev_value), objc2_unwrap(new_value), objc2_unwrap(attr_name), (unsigned short)attr_change);
   OBJC2_END_CATCH_VOID
 }
 
@@ -1223,8 +1223,8 @@ void objc2_DOMMutationEvent_initMutationEvent________(void *obj, void *type_, in
     __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
   }
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, objc2_BOOL, objc2_BOOL, void *, void *, void *, void *, int32_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(type_), (objc2_BOOL)(can_bubble != 0), (objc2_BOOL)(cancelable != 0), objc2_unwrap(related_node), objc2_unwrap(prev_value), objc2_unwrap(new_value), objc2_unwrap(attr_name), attr_change);
+  typedef void (*Send)(void *, void *, void *, objc2_BOOL, objc2_BOOL, void *, void *, void *, void *, unsigned short);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(type_), (objc2_BOOL)(can_bubble != 0), (objc2_BOOL)(cancelable != 0), objc2_unwrap(related_node), objc2_unwrap(prev_value), objc2_unwrap(new_value), objc2_unwrap(attr_name), (unsigned short)attr_change);
   OBJC2_END_CATCH_VOID
 }
 
@@ -1233,8 +1233,8 @@ MOONBIT_FFI_EXPORT
 void objc2_DOMOverflowEvent_initOverflowEvent_horizontalOverflow_verticalOverflow_(void *obj, int32_t orient, int32_t horizontal_overflow, int32_t vertical_overflow) {
   void *objc2_s_ = OBJC2_SEL("initOverflowEvent:horizontalOverflow:verticalOverflow:", initOverflowEvent:horizontalOverflow:verticalOverflow:);
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int32_t, objc2_BOOL, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orient, (objc2_BOOL)(horizontal_overflow != 0), (objc2_BOOL)(vertical_overflow != 0));
+  typedef void (*Send)(void *, void *, unsigned short, objc2_BOOL, objc2_BOOL);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (unsigned short)orient, (objc2_BOOL)(horizontal_overflow != 0), (objc2_BOOL)(vertical_overflow != 0));
   OBJC2_END_CATCH_VOID
 }
 
@@ -2176,8 +2176,8 @@ MOONBIT_FFI_EXPORT
 void *objc2_DOMDocument_evaluate_contextNode_resolver_type_inResult_(void *obj, void *expression, void *context_node, void *resolver, int32_t type_, void *in_result) {
   void *objc2_s_ = OBJC2_SEL("evaluate:contextNode:resolver:type:inResult:", evaluate:contextNode:resolver:type:inResult:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, void *, void *, int32_t, void *);
-  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(expression), objc2_unwrap(context_node), objc2_unwrap(resolver), type_, objc2_unwrap(in_result))));
+  typedef void * (*Send)(void *, void *, void *, void *, void *, unsigned short, void *);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(expression), objc2_unwrap(context_node), objc2_unwrap(resolver), (unsigned short)type_, objc2_unwrap(in_result))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2231,8 +2231,8 @@ void *objc2_DOMDocument_evaluate_____(void *obj, void *expression, void *context
     __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
   }
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, void *, void *, int32_t, void *);
-  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(expression), objc2_unwrap(context_node), objc2_unwrap(resolver), type_, objc2_unwrap(in_result))));
+  typedef void * (*Send)(void *, void *, void *, void *, void *, unsigned short, void *);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(expression), objc2_unwrap(context_node), objc2_unwrap(resolver), (unsigned short)type_, objc2_unwrap(in_result))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2266,8 +2266,8 @@ MOONBIT_FFI_EXPORT
 void objc2_DOMCSSPrimitiveValue_setFloatValue_floatValue_(void *obj, int32_t unit_type, double float_value) {
   void *objc2_s_ = OBJC2_SEL("setFloatValue:floatValue:", setFloatValue:floatValue:);
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int32_t, float);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, unit_type, (float)float_value);
+  typedef void (*Send)(void *, void *, unsigned short, float);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (unsigned short)unit_type, (float)float_value);
   OBJC2_END_CATCH_VOID
 }
 
@@ -2276,8 +2276,8 @@ MOONBIT_FFI_EXPORT
 double objc2_DOMCSSPrimitiveValue_getFloatValue_(void *obj, int32_t unit_type) {
   void *objc2_s_ = OBJC2_SEL("getFloatValue:", getFloatValue:);
   OBJC2_TRY
-  typedef float (*Send)(void *, void *, int32_t);
-  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, unit_type);
+  typedef float (*Send)(void *, void *, unsigned short);
+  return (double)((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (unsigned short)unit_type);
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -2291,8 +2291,8 @@ void objc2_DOMCSSPrimitiveValue_setFloatValue__(void *obj, int32_t unit_type, do
     __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
   }
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int32_t, float);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, unit_type, (float)float_value);
+  typedef void (*Send)(void *, void *, unsigned short, float);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (unsigned short)unit_type, (float)float_value);
   OBJC2_END_CATCH_VOID
 }
 
@@ -2356,8 +2356,8 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_DOMRange_compareBoundaryPoints_sourceRange_(void *obj, int32_t how, void *source_range) {
   void *objc2_s_ = OBJC2_SEL("compareBoundaryPoints:sourceRange:", compareBoundaryPoints:sourceRange:);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, int32_t, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, how, objc2_unwrap(source_range));
+  typedef short (*Send)(void *, void *, unsigned short, void *);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (unsigned short)how, objc2_unwrap(source_range));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2366,7 +2366,7 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_DOMRange_comparePoint_offset_(void *obj, void *ref_node, int32_t offset) {
   void *objc2_s_ = OBJC2_SEL("comparePoint:offset:", comparePoint:offset:);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, void *, int32_t);
+  typedef short (*Send)(void *, void *, void *, int32_t);
   return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(ref_node), offset);
   OBJC2_END_CATCH_RET(0)
 }
@@ -2391,8 +2391,8 @@ int32_t objc2_DOMRange_compareBoundaryPoints__(void *obj, int32_t how, void *sou
     __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
   }
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, int32_t, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, how, objc2_unwrap(source_range));
+  typedef short (*Send)(void *, void *, unsigned short, void *);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (unsigned short)how, objc2_unwrap(source_range));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2491,8 +2491,8 @@ MOONBIT_FFI_EXPORT
 void objc2_DOMMouseEvent_initMouseEvent_canBubble_cancelable_view_detail_screenX_screenY_clientX_clientY_ctrlKey_altKey_shiftKey_metaKey_button_relatedTarget_(void *obj, void *type_, int32_t can_bubble, int32_t cancelable, void *view, int32_t detail, int32_t screen_x, int32_t screen_y, int32_t client_x, int32_t client_y, int32_t ctrl_key, int32_t alt_key, int32_t shift_key, int32_t meta_key, int32_t button, void *related_target) {
   void *objc2_s_ = OBJC2_SEL("initMouseEvent:canBubble:cancelable:view:detail:screenX:screenY:clientX:clientY:ctrlKey:altKey:shiftKey:metaKey:button:relatedTarget:", initMouseEvent:canBubble:cancelable:view:detail:screenX:screenY:clientX:clientY:ctrlKey:altKey:shiftKey:metaKey:button:relatedTarget:);
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, objc2_BOOL, objc2_BOOL, void *, int32_t, int32_t, int32_t, int32_t, int32_t, objc2_BOOL, objc2_BOOL, objc2_BOOL, objc2_BOOL, int32_t, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(type_), (objc2_BOOL)(can_bubble != 0), (objc2_BOOL)(cancelable != 0), objc2_unwrap(view), detail, screen_x, screen_y, client_x, client_y, (objc2_BOOL)(ctrl_key != 0), (objc2_BOOL)(alt_key != 0), (objc2_BOOL)(shift_key != 0), (objc2_BOOL)(meta_key != 0), button, objc2_unwrap(related_target));
+  typedef void (*Send)(void *, void *, void *, objc2_BOOL, objc2_BOOL, void *, int32_t, int32_t, int32_t, int32_t, int32_t, objc2_BOOL, objc2_BOOL, objc2_BOOL, objc2_BOOL, unsigned short, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(type_), (objc2_BOOL)(can_bubble != 0), (objc2_BOOL)(cancelable != 0), objc2_unwrap(view), detail, screen_x, screen_y, client_x, client_y, (objc2_BOOL)(ctrl_key != 0), (objc2_BOOL)(alt_key != 0), (objc2_BOOL)(shift_key != 0), (objc2_BOOL)(meta_key != 0), (unsigned short)button, objc2_unwrap(related_target));
   OBJC2_END_CATCH_VOID
 }
 
@@ -2506,8 +2506,8 @@ void objc2_DOMMouseEvent_initMouseEvent_______________(void *obj, void *type_, i
     __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
   }
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, objc2_BOOL, objc2_BOOL, void *, int32_t, int32_t, int32_t, int32_t, int32_t, objc2_BOOL, objc2_BOOL, objc2_BOOL, objc2_BOOL, int32_t, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(type_), (objc2_BOOL)(can_bubble != 0), (objc2_BOOL)(cancelable != 0), objc2_unwrap(view), detail, screen_x, screen_y, client_x, client_y, (objc2_BOOL)(ctrl_key != 0), (objc2_BOOL)(alt_key != 0), (objc2_BOOL)(shift_key != 0), (objc2_BOOL)(meta_key != 0), button, objc2_unwrap(related_target));
+  typedef void (*Send)(void *, void *, void *, objc2_BOOL, objc2_BOOL, void *, int32_t, int32_t, int32_t, int32_t, int32_t, objc2_BOOL, objc2_BOOL, objc2_BOOL, objc2_BOOL, unsigned short, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(type_), (objc2_BOOL)(can_bubble != 0), (objc2_BOOL)(cancelable != 0), objc2_unwrap(view), detail, screen_x, screen_y, client_x, client_y, (objc2_BOOL)(ctrl_key != 0), (objc2_BOOL)(alt_key != 0), (objc2_BOOL)(shift_key != 0), (objc2_BOOL)(meta_key != 0), (unsigned short)button, objc2_unwrap(related_target));
   OBJC2_END_CATCH_VOID
 }
 
@@ -2516,8 +2516,8 @@ MOONBIT_FFI_EXPORT
 void objc2_DOMMutationEvent_initMutationEvent_canBubble_cancelable_relatedNode_prevValue_newValue_attrName_attrChange_(void *obj, void *type_, int32_t can_bubble, int32_t cancelable, void *related_node, void *prev_value, void *new_value, void *attr_name, int32_t attr_change) {
   void *objc2_s_ = OBJC2_SEL("initMutationEvent:canBubble:cancelable:relatedNode:prevValue:newValue:attrName:attrChange:", initMutationEvent:canBubble:cancelable:relatedNode:prevValue:newValue:attrName:attrChange:);
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, objc2_BOOL, objc2_BOOL, void *, void *, void *, void *, int32_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(type_), (objc2_BOOL)(can_bubble != 0), (objc2_BOOL)(cancelable != 0), objc2_unwrap(related_node), objc2_unwrap(prev_value), objc2_unwrap(new_value), objc2_unwrap(attr_name), attr_change);
+  typedef void (*Send)(void *, void *, void *, objc2_BOOL, objc2_BOOL, void *, void *, void *, void *, unsigned short);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(type_), (objc2_BOOL)(can_bubble != 0), (objc2_BOOL)(cancelable != 0), objc2_unwrap(related_node), objc2_unwrap(prev_value), objc2_unwrap(new_value), objc2_unwrap(attr_name), (unsigned short)attr_change);
   OBJC2_END_CATCH_VOID
 }
 
@@ -2531,8 +2531,8 @@ void objc2_DOMMutationEvent_initMutationEvent________(void *obj, void *type_, in
     __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);
   }
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, objc2_BOOL, objc2_BOOL, void *, void *, void *, void *, int32_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(type_), (objc2_BOOL)(can_bubble != 0), (objc2_BOOL)(cancelable != 0), objc2_unwrap(related_node), objc2_unwrap(prev_value), objc2_unwrap(new_value), objc2_unwrap(attr_name), attr_change);
+  typedef void (*Send)(void *, void *, void *, objc2_BOOL, objc2_BOOL, void *, void *, void *, void *, unsigned short);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(type_), (objc2_BOOL)(can_bubble != 0), (objc2_BOOL)(cancelable != 0), objc2_unwrap(related_node), objc2_unwrap(prev_value), objc2_unwrap(new_value), objc2_unwrap(attr_name), (unsigned short)attr_change);
   OBJC2_END_CATCH_VOID
 }
 
@@ -2541,8 +2541,8 @@ MOONBIT_FFI_EXPORT
 void objc2_DOMOverflowEvent_initOverflowEvent_horizontalOverflow_verticalOverflow_(void *obj, int32_t orient, int32_t horizontal_overflow, int32_t vertical_overflow) {
   void *objc2_s_ = OBJC2_SEL("initOverflowEvent:horizontalOverflow:verticalOverflow:", initOverflowEvent:horizontalOverflow:verticalOverflow:);
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int32_t, objc2_BOOL, objc2_BOOL);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, orient, (objc2_BOOL)(horizontal_overflow != 0), (objc2_BOOL)(vertical_overflow != 0));
+  typedef void (*Send)(void *, void *, unsigned short, objc2_BOOL, objc2_BOOL);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (unsigned short)orient, (objc2_BOOL)(horizontal_overflow != 0), (objc2_BOOL)(vertical_overflow != 0));
   OBJC2_END_CATCH_VOID
 }
 

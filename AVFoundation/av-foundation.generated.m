@@ -8477,8 +8477,8 @@ int32_t objc2_AVCaptureAncillaryDataEncoder_setRDD18AncillaryData_forTag_error_(
   void *objc2_s_ = OBJC2_SEL("setRDD18AncillaryData:forTag:error:", setRDD18AncillaryData:forTag:error:);
   void *slot = 0;
   OBJC2_TRY
-  typedef objc2_BOOL (*Send)(void *, void *, void *, int32_t, void **);
-  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(data), tag, &slot);
+  typedef objc2_BOOL (*Send)(void *, void *, void *, unsigned short, void **);
+  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(data), (unsigned short)tag, &slot);
   objc2_stash_nserror_failed(r ? 0 : slot, r ? 0 : 1);
   return r ? 1 : 0;
   OBJC2_END_CATCH_ERR_RET(0)
@@ -8490,8 +8490,8 @@ int32_t objc2_AVCaptureAncillaryDataEncoder_setRDD18AncillaryDataString_forTag_e
   void *objc2_s_ = OBJC2_SEL("setRDD18AncillaryDataString:forTag:error:", setRDD18AncillaryDataString:forTag:error:);
   void *slot = 0;
   OBJC2_TRY
-  typedef objc2_BOOL (*Send)(void *, void *, void *, int32_t, void **);
-  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), tag, &slot);
+  typedef objc2_BOOL (*Send)(void *, void *, void *, unsigned short, void **);
+  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(string), (unsigned short)tag, &slot);
   objc2_stash_nserror_failed(r ? 0 : slot, r ? 0 : 1);
   return r ? 1 : 0;
   OBJC2_END_CATCH_ERR_RET(0)

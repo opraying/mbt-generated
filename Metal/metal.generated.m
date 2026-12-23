@@ -1228,8 +1228,8 @@ void objc2_MTLBlitCommandEncoder_fillBuffer_range_value_(void *obj, void *buffer
   range.location = range_location;
   range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, objc2_struct__NSRange, int32_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(buffer), range, value);
+  typedef void (*Send)(void *, void *, void *, objc2_struct__NSRange, short);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(buffer), range, (short)value);
   OBJC2_END_CATCH_VOID
 }
 
@@ -4198,8 +4198,8 @@ void objc2_MTL4ComputeCommandEncoder_fillBuffer_range_value_(void *obj, void *bu
   range.location = range_location;
   range.length = range_length;
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, objc2_struct__NSRange, int32_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(buffer), range, value);
+  typedef void (*Send)(void *, void *, void *, objc2_struct__NSRange, short);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(buffer), range, (short)value);
   OBJC2_END_CATCH_VOID
 }
 

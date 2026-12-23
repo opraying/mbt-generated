@@ -2152,8 +2152,8 @@ MOONBIT_FFI_EXPORT
 void *objc2_MPSImageEDLines_initWithDevice_gaussianSigma_minLineLength_maxLines_detailRatio_gradientThreshold_lineErrorThreshold_mergeLocalityThreshold_(void *obj, void *device, double gaussian_sigma, int32_t min_line_length, int64_t max_lines, int32_t detail_ratio, double gradient_threshold, double line_error_threshold, double merge_locality_threshold) {
   void *objc2_s_ = OBJC2_SEL("initWithDevice:gaussianSigma:minLineLength:maxLines:detailRatio:gradientThreshold:lineErrorThreshold:mergeLocalityThreshold:", initWithDevice:gaussianSigma:minLineLength:maxLines:detailRatio:gradientThreshold:lineErrorThreshold:mergeLocalityThreshold:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, float, int32_t, uint64_t, int32_t, float, float, float);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(device), (float)gaussian_sigma, min_line_length, (uint64_t)max_lines, detail_ratio, (float)gradient_threshold, (float)line_error_threshold, (float)merge_locality_threshold), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, void *, float, unsigned short, uint64_t, unsigned short, float, float, float);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(device), (float)gaussian_sigma, (unsigned short)min_line_length, (uint64_t)max_lines, (unsigned short)detail_ratio, (float)gradient_threshold, (float)line_error_threshold, (float)merge_locality_threshold), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 

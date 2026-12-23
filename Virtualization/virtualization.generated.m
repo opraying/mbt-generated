@@ -301,7 +301,7 @@ MOONBIT_FFI_EXPORT
 void *objc2_VZVirtioSharedMemoryRegionConfiguration_initWithRegionID_size_(void *obj, int32_t region_id, int64_t size) {
   void *objc2_s_ = OBJC2_SEL("initWithRegionID:size:", initWithRegionID:size:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, int32_t, uint64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, region_id, (uint64_t)size), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, short, uint64_t);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (short)region_id, (uint64_t)size), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }

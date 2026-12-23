@@ -254,8 +254,8 @@ MOONBIT_FFI_EXPORT
 void *objc2_NEPacket_initWithData_protocolFamily_(void *obj, void *data, int32_t protocol_family) {
   void *objc2_s_ = OBJC2_SEL("initWithData:protocolFamily:", initWithData:protocolFamily:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(data), protocol_family), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, void *, short);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(data), (short)protocol_family), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 

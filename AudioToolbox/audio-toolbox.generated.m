@@ -2414,8 +2414,8 @@ int32_t objc2_AUAudioUnit_enableProfile_cable_onChannel_error_(void *obj, void *
   void *objc2_s_ = OBJC2_SEL("enableProfile:cable:onChannel:error:", enableProfile:cable:onChannel:error:);
   void *slot = 0;
   OBJC2_TRY
-  typedef objc2_BOOL (*Send)(void *, void *, void *, int32_t, int32_t, void **);
-  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(profile), cable, channel, &slot);
+  typedef objc2_BOOL (*Send)(void *, void *, void *, short, short, void **);
+  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(profile), (short)cable, (short)channel, &slot);
   objc2_stash_nserror_failed(r ? 0 : slot, r ? 0 : 1);
   return r ? 1 : 0;
   OBJC2_END_CATCH_ERR_RET(0)
@@ -2427,8 +2427,8 @@ int32_t objc2_AUAudioUnit_disableProfile_cable_onChannel_error_(void *obj, void 
   void *objc2_s_ = OBJC2_SEL("disableProfile:cable:onChannel:error:", disableProfile:cable:onChannel:error:);
   void *slot = 0;
   OBJC2_TRY
-  typedef objc2_BOOL (*Send)(void *, void *, void *, int32_t, int32_t, void **);
-  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(profile), cable, channel, &slot);
+  typedef objc2_BOOL (*Send)(void *, void *, void *, short, short, void **);
+  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(profile), (short)cable, (short)channel, &slot);
   objc2_stash_nserror_failed(r ? 0 : slot, r ? 0 : 1);
   return r ? 1 : 0;
   OBJC2_END_CATCH_ERR_RET(0)

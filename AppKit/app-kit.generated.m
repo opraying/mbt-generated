@@ -4768,8 +4768,8 @@ void *objc2_NSEvent_keyEventWithType_location_modifierFlags_timestamp_windowNumb
   location.f0 = location_f0;
   location.f1 = location_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, uint64_t, objc2_struct_CGPoint, uint64_t, double, int64_t, void *, void *, void *, objc2_BOOL, int32_t);
-  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)type_, location, (uint64_t)flags, time, w_num, objc2_unwrap(unused_pass_nil), objc2_unwrap(keys), objc2_unwrap(ukeys), (objc2_BOOL)(flag != 0), code)));
+  typedef void * (*Send)(void *, void *, uint64_t, objc2_struct_CGPoint, uint64_t, double, int64_t, void *, void *, void *, objc2_BOOL, unsigned short);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)type_, location, (uint64_t)flags, time, w_num, objc2_unwrap(unused_pass_nil), objc2_unwrap(keys), objc2_unwrap(ukeys), (objc2_BOOL)(flag != 0), (unsigned short)code)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -4806,8 +4806,8 @@ void *objc2_NSEvent_otherEventWithType_location_modifierFlags_timestamp_windowNu
   location.f0 = location_f0;
   location.f1 = location_f1;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, uint64_t, objc2_struct_CGPoint, uint64_t, double, int64_t, void *, int32_t, int64_t, int64_t);
-  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)type_, location, (uint64_t)flags, time, w_num, objc2_unwrap(unused_pass_nil), subtype, d1, d2)));
+  typedef void * (*Send)(void *, void *, uint64_t, objc2_struct_CGPoint, uint64_t, double, int64_t, void *, short, int64_t, int64_t);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (uint64_t)type_, location, (uint64_t)flags, time, w_num, objc2_unwrap(unused_pass_nil), (short)subtype, d1, d2)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -9783,8 +9783,8 @@ MOONBIT_FFI_EXPORT
 double objc2_NSFont_boundingRectForCGGlyph__f0(void *obj, int32_t glyph) {
   void *objc2_s_ = OBJC2_SEL("boundingRectForCGGlyph:", boundingRectForCGGlyph:);
   OBJC2_TRY
-  typedef objc2_struct_CGRect (*Send)(void *, void *, int32_t);
-  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, glyph).f0;
+  typedef objc2_struct_CGRect (*Send)(void *, void *, unsigned short);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, (unsigned short)glyph).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -9792,8 +9792,8 @@ MOONBIT_FFI_EXPORT
 double objc2_NSFont_boundingRectForCGGlyph__f1(void *obj, int32_t glyph) {
   void *objc2_s_ = OBJC2_SEL("boundingRectForCGGlyph:", boundingRectForCGGlyph:);
   OBJC2_TRY
-  typedef objc2_struct_CGRect (*Send)(void *, void *, int32_t);
-  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, glyph).f1;
+  typedef objc2_struct_CGRect (*Send)(void *, void *, unsigned short);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, (unsigned short)glyph).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -9801,8 +9801,8 @@ MOONBIT_FFI_EXPORT
 double objc2_NSFont_boundingRectForCGGlyph__f2(void *obj, int32_t glyph) {
   void *objc2_s_ = OBJC2_SEL("boundingRectForCGGlyph:", boundingRectForCGGlyph:);
   OBJC2_TRY
-  typedef objc2_struct_CGRect (*Send)(void *, void *, int32_t);
-  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, glyph).f2;
+  typedef objc2_struct_CGRect (*Send)(void *, void *, unsigned short);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, (unsigned short)glyph).f2;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -9810,8 +9810,8 @@ MOONBIT_FFI_EXPORT
 double objc2_NSFont_boundingRectForCGGlyph__f3(void *obj, int32_t glyph) {
   void *objc2_s_ = OBJC2_SEL("boundingRectForCGGlyph:", boundingRectForCGGlyph:);
   OBJC2_TRY
-  typedef objc2_struct_CGRect (*Send)(void *, void *, int32_t);
-  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, glyph).f3;
+  typedef objc2_struct_CGRect (*Send)(void *, void *, unsigned short);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, (unsigned short)glyph).f3;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -9822,8 +9822,8 @@ double objc2_NSFont_boundingRectForCGGlyph__pack(void *obj, int32_t glyph) {
   objc2_set_lane_f64(2, 0.0);
   objc2_set_lane_f64(3, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_CGRect (*Send)(void *, void *, int32_t);
-  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, glyph);
+  typedef objc2_struct_CGRect (*Send)(void *, void *, unsigned short);
+  objc2_struct_CGRect s = OBJC2_SEND_STRUCT(objc2_struct_CGRect, Send, objc2_unwrap(obj), objc2_s_, (unsigned short)glyph);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -9836,8 +9836,8 @@ MOONBIT_FFI_EXPORT
 double objc2_NSFont_advancementForCGGlyph__f0(void *obj, int32_t glyph) {
   void *objc2_s_ = OBJC2_SEL("advancementForCGGlyph:", advancementForCGGlyph:);
   OBJC2_TRY
-  typedef objc2_struct_CGSize (*Send)(void *, void *, int32_t);
-  return OBJC2_SEND_STRUCT(objc2_struct_CGSize, Send, objc2_unwrap(obj), objc2_s_, glyph).f0;
+  typedef objc2_struct_CGSize (*Send)(void *, void *, unsigned short);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGSize, Send, objc2_unwrap(obj), objc2_s_, (unsigned short)glyph).f0;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -9845,8 +9845,8 @@ MOONBIT_FFI_EXPORT
 double objc2_NSFont_advancementForCGGlyph__f1(void *obj, int32_t glyph) {
   void *objc2_s_ = OBJC2_SEL("advancementForCGGlyph:", advancementForCGGlyph:);
   OBJC2_TRY
-  typedef objc2_struct_CGSize (*Send)(void *, void *, int32_t);
-  return OBJC2_SEND_STRUCT(objc2_struct_CGSize, Send, objc2_unwrap(obj), objc2_s_, glyph).f1;
+  typedef objc2_struct_CGSize (*Send)(void *, void *, unsigned short);
+  return OBJC2_SEND_STRUCT(objc2_struct_CGSize, Send, objc2_unwrap(obj), objc2_s_, (unsigned short)glyph).f1;
   OBJC2_END_CATCH_RET(0.0)
 }
 
@@ -9855,8 +9855,8 @@ double objc2_NSFont_advancementForCGGlyph__pack(void *obj, int32_t glyph) {
   void *objc2_s_ = OBJC2_SEL("advancementForCGGlyph:", advancementForCGGlyph:);
   objc2_set_lane_f64(1, 0.0);
   OBJC2_TRY
-  typedef objc2_struct_CGSize (*Send)(void *, void *, int32_t);
-  objc2_struct_CGSize s = OBJC2_SEND_STRUCT(objc2_struct_CGSize, Send, objc2_unwrap(obj), objc2_s_, glyph);
+  typedef objc2_struct_CGSize (*Send)(void *, void *, unsigned short);
+  objc2_struct_CGSize s = OBJC2_SEND_STRUCT(objc2_struct_CGSize, Send, objc2_unwrap(obj), objc2_s_, (unsigned short)glyph);
   objc2_set_lane_f64(1, s.f1);
   return s.f0;
   OBJC2_END_CATCH_RET(0.0)
@@ -16493,8 +16493,8 @@ int32_t objc2_NSLayoutManager_CGGlyphAtIndex_isValidIndex_(void *obj, int64_t gl
   __builtin_memset(&is_valid_index, 0, sizeof(is_valid_index));
   objc2_set_lane_i64(0, (is_valid_index.value) ? 1 : 0);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, uint64_t, void *);
-  int32_t r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)glyph_index, (void *)&is_valid_index);
+  typedef unsigned short (*Send)(void *, void *, uint64_t, void *);
+  unsigned short r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)glyph_index, (void *)&is_valid_index);
   objc2_set_lane_i64(0, (is_valid_index.value) ? 1 : 0);
   return (int32_t)r;
   OBJC2_END_CATCH_RET(0)
@@ -20514,8 +20514,8 @@ void *objc2_NSGlyphInfo_glyphInfoWithCGGlyph_forFont_baseString_(int32_t glyph, 
   }
   void *objc2_s_ = OBJC2_SEL("glyphInfoWithCGGlyph:forFont:baseString:", glyphInfoWithCGGlyph:forFont:baseString:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, int32_t, void *, void *);
-  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, glyph, objc2_unwrap(font), objc2_unwrap(string))));
+  typedef void * (*Send)(void *, void *, unsigned short, void *, void *);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (unsigned short)glyph, objc2_unwrap(font), objc2_unwrap(string))));
   OBJC2_END_CATCH_RET(0)
 }
 

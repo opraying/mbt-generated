@@ -679,8 +679,8 @@ int32_t objc2_IOBluetoothDevice_openL2CAPChannelSync_withPSM_delegate_(void *obj
   void *objc2_s_ = OBJC2_SEL("openL2CAPChannelSync:withPSM:delegate:", openL2CAPChannelSync:withPSM:delegate:);
   void *out_slot_0 = objc2_unwrap(new_channel);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, void **, int32_t, void *);
-  int32_t r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, &out_slot_0, psm, objc2_unwrap(channel_delegate));
+  typedef int32_t (*Send)(void *, void *, void **, unsigned short, void *);
+  int32_t r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, &out_slot_0, (unsigned short)psm, objc2_unwrap(channel_delegate));
   objc2_stash_out_id(0, out_slot_0);
   return (int32_t)r;
   OBJC2_END_CATCH_RET(0)
@@ -692,8 +692,8 @@ int32_t objc2_IOBluetoothDevice_openL2CAPChannelAsync_withPSM_delegate_(void *ob
   void *objc2_s_ = OBJC2_SEL("openL2CAPChannelAsync:withPSM:delegate:", openL2CAPChannelAsync:withPSM:delegate:);
   void *out_slot_0 = objc2_unwrap(new_channel);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, void **, int32_t, void *);
-  int32_t r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, &out_slot_0, psm, objc2_unwrap(channel_delegate));
+  typedef int32_t (*Send)(void *, void *, void **, unsigned short, void *);
+  int32_t r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, &out_slot_0, (unsigned short)psm, objc2_unwrap(channel_delegate));
   objc2_stash_out_id(0, out_slot_0);
   return (int32_t)r;
   OBJC2_END_CATCH_RET(0)
@@ -705,8 +705,8 @@ int32_t objc2_IOBluetoothDevice_openL2CAPChannel_findExisting_newChannel_(void *
   void *objc2_s_ = OBJC2_SEL("openL2CAPChannel:findExisting:newChannel:", openL2CAPChannel:findExisting:newChannel:);
   void *out_slot_0 = objc2_unwrap(new_channel);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, int32_t, objc2_BOOL, void **);
-  int32_t r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, psm, (objc2_BOOL)(find_existing != 0), &out_slot_0);
+  typedef int32_t (*Send)(void *, void *, unsigned short, objc2_BOOL, void **);
+  int32_t r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (unsigned short)psm, (objc2_BOOL)(find_existing != 0), &out_slot_0);
   objc2_stash_out_id(0, out_slot_0);
   return (int32_t)r;
   OBJC2_END_CATCH_RET(0)
@@ -717,8 +717,8 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_IOBluetoothDevice_sendL2CAPEchoRequest_length_(void *obj, void *data, int32_t length) {
   void *objc2_s_ = OBJC2_SEL("sendL2CAPEchoRequest:length:", sendL2CAPEchoRequest:length:);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, void *, int32_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, data, length);
+  typedef int32_t (*Send)(void *, void *, void *, unsigned short);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, data, (unsigned short)length);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -728,8 +728,8 @@ int32_t objc2_IOBluetoothDevice_openRFCOMMChannel_channel_(void *obj, int32_t ch
   void *objc2_s_ = OBJC2_SEL("openRFCOMMChannel:channel:", openRFCOMMChannel:channel:);
   void *out_slot_0 = objc2_unwrap(rfcomm_channel);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, int32_t, void **);
-  int32_t r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, channel_id, &out_slot_0);
+  typedef int32_t (*Send)(void *, void *, short, void **);
+  int32_t r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (short)channel_id, &out_slot_0);
   objc2_stash_out_id(0, out_slot_0);
   return (int32_t)r;
   OBJC2_END_CATCH_RET(0)
@@ -741,8 +741,8 @@ int32_t objc2_IOBluetoothDevice_openRFCOMMChannelSync_withChannelID_delegate_(vo
   void *objc2_s_ = OBJC2_SEL("openRFCOMMChannelSync:withChannelID:delegate:", openRFCOMMChannelSync:withChannelID:delegate:);
   void *out_slot_0 = objc2_unwrap(rfcomm_channel);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, void **, int32_t, void *);
-  int32_t r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, &out_slot_0, channel_id, objc2_unwrap(channel_delegate));
+  typedef int32_t (*Send)(void *, void *, void **, short, void *);
+  int32_t r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, &out_slot_0, (short)channel_id, objc2_unwrap(channel_delegate));
   objc2_stash_out_id(0, out_slot_0);
   return (int32_t)r;
   OBJC2_END_CATCH_RET(0)
@@ -754,8 +754,8 @@ int32_t objc2_IOBluetoothDevice_openRFCOMMChannelAsync_withChannelID_delegate_(v
   void *objc2_s_ = OBJC2_SEL("openRFCOMMChannelAsync:withChannelID:delegate:", openRFCOMMChannelAsync:withChannelID:delegate:);
   void *out_slot_0 = objc2_unwrap(rfcomm_channel);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, void **, int32_t, void *);
-  int32_t r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, &out_slot_0, channel_id, objc2_unwrap(channel_delegate));
+  typedef int32_t (*Send)(void *, void *, void **, short, void *);
+  int32_t r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, &out_slot_0, (short)channel_id, objc2_unwrap(channel_delegate));
   objc2_stash_out_id(0, out_slot_0);
   return (int32_t)r;
   OBJC2_END_CATCH_RET(0)
@@ -776,8 +776,8 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_IOBluetoothDevice_openConnection_withPageTimeout_authenticationRequired_(void *obj, void *target, int32_t page_timeout_value, int32_t authentication_required) {
   void *objc2_s_ = OBJC2_SEL("openConnection:withPageTimeout:authenticationRequired:", openConnection:withPageTimeout:authenticationRequired:);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, void *, int32_t, objc2_BOOL);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(target), page_timeout_value, (objc2_BOOL)(authentication_required != 0));
+  typedef int32_t (*Send)(void *, void *, void *, unsigned short, objc2_BOOL);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(target), (unsigned short)page_timeout_value, (objc2_BOOL)(authentication_required != 0));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -786,8 +786,8 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_IOBluetoothDevice_remoteNameRequest_withPageTimeout_(void *obj, void *target, int32_t page_timeout_value) {
   void *objc2_s_ = OBJC2_SEL("remoteNameRequest:withPageTimeout:", remoteNameRequest:withPageTimeout:);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, void *, int32_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(target), page_timeout_value);
+  typedef int32_t (*Send)(void *, void *, void *, unsigned short);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(target), (unsigned short)page_timeout_value);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -807,8 +807,8 @@ int32_t objc2_IOBluetoothDevice_openL2CAPChannelSync_withPSM_withConfiguration_d
   void *objc2_s_ = OBJC2_SEL("openL2CAPChannelSync:withPSM:withConfiguration:delegate:", openL2CAPChannelSync:withPSM:withConfiguration:delegate:);
   void *out_slot_0 = objc2_unwrap(new_channel);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, void **, int32_t, void *, void *);
-  int32_t r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, &out_slot_0, psm, objc2_unwrap(channel_configuration), objc2_unwrap(channel_delegate));
+  typedef int32_t (*Send)(void *, void *, void **, unsigned short, void *, void *);
+  int32_t r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, &out_slot_0, (unsigned short)psm, objc2_unwrap(channel_configuration), objc2_unwrap(channel_delegate));
   objc2_stash_out_id(0, out_slot_0);
   return (int32_t)r;
   OBJC2_END_CATCH_RET(0)
@@ -820,8 +820,8 @@ int32_t objc2_IOBluetoothDevice_openL2CAPChannelAsync_withPSM_withConfiguration_
   void *objc2_s_ = OBJC2_SEL("openL2CAPChannelAsync:withPSM:withConfiguration:delegate:", openL2CAPChannelAsync:withPSM:withConfiguration:delegate:);
   void *out_slot_0 = objc2_unwrap(new_channel);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, void **, int32_t, void *, void *);
-  int32_t r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, &out_slot_0, psm, objc2_unwrap(channel_configuration), objc2_unwrap(channel_delegate));
+  typedef int32_t (*Send)(void *, void *, void **, unsigned short, void *, void *);
+  int32_t r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, &out_slot_0, (unsigned short)psm, objc2_unwrap(channel_configuration), objc2_unwrap(channel_delegate));
   objc2_stash_out_id(0, out_slot_0);
   return (int32_t)r;
   OBJC2_END_CATCH_RET(0)
@@ -918,8 +918,8 @@ void *objc2_IOBluetoothL2CAPChannel_registerForChannelOpenNotifications_selector
   }
   void *objc2_s_ = OBJC2_SEL("registerForChannelOpenNotifications:selector:withPSM:direction:", registerForChannelOpenNotifications:selector:withPSM:direction:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, void *, int32_t, int32_t);
-  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(object), selector, psm, in_direction)));
+  typedef void * (*Send)(void *, void *, void *, void *, unsigned short, int32_t);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(object), selector, (unsigned short)psm, in_direction)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -928,8 +928,8 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_IOBluetoothL2CAPChannel_writeAsyncTrap_length_refcon_(void *obj, void *data, int32_t length, void *refcon) {
   void *objc2_s_ = OBJC2_SEL("writeAsyncTrap:length:refcon:", writeAsyncTrap:length:refcon:);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, void *, int32_t, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, data, length, refcon);
+  typedef int32_t (*Send)(void *, void *, void *, unsigned short, void *);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, data, (unsigned short)length, refcon);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -938,8 +938,8 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_IOBluetoothL2CAPChannel_writeAsync_length_refcon_(void *obj, void *data, int32_t length, void *refcon) {
   void *objc2_s_ = OBJC2_SEL("writeAsync:length:refcon:", writeAsync:length:refcon:);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, void *, int32_t, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, data, length, refcon);
+  typedef int32_t (*Send)(void *, void *, void *, unsigned short, void *);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, data, (unsigned short)length, refcon);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -948,8 +948,8 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_IOBluetoothL2CAPChannel_writeSync_length_(void *obj, void *data, int32_t length) {
   void *objc2_s_ = OBJC2_SEL("writeSync:length:", writeSync:length:);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, void *, int32_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, data, length);
+  typedef int32_t (*Send)(void *, void *, void *, unsigned short);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, data, (unsigned short)length);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1000,8 +1000,8 @@ void *objc2_IOBluetoothRFCOMMChannel_registerForChannelOpenNotifications_selecto
   }
   void *objc2_s_ = OBJC2_SEL("registerForChannelOpenNotifications:selector:withChannelID:direction:", registerForChannelOpenNotifications:selector:withChannelID:direction:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, void *, int32_t, int32_t);
-  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(object), selector, channel_id, in_direction)));
+  typedef void * (*Send)(void *, void *, void *, void *, short, int32_t);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(object), selector, (short)channel_id, in_direction)));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1036,8 +1036,8 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_IOBluetoothRFCOMMChannel_write_length_sleep_(void *obj, void *data, int32_t length, int32_t sleep) {
   void *objc2_s_ = OBJC2_SEL("write:length:sleep:", write:length:sleep:);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, void *, int32_t, objc2_BOOL);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, data, length, (objc2_BOOL)(sleep != 0));
+  typedef int32_t (*Send)(void *, void *, void *, unsigned short, objc2_BOOL);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, data, (unsigned short)length, (objc2_BOOL)(sleep != 0));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1046,8 +1046,8 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_IOBluetoothRFCOMMChannel_writeAsync_length_refcon_(void *obj, void *data, int32_t length, void *refcon) {
   void *objc2_s_ = OBJC2_SEL("writeAsync:length:refcon:", writeAsync:length:refcon:);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, void *, int32_t, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, data, length, refcon);
+  typedef int32_t (*Send)(void *, void *, void *, unsigned short, void *);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, data, (unsigned short)length, refcon);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1056,8 +1056,8 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_IOBluetoothRFCOMMChannel_writeSync_length_(void *obj, void *data, int32_t length) {
   void *objc2_s_ = OBJC2_SEL("writeSync:length:", writeSync:length:);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, void *, int32_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, data, length);
+  typedef int32_t (*Send)(void *, void *, void *, unsigned short);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, data, (unsigned short)length);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1066,8 +1066,8 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_IOBluetoothRFCOMMChannel_writeSimple_length_sleep_bytesSent_(void *obj, void *data, int32_t length, int32_t sleep, void *num_bytes_sent) {
   void *objc2_s_ = OBJC2_SEL("writeSimple:length:sleep:bytesSent:", writeSimple:length:sleep:bytesSent:);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, void *, int32_t, objc2_BOOL, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, data, length, (objc2_BOOL)(sleep != 0), num_bytes_sent);
+  typedef int32_t (*Send)(void *, void *, void *, unsigned short, objc2_BOOL, void *);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, data, (unsigned short)length, (objc2_BOOL)(sleep != 0), num_bytes_sent);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1076,8 +1076,8 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_IOBluetoothRFCOMMChannel_setSerialParameters_dataBits_parity_stopBits_(void *obj, int32_t speed, int32_t n_bits, int32_t parity, int32_t bit_stop) {
   void *objc2_s_ = OBJC2_SEL("setSerialParameters:dataBits:parity:stopBits:", setSerialParameters:dataBits:parity:stopBits:);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, int32_t, int32_t, int32_t, int32_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, speed, n_bits, parity, bit_stop);
+  typedef int32_t (*Send)(void *, void *, int32_t, short, int32_t, short);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, speed, (short)n_bits, parity, (short)bit_stop);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1102,8 +1102,8 @@ void *objc2_IOBluetoothSDPDataElement_withType_sizeDescriptor_size_value_(int32_
   }
   void *objc2_s_ = OBJC2_SEL("withType:sizeDescriptor:size:value:", withType:sizeDescriptor:size:value:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, int32_t, int32_t, int32_t, void *);
-  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, type_, new_size_descriptor, new_size, objc2_unwrap(new_value))));
+  typedef void * (*Send)(void *, void *, short, short, int32_t, void *);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, (short)type_, (short)new_size_descriptor, new_size, objc2_unwrap(new_value))));
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1128,8 +1128,8 @@ MOONBIT_FFI_EXPORT
 void *objc2_IOBluetoothSDPDataElement_initWithType_sizeDescriptor_size_value_(void *obj, int32_t new_type, int32_t new_size_descriptor, int32_t new_size, void *new_value) {
   void *objc2_s_ = OBJC2_SEL("initWithType:sizeDescriptor:size:value:", initWithType:sizeDescriptor:size:value:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, int32_t, int32_t, int32_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, new_type, new_size_descriptor, new_size, objc2_unwrap(new_value)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, short, short, int32_t, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (short)new_type, (short)new_size_descriptor, new_size, objc2_unwrap(new_value)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1148,8 +1148,8 @@ MOONBIT_FFI_EXPORT
 void *objc2_IOBluetoothSDPServiceAttribute_initWithID_attributeElementValue_(void *obj, int32_t new_attribute_id, void *attribute_element_value) {
   void *objc2_s_ = OBJC2_SEL("initWithID:attributeElementValue:", initWithID:attributeElementValue:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, int32_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, new_attribute_id, objc2_unwrap(attribute_element_value)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, unsigned short, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (unsigned short)new_attribute_id, objc2_unwrap(attribute_element_value)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1158,8 +1158,8 @@ MOONBIT_FFI_EXPORT
 void *objc2_IOBluetoothSDPServiceAttribute_initWithID_attributeElement_(void *obj, int32_t new_attribute_id, void *attribute_element) {
   void *objc2_s_ = OBJC2_SEL("initWithID:attributeElement:", initWithID:attributeElement:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, int32_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, new_attribute_id, objc2_unwrap(attribute_element)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, unsigned short, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (unsigned short)new_attribute_id, objc2_unwrap(attribute_element)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1234,8 +1234,8 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_IOBluetoothSDPServiceRecord_matchesUUID16_(void *obj, int32_t uuid16) {
   void *objc2_s_ = OBJC2_SEL("matchesUUID16:", matchesUUID16:);
   OBJC2_TRY
-  typedef objc2_BOOL (*Send)(void *, void *, int32_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, uuid16) ? 1 : 0;
+  typedef objc2_BOOL (*Send)(void *, void *, unsigned short);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (unsigned short)uuid16) ? 1 : 0;
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1342,8 +1342,8 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_OBEXSession_OBEXConnect_maxPacketLength_optionalHeaders_optionalHeadersLength_eventSelector_selectorTarget_refCon_(void *obj, int32_t in_flags, int32_t in_max_packet_length, void *in_optional_headers, int64_t in_optional_headers_length, void *in_selector, void *in_target, void *in_user_ref_con) {
   void *objc2_s_ = OBJC2_SEL("OBEXConnect:maxPacketLength:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon:", OBEXConnect:maxPacketLength:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon:);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, int32_t, int32_t, void *, uint64_t, void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, in_flags, in_max_packet_length, in_optional_headers, (uint64_t)in_optional_headers_length, in_selector, objc2_unwrap(in_target), in_user_ref_con);
+  typedef int32_t (*Send)(void *, void *, short, unsigned short, void *, uint64_t, void *, void *, void *);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (short)in_flags, (unsigned short)in_max_packet_length, in_optional_headers, (uint64_t)in_optional_headers_length, in_selector, objc2_unwrap(in_target), in_user_ref_con);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1392,8 +1392,8 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_OBEXSession_OBEXSetPath_constants_optionalHeaders_optionalHeadersLength_eventSelector_selectorTarget_refCon_(void *obj, int32_t in_flags, int32_t in_constants, void *in_optional_headers, int64_t in_optional_headers_length, void *in_selector, void *in_target, void *in_user_ref_con) {
   void *objc2_s_ = OBJC2_SEL("OBEXSetPath:constants:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon:", OBEXSetPath:constants:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon:);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, int32_t, int32_t, void *, uint64_t, void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, in_flags, in_constants, in_optional_headers, (uint64_t)in_optional_headers_length, in_selector, objc2_unwrap(in_target), in_user_ref_con);
+  typedef int32_t (*Send)(void *, void *, short, short, void *, uint64_t, void *, void *, void *);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (short)in_flags, (short)in_constants, in_optional_headers, (uint64_t)in_optional_headers_length, in_selector, objc2_unwrap(in_target), in_user_ref_con);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1402,8 +1402,8 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_OBEXSession_OBEXConnectResponse_flags_maxPacketLength_optionalHeaders_optionalHeadersLength_eventSelector_selectorTarget_refCon_(void *obj, int32_t in_response_op_code, int32_t in_flags, int32_t in_max_packet_length, void *in_optional_headers, int64_t in_optional_headers_length, void *in_selector, void *in_target, void *in_user_ref_con) {
   void *objc2_s_ = OBJC2_SEL("OBEXConnectResponse:flags:maxPacketLength:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon:", OBEXConnectResponse:flags:maxPacketLength:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon:);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, int32_t, int32_t, int32_t, void *, uint64_t, void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, in_response_op_code, in_flags, in_max_packet_length, in_optional_headers, (uint64_t)in_optional_headers_length, in_selector, objc2_unwrap(in_target), in_user_ref_con);
+  typedef int32_t (*Send)(void *, void *, short, short, unsigned short, void *, uint64_t, void *, void *, void *);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (short)in_response_op_code, (short)in_flags, (unsigned short)in_max_packet_length, in_optional_headers, (uint64_t)in_optional_headers_length, in_selector, objc2_unwrap(in_target), in_user_ref_con);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1412,8 +1412,8 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_OBEXSession_OBEXDisconnectResponse_optionalHeaders_optionalHeadersLength_eventSelector_selectorTarget_refCon_(void *obj, int32_t in_response_op_code, void *in_optional_headers, int64_t in_optional_headers_length, void *in_selector, void *in_target, void *in_user_ref_con) {
   void *objc2_s_ = OBJC2_SEL("OBEXDisconnectResponse:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon:", OBEXDisconnectResponse:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon:);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, int32_t, void *, uint64_t, void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, in_response_op_code, in_optional_headers, (uint64_t)in_optional_headers_length, in_selector, objc2_unwrap(in_target), in_user_ref_con);
+  typedef int32_t (*Send)(void *, void *, short, void *, uint64_t, void *, void *, void *);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (short)in_response_op_code, in_optional_headers, (uint64_t)in_optional_headers_length, in_selector, objc2_unwrap(in_target), in_user_ref_con);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1422,8 +1422,8 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_OBEXSession_OBEXPutResponse_optionalHeaders_optionalHeadersLength_eventSelector_selectorTarget_refCon_(void *obj, int32_t in_response_op_code, void *in_optional_headers, int64_t in_optional_headers_length, void *in_selector, void *in_target, void *in_user_ref_con) {
   void *objc2_s_ = OBJC2_SEL("OBEXPutResponse:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon:", OBEXPutResponse:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon:);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, int32_t, void *, uint64_t, void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, in_response_op_code, in_optional_headers, (uint64_t)in_optional_headers_length, in_selector, objc2_unwrap(in_target), in_user_ref_con);
+  typedef int32_t (*Send)(void *, void *, short, void *, uint64_t, void *, void *, void *);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (short)in_response_op_code, in_optional_headers, (uint64_t)in_optional_headers_length, in_selector, objc2_unwrap(in_target), in_user_ref_con);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1432,8 +1432,8 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_OBEXSession_OBEXGetResponse_optionalHeaders_optionalHeadersLength_eventSelector_selectorTarget_refCon_(void *obj, int32_t in_response_op_code, void *in_optional_headers, int64_t in_optional_headers_length, void *in_selector, void *in_target, void *in_user_ref_con) {
   void *objc2_s_ = OBJC2_SEL("OBEXGetResponse:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon:", OBEXGetResponse:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon:);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, int32_t, void *, uint64_t, void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, in_response_op_code, in_optional_headers, (uint64_t)in_optional_headers_length, in_selector, objc2_unwrap(in_target), in_user_ref_con);
+  typedef int32_t (*Send)(void *, void *, short, void *, uint64_t, void *, void *, void *);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (short)in_response_op_code, in_optional_headers, (uint64_t)in_optional_headers_length, in_selector, objc2_unwrap(in_target), in_user_ref_con);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1442,8 +1442,8 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_OBEXSession_OBEXAbortResponse_optionalHeaders_optionalHeadersLength_eventSelector_selectorTarget_refCon_(void *obj, int32_t in_response_op_code, void *in_optional_headers, int64_t in_optional_headers_length, void *in_selector, void *in_target, void *in_user_ref_con) {
   void *objc2_s_ = OBJC2_SEL("OBEXAbortResponse:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon:", OBEXAbortResponse:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon:);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, int32_t, void *, uint64_t, void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, in_response_op_code, in_optional_headers, (uint64_t)in_optional_headers_length, in_selector, objc2_unwrap(in_target), in_user_ref_con);
+  typedef int32_t (*Send)(void *, void *, short, void *, uint64_t, void *, void *, void *);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (short)in_response_op_code, in_optional_headers, (uint64_t)in_optional_headers_length, in_selector, objc2_unwrap(in_target), in_user_ref_con);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1452,8 +1452,8 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_OBEXSession_OBEXSetPathResponse_optionalHeaders_optionalHeadersLength_eventSelector_selectorTarget_refCon_(void *obj, int32_t in_response_op_code, void *in_optional_headers, int64_t in_optional_headers_length, void *in_selector, void *in_target, void *in_user_ref_con) {
   void *objc2_s_ = OBJC2_SEL("OBEXSetPathResponse:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon:", OBEXSetPathResponse:optionalHeaders:optionalHeadersLength:eventSelector:selectorTarget:refCon:);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, int32_t, void *, uint64_t, void *, void *, void *);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, in_response_op_code, in_optional_headers, (uint64_t)in_optional_headers_length, in_selector, objc2_unwrap(in_target), in_user_ref_con);
+  typedef int32_t (*Send)(void *, void *, short, void *, uint64_t, void *, void *, void *);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (short)in_response_op_code, in_optional_headers, (uint64_t)in_optional_headers_length, in_selector, objc2_unwrap(in_target), in_user_ref_con);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1538,8 +1538,8 @@ MOONBIT_FFI_EXPORT
 void *objc2_IOBluetoothOBEXSession_initWithDevice_channelID_(void *obj, void *in_device, int32_t in_channel_id) {
   void *objc2_s_ = OBJC2_SEL("initWithDevice:channelID:", initWithDevice:channelID:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(in_device), in_channel_id), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, void *, short);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(in_device), (short)in_channel_id), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -1680,8 +1680,8 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_NSObject_IOBluetooth_write_length_(void *obj, void *data, int32_t length) {
   void *objc2_s_ = OBJC2_SEL("write:length:", write:length:);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, void *, int32_t);
-  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, data, length);
+  typedef int32_t (*Send)(void *, void *, void *, unsigned short);
+  return ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, data, (unsigned short)length);
   OBJC2_END_CATCH_RET(0)
 }
 

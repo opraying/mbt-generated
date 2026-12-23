@@ -1979,8 +1979,8 @@ MOONBIT_FFI_EXPORT
 void objc2_AVAudioUnitMIDIInstrument_startNote_withVelocity_onChannel_(void *obj, int32_t note, int32_t velocity, int32_t channel) {
   void *objc2_s_ = OBJC2_SEL("startNote:withVelocity:onChannel:", startNote:withVelocity:onChannel:);
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int32_t, int32_t, int32_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, note, velocity, channel);
+  typedef void (*Send)(void *, void *, short, short, short);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (short)note, (short)velocity, (short)channel);
   OBJC2_END_CATCH_VOID
 }
 
@@ -1989,8 +1989,8 @@ MOONBIT_FFI_EXPORT
 void objc2_AVAudioUnitMIDIInstrument_stopNote_onChannel_(void *obj, int32_t note, int32_t channel) {
   void *objc2_s_ = OBJC2_SEL("stopNote:onChannel:", stopNote:onChannel:);
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int32_t, int32_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, note, channel);
+  typedef void (*Send)(void *, void *, short, short);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (short)note, (short)channel);
   OBJC2_END_CATCH_VOID
 }
 
@@ -1999,8 +1999,8 @@ MOONBIT_FFI_EXPORT
 void objc2_AVAudioUnitMIDIInstrument_sendController_withValue_onChannel_(void *obj, int32_t controller, int32_t value, int32_t channel) {
   void *objc2_s_ = OBJC2_SEL("sendController:withValue:onChannel:", sendController:withValue:onChannel:);
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int32_t, int32_t, int32_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, controller, value, channel);
+  typedef void (*Send)(void *, void *, short, short, short);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (short)controller, (short)value, (short)channel);
   OBJC2_END_CATCH_VOID
 }
 
@@ -2009,8 +2009,8 @@ MOONBIT_FFI_EXPORT
 void objc2_AVAudioUnitMIDIInstrument_sendPitchBend_onChannel_(void *obj, int32_t pitchbend, int32_t channel) {
   void *objc2_s_ = OBJC2_SEL("sendPitchBend:onChannel:", sendPitchBend:onChannel:);
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int32_t, int32_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, pitchbend, channel);
+  typedef void (*Send)(void *, void *, unsigned short, short);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (unsigned short)pitchbend, (short)channel);
   OBJC2_END_CATCH_VOID
 }
 
@@ -2019,8 +2019,8 @@ MOONBIT_FFI_EXPORT
 void objc2_AVAudioUnitMIDIInstrument_sendPressure_onChannel_(void *obj, int32_t pressure, int32_t channel) {
   void *objc2_s_ = OBJC2_SEL("sendPressure:onChannel:", sendPressure:onChannel:);
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int32_t, int32_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, pressure, channel);
+  typedef void (*Send)(void *, void *, short, short);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (short)pressure, (short)channel);
   OBJC2_END_CATCH_VOID
 }
 
@@ -2029,8 +2029,8 @@ MOONBIT_FFI_EXPORT
 void objc2_AVAudioUnitMIDIInstrument_sendPressureForKey_withValue_onChannel_(void *obj, int32_t key, int32_t value, int32_t channel) {
   void *objc2_s_ = OBJC2_SEL("sendPressureForKey:withValue:onChannel:", sendPressureForKey:withValue:onChannel:);
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int32_t, int32_t, int32_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, key, value, channel);
+  typedef void (*Send)(void *, void *, short, short, short);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (short)key, (short)value, (short)channel);
   OBJC2_END_CATCH_VOID
 }
 
@@ -2039,8 +2039,8 @@ MOONBIT_FFI_EXPORT
 void objc2_AVAudioUnitMIDIInstrument_sendProgramChange_onChannel_(void *obj, int32_t program, int32_t channel) {
   void *objc2_s_ = OBJC2_SEL("sendProgramChange:onChannel:", sendProgramChange:onChannel:);
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int32_t, int32_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, program, channel);
+  typedef void (*Send)(void *, void *, short, short);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (short)program, (short)channel);
   OBJC2_END_CATCH_VOID
 }
 
@@ -2049,8 +2049,8 @@ MOONBIT_FFI_EXPORT
 void objc2_AVAudioUnitMIDIInstrument_sendProgramChange_bankMSB_bankLSB_onChannel_(void *obj, int32_t program, int32_t bank_msb, int32_t bank_lsb, int32_t channel) {
   void *objc2_s_ = OBJC2_SEL("sendProgramChange:bankMSB:bankLSB:onChannel:", sendProgramChange:bankMSB:bankLSB:onChannel:);
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int32_t, int32_t, int32_t, int32_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, program, bank_msb, bank_lsb, channel);
+  typedef void (*Send)(void *, void *, short, short, short, short);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (short)program, (short)bank_msb, (short)bank_lsb, (short)channel);
   OBJC2_END_CATCH_VOID
 }
 
@@ -2059,8 +2059,8 @@ MOONBIT_FFI_EXPORT
 void objc2_AVAudioUnitMIDIInstrument_sendMIDIEvent_data1_data2_(void *obj, int32_t midi_status, int32_t data1, int32_t data2) {
   void *objc2_s_ = OBJC2_SEL("sendMIDIEvent:data1:data2:", sendMIDIEvent:data1:data2:);
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int32_t, int32_t, int32_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, midi_status, data1, data2);
+  typedef void (*Send)(void *, void *, short, short, short);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (short)midi_status, (short)data1, (short)data2);
   OBJC2_END_CATCH_VOID
 }
 
@@ -2069,8 +2069,8 @@ MOONBIT_FFI_EXPORT
 void objc2_AVAudioUnitMIDIInstrument_sendMIDIEvent_data1_(void *obj, int32_t midi_status, int32_t data1) {
   void *objc2_s_ = OBJC2_SEL("sendMIDIEvent:data1:", sendMIDIEvent:data1:);
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int32_t, int32_t);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, midi_status, data1);
+  typedef void (*Send)(void *, void *, short, short);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (short)midi_status, (short)data1);
   OBJC2_END_CATCH_VOID
 }
 
@@ -2112,8 +2112,8 @@ int32_t objc2_AVAudioUnitSampler_loadSoundBankInstrumentAtURL_program_bankMSB_ba
   void *objc2_s_ = OBJC2_SEL("loadSoundBankInstrumentAtURL:program:bankMSB:bankLSB:error:", loadSoundBankInstrumentAtURL:program:bankMSB:bankLSB:error:);
   void *slot = 0;
   OBJC2_TRY
-  typedef objc2_BOOL (*Send)(void *, void *, void *, int32_t, int32_t, int32_t, void **);
-  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(bank_url), program, bank_msb, bank_lsb, &slot);
+  typedef objc2_BOOL (*Send)(void *, void *, void *, short, short, short, void **);
+  objc2_BOOL r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(bank_url), (short)program, (short)bank_msb, (short)bank_lsb, &slot);
   objc2_stash_nserror_failed(r ? 0 : slot, r ? 0 : 1);
   return r ? 1 : 0;
   OBJC2_END_CATCH_ERR_RET(0)

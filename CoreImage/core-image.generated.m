@@ -2329,8 +2329,8 @@ MOONBIT_FFI_EXPORT
 void *objc2_CIQRCodeDescriptor_initWithPayload_symbolVersion_maskPattern_errorCorrectionLevel_(void *obj, void *error_corrected_payload, int64_t symbol_version, int32_t mask_pattern, int64_t error_correction_level) {
   void *objc2_s_ = OBJC2_SEL("initWithPayload:symbolVersion:maskPattern:errorCorrectionLevel:", initWithPayload:symbolVersion:maskPattern:errorCorrectionLevel:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, int64_t, int32_t, int64_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(error_corrected_payload), symbol_version, mask_pattern, error_correction_level), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, void *, int64_t, short, int64_t);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(error_corrected_payload), symbol_version, (short)mask_pattern, error_correction_level), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -2345,8 +2345,8 @@ void *objc2_CIQRCodeDescriptor_descriptorWithPayload_symbolVersion_maskPattern_e
   }
   void *objc2_s_ = OBJC2_SEL("descriptorWithPayload:symbolVersion:maskPattern:errorCorrectionLevel:", descriptorWithPayload:symbolVersion:maskPattern:errorCorrectionLevel:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, int64_t, int32_t, int64_t);
-  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(error_corrected_payload), symbol_version, mask_pattern, error_correction_level)));
+  typedef void * (*Send)(void *, void *, void *, int64_t, short, int64_t);
+  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_c_, objc2_s_, objc2_unwrap(error_corrected_payload), symbol_version, (short)mask_pattern, error_correction_level)));
   OBJC2_END_CATCH_RET(0)
 }
 

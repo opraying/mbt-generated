@@ -105,8 +105,8 @@ MOONBIT_FFI_EXPORT
 void objc2_CBPeripheralManagerDelegate_peripheralManager_didPublishL2CAPChannel_error_(void *obj, void *peripheral, int32_t psm, void *error) {
   void *objc2_s_ = OBJC2_SEL("peripheralManager:didPublishL2CAPChannel:error:", peripheralManager:didPublishL2CAPChannel:error:);
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, int32_t, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(peripheral), psm, objc2_unwrap(error));
+  typedef void (*Send)(void *, void *, void *, unsigned short, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(peripheral), (unsigned short)psm, objc2_unwrap(error));
   OBJC2_END_CATCH_VOID
 }
 
@@ -115,8 +115,8 @@ MOONBIT_FFI_EXPORT
 void objc2_CBPeripheralManagerDelegate_peripheralManager_didUnpublishL2CAPChannel_error_(void *obj, void *peripheral, int32_t psm, void *error) {
   void *objc2_s_ = OBJC2_SEL("peripheralManager:didUnpublishL2CAPChannel:error:", peripheralManager:didUnpublishL2CAPChannel:error:);
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, void *, int32_t, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(peripheral), psm, objc2_unwrap(error));
+  typedef void (*Send)(void *, void *, void *, unsigned short, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, objc2_unwrap(peripheral), (unsigned short)psm, objc2_unwrap(error));
   OBJC2_END_CATCH_VOID
 }
 

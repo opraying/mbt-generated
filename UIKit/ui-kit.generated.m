@@ -4190,8 +4190,8 @@ int32_t objc2_NSLayoutManager_CGGlyphAtIndex_isValidIndex_(void *obj, int64_t gl
   __builtin_memset(&is_valid_index, 0, sizeof(is_valid_index));
   objc2_set_lane_i64(0, (is_valid_index.value) ? 1 : 0);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, uint64_t, void *);
-  int32_t r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)glyph_index, (void *)&is_valid_index);
+  typedef unsigned short (*Send)(void *, void *, uint64_t, void *);
+  unsigned short r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)glyph_index, (void *)&is_valid_index);
   objc2_set_lane_i64(0, (is_valid_index.value) ? 1 : 0);
   return (int32_t)r;
   OBJC2_END_CATCH_RET(0)
@@ -5345,8 +5345,8 @@ int32_t objc2_NSLayoutManager_glyphAtIndex_isValidIndex_(void *obj, int64_t glyp
   __builtin_memset(&is_valid_index, 0, sizeof(is_valid_index));
   objc2_set_lane_i64(0, (is_valid_index.value) ? 1 : 0);
   OBJC2_TRY
-  typedef int32_t (*Send)(void *, void *, uint64_t, void *);
-  int32_t r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)glyph_index, (void *)&is_valid_index);
+  typedef unsigned short (*Send)(void *, void *, uint64_t, void *);
+  unsigned short r = ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (uint64_t)glyph_index, (void *)&is_valid_index);
   objc2_set_lane_i64(0, (is_valid_index.value) ? 1 : 0);
   return (int32_t)r;
   OBJC2_END_CATCH_RET(0)
@@ -26339,8 +26339,8 @@ MOONBIT_FFI_EXPORT
 void *objc2_UIEventAttribution_initWithSourceIdentifier_destinationURL_sourceDescription_purchaser_(void *obj, int32_t source_identifier, void *destination_url, void *source_description, void *purchaser) {
   void *objc2_s_ = OBJC2_SEL("initWithSourceIdentifier:destinationURL:sourceDescription:purchaser:", initWithSourceIdentifier:destinationURL:sourceDescription:purchaser:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, int32_t, void *, void *, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, source_identifier, objc2_unwrap(destination_url), objc2_unwrap(source_description), objc2_unwrap(purchaser)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, short, void *, void *, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (short)source_identifier, objc2_unwrap(destination_url), objc2_unwrap(source_description), objc2_unwrap(purchaser)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 

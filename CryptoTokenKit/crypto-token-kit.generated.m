@@ -208,8 +208,8 @@ MOONBIT_FFI_EXPORT
 void *objc2_TKSimpleTLVRecord_initWithTag_value_(void *obj, int32_t tag, void *value) {
   void *objc2_s_ = OBJC2_SEL("initWithTag:value:", initWithTag:value:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, int32_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, tag, objc2_unwrap(value)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, short, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (short)tag, objc2_unwrap(value)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -218,8 +218,8 @@ MOONBIT_FFI_EXPORT
 void *objc2_TKCompactTLVRecord_initWithTag_value_(void *obj, int32_t tag, void *value) {
   void *objc2_s_ = OBJC2_SEL("initWithTag:value:", initWithTag:value:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, int32_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, tag, objc2_unwrap(value)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, short, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, (short)tag, objc2_unwrap(value)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -238,8 +238,8 @@ MOONBIT_FFI_EXPORT
 void objc2_TKSmartCard_sendIns_p1_p2_data_le_reply_(void *obj, int32_t ins, int32_t p1, int32_t p2, void *request_data, void *le, void *reply) {
   void *objc2_s_ = OBJC2_SEL("sendIns:p1:p2:data:le:reply:", sendIns:p1:p2:data:le:reply:);
   OBJC2_TRY
-  typedef void (*Send)(void *, void *, int32_t, int32_t, int32_t, void *, void *, void *);
-  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, ins, p1, p2, objc2_unwrap(request_data), objc2_unwrap(le), objc2_unwrap(reply));
+  typedef void (*Send)(void *, void *, short, short, short, void *, void *, void *);
+  ((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (short)ins, (short)p1, (short)p2, objc2_unwrap(request_data), objc2_unwrap(le), objc2_unwrap(reply));
   OBJC2_END_CATCH_VOID
 }
 
@@ -262,8 +262,8 @@ void *objc2_TKSmartCard_sendIns_p1_p2_data_le_sw_error_(void *obj, int32_t ins, 
   void *objc2_s_ = OBJC2_SEL("sendIns:p1:p2:data:le:sw:error:", sendIns:p1:p2:data:le:sw:error:);
   void *slot = 0;
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, int32_t, int32_t, int32_t, void *, void *, void *, void **);
-  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, ins, p1, p2, objc2_unwrap(request_data), objc2_unwrap(le), sw, &slot));
+  typedef void * (*Send)(void *, void *, short, short, short, void *, void *, void *, void **);
+  void *r = OBJC2_CLAIM_ARV(((Send)objc_msgSend)(objc2_unwrap(obj), objc2_s_, (short)ins, (short)p1, (short)p2, objc2_unwrap(request_data), objc2_unwrap(le), sw, &slot));
   objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);
   return objc2_wrap_claimed(r);
   OBJC2_END_CATCH_ERR_RET(0)

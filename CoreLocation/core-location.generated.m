@@ -155,8 +155,8 @@ MOONBIT_FFI_EXPORT
 void *objc2_CLBeaconIdentityCondition_initWithUUID_major_(void *obj, void *uuid, int32_t major) {
   void *objc2_s_ = OBJC2_SEL("initWithUUID:major:", initWithUUID:major:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(uuid), major), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, void *, unsigned short);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(uuid), (unsigned short)major), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -165,8 +165,8 @@ MOONBIT_FFI_EXPORT
 void *objc2_CLBeaconIdentityCondition_initWithUUID_major_minor_(void *obj, void *uuid, int32_t major, int32_t minor) {
   void *objc2_s_ = OBJC2_SEL("initWithUUID:major:minor:", initWithUUID:major:minor:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, int32_t, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(uuid), major, minor), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, void *, unsigned short, unsigned short);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(uuid), (unsigned short)major, (unsigned short)minor), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -175,8 +175,8 @@ MOONBIT_FFI_EXPORT
 void *objc2_CLBeaconIdentityConstraint_initWithUUID_major_(void *obj, void *uuid, int32_t major) {
   void *objc2_s_ = OBJC2_SEL("initWithUUID:major:", initWithUUID:major:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(uuid), major), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, void *, unsigned short);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(uuid), (unsigned short)major), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -185,8 +185,8 @@ MOONBIT_FFI_EXPORT
 void *objc2_CLBeaconIdentityConstraint_initWithUUID_major_minor_(void *obj, void *uuid, int32_t major, int32_t minor) {
   void *objc2_s_ = OBJC2_SEL("initWithUUID:major:minor:", initWithUUID:major:minor:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, int32_t, int32_t);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(uuid), major, minor), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, void *, unsigned short, unsigned short);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(uuid), (unsigned short)major, (unsigned short)minor), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -195,8 +195,8 @@ MOONBIT_FFI_EXPORT
 void *objc2_CLBeaconRegion_initWithUUID_major_minor_identifier_(void *obj, void *uuid, int32_t major, int32_t minor, void *identifier) {
   void *objc2_s_ = OBJC2_SEL("initWithUUID:major:minor:identifier:", initWithUUID:major:minor:identifier:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, int32_t, int32_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(uuid), major, minor, objc2_unwrap(identifier)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, void *, unsigned short, unsigned short, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(uuid), (unsigned short)major, (unsigned short)minor, objc2_unwrap(identifier)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
@@ -205,8 +205,8 @@ MOONBIT_FFI_EXPORT
 void *objc2_CLBeaconRegion_initWithProximityUUID_major_minor_identifier_(void *obj, void *proximity_uuid, int32_t major, int32_t minor, void *identifier) {
   void *objc2_s_ = OBJC2_SEL("initWithProximityUUID:major:minor:identifier:", initWithProximityUUID:major:minor:identifier:);
   OBJC2_TRY
-  typedef void * (*Send)(void *, void *, void *, int32_t, int32_t, void *);
-  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(proximity_uuid), major, minor, objc2_unwrap(identifier)), OBJC2_FAMILY_INIT);
+  typedef void * (*Send)(void *, void *, void *, unsigned short, unsigned short, void *);
+  return objc2_wrap_returned(((Send)objc_msgSend)(objc2_unwrap_init(obj), objc2_s_, objc2_unwrap(proximity_uuid), (unsigned short)major, (unsigned short)minor, objc2_unwrap(identifier)), OBJC2_FAMILY_INIT);
   OBJC2_END_CATCH_RET(0)
 }
 
